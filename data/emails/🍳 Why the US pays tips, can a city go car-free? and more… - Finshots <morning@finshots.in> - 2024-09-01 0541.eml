@@ -1,0 +1,615 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a301:0:b0:374:b720:f0c6 with SMTP id c1csp727253wrb;
+        Sat, 31 Aug 2024 20:41:51 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IF+w/CMZjWs9gA0zsfWkEhBSAWp+oCjRB/sxwqjAaBPOK9/rqp/+4f4AoGWR3Uid4ziD/Yr
+X-Received: by 2002:a05:622a:1b09:b0:456:937e:2f6c with SMTP id d75a77b69052e-456937e3a30mr52733291cf.44.1725162111037;
+        Sat, 31 Aug 2024 20:41:51 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725162111; cv=none;
+        d=google.com; s=arc-20160816;
+        b=lWaq3Mm7dHlIatnLLTKxTEG2gMC4vL/r4F6GFXRKCad34+TdpVKhMgSFmfhLHs8hBl
+         n4Nt1lxBP+09giDgWeZtkNY3ITfsKIcJaXaPLvcPR878cGQizlC1WFD/ASORlmO6B0Sb
+         mHMXUjKM1RA2lG9SL/V2GsZgNMiedIFo9KfuYDH1jDTaF/ia5ch90C1JPqkzBqVEMbr0
+         zGWhYwZ7MzdF1byCousEWliE1Hm/g225toEWCp3bcCyclkVKX/O3MFmwqf/NZ04QZFt9
+         D6ch0k58tsJtac0iprOHi8X0cc93/i0oh4w9JNApqGno4R55+vDzEycsXbQmw56HHWYW
+         mAyA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=gt+efGCtxu58r18hklrRr6hrArM15mDA3h05PhE+4pY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=N6rE40MVEPJdNLwBEk3dWC/B/WFlVwu3HyYQgDbiwSN/0tVzZ5i7IfHYY7IhbO1t9u
+         CBFYDjS3hHvniFH+B4qXvyXmdxTM7uUjQ/Ff4ZHkt6T2d4C9rqH0sPvILw09tVXOM5mT
+         cneXkY+egyRJd6QAKbtBo8ByOsQ1wn2VruuY9vsarpGrI4uVOowKtshqhWDwBfRAmO0k
+         UkzxkxchwFKNHdQo+jNbXJmr9fQ5HenSR2j5Tf2j9ew4s9TmxK4t4mZY8LA/bluF4X2a
+         3EzhT2+7re9o3KCDiqBHDQFaNRsiwXTuMa9QymAQdxXhfv3PpgHCu74PepnWF0yYQrdK
+         sfww==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=m3Shv0xi;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SOYjWsqb;
+       spf=pass (google.com: domain of 01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@mailer.finshots.in
+Return-Path: <01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-45683f5c82fsi55792211cf.388.2024.08.31.20.41.50
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 31 Aug 2024 20:41:51 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=m3Shv0xi;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SOYjWsqb;
+       spf=pass (google.com: domain of 01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725162110;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=2ynByBBbE3WMuPICkhrG3ms0GeBdZ23XqmcnEo9T1Jk=;
+	b=m3Shv0xiYH8RpeOXFHw6/DiYPCK6kXsI82DqzYAG8R6qPj2O/lNN8IQRE+uyVeJC
+	czfaS9pEuWSquEKaC91bxDI9R09iUTHdjZD3nALJue3Hlh0hTJLiFEihq5kqom7Dn5f
+	z+vVwp+BBf7g2DZIbLoPuFhbNi1ZKUzRXtHREWb0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725162110;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=2ynByBBbE3WMuPICkhrG3ms0GeBdZ23XqmcnEo9T1Jk=;
+	b=SOYjWsqbyfzMUmeV9Z4gIa9hlQS5cf8Gag0dfzYCSzoTgAK829wKPfOZBIHvNnnf
+	CzLmPTvUnYb8MxoPXIu4V7gl3wc7CqQh2iV2ICWHR77OuSY/Xj5R6nKOVJeAyEtZpkD
+	PzzoGiSMRk0w7oUz6AqCq+lUBD+BB8Y5ZkNEzrP8=
+Content-Type: multipart/alternative;
+ boundary="===============1925559528107530785=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Why_the_US_pays_tips=2C_can_a_city_go_car-free=3F_and?=
+ =?utf-8?q?_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 1 Sep 2024 03:41:50 +0000
+Message-ID: <01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.01-23.251.230.210
+
+--===============1925559528107530785==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Adani Group has shelled out around ₹50,000 crore to snap up 14 bankrupt
+companies through the Insolvency and Bankruptcy Code Resolution. Sounds like a
+plot twist in a financial thriller, right?
+
+That’s why we made a video unravelling the reasons behind these massive
+investments and what they might reveal about Adani’s grand plans for the future.
+Click 👉🏽 here [https://www.youtube.com/watch?v=w8jmpjOBjzc] to check it out.
+
+With that out of the way, let’s skip to the rest of the edition.
+
+Recently, a YouTuber from Bengaluru
+[https://www.indiatoday.in/trending-news/story/bengaluru-man-trolled-calls-tipping-scam-new-york-stop-being-cheap-internet-2585531-2024-08-21] 
+set off a heated debate by calling New York’s tipping system a “scam”.
+
+After paying $50 for a $45 meal, the server didn’t return his $5 change. That
+translates into a 10% tip. And he obviously wasn’t thrilled about it. So,
+naturally, he vented on social media. But to his utter horror, all he got
+instead of support, was a wave of backlash.
+
+Because here’s the thing. That’s just how tipping works in the US. It’s a
+cultural norm. And people basically expect it.
+
+But wait… how did tipping even become such a big deal in the US?
+
+Well, it all started back in England around the 15th century, when people would
+leave a little extra cash to show appreciation for good service. It wasn’t an
+obligation, more like a friendly gesture. The term “tip” comes from an old
+English word meaning to give or hand over something.
+
+Fast forward to the late 19th century, and wealthy Americans brought the tipping
+tradition back home after travelling in Europe.
+
+While companies loved it because they could hire cheap labour and shift the
+payment burden onto customers, many Americans didn’t. They felt it was unfair
+and even undemocratic to expect people to pay extra on top of their bills.
+
+Despite this resistance, tipping caught on, especially in the South after the
+Civil War. Newly freed African Americans often worked service jobs, earning
+little to no wages and relying heavily on tips to make ends meet.
+
+Later, when President Franklin Roosevelt passed the Fair Labor Standards Act
+[https://www.cnbc.com/2023/11/30/how-tipping-came-to-the-us.html] in 1938, it
+set a minimum wage for some industries excluding food services. Even when
+restaurants were added in 1966, they weren’t covered under the minimum wage
+rule. Owners could instead use a “tip credit”, paying workers lower wages, as
+long as tips made up the difference.
+
+That’s how tipping went from a nice gesture to a necessity for survival.
+
+Today, many US workers rely on tips for a big part of their income, and
+automated prompts even nudge you to tip.
+
+It’s a hot topic that has even made its way into the presidential campaigns
+[https://fox59.com/news/national-world/whats-all-the-fuss-about-tips-and-taxes/]
+! Both former President Trump and Vice President Kamala Harris have proposed
+slashing taxes on tips. And that’s a big deal because in 2018 alone, US workers
+raked in over $38 billion
+[https://www.economist.com/finance-and-economics/2024/06/20/is-america-approaching-peak-tip] 
+in tips! That’s a lot of money on the table, literally.
+
+So yeah, tipping in the US isn’t just about being polite. It’s a part of their
+culture. No wonder it came as a culture shock for our Indian YouTuber!
+
+Here's a soundtrack to put you in the mood 🎵
+
+Rajahin Rajjo [https://www.youtube.com/watch?v=i3M94oGzv70] by Shunno
+
+Now, let’s get cracking!
+
+What caught our eye this week 👀
+
+Can Los Angeles go car-free for the 2028 Olympics?
+
+We’ve been talking about the Olympics a lot in our Sunny Side Up editions
+lately. But we’re not done yet.
+
+With the Paris 2024 Olympics now over and the Paralympics set to close soon, the
+next big thing has now caught our eye. We’re talking about the Los Angeles (LA)
+Games in 2028.
+
+Yes, it’s 4 years away, but LA is already stirring up some serious chatter
+because the city is aiming for something bold — a car-free Olympics
+[https://theconversation.com/los-angeles-is-in-a-4-year-sprint-to-deliver-a-car-free-2028-olympics-236925]
+!
+
+Yup, LA wants to host the greenest Olympics ever. You might remember Paris
+[https://finshots.in/archive/paris-seine-river-clean-olympics-games-2024-triathlon-marathon-france-climate-change/] 
+trying to do the same, but LA is throwing its hat into the ring too.
+
+The big question, though, is how?
+
+See, LA isn’t exactly known for its stellar public transportation. Trains and
+buses actually take twice as long as driving
+[https://www.nytimes.com/2024/08/10/us/los-angeles-olympics-traffic-transport.html]
+. Add to that the safety concerns around the public transport system due to the
+city’s rising homeless population and incidents of violence, and you’ve got
+Angelenos (residents of LA) choosing cars over buses and trains any day.
+
+But LA’s got a plan. The city is making serious investments to improve its
+transit system. Think better buses, more rail connections and even a link
+between the airport and the rail network. Plus, it’s borrowing 3,000 buses from
+other localities and carving out special lanes just for them. There’s also talk
+of adding more bike lanes and encouraging remote work during the Games to cut
+down on traffic.
+
+And hey, this isn’t LA’s first rodeo. The city pulled off a smooth Summer
+Olympics back in 1984 by convincing a million people to take buses and pushing
+trucks to drive during off-peak hours. But with 50% more athletes and a lot more
+people coming in 2028, those old tricks might need a revamp.
+
+So, can LA really pull off a car-free Olympics? Looks like we’ll just have to
+wait for 4 years to find out!
+
+Jargon of the day ✏️
+
+This Day in Financial History 📜
+
+27th of August, 1859 ― The world’s first commercially successful oil well is
+discovered in America
+
+On this day, America struck gold, or rather, black gold (petroleum
+[https://time.com/4008544/american-oil-well-history/]), right in Titusville,
+Pennsylvania, forever changing the country’s economic landscape!
+
+Before this breakthrough, whale oil was the go-to for lighting up lamps in
+American homes. But since whales became scarce due to over-hunting, the hunt for
+alternatives began.
+
+Enter Edwin Drake, a determined driller with a vision. Drake poured in a lot of
+money and endless effort into finding a cost-effective way to tap into rock oil,
+a venture that spanned over a year. This even led him to being dubbed “Crazy
+Drake”.
+
+His perseverance finally paid off when he drilled 69 feet into the earth and hit
+oil. This discovery didn’t just fuel lamps; it ignited a revolution,
+kickstarting the Pennsylvania Oil Rush and paving the way for the booming
+American oil industry.
+
+And while the oil industry hit new heights, Drake’s personal fortune didn’t
+quite follow suit. His breakthrough ended the whaling era and ushered in the age
+of petroleum.
+
+Sadly, since he never patented his drilling method, Drake ended up financially
+drained
+[https://moneyweek.com/334095/27-august-1859-the-birth-of-americas-oil-industry]
+.
+
+So yeah, despite his game-changing success, he spent his later years struggling
+with money. But his legacy endured.
+
+Readers Recommend 🗒️
+
+This week our reader Thomas Kuriakose recommends reading Nexus by Yuval Noah
+Harari [https://www.goodreads.com/book/show/204927599-nexus]. It’s like diving
+into the journey or evolution of networks, from ancient times to the age of AI.
+Maybe, also a way to understand how interconnected our world has become.
+
+Thanks for the rec, Thomas!
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winners of our last two weekly quizzes. And the
+winners are…🥁
+
+Muskan rose and Anushi Arora! Congratulations. Keep an eye on your inbox and
+we’ll get in touch with you soon to send over your Finshots merch. And for the
+rest of you, we’ve moved the quiz to our weekly wrapup. So make sure you answer
+all the questions correctly by 12 noon on September 7, 2024 (Saturday) and tune
+in here next week to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20why%20tipping%20is%20popular%20in%20the%20US%2C%20Los%20Angeles'%20big%20plan%20for%20the%20next%20Olympics%20and%20more.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-us-new-york-tip-scam-bengaluru-youtuber-india-adani-insolvency-los-angeles-olympics-2028-car-free-america-oil-rush]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/qe6f6a] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sunny-side-up-us-new-york-tip-scam-bengaluru-youtuber-india-adani-insolvency-los-angeles-olympics-2028-car-free-america-oil-rush&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20why%20tipping%20is%20popular%20in%20the%20US%2C%20Los%20Angeles'%20big%20plan%20for%20the%20next%20Olympics%20and%20more.]
+.
+--===============1925559528107530785==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/LfnFX6LVubGqvEGq-gjN3=
+wydEms=3D389"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Why the US pays tips, can a city go car-free? and mo=
+re=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/TIPPING-CUL=
+TURE.jpg" alt=3D"=F0=9F=8D=B3 Why the US pays tips, can a city go car-free?=
+ and more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Adani Group has shelled out around =E2=82=B950=
+,000 crore to snap up 14 bankrupt companies through the Insolvency and Bank=
+ruptcy Code Resolution. Sounds like a plot twist in a financial thriller, r=
+ight?</p><p>That=E2=80=99s why we made a video unravelling the reasons behi=
+nd these massive investments and what they might reveal about Adani=E2=80=
+=99s grand plans for the future. Click =F0=9F=91=89=F0=9F=8F=BD <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fw=
+atch%3Fv=3Dw8jmpjOBjzc/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06=
+657-000000/3Tx9lD_eXAcNGEyAPsMSQswBaBs=3D389" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">here</a> to=
+ check it out.</p><p>With that out of the way, let=E2=80=99s skip to the re=
+st of the edition.</p><p>Recently, a <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.indiatoday.in%2Ftrending-news%2Fstory%2Fbe=
+ngaluru-man-trolled-calls-tipping-scam-new-york-stop-being-cheap-internet-2=
+585531-2024-08-21/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-0=
+00000/y25b3DsOcicwSwmRFfo8SVaLVHc=3D389" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">YouTuber from Be=
+ngaluru</a> set off a heated debate by calling New York=E2=80=99s tipping s=
+ystem a =E2=80=9Cscam=E2=80=9D.</p><p>After paying $50 for a $45 meal, the =
+server didn=E2=80=99t return his $5 change. That translates into a 10% tip.=
+ And he obviously wasn=E2=80=99t thrilled about it. So, naturally, he vente=
+d on social media. But to his utter horror, all he got instead of support, =
+was a wave of backlash.</p><p>Because here=E2=80=99s the thing. That=E2=80=
+=99s just how tipping works in the US. It=E2=80=99s a cultural norm. And pe=
+ople basically expect it.</p><p>But wait=E2=80=A6 how did tipping even beco=
+me such a big deal in the US?</p><p>Well, it all started back in England ar=
+ound the 15th century, when people would leave a little extra cash to show =
+appreciation for good service. It wasn=E2=80=99t an obligation, more like a=
+ friendly gesture. The term =E2=80=9Ctip=E2=80=9D comes from an old English=
+ word meaning to give or hand over something.</p><p>Fast forward to the lat=
+e 19th century, and wealthy Americans brought the tipping tradition back ho=
+me after travelling in Europe.</p><p>While companies loved it because they =
+could hire cheap labour and shift the payment burden onto customers, many A=
+mericans didn=E2=80=99t. They felt it was unfair and even undemocratic to e=
+xpect people to pay extra on top of their bills.</p><p>Despite this resista=
+nce, tipping caught on, especially in the South after the Civil War. Newly =
+freed African Americans often worked service jobs, earning little to no wag=
+es and relying heavily on tips to make ends meet.</p><p>Later, when Preside=
+nt Franklin Roosevelt passed the <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.cnbc.com%2F2023%2F11%2F30%2Fhow-tipping-came-t=
+o-the-us.html/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-00000=
+0/3eE85X-6SzXyUu25l98aVgNcZxk=3D389" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">Fair Labor Standards=
+ Act</a> in 1938, it set a minimum wage for some industries excluding food =
+services. Even when restaurants were added in 1966, they weren=E2=80=99t co=
+vered under the minimum wage rule. Owners could instead use a =E2=80=9Ctip =
+credit=E2=80=9D, paying workers lower wages, as long as tips made up the di=
+fference.</p><p>That=E2=80=99s how tipping went from a nice gesture to a ne=
+cessity for survival.</p><p>Today, many US workers rely on tips for a big p=
+art of their income, and automated prompts even nudge you to tip.</p><p>It=
+=E2=80=99s a hot topic that has even made its way into the <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffox59.com%2Fnews%2Fnatio=
+nal-world%2Fwhats-all-the-fuss-about-tips-and-taxes%2F/1/01000191abacbe0e-6=
+25cf78a-f841-475a-98f4-3096e6b06657-000000/bGABdbkOfPjTuCGhJqrgdndbMGQ=3D38=
+9" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">presidential campaigns</a>! Both former President Trum=
+p and Vice President Kamala Harris have proposed slashing taxes on tips. An=
+d that=E2=80=99s a big deal because in 2018 alone, US workers raked in over=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.eco=
+nomist.com%2Ffinance-and-economics%2F2024%2F06%2F20%2Fis-america-approachin=
+g-peak-tip/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/i=
+gJxix63nlRhe0j9Mpz2X-3NSMs=3D389" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">$38 billion</a> in tips=
+! That=E2=80=99s a lot of money on the table, literally.</p><p>So yeah, tip=
+ping in the US isn=E2=80=99t just about being polite. It=E2=80=99s a part o=
+f their culture. No wonder it came as a culture shock for our Indian YouTub=
+er!</p><p><strong>Here's a soundtrack to put you in the mood =F0=9F=8E=B5</=
+strong></p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.youtube.com%2Fwatch%3Fv=3Di3M94oGzv70/1/01000191abacbe0e-625cf78a=
+-f841-475a-98f4-3096e6b06657-000000/s2v_XKPS4B8nNGTrvonLsKpOjnw=3D389" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">Rajahin Rajjo</a> by Shunno</p><p>Now, let=E2=80=99s get crac=
+king!</p><p><strong>What caught our eye this week =F0=9F=91=80</strong></p>=
+<p><em>Can Los Angeles go car-free for the 2028 Olympics?</em></p><p>We=E2=
+=80=99ve been talking about the Olympics a lot in our Sunny Side Up edition=
+s lately. But we=E2=80=99re not done yet.</p><p>With the Paris 2024 Olympic=
+s now over and the Paralympics set to close soon, the next big thing has no=
+w caught our eye. We=E2=80=99re talking about the Los Angeles (LA) Games in=
+ 2028.</p><p>Yes, it=E2=80=99s 4 years away, but LA is already stirring up =
+some serious chatter because the city is aiming for something bold =E2=80=
+=94 a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fth=
+econversation.com%2Flos-angeles-is-in-a-4-year-sprint-to-deliver-a-car-free=
+-2028-olympics-236925/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b066=
+57-000000/p0THAE_iTR0JVtioe2Pp-kQ2ut0=3D389" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">car-free Oly=
+mpics</a>!</p><p>Yup, LA wants to host the greenest Olympics ever. You migh=
+t remember <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ffinshots.in%2Farchive%2Fparis-seine-river-clean-olympics-games-2024-tria=
+thlon-marathon-france-climate-change%2F/1/01000191abacbe0e-625cf78a-f841-47=
+5a-98f4-3096e6b06657-000000/V246OQyb74bQF73HuqdohIGYVnE=3D389" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">Paris</a> trying to do the same, but LA is throwing its hat into the =
+ring too.</p><p>The big question, though, is how?</p><p>See, LA isn=E2=80=
+=99t exactly known for its stellar public transportation. Trains and buses =
+actually take <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.nytimes.com%2F2024%2F08%2F10%2Fus%2Flos-angeles-olympics-traffic-=
+transport.html/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-0000=
+00/CBXhK5qaJxs4RR2tAwyxDVy12qw=3D389" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">twice as long as dr=
+iving</a>. Add to that the safety concerns around the public transport syst=
+em due to the city=E2=80=99s rising homeless population and incidents of vi=
+olence, and you=E2=80=99ve got Angelenos (residents of LA) choosing cars ov=
+er buses and trains any day.</p><p>But LA=E2=80=99s got a plan. The city is=
+ making serious investments to improve its transit system. Think better bus=
+es, more rail connections and even a link between the airport and the rail =
+network. Plus, it=E2=80=99s borrowing 3,000 buses from other localities and=
+ carving out special lanes just for them. There=E2=80=99s also talk of addi=
+ng more bike lanes and encouraging remote work during the Games to cut down=
+ on traffic.</p><p>And hey, this isn=E2=80=99t LA=E2=80=99s first rodeo. Th=
+e city pulled off a smooth Summer Olympics back in 1984 by convincing a mil=
+lion people to take buses and pushing trucks to drive during off-peak hours=
+. But with 50% more athletes and a lot more people coming in 2028, those ol=
+d tricks might need a revamp.</p><p>So, can LA really pull off a car-free O=
+lympics? Looks like we=E2=80=99ll just have to wait for 4 years to find out=
+!</p><p><strong>Jargon of the day =E2=9C=8F=EF=B8=8F</strong></p><!--kg-car=
+d-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https:=
+//cdn.finshots.app/images/2024/08/term-sheet.png" class=3D"kg-image" style=
+=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" height=
+=3D"auto"></figure><!--kg-card-end: image--><p><strong>This Day in Financia=
+l History =F0=9F=93=9C</strong></p><p><em>27th of August, 1859 =E2=80=95 Th=
+e world=E2=80=99s first commercially successful oil well is discovered in A=
+merica</em></p><p>On this day, America struck gold, or rather, black gold (=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftime.com=
+%2F4008544%2Famerican-oil-well-history%2F/1/01000191abacbe0e-625cf78a-f841-=
+475a-98f4-3096e6b06657-000000/wwY115ghFSS24_sZDNTlEJJNBcA=3D389" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">petroleum</a>), right in Titusville, Pennsylvania, forever changing=
+ the country=E2=80=99s economic landscape!</p><p>Before this breakthrough, =
+whale oil was the go-to for lighting up lamps in American homes. But since =
+whales became scarce due to over-hunting, the hunt for alternatives began.<=
+/p><p>Enter Edwin Drake, a determined driller with a vision. Drake poured i=
+n a lot of money and endless effort into finding a cost-effective way to ta=
+p into rock oil, a venture that spanned over a year. This even led him to b=
+eing dubbed =E2=80=9CCrazy Drake=E2=80=9D.</p><p>His perseverance finally p=
+aid off when he drilled 69 feet into the earth and hit oil. This discovery =
+didn=E2=80=99t just fuel lamps; it ignited a revolution, kickstarting the P=
+ennsylvania Oil Rush and paving the way for the booming American oil indust=
+ry.</p><p>And while the oil industry hit new heights, Drake=E2=80=99s perso=
+nal fortune didn=E2=80=99t quite follow suit. His breakthrough ended the wh=
+aling era and ushered in the age of petroleum.</p><p>Sadly, since he never =
+patented his drilling method, Drake ended up <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fmoneyweek.com%2F334095%2F27-august-185=
+9-the-birth-of-americas-oil-industry/1/01000191abacbe0e-625cf78a-f841-475a-=
+98f4-3096e6b06657-000000/i82LeFPYkUi0t-gEXDPKpVFuG6k=3D389" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">financially drained</a>.</p><p>So yeah, despite his game-changing succes=
+s, he spent his later years struggling with money. But his legacy endured.<=
+/p><p><strong>Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>This w=
+eek our reader Thomas Kuriakose recommends reading <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%=
+2F204927599-nexus/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-0=
+00000/9w0DZVxuCTzeP8lAggPLMw2KxMY=3D389" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Nexus by Yuval N=
+oah Harari</a>. It=E2=80=99s like diving into the journey or evolution of n=
+etworks, from ancient times to the age of AI. Maybe, also a way to understa=
+nd how interconnected our world has become.</p><p>Thanks for the rec, Thoma=
+s!</p><p><strong>Finshots Weekly Quiz =F0=9F=A7=A9</strong></p><p>It=E2=80=
+=99s time to announce the winners of our last two weekly quizzes. And the w=
+inners are=E2=80=A6=F0=9F=A5=81</p><p><strong>Muskan rose and Anushi Arora!=
+</strong> Congratulations. Keep an eye on your inbox and we=E2=80=99ll get =
+in touch with you soon to send over your Finshots merch. And for the rest o=
+f you, we=E2=80=99ve moved the quiz to our weekly wrapup. So make sure you =
+answer all the questions correctly by 12 noon on September 7, 2024 (Saturda=
+y) and tune in here next week to check if you got lucky.</p><p>Anyway, that=
+=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!</p><p>U=
+ntil then, don=E2=80=99t forget to tell us what you thought of today=E2=80=
+=99s newsletter. And send us your book, music, business movies, documentari=
+es or podcast recommendations. We=E2=80=99ll feature them in the newsletter=
+! Just hit reply to this email (or if you=E2=80=99re reading this on the we=
+b, drop us a message: <a href=3D"mailto:morning@finshots.in" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em>Don'=
+t forget to share this edition on <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520=
+Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520why%2520tip=
+ping%2520is%2520popular%2520in%2520the%2520US%252C%2520Los%2520Angeles'%252=
+0big%2520plan%2520for%2520the%2520next%2520Olympics%2520and%2520more.%2520h=
+ttps%253A%252F%252Ffinshots.in%252Farchive%252Fsunny-side-up-us-new-york-ti=
+p-scam-bengaluru-youtuber-india-adani-insolvency-los-angeles-olympics-2028-=
+car-free-america-oil-rush/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6=
+b06657-000000/RSFMnME66pk9sRv5R_tvsCXSSPs=3D389" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp=
+</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F=
+qe6f6a/1/01000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/iaPVg=
+Lw-sH6uGaVtiLHAKp0Y--8=3D389" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Finte=
+nt%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-us-new=
+-york-tip-scam-bengaluru-youtuber-india-adani-insolvency-los-angeles-olympi=
+cs-2028-car-free-america-oil-rush%26via=3Dfinshots%26text=3DA%2520Sunny%252=
+0Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520why%2520ti=
+pping%2520is%2520popular%2520in%2520the%2520US%252C%2520Los%2520Angeles'%25=
+20big%2520plan%2520for%2520the%2520next%2520Olympics%2520and%2520more./1/01=
+000191abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/ZBJ3j6iXQMyp8O4g=
+HdGkkN74ewM=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">X</a>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191abacbe0e-625cf78a-f841-475a-98=
+f4-3096e6b06657-000000/MAiHfqo5ZjRVF7RZxyqwGxi_pc4=3D389" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191abacbe0e-625cf78a-f841-475=
+a-98f4-3096e6b06657-000000/CZ4aa2JAxuFCHOVq9TxQ6ig9HQI=3D389" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191ab=
+acbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/WRFp93I3vZpeM8J9vgW9hD5O=
+9V0=3D389" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ff0d7789a-9230-4241-acd6-ce77c79e2c03%2F/1/010001=
+91abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/fLlY6laWmSjd0xML56SI=
+EUNa3OU=3D389" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91abacbe0e-625cf78a-f841-475a-98f4-3096e6b06657-000000/H6j8qXueErmjpOHVujIi=
+0L2TdIo=3D389" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1925559528107530785==--

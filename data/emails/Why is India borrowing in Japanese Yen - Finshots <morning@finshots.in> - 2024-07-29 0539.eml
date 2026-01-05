@@ -1,0 +1,636 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f8cb:0:b0:35f:cf9:1617 with SMTP id f11csp1095288wrq;
+        Sun, 28 Jul 2024 20:39:46 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFmyxmYbJnnSHudEnUB5moPzCFwe0xv6KgTCgHYS+x6X9mYv+KXM6f9fY27jU54shmsvlSt
+X-Received: by 2002:a05:6214:1d06:b0:6b5:9576:a679 with SMTP id 6a1803df08f44-6bb559f9411mr104962906d6.12.1722224386431;
+        Sun, 28 Jul 2024 20:39:46 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1722224386; cv=none;
+        d=google.com; s=arc-20160816;
+        b=WdRndnzpCSfAgyBMy5Nuhcw0niNCy/9xu0gbhE3TGHfjFZPdlGCZ5Y9cPgdXofqPDL
+         vaqdKz31U25H++CbvH5KKbce9b1cvB8kl3LcJt2QMxehXJ3l/SqLLZ2uAYD1N7TXASwI
+         bKJpFsd+mOMBPIwaAkTXbzBnSaIC9042Vg+ZogFTEXkL8pUUMAG9lXX4W5lhHM6HnOJH
+         dNPiaSNQ0tR/pGbJkt1CbWebGv6wGowHCzr33H10gjmrs3Ix6IDY9x2WYglx9HulDbEV
+         4d/jhM/+I3gZUsmMhWrRbCGUvJVJstAovHMyDrdn1ari1jiLF6oi0v9faTxpVBkA70Ha
+         UUmg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=eIuw29IiN0AogFI9rOWaQDcWZAWVzjGfcXJlEKkraxA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=joU4PRgW6rj8yzy0GSBnU4yhpId2EgJxpb+mlmTDk6aR6wlnKeMTLoIW6cjWAQy5xf
+         cztSxb1yULJhM/ruIcdF5fwFH30XRgVQA2tB31AY9LY7vmK+FDcnAv8zhsq3j23AQ3IO
+         ekRouvn2bleW53rGP2aAblhAknobvkptQDjhTBODZ3T40UV5QJ3a92d5FZXc/WlMmBwb
+         aF8FrlIpf5G+9X1TUgbZB4vchYYY3yGRAoF0YIB7/hVH5gFY8VKJUrJdZKWpLH6mYMHT
+         QQdrawb7j7V4ksWt+CDcQj/kkBIMwLRPUPVgqY2ac0Qcbe47+HNVUZm5J1P9zAgpzpgn
+         ZDMQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=fezDDXnG;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=i4t2zoYs;
+       spf=pass (google.com: domain of 01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@mailer.finshots.in
+Return-Path: <01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6bb3faa88a6si91282856d6.322.2024.07.28.20.39.46
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 28 Jul 2024 20:39:46 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=fezDDXnG;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=i4t2zoYs;
+       spf=pass (google.com: domain of 01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1722224386;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=XHt197Numo/rgToX4oc3rzBoun5myBImP7HynN79UDc=;
+	b=fezDDXnGR5wXHshU7BaSvxUFOhb/CXB8mf6+L/rqidUSM4CdUa4l26Q7sJRI5dYG
+	6yhC/h0j3XUNsiih6JZtAmazElfKWhIEbdFlCzOsLpAhe1tykJESFjVBrRFqqtqISbb
+	5h7z7V7mPJZrIrV8JJritKYHA22N3zccT/roK3Ec=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1722224386;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=XHt197Numo/rgToX4oc3rzBoun5myBImP7HynN79UDc=;
+	b=i4t2zoYs+KBC04tT7c5N9bnzvBcch15MdiXxjjJBZq5+2L2LU/Dnm2ubOgb9m8FI
+	fARiQMrI/mOYCEo0Jq+hITqKW0wOQDRavQyTfwPNhV9/ipqM4P0XSS/v0HVntv+rhlA
+	XiwZMDBenK097Y5GQdMswx95U554qtIzAwe1G518=
+Content-Type: multipart/alternative;
+ boundary="===============5376129229542981474=="
+MIME-Version: 1.0
+Subject: Why is India borrowing in Japanese Yen
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 29 Jul 2024 03:39:45 +0000
+Message-ID: <01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.29-23.251.230.209
+
+--===============5376129229542981474==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots we see why India is obsessed with Yen-denominated loans
+these days
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Last month, the Reserve Bank of India made a quick mention of India’s external
+debt. This debt includes all the money borrowed by Indian businesses and the
+government in foreign currencies from outside the country, including foreign
+banks, governments, or international financial institutions.
+
+The figure stood at $663.8 billion
+[https://economictimes.indiatimes.com/news/economy/finance/indias-external-debt-stands-663-8-billion-at-end-march-2024-rise-of-39-7-billion-from-year-before/articleshow/111261158.cms]
+– a gargantuan figure, no doubt. But nothing too worrying. And as one may
+expect, more than half of this debt was denominated in US dollars. 
+
+If you were not expecting this, let us first explain why US dollars remain a hot
+commodity in India. 
+
+The US dollar is the most commonly used currency in international trade and
+finance. This global trust in the dollar lends stability and predictability to
+transactions. For Indian businesses and the government, borrowing in US dollars
+allows them to engage more easily in global trade, as many international
+contracts are priced in dollars. Additionally, loans in US dollars often come
+with lower interest rates compared to those in local currency, making them more
+attractive for financing large projects.
+
+So this is why the dominance of the greenback in India’s external debt isn’t out
+of the ordinary. 
+
+Sidenote: A “greenback” is a colloquial term for U.S. paper dollars
+[https://www.investopedia.com/terms/g/greenback.asp#:~:text=What%20Is%20a%20Greenback%3F,help%20finance%20the%20civil%20war.]
+, originating from the mid-1860s due to their green ink print. 
+
+But then, here is something really interesting. 
+
+As reported by Livemint
+[https://www.livemint.com/industry/indian-borrowers-take-fancy-to-japanese-debt-yen-rec-pfc-hudco-tamil-nadu-govt-loan-dedollarisation-11721901379818.html]
+, in December 2023, the Union government secured a hefty $250 million from the
+ADB (Asian Development Bank) for the Delhi-Meerut Regional Rapid Transit System
+project. Similarly, the Tamil Nadu government scored big in April 2024 with a
+$300 million loan from the World Bank to upgrade its urban water and sanitation
+services. 
+
+Major companies like JSW Steel, REC (Rural Electrification Corporation), PFC
+(Power Finance Corporation), and HUDCO (Housing and Urban Development
+Corporation) collectively snagged upwards of ₹11,000 crore in debt over the past
+year.
+
+But all these projects had one common theme. The debt was denominated in
+Japanese Yen instead of US dollars. This means that the money is borrowed,
+valued and repaid in Yen. 
+
+And to understand this shift, it’s essential to take a look at Japan’s economic
+history. 
+
+In the 1980s [https://www.bloomberg.com/quicktake/abenomics], Japan’s economy
+was booming. Record low-interest rates got real estate and stock market
+valuations soaring. People took on large amounts of debt to buy property that
+they expected would appreciate in value. Unfortunately, too much optimism can be
+a bad thing sometimes.
+
+Because come 1990, the Japanese government began to realise that this was
+unsustainable. The bubble had to pop. So they raised interest rates, and boom,
+there was pandemonium everywhere. The stock markets crashed and a debt crisis
+took shape as borrowers failed to meet their payment obligations (because of the
+high interest rates). Banks grappled with unpaid loans. Consumer spending
+plummeted. Wages stagnated. People emigrated. And as spending decreased, prices
+of goods and services dropped down to unviable levels. The whole thing was a
+gloomy mess. And then it got worse, because of an earthquake and Tsunami in
+2011.
+
+Then in 2012, Japan’s Prime Minister Shinzō Abe was re-elected. 
+
+He immediately launched a series of reforms that were dubbed ‘Abenomics’.
+[https://www.investopedia.com/terms/a/abenomics.asp]
+
+At the time, one of the principal objectives of the government was to work with
+the country’s central bank to ensure the free flow of credit. And in a bid to
+make money more accessible, the Bank of Japan cut interest rates to zero.
+Technically this happened much before Abe came into power. The only
+difference — During Abe’s tenure, the Bank of Japan took it a step further. On
+top of it, they also initiated a program to print new money. Most people call it
+quantitative easing. We call it what it is — Printing money.
+
+In simple words, he asked Japan’s central bank to print money — between 60–70
+trillion Yen. With more money in circulation, the Yen lost its value. 
+
+Also, due to Japan's ageing population and low birth rates, people saved more
+and spent less. This meant banks had plenty of money to lend at low costs. While
+these low borrowing costs were meant to boost spending, they also made
+Yen-denominated investments less appealing compared to higher-yield options
+abroad. Investors seeking better returns moved their money out of Japan,
+decreasing demand for the Yen and causing it to weaken against other currencies. 
+
+This may seem bad for the currency, but at the same time, these measures were
+meant to boost the Japanese economy. 
+
+And while the growth boost never came, the Yen kept losing its value. 
+
+Between 2021 and 2024  the Yen lost at least one-third of its value against the
+US dollar. By mid-2024, the Yen had hit a 34-year low against the dollar,
+reflecting a significant shift in its value.
+
+With this, we can wrap up our quick detour and get back to the main
+story–India’s external debt situation. 
+
+When it comes to raising funds, both governments and corporations meticulously
+evaluate the total cost of borrowing. If they can borrow at low interest rates
+and the foreign currency keeps losing its value, that’s an approachable
+currency. And Yen is very very approachable right now. 
+
+For starters, the Yen has taken a nosedive against the Indian rupee in recent
+months. For context, the rupee has shot up by a whopping 18% compared to the Yen
+[https://www.livemint.com/industry/indian-borrowers-take-fancy-to-japanese-debt-yen-rec-pfc-hudco-tamil-nadu-govt-loan-dedollarisation-11721901379818.html] 
+since the beginning of 2023. 
+
+So imagine this: An Indian company secures a 1 billion Yen loan at the start of
+2023, costing them Rs 67 crores per the Rupee-Yen exchange rate prevailing at
+that time. But now, with the rupee gaining ground against the Yen and the Yen
+trading at just Rs 0.55, the company can repay the same loan for only Rs 55
+crores, saving them Rs 12 crores. 
+
+Second, the interest rates are very very low–often less than 1%. In contrast, a
+USD loan with an assumed interest rate of 5% would result in much higher annual
+interest payments. So naturally Japanese loans are more attractive. 
+
+Put all this together and you can see why everybody’s borrowing in Yen. 
+
+So why doesn’t the whole country borrow money in Yen and benefit from the low
+interest rates? 
+
+Well, there’s a teeny tiny problem with this scheme that we haven’t discussed
+yet. While the interest rate on Yen denominated loans may look attractive, you
+have to consider unfavourable currency fluctuations before you start borrowing
+money from Japanese banks. 
+
+Let us give you an example. In the early 1980s banks in Australia had a similar
+brain wave. Loans in Australia were expensive and businesses were reluctant to
+borrow at such exorbitant rates. So to make borrowing more accessible, local
+banks started offering loans denominated in Swiss francs to small businesses and
+farmers. This arrangement initially seemed attractive due to the significantly
+lower interest rates compared to those available in Australia at the time.
+
+Swiss loans were cheaper.
+
+However, the key risk with these loans was that they were in a foreign currency
+(Swiss francs) while the borrowers' incomes were in Australian dollars. When the
+exchange rate between the Australian dollar and the Swiss franc shifted
+unfavoruably, the value of the Swiss franc increased relative to the Australian
+dollar. This change meant that the amount of Australian dollars needed to repay
+the same amount of Swiss francs increased dramatically, leading to substantially
+higher repayment costs for the borrowers.
+
+So now despite the interest rate being low, farmers still had to cough up
+increasing amounts of Australian dollars to keep repaying the loan. Many
+borrowers found themselves financially "underwater" because the amount they owed
+in Swiss francs was now far greater in terms of their home currency than when
+they had taken out the loans. The situation was exacerbated by allegations that
+the banks had not fully informed the borrowers about the potential risks of
+currency fluctuations, which could—and did—lead to severe financial distress for
+those who had taken the loans.
+
+This became known as the Swiss loans affair.
+
+So as you can see, this scheme can be incredibly attractive so long as the
+Indian currency keeps appreciating against the Yen. In the event that we see the
+Yen appreciate against the Indian rupee, you can bet that both the government
+and Indian businesses will begin reevaluating these loans very quickly. 
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20both%20the%20Indian%20government%20and%20private%20enterprises%20are%20now%20increasingly%20borrowing%20in%20Japanese%20Yen%20https%3A%2F%2Fditto.sh%2F9si46y]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/qmixk0] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/r22nj4&via=finshots&text=An%20explainer%20on%20why%20both%20the%20Indian%20government%20and%20private%20enterprises%20are%20now%20increasingly%20borrowing%20in%20Japanese%20Yen]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============5376129229542981474==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/haa3RqXWPSPAGuYZeeoLz=
+WCtDz4=3D384"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why is India borrowing in Japanese Yen</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/YEN.jpg" al=
+t=3D"Why is India borrowing in Japanese Yen | Finshots Daily Newsletter" st=
+yle=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots we see why India is obsessed with Yen-d=
+enominated loans these days</em></p><!--kg-card-begin: hr--><hr style=3D"bo=
+rder:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0;=
+ position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%">=
+<!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-we=
+ight:700; margin:0.5em 0 0.2em">The Story</h3><p>Last month, the Reserve Ba=
+nk of India made a quick mention of India=E2=80=99s external debt. This deb=
+t includes all the money borrowed by Indian businesses and the government i=
+n foreign currencies from outside the country, including foreign banks, gov=
+ernments, or international financial institutions.</p><p>The figure stood a=
+t <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconom=
+ictimes.indiatimes.com%2Fnews%2Feconomy%2Ffinance%2Findias-external-debt-st=
+ands-663-8-billion-at-end-march-2024-rise-of-39-7-billion-from-year-before%=
+2Farticleshow%2F111261158.cms/1/01000190fc929f2d-1d7961c6-3abd-471a-afe5-59=
+b422acc4d6-000000/YQ4P2LnZZhD8AfI6n-Tsp57TujE=3D384" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">$663=
+.8 billion</a>=E2=80=93 a gargantuan figure, no doubt. But nothing too worr=
+ying. And as one may expect, more than half of this debt was denominated in=
+ US dollars. </p><p>If you were not expecting this, let us first explain wh=
+y US dollars remain a hot commodity in India. </p><p>The US dollar is the m=
+ost commonly used currency in international trade and finance. This global =
+trust in the dollar lends stability and predictability to transactions. For=
+ Indian businesses and the government, borrowing in US dollars allows them =
+to engage more easily in global trade, as many international contracts are =
+priced in dollars. Additionally, loans in US dollars often come with lower =
+interest rates compared to those in local currency, making them more attrac=
+tive for financing large projects.</p><p>So this is why the dominance of th=
+e greenback in India=E2=80=99s external debt isn=E2=80=99t out of the ordin=
+ary. </p><p><em><strong>Sidenote: </strong>A =E2=80=9Cgreenback=E2=80=9D is=
+ a </em><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.investopedia.com%2Fterms%2Fg%2Fgreenback.asp%23:~:text=3DWhat%2520Is%25=
+20a%2520Greenback%253F,help%2520finance%2520the%2520civil%2520war./1/010001=
+90fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/lRN-wyI-WFqbyxhUheLC=
+4rDYy_w=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"><em>colloquial term for U.S. paper dollars=
+</em></a><em>, originating from the mid-1860s due to their green ink print.=
+ </em><br><br>But then, here is something really interesting. </p><p>As <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemin=
+t.com%2Findustry%2Findian-borrowers-take-fancy-to-japanese-debt-yen-rec-pfc=
+-hudco-tamil-nadu-govt-loan-dedollarisation-11721901379818.html/1/01000190f=
+c929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/Rzqb4CNa4MTJUFJJ3-n_DWR=
+-l_A=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">reported by Livemint</a>, in December 2023, t=
+he Union government secured a hefty $250 million from the ADB (Asian Develo=
+pment Bank) for the Delhi-Meerut Regional Rapid Transit System project. Sim=
+ilarly, the Tamil Nadu government scored big in April 2024 with a $300 mill=
+ion loan from the World Bank to upgrade its urban water and sanitation serv=
+ices. </p><p>Major companies like JSW Steel, REC (Rural Electrification Cor=
+poration), PFC (Power Finance Corporation), and HUDCO (Housing and Urban De=
+velopment Corporation) collectively snagged upwards of =E2=82=B911,000 cror=
+e in debt over the past year.</p><p>But all these projects had one common t=
+heme. The debt was denominated in Japanese Yen instead of US dollars. This =
+means that the money is borrowed, valued and repaid in Yen. <br><br>And to =
+understand this shift, it=E2=80=99s essential to take a look at Japan=E2=80=
+=99s economic history. </p><p>In the <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fquicktake%2Fabenomics/1/01=
+000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/bGb_cxTw-I9Nz0ZH=
+TKOLL252nQ0=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">1980s</a>, Japan=E2=80=99s economy was=
+ booming. Record low-interest rates got real estate and stock market valuat=
+ions soaring. People took on large amounts of debt to buy property that the=
+y expected would appreciate in value. Unfortunately, too much optimism can =
+be a bad thing sometimes.</p><p>Because come 1990, the Japanese government =
+began to realise that this was unsustainable. The bubble had to pop. So the=
+y raised interest rates, and boom, there was pandemonium everywhere. The st=
+ock markets crashed and a debt crisis took shape as borrowers failed to mee=
+t their payment obligations (because of the high interest rates). Banks gra=
+ppled with unpaid loans. Consumer spending plummeted. Wages stagnated. Peop=
+le emigrated. And as spending decreased, prices of goods and services dropp=
+ed down to unviable levels. The whole thing was a gloomy mess. And then it =
+got worse, because of an earthquake and Tsunami in 2011.</p><p>Then in 2012=
+, Japan=E2=80=99s Prime Minister Shinz=C5=8D Abe was re-elected. </p><p>He =
+immediately launched a series of reforms that were dubbed =E2=80=98<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.investopedi=
+a.com%2Fterms%2Fa%2Fabenomics.asp/1/01000190fc929f2d-1d7961c6-3abd-471a-afe=
+5-59b422acc4d6-000000/5g5OeAClraWhuazb-pO38JoC8ME=3D384" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Abenomics=E2=80=99.</a><br><br>At the time, one of the principal objectives=
+ of the government was to work with the country=E2=80=99s central bank to e=
+nsure the free flow of credit. And in a bid to make money more accessible, =
+the Bank of Japan cut interest rates to zero. Technically this happened muc=
+h before Abe came into power. The only difference=E2=80=8A=E2=80=94=E2=80=
+=8ADuring Abe=E2=80=99s tenure, the Bank of Japan took it a step further. O=
+n top of it, they also initiated a program to print new money. Most people =
+call it quantitative easing. We call it what it is=E2=80=8A=E2=80=94=E2=80=
+=8APrinting money.</p><p>In simple words, he asked Japan=E2=80=99s central =
+bank to print money=E2=80=8A=E2=80=94=E2=80=8Abetween 60=E2=80=9370 trillio=
+n Yen. With more money in circulation, the Yen lost its value. </p><p>Also,=
+ due to Japan's ageing population and low birth rates, people saved more an=
+d spent less. This meant banks had plenty of money to lend at low costs. Wh=
+ile these low borrowing costs were meant to boost spending, they also made =
+Yen-denominated investments less appealing compared to higher-yield options=
+ abroad. Investors seeking better returns moved their money out of Japan, d=
+ecreasing demand for the Yen and causing it to weaken against other currenc=
+ies. </p><p>This may seem bad for the currency, but at the same time, these=
+ measures were meant to boost the Japanese economy. </p><p>And while the gr=
+owth boost never came, the Yen kept losing its value. </p><p>Between 2021 a=
+nd 2024 =C2=A0the Yen lost at least one-third of its value against the US d=
+ollar. By mid-2024, the Yen had hit a 34-year low against the dollar, refle=
+cting a significant shift in its value.</p><p>With this, we can wrap up our=
+ quick detour and get back to the main story=E2=80=93India=E2=80=99s extern=
+al debt situation. </p><p>When it comes to raising funds, both governments =
+and corporations meticulously evaluate the total cost of borrowing. If they=
+ can borrow at low interest rates and the foreign currency keeps losing its=
+ value, that=E2=80=99s an approachable currency. And Yen is very very appro=
+achable right now. </p><p>For starters, the Yen has taken a nosedive agains=
+t the Indian rupee in recent months. For context, the rupee has shot up by =
+a whopping <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.livemint.com%2Findustry%2Findian-borrowers-take-fancy-to-japanese-de=
+bt-yen-rec-pfc-hudco-tamil-nadu-govt-loan-dedollarisation-11721901379818.ht=
+ml/2/01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/Q_MJ7eJ4O=
+GtfPTu4pemN-999w2E=3D384" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">18% compared to the Yen</a> sin=
+ce the beginning of 2023. <br><br>So imagine this: An Indian company secure=
+s a 1 billion Yen loan at the start of 2023, costing them Rs 67 crores per =
+the Rupee-Yen exchange rate prevailing at that time. But now, with the rupe=
+e gaining ground against the Yen and the Yen trading at just Rs 0.55, the c=
+ompany can repay the same loan for only Rs 55 crores, saving them Rs 12 cro=
+res. </p><p>Second, the interest rates are very very low=E2=80=93often less=
+ than 1%. In contrast, a USD loan with an assumed interest rate of 5% would=
+ result in much higher annual interest payments. So naturally Japanese loan=
+s are more attractive. </p><p>Put all this together and you can see why eve=
+rybody=E2=80=99s borrowing in Yen. </p><p>So why doesn=E2=80=99t the whole =
+country borrow money in Yen and benefit from the low interest rates? </p><p=
+>Well, there=E2=80=99s a teeny tiny problem with this scheme that we haven=
+=E2=80=99t discussed yet. While the interest rate on Yen denominated loans =
+may look attractive, you have to consider unfavourable currency fluctuation=
+s before you start borrowing money from Japanese banks. </p><p>Let us give =
+you an example. In the early 1980s banks in Australia had a similar brain w=
+ave. Loans in Australia were expensive and businesses were reluctant to bor=
+row at such exorbitant rates. So to make borrowing more accessible, local b=
+anks started offering loans denominated in Swiss francs to small businesses=
+ and farmers. This arrangement initially seemed attractive due to the signi=
+ficantly lower interest rates compared to those available in Australia at t=
+he time.</p><p>Swiss loans were cheaper.</p><p>However, the key risk with t=
+hese loans was that they were in a foreign currency (Swiss francs) while th=
+e borrowers' incomes were in Australian dollars. When the exchange rate bet=
+ween the Australian dollar and the Swiss franc shifted unfavoruably, the va=
+lue of the Swiss franc increased relative to the Australian dollar. This ch=
+ange meant that the amount of Australian dollars needed to repay the same a=
+mount of Swiss francs increased dramatically, leading to substantially high=
+er repayment costs for the borrowers.</p><p>So now despite the interest rat=
+e being low, farmers still had to cough up increasing amounts of Australian=
+ dollars to keep repaying the loan. Many borrowers found themselves financi=
+ally "underwater" because the amount they owed in Swiss francs was now far =
+greater in terms of their home currency than when they had taken out the lo=
+ans. The situation was exacerbated by allegations that the banks had not fu=
+lly informed the borrowers about the potential risks of currency fluctuatio=
+ns, which could=E2=80=94and did=E2=80=94lead to severe financial distress f=
+or those who had taken the loans.</p><p>This became known as the Swiss loan=
+s affair.</p><p>So as you can see, this scheme can be incredibly attractive=
+ so long as the Indian currency keeps appreciating against the Yen. In the =
+event that we see the Yen appreciate against the Indian rupee, you can bet =
+that both the government and Indian businesses will begin reevaluating thes=
+e loans very quickly. </p><p>Until then=E2=80=A6</p><p><em>Don't forget to =
+share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520wh=
+y%2520both%2520the%2520Indian%2520government%2520and%2520private%2520enterp=
+rises%2520are%2520now%2520increasingly%2520borrowing%2520in%2520Japanese%25=
+20Yen%2520https%253A%252F%252Fditto.sh%252F9si46y/1/01000190fc929f2d-1d7961=
+c6-3abd-471a-afe5-59b422acc4d6-000000/Ok-cTyk6wjDO7BEUP7_zCevzzPc=3D384" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Fditto.sh%2Fqmixk0/1/01000190fc929f2d-1d7961c6-3abd-471a-afe5=
+-59b422acc4d6-000000/nVcLCUtUE-IC6P-U-BZ6P7lwhHI=3D384" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">L=
+inkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fr22nj4%=
+26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520both%2520the%=
+2520Indian%2520government%2520and%2520private%2520enterprises%2520are%2520n=
+ow%2520increasingly%2520borrowing%2520in%2520Japanese%2520Yen/1/01000190fc9=
+29f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/qgRd7Z8uBRtVEBKA8LKdamhFs=
+CQ=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also =
+on WhatsApp Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1=
+/01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/cxF6Q_JAn5Q7B=
+oJRI9vZEcpNxd8=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">here</a> to follow us and get your =
+daily financial fix in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-prices-are-about=
+-to-increase-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">=F0=9F=9A=A8Term Life Insurance Prices are About to INCREASE!</h3><!--k=
+g-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"h=
+ttps://cdn.finshots.app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51=
+-PM.jpeg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.=
+5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image-=
+-><p>A prominent insurer is set to raise their term insurance rates in the =
+next few weeks. This means if you don=E2=80=99t secure a term plan now, you=
+r premiums could significantly go up!</p><p>Here=E2=80=99s why this matters=
+: When you purchase a term life insurance policy, you pay a premium or a sm=
+all fee each year to protect against financial risks. In the unfortunate ev=
+ent of your passing, the insurance company pays out a substantial sum to yo=
+ur family or loved ones.</p><p>The best part? By buying early, you can lock=
+ in your premiums, ensuring they're not affected by any future rate hikes.<=
+/p><p>If you've been considering a term plan, now is the perfect time to ac=
+t. To assist you in the process, our advisory team at Ditto is here to help=
+. Click on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fditto.sh%2F6zcpdu/1/01000190fc929f2d-1d7961c6-3abd-471a-afe5-59b422a=
+cc4d6-000000/2Ph7PK8Cc1TeJbxMJ0P0D6B54IM=3D384" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">link here=
+</a> to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190fc929f2d-1d7961c6-3abd-471a-af=
+e5-59b422acc4d6-000000/WAZElSUpp9UKX4jHYPk4sU9YJEg=3D384" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190fc929f2d-1d7961c6-3abd-471=
+a-afe5-59b422acc4d6-000000/amkE8rrs5PjS9oOBELaOylLVawQ=3D384" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190fc=
+929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/S-3Vv0rpfVOdhayXblS9z-9S=
+ncE=3D384" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F33c1e11d-d8fc-4093-9ec4-804da3155a39%2F/1/010001=
+90fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/7WWt6scVOuPbu5npWucg=
+7h69YXs=3D384" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90fc929f2d-1d7961c6-3abd-471a-afe5-59b422acc4d6-000000/yyL2pw4sfGjI89R63cs9=
+ltetNjk=3D384" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5376129229542981474==--

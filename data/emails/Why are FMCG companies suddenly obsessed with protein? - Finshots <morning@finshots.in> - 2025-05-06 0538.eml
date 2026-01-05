@@ -1,0 +1,519 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:e590:b0:1f3:3336:da71 with SMTP id er16csp2753903pzc;
+        Mon, 5 May 2025 20:38:21 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFY+iYvRiuZ6hd/ysHp0RMUzxEd/Vt1HGZhcMrbtMJDModSR18MMhIphpoXYqOgzbRB9W+o
+X-Received: by 2002:a05:622a:14e:b0:476:9e28:ce49 with SMTP id d75a77b69052e-490f31687c8mr28430191cf.43.1746502701304;
+        Mon, 05 May 2025 20:38:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746502701; cv=none;
+        d=google.com; s=arc-20240605;
+        b=FGbSnU2i2zwuJuaJ8lSF3Z5ATvzeZrxOsrGqF01lIQjXvc60C4fU06GVn8s6ELI+A0
+         VKmoxHFi+cZe3mrFIrEmygNmjKPxwTAQ4/na3BxEdechrx1lixm+lUb5ALzFpY6bD4LN
+         Y+xRV7+i99GTJIyHOqAvWrVxlLomPyT/Vb6gu1GhIu0kcARobWuSng0Yq6T/ZjiK7IRS
+         /oDXjIWy26+UImFSFdJ8j1Txpi2XokWI+jzymSUIBbxnOLmDiINClai+U7fLA5EDBGzd
+         SL7JyuO9zkvYese0YxVbigqju3SU8gZun7vppYUj04zqHNK0eoRHXWM6wWmvU1R6ra+U
+         WzDQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=N0IuGpBTTl5k7gsZRNs0vz1P2x5H+628uiN/zbB2aZA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=B1naK8T4diyXRd3RycD4HVcSETtwInHgPRzm0mQvWZJYYJXfA/M/XN7z8zm73ggVT2
+         P0xCTsjdbXIieo1GnEKgcWA8ZxtkShFWtMjc/EGBaVSj74TvLduWdHec2mdZwLGCULDq
+         HAJm8lJAda0QcsUY+0SDGAgfVf66ut8DBrmksjFhi5BVIESR0KmIF5jvrKU4Inm3HAB4
+         R3mfJLG3kv9QuDwLTh3J/xfsHJ3nQY6pI21WIytrl/CG73Pmm8zVKU4ks66VBMNmef+U
+         2ipzOGvXD5dTXIGyVkw/0shl04G8AJzHAQW9XuRZj2B/vRlBs9I+at2Zv9Dd4cfu5vxa
+         mDFw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=olJkZADD;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=nX9nEyOX;
+       spf=pass (google.com: domain of 01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@mailer.finshots.in designates 54.240.8.128 as permitted sender) smtp.mailfrom=01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@mailer.finshots.in
+Return-Path: <01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@mailer.finshots.in>
+Received: from a8-128.smtp-out.amazonses.com (a8-128.smtp-out.amazonses.com. [54.240.8.128])
+        by mx.google.com with ESMTPS id d75a77b69052e-48b987391a1si101659961cf.445.2025.05.05.20.38.21
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 05 May 2025 20:38:21 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@mailer.finshots.in designates 54.240.8.128 as permitted sender) client-ip=54.240.8.128;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=olJkZADD;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=nX9nEyOX;
+       spf=pass (google.com: domain of 01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@mailer.finshots.in designates 54.240.8.128 as permitted sender) smtp.mailfrom=01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1746502701;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=qyfS6+9CyD+JDmUVqaCHu1HY6a0DtngkVfK86yQHBEw=;
+	b=olJkZADDT8v8Uh2gXK1sFf5gkooJ8JiMtG+Rfetk5efQFwYrs1JQfnuNfDErKigl
+	9zaOamOg/fXqS4cFpkGN4nw/O3rj27b0px9tgOKJWINpeA08/qfAuBql/rTk/4AvYH+
+	oSFSjdYdxILCYTl+qVbBh8MhN/yIhfD/e1Xb7Fcw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1746502701;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=qyfS6+9CyD+JDmUVqaCHu1HY6a0DtngkVfK86yQHBEw=;
+	b=nX9nEyOXn8FlkGz6R9qmB+8Uqc6GfHp29Cg9k0OIHcX1iUEMabD/8hZowGKmWZ/B
+	BNmD0stx0SGzh3N9LRX4p3da66OVDKn0b+XjOMqrRlm2nK+OtpWx7VoH8ZERxKegtex
+	6BVdF5O/1HyEx9htL07+4FQNqGI0nDEi1s4lbv2Y=
+Content-Type: multipart/alternative;
+ boundary="===============7894023325435476228=="
+MIME-Version: 1.0
+Subject: Why are FMCG companies suddenly obsessed with protein?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 6 May 2025 03:38:20 +0000
+Message-ID: <01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.06-54.240.8.128
+
+--===============7894023325435476228==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Indian FMCG (Fast Moving Consumer Goods) companies are chasing protein packed foods.
+
+
+The Story
+
+Ever thought eating kulfi would help you hit your protein target for the day? 
+
+Well, me neither. 
+
+But Amul recently launched a high-protein version of their iconic Kulfi, which contains 10 grams of protein. And it’s not just the ice cream. Amul now has protein buttermilk, protein lassi, protein curd, and even protein paneer! 
+
+And this is not an isolated trend; companies like Britannia have also joined the bandwagon with high-protein bread, biscuits, etc.
+
+So yeah, protein ― which was mostly the domain of gym bros on social media and nutritionists until recently, has now become the talk of the town. Everyone from my neighbour uncle to my manager has been talking about it. And FMCG companies have also noticed this trend. 
+
+And that makes us ask ― What’s really powering this protein rush?
+
+To begin with, most Indians just aren’t getting enough of it.
+
+You see, the ICMR recommends that an average adult consume 60 grams of protein per day. But urban Indians barely hit 37 grams on average. That’s a big gap. This protein deficiency causes serious problems, such as malnutrition. For instance, India has high rates of child stunting and underweight adults. This can partly be attributed to Protein-Energy Malnutrition. Even those who appear well-fed may have latent protein deficiencies that affect their muscle health and immunity. 
+
+And this gap is exactly what companies are rushing to occupy with high-protein counterparts of their best-selling products. Because for them, this hits two birds with one stone.
+
+How’s that, you ask?
+
+First off, with the growing awareness of protein deficiency, people are actively looking for ways to increase their intake. But not everyone wants to have 6 boiled eggs a day or purchase expensive protein powders. Instead, if the same curd, paneer or kulfi that you have every day comes with a high-protein label, you’re far more likely to purchase it. 
+
+And that’s a no brainer upgrade. Companies see an opportunity to create products that help bridge the protein gap. If Indians chronically lack protein, there’s a ripe market for foods that promise an easy protein boost, especially when those foods are familiar, tasty and don’t require significant lifestyle changes. 
+
+Which also brings us to reason #2 — what sparked this surge in demand?
+
+Well, a big factor is rising per capita income. 
+
+In 2024, Indians spent approximately 11–14% of our grocery bills on protein-rich items. For perspective, Americans spent around 18% in 2023.
+
+Historically too, India lacked protein for one major reason ― cost. Protein-rich ingredients are far more expensive than their starch-based counterparts. For decades, companies and consumers in India took the cheaper route because the country’s per capita income was low. This led to products that were heavy on carbs and starch. In fact, many restaurant items that appear protein-rich, such as paneer, are often adulterated with starch and vegetable oils. But as the country’s middle class and incomes grew, more people became willing to spend extra on healthy products.
+
+In fact, a 2024 survey estimated that over 70% of Indians now read product labels, and 93% are willing to spend more and switch to healthier alternatives. Naturally, the FMCG companies see a golden opportunity here – why sell a product for ₹20, when you can sell a high-protein, healthier variant for ₹30 or ₹40?
+
+And the best part is that people buy it. We’ve already seen this play out in the snack category. Kurkure now has a premium version called Lehar Kurkure. While the product itself is similar (Sorry, exactly the same, but in different packaging), it is sold in high-traffic areas like malls and metro stations, which allows PepsiCo to earn more revenue without altering the product itself.
+
+This is because when something is positioned as ‘better’ or ‘healthier’, it taps into the consumer’s instinct to be okay with spending a little extra. So, from the company’s point of view, it doesn’t just solve a nutritional problem, but also generates more revenue.
+
+This is also why many startups in the past few years have emerged to address the issue of access to healthy food. They’ve spent big on marketing to educate masses, create a category and cash in on the trend. And with many increasingly becoming health conscious, these companies offer convenient alternatives such as protein bars, muesli and ready-to-mix shakes. They advertise protein not as a nutrient, but as a lifestyle. And it’s working. Protein-rich snacks, which were once seen as niche products, are now sitting comfortably on supermarket shelves, where anyone can purchase them. 
+
+So, right now, it is probably worth asking: Are these products actually fixing India’s nutrition problem, or just monetising it? 
+
+Well, on the one hand, any increase in protein intake is beneficial in a country where deficiency is rampant. If a person chooses a protein bar or protein lassi over a chocolate bar or milkshake, they will get a few extra grams of protein that day. Over time, that could help close the gap.
+
+However, many high-protein products still contribute only a fraction of daily needs. 
+
+A 60g Amul Protein Kulfi contains 10g of protein – great for an ice cream, but 10g is only about 15–20% of an average adult’s daily protein requirement. One kulfi won’t bridge the deficiency by itself. And most people won’t be having six kulfis a day to hit 60g, no? Similarly, Britannia’s protein bread may provide 3g of protein per slice, compared to 2g in regular bread. If you eat two slices, that extra 2g or so of protein won’t move the needle much.
+
+And then there’s another problem…
+
+While we are all focusing on protein, many ‘high protein’ snacks may still contain a lot of sugar, carbs and fat. If these other macros also increase in proportion, you’ll only have swapped one imbalance for another, and your waistline won’t thank you. This is called the ‘health halo’ effect, wherein people perceive something as ‘healthier’ based on just one positive claim, even if the overall nutritional profile is not as favourable.
+
+And lastly, having the same food over and over again makes your palate rebel after a while. Anyone who has tried sticking to a particular diet would agree with me here. If hitting that 60-gram protein mark means having the same food every day, people will fall off the wagon long before their muscles thank them.
+
+So yeah, the bottom line is that most of us lack protein, and companies are trying to bridge this gap, but it won’t happen overnight. Right now, we’re seeing a lot of noise and flashy packaging, but the winners in this race will be companies that can: 
+
+ 1. Actually help you hit the protein threshold 
+ 2. Without flavour fatigue
+ 3. At a reasonable price
+
+If companies can’t pull this off, this risks going the way of 2016’s ‘baked, not fried’ fad.
+
+Until then, enjoy your kulfi – just don’t solely count on it to meet your protein target for the day.
+
+And don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============7894023325435476228==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/ND_2ueBPHAmUoZf2E84e-=
+PxJDY4=3D424"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why are FMCG companies suddenly obsessed with protein?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/FMCG-Finsho=
+tsV2.jpg" alt=3D"Why are FMCG companies suddenly obsessed with protein? | F=
+inshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why Indian FMCG (Fast Moving Consumer Goods) =
+companies are chasing protein packed foods.</em></p><hr style=3D"border:0; =
+border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positio=
+n:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=
+=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong=
+></h3><p>Ever thought eating kulfi would help you hit your protein target f=
+or the day?=C2=A0</p><p>Well, me neither.=C2=A0</p><p>But Amul recently lau=
+nched a high-protein version of their iconic Kulfi, which contains 10 grams=
+ of protein. And it=E2=80=99s not just the ice cream. Amul now has protein =
+buttermilk, protein lassi, protein curd, and even protein paneer!=C2=A0</p>=
+<p>And this is not an isolated trend; companies like Britannia have also jo=
+ined the bandwagon with high-protein bread, biscuits, etc.</p><p>So yeah, p=
+rotein =E2=80=95 which was mostly the domain of gym bros on social media an=
+d nutritionists until recently, has now become the talk of the town. Everyo=
+ne from my neighbour uncle to my manager has been talking about it. And FMC=
+G companies have also noticed this trend.=C2=A0</p><p>And that makes us ask=
+ =E2=80=95 What=E2=80=99s really powering this protein rush?</p><p>To begin=
+ with, most Indians just aren=E2=80=99t getting enough of it.</p><p>You see=
+, the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.nin.res.in%2Fnutrition2020%2Fwhat_india_eats.pdf/1/01000196a3ac4f19-b7eaa=
+0c9-acf7-469d-9be6-91e40d5c4ec1-000000/sGpKUzAytXiwtnHjJ7Ml0VbYDJY=3D424" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>ICMR</u></a> recommends that an average adult consume 6=
+0 grams of protein per day. But urban Indians barely hit 37 grams on averag=
+e. That=E2=80=99s a big gap. This protein deficiency causes serious problem=
+s, such as malnutrition. For instance, India has high rates of <a href=3D"h=
+ttps://pib.gov.in/PressReleasePage.aspx?PRID=3D1781673#:~:text=3DMalnourish=
+ment%20in%20children%20(stunting%2C%20wasting%20and%20underweight),has%20al=
+so%20reduced%20from%2022.9%%20to%2018.7%." style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>child stunt=
+ing</u></a> and underweight adults. This can partly be attributed to <em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">Protein-Energy Malnutrition</em=
+>. Even those who appear well-fed may have latent protein deficiencies that=
+ affect their muscle health and immunity.=C2=A0</p><p>And this gap is exact=
+ly what companies are rushing to occupy with high-protein counterparts of t=
+heir best-selling products. Because for them, this hits two birds with one =
+stone.</p><p>How=E2=80=99s that, you ask?</p><p>First off, with the growing=
+ awareness of protein deficiency, people are actively looking for ways to i=
+ncrease their intake. But not everyone wants to have 6 boiled eggs a day or=
+ purchase expensive protein powders. Instead, if the same curd, paneer or k=
+ulfi that you have every day comes with a high-protein label, you=E2=80=99r=
+e far more likely to purchase it.=C2=A0</p><p>And that=E2=80=99s a no brain=
+er upgrade. Companies see an opportunity to create products that help bridg=
+e the protein gap. If Indians chronically lack protein, there=E2=80=99s a r=
+ipe market for foods that promise an easy protein boost, especially when th=
+ose foods are familiar, tasty and don=E2=80=99t require significant lifesty=
+le changes.=C2=A0</p><p>Which also brings us to reason #2 =E2=80=94 what sp=
+arked this surge in demand?</p><p>Well, a big factor is rising per capita i=
+ncome.=C2=A0</p><p>In 2024, Indians spent approximately <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews=
+%2Fbusiness%2Feconomy%2Fthe-platter-in-villages-is-getting-more-protein-ric=
+h-shows-consumption-expenditure-data-12353011.html/1/01000196a3ac4f19-b7eaa=
+0c9-acf7-469d-9be6-91e40d5c4ec1-000000/ZgEjQ7HZ9NvQXMO45RvZyC7Jzfk=3D424" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>11=E2=80=9314%</u></a> of our grocery bills on protein-=
+rich items. For perspective, Americans spent around <a href=3D"https://rn61=
+9dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bls.gov%2Fopub%2Freports%2F=
+consumer-expenditures%2F2023%2F/1/01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-=
+91e40d5c4ec1-000000/pOC3V7sg3smiqU3DZxmCcphihnI=3D424" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>18%</u></a> in 2023.</p><p>Historically too, India lacked protein for one =
+major reason =E2=80=95 cost. Protein-rich ingredients are far more expensiv=
+e than their starch-based counterparts. For decades, companies and consumer=
+s in India took the cheaper route because the country=E2=80=99s per capita =
+income was low. This led to products that were heavy on carbs and starch. I=
+n fact, many restaurant items that appear protein-rich, such as paneer, are=
+ often adulterated with <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.business-standard.com%2Fhealth%2Fwhat-is-analogue-panee=
+r-health-risks-how-to-identify-fake-paneer-zomato-125022100107_1.html/1/010=
+00196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/lkIaDvf57jrPUjL4v=
+qOksBk3QL8=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>starch and vegetable oils</u></a>. B=
+ut as the country=E2=80=99s middle class and incomes grew, more people beca=
+me willing to spend extra on healthy products.</p><p>In fact, a 2024 survey=
+ estimated that over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Findia%2Fmajority-of-indi=
+ans-prioritize-reading-ingredient-lists-and-nutritional-value-before-snack-=
+purchases-reports%2Farticleshow%2F111553108.cms/1/01000196a3ac4f19-b7eaa0c9=
+-acf7-469d-9be6-91e40d5c4ec1-000000/UmlV3Bq0m-IfEOwABU7VnUIneXw=3D424" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>70%</u></a> of Indians now read product labels, and <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.=
+indiatimes.com%2Fnews%2Findia%2Fmajority-of-indians-prioritize-reading-ingr=
+edient-lists-and-nutritional-value-before-snack-purchases-reports%2Farticle=
+show%2F111553108.cms/2/01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec=
+1-000000/qvDIKmOKUoZ03SKZ0yeuRVtMgmM=3D424" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>93%</u></a=
+> are willing to spend more and switch to healthier alternatives. Naturally=
+, the FMCG companies see a golden opportunity here =E2=80=93 why sell a pro=
+duct for =E2=82=B920, when you can sell a high-protein, healthier variant f=
+or =E2=82=B930 or =E2=82=B940?</p><p>And the best part is that people buy i=
+t. We=E2=80=99ve already seen this play out in the snack category. Kurkure =
+now has a premium version called <em style=3D"color:color(var(--darkgrey) l=
+(-5%))">Lehar</em> <em style=3D"color:color(var(--darkgrey) l(-5%))">Kurkur=
+e.</em> While the product itself is similar (Sorry, exactly the same, but i=
+n different packaging), it is sold in high-traffic areas like malls and met=
+ro stations, which allows PepsiCo to earn more revenue without altering the=
+ product itself.</p><p>This is because when something is positioned as =E2=
+=80=98better=E2=80=99 or =E2=80=98healthier=E2=80=99, it taps into the cons=
+umer=E2=80=99s instinct to be okay with spending a little extra. So, from t=
+he company=E2=80=99s point of view, it doesn=E2=80=99t just solve a nutriti=
+onal problem, but also generates more revenue.</p><p>This is also why many =
+startups in the past few years have emerged to address the issue of access =
+to healthy food. They=E2=80=99ve spent big on marketing to educate masses, =
+create a category and cash in on the trend. And with many increasingly beco=
+ming health conscious, these companies offer convenient alternatives such a=
+s protein bars, muesli and ready-to-mix shakes. They advertise protein not =
+as a nutrient, but as a lifestyle. And it=E2=80=99s working. Protein-rich s=
+nacks, which were once seen as niche products, are now sitting comfortably =
+on supermarket shelves, where anyone can purchase them.=C2=A0</p><p>So, rig=
+ht now, it is probably worth asking: Are these products actually fixing Ind=
+ia=E2=80=99s nutrition problem, or just monetising it?=C2=A0</p><p>Well, on=
+ the one hand, any increase in protein intake is beneficial in a country wh=
+ere deficiency is rampant. If a person chooses a protein bar or protein las=
+si over a chocolate bar or milkshake, they will get a few extra grams of pr=
+otein that day. Over time, that could help close the gap.</p><p>However, ma=
+ny high-protein products still contribute only a fraction of daily needs.=
+=C2=A0</p><p>A 60g Amul Protein Kulfi contains 10g of protein =E2=80=93 gre=
+at for an ice cream, but 10g is only about 15=E2=80=9320% of an average adu=
+lt=E2=80=99s daily protein requirement. One kulfi won=E2=80=99t bridge the =
+deficiency by itself. And most people won=E2=80=99t be having six kulfis a =
+day to hit 60g, no? Similarly, Britannia=E2=80=99s protein bread may provid=
+e 3g of protein per slice, compared to 2g in regular bread. If you eat two =
+slices, that extra 2g or so of protein won=E2=80=99t move the needle much.<=
+/p><p>And then there=E2=80=99s another problem=E2=80=A6</p><p>While we are =
+all focusing on protein, many =E2=80=98high protein=E2=80=99 snacks may sti=
+ll contain a lot of sugar, carbs and fat. If these other macros also increa=
+se in proportion, you=E2=80=99ll only have swapped one imbalance for anothe=
+r, and your waistline won=E2=80=99t thank you. This is called the =E2=80=98=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.rese=
+archgate.net%2Fpublication%2F319386581_Health_Halo_Effects_from_Product_Tit=
+les_and_Nutrient_Content_Claims_in_the_Context_of_Protein_Bars/1/01000196a3=
+ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/GiN0Xto8ksbv0oO63UALNz_J=
+SDE=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>health halo</u></a>=E2=80=99 effect, wherei=
+n people perceive something as =E2=80=98healthier=E2=80=99 based on just on=
+e positive claim, even if the overall nutritional profile is not as favoura=
+ble.</p><p>And lastly, having the same food over and over again makes your =
+palate rebel after a while. Anyone who has tried sticking to a particular d=
+iet would agree with me here. If hitting that 60-gram protein mark means ha=
+ving the same food every day, people will fall off the wagon long before th=
+eir muscles thank them.</p><p>So yeah, the bottom line is that most of us l=
+ack protein, and companies are trying to bridge this gap, but it won=E2=80=
+=99t happen overnight. Right now, we=E2=80=99re seeing a lot of noise and f=
+lashy packaging, but the winners in this race will be companies that can:=
+=C2=A0</p><ol><li style=3D"margin-top:0">Actually help you hit the protein =
+threshold=C2=A0</li><li>Without flavour fatigue</li><li>At a reasonable pri=
+ce</li></ol><p>If companies can=E2=80=99t pull this off, this risks going t=
+he way of 2016=E2=80=99s =E2=80=98baked, not fried=E2=80=99 fad.</p><p>Unti=
+l then, enjoy your kulfi =E2=80=93 just don=E2=80=99t solely count on it to=
+ meet your protein target for the day.</p><p><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">And don=E2=80=99t forget to share this story on=C2=A0</=
+em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.w=
+hatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520Indian%2520=
+companies%2520are%2520chasing%2520protein-packed%2520foods%2520and%2520who%=
+2520might%2520win%2520the%2520race.%2520https%253A%252F%252Fditto.sh%252Ffl=
+wq98/1/01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/XWsVGVa=
+4oNf4ETcL6tu41XXi5SI=3D424" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(=
+--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgr=
+ey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttp=
+s:%2F%2Fditto.sh%2Fh70tzd/1/01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d=
+5c4ec1-000000/wOMILzAV6Y9sGK8ELY5TWekzNQw=3D424" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%=
+3Furl=3Dhttps:%2F%2Fditto.sh%2Ffroqs3%26via=3Dfinshots%26text=3DAn%2520expl=
+ainer%2520on%2520why%2520Indian%2520companies%2520are%2520chasing%2520prote=
+in-packed%2520foods%2520and%2520who%2520might%2520win%2520the%2520race./1/0=
+1000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/ZdJymAkVUq4w9mD=
+WDqbvCGelbTE=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgr=
+ey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.<=
+/em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block;=
+ height:1px; padding:0; position:relative; width:100%; margin:20px 0" heigh=
+t=3D"1" width=3D"100%"><h3 id=3D"only-17-of-millennials-have-a-term-plan%E2=
+%9D%97" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Onl=
+y 17% of millennials have a term plan=E2=9D=97</h3><p>Here=E2=80=99s why ge=
+tting a term plan early can do wonders for you &amp; your family:</p><p>=E2=
+=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Protection</str=
+ong>: Simply put, term insurance is where you pay a small amount of money i=
+n exchange for a large amount of protection. This protection usually kicks =
+in in the event the policyholder passes away.</p><p>But not just that, if y=
+ou ever develop a critical illness (eg. cancer) and have to quit your job, =
+a term plan can give you a lump sum amount to make up for the lost income.<=
+/p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Secure=
+ Your Parents</strong>: As your parents near retirement, they may start to =
+rely on your income. And so, a term plan will give you peace knowing that t=
+hey'll be financially supported even in your absence.</p><p>=E2=9C=85<stron=
+g style=3D"color:color(var(--darkgrey) l(-5%))">Low Premiums Forever</stron=
+g>: A term plan of =E2=82=B91 crore will cost you much lower premiums at 25=
+ years than at 35. You can even get a =E2=82=B91 crore cover for as little =
+as =E2=82=B910,000 a year if you are young and healthy. Plus, once these pr=
+emiums are locked in, they remain the same throughout the term!</p><p>So do=
+n=E2=80=99t delay it! As they say, =E2=80=9CThe best time to buy term insur=
+ance was yesterday; the next best time is today.=E2=80=9D</p><p><a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F06jff6%3=
+Fref=3Dfinshots.in/1/01000196a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-=
+000000/QZoZOApc2Sitxo__VDtldMHzZkI=3D424" rel=3D"nofollow" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">Click here to book a FREE call</a>=C2=A0with Ditto Insurance=E2=80=99s ce=
+rtified advisors and get your personalised term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196a3ac4f19-b7eaa0c9-acf7-469d-9b=
+e6-91e40d5c4ec1-000000/K1WP5CvsryiIF8zbBSKyo8sERU4=3D424" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196a3ac4f19-b7eaa0c9-acf7-469=
+d-9be6-91e40d5c4ec1-000000/TfTReFQvYBZO8_UTxBBejnZeTko=3D424" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196a3=
+ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/4U3AI7OoZVa91t6bUzGDXur9=
+Iik=3D424" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F6eb12d87-9c93-4df9-b92d-fb1524ea1161%2F/1/010001=
+96a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/wr6kb1NiRueKjQSDoliW=
+ZOsbEVE=3D424" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96a3ac4f19-b7eaa0c9-acf7-469d-9be6-91e40d5c4ec1-000000/sbnhqfHLRAu43OIdkCjK=
+JFWYkQk=3D424" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7894023325435476228==--

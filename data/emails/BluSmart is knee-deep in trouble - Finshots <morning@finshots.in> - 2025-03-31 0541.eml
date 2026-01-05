@@ -1,0 +1,533 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:9017:b0:1f3:3336:da71 with SMTP id tq23csp1875516pzb;
+        Sun, 30 Mar 2025 20:41:38 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEfK56drFrignq6JMpXzPQ3RWZmnwVPPD2GcwAbTs3Eb7k+hgbuE03bEQLJrP/0yGLn2XWL
+X-Received: by 2002:a05:620a:4609:b0:7c5:5e6b:b238 with SMTP id af79cd13be357-7c6908d1a36mr986901685a.51.1743392498048;
+        Sun, 30 Mar 2025 20:41:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1743392498; cv=none;
+        d=google.com; s=arc-20240605;
+        b=DYH9x+VKtNV99nRi+aKMfaOCAnYkNWPa5qQJt0cON8N4MMRW51tKYdh1m6kKSDVJAI
+         iA8A5o9lbRK9aIwibbi9mrzKYv3Go+aZZ8jrXVXD3MUmDSs7SKXrEQ7dNAWVg0Z4usmF
+         xrPnWBDBNOU+7JjFg+3pdrl8GmmbI4PLPkj+guGDkYa4T0K4jtLdR3CTMnT08Cm3OwvZ
+         hjPduVMa+Ui+GbvUsuw8pX8O9RpW3HbN55qVf73wjvwhSb1lMmgNWwPxUR+OHsw6i0Aa
+         +Ws61VquGrxDRJHKWeC+vEiU8ZxKSgE86UIcPfpeMV7kZOfwhijEg++/nxWkGjMPeH7a
+         XabQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=M8U7CpZtu+OT14xqvWJ/icAS10Xrb4YytKqj+SA6BBQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Tnptm5DynPdKcrGzwXWxCBjDpPrl1pLPHb8gaEFk7CQzaHtyekS9P93Gkklj1QnFgm
+         GT4IAFUOxYDn6cVZk0/Y7HzmxjzWGwLN0wG7eXmzCEWtuuu1KYqMuapAJqArJHYHnCNZ
+         pKZ0ZSx6oX4vTLQ1f3aGP/9f4MMBM0wvOu0Ox0yrxYwzljifm5JGACRPNE6XB0er5LgM
+         qq+SxkV54kWLhQC0JXNwM98i1Ue9GblgvyNz0WUQ+v5PHo906G7gcFksRjpUkprhpXSm
+         dc7n5PzvteZ3Oz6YJyIGYIlXkm2YbPdq3aDDWJh2r8+u+3h9Nv9gnmwWGoEG3Gxwi3kP
+         EslQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=TIXLK56C;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=sVO9ZOm5;
+       spf=pass (google.com: domain of 01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@mailer.finshots.in designates 54.240.11.167 as permitted sender) smtp.mailfrom=01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@mailer.finshots.in
+Return-Path: <01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@mailer.finshots.in>
+Received: from a11-167.smtp-out.amazonses.com (a11-167.smtp-out.amazonses.com. [54.240.11.167])
+        by mx.google.com with ESMTPS id af79cd13be357-7c5f778d0bcsi612080585a.344.2025.03.30.20.41.37
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 30 Mar 2025 20:41:38 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@mailer.finshots.in designates 54.240.11.167 as permitted sender) client-ip=54.240.11.167;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=TIXLK56C;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=sVO9ZOm5;
+       spf=pass (google.com: domain of 01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@mailer.finshots.in designates 54.240.11.167 as permitted sender) smtp.mailfrom=01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1743392497;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=/rzkBoKgUB76n+95Dcx1JFFyiLRK3rjA3zSZ/pD5Z6U=;
+	b=TIXLK56C0Cx+xPcSp+bXdGjAspTt30/WRYokWu1ZYBn+DvIaEpe2wMzWhvZ6pNCY
+	coAJqkka5ollLcnF09YnqPVH8W+QYbGfc0yTX+6vp3/mkpS5B1EQVKARn3tx6CDNnV8
+	zuqq3Er7LJqZctVhZ0fggemjiRzqSrbmdQOvuFhI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1743392497;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=/rzkBoKgUB76n+95Dcx1JFFyiLRK3rjA3zSZ/pD5Z6U=;
+	b=sVO9ZOm5IkL7DnruR6kNFuDDIkEbSh/iWqGN9thTSrB2HEgXk7P3td7/aj2bNusj
+	TPotQxJlSY2l8e9ShSmYln8nWHJR3caFo4l+ICVCs8zOiGh2pjwE9ir+ruKZwhJg/4/
+	f+uGaEYYGxgE2Ptb94vNJsHkwToun0KoK4P83uYE=
+Content-Type: multipart/alternative;
+ boundary="===============5182061419727007866=="
+MIME-Version: 1.0
+Subject: BluSmart is knee-deep in trouble
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 31 Mar 2025 03:41:37 +0000
+Message-ID: <01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.31-54.240.11.167
+
+--===============5182061419727007866==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down what’s ailing BluSmart.
+
+But before we begin… We’re on the lookout for a Financial Writer!
+
+If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads.
+
+If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+
+The Story 
+
+BluSmart, once the blue-eyed child of the cab ride-hailing world, is now facing its toughest challenge since its inception in 2019.
+
+Last week, its top brass, the CEO, CBO, CTO and VP (Chief Executive Officer, Chief Business Officer, Chief Technology Officer and Vice President) put down their papers and moved through the exit doors. While the company threw speculation about Uber acquiring it straight out the window, one thing is clear: clouds of troubles are looming. 
+
+And to think, not too long ago, people were celebrating BluSmart, sharing words of appreciation in LinkedIn posts for the quality of service it offered. Investors like BP Ventures and Mayfield India Fund were all in, too. A Zurich-based climate finance firm even poured $24 million into the company about a year ago. So, yeah, it wouldn’t be wrong to say that things were going off without a hitch for BluSmart. 
+
+So then what went wrong, you ask?
+
+Well, let’s take it from the top.
+
+See, BluSmart set itself apart by going all-in on electric vehicles (EVs) and positioning itself as the sustainable alternative to Ola and Uber. But there was one key difference in their business models. Ola and Uber relied on drivers who owned or financed their own cars, keeping the financial burden off their balance sheets. BluSmart, on the other hand, had to lease EVs from leasing companies or third-party financiers, exposing it to significant financial risk. Think about it. If leasing costs went up or its leasing partners pulled back, its entire fleet and business model could be at risk.
+
+And that is exactly what happened.
+
+At the centre of the storm is Anmol Singh Jaggi, who founded both Gensol Engineering, a public company focused on solar energy and EV leasing and BluSmart, a privately owned EV cab service. But here’s where things get tricky. Gensol wasn’t just any EV leasing company. It secured government-backed loans from the Indian Renewable Energy Development Agency (IREDA) to purchase thousands of EVs, most of which ended up in BluSmart’s fleet. Essentially, government-backed money meant for Gensol indirectly fuelled BluSmart’s expansion, with IREDA’s knowledge, of course.
+
+But there was another layer to this relationship. Gensol’s FY24 annual report disclosed contracts worth over ₹148 crores with BluSmart’s subsidiaries, raising questions about just how intertwined the two companies really were.
+
+The problem? While BluSmart thrived, Gensol’s public investors weren’t directly benefitting because BluSmart wasn’t a Gensol subsidiary. It remained a separate private entity. Plus, Gensol wasn’t exactly transparent about how much money was flowing into BluSmart.
+
+BluSmart argued that all these deals were fair and independent, conducted at arm’s length and approved by the board. But with the companies closely tied, questions about corporate governance started to pop up.
+
+Then came the real blow. By the end of 2024, Gensol had unpaid loans of ₹470 crores towards IREDA. As a result, credit ratings agencies, including CARE and ICRA downgraded Gensol’s debt to default status, accusing it of hiding key financial details. And that naturally sent Gensol’s stock price nosediving, forcing the company to make a tough call. It had to eventually sell off nearly 3,000 EVs to Refex Green Mobility to cut its debt.
+
+And BluSmart became collateral damage.
+
+Now, Refex controls a huge chunk of BluSmart’s fleet. While it has agreed to lease its EV fleet to BluSmart for a period of five years, there’s a catch. Refex has also hinted at the possibility of eventually stopping leasing the cars to BluSmart and instead launching its own EV ride-hailing service, which could put it in direct competition with BluSmart.
+
+And that’s a big problem for BluSmart.
+
+To add to its woes, Refex is already working with Uber Green, which plans to deploy 1,000 electric cabs by 2026. So if it decides to prioritise Uber over BluSmart, the latter could find itself with even fewer cars to operate.
+
+And with Gensol out of the picture, BluSmart is also struggling to raise funds.
+
+But there’s another question here: Did BluSmart get an unfair advantage all along?
+
+See, the thing is that with Gensol financing its expansion and providing cars, BluSmart had a relatively easy ride. But now that its closest ally is gone, it has little leverage in securing favourable lease terms. And with its losses mounting to ₹215 crores in FY23 along with mounting complaints from poor customer service, things are getting tougher.
+
+Although BluSmart says that it has diversified its leasing partnerships with Orix, Kinto and Mahindra & Mahindra, with over a third of its fleet having just switched hands to Refex, its ability to scale independently is in question.
+
+So this was the long and short of it.
+
+All things aside, at the heart of it all lies a broader entrepreneurial lesson.
+
+As Sundeep Khanna from Mint pointed out about Gensol and BluSmart as a cautionary tale of spreading too thin. In easy terms, expanding into related businesses can fuel innovation and create operational synergies. But when companies diversify into entirely unrelated sectors, things can go downhill fast. 
+
+In this case, running two capital-intensive businesses, EV leasing and ride-hailing, may have stretched Anmol Singh Jaggi beyond his limits.
+
+The lesson here is diversification works best when businesses stay within their circle of competence. Unrelated expansions may look lucrative at first, but they often lead to governance lapses, financial mismanagement and, ultimately, a house of cards waiting to collapse. (We must also note that this theory may not always hold true!) 
+
+That said, we’re not here to pass verdicts. Gensol could still be cleared of any wrongdoing. But the damage is already done. Gensol’s stock has tanked, BluSmart is scrambling, and investors are questioning the business model itself.
+
+So now, the question remains. Can BluSmart truly stand on its own, or was it always just riding on borrowed time?
+
+Only time will tell.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+Note: There are new developments in the news speculating that Refex and Gensol has called off their deal wherein Refex was to takeover 2,997 electric vehicles from Gensol Engineering.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============5182061419727007866==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/vFGlA-CX4TIarof7dH12g=
+O4RTOU=3D419"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">BluSmart is knee-deep in trouble</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/Blusmart.jp=
+g" alt=3D"BluSmart is knee-deep in trouble | Finshots Daily Newsletter" sty=
+le=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down what=E2=80=99s ailing BluSmart.</em></p><p>=
+But before we begin=E2=80=A6 We=E2=80=99re on the lookout for a Financial W=
+riter!</p><p>If you love finance and have a knack for storytelling, this is=
+ your chance to join Finshots. We simplify business and finance for 5,00,00=
+0+ readers every day, and now, we=E2=80=99re looking for someone who can br=
+eak down market trends, economic policies and business stories into crisp, =
+engaging reads.</p><p>If this sounds like you, or you know someone who=E2=
+=80=99d be perfect for the role,=C2=A0<a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs%2FQ8NLuVui6Odo=
+%2Ffinancial-writer%3Fref=3Dfinshots.in/1/01000195ea4a5e2c-506ed16b-359f-44=
+64-b19a-f98682f5f9b4-000000/WyIeDJDQIbJNYunVHg9t2wqxtK0=3D419" rel=3D"nofol=
+low" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>apply here</u></a>=C2=A0or share it with them.</p=
+><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height=
+:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1"=
+ width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em">The Story=C2=A0</h3><p>BluSmart, once the blue-ey=
+ed child of the cab ride-hailing world, is now facing its toughest challeng=
+e since its inception in 2019.</p><p>Last week, its top brass, the <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Fcompanies%2Fnews%2Fblusmart-ceo-anirudh-arun-executives-exit-r=
+efex-green-mobility-fleet-deal-125032600146_1.html/1/01000195ea4a5e2c-506ed=
+16b-359f-4464-b19a-f98682f5f9b4-000000/JpZixaRk8oFF95hoSHfW8Hl3TAA=3D419" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>CEO, CBO, CTO and VP</u></a> (Chief Executive Officer, =
+Chief Business Officer, Chief Technology Officer and Vice President) put do=
+wn their papers and moved through the exit doors. While the company threw <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.fortu=
+neindia.com%2Fbusiness-news%2Fblusmart-shuts-down-uber-acquisition-rumours-=
+calls-claims-speculative-and-unfounded%2F121184/1/01000195ea4a5e2c-506ed16b=
+-359f-4464-b19a-f98682f5f9b4-000000/sA43KxeBKJvEPKvVQO2V5WGfpcg=3D419" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>speculation about Uber</u></a> acquiring it straight out t=
+he window, one thing is clear: clouds of troubles are looming.=C2=A0</p><p>=
+And to think, not too long ago, people were celebrating BluSmart, sharing w=
+ords of appreciation in LinkedIn posts for the quality of service it offere=
+d. Investors like BP Ventures and Mayfield India Fund were all in, too. A Z=
+urich-based climate finance firm even poured <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fnewsletters%2Fthe-g=
+ensol-blusmart-issue-is-a-reminder-of-the-perils-of-dilettante-diworsificat=
+ion-anmol-singh-jaggi-puneet-goyal-ola-11742732918120.html/1/01000195ea4a5e=
+2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/5OXan-9K6qalksLR3NstdnNtOIE=
+=3D419" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>$24 million</u></a> into the company about a y=
+ear ago. So, yeah, it wouldn=E2=80=99t be wrong to say that things were goi=
+ng off without a hitch for BluSmart.=C2=A0</p><p>So then what went wrong, y=
+ou ask?</p><p>Well, let=E2=80=99s take it from the top.</p><p>See, BluSmart=
+ set itself apart by going all-in on electric vehicles (EVs) and positionin=
+g itself as the sustainable alternative to Ola and Uber. But there was one =
+key difference in their business models. Ola and Uber relied on drivers who=
+ owned or financed their own cars, keeping the financial burden off their b=
+alance sheets. BluSmart, on the other hand, had to lease EVs from leasing c=
+ompanies or third-party financiers, exposing it to significant financial ri=
+sk. Think about it. If leasing costs went up or its leasing partners pulled=
+ back, its entire fleet and business model could be at risk.</p><p>And that=
+ is exactly what happened.</p><p>At the centre of the storm is Anmol Singh =
+Jaggi, who founded both Gensol Engineering, a public company focused on sol=
+ar energy and EV leasing and BluSmart, a privately owned EV cab service. Bu=
+t here=E2=80=99s where things get tricky. Gensol wasn=E2=80=99t just any EV=
+ leasing company. It secured government-backed loans from the Indian Renewa=
+ble Energy Development Agency (IREDA) to <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fcompanies%2Fgensol-blus=
+mart-ev-cab-uber-leasing-mahindra-mahindra-finance-anmol-singh-jaggi-refex-=
+green-ireda-sebi-vijay-mall-11742125101954.html/1/01000195ea4a5e2c-506ed16b=
+-359f-4464-b19a-f98682f5f9b4-000000/0P5FZMM4w1Xs269jcp_fA7wuvvE=3D419" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>purchase thousands of EVs</u></a>, most of which ended up =
+in BluSmart=E2=80=99s fleet. Essentially, government-backed money meant for=
+ Gensol indirectly fuelled BluSmart=E2=80=99s expansion, with IREDA=E2=80=
+=99s knowledge, of course.</p><p>But there was another layer to this relati=
+onship. Gensol=E2=80=99s FY24 annual report disclosed contracts worth over =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.live=
+mint.com%2Fcompanies%2Fgensol-blusmart-ev-cab-uber-leasing-mahindra-mahindr=
+a-finance-anmol-singh-jaggi-refex-green-ireda-sebi-vijay-mall-1174212510195=
+4.html/2/01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/drFmv=
+YUtAvTrKOF0hAh0p7lbpAo=3D419" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B9148 crores with=
+ BluSmart=E2=80=99s subsidiaries</u></a>, raising questions about just how =
+intertwined the two companies really were.</p><p>The problem? While BluSmar=
+t thrived, Gensol=E2=80=99s public investors weren=E2=80=99t directly benef=
+itting because BluSmart wasn=E2=80=99t a Gensol subsidiary. It remained a s=
+eparate private entity. Plus, Gensol wasn=E2=80=99t exactly transparent abo=
+ut how much money was flowing into BluSmart.</p><p>BluSmart argued that all=
+ these deals were fair and independent, conducted at arm=E2=80=99s length a=
+nd approved by the board. But with the companies closely tied, questions ab=
+out corporate governance started to pop up.</p><p>Then came the real blow. =
+By the end of 2024, Gensol had unpaid loans of <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fcompanies%2Fgenso=
+l-blusmart-ev-cab-uber-leasing-mahindra-mahindra-finance-anmol-singh-jaggi-=
+refex-green-ireda-sebi-vijay-mall-11742125101954.html/3/01000195ea4a5e2c-50=
+6ed16b-359f-4464-b19a-f98682f5f9b4-000000/JhJf9Yl1v2Pw8YVBGs1v81zgiFQ=3D419=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>=E2=82=B9470 crores towards IREDA</u></a>. As a resu=
+lt, credit ratings agencies, including CARE and ICRA downgraded Gensol=E2=
+=80=99s debt to default status, accusing it of hiding key financial details=
+. And that naturally sent Gensol=E2=80=99s stock price nosediving, forcing =
+the company to make a tough call. It had to eventually sell off nearly 3,00=
+0 EVs to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Finc42.com%2Ffeatures%2Fhow-blusmarts-closest-ally-became-its-biggest-risk%=
+2F/1/01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/T2XEwCG3z=
+vqDVD5YV5Vx1AZkjnY=3D419" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>Refex Green Mobility</u></a>=
+ to cut its debt.</p><p>And BluSmart became collateral damage.</p><p>Now, R=
+efex controls a huge chunk of BluSmart=E2=80=99s fleet. While it has agreed=
+ to lease its EV fleet to BluSmart for a period of five years, there=E2=80=
+=99s a catch. Refex has also hinted at the possibility of eventually <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Finc42.com%2Ffe=
+atures%2Fhow-blusmarts-closest-ally-became-its-biggest-risk%2F/2/01000195ea=
+4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/IBUv_DorrIy_F8ts4nH0smgh=
+WeQ=3D419" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>stopping leasing</u></a> the cars to BluSma=
+rt and instead launching its own EV ride-hailing service, which could put i=
+t in direct competition with BluSmart.</p><p>And that=E2=80=99s a big probl=
+em for BluSmart.</p><p>To add to its woes, Refex is already working with Ub=
+er Green, which plans to deploy 1,000 electric cabs by 2026. So if it decid=
+es to prioritise Uber over BluSmart, the latter could find itself with even=
+ fewer cars to operate.</p><p>And with Gensol out of the picture, BluSmart =
+is also struggling to raise funds.</p><p>But there=E2=80=99s another questi=
+on here: Did BluSmart get an unfair advantage all along?</p><p>See, the thi=
+ng is that with Gensol financing its expansion and providing cars, BluSmart=
+ had a relatively easy ride. But now that its closest ally is gone, it has =
+little leverage in securing favourable lease terms. And with its losses mou=
+nting to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Finc42.com%2Fbuzz%2Fblusmart-breaks-down-groww-eyes-200-mn-more%2F/1/010001=
+95ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/XV3WSv8PpQVmLMmB6Vtj=
+LJTfMQw=3D419" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"><u>=E2=82=B9215 crores in FY23</u></a> alo=
+ng with mounting complaints from poor customer service, things are getting =
+tougher.</p><p>Although BluSmart says that it has diversified its leasing p=
+artnerships with <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Finc42.com%2Ffeatures%2Fhow-blusmarts-closest-ally-became-its-bigge=
+st-risk%2F/3/01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/7=
+7QS-f0oRnE8Hk_h9mzvkWZ9pck=3D419" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>Orix, Kinto and Mahi=
+ndra &amp; Mahindra</u></a>, with over a third of its fleet having just swi=
+tched hands to Refex, its ability to scale independently is in question.</p=
+><p>So this was the long and short of it.</p><p>All things aside, at the he=
+art of it all lies a broader entrepreneurial lesson.</p><p>As <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fne=
+wsletters%2Fthe-gensol-blusmart-issue-is-a-reminder-of-the-perils-of-dilett=
+ante-diworsification-anmol-singh-jaggi-puneet-goyal-ola-11742732918120.html=
+/2/01000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/Yl6X4cx0mCu=
+rFTQzSk6V7xQVLsU=3D419" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>Sundeep Khanna from Mint</u></=
+a> pointed out about Gensol and BluSmart as a cautionary tale of spreading =
+too thin. In easy terms, expanding into related businesses can fuel innovat=
+ion and create operational synergies. But when companies diversify into ent=
+irely unrelated sectors, things can go downhill fast.=C2=A0</p><p>In this c=
+ase, running two capital-intensive businesses, EV leasing and ride-hailing,=
+ may have stretched Anmol Singh Jaggi beyond his limits.</p><p>The lesson h=
+ere is diversification works best when businesses stay within their circle =
+of competence. Unrelated expansions may look lucrative at first, but they o=
+ften lead to governance lapses, financial mismanagement and, ultimately, a =
+house of cards waiting to collapse. (We must also note that this theory may=
+ not always hold true!)=C2=A0</p><p>That said, we=E2=80=99re not here to pa=
+ss verdicts. Gensol could still be cleared of any wrongdoing. But the damag=
+e is already done. Gensol=E2=80=99s stock has tanked, BluSmart is scramblin=
+g, and investors are questioning the business model itself.</p><p>So now, t=
+he question remains. Can BluSmart truly stand on its own, or was it always =
+just riding on borrowed time?</p><p>Only time will tell.</p><p>Until then=
+=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=
+=99t forget to share this story on=C2=A0</em><a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DIn%25=
+20this%2520story%252C%2520we%2520break%2520down%2520what%25E2%2580%2599s%25=
+20ailing%2520BluSmart.%2520%2520https%253A%252F%252Fditto.sh%252Fmedyfa/1/0=
+1000195ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/VbBNmQMRbUtGvH7=
+PZAfD5I2Efvo=3D419" rel=3D"noreferrer" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%2=
+6url=3Dhttps:%2F%2Fditto.sh%2Fvv9x80/1/01000195ea4a5e2c-506ed16b-359f-4464-=
+b19a-f98682f5f9b4-000000/fRAdszTkQkin0qSP7TbV8R_zpsM=3D419" rel=3D"noreferr=
+er" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">Lin=
+kedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fie81zg%26via=
+=3Dfinshots%26text=3DIn%2520this%2520story%252C%2520we%2520break%2520down%2=
+520what%25E2%2580%2599s%2520ailing%2520BluSmart.%2520/1/01000195ea4a5e2c-50=
+6ed16b-359f-4464-b19a-f98682f5f9b4-000000/M4pbN4a-Rhb2Zm76M0Mf8TaM9_s=3D419=
+" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.=
+</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Note: There a=
+re new developments in the news speculating that Refex and Gensol has calle=
+d off their deal wherein Refex was to </em>takeover 2,997 electric vehicles=
+ from=C2=A0Gensol Engineering.</p><hr style=3D"border:0; border-top:1px sol=
+id #e3e9ed; display:block; height:1px; padding:0; position:relative; width:=
+100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"only-17-of-mille=
+nnials-have-a-term-plan%E2%9D%97" style=3D"font-size:26px; font-weight:700;=
+ margin:0.5em 0 0.2em">Only 17% of millennials have a term plan=E2=9D=97</h=
+3><p>Here=E2=80=99s why getting a term plan early can do wonders for you &a=
+mp; your family:</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey=
+) l(-5%))">Protection</strong>: Simply put, term insurance is where you pay=
+ a small amount of money in exchange for a large amount of protection. This=
+ protection usually kicks in in the event the policyholder passes away.</p>=
+<p>But not just that, if you ever develop a critical illness (eg. cancer) a=
+nd have to quit your job, a term plan can give you a lump sum amount to mak=
+e up for the lost income.</p><p>=E2=9C=85<strong style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Secure Your Parents</strong>: As your parents near reti=
+rement, they may start to rely on your income. And so, a term plan will giv=
+e you peace knowing that they'll be financially supported even in your abse=
+nce.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">L=
+ow Premiums Forever</strong>: A term plan of =E2=82=B91 crore will cost you=
+ much lower premiums at 25 years than at 35. You can even get a =E2=82=B91 =
+crore cover for as little as =E2=82=B910,000 a year if you are young and he=
+althy. Plus, once these premiums are locked in, they remain the same throug=
+hout the term!</p><p>So don=E2=80=99t delay it! As they say, =E2=80=9CThe b=
+est time to buy term insurance was yesterday; the next best time is today.=
+=E2=80=9D</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fditto.sh%2F06jff6%3Fref=3Dfinshots.in/1/01000195ea4a5e2c-506ed16b-3=
+59f-4464-b19a-f98682f5f9b4-000000/O5-OxLIaOfJcXBBR5ekkPa7QCvk=3D419" rel=3D=
+"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">Click here to book a FREE call</a>=C2=A0with D=
+itto Insurance=E2=80=99s certified advisors and get your personalised term =
+insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195ea4a5e2c-506ed16b-359f-4464-b1=
+9a-f98682f5f9b4-000000/SvmXRh3r25jBSPEUJvOWglx4PDg=3D419" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195ea4a5e2c-506ed16b-359f-446=
+4-b19a-f98682f5f9b4-000000/78_hfIDoXkgTgzrIyq3e9qV6BmQ=3D419" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000195ea=
+4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/Pg1X-C2vLDROZr2iPYhxb0Ib=
+KTg=3D419" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F66519e57-c6e1-4046-af43-f98b5b4de2c7%2F/1/010001=
+95ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/Dekurr6ibsfb_Iy9AEay=
+RNKH8V4=3D419" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95ea4a5e2c-506ed16b-359f-4464-b19a-f98682f5f9b4-000000/cjiXczcL0U4Yb2DRLbAO=
+oh4WTGg=3D419" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5182061419727007866==--

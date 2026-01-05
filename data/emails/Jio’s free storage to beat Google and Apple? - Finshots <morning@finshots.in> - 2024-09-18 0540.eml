@@ -1,0 +1,575 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:528d:0:b0:374:b720:f0c6 with SMTP id c13csp428212wrv;
+        Tue, 17 Sep 2024 20:40:16 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFb2GNXO8jPZS6qhUqnke0xrVVaXiIyymLMcnSeJzfUjtMkFvu7ZL6gKvJJzGhl+V/zS17z
+X-Received: by 2002:ac8:584c:0:b0:458:4686:c203 with SMTP id d75a77b69052e-4599d29c930mr316854871cf.46.1726630815908;
+        Tue, 17 Sep 2024 20:40:15 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1726630815; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fYQmx7vLyn+9DZBzxD2thjuTpv7mI8Q/hqtvfFbOztxn/1gr2qapWn7XuBzz++R91L
+         TeOmZ8hCFyRrbwus4cemLFJC8QKnbyM80apn/sTa4qs85NBboECG3aAtMNkS3pZ4bKwh
+         /6igZqLeVq3DYHF78sYldpVseU1cgcF5QIehxU1F0dhKFDSXO0DHZBE87tASTfUn7tDW
+         +UHtfVrtM7NFg5BU+JHhngLP6qHSwv6w5iYXohgVupksUfjakgkVVN5KDU6+N3gAAn3Q
+         WReN12yiIDMIwR7AqjJQJeUObalh+Sx+m6RoLWpRotkGfXBQSdJLnrHF1OZgZUTOlmYp
+         G/Yw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=tPm3J1QoKWZhTLdbOdGPtBirIo/yWGk2jV6BsY6GRHg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=HuBQ4B0ZdpIVeDA4NTQEUs02ZAY9WeHFPAvlVPzKB9L1jwvMlCg0HrtVia0ER1MO5F
+         lsqMWOXxu1aWBQxJPmXSbsbmY9Zm4ofn3VSYgLmzM/VOGFItumdJFNknJXoo7HfhgWoC
+         MbxrvomQJbSLok1lkG+XwivOeSgLZUm5lR76fHVMMUwLSGH6aWpYAlOD7fWgO4OUI7R8
+         DeNiIuJ4C9uUx/XW+IPvemGyj7HCBCYphHG7O2lYRHqY1pC+/EzkV+0SUzHZJa9CKOHT
+         4owQRkEqCESQyuyRyj4WFI80/bWi0SMxoSjALFcRd2QigEECLpp/NppU8JXuG2j7EFME
+         FmgQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=HAofuD9I;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=s2gAP4gr;
+       spf=pass (google.com: domain of 0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@mailer.finshots.in
+Return-Path: <0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-459aaf34c44si91324031cf.598.2024.09.17.20.40.15
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 17 Sep 2024 20:40:15 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=HAofuD9I;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=s2gAP4gr;
+       spf=pass (google.com: domain of 0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1726630815;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=RhZX32NNbQRIxNLcS+keVeX8LZCZ1PyYqSAHWy5OTCQ=;
+	b=HAofuD9I7XRhRiptNucHzeqkgz0RlCznVOMXvGv+XYxa70G8cLbsJ4H5UMpGbSDX
+	Dlf9a66bFwD7lo8HSOPfKaegKUhNrpRfNdPyojMVa1g8qEzOtleZmvErxv1NvpHrC9V
+	Hcs90pjY7wMntpoQ1Oy2k61lKcldnpkp/2QPiNjc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1726630815;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=RhZX32NNbQRIxNLcS+keVeX8LZCZ1PyYqSAHWy5OTCQ=;
+	b=s2gAP4grpm5K9zSSeuNyEIAvKRGoYSYQzjZChWl/RS1IGtJ+rCy7A0fYqdbAePO9
+	wIdizl8c+HSTsg+TNpuPeeFkdUvVBCebxbPnkEGxV3T3givc1blk0JlzpBgeCSoBSl0
+	2IZilywgeAl+E21fo23P+bTakgmOcrgky42NsTI4=
+Content-Type: multipart/alternative;
+ boundary="===============6897905828415623712=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Jio=E2=80=99s_free_storage_to_beat_Google_and_Apple=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 18 Sep 2024 03:40:15 +0000
+Message-ID: <0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.18-23.251.230.209
+
+--===============6897905828415623712==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about Jio’s new freebie and the brain behind it.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+India’s cloud storage demand is booming. And there’s plenty of evidence to back
+this up.
+
+The public cloud market is set to hit $13 billion
+[https://www.linkedin.com/pulse/indias-cloud-market-soars-2024-game-changer-tech-industry-singh-ivqqf] 
+by the end of 2024. It’s already been growing at a blistering pace — 24%
+annually over the last three years, to be precise. And it could contribute 8% to
+India’s GDP (Gross Domestic Product or the value of all the goods and services
+the country produces) by 2026.
+
+Naturally, Reliance has sniffed an opportunity here. And it’s not hard to see
+why.
+
+Cloud storage lets people and businesses store all their data — files, photos,
+videos, everything, online. And Reliance’s Jio, with its 490 million users, is
+now the world’s largest mobile data company. Each Jio user consumes around 30 GB
+of data per month, and Jio’s network handles a whopping 8% of global mobile
+traffic.
+
+So, in true Jio fashion, they decided to offer free cloud storage services.
+
+At the recent Reliance Industries annual meeting
+[https://x.com/finshots/status/1829096667317977321], MD and Chairman Mukesh
+Ambani made a simple but bold announcement. Come Diwali, Jio users will get up
+to 100 GB of free cloud storage to securely store and access all their digital
+content.
+
+And that feels like yet another disruption in the making. Just think about it. 
+Apple charges
+[https://www.moneycontrol.com/news/business/companies/jio-users-to-get-100-gb-of-free-cloud-storage-starting-diwali-says-ril-chairman-ambani-12809771.html] 
+₹75 a month for 50 GB of iCloud storage, and Google’s 100 GB plan sets you back
+₹130 a month once you max out the free limit. But Jio’s offer comes with no
+strings attached. It completely blows these paid subscriptions out of the water.
+
+Sounds familiar, doesn’t it?
+
+Remember when Jio launched 4G in 2016?
+
+It turned the telecom industry upside down by offering free data and calls for
+months, building a massive user base in no time. And once the numbers were
+there, Jio secured partnerships with giants like Facebook and Google, who
+invested billions into Jio Platforms.
+
+So, maybe we’ll see the same playbook with Jio Cloud. And by Diwali, Jio could
+quietly start capturing a huge chunk of the cloud storage market practically
+overnight.
+
+But this time, the story might be slightly different because there’s a twist.
+Right now it’s not just about shaking up the cloud storage market. There’s
+something bigger at play here.
+
+Enter Jio Brain
+[https://theunitedindian.com/news/blog?Jio-brain-Jio-AI-cloud&b=313&c=4#:~:text=Mukesh%20Ambani%20also%20shared%20the,and%20other%20valuable%20digital%20content.]
+, the company’s ambitious AI initiative. It aims to build artificial
+intelligence (AI) and machine learning models.
+
+And here’s the thing. These models need data, lots of it. And with millions of
+users uploading their files to Jio’s cloud, they’ll have access to a goldmine of
+information — everything from user behaviour to search patterns. All this data
+is key to creating AI solutions that address India’s unique challenges.
+
+Mukesh Ambani sees this as the future. His vision, “AI Everywhere for Everyone”
+is about democratising AI. So Reliance plans to make AI affordable for all.
+
+And it may make sense too. Because this new strategy isn’t just about shaking
+things up. It’s about creating something groundbreaking.
+
+See, right now, the AI scene is dominated by giants like OpenAI, Google,
+Microsoft and Amazon. But Jio’s entry could flip the script. With access to data
+from millions of users, Jio has the potential to drive AI innovations tailored
+to India’s unique needs.
+
+Imagine AI tools designed specifically for Indian farmers, students or small
+businesses, all powered by data from Jio’s vast network.
+
+Jio has already hinted that its cloud storage could lay the groundwork for AI
+tools that help farmers predict crop yields more accurately, assist rural
+healthcare workers in diagnosing diseases faster, or provide personalised
+learning platforms for millions of students.
+
+So if you look at it, Jio’s free storage isn’t just a tech offering. It’s a
+potential game-changer for small businesses and innovation. To put things in
+perspective, currently, 49% of companies
+[https://www.ndtvprofit.com/technology/cloud-adoption-has-accelerated-indias-innovation-will-drive-generative-ai-success-ey-ficci] 
+in India use cloud services for data infrastructure, and 40% rely on it for
+productivity. So, the demand is there, and Jio may be stepping in at just the
+right moment.
+
+This move could also kick off a new trend in India’s cloud market. With free
+storage on offer, millions might dive in just like they did with Jio’s mobile
+plans back in 2016. It’s a tried-and-tested play ― hook users with freebies,
+then roll out paid options once they’re hooked. This could drive even more
+Indians to adopt cloud storage.
+
+But it’s not all smooth sailing.
+
+For starters, there are concerns about data security and privacy when a single
+company controls so much information. This has been a worry since the days of
+free Facebook and Google services.
+
+Then, there’s the part about switching cloud providers, which isn’t exactly a
+walk in the park. People get comfortable with how platforms like Google Drive
+and iCloud operate, especially since they’re closely linked to their devices and
+apps. Businesses, too, have set up their entire workflows around these
+platforms, making any switch a potential headache.
+
+And finally, let’s not forget the heavyweights already making waves in India’s
+cloud market. For context, Google Cloud overall raked in $33 billion in 2023 and
+finally turned a profit with $191 million after years of hefty infrastructure
+investments. Today, India is a key market for them and they’re actively courting
+Indian startups with discounts to lure them to their cloud. And Apple isn’t
+sitting idle either. It’s eyeing India’s growing market for iCloud and has even
+faced legal pushback for trying to push users exclusively into its cloud
+ecosystem. With India becoming one of Apple’s biggest markets, it’s betting big
+on expanding its cloud presence too.
+
+So, we’ll have to wait and see if Jio’s deep pockets and bold plans can carve
+out a competitive edge in cloud storage, taking on Google and Apple’s years of
+experience.
+
+Right now, Mukesh Ambani aims to boost Reliance’s telecom revenue to $100
+billion
+[https://www.rediff.com/money/report/ambani-unveils-growth-roadmap-for-reliance/20240829.htm] 
+in the coming years and double the profits. Jio is also laying the groundwork
+for a national AI infrastructure in Jamnagar, complete with gigawatt-scale,
+AI-ready data centres powered by green energy. Plus, they’re rolling out Jio
+PhoneCall AI, which integrates AI into every call you make.
+
+Will Jio’s “old wine in a new bottle” trick work its magic?
+
+Well, it’s too early to tell. Jio Cloud is still in its early days, just like
+India’s cloud market, which currently accounts for only 1.5%
+[https://www.ibef.org/blogs/india-s-revolution-in-cloud-computing-and-data] of
+the global public cloud space. But, as always with Jio, there are sure to be
+surprises along the way.
+
+We’ll just have to see if this shiny new free cloud storage can shift Indian
+users’ perceptions and draw them into the Jio ecosystem, all while pushing
+competitors to rethink their pricing strategies.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20Jio's%20new%20freebie%20and%20the%20brain%20behind%20it%20https%3A%2F%2Fditto.sh%2Fa94eja]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/wqvvqm] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/06jgf5&via=finshots&text=An%20explainer%20on%20Jio's%20new%20freebie%20and%20the%20brain%20behind%20it]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today! Click here to book a FREE call
+[https://ditto.sh/28snmk] with our IRDAI-certified advisors to understand the
+importance of Term Insurance.
+--===============6897905828415623712==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/DYOhoL8fFHEaEr2CLw4Md=
+ga1QWg=3D392"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Jio=E2=80=99s free storage to beat Google and Apple?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/Jioi.png" a=
+lt=3D"Jio=E2=80=99s free storage to beat Google and Apple? | Finshots Daily=
+ Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about Jio=E2=80=99s ne=
+w freebie and the brain behind it.</em></p><!--kg-card-begin: hr--><hr styl=
+e=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pad=
+ding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D=
+"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; =
+font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>India=E2=80=99s clo=
+ud storage demand is booming. And there=E2=80=99s plenty of evidence to bac=
+k this up.</p><p>The public cloud market is set to <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fpulse%2Findia=
+s-cloud-market-soars-2024-game-changer-tech-industry-singh-ivqqf/1/01000192=
+03376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/ZUhtvLSQLJYiPzufYtdiQC=
+spif4=3D392" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">hit $13 billion</a> by the end of 2024. It=
+=E2=80=99s already been growing at a blistering pace =E2=80=94 24% annually=
+ over the last three years, to be precise. And it could contribute 8% to In=
+dia=E2=80=99s GDP (Gross Domestic Product or the value of all the goods and=
+ services the country produces) by 2026.</p><p>Naturally, Reliance has snif=
+fed an opportunity here. And it=E2=80=99s not hard to see why.</p><p>Cloud =
+storage lets people and businesses store all their data =E2=80=94 files, ph=
+otos, videos, everything, online. And Reliance=E2=80=99s Jio, with its 490 =
+million users, is now the world=E2=80=99s largest mobile data company. Each=
+ Jio user consumes around 30 GB of data per month, and Jio=E2=80=99s networ=
+k handles a whopping 8% of global mobile traffic.</p><p>So, in true Jio fas=
+hion, they decided to offer free cloud storage services.</p><p>At the recen=
+t <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fx.com%=
+2Ffinshots%2Fstatus%2F1829096667317977321/1/0100019203376652-7f108263-3a94-=
+4597-bb58-c0759e88946b-000000/HjOqZJgCBEoAR68Lr7oz8l47MYY=3D392" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Reliance Industries annual meeting</a>, MD and Chairman Mukesh Amba=
+ni made a simple but bold announcement. Come Diwali, Jio users will get up =
+to 100 GB of free cloud storage to securely store and access all their digi=
+tal content.</p><p>And that feels like yet another disruption in the making=
+. Just think about it. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbusiness%2Fcompanies%2Fjio-use=
+rs-to-get-100-gb-of-free-cloud-storage-starting-diwali-says-ril-chairman-am=
+bani-12809771.html/1/0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-=
+000000/ll2JQF-zHrLIT5Dvp6dyvThLlrQ=3D392" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">Apple charges</=
+a> =E2=82=B975 a month for 50 GB of iCloud storage, and Google=E2=80=99s 10=
+0 GB plan sets you back =E2=82=B9130 a month once you max out the free limi=
+t. But Jio=E2=80=99s offer comes with no strings attached. It completely bl=
+ows these paid subscriptions out of the water.</p><p>Sounds familiar, doesn=
+=E2=80=99t it?</p><p>Remember when Jio launched 4G in 2016?</p><p>It turned=
+ the telecom industry upside down by offering free data and calls for month=
+s, building a massive user base in no time. And once the numbers were there=
+, Jio secured partnerships with giants like Facebook and Google, who invest=
+ed billions into Jio Platforms.</p><p>So, maybe we=E2=80=99ll see the same =
+playbook with Jio Cloud. And by Diwali, Jio could quietly start capturing a=
+ huge chunk of the cloud storage market practically overnight.</p><p>But th=
+is time, the story might be slightly different because there=E2=80=99s a tw=
+ist. Right now it=E2=80=99s not just about shaking up the cloud storage mar=
+ket. There=E2=80=99s something bigger at play here.</p><p>Enter <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftheunitedindian.com=
+%2Fnews%2Fblog%3FJio-brain-Jio-AI-cloud%26b=3D313%26c=3D4%23:~:text=3DMukes=
+h%2520Ambani%2520also%2520shared%2520the,and%2520other%2520valuable%2520dig=
+ital%2520content./1/0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-0=
+00000/2VssntkGGueNXCfvo5GdHnS9k1Y=3D392" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Jio Brain</a>, t=
+he company=E2=80=99s ambitious AI initiative. It aims to build artificial i=
+ntelligence (AI) and machine learning models.</p><p>And here=E2=80=99s the =
+thing. These models need data, lots of it. And with millions of users uploa=
+ding their files to Jio=E2=80=99s cloud, they=E2=80=99ll have access to a g=
+oldmine of information =E2=80=94 everything from user behaviour to search p=
+atterns. All this data is key to creating AI solutions that address India=
+=E2=80=99s unique challenges.</p><p>Mukesh Ambani sees this as the future. =
+His vision, =E2=80=9CAI Everywhere for Everyone=E2=80=9D is about democrati=
+sing AI. So Reliance plans to make AI affordable for all.</p><p>And it may =
+make sense too. Because this new strategy isn=E2=80=99t just about shaking =
+things up. It=E2=80=99s about creating something groundbreaking.</p><p>See,=
+ right now, the AI scene is dominated by giants like OpenAI, Google, Micros=
+oft and Amazon. But Jio=E2=80=99s entry could flip the script. With access =
+to data from millions of users, Jio has the potential to drive AI innovatio=
+ns tailored to India=E2=80=99s unique needs.</p><p>Imagine AI tools designe=
+d specifically for Indian farmers, students or small businesses, all powere=
+d by data from Jio=E2=80=99s vast network.</p><p>Jio has already hinted tha=
+t its cloud storage could lay the groundwork for AI tools that help farmers=
+ predict crop yields more accurately, assist rural healthcare workers in di=
+agnosing diseases faster, or provide personalised learning platforms for mi=
+llions of students.</p><p>So if you look at it, Jio=E2=80=99s free storage =
+isn=E2=80=99t just a tech offering. It=E2=80=99s a potential game-changer f=
+or small businesses and innovation. To put things in perspective, currently=
+, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nd=
+tvprofit.com%2Ftechnology%2Fcloud-adoption-has-accelerated-indias-innovatio=
+n-will-drive-generative-ai-success-ey-ficci/1/0100019203376652-7f108263-3a9=
+4-4597-bb58-c0759e88946b-000000/wPph3oBsFJ07ehs5dg_rIwJwaKk=3D392" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">49% of companies</a> in India use cloud services for data infrast=
+ructure, and 40% rely on it for productivity. So, the demand is there, and =
+Jio may be stepping in at just the right moment.</p><p>This move could also=
+ kick off a new trend in India=E2=80=99s cloud market. With free storage on=
+ offer, millions might dive in just like they did with Jio=E2=80=99s mobile=
+ plans back in 2016. It=E2=80=99s a tried-and-tested play =E2=80=95 hook us=
+ers with freebies, then roll out paid options once they=E2=80=99re hooked. =
+This could drive even more Indians to adopt cloud storage.</p><p>But it=E2=
+=80=99s not all smooth sailing.</p><p>For starters, there are concerns abou=
+t data security and privacy when a single company controls so much informat=
+ion. This has been a worry since the days of free Facebook and Google servi=
+ces.</p><p>Then, there=E2=80=99s the part about switching cloud providers, =
+which isn=E2=80=99t exactly a walk in the park. People get comfortable with=
+ how platforms like Google Drive and iCloud operate, especially since they=
+=E2=80=99re closely linked to their devices and apps. Businesses, too, have=
+ set up their entire workflows around these platforms, making any switch a =
+potential headache.</p><p>And finally, let=E2=80=99s not forget the heavywe=
+ights already making waves in India=E2=80=99s cloud market. For context, Go=
+ogle Cloud overall raked in $33 billion in 2023 and finally turned a profit=
+ with $191 million after years of hefty infrastructure investments. Today, =
+India is a key market for them and they=E2=80=99re actively courting Indian=
+ startups with discounts to lure them to their cloud. And Apple isn=E2=80=
+=99t sitting idle either. It=E2=80=99s eyeing India=E2=80=99s growing marke=
+t for iCloud and has even faced legal pushback for trying to push users exc=
+lusively into its cloud ecosystem. With India becoming one of Apple=E2=80=
+=99s biggest markets, it=E2=80=99s betting big on expanding its cloud prese=
+nce too.</p><p>So, we=E2=80=99ll have to wait and see if Jio=E2=80=99s deep=
+ pockets and bold plans can carve out a competitive edge in cloud storage, =
+taking on Google and Apple=E2=80=99s years of experience.</p><p>Right now, =
+Mukesh Ambani aims to boost Reliance=E2=80=99s telecom revenue to <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.rediff.com%=
+2Fmoney%2Freport%2Fambani-unveils-growth-roadmap-for-reliance%2F20240829.ht=
+m/1/0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/dCuaJ5tc87=
+T9zbwX5X6yQ3WAMjc=3D392" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">$100 billion</a> in the coming y=
+ears and double the profits. Jio is also laying the groundwork for a nation=
+al AI infrastructure in Jamnagar, complete with gigawatt-scale, AI-ready da=
+ta centres powered by green energy. Plus, they=E2=80=99re rolling out Jio P=
+honeCall AI, which integrates AI into every call you make.</p><p>Will Jio=
+=E2=80=99s =E2=80=9Cold wine in a new bottle=E2=80=9D trick work its magic?=
+</p><p>Well, it=E2=80=99s too early to tell. Jio Cloud is still in its earl=
+y days, just like India=E2=80=99s cloud market, which currently accounts fo=
+r <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ib=
+ef.org%2Fblogs%2Findia-s-revolution-in-cloud-computing-and-data/1/010001920=
+3376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/WGKQblVBM4qcU90Am-i1iEx=
+7G2s=3D392" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">only 1.5%</a> of the global public cloud spac=
+e. But, as always with Jio, there are sure to be surprises along the way.</=
+p><p>We=E2=80=99ll just have to see if this shiny new free cloud storage ca=
+n shift Indian users=E2=80=99 perceptions and draw them into the Jio ecosys=
+tem, all while pushing competitors to rethink their pricing strategies.</p>=
+<p>Until then=E2=80=A6</p><p><em>Don't forget to share this story on <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.c=
+om%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520Jio's%2520new%2520freebie%25=
+20and%2520the%2520brain%2520behind%2520it%2520https%253A%252F%252Fditto.sh%=
+252Fa94eja/1/0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/H=
+Y_A_S1E3MVGrEiU5qp4h_2tUqQ=3D392" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fwqvvqm/1/0100=
+019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/tZ991wr_-18nWpVpmA=
+tONUpCnSE=3D392" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3F=
+url=3Dhttps:%2F%2Fditto.sh%2F06jgf5%26via=3Dfinshots%26text=3DAn%2520explai=
+ner%2520on%2520Jio's%2520new%2520freebie%2520and%2520the%2520brain%2520behi=
+nd%2520it/1/0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/MF=
+fpYmyK6TdWE_0ybM_vBvoPdi4=3D392" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=
+=93=A2 Ready for even more simplified updates? Dive into Finshots TV, our Y=
+ouTube channel, where we break down the latest in business and finance into=
+ easy-to-understand videos =E2=80=94 just like our newsletter, but with vis=
+uals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001920=
+3376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/xwc_sQVe3LbPs3CN-vMRwmG=
+7Rkk=3D392" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">here</a> to hit that subscribe button and joi=
+n the Finshots community today!</p><!--kg-card-begin: hr--><hr style=3D"bor=
+der:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; =
+position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><=
+!--kg-card-end: hr--><h3 id=3D"your-ultimate-term-insurance-checklist-" sty=
+le=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Your ultimate =
+Term Insurance checklist!</h3><!--kg-card-begin: image--><figure class=3D"k=
+g-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/09/I=
+mage_20240912_124515_169.png" class=3D"kg-image" style=3D"display:block; he=
+ight:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!-=
+-kg-card-end: image--><p>Secure the future of your family today! <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F28snmk/=
+1/0100019203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/CBo5G2qgtBwq=
+dl3EnmEMMGVgEj0=3D392" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">Click here to book a FREE call</a>=
+ with our IRDAI-certified advisors to understand the importance of Term Ins=
+urance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019203376652-7f108263-3a94-4597-bb=
+58-c0759e88946b-000000/mynsT4fU1wFSVGHmOYKaPXpONlI=3D392" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019203376652-7f108263-3a94-459=
+7-bb58-c0759e88946b-000000/X_j55N7_MV0lSl20U0A-a6nPfLU=3D392" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019203=
+376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/ly6Kn1Gm_BcBZu4_32S4Zwuw=
+cgQ=3D392" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F2d675647-f1c7-44d1-86a3-d9785fe57541%2F/1/010001=
+9203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/Fae81HoYYnRwmBqOguZF=
+5gannb0=3D392" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9203376652-7f108263-3a94-4597-bb58-c0759e88946b-000000/9wO6sjwqv1Txw_xqMFdq=
+AEfYQ8E=3D392" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6897905828415623712==--

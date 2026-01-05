@@ -1,0 +1,813 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6d89:b0:1ce:d89e:f2a5 with SMTP id wl9csp3282944pzb;
+        Sat, 21 Dec 2024 20:07:18 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFTLuMlo/y/6buFwzTwDbRMGvuzHcVUw/v26wL/9AfXe5WNoalfx8SwErOt3BfXXsuR0ZHJ
+X-Received: by 2002:a05:620a:1aa0:b0:7b6:cf60:3967 with SMTP id af79cd13be357-7b9ba83aa13mr1259331085a.62.1734840438717;
+        Sat, 21 Dec 2024 20:07:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1734840438; cv=none;
+        d=google.com; s=arc-20240605;
+        b=PSZKJPW/6etdx/NyvI0zzYF/C1n3VOj6oDRX0q5Z3+o9/V286UZOjz58lTj2WDoDoE
+         9t7eqoTKlPi24AnIczE8lDKCzh//IOIwmdzoRg3vBNaSO8ygTQZv1kROtv6o4nQ5d59W
+         LobGgtyf/nTFB+aF0CSRNZsek1T3d+jQb2f/hFERkHkBkX/3/wSr7hkdn/bYdtsIYHXg
+         h0u3iYPeOsRuLsKT5UHSlz/BrtX9DKqWZk9UPBjxiE5k49tGLinSMmK7ovDZ2XehcfQp
+         0/ODZlfFfsDl5UImFGc1zQhQYATBwIZ+HNdIsPzJz/6Yi1wbsNMMZWZPB8UXa7rqQIKI
+         lOZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=0WPp7OpqqtIOdk2odHtaRJe6aB5q/GpvBNgk9e3j2mI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=gdGL+oDhfuEBO4Sbc0a+L9jBH7pDyGttc5iolMD5opMMwRAHPvy+QhjskbvjTFuuhS
+         aUvj3Yyy4qWgrXOgniT5ysAB32Xd5jIETX6E0iO/0LPFJ0h9YCcIy6lV0GG85PbAhMRb
+         J3ry8pIcXc4GHAkgVWTlqROyYdLKIy493YWS2JxPgBPfh4M0/q7Vk9IATB2e+9xrsCU6
+         ag1yYPIWhAY33xHorBxdmojMax7UNUNFLo3/iF0NBUvhvnz3mXPuJT6qjrksSFh/b6Hy
+         R/LeExHXG/3xFDFEK0rSECwRyQKr6sjWGPiEQQZS5v4X9AonaLtAotaC3Xo/6ue1WUTe
+         nR4g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=WKRPJGJN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="kn/RXQqB";
+       spf=pass (google.com: domain of 01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@mailer.finshots.in designates 54.240.11.44 as permitted sender) smtp.mailfrom=01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@mailer.finshots.in
+Return-Path: <01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@mailer.finshots.in>
+Received: from a11-44.smtp-out.amazonses.com (a11-44.smtp-out.amazonses.com. [54.240.11.44])
+        by mx.google.com with ESMTPS id af79cd13be357-7b9ac478dd7si774956785a.224.2024.12.21.20.07.18
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 21 Dec 2024 20:07:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@mailer.finshots.in designates 54.240.11.44 as permitted sender) client-ip=54.240.11.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=WKRPJGJN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="kn/RXQqB";
+       spf=pass (google.com: domain of 01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@mailer.finshots.in designates 54.240.11.44 as permitted sender) smtp.mailfrom=01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1734840438;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=IGSpqH+6b1d1pxHFrprRLiPCXEOSp6S5RsPWsU2SwrY=;
+	b=WKRPJGJNCLPjFlyTCc9DO6FrJ5LVWYwZDO4H6jL3oDR8UTko/sFdvXVrCJ0FOOxf
+	8ayGnEtq/wvF1/v4v+e7QhNL1+vX5dd5NW36H/Uizs/0n5kcUAapP1uRW3ofPQAkSKZ
+	zTfornM8NnEz8AkqTKwqlzEKlWOIzEywDD5JxwBM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1734840438;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=IGSpqH+6b1d1pxHFrprRLiPCXEOSp6S5RsPWsU2SwrY=;
+	b=kn/RXQqBSNY4ge6el+3RfhjxbqhceAqUzQMUNHvnNMXT3DZpR/tXacbulVsvkUyQ
+	m1N/kiHlnfYCAHsxhkZLrvmcAq5Avg8893NVJa2MwocVfJc5PypBMVAkPv2uLonUqf4
+	QzBRRkyNFyNcy/IfFZCd2pcSwJlRRo05g9Km+b6A=
+Content-Type: multipart/alternative;
+ boundary="===============3364984774971354881=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_The_Santa_Claus_rally=2C_coffee_badging_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 22 Dec 2024 04:07:18 +0000
+Message-ID: <01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.22-54.240.11.44
+
+--===============3364984774971354881==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+Hey folks!
+
+Ever felt like you=E2=80=99re just pretending to show up at work? You know,=
+ reaching the
+office, grabbing your chai or coffee, popping into a couple of meetings,
+catching up with colleagues, and then quietly sneaking out by lunchtime? If=
+ that
+sounds familiar, congratulations, you might just be a =E2=80=9Ccoffee badger
+[https://www.youtube.com/watch?v=3DmJG4MdepNSA]=E2=80=9D!
+
+This quirky term was coined by Owl Labs in its 2023 State of Hybrid Work re=
+port.
+And it describes employees who show up at the office just to prove that the=
+y=E2=80=99re
+working, only to head home, slip into comfy pyjamas and continue working
+remotely until clock-out time.
+
+And while this trend might sound a bit far-fetched, it=E2=80=99s apparently=
+ happening
+right here in India
+[https://www.livemint.com/mint-lounge/ideas/coffee-badging-workplace-return=
+-to-office-111706446316111.html]=20
+too, especially in hybrid workplaces where fixed office days don=E2=80=99t =
+exactly suit
+everyone=E2=80=99s preferences.
+
+In the US though, coffee badging seems to be more rampant. More than half of
+hybrid employees reportedly engage in it, dragging themselves to the office=
+ on
+days they=E2=80=99d rather stay home.
+
+If you=E2=80=99re wondering why, well, it=E2=80=99s partly because the US j=
+ob market=E2=80=99s cooling.
+Last month they added just 2.3 lakh jobs =E2=80=94 a steep drop from the 4 =
+lakh jobs
+added monthly in 2022. With fewer opportunities to job-hop, many employees =
+are
+playing it safe. Basically, they=E2=80=99re holding onto jobs that offer so=
+me form of
+flexibility, even if it means sneaking out midday.
+
+But here=E2=80=99s the thing. Employers seem to have caught on to this litt=
+le secret.
+Some companies are cracking down, mandating specific office days, or even
+telling employees to quit if they=E2=80=99re not on board.
+
+Would you risk coffee badging to fight for flexibility, or stick to your
+employer=E2=80=99s rules?
+
+Well, we don=E2=80=99t know about you, but numbers from the Indian Staffing=
+ Federation
+suggest that flexible jobs are actually on the rise in India. For context, =
+the
+country added 2.2 lakh
+[https://economictimes.indiatimes.com/jobs/hr-policies-trends/220000-flexib=
+le-jobs-created-in-2023-24-isf-report/articleshow/111664795.cms?from=3Dmdr]=
+=20
+new flexible jobs in 2023, which is a 15% increase from the previous year.
+
+And while these figures aren=E2=80=99t earth-shattering, the trend is promi=
+sing. So,
+maybe, just maybe, it means we won=E2=80=99t have to resort to coffee badgi=
+ng after all.
+What do you think?
+
+Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=B5
+
+Unfold [https://www.youtube.com/watch?v=3DNuW7wGnShrM] by Karthick Iyer
+
+You can thank our reader, Gauri Vaidyanathan for this beautiful rec.
+
+Ready to roll?
+
+What caught our eye this week =F0=9F=91=80
+
+What's the Santa Claus rally, anyway?
+
+What do Santa Claus and the stock markets have in common?
+
+Well, turns out they both get a little extra jolly during the Christmas sea=
+son.
+And no, we=E2=80=99re not making this up. Since 1969
+[https://www.cnbc.com/2024/12/11/whats-behind-the-santa-claus-rally-and-wha=
+t-it-means-for-stocks.html]
+, the S&P 500, an important stock market index, has rallied by an average of
+1.3% during the last five trading days of December and the first two of Jan=
+uary.
+And it=E2=80=99s even got a festive name =E2=80=94 the Santa Claus rally.
+
+But why does this even happen, you ask?
+
+Well, you see, the US tax year runs from January to December unlike India=
+=E2=80=99s
+April to March cycle. And by December, investors take a closer look at their
+portfolios. If they see that they=E2=80=99re holding stocks that haven=E2=
+=80=99t performed well,
+they sell them to book losses. This helps them offset gains made on other
+investments and reduce their overall tax burden.
+
+Now, you might think all that selling would drag markets down, right? Well,=
+ it
+does=E2=80=A6 temporarily. But here=E2=80=99s the twist. Investors often pl=
+an to buy back those
+very stocks. Enter the January Effect.
+
+They patiently wait to follow something called the =E2=80=98wash rule=E2=80=
+=99, which suggests
+that you can=E2=80=99t claim a tax loss on a stock if you buy it back withi=
+n 30 days of
+selling. So, investors patiently wait for the clock to run out and then swo=
+op in
+to repurchase their stocks, creating fresh demand and lifting the markets a=
+s the
+new year kicks off.
+
+And since the US stock markets are like trendsetters, their moves ripple
+[https://pdf.sciencedirectassets.com/280170/1-s2.0-S0970389621X00031/1-s2.0=
+-S0970389621000173/main.pdf?X-Amz-Security-Token=3DIQoJb3JpZ2luX2VjENr%2F%2=
+F%2F%2F%2F%2F%2F%2F%2F%2FwEaCXVzLWVhc3QtMSJHMEUCIQDJoNAob1ZjvMChH1a4RLoVKrt=
+xQZaSTAN1Ao1mDoTcfgIgYX%2BEisYwB6Q8%2F%2BCtphcT%2BfrsYxRL31AbIJo7fNFvMLcqvA=
+UIo%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FARAFGgwwNTkwMDM1NDY4NjUiDCplXF9BpvbIc6N=
+dtCqQBYtlHW2qdcDae%2BdbRpnr7gIjVKTXDJqToq6Ol611Tlz3rargFujXpx23hOFJwDjCgKgd=
+YFu8SyZwfn8A0KT8Oh661ueTDubb0GUPt0eJs%2Fjnov3urPXG%2Bfe9FC7B6ty6KXr3RRoSBaa=
+NuY9kINqSjuzHojJ4riBTAyU7JKBNJMBdvrDC8Z2e82XTP0IB%2FKPRsET7%2Bq99isCb9yfV%2=
+Bdar8lyESFCDJsiM%2Btpu4o9ENJsYvWIxNO%2Bk%2BgC1b05g4Xw1VAVvp7wUaiw2mEUqr8Pqs=
+fbVZAB5RCp3Z2bbDbV%2BiHWP8WM4sqPJK%2Fzz4FkcIQVp5ijVD3tg%2BLT8TxMYHQZ%2FS1i7=
+Te3bzROeFNvnm030kDfTHtMwsapdG%2FLLaKfMm%2B5FdBQ2ZCytFS6D09%2FvwsL%2Fr%2Ft4X=
+FVDkrzbAmVf8pHrBDMNDMUw0tVytN%2B%2BtaBiXMFDMWpXffvs3QBLqIsNGQsqESN78m3LHxvY=
+FCsPvTHSAot%2FNEbZ1k5yejItI99ME3ksDg4sHAcJ6MSVFC09aswkiggg0HUgMrKHWP9vP5v1V=
+erEfbsIgjBZ9Ar8ozRKLelGcjJEGdtPeb8dgP87UqUi8qalZwsUTpOdfXUfBNfMmuLsLV3%2Fun=
+yQrJuU70%2B1KkWuXl%2BLfvYYaJrBIqaoc%2BLqbJrRShm8b16Xuwn9AJ%2B4pLvb9WQuQz%2B=
+%2BUBMSSvVv9hoovw8jIuPtTkCKpYqZDpfJ4MhAWC6gwgf%2FVZWf8TrDBNoEBWj5PmTEH%2FDV=
+Wu3YJj9yCsoT10jvOZDWceZlHXzgIoRjE5zkDuxKzVhS4%2Fx0bnpIZDiSIkLr03GdWccUq8uE3=
+3BABSTqzLSN5HzcDpHbMXwB%2FB%2FrVHmfqvBwW8SD%2Bfa0MN6RmrsGOrEBxMZkU2GZ6zpfWB=
+qUl7LDpgpAejMYdc9zOi17VyfpPsPHMAQIlA8mcMr6aswYFrR8jGlyx8M1nE4hZD5K2kmt%2F%2=
+FUEJ7bTpyCk5uNoNqEZZ3KpDRSxfzdM%2ByETLH3oxdagSeF9zaen9682Z%2BfUfEImBJcNy8zq=
+ZmdvhaPNxp%2FvFEzU80IkQhdeuWRESoQONGmlPRR45OhE2H7Qzq8SFrHTjFV6rbtJ90gXZ0Frv=
+Xl%2FyXHQ&X-Amz-Algorithm=3DAWS4-HMAC-SHA256&X-Amz-Date=3D20241221T093755Z&=
+X-Amz-SignedHeaders=3Dhost&X-Amz-Expires=3D300&X-Amz-Credential=3DASIAQ3PHC=
+VTY2ROSERAG%2F20241221%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=3D94=
+b65eae4f06c61dcc31faf6faadc68d2f77711329ffb1972d4ac90e8c89f6d1&hash=3Db33c3=
+b3ca09f969d95b2d46a7dde4b0b8003a602268d15d9da47e0561790504f&host=3D68042c94=
+3591013ac2b2430a89b270f6af2c76d8dfd086a07176afe7c76c2c61&pii=3DS09703896210=
+00173&tid=3Dspdf-c0f9b3b7-f5ce-406f-8a75-4e9a1ad7f389&sid=3D663b86901ae6f34=
+9964beac9b2ec069a45eegxrqb&type=3Dclient&tsoh=3Dd3d3LnNjaWVuY2VkaXJlY3QuY29=
+t&ua=3D0b0b59035750045253&rr=3D8f56e56e6c627f4b&cc=3Din]=20
+across the globe. And other markets like India=E2=80=99s for instance, take=
+ cues from
+these rallies.
+
+Now, we were curious about this and crunched the numbers to check how much =
+the
+Santa Claus Rally affected India=E2=80=99s markets and we found out that si=
+nce 2020,
+indices like the BSE SENSEX and NIFTY 50 have gained an average of 2.5% dur=
+ing
+the last week of December and the first week of January.
+
+But here=E2=80=99s the catch. The party seems to be losing its sparkle. The=
+ most
+significant rally was between December 2021 and January 2022, and the gains=
+ have
+been shrinking ever since.
+
+And this year might be even quieter. That=E2=80=99s because the US Federal =
+Reserve
+recently cut interest rates by 0.25%. That=E2=80=99s like waving a shiny lu=
+re at foreign
+investors, tempting them to pull money out of India and reinvest in the US.
+
+But hey, who=E2=80=99s saying that this can=E2=80=99t spark some excitement=
+ back home too? If
+the US markets rally, maybe, just maybe, the festive cheer will spread, and
+we=E2=80=99ll see a little Santa Claus magic here as well. What do you thin=
+k?
+
+Infographic =F0=9F=93=8A
+
+This Day in Financial History =F0=9F=93=9C
+
+16th of December 1773 =E2=80=93 The Boston Tea Party sows the seeds of Amer=
+ican
+liberation
+
+It wouldn=E2=80=99t be an exaggeration to say that the British crown contro=
+lled nearly
+half of the world, spanning almost three centuries. Over 65 countries that =
+were
+earlier British colonies have claimed independence so far.
+
+But do you know which nation was the first to free itself from British cont=
+rol?
+
+Well, it was none other than the United States of America. On July 4, 1776,=
+ 13
+American colonies
+[https://history.state.gov/milestones/1776-1783/declaration#:~:text=3DBy%20=
+issuing%20the%20Declaration%20of,colonists'%20motivations%20for%20seeking%2=
+0independence.]=20
+severed their ties with Great Britain. However, the British government
+officially recognised the independence declaration only in 1783.
+
+But the Boston Tea Party of December 16, 1773, was what sowed the seeds of =
+the
+American Revolution for liberty.
+
+You would be surprised to know that it was not the Indigenous people of Ame=
+rica
+who revolted against British control. The colonists, who couldn=E2=80=99t t=
+olerate
+British rule's whims and fancies, took matters into their own hands. These
+colonists were American settlers, most of whom had migrated from Britain an=
+d a
+few from other European countries to the North American British-controlled
+colonies in the 17th century.
+
+By the 18th century, the British East India Company exported various goods =
+to
+British colonies worldwide, including spices, cotton from India and tea from
+China.
+
+However, everything transported to the American colonies was heavily taxed.
+Colonists had to pay taxes on everyday essentials such as paint, paper, gla=
+ss,
+lead and tea
+[https://www.history.com/topics/american-revolution/boston-tea-party]. The =
+Stamp
+Act of 1765 also taxed colonists on every printed piece of paper they used,=
+ from
+business licenses to newspapers and legal documents.
+
+And all of this without a say in the British parliament
+[https://www.britannica.com/event/Boston-Tea-Party]. These unfair British
+policies left the colonists extremely unhappy.
+
+However, over time, Britain eventually repealed taxes on most daily essenti=
+als.
+Still, it was not ready to let go of the tax on tea exported to its American
+colonies. These colonists settled in America consumed nearly 1.2 million po=
+unds
+[https://www.history.com/topics/american-revolution/boston-tea-party] of te=
+a a
+year. This gave the British government massive tax revenue, which was used =
+to
+pay their debts.
+
+But the colonists weren=E2=80=99t ones to keep mum. They were Europeans, af=
+ter all.
+
+In protest, the colonists boycotted tea from the British East India Company=
+ and
+instead smuggled Dutch tea
+[https://www.patriotledger.com/story/lifestyle/2024/12/12/boston-tea-party-=
+protest-anniversary/76890373007/]
+, leaving the company with millions of pounds of surplus tea.
+
+Then the British Parliament passed the Tea Act in 1773, allowing the British
+East India Company to sell tea duty-free directly to the colonies. That
+disrupted the smuggling networks as British tea became cheaper than smuggled
+Dutch tea.
+
+The colonists saw the Tea Act as a symbol of British overreach and a direct
+assault on their economic autonomy.
+
+Thus, to protest against the British, these colonists, disguised as Native
+Americans, boarded British ships transporting tea and dumped it all into the
+Boston Harbor on December 16, 1773.
+
+The value of all frittered tea would total nearly $2 million in today=E2=80=
+=99s prices
+[https://www.history.com/news/boston-tea-party-surprising-facts].
+
+And this act of defiance against British policies is now famously or rather
+sarcastically called the Boston Tea Party.
+
+Readers Recommend =F0=9F=97=92=EF=B8=8F
+
+This week, Tripti Joshi from our Marketing team recommends reading A Fine
+Balance [https://www.goodreads.com/book/show/5211.A_Fine_Balance] by Rohint=
+on
+Mistry.
+
+=E2=80=9CTrue to its name the novel is about the delicate balance between m=
+isery and
+survival, hope and despair and how small events can catalyse great tragedie=
+s.
+The book is set against the backdrop of The Emergency of the 1970s and talks
+about normal people trying to live in abnormal times and situations. It's a
+lengthy read but worth every minute spent=E2=80=9D, she says.
+
+Thanks for the rec, Tripti!
+
+Finshots Weekly Quiz =F0=9F=A7=A9
+It=E2=80=99s time to announce the winners of our last two weekly quizzes. A=
+nd the
+winners are=E2=80=A6=F0=9F=A5=81
+
+Vishwa K and Ranju Jha. Congratulations! Keep an eye on your inbox and we=
+=E2=80=99ll get
+in touch with you soon to send over your Finshots merch. And for the rest of
+you, we=E2=80=99ve moved the quiz to our weekly wrapup. So make sure you an=
+swer all the
+questions correctly by 12 noon on December 28, 2024 (Saturday) and tune in =
+here
+next week to check if you got lucky.
+
+Anyway, that=E2=80=99s it from us this week. We=E2=80=99ll see you next Sun=
+day! Until then, send
+us your book, music, business movies, documentaries or podcast recommendati=
+ons.
+We=E2=80=99ll feature them in the newsletter! Also, don=E2=80=99t forget to=
+ tell us what you
+thought of today's edition. Just hit reply to this email (or if you=E2=80=
+=99re reading
+this on the web, drop us a message: morning@finshots.in).
+
+=F0=9F=96=96=F0=9F=8F=BD
+
+Don=E2=80=99t forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=3DA%20Sunny%20Side%20Up%20edition%20whe=
+re%20we%20talk%20about%20the%20Santa%20Claus%20rally%2C%20coffee%20badging%=
+20and%20more.%20https%3A%2F%2Fditto.sh%2Fziv1ax]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=3Dtrue&url=3Dhttps://ditto.sh/6=
+fok1i]=20
+and X
+[https://twitter.com/intent/tweet?url=3Dhttps://ditto.sh/niiwxz&via=3Dfinsh=
+ots&text=3DA%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20th=
+e%20Santa%20Claus%20rally%2C%20coffee%20badging%20and%20more.]
+.
+--===============3364984774971354881==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/d4S5SiwN2XzqbVGHJ8JHt=
+A122Vw=3D405"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 The Santa Claus rally, coffee badging and more=E2=80=
+=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/santa-rally=
+.jpg" alt=3D"=F0=9F=8D=B3 The Santa Claus rally, coffee badging and more=E2=
+=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Ever felt like you=E2=80=99re just pretending =
+to show up at work? You know, reaching the office, grabbing your chai or co=
+ffee, popping into a couple of meetings, catching up with colleagues, and t=
+hen quietly sneaking out by lunchtime? If that sounds familiar, congratulat=
+ions, you might just be a =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DmJG4MdepNSA/1/0100=
+0193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/xeFenf_-76MJL7Q9S4=
+F54Epb0JE=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">coffee badger</a>=E2=80=9D!</p><p>This q=
+uirky term was coined by Owl Labs in its 2023 State of Hybrid Work report. =
+And it describes employees who show up at the office just to prove that the=
+y=E2=80=99re working, only to head home, slip into comfy pyjamas and contin=
+ue working remotely until clock-out time.</p><p>And while this trend might =
+sound a bit far-fetched, it=E2=80=99s apparently happening right here <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.=
+com%2Fmint-lounge%2Fideas%2Fcoffee-badging-workplace-return-to-office-11170=
+6446316111.html/1/01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000=
+000/Fx_E0oUZ-tqSusR2orX-aZvfk8g=3D405" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">in India</a> too, =
+especially in hybrid workplaces where fixed office days don=E2=80=99t exact=
+ly suit everyone=E2=80=99s preferences.</p><p>In the US though, coffee badg=
+ing seems to be more rampant. More than half of hybrid employees reportedly=
+ engage in it, dragging themselves to the office on days they=E2=80=99d rat=
+her stay home.</p><p>If you=E2=80=99re wondering why, well, it=E2=80=99s pa=
+rtly because the US job market=E2=80=99s cooling. Last month they added jus=
+t 2.3 lakh jobs =E2=80=94 a steep drop from the 4 lakh jobs added monthly i=
+n 2022. With fewer opportunities to job-hop, many employees are playing it =
+safe. Basically, they=E2=80=99re holding onto jobs that offer some form of =
+flexibility, even if it means sneaking out midday.</p><p>But here=E2=80=99s=
+ the thing. Employers seem to have caught on to this little secret. Some co=
+mpanies are cracking down, mandating specific office days, or even telling =
+employees to quit if they=E2=80=99re not on board.</p><p>Would you risk cof=
+fee badging to fight for flexibility, or stick to your employer=E2=80=99s r=
+ules?</p><p>Well, we don=E2=80=99t know about you, but numbers from the Ind=
+ian Staffing Federation suggest that flexible jobs are actually on the rise=
+ in India. For context, the country added <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjobs%2Fhr-=
+policies-trends%2F220000-flexible-jobs-created-in-2023-24-isf-report%2Farti=
+cleshow%2F111664795.cms%3Ffrom=3Dmdr/1/01000193ec8c4d00-bb42e962-5bd8-4376-=
+864c-1fa880c6d4e5-000000/40mFUS-xCqiXA8JESPOFgVIt-Zk=3D405" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">2.2 lakh</a> new flexible jobs in 2023, which is a 15% increase from the=
+ previous year.</p><p>And while these figures aren=E2=80=99t earth-shatteri=
+ng, the trend is promising. So, maybe, just maybe, it means we won=E2=80=99=
+t have to resort to coffee badging after all. What do you think?</p><p><str=
+ong>Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=B5</strong=
+></p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.youtube.com%2Fwatch%3Fv=3DNuW7wGnShrM/1/01000193ec8c4d00-bb42e962-5bd8-=
+4376-864c-1fa880c6d4e5-000000/3mc4SDdiieWLqPKfY6BEdqmKqgE=3D405" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Unfold</a> by Karthick Iyer</p><p>You can thank our reader, Gauri V=
+aidyanathan for this beautiful rec.</p><p>Ready to roll?</p><p><strong>What=
+ caught our eye this week =F0=9F=91=80</strong></p><p><em>What's the Santa =
+Claus rally, anyway?</em></p><p>What do Santa Claus and the stock markets h=
+ave in common?</p><p>Well, turns out they both get a little extra jolly dur=
+ing the Christmas season. And no, we=E2=80=99re not making this up. <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2F=
+2024%2F12%2F11%2Fwhats-behind-the-santa-claus-rally-and-what-it-means-for-s=
+tocks.html/1/01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/d=
+HBWVpErC0RBqvPNFV2pI-1bcYs=3D405" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">Since 1969</a>, the S&a=
+mp;P 500, an important stock market index, has rallied by an average of 1.3=
+% during the last five trading days of December and the first two of Januar=
+y. And it=E2=80=99s even got a festive name =E2=80=94 the Santa Claus rally=
+.</p><p>But why does this even happen, you ask?</p><p>Well, you see, the US=
+ tax year runs from January to December unlike India=E2=80=99s April to Mar=
+ch cycle. And by December, investors take a closer look at their portfolios=
+. If they see that they=E2=80=99re holding stocks that haven=E2=80=99t perf=
+ormed well, they sell them to book losses. This helps them offset gains mad=
+e on other investments and reduce their overall tax burden.</p><p>Now, you =
+might think all that selling would drag markets down, right? Well, it does=
+=E2=80=A6 temporarily. But here=E2=80=99s the twist. Investors often plan t=
+o buy back those very stocks. Enter the January Effect.</p><p>They patientl=
+y wait to follow something called the =E2=80=98wash rule=E2=80=99, which su=
+ggests that you can=E2=80=99t claim a tax loss on a stock if you buy it bac=
+k within 30 days of selling. So, investors patiently wait for the clock to =
+run out and then swoop in to repurchase their stocks, creating fresh demand=
+ and lifting the markets as the new year kicks off.</p><p>And since the US =
+stock markets are like trendsetters, their <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fpdf.sciencedirectassets.com%2F280170%2F1=
+-s2.0-S0970389621X00031%2F1-s2.0-S0970389621000173%2Fmain.pdf%3FX-Amz-Secur=
+ity-Token=3DIQoJb3JpZ2luX2VjENr%252F%252F%252F%252F%252F%252F%252F%252F%252=
+F%252FwEaCXVzLWVhc3QtMSJHMEUCIQDJoNAob1ZjvMChH1a4RLoVKrtxQZaSTAN1Ao1mDoTcfg=
+IgYX%252BEisYwB6Q8%252F%252BCtphcT%252BfrsYxRL31AbIJo7fNFvMLcqvAUIo%252F%25=
+2F%252F%252F%252F%252F%252F%252F%252F%252F%252FARAFGgwwNTkwMDM1NDY4NjUiDCpl=
+XF9BpvbIc6NdtCqQBYtlHW2qdcDae%252BdbRpnr7gIjVKTXDJqToq6Ol611Tlz3rargFujXpx2=
+3hOFJwDjCgKgdYFu8SyZwfn8A0KT8Oh661ueTDubb0GUPt0eJs%252Fjnov3urPXG%252Bfe9FC=
+7B6ty6KXr3RRoSBaaNuY9kINqSjuzHojJ4riBTAyU7JKBNJMBdvrDC8Z2e82XTP0IB%252FKPRs=
+ET7%252Bq99isCb9yfV%252Bdar8lyESFCDJsiM%252Btpu4o9ENJsYvWIxNO%252Bk%252BgC1=
+b05g4Xw1VAVvp7wUaiw2mEUqr8PqsfbVZAB5RCp3Z2bbDbV%252BiHWP8WM4sqPJK%252Fzz4Fk=
+cIQVp5ijVD3tg%252BLT8TxMYHQZ%252FS1i7Te3bzROeFNvnm030kDfTHtMwsapdG%252FLLaK=
+fMm%252B5FdBQ2ZCytFS6D09%252FvwsL%252Fr%252Ft4XFVDkrzbAmVf8pHrBDMNDMUw0tVyt=
+N%252B%252BtaBiXMFDMWpXffvs3QBLqIsNGQsqESN78m3LHxvYFCsPvTHSAot%252FNEbZ1k5y=
+ejItI99ME3ksDg4sHAcJ6MSVFC09aswkiggg0HUgMrKHWP9vP5v1VerEfbsIgjBZ9Ar8ozRKLel=
+GcjJEGdtPeb8dgP87UqUi8qalZwsUTpOdfXUfBNfMmuLsLV3%252FunyQrJuU70%252B1KkWuXl=
+%252BLfvYYaJrBIqaoc%252BLqbJrRShm8b16Xuwn9AJ%252B4pLvb9WQuQz%252B%252BUBMSS=
+vVv9hoovw8jIuPtTkCKpYqZDpfJ4MhAWC6gwgf%252FVZWf8TrDBNoEBWj5PmTEH%252FDVWu3Y=
+Jj9yCsoT10jvOZDWceZlHXzgIoRjE5zkDuxKzVhS4%252Fx0bnpIZDiSIkLr03GdWccUq8uE33B=
+ABSTqzLSN5HzcDpHbMXwB%252FB%252FrVHmfqvBwW8SD%252Bfa0MN6RmrsGOrEBxMZkU2GZ6z=
+pfWBqUl7LDpgpAejMYdc9zOi17VyfpPsPHMAQIlA8mcMr6aswYFrR8jGlyx8M1nE4hZD5K2kmt%=
+252F%252FUEJ7bTpyCk5uNoNqEZZ3KpDRSxfzdM%252ByETLH3oxdagSeF9zaen9682Z%252BfU=
+fEImBJcNy8zqZmdvhaPNxp%252FvFEzU80IkQhdeuWRESoQONGmlPRR45OhE2H7Qzq8SFrHTjFV=
+6rbtJ90gXZ0FrvXl%252FyXHQ%26X-Amz-Algorithm=3DAWS4-HMAC-SHA256%26X-Amz-Date=
+=3D20241221T093755Z%26X-Amz-SignedHeaders=3Dhost%26X-Amz-Expires=3D300%26X-=
+Amz-Credential=3DASIAQ3PHCVTY2ROSERAG%252F20241221%252Fus-east-1%252Fs3%252=
+Faws4_request%26X-Amz-Signature=3D94b65eae4f06c61dcc31faf6faadc68d2f7771132=
+9ffb1972d4ac90e8c89f6d1%26hash=3Db33c3b3ca09f969d95b2d46a7dde4b0b8003a60226=
+8d15d9da47e0561790504f%26host=3D68042c943591013ac2b2430a89b270f6af2c76d8dfd=
+086a07176afe7c76c2c61%26pii=3DS0970389621000173%26tid=3Dspdf-c0f9b3b7-f5ce-=
+406f-8a75-4e9a1ad7f389%26sid=3D663b86901ae6f349964beac9b2ec069a45eegxrqb%26=
+type=3Dclient%26tsoh=3Dd3d3LnNjaWVuY2VkaXJlY3QuY29t%26ua=3D0b0b590357500452=
+53%26rr=3D8f56e56e6c627f4b%26cc=3Din/1/01000193ec8c4d00-bb42e962-5bd8-4376-=
+864c-1fa880c6d4e5-000000/uwqsIpxNUkC1_P01zmPRjXE6WyI=3D405" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">moves ripple</a> across the globe. And other markets like India=E2=80=99=
+s for instance, take cues from these rallies.</p><p>Now, we were curious ab=
+out this and crunched the numbers to check how much the Santa Claus Rally a=
+ffected India=E2=80=99s markets and we found out that since 2020, indices l=
+ike the BSE SENSEX and NIFTY 50 have gained an average of 2.5% during the l=
+ast week of December and the first week of January.</p><p>But here=E2=80=99=
+s the catch. The party seems to be losing its sparkle. The most significant=
+ rally was between December 2021 and January 2022, and the gains have been =
+shrinking ever since.</p><p>And this year might be even quieter. That=E2=80=
+=99s because the US Federal Reserve recently cut interest rates by 0.25%. T=
+hat=E2=80=99s like waving a shiny lure at foreign investors, tempting them =
+to pull money out of India and reinvest in the US.</p><p>But hey, who=E2=80=
+=99s saying that this can=E2=80=99t spark some excitement back home too? If=
+ the US markets rally, maybe, just maybe, the festive cheer will spread, an=
+d we=E2=80=99ll see a little Santa Claus magic here as well. What do you th=
+ink?</p><p><strong>Infographic =F0=9F=93=8A</strong></p><!--kg-card-begin: =
+image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.fin=
+shots.app/images/2024/12/Debt-to-GDP.png" class=3D"kg-image" style=3D"displ=
+ay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto">=
+</figure><!--kg-card-end: image--><p><strong>This Day in Financial History =
+=F0=9F=93=9C</strong></p><p><em>16th of December 1773 =E2=80=93 The Boston =
+Tea Party sows the seeds of American liberation</em></p><p>It wouldn=E2=80=
+=99t be an exaggeration to say that the British crown controlled nearly hal=
+f of the world, spanning almost three centuries. Over 65 countries that wer=
+e earlier British colonies have claimed independence so far.</p><p>But do y=
+ou know which nation was the first to free itself from British control?</p>=
+<p>Well, it was none other than the United States of America. On <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fhistory.state.gov%=
+2Fmilestones%2F1776-1783%2Fdeclaration%23:~:text=3DBy%2520issuing%2520the%2=
+520Declaration%2520of,colonists'%2520motivations%2520for%2520seeking%2520in=
+dependence./1/01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/=
+gK5ivXZmvzsi_q7ilHVaJKTqAQg=3D405" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">July 4, 1776, 13 Ameri=
+can colonies</a> severed their ties with Great Britain. However, the Britis=
+h government officially recognised the independence declaration only in 178=
+3.</p><p>But the Boston Tea Party of December 16, 1773, was what sowed the =
+seeds of the American Revolution for liberty.</p><p>You would be surprised =
+to know that it was not the Indigenous people of America who revolted again=
+st British control. The colonists, who couldn=E2=80=99t tolerate British ru=
+le's whims and fancies, took matters into their own hands. These colonists =
+were American settlers, most of whom had migrated from Britain and a few fr=
+om other European countries to the North American British-controlled coloni=
+es in the 17th century.</p><p>By the 18th century, the British East India C=
+ompany exported various goods to British colonies worldwide, including spic=
+es, cotton from India and tea from China.</p><p>However, everything transpo=
+rted to the American colonies was heavily taxed. Colonists had to pay taxes=
+ on everyday essentials such as <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.history.com%2Ftopics%2Famerican-revolution%2Fbo=
+ston-tea-party/1/01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-0000=
+00/_kGe8eER1s-FVxRM2w8ek71haZM=3D405" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">paint, paper, glass=
+, lead and tea</a>. The Stamp Act of 1765 also taxed colonists on every pri=
+nted piece of paper they used, from business licenses to newspapers and leg=
+al documents.</p><p>And all of this <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.britannica.com%2Fevent%2FBoston-Tea-Party/1=
+/01000193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/Wc4byI24cpv_b=
+0nr9O3yyvjPl1s=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">without a say in the British parlia=
+ment</a>. These unfair British policies left the colonists extremely unhapp=
+y.</p><p>However, over time, Britain eventually repealed taxes on most dail=
+y essentials. Still, it was not ready to let go of the tax on tea exported =
+to its American colonies. These colonists settled in America consumed nearl=
+y <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hi=
+story.com%2Ftopics%2Famerican-revolution%2Fboston-tea-party/2/01000193ec8c4=
+d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/QJOU9-MHj4o7nO9MEyf-gnTSG8s=
+=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">1.2 million pounds</a> of tea a year. This gave t=
+he British government massive tax revenue, which was used to pay their debt=
+s.</p><p>But the colonists weren=E2=80=99t ones to keep mum. They were Euro=
+peans, after all.</p><p>In protest, the colonists boycotted tea from the Br=
+itish East India Company and instead <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.patriotledger.com%2Fstory%2Flifestyle%2F20=
+24%2F12%2F12%2Fboston-tea-party-protest-anniversary%2F76890373007%2F/1/0100=
+0193ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/g0v1lpL_GRSZLPl5kI=
+FhJhjq4u8=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">smuggled Dutch tea</a>, leaving the comp=
+any with millions of pounds of surplus tea.</p><p>Then the British Parliame=
+nt passed the Tea Act in 1773, allowing the British East India Company to s=
+ell tea duty-free directly to the colonies. That disrupted the smuggling ne=
+tworks as British tea became cheaper than smuggled Dutch tea.</p><p>The col=
+onists saw the Tea Act as a symbol of British overreach and a direct assaul=
+t on their economic autonomy.</p><p>Thus, to protest against the British, t=
+hese colonists, disguised as Native Americans, boarded British ships transp=
+orting tea and dumped it all into the Boston Harbor on December 16, 1773.</=
+p><p>The value of all frittered tea would total nearly <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.history.com%2Fnews%2Fbos=
+ton-tea-party-surprising-facts/1/01000193ec8c4d00-bb42e962-5bd8-4376-864c-1=
+fa880c6d4e5-000000/m2VtaVeUnK7xGIjUStwPlbxwKj4=3D405" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">$2 =
+million in today=E2=80=99s prices</a>.</p><p>And this act of defiance again=
+st British policies is now famously or rather sarcastically called the Bost=
+on Tea Party.</p><p><strong>Readers Recommend =F0=9F=97=92=EF=B8=8F</strong=
+></p><p>This week, Tripti Joshi from our Marketing team recommends reading =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.good=
+reads.com%2Fbook%2Fshow%2F5211.A_Fine_Balance/1/01000193ec8c4d00-bb42e962-5=
+bd8-4376-864c-1fa880c6d4e5-000000/HtLPcxgh3CGxMaOPJOF9MXxTX9g=3D405" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">A Fine Balance</a> by Rohinton Mistry.</p><p>=E2=80=9CTrue to =
+its name the novel is about the delicate balance between misery and surviva=
+l, hope and despair and how small events can catalyse great tragedies. The =
+book is set against the backdrop of The Emergency of the 1970s and talks ab=
+out normal people trying to live in abnormal times and situations. It's a l=
+engthy read but worth every minute spent=E2=80=9D, she says.</p><p>Thanks f=
+or the rec, Tripti!</p><h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=
+=A9</h3><p>It=E2=80=99s time to announce the winners of our last two weekly=
+ quizzes. And the winners are=E2=80=A6=F0=9F=A5=81</p><p><strong>Vishwa K</=
+strong> and <strong>Ranju Jha</strong>. Congratulations! Keep an eye on you=
+r inbox and we=E2=80=99ll get in touch with you soon to send over your Fins=
+hots merch. And for the rest of you, we=E2=80=99ve moved the quiz to our we=
+ekly wrapup. So make sure you answer all the questions correctly by 12 noon=
+ on December 28, 2024 (Saturday) and tune in here next week to check if you=
+ got lucky.</p><p>Anyway, that=E2=80=99s it from us this week. We=E2=80=99l=
+l see you next Sunday! Until then, send us your book, music, business movie=
+s, documentaries or podcast recommendations. We=E2=80=99ll feature them in =
+the newsletter! Also, don=E2=80=99t forget to tell us what you thought of t=
+oday's edition. Just hit reply to this email (or if you=E2=80=99re reading =
+this on the web, drop us a message: <a href=3D"mailto:morning@finshots.in" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD<=
+/p><p><em>Don=E2=80=99t forget to share this edition on <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ft=
+ext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%252=
+0about%2520the%2520Santa%2520Claus%2520rally%252C%2520coffee%2520badging%25=
+20and%2520more.%2520https%253A%252F%252Fditto.sh%252Fziv1ax/1/01000193ec8c4=
+d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/Lo0F-z5Pro3ZpCIxC7kzuIt2U68=
+=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">WhatsApp</a>, <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtr=
+ue%26url=3Dhttps:%2F%2Fditto.sh%2F6fok1i/1/01000193ec8c4d00-bb42e962-5bd8-4=
+376-864c-1fa880c6d4e5-000000/eX52Cv9QZwRg5YWoL4CEQLlYSpo=3D405" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">LinkedIn</a> and <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2=
+Fniiwxz%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2=
+520where%2520we%2520talk%2520about%2520the%2520Santa%2520Claus%2520rally%25=
+2C%2520coffee%2520badging%2520and%2520more./1/01000193ec8c4d00-bb42e962-5bd=
+8-4376-864c-1fa880c6d4e5-000000/LllggP3I1d41xpoDmtf3o4X5LOE=3D405" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">X</a>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193ec8c4d00-bb42e962-5bd8-4376-86=
+4c-1fa880c6d4e5-000000/X5rcDd77mIYRvaOF5ec-8CuBJMo=3D405" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193ec8c4d00-bb42e962-5bd8-437=
+6-864c-1fa880c6d4e5-000000/3SM5_FyWSnOsV-LDBJCE4f_FfKA=3D405" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193ec=
+8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/bsUZu_j3HCg72lxiFWPcLelv=
+pEs=3D405" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fd1c51bca-a23c-454d-94c5-266b5201f327%2F/1/010001=
+93ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/No7AUQdYbheRUbzy3Xn8=
+v9JR7Vk=3D405" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+93ec8c4d00-bb42e962-5bd8-4376-864c-1fa880c6d4e5-000000/xGbuCWN-jpGs_qcXy1PA=
+v1uJ5zg=3D405" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3364984774971354881==--

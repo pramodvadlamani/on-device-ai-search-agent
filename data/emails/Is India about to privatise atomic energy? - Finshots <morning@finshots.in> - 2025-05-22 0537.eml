@@ -1,0 +1,520 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:de16:b0:218:386f:fb9d with SMTP id kz22csp1588734pzb;
+        Wed, 21 May 2025 20:37:31 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGaU4CnzVy5zMgZWmZ5mdP5u4xUUFY+SPPoiEcID7MyAdrSUZCwJpREE0kFjAS2OPBDPyns
+X-Received: by 2002:a05:620a:d8d:b0:7c5:60c7:339 with SMTP id af79cd13be357-7cd46718a88mr3659212585a.9.1747885051251;
+        Wed, 21 May 2025 20:37:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747885051; cv=none;
+        d=google.com; s=arc-20240605;
+        b=i0qdh+HQPhYcHymH/BhsnmpmrdTaNiZ74cZczbpFMsXCbnBAoq+jkzDBVEEIbWIehf
+         Pz/+VOTAYuXR5oG0kC9WnKXXscMfFKBjN70GurYjEVDB3JiR7m+NEGpejhYIc44lUZwu
+         CJPJFDM5Yne6y8bwthFz4wBOmmcbqpiylBPDU3t/sv7HVGzzSiKjjgWw1ALSzROUUG9b
+         AWz7ANwWY1N3JtQPEAtBKTf4YxeDYgR9tqAk6R7kBtNiv5cOWrtmsqTPnSFEACItfM1e
+         Z5JSSt1e9EMsH6eiQOODax1U45Va3m5pXmtYlfoqSFgjGDXpLrfSjXeUoUwm0EyRc2da
+         mzFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=A2SvLAEi6q7g621GKb49PMJzXCHrkmRAW6N1Op2DFIY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=HZcVZRmfNDz1xWPeXWmZrHZ15XoOn+fQ0P6O+fm0S7rFbHPxX4HBp08DFS6zk9h1+j
+         4Fmh2xvhOeJPTfroYZbfoQcOzUNPmfyrRlp+Ercl9AnQ4DEeFPSx3HUpztv8fF1ijDYq
+         +8wJj8TP9tEAXs1uKELklN/drTw2tLKg/Pup7mp+l1aEyRjcEyzM+GHn1azlP//D3Dpy
+         lROcCUMKiSsRqVy9oAaAepep2i5RNTGaEufowDDlSE4Z2rSxKYYdHTEtPvdlJF2ukUyb
+         p8jHIiKBSCjYnEfdp6YtHptS73tb2dr0EFCDJxhcanWZuwUAkV7J7MREN+B3Sh7WLSn/
+         pqAw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=g9AVPe2s;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=qr1h9+gw;
+       spf=pass (google.com: domain of 01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) smtp.mailfrom=01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@mailer.finshots.in
+Return-Path: <01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@mailer.finshots.in>
+Received: from a8-94.smtp-out.amazonses.com (a8-94.smtp-out.amazonses.com. [54.240.8.94])
+        by mx.google.com with ESMTPS id af79cd13be357-7cec2f96398si646271985a.523.2025.05.21.20.37.31
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 21 May 2025 20:37:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) client-ip=54.240.8.94;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=g9AVPe2s;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=qr1h9+gw;
+       spf=pass (google.com: domain of 01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) smtp.mailfrom=01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1747885051;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=yCj10/9qQoXDNSoB5xoKU4S8iJIp+g9QSnHNMH7Arss=;
+	b=g9AVPe2sRB02oVdAN4JyvxC9+Uaz80vAR7y9VXJmLAHgF17VJQKBqp/8gSGW8MEq
+	+yXCtp9l2NbdrjMOkD1gjaMp80zUIO6wUHbfzfX9iPVLjxNOmT6t7+J7VqQt6hElUdu
+	OfeIPEejzZAZmcY/rwGiT0GThgiS8opbqVDTPF4Y=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1747885051;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=yCj10/9qQoXDNSoB5xoKU4S8iJIp+g9QSnHNMH7Arss=;
+	b=qr1h9+gw8bVkAtKs7hLJ9EkNGjzK3B4RK9XJazgL09jdC46udIAw+idHDR08Bv4d
+	4nYmVuz5eR8FrjY2NnE+T6Vyialkyakx9pdO29cpz9u9rT9kahmgF8JJb7xond1TMdn
+	kDpQ2rWrGnGv2CF90VJkCZzjqMNzQkhvoV5xCkCY=
+Content-Type: multipart/alternative;
+ boundary="===============0821191890655366111=="
+MIME-Version: 1.0
+Subject: Is India about to privatise atomic energy?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 22 May 2025 03:37:30 +0000
+Message-ID: <01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.22-54.240.8.94
+
+--===============0821191890655366111==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we look at the draft laws that could crack open one of India’s most tightly regulated sectors – nuclear energy.
+
+
+The Story
+
+Back in 1954, Dr. Homi Bhabha – often recognised as the father of India’s nuclear programme – came up with a three-step process for India to achieve energy independence. 
+
+His idea was to build an atomic energy system that could ultimately run on thorium — a metal found in abundance in Indian soil. But you see, thorium isn’t a fuel you can directly use in a reactor. You have to convert it into another material called uranium-233, which is a fissile substance. Meaning it can sustain a nuclear chain reaction and produce energy. So Bhabha came up with a clever workaround and here’s how the plan looked:
+
+Step 1: Use ‘heavy water reactors’ to extract power from natural uranium, while generating plutonium as a byproduct.
+
+Step 2: Feed the plutonium from step 1 into ‘fast breeder reactors’ to create Uranium-233 – a synthetic, radioactive version of natural uranium.
+
+Step 3: And finally, once there’s enough Uranium 233 from Step 2, use it to fuel thorium-based reactors. This being the most crucial step.
+
+So yeah, the entire plan was like growing a self-sustaining nuclear tree. Starting with seeds of imported uranium, then branching out with domestic plutonium and finally getting loads of energy through thorium. Clean, indigenous and strategically independent.
+
+However, over 70 years later, we only have 18 heavy water reactors, 1 fast-breeder reactor (which still isn’t fully operational), and 0 thorium-based reactors. 
+
+And we can’t help but ask — Why wasn’t this goal achieved and why is thorium such a big deal? After all, other types of reactors are easier to build and experts argue that they’re safer to operate.
+
+While this may be true, it misses one important factor. 
+
+You see, traditional heavy-water reactors rely heavily on enriched uranium, which India had to import. And global suppliers were not always keen on sending this over. Thorium, on the other hand, is abundantly available in the country. In fact, India holds over 25% of the world’s thorium reserves. This is why thorium reactors are considered the holy grail of indigenous energy security.
+
+But even though we realised this 80 years ago, why have we not built enough infrastructure yet?
+
+Well, for starters, India’s nuclear energy programme had quite a few setbacks.
+
+Lal Bahadur Shastri and Dr. Homi Bhabha, two of the strongest proponents of nuclear advancement in India, passed away within days of each other. While Shastri ji, as the Prime Minister, was committed to pushing India’s nuclear capability forward, Dr. Bhabha was the brain behind the project. And their sudden deaths left a leadership vacuum that was rather hard to fill.
+
+On top of that, India’s post-independence years were largely influenced by socialist policies. This meant most industries, including atomic energy, were in the hands of the government. This brought in layers of bureaucracy, red tape and inefficiencies that stalled progress. Even today, atomic energy is one of the only few industries completely owned and operated by the government.
+
+But that might change in the near future.
+
+Because India has an ambitious target to build 100 GW of atomic energy capacity by 2047. That’s a 12x jump from today’s 8 GW. And this needs serious policy changes from the highest level.
+
+Which is why the government is now considering amendments to the Atomic Energy Act of 1962. A law that has so far kept the entire atomic-energy value chain strictly under state control. But if this changes, it could unlock immense value in this industry.
+
+Let us explain the two major changes on the horizon.
+
+First, there’s the amendment to limit the liability of equipment suppliers in the case of a nuclear accident. Under current laws, if something goes wrong, like a reactor leak or meltdown, suppliers could be held responsible. And they have an unlimited liability. And this was the reason that scared off global firms such as America’s GE-Hitachi and Westinghouse, and France’s EDF back in the 2010s.
+
+But under the new rules, the financial liability would be limited to the value of the contract within a specified time period. This makes the deal less risky for suppliers.
+
+Second, and more importantly, this amendment aims to open up nuclear generation to private Indian companies and even allow a foreign direct investment up to 49% in future nuclear projects. If passed, this would effectively end the monopoly of the NPCIL (Nuclear Power Corporation of India Limited) and allow players like Adani, Tata and L&T to enter the arena.
+
+And we see the appeal. If India is serious about decarbonising the electrical grid and phasing out coal, then nuclear energy must be a core part of our energy mix. After all, atomic energy is the only type of renewal energy whose output we can control. Solar energy needs sunshine, windmills need the wind to blow and tidal energy needs strong currents in the ocean. 
+
+Even the 2025-26 Union Budget is betting big on nuclear, placing it at the heart of India’s future energy mix. But today, nuclear energy contributes just 3% to our total power generation. And this number can increase only if we have large-scale investment and faster construction timelines. Exactly what the private sector can help with.
+
+But it’s not all rainbows and sunshine. There are two big risks we need to talk about.
+
+First, there’s safety. Private companies are naturally motivated to make profits. But if this motive leads them to cut corners, especially when it comes to safety, it’s not worth the risk. By capping supplier liability, the burden of major accidents could fall on us, the taxpayers.
+
+Take the Bhopal Gas Tragedy, for instance. Legal loopholes and lax accountability left victims waiting for justice for decades. And unlike the regular power sector, nuclear accidents have irreversible as well as long lasting consequences.
+
+Next, there’s the matter of sovereignty. Allowing foreign entities into such a sensitive sector raises questions about the reliance on them. Not just for technology transfer or uranium supply until we build thorium-based reactors, but for geopolitical reasons. 
+
+In fact, earlier this year, PM Narendra Modi met the US Vice-President JD Vance in Paris for what looked like a friendly chat, but the White House later confirmed in its press conference that Washington is keen to funnel “clean, reliable US nuclear technology” into India’s power mix, pitching it as a way to help diversify our energy basket.
+
+That invitation carries clear advantages: access to deep pockets, proven reactor designs and decades of operating experience. But this partnership also creates interdependence. If a sizeable slice of new reactors, fuel contracts or software updates ends up tied to American vendors, a future diplomatic spat could make routine maintenance or licensing renewals trickier than they need to be.
+
+So there you have it, folks. Homi Bhabha’s vision of energy independence, powered by India’s own thorium reserves, remains as compelling today as it was over 70 years ago. But turning that vision into reality demands capital, innovation and the best minds in the country working on it. Things that private companies can bring in spades.
+
+However, it shouldn’t be done without tight safety regulations and transparent oversight. Because the cost of a single misstep could be catastrophic.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Break the Chain!
+
+Taking the step to buy term insurance, especially after experiencing the loss of loved ones, is a powerful decision. By securing your future, you’re not only protecting yourself, but also setting an example for your family and friends.
+
+If you ever need guidance or support, Ditto’s IRDAI-certified advisors are here to listen and help. Click here to book a free call.
+--===============0821191890655366111==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/KzR5x_8O7sJefhB0Niw-f=
+LCVwN0=3D427"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is India about to privatise atomic energy?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/Nuclear-Pri=
+vate--2-.jpg" alt=3D"Is India about to privatise atomic energy? | Finshots =
+Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we look at the draft laws that could crack open one of In=
+dia=E2=80=99s most tightly regulated sectors =E2=80=93 nuclear energy.</em>=
+</p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; hei=
+ght:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D=
+"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weigh=
+t:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">The Story</strong></h3><p>Back in 1954, Dr. Homi Bhabha =E2=80=93 o=
+ften recognised as the father of India=E2=80=99s nuclear programme =E2=80=
+=93 came up with a three-step process for India to achieve energy independe=
+nce.=C2=A0</p><p>His idea was to build an atomic energy system that could u=
+ltimately run on thorium =E2=80=94 a metal found in abundance in Indian soi=
+l. But you see, thorium isn=E2=80=99t a fuel you can directly use in a reac=
+tor. You have to convert it into another material called uranium-233, which=
+ is a fissile substance. Meaning it can sustain a nuclear chain reaction an=
+d produce energy. So Bhabha came up with a clever workaround and here=E2=80=
+=99s how the plan looked:</p><p><strong style=3D"color:color(var(--darkgrey=
+) l(-5%))">Step 1: </strong>Use =E2=80=98heavy water reactors=E2=80=99 to e=
+xtract power from natural uranium, while generating plutonium as a byproduc=
+t.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Step 2: </st=
+rong>Feed the plutonium from step 1 into =E2=80=98fast breeder reactors=E2=
+=80=99 to create Uranium-233 =E2=80=93 a synthetic, radioactive version of =
+natural uranium.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))=
+">Step 3:</strong> And finally, once there=E2=80=99s enough Uranium 233 fro=
+m Step 2, use it to fuel thorium-based reactors. This being the most crucia=
+l step.</p><p>So yeah, the entire plan was like growing a self-sustaining n=
+uclear tree. Starting with seeds of imported uranium, then branching out wi=
+th domestic plutonium and finally getting loads of energy through thorium. =
+Clean, indigenous and strategically independent.</p><p>However, over 70 yea=
+rs later, we only have <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.aerb.gov.in%2Fenglish%2Fregulatory-facilities%2Fnuclear-=
+power-plants%23:~:text=3DPresently%252C%2520India%2520has%252022%2520operat=
+ing,Nuclear%2520Power%2520Plants%2520Under%2520Operation/1/01000196f6114ba9=
+-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/N3XXrxOeslw4bEwSIgqITa9Q1wM=3D=
+427" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">18 heavy water reactors</a>, <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu=
+.com%2Fnews%2Fnational%2Findias-first-prototype-fast-breeder-reactor-to-be-=
+commissioned-by-september-2026%2Farticle69467909.ece/1/01000196f6114ba9-9b0=
+a229e-a222-466b-94e0-0ad6c3caa0e2-000000/Oj46UoY0s7F42nfUYPiStXk2uns=3D427"=
+ rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">1 fast-breeder reactor</a> (which sti=
+ll isn=E2=80=99t fully operational), and 0 thorium-based reactors.=C2=A0</p=
+><p>And we can=E2=80=99t help but ask =E2=80=94 Why wasn=E2=80=99t this goa=
+l achieved and why is thorium such a big deal? After all, other types of re=
+actors are easier to build and experts argue that they=E2=80=99re safer to =
+operate.</p><p>While this may be true, it misses one important factor.=C2=
+=A0</p><p>You see, traditional heavy-water reactors rely heavily on enriche=
+d uranium, which India had to import. And global suppliers were not always =
+keen on sending this over. Thorium, on the other hand, is abundantly availa=
+ble in the country. In fact, India holds over <a href=3D"http://rn619dmj.r.=
+us-east-1.awstrack.me/L0/http:%2F%2Flarge.stanford.edu%2Fcourses%2F2012%2Fp=
+h241%2Fbordia1%2F/1/01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-0=
+00000/59EFf4aOV3DXDDAur4xhLKiiABg=3D427" rel=3D"noreferrer" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">25%</a> of the world=E2=80=99s thorium reserves. This is why thorium rea=
+ctors are considered the holy grail of indigenous energy security.</p><p>Bu=
+t even though we realised this 80 years ago, why have we not built enough i=
+nfrastructure yet?</p><p>Well, for starters, India=E2=80=99s <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%=
+2Fworld-peace-hits-a-nuclear-speed-bump%2F/1/01000196f6114ba9-9b0a229e-a222=
+-466b-94e0-0ad6c3caa0e2-000000/TG7_Tbn7vBv5TFjwFJrplGpqyqI=3D427" rel=3D"no=
+referrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">nuclear energy</a> programme had quite a few se=
+tbacks.</p><p>Lal Bahadur Shastri and Dr. Homi Bhabha, two of the strongest=
+ proponents of nuclear advancement in India, passed away within days of eac=
+h other. While Shastri ji, as the Prime Minister, was committed to pushing =
+India=E2=80=99s nuclear capability forward, Dr. Bhabha was the brain behind=
+ the project. And their sudden deaths left a leadership vacuum that was rat=
+her hard to fill.</p><p>On top of that, India=E2=80=99s post-independence y=
+ears were largely influenced by socialist policies. This meant most industr=
+ies, including atomic energy, were in the hands of the government. This bro=
+ught in layers of bureaucracy, red tape and inefficiencies that stalled pro=
+gress. Even today, atomic energy is one of the only few industries complete=
+ly owned and operated by the government.</p><p>But that <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle=
+%2Findia%2Fin-nuclear-energy-push-govt-to-allow-private-operators-limit-the=
+ir-liability-amendments-likely-in-monsoon-session-10014675%2F%3Fref=3Dshrt_=
+article_readfull/1/01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-00=
+0000/jHkxli_jJCx2gB53B0QgFP8c5hQ=3D427" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>might change</=
+u></a> in the near future.</p><p>Because India has an ambitious target to b=
+uild <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.pib.gov.in%2FPressReleaseIframePage.aspx%3FPRID=3D2099244/1/01000196f6114b=
+a9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/APry5lz2-ooZi7ecqCH4okt64Sk=
+=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>100 GW</u></a> of atomic energy capacity by 20=
+47. That=E2=80=99s a 12x jump from today=E2=80=99s <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.pib.gov.in%2FPressReleaseIfr=
+amePage.aspx%3FPRID=3D2099244/2/01000196f6114ba9-9b0a229e-a222-466b-94e0-0a=
+d6c3caa0e2-000000/fV-aO8lopGnHZ75bNH7YZ4B2380=3D427" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>8=
+ GW</u></a>. And this needs serious policy changes from the highest level.<=
+/p><p>Which is why the government is now considering amendments to the Atom=
+ic Energy Act of 1962. A law that has so far kept the entire atomic-energy =
+value chain strictly under state control. But if this changes, it could unl=
+ock immense value in this industry.</p><p>Let us explain the two major chan=
+ges on the horizon.</p><p>First, there=E2=80=99s the amendment to limit the=
+ liability of equipment suppliers in the case of a nuclear accident. Under =
+current laws, if something goes wrong, like a reactor leak or meltdown, sup=
+pliers could be held responsible. And they have an unlimited liability. And=
+ this was the reason that scared off <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fworld-nuclear.org%2Finformation-library%2Fcoun=
+try-profiles%2Fcountries-g-n%2Findia%23:~:text=3DSince%25202010%252C%2520a%=
+2520fundamental%2520incompatibility,exploit%2520its%2520reserves%2520of%252=
+0thorium/1/01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/9hk=
+rEBeYGHRBETnmBgPkd9AEgOg=3D427" rel=3D"noreferrer" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">global=
+ firms</a> such as America=E2=80=99s GE-Hitachi and Westinghouse, and Franc=
+e=E2=80=99s EDF back in the 2010s.</p><p>But under the new rules, the finan=
+cial liability would be limited to the value of the contract within a speci=
+fied time period. This makes the deal less risky for suppliers.</p><p>Secon=
+d, and more importantly, this amendment aims to open up nuclear generation =
+to private Indian companies and even allow a foreign direct investment <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictime=
+s.indiatimes.com%2Findustry%2Fenergy%2Fpower%2Findia-may-allow-up-to-49-for=
+eign-direct-investment-in-nuclear-energy-in-phases%2Farticleshow%2F12129940=
+5.cms%3Ffrom=3Dmdr/1/01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-=
+000000/bQpK-9RK4t0jLwK3VkHc9mT7ij8=3D427" rel=3D"noreferrer" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">up to 49%</a> in future nuclear projects. If passed, this would effecti=
+vely end the monopoly of the NPCIL (Nuclear Power Corporation of India Limi=
+ted) and allow players like Adani, Tata and L&amp;T to enter the arena.</p>=
+<p>And we see the appeal. If India is serious about decarbonising the elect=
+rical grid and phasing out coal, then nuclear energy must be a core part of=
+ our energy mix. After all, atomic energy is the only type of renewal energ=
+y whose output we can control. Solar energy needs sunshine, windmills need =
+the wind to blow and tidal energy needs strong currents<em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))"> </em>in the ocean.=C2=A0</p><p>Even the 2025=
+-26 Union Budget is betting big on nuclear, placing it at the heart of Indi=
+a=E2=80=99s future energy mix. But today, nuclear energy contributes just <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ficed.niti=
+.gov.in%2Fenergy%2Felectricity%2Fgeneration/1/01000196f6114ba9-9b0a229e-a22=
+2-466b-94e0-0ad6c3caa0e2-000000/hPGHpJf8CjYhhDNEQHYwEBCGheE=3D427" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>3%</u></a> to our total power generation. And this number can =
+increase only if we have large-scale investment and faster construction tim=
+elines. Exactly what the private sector can help with.</p><p>But it=E2=80=
+=99s not all rainbows and sunshine. There are two big risks we need to talk=
+ about.</p><p>First, there=E2=80=99s safety. Private companies are naturall=
+y motivated to make profits. But if this motive leads them to cut corners, =
+especially when it comes to safety, it=E2=80=99s not worth the risk. By cap=
+ping supplier liability, the burden of major accidents could fall on us, th=
+e taxpayers.</p><p>Take the Bhopal Gas Tragedy, for instance. Legal loophol=
+es and lax accountability left victims waiting for justice for decades. And=
+ unlike the regular power sector, nuclear accidents have irreversible as we=
+ll as long lasting consequences.</p><p>Next, there=E2=80=99s the matter of =
+sovereignty. Allowing foreign entities into such a sensitive sector raises =
+questions about the reliance on them. Not just for technology transfer or u=
+ranium supply until we build thorium-based reactors, but for geopolitical r=
+easons.=C2=A0</p><p>In fact, earlier this year, PM Narendra Modi met the US=
+ Vice-President JD Vance in Paris for what looked like a friendly chat, but=
+ the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.reuters.com%2Fbusiness%2Fenergy%2Findian-pm-modi-us-vp-vance-discuss-diver=
+sifying-indias-energy-sourcing-2025-02-11%2F/1/01000196f6114ba9-9b0a229e-a2=
+22-466b-94e0-0ad6c3caa0e2-000000/DHefMPxBqESj9IFRomhiTfsRfVw=3D427" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>White House</u></a> later confirmed in its press conference=
+ that Washington is keen to funnel =E2=80=9Cclean, reliable US nuclear tech=
+nology=E2=80=9D into India=E2=80=99s power mix, pitching it as a way to hel=
+p diversify our energy basket.</p><p>That invitation carries clear advantag=
+es: access to deep pockets, proven reactor designs and decades of operating=
+ experience. But this partnership also creates interdependence. If a sizeab=
+le slice of new reactors, fuel contracts or software updates ends up tied t=
+o American vendors, a future diplomatic spat could make routine maintenance=
+ or licensing renewals trickier than they need to be.</p><p>So there you ha=
+ve it, folks. Homi Bhabha=E2=80=99s vision of energy independence, powered =
+by India=E2=80=99s own thorium reserves, remains as compelling today as it =
+was over 70 years ago. But turning that vision into reality demands capital=
+, innovation and the best minds in the country working on it. Things that p=
+rivate companies can bring in spades.</p><p>However, it shouldn=E2=80=99t b=
+e done without tight safety regulations and transparent oversight. Because =
+the cost of a single misstep could be catastrophic.</p><p>Until then=E2=80=
+=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t f=
+orget to share this story on=C2=A0</em><a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520expl=
+ainer%2520on%2520the%2520draft%2520laws%2520that%2520could%2520crack%2520op=
+en%2520one%2520of%2520India%25E2%2580%2599s%2520most%2520tightly%2520regula=
+ted%2520sectors%2520%25E2%2580%2593%2520nuclear%2520energy.%2520https%253A%=
+252F%252Fditto.sh%252Fmjks4k/1/01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad=
+6c3caa0e2-000000/vkVW16a1lRJp6nHbh_vYTSHHrHo=3D427" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"=
+color:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3F=
+mini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ftopgrc/1/01000196f6114ba9-9b0a22=
+9e-a222-466b-94e0-0ad6c3caa0e2-000000/oErie3xOuRyMeWM6aagCiwI-9Q4=3D427" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn<=
+/em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</=
+em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Foiktdd%26via=3Dfinsh=
+ots%26text=3DAn%2520explainer%2520on%2520the%2520draft%2520laws%2520that%25=
+20could%2520crack%2520open%2520one%2520of%2520India%25E2%2580%2599s%2520mos=
+t%2520tightly%2520regulated%2520sectors%2520%25E2%2580%2593%2520nuclear%252=
+0energy./1/01000196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/ROJ=
+i2DgU2DiMU2u95EgvsQdxN6s=3D427" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(=
+var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; di=
+splay:block; height:1px; padding:0; position:relative; width:100%; margin:2=
+0px 0" height=3D"1" width=3D"100%"><h3 id=3D"break-the-chain" style=3D"font=
+-size:26px; font-weight:700; margin:0.5em 0 0.2em">Break the Chain!</h3><fi=
+gure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/i=
+mages/2025/01/Testimonial--Shivani.png" class=3D"kg-image" alt=3D"" loading=
+=3D"lazy" width=3D"2000" height=3D"auto" style=3D"display:block; height:aut=
+o; margin:1.5em auto; max-width:700px"></figure><p>Taking the step to buy t=
+erm insurance, especially after experiencing the loss of loved ones, is a p=
+owerful decision. By securing your future, you=E2=80=99re not only protecti=
+ng yourself, but also setting an example for your family and friends.</p><p=
+>If you ever need guidance or support, Ditto=E2=80=99s IRDAI-certified advi=
+sors are here to listen and help.=C2=A0<a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F5qz5nj%3Fref=3Dfinshots.in/1/0100=
+0196f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/fpMKaN5ayVysIJQFR4=
+wYQYVJVSQ=3D427" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">Click here to book a fr=
+ee call</a>.</p><p></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196f6114ba9-9b0a229e-a222-466b-94=
+e0-0ad6c3caa0e2-000000/BCSaDaZzfBMKLYFI86AjJDIwfjE=3D427" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196f6114ba9-9b0a229e-a222-466=
+b-94e0-0ad6c3caa0e2-000000/eq-3Hq9Zbd5qYwWuvTlvra6pQnc=3D427" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196f6=
+114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/m5xq1-dkCWqudt6aezm4UU29=
+-ZA=3D427" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fd4113a5a-20f0-43fa-80b6-657ae77f7889%2F/1/010001=
+96f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/X5CkQHo2m5K9IJWYItfo=
+m1bBmR0=3D427" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96f6114ba9-9b0a229e-a222-466b-94e0-0ad6c3caa0e2-000000/MnCZoUDZofydIbw6bF_h=
+wr953FQ=3D427" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0821191890655366111==--

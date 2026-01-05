@@ -1,0 +1,553 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:e590:b0:1f3:3336:da71 with SMTP id er16csp1212756pzc;
+        Fri, 2 May 2025 20:41:20 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGH0ME8WEDQNpXjvUWUXVgj8sdLP3T+beVaZmMgAuXwPJRDoMCU8bGFvGFeBPJnDhQA1uOa
+X-Received: by 2002:a05:622a:410a:b0:477:1e92:f610 with SMTP id d75a77b69052e-48d5d6e9511mr26895711cf.34.1746243680494;
+        Fri, 02 May 2025 20:41:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746243680; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Why0sx3TYMMDtXKdTMNJWRiy/yN+YK8rcHP1gah0rcL/rDXVDeQT6Js57JQXsX7HgR
+         yGBpyV2WrGoPpACMWqQh7O1OKJs/fK131fea71igu9C/1wXoFOavl+sJoDQgKFlMi1qq
+         YwhAhjF5czW3mUiysIuVTKDFlnmascwkQ3oC5ylHEJVzbk1jPzGYwCv3n727XCLnioBK
+         rHSJVxJZIeM0G8dd9gxiIp2rPClX6X4A2Ziy9YIkBtCNKjrBHZlCh9+Sj5dTqGbKX/Ps
+         SZMatK25AjQldcVOGxBEUp26VhZ2i359xBYKNj5KY5iN67ubDrZoUKjHQu+v89rIUtfD
+         lM5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=LdTP0A6eFd1KlawC+S4+0ZWHDJrZeQszPqde+RLQ4x8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Z5mCyl9d5CC8kDmLEZcIjmpSJ5MedvboaFWGPy1KQ/CEPs+mmQl8RVXfKwTp7Le3JN
+         ul6objqLYnzGPfjyYr8ivpi5DmODe0wFpRUQ18Xxtp2U6VdzrZIitH0M0D6ysSLPluRf
+         c4xxOqcGon99S4pZ+i58Zo4ny6Kw3emqhaCoy7WQ/2DPKqf6y2YXkdgz8M2NDpd/WMgH
+         185YlTA4/ECUPWdl1APEQAlhn9Ah+o23lxAC+9Jbx3FhjaJQZZWU4gDvBH8enxSkdBz8
+         ZqM1ViwHeFFo+pMs0Pivh6ke0YW1vbFjWhTlgu3Zd9RHxxvN4fOTKcsoIzg5SGg9kVZb
+         cG6Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="gYbA/Dh2";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=dI0PxXY5;
+       spf=pass (google.com: domain of 01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@mailer.finshots.in designates 54.240.11.167 as permitted sender) smtp.mailfrom=01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@mailer.finshots.in
+Return-Path: <01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@mailer.finshots.in>
+Received: from a11-167.smtp-out.amazonses.com (a11-167.smtp-out.amazonses.com. [54.240.11.167])
+        by mx.google.com with ESMTPS id d75a77b69052e-48b98d10c95si42737161cf.488.2025.05.02.20.41.20
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 02 May 2025 20:41:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@mailer.finshots.in designates 54.240.11.167 as permitted sender) client-ip=54.240.11.167;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="gYbA/Dh2";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=dI0PxXY5;
+       spf=pass (google.com: domain of 01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@mailer.finshots.in designates 54.240.11.167 as permitted sender) smtp.mailfrom=01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1746243680;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=6jjoHWH+txmC24nvSIZ6B6OoEiAUilkpjVxnJayqxmM=;
+	b=gYbA/Dh2SbND6gk6g0bdNt4utf6XnIqPYVnL5jNwy4mLibqQ7bWNpbSVlqCZsSj6
+	jQwcwJ/D1EiuZKY8CEIxVWmJEXWQexpA3uHpioGsVLTskYNsLQt0TEeBAa0Yl1DyZvm
+	KDokiE5dTQKFbZKaIHTnEEESUW08JaeVLoxWsuG8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1746243680;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=6jjoHWH+txmC24nvSIZ6B6OoEiAUilkpjVxnJayqxmM=;
+	b=dI0PxXY5UbLMZHHlHcD+wPNttdGDFcL4tnIbCUVOCtc7PTJ8U+ny2VsI5vYibKDG
+	ch2r6noIg9LvuTkwBpQOKlPyVwhaOR/4Y3VmG9yZmF2BK4cz6ZUYucWos5ueb40Q8b8
+	xrS4EAU1ynXcRO6+PIPWNc+ZBySewF+gJcXhzAWk=
+Content-Type: multipart/alternative;
+ boundary="===============0541674278251502216=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Mahindra=E2=80=99s_bet_on_trucks_and_buses=2C_Indus_Water_Treaty_e?=
+ =?utf-8?q?conomics=2C_Whisky_casks_investing_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 3 May 2025 03:41:20 +0000
+Message-ID: <01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.03-54.240.11.167
+
+--===============0541674278251502216==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks, 
+
+Here’s a quick recap of what we wrote over the week.
+
+On Monday, we told you about the Indus Waters Treaty and how keeping it in abeyance affects the economies of both India and Pakistan. Tuesday’s story told you why OpenAI, PerplexityAI and Yahoo are lining up to buy Google Chrome and who’s most likely to end up owning it. Wednesday’s story explained why Reliance is going all in on quick commerce and why this business is more complex than just building scale. Thursday’s piece broke down why people are investing in whisky casks and why these alternative investments are susceptible to fraud. And on Friday we wrote about why Mastercard is betting on stablecoins and how it might change how money moves.
+
+And with that out of the way, let’s now dive into today’s markets story. 
+
+Mahindra boards the trucks and buses boom
+
+In today’s Finshots, we break down why Mahindra & Mahindra is betting on electric trucks and buses.
+
+
+The Story
+
+So Mahindra & Mahindra (M&M) wants in on the buses and trucks segment.
+
+Last week, the SUV leader announced that it will acquire nearly 59% stake in commercial vehicle (CV) maker SML Isuzu for ₹555 crores. Now, the deal values SML at ₹650 a share and it’s over 60% lower than its market price. And it’s one of the steepest discounts we’ve seen in a strategic acquisition.
+
+Because this isn’t a distress sale either. In fact, Japan’s Sumitomo Corporation and Isuzu Motors have been looking to exit SML Isuzu for a while now. Offloading their stake has been part of a broader plan to move away from non-core businesses. And this felt like the right time to finally make that move. But for Mahindra? Well, it’s a chance to buy a CV brand with profitable operations, in-house R&D, a CNG and EV-ready product line and a manufacturing plant in Punjab… all for less than half its worth.
+
+But wait. Why is Mahindra, the SUV and tractor behemoth, going after trucks and buses?
+
+To understand this, let’s begin with what it already has.
+
+In the <3.5-tonne Light Commercial Vehicle (LCV) market — think Bolero pickup variants and small delivery vans — Mahindra dominates with a 52% share. And it’s not just leading, it’s growing faster than the industry in volumes as well as market share.
+
+But in the >3.5-tonne segment that’s all about trucks and buses? It’s barely scratching the surface with a 3% share. This segment though, has been booming for the company, surpassing the industry average by 15 times in FY24. So now, it’s aiming high ― a 10–12% market share by 2031, and over 20% by 2036. And thanks to the latest acquisition, it already has a head start. The deal instantly doubles M&M’s market share to 6%, putting it in a strong position to scale further.
+
+Financially too, SML looks decent. It clocked ₹2,196 crores in revenue and ₹179 crores in EBITDA in FY24, and a stronghold in tier 2 and 3 cities. So Mahindra isn’t forming a new entity here. SML will remain listed and independently run — but operationally, the businesses will be unified for synergies. Common suppliers. Shared distribution. Better plant utilisation. And all that leads to lower costs and more scale.
+
+And Mahindra has the muscle. It is funding these acquisitions from internal accruals. No debt or equity dilution.
+
+Then we have to talk about buses.
+
+You see, the deal gives Mahindra a share in the ILCV (Intermediate Light Commercial Vehicle) bus segment. It can now access SML’s 16% share in that space. And that’s enough to instantly become the fourth-largest original equipment manufacturer with a 21% market share in the bus segment.
+
+And why does Mahindra believe buses and trucks could be a big opportunity?
+
+Well, because buses and trucks make up less than 8% of India’s vehicles (excluding two and three-wheelers), but they account for 35% of road transport emissions. And if India wants to cut these emissions, this is where the axe must fall.
+
+Which also brings us to e-buses. India’s bus fleet is massively under-electrified.
+
+India currently has around 11,000 e-buses on the road — but that number is rising quickly. FY24 alone saw 3,600 new e-buses sold, up about 80% year-on-year. And as per CareEdge, that annual number could cross 17,000 units by FY27. And companies are winning. As of FY24, five players (Tata Motors, Olectra Greentech, PMI Electro, JBM Auto, Switch Mobility) control 88% of India’s e-bus market.
+
+E-buses, in particular, are low-hanging fruit. They run on fixed routes. They have predictable charging needs. And most importantly, they’re owned or funded by governments who are willing to spend, subsidise and experiment. For context, the central government has announced over ₹28,000 crores in e-bus funding since 2015.
+
+So for Mahindra, which is a leader in SUV, tractors and electric three wheelers, this looks like the right time to cash on this segmental opportunity as well.
+
+Sure, it basically has no presence in this growing ecosystem right now. But with SML’s in-development Hiroi.ev, a 12m city bus platform, and experience in staff and fleet of buses, Mahindra suddenly has a product plus a platform to compete. It may not chase rental orders right away. But it can target private fleet operators, mobility contracts, and tier 2 or 3 transport networks. And all of these are currently seen as fast-growing segments.
+
+And lastly, the strategy also fits into the company’s grand EV plan. It has committed investing ₹12,000 crores in the EV business MEAL (Mahindra Electric Automobile Limited) over the next three years and introduce variants under its different verticals.
+
+So does the move make sense for Mahindra? On paper, yes. It’s aligned with Mahindra’s stated goal of growing its emerging businesses five fold, one of which is trucks and buses. And it also gains pricing power with suppliers and deeper distribution reach.
+
+But here’s the thing. This is a long game. The upfront capex is high. Product testing and uptime benchmarks are unforgiving. And Mahindra will still have to fight entrenched players who already have experience executing state contracts.
+
+Even globally, EV truck and bus bets have faced challenges. Take Proterra, a leading US-based electric bus maker that once supplied e-buses to over 130 transit agencies. Despite early traction and massive backing, the company filed for bankruptcy in 2023, citing high costs, supply chain disruptions and delayed orders. So yeah, building electric buses at scale is capital-intensive and could be heavily dependent on policy as well as long gestation cycles. Even in India, established players are struggling with volatile sales.
+
+Which means Mahindra is entering a market that’s growing, yes — but also complicated and competitive.
+
+And perhaps it knows that. The trucks and buses division, now projected at over ₹5,000 crores, gets scale, stability, and a new growth driver. And if it makes the right moves, it may just become a serious player in public mobility too.
+
+Until next time...
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============0541674278251502216==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/LQptrDWsH__ZNnsOvmLAn=
+LqjLxg=3D424"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Mahindra=E2=80=99s bet on trucks and buses, Indus Water Treaty ec=
+onomics, Whisky casks investing and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/saturday-wr=
+apup1.jpg" alt=3D"Mahindra=E2=80=99s bet on trucks and buses, Indus Water T=
+reaty economics, Whisky casks investing and more=E2=80=A6 | Finshots Daily =
+Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks,=C2=A0</p><p>Here=E2=80=99s a quick recap of what we =
+wrote over the week.</p><p>On Monday, we told you about the <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2=
+Fthe-economics-of-the-indus-waters-treaty-explained%2F/1/01000196943bf706-2=
+6306860-0784-4e57-aaa8-04b6bf7f2b25-000000/QEfF_yLuXZsroJOUStCWV59ri5A=3D42=
+4" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none"><u>Indus Waters Treaty</u></a> and how keeping it in a=
+beyance affects the economies of both India and Pakistan. Tuesday=E2=80=99s=
+ story told you why OpenAI, PerplexityAI and Yahoo are <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-=
+openai-perplexity-yahoo-want-to-buy-google-chrome-and-who-might-get-it%2F/1=
+/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/tcBQd-Gs7g75Z=
+-QxPAdOT6dNCG0=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>lining up to buy Google Chrome</=
+u></a> and who=E2=80=99s most likely to end up owning it. Wednesday=E2=80=
+=99s story explained why <a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-reliance-wants-a-bigger-slice-=
+of-quick-commerce%2F/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b2=
+5-000000/LRyG8piBEzikqHharrmW2D8VQ1A=3D424" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Reliance i=
+s going all in on quick commerce</u></a> and why this business is more comp=
+lex than just building scale. Thursday=E2=80=99s piece broke down why <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2=
+Farchive%2Fwhiskey-whisky-investment-scams-explained-uk-ireland-scotch%2F/1=
+/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/Dw6ilZzh7pXU2=
+M9BoN19YY_De4Y=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>people are investing in whisky c=
+asks</u></a> and why these alternative investments are susceptible to fraud=
+. And on Friday we wrote about why <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhys-mastercard-betting-=
+big-on-stablecoins%2F/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b=
+25-000000/CMYsu0sE3b47XtLznUepWUucTOY=3D424" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Mastercar=
+d is betting on stablecoins</u></a> and how it might change how money moves=
+.</p><p>And with that out of the way, let=E2=80=99s now dive into today=E2=
+=80=99s markets story.=C2=A0</p><hr style=3D"border:0; border-top:1px solid=
+ #e3e9ed; display:block; height:1px; padding:0; position:relative; width:10=
+0%; margin:20px 0" height=3D"1" width=3D"100%"><p><strong style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">Mahindra boards the trucks and buses boom</str=
+ong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=80=
+=99s Finshots, we break down why Mahindra &amp; Mahindra is betting on elec=
+tric trucks and buses.</em></p><h3 id=3D"the-story" style=3D"font-size:26px=
+; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(-=
+-darkgrey) l(-5%))">The Story</strong></h3><p>So Mahindra &amp; Mahindra (M=
+&amp;M) wants in on the buses and trucks segment.</p><p>Last week, the SUV =
+leader announced that it will acquire nearly <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.mahindra.com%2Fnews-room%2Fpress-r=
+elease%2Fen%2FMahindra-to-acquire-58.96-percent-stake-in-SML-Isuzu-for-INR-=
+555-crore-to-strengthen-position-in-the-Trucks-and-Buses-segment/1/01000196=
+943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/eY_2qixUKmPDqaeRvoUrzc=
+bu_9o=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><u>59% stake</u></a> in commercial vehicle (=
+CV) maker SML Isuzu for =E2=82=B9555 crores. Now, the deal values SML at <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mahind=
+ra.com%2Fsites%2Fdefault%2Ffiles%2F2025-04%2FSML%2520Isuzu%2520Transaction%=
+2520-%2520Presentation%2520Deck%2520-%252028th%2520April%25202025.pdf/1/010=
+00196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/_pIySyX_AN9BBALkl=
+2rVjhOr2NE=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>=E2=82=B9650 a share</u></a> and it=
+=E2=80=99s over 60% lower than its market price. And it=E2=80=99s one of th=
+e steepest discounts we=E2=80=99ve seen in a strategic acquisition.</p><p>B=
+ecause this isn=E2=80=99t a distress sale either. In fact, Japan=E2=80=99s =
+Sumitomo Corporation and Isuzu Motors have been looking to exit SML Isuzu f=
+or a while now. Offloading their stake has been part of a broader plan to m=
+ove away from non-core businesses. And this felt like the right time to fin=
+ally make that move. But for Mahindra? Well, it=E2=80=99s a chance to buy a=
+ CV brand with profitable operations, in-house R&amp;D, a CNG and EV-ready =
+product line and a manufacturing plant in Punjab=E2=80=A6 all for less than=
+ half its worth.</p><p>But wait. Why is Mahindra, the SUV and tractor behem=
+oth, going after trucks and buses?</p><p>To understand this, let=E2=80=99s =
+begin with what it already has.</p><p>In the &lt;3.5-tonne Light Commercial=
+ Vehicle (LCV) market =E2=80=94 think Bolero pickup variants and small deli=
+very vans =E2=80=94 Mahindra dominates with a 52% share. And it=E2=80=99s n=
+ot just leading, it=E2=80=99s growing faster than the industry in volumes a=
+s well as market share.</p><figure class=3D"kg-card kg-image-card kg-card-h=
+ascaption"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcO9=
+yqjAzsAhwlLNo6T0wX8shy9K4LdqxIRnqsIkCufFAp7D8sTQFM6lmfEz13C69-dgkfqjLBpEKHp=
+4ek3bcsZrnO4wF3Uaq2ChEHYvJndNB6SRUX4RSF9EoABU7FLQy2zvp1nzw?key=3DGwIZlerGP7=
+GcccWyrMzy8aSL" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"601" =
+height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max=
+-width:700px"><figcaption style=3D"font-size:0.8em"><span style=3D"white-sp=
+ace: pre-wrap;">Source:</span><a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.mahindra.com%2Fsites%2Fdefault%2Ffiles%2F2025-04%=
+2FSchedule-Presentation-of-Analyst-Institutional-Investor-Meetings-post-Q3F=
+25_1.zip/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/PV7=
+efr4g4vh6Cvig098RIPug2ao=3D424"> <u><span class=3D"underline" style=3D"whit=
+e-space: pre-wrap;">Company presentation</span></u></a></figcaption></figur=
+e><p>But in the &gt;3.5-tonne segment that=E2=80=99s all about trucks and b=
+uses? It=E2=80=99s barely scratching the surface with a <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mahindra.com%2Fsites%2F=
+default%2Ffiles%2F2025-04%2FSML%2520Isuzu%2520Transaction%2520-%2520Present=
+ation%2520Deck%2520-%252028th%2520April%25202025.pdf/2/01000196943bf706-263=
+06860-0784-4e57-aaa8-04b6bf7f2b25-000000/v0NYeCiNxDg6XxOK6vG88y_KZU8=3D424"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>3% share</u></a>. This segment though, has been boomi=
+ng for the company, surpassing the industry average by 15 times in FY24. So=
+ now, it=E2=80=99s aiming high =E2=80=95 a 10=E2=80=9312% market share by 2=
+031, and over 20% by 2036. And thanks to the latest acquisition, it already=
+ has a head start. The deal instantly doubles M&amp;M=E2=80=99s market shar=
+e to 6%, putting it in a strong position to scale further.</p><p>Financiall=
+y too, SML looks decent. It clocked =E2=82=B92,196 crores in revenue and =
+=E2=82=B9179 crores in EBITDA in FY24, and a stronghold in tier 2 and 3 cit=
+ies. So Mahindra isn=E2=80=99t forming a new entity here. SML will remain l=
+isted and independently run =E2=80=94 but operationally, the businesses wil=
+l be unified for synergies. Common suppliers. Shared distribution. Better p=
+lant utilisation. And all that leads to lower costs and more scale.</p><p>A=
+nd Mahindra has the muscle. It is funding these acquisitions from <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.i=
+ndiatimes.com%2Findustry%2Fauto%2Fauto-news%2Fmm-is-wheeling-big-money-into=
+-business-what-is-the-plan%2Farticleshow%2F110212398.cms%3Futm_source=3Dcha=
+tgpt.com%26from=3Dmdr/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b=
+25-000000/EEtRl5ITjOs0mPj3S9_f4UjZ2C4=3D424" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><u>internal =
+accruals</u></a>. No debt or equity dilution.</p><p>Then we have to talk ab=
+out buses.</p><p>You see, the deal gives Mahindra a share in the ILCV (Inte=
+rmediate Light Commercial Vehicle) bus segment. It can now access SML=E2=80=
+=99s 16% share in that space. And that=E2=80=99s enough to instantly become=
+ the fourth-largest original equipment manufacturer with a 21% market share=
+ in the bus segment.</p><p>And why does Mahindra believe buses and trucks c=
+ould be a big opportunity?</p><p>Well, because buses and trucks make up <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthedailybri=
+ef.zerodha.com%2Fp%2Fwhy-india-is-betting-big-on-e-buses%3Futm_source=3Dpub=
+lication-search/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000=
+000/PHJdXplEhns8cUl7N7keObVIXaI=3D424" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">less than <u>8%</u=
+></a> of India=E2=80=99s vehicles (excluding two and three-wheelers), but t=
+hey account for 35% of road transport emissions. And if India wants to cut =
+these emissions, this is where the axe must fall.</p><p>Which also brings u=
+s to e-buses. India=E2=80=99s bus fleet is massively under-electrified.</p>=
+<p>India currently has around 11,000 e-buses on the road =E2=80=94 but that=
+ number is rising quickly. FY24 alone saw 3,600 new e-buses sold, up about =
+80% year-on-year. And as per CareEdge, that annual number could cross <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.careratin=
+gs.com%2Fuploads%2Fnewsfiles%2F1741680697_E-Bus%2520Industry_CareEdge%2520R=
+eport.pdf/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/x7=
+JtWY3SiSMBliObumNTuTLHN-E=3D424" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>17,000</u></a> units =
+by FY27. And companies are winning. As of FY24, five players (Tata Motors, =
+Olectra Greentech, PMI Electro, JBM Auto, Switch Mobility) control 88% of I=
+ndia=E2=80=99s e-bus market.</p><p>E-buses, in particular, are low-hanging =
+fruit. They run on fixed routes. They have predictable charging needs. And =
+most importantly, they=E2=80=99re owned or funded by governments who are wi=
+lling to spend, subsidise and experiment. For context, the central governme=
+nt has announced over =E2=82=B928,000 crores in e-bus funding since 2015.</=
+p><p>So for Mahindra, which is a leader in SUV, tractors and electric three=
+ wheelers, this looks like the right time to cash on this segmental opportu=
+nity as well.</p><p>Sure, it basically has no presence in this growing ecos=
+ystem right now. But with SML=E2=80=99s in-development Hiroi.ev, a 12m city=
+ bus platform, and experience in staff and fleet of buses, Mahindra suddenl=
+y has a product plus a platform to compete. It may not chase rental orders =
+right away. But it can target private fleet operators, mobility contracts, =
+and tier 2 or 3 transport networks. And all of these are currently seen as =
+fast-growing segments.</p><p>And lastly, the strategy also fits into the co=
+mpany=E2=80=99s grand EV plan. It has committed investing =E2=82=B912,000 c=
+rores in the EV business MEAL (Mahindra Electric Automobile Limited) over t=
+he next three years and introduce variants under its different verticals.</=
+p><p>So does the move make sense for Mahindra? On paper, yes. It=E2=80=99s =
+aligned with Mahindra=E2=80=99s stated goal of growing its emerging busines=
+ses five fold, one of which is trucks and buses. And it also gains pricing =
+power with suppliers and deeper distribution reach.</p><p>But here=E2=80=99=
+s the thing. This is a long game. The upfront capex is high. Product testin=
+g and uptime benchmarks are unforgiving. And Mahindra will still have to fi=
+ght entrenched players who already have experience executing state contract=
+s.</p><p>Even globally, EV truck and bus bets have faced challenges. Take <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftrellis.n=
+et%2Farticle%2Fwhat-proterra-bankruptcy-means-electric-bus-industry%2F/1/01=
+000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/EMjDMf4r_-H3unhZ=
+mO08-NUUC9U=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><u>Proterra</u></a>, a leading US-base=
+d electric bus maker that once supplied e-buses to over 130 transit agencie=
+s. Despite early traction and massive backing, the company filed for bankru=
+ptcy in 2023, citing high costs, supply chain disruptions and delayed order=
+s. So yeah, building electric buses at scale is capital-intensive and could=
+ be heavily dependent on policy as well as long gestation cycles. Even in I=
+ndia, established players are struggling with <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fauto-news%2Fmahind=
+ra-ev-playbook-acquisition-strengthen-electric-bus-sml-isuzu-tata-motors-as=
+hok-leyland-11745836017330.html/1/01000196943bf706-26306860-0784-4e57-aaa8-=
+04b6bf7f2b25-000000/eaQfrI_DEUdaIdgNGmDej6lo8_I=3D424" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>volatile sales</u></a>.</p><p>Which means Mahindra is entering a market th=
+at=E2=80=99s growing, yes =E2=80=94 but also complicated and competitive.</=
+p><p>And perhaps it knows that. The trucks and buses division, now projecte=
+d at over =E2=82=B95,000 crores, gets scale, stability, and a new growth dr=
+iver. And if it makes the right moves, it may just become a serious player =
+in public mobility too.</p><p>Until next time...</p><p><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on <=
+/em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.=
+whatsapp.com%2Fsend%3Ftext=3DReliance's%2520quick%2520commerce%2520strategy=
+%252C%2520the%2520economics%2520of%2520Indus%2520Water%2520Treaty%252C%2520=
+and%2520more%2520in%2520our%2520weekly%2520wrapup.%2520https%253A%252F%252F=
+ditto.sh%252Fwi3ghq/1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25=
+-000000/dchpDuI8MLr1jsFPqbUNyRTKHkI=3D424" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26=
+url=3Dhttps:%2F%2Fditto.sh%2Fds60tl/1/01000196943bf706-26306860-0784-4e57-a=
+aa8-04b6bf7f2b25-000000/IUstFrsIX8yEmtohlbd3wAPyDsg=3D424" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%=
+3Furl=3Dhttps:%2F%2Fditto.sh%2Fliits0%26via=3Dfinshots%26text=3DReliance's%=
+2520quick%2520commerce%2520strategy%252C%2520the%2520economics%2520of%2520I=
+ndus%2520Water%2520Treaty%252C%2520and%2520more%2520in%2520our%2520weekly%2=
+520wrapup./1/01000196943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/w=
+3u9lKzMF31qWbia5aO4KkEl8ag=3D424" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgre=
+y) l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; =
+display:block; height:1px; padding:0; position:relative; width:100%; margin=
+:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"only-17-of-millennials-have-=
+a-term-plan%E2%9D%97" style=3D"font-size:26px; font-weight:700; margin:0.5e=
+m 0 0.2em">Only 17% of millennials have a term plan=E2=9D=97</h3><p>Here=E2=
+=80=99s why getting a term plan early can do wonders for you &amp; your fam=
+ily:</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">P=
+rotection</strong>: Simply put, term insurance is where you pay a small amo=
+unt of money in exchange for a large amount of protection. This protection =
+usually kicks in in the event the policyholder passes away.</p><p>But not j=
+ust that, if you ever develop a critical illness (eg. cancer) and have to q=
+uit your job, a term plan can give you a lump sum amount to make up for the=
+ lost income.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">Secure Your Parents</strong>: As your parents near retirement, they=
+ may start to rely on your income. And so, a term plan will give you peace =
+knowing that they'll be financially supported even in your absence.</p><p>=
+=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Low Premiums=
+ Forever</strong>: A term plan of =E2=82=B91 crore will cost you much lower=
+ premiums at 25 years than at 35. You can even get a =E2=82=B91 crore cover=
+ for as little as =E2=82=B910,000 a year if you are young and healthy. Plus=
+, once these premiums are locked in, they remain the same throughout the te=
+rm!</p><p>So don=E2=80=99t delay it! As they say, =E2=80=9CThe best time to=
+ buy term insurance was yesterday; the next best time is today.=E2=80=9D</p=
+><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditt=
+o.sh%2F06jff6%3Fref=3Dfinshots.in/1/01000196943bf706-26306860-0784-4e57-aaa=
+8-04b6bf7f2b25-000000/NqRp7mxHR3sowBjonxx7-cQXmLA=3D424" rel=3D"nofollow" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">Click here to book a FREE call</a>=C2=A0with Ditto Insuran=
+ce=E2=80=99s certified advisors and get your personalised term insurance gu=
+idance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196943bf706-26306860-0784-4e57-aa=
+a8-04b6bf7f2b25-000000/fBb5TKLpSTEaXH_eIq2TnB5L4TY=3D424" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196943bf706-26306860-0784-4e5=
+7-aaa8-04b6bf7f2b25-000000/4Tih10VTKtRI6t60mVV57lB3RNM=3D424" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019694=
+3bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/U-Ce1sJM11rHRKB2GWzQg8tx=
+mIM=3D424" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F6f360086-62de-4b33-8986-dbf45b3b1ee7%2F/1/010001=
+96943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/W9U2YaUd7LKOKsbvpFmJ=
+L-T_mnM=3D424" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96943bf706-26306860-0784-4e57-aaa8-04b6bf7f2b25-000000/1qvkUCwrDfcAW_otagYk=
+2171E0o=3D424" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0541674278251502216==--

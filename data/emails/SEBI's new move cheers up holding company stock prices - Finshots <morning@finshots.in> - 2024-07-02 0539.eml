@@ -1,0 +1,495 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:6e09:0:b0:35f:cf9:1617 with SMTP id h9csp1586100wrz;
+        Mon, 1 Jul 2024 20:39:50 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFDXR8inW26cM36X8/PPKQSiq4YLmzEOoaB3lv0LX+VG5APmOgVinx29bLXFqxMNOOPQKhu
+X-Received: by 2002:ac8:4819:0:b0:446:6b89:bbe9 with SMTP id d75a77b69052e-4466b89caadmr71504711cf.15.1719891590534;
+        Mon, 01 Jul 2024 20:39:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1719891590; cv=none;
+        d=google.com; s=arc-20160816;
+        b=cVioFR6v0zUnIiw8TaWliKvcPnbTtrb3YeIwz55RJd0KykTmkJrtN+3lukXIQP9oRn
+         p9EIuxq+rI7DktPLABUMqjLoi1KI9tQozCMGqBjq3Pxt6tRIVT6SOpeddyJkz+HOm1Y4
+         s0WRD3Krybih309T9+ghdVkAc7RFZGTmUPtd+xpS2I4/s5KhqWADu9aAGMrndCamxMdW
+         GEBE6AYEKxx1nbIB9i9+UW5AapGdjPkoWrTDiGK/HLu6mdfLZxDangnQIbBRnEmJcQkx
+         SL0rYwj7UbbnR0a0jvFXiYL1qtvEmX/8LVVtgYgdCrlSTZ5zA/otRCGY8ehBw1XkmNbf
+         JV7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=6jd00orWsQJ4PuP3UtCLC7rPlzjblwt0XqhmEEu/Q9A=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=dPBGlrvGKsrzMPyT0+StP5VGFqdwdeExnlrzfZ/RriCH91z+m4vj+ZCTco9MWYlXvz
+         nzxnu6XNQeExkrrjD0KJTgPGNYebGOcIdpOJVeetsmeN9zjTtKoljJnI0RVjnX+z4rCZ
+         XngAMRgNeBW+kg4fnSGUI+R8zaK40uzIol9fcVUWPqR+3gcN3pm36Lp6/SUzhqWsFdUi
+         +K+nKzMOP2yTuQNbYeZyfBGneLPvwPivNiSEiaS9IUDO0yMFh7F1aAbTbOn8p7gGnkWr
+         RNTLwItTT9iFml5K8qPLclpRIH3h8WqqLvDsAu39IcM1nROom9B/4xZ9Ys+UjZYsRvah
+         q8Lg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=qrYvLeKV;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=eUjeIbFr;
+       spf=pass (google.com: domain of 010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@mailer.finshots.in
+Return-Path: <010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-44651485b01si93259581cf.359.2024.07.01.20.39.50
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 01 Jul 2024 20:39:50 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=qrYvLeKV;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=eUjeIbFr;
+       spf=pass (google.com: domain of 010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1719891590;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=tNjFykWr7CqmtxB/q6MFSoXUFpvo5XNTJ6+MfAxY2/s=;
+	b=qrYvLeKVXLwthG742gOFSvigdGFIDnTBOo7kHZI4D47/S1UNX954sSrnCK1fOpyZ
+	yIVAKXWsUgnHoFKd14IipkJcVCBZ7/2YSyn28YYxn/8cht1LhMMf1AnKC8fA4+kiWvU
+	Kxu7DQcGDkDKBhcSUXViIudjlC2n+Fd+Zg7QWMtE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1719891590;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=tNjFykWr7CqmtxB/q6MFSoXUFpvo5XNTJ6+MfAxY2/s=;
+	b=eUjeIbFrUnfCMDAhl31pXHG6ttcOVwbIgZqQye/3K4hz606MyIko36ztBXir2qTh
+	arnzViCwCh7SmgeOeZzNQkNroU7upf2qBUF6KJQ+PoxCBeZ9uOt62MdyoqzfnlQqx1s
+	j8jrtkiGhAJV1pJ78rCk+VCM71Dpl4DDAM8Me3as=
+Content-Type: multipart/alternative;
+ boundary="===============2454630948957094562=="
+MIME-Version: 1.0
+Subject: SEBI's new move cheers up holding company stock prices
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 2 Jul 2024 03:39:49 +0000
+Message-ID: <010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.02-23.251.230.210
+
+--===============2454630948957094562==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you how a new scheme by the SEBI could benefit
+stock prices of holding companies.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Holding companies!
+
+Typically they don’t do much. They are like landlords (Zamindars) from back in
+the day. They don’t run a business. And they don’t produce anything themselves.
+Instead, their main job is to own parts of other companies. They can own entire
+companies or just parts (partial ownership). But typically they don’t engage in
+other business activities. Their main task is to manage these investments.
+
+And some of these companies are actually listed. Meaning you can buy them
+yourself.
+
+But for the longest time, investors didn’t care much for these companies. They
+were outcasts.
+
+Until something changes. Last week, suddenly everybody was taking an interest in
+these stocks. And that's what we are going to discuss today.
+
+But before that, you need to understand these companies a little bit better.
+
+Consider Bajaj Holdings. It has a market capitalisation of ₹96,000 crores. This
+makes it the largest listed holding company in India. But here’s the catch.
+According to the latest annual report, Bajaj Holdings owns 36% of Bajaj Auto,
+41% of Bajaj Finserv, and 51% of Maharashtra Scooters — their top 3
+subsidiaries. And since all these companies are listed, you can calculate what
+the actual stake is worth considering their market capitalisation. We won’t bore
+you with the math, but it adds up to well over ₹2 lakh crores.
+
+So technically speaking, Bajaj Holdings trades at a 50% discount to what it’s
+actually worth.
+
+Why does this happen?
+
+Well, despite what they own (and no doubt, it’s worth a lot), Bajaj Holdings
+doesn’t have a real business of its own. It makes money through its
+subsidiaries. It’s only when the subsidiary does well that a holding company can
+do well. And it gets paid when the subsidiaries pay out a share of their profits
+in the form of dividends.
+
+Now, this translates into two things.
+
+One, investors value the stock based on its future earnings. Simply put, they
+see what the stock is worth today, based on projections of how much money the
+holding company will generate in the future. And since holding companies have
+very few revenue sources, they end up being valued at much lower than what they
+could be actually worth if you considered the assets or the subsidiaries they’ve
+invested in.
+
+And two, investors also look at how much money they could earn off these stocks
+themselves.
+
+Now a holding company makes most of its money from dividends. So when Bajaj
+Holdings receives dividends from its subsidiaries, the subsidiaries would deduct
+a withholding tax at the prescribed rate before distributing the dividends. The
+withholding tax rate for domestic shareholders is typically 10%. The dividend
+income received by Bajaj Holdings then would be included in its total income for
+the financial year. This will be further taxed at the applicable corporate tax
+rates unless they distribute it to their shareholders.
+
+So if you are an investor who has the option of buying the subsidiaries
+directly, why would you buy the holding company with this opaque, inefficient
+structure? You’d just buy the individual stocks.
+
+This is another reason why there is such poor investor interest in these
+companies. Nobody wants to hold “holding” company stocks, and it strips them of
+the real valuations they deserve. And even the few investors who own these
+stocks have very little chance of exiting their investments when they need to
+because nobody wants to buy them off of them.
+
+To put it simply, there’s a liquidity issue—very few buyers and sellers.
+
+And that’s exactly what caught SEBI’s (Securities and Exchange Board of India’s)
+attention. It noticed that holding companies were trading at very low prices on
+the stock market, which seemed unfair.
+
+So, SEBI had an idea. They proposed special call auctions for these holding
+company stocks. This would help investors find new prices for these stocks and
+make it easier to buy and sell them.
+
+What does this mean?
+
+About ten years ago, SEBI introduced a system to help improve trading for stocks
+that don’t get traded much, while keeping their prices stable. During a call
+auction, the stock exchange opens a special time window on a specific day for
+investors to trade these stocks. Investors can place their buy or sell orders
+only during short intervals within this window.
+
+It’s like a controlled trading environment where investors can discover new
+prices and also sell their investments if they want to. This helps improve
+liquidity, which means investors will feel more confident about investing in
+these stocks on regular trading days too.
+
+Starting in October, this special call auction for holding company stocks will
+happen once a year. Stocks have to meet certain criteria set by SEBI to be
+included, but the goal is to help these holding companies gradually trade at
+better prices.
+
+This they hope will concentrate most trading activity in a short interval and
+thereby help improve liquidity.
+
+Will this finally give investors confidence to hold more holding stocks?
+
+Well, we will have to wait and see. Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20SEBI's%20new%20framework%20for%20holding%20company%20stocks.%20https://finshots.in/archive/sebis-new-move-cheers-up-holding-company-stock-prices/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/sebis-new-move-cheers-up-holding-company-stock-prices/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sebis-new-move-cheers-up-holding-company-stock-prices/&via=finshots&text=An%20explainer%20on%20SEBI's%20new%20framework%20for%20holding%20company%20stocks.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨🚨🚨 Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here
+[https://joinditto.in/?utm_source=Finshots&utm_campaign=CM12458&utm_medium=Newsletter] 
+to book a FREE call with our IRDAI-certified advisors.
+--===============2454630948957094562==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+07186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/ePOK7sF6OAsotXmQMkdNm=
+XZi47Y=3D380"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">SEBI's new move cheers up holding company stock prices</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/SEBIStockId=
+eaV2.jpg" alt=3D"SEBI's new move cheers up holding company stock prices | F=
+inshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you how a new scheme b=
+y the SEBI could benefit stock prices of holding companies.</em></p><!--kg-=
+card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; displ=
+ay:block; height:1px; padding:0; position:relative; width:100%; margin:20px=
+ 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</=
+h3><p>Holding companies!</p><p>Typically they don=E2=80=99t do much. They a=
+re like landlords (Zamindars) from back in the day. They don=E2=80=99t run =
+a business. And they don=E2=80=99t produce anything themselves. Instead, th=
+eir main job is to own parts of other companies. They can own entire compan=
+ies or just parts (partial ownership). But typically they don=E2=80=99t eng=
+age in other business activities. Their main task is to manage these invest=
+ments.</p><p>And some of these companies are actually listed. Meaning you c=
+an buy them yourself.</p><p>But for the longest time, investors didn=E2=80=
+=99t care much for these companies. They were outcasts.</p><p>Until somethi=
+ng changes. Last week, suddenly everybody was taking an interest in these s=
+tocks. And that's what we are going to discuss today.</p><p>But before that=
+, you need to understand these companies a little bit better.</p><p>Conside=
+r Bajaj Holdings. It has a market capitalisation of =E2=82=B996,000 crores.=
+ This makes it the largest listed holding company in India. But here=E2=80=
+=99s the catch. According to the latest annual report, Bajaj Holdings owns =
+36% of Bajaj Auto, 41% of Bajaj Finserv, and 51% of Maharashtra Scooters=E2=
+=80=8A=E2=80=94=E2=80=8Atheir top 3 subsidiaries. And since all these compa=
+nies are listed, you can calculate what the actual stake is worth consideri=
+ng their market capitalisation. We won=E2=80=99t bore you with the math, bu=
+t it adds up to well over =E2=82=B92 lakh crores.</p><p>So technically spea=
+king, Bajaj Holdings trades at a 50% discount to what it=E2=80=99s actually=
+ worth.</p><p>Why does this happen?</p><p>Well, despite what they own (and =
+no doubt, it=E2=80=99s worth a lot), Bajaj Holdings doesn=E2=80=99t have a =
+real business of its own. It makes money through its subsidiaries. It=E2=80=
+=99s only when the subsidiary does well that a holding company can do well.=
+ And it gets paid when the subsidiaries pay out a share of their profits in=
+ the form of dividends.</p><p>Now, this translates into two things.</p><p>O=
+ne, investors value the stock based on its future earnings. Simply put, the=
+y see what the stock is worth today, based on projections of how much money=
+ the holding company will generate in the future. And since holding compani=
+es have very few revenue sources, they end up being valued at much lower th=
+an what they could be actually worth if you considered the assets or the su=
+bsidiaries they=E2=80=99ve invested in.</p><p>And two, investors also look =
+at how much money they could earn off these stocks themselves.</p><p>Now a =
+holding company makes most of its money from dividends. So when Bajaj Holdi=
+ngs receives dividends from its subsidiaries, the subsidiaries would deduct=
+ a withholding tax at the prescribed rate before distributing the dividends=
+. The withholding tax rate for domestic shareholders is typically 10%. The =
+dividend income received by Bajaj Holdings then would be included in its to=
+tal income for the financial year. This will be further taxed at the applic=
+able corporate tax rates unless they distribute it to their shareholders.</=
+p><p>So if you are an investor who has the option of buying the subsidiarie=
+s directly, why would you buy the holding company with this opaque, ineffic=
+ient structure? You=E2=80=99d just buy the individual stocks.</p><p>This is=
+ another reason why there is such poor investor interest in these companies=
+. Nobody wants to hold =E2=80=9Cholding=E2=80=9D company stocks, and it str=
+ips them of the real valuations they deserve. And even the few investors wh=
+o own these stocks have very little chance of exiting their investments whe=
+n they need to because nobody wants to buy them off of them.</p><p>To put i=
+t simply, there=E2=80=99s a liquidity issue=E2=80=94very few buyers and sel=
+lers.</p><p>And that=E2=80=99s exactly what caught SEBI=E2=80=99s (Securiti=
+es and Exchange Board of India=E2=80=99s) attention. It noticed that holdin=
+g companies were trading at very low prices on the stock market, which seem=
+ed unfair.</p><p>So, SEBI had an idea. They proposed special call auctions =
+for these holding company stocks. This would help investors find new prices=
+ for these stocks and make it easier to buy and sell them.</p><p>What does =
+this mean?</p><p>About ten years ago, SEBI introduced a system to help impr=
+ove trading for stocks that don=E2=80=99t get traded much, while keeping th=
+eir prices stable. During a call auction, the stock exchange opens a specia=
+l time window on a specific day for investors to trade these stocks. Invest=
+ors can place their buy or sell orders only during short intervals within t=
+his window.</p><p>It=E2=80=99s like a controlled trading environment where =
+investors can discover new prices and also sell their investments if they w=
+ant to. This helps improve liquidity, which means investors will feel more =
+confident about investing in these stocks on regular trading days too.</p><=
+p>Starting in October, this special call auction for holding company stocks=
+ will happen once a year. Stocks have to meet certain criteria set by SEBI =
+to be included, but the goal is to help these holding companies gradually t=
+rade at better prices.</p><p>This they hope will concentrate most trading a=
+ctivity in a short interval and thereby help improve liquidity.</p><p>Will =
+this finally give investors confidence to hold more holding stocks?</p><p>W=
+ell, we will have to wait and see. Until then=E2=80=A6</p><p><em>Don't forg=
+et to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%=
+2520SEBI's%2520new%2520framework%2520for%2520holding%2520company%2520stocks=
+.%2520https:%2F%2Ffinshots.in%2Farchive%2Fsebis-new-move-cheers-up-holding-=
+company-stock-prices%2F/1/010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e=
+3d81-000000/p0rKxbjkrCLwwfxPDyGGHew6acY=3D380" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</=
+a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots.in%2=
+Farchive%2Fsebis-new-move-cheers-up-holding-company-stock-prices%2F/1/01000=
+1907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/Q8CFlQYwE3HxqFPQulr=
+pACfyq8A=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Fu=
+rl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fsebis-new-move-cheers-up-holding-c=
+ompany-stock-prices%2F%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%25=
+20SEBI's%2520new%2520framework%2520for%2520holding%2520company%2520stocks./=
+1/010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/ZOuSaWmyybTQ=
+0LVeP6Xe9kzuGl8=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Fins=
+hots is also on WhatsApp Channels. Click <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIi=
+RomBh4Uxs38/1/010001907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/=
+SiSD0Xq8Dua5inuvIyMk0r9uraA=3D380" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">here</a> to follow us =
+and get your daily financial fix in just 3 minutes.</p><!--kg-card-begin: h=
+r--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; hei=
+ght:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D=
+"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-pri=
+ces-are-about-to-increase-" style=3D"font-size:26px; font-weight:700; margi=
+n:0.5em 0 0.2em">=F0=9F=9A=A8=F0=9F=9A=A8=F0=9F=9A=A8 Term Life Insurance P=
+rices are About to INCREASE!</h3><p>A prominent insurer is set to raise the=
+ir term insurance rates in the next few weeks. This means if you don=E2=80=
+=99t secure a term plan now, your premiums could significantly go up!</p><p=
+>Here=E2=80=99s why this matters: When you purchase a term life insurance p=
+olicy, you pay a premium or a small fee each year to protect against financ=
+ial risks. In the unfortunate event of your passing, the insurance company =
+pays out a substantial sum to your family or loved ones.</p><p>The best par=
+t? By buying early, you can lock in your premiums, ensuring they're not aff=
+ected by any future rate hikes.</p><p>If you've been considering a term pla=
+n, now is the perfect time to act. To assist you in the process, our adviso=
+ry team at Ditto is here to help. Click on the <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.in%2F%3Futm_source=3DFinsh=
+ots%26utm_campaign=3DCM12458%26utm_medium=3DNewsletter/1/010001907186fabe-2=
+219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/1ouZQrc8jW1LRdLTGo9VQvwWw-c=3D38=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">link here</a> to book a FREE call with our IRDAI-certi=
+fied advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001907186fabe-2219ab0a-c36d-4057-a9=
+5c-f86cc48e3d81-000000/D3JuByJy-xfXtGV3Wz391s3aox4=3D380" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001907186fabe-2219ab0a-c36d-405=
+7-a95c-f86cc48e3d81-000000/QUsYmB3ily1kuExUhLveH_9pRdk=3D380" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019071=
+86fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/O8Erg57trlhHlNy0XHBTv7wh=
+9Ws=3D380" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F5cc190da-76be-42a0-9743-0a25d3dd9466%2F/1/010001=
+907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/fXxPo8INCU9U93t7QixC=
+HHWEVco=3D380" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+907186fabe-2219ab0a-c36d-4057-a95c-f86cc48e3d81-000000/6vRJWAjuF71MM_lKZ-zN=
+6dmmi5A=3D380" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2454630948957094562==--

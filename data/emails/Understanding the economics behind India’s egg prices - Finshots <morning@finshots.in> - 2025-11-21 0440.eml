@@ -1,0 +1,573 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:481:b0:345:6476:1a15 with SMTP id ju1csp1448320pzc;
+        Thu, 20 Nov 2025 19:40:36 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGkzSZUR7EDXcTTKBPXJB+FyWz7gDzdxCbDs3oV36ia/PN+O9B23aYiI1KjwjXY2suxElWk
+X-Received: by 2002:a05:6214:3111:b0:880:51f0:5ba7 with SMTP id 6a1803df08f44-8847c515bb7mr11512646d6.42.1763696436476;
+        Thu, 20 Nov 2025 19:40:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1763696436; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Snocr4fUTBQ1vOE/bcaLUcWfvtSKc3ZEiT2/kwCxo2e4COSGNPoQswwLJEd5pZ+Ghe
+         tE+/eLRMi4gSdLygYi7s8wtElTt3fWqIAWUWNJlvkJAAtoaV1Shm83NivEtrFyz/KAbr
+         eJwwiRZwXJ/GIyjIIv1/reZnDUCp/2P+DxIcwu5PnwczNEHqDCBI1Xh+FAb4YUFrrKn2
+         /MF2FcU3j6Vf2svSq+wbqG3O8xOzVhCc1F5s4hhu31u1lDFxCVE1ctG0JunfLwi1QeGB
+         66dYOaECg0RTMDXAgpMzGaqmYUPIM15PKKrpZSZEY/k/V8Iu0DGQpZem0MnYRx1t5N//
+         ew0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=QhgZkIfvHLrluHfE/zSE3Z3q+cbzj9XITOJYthIWuhY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=BFiGKkvrZv7za4HK8R/ihGBXVE1yqFNO6G6PRDX6xEONQKZa8SdLZ40AqGJOM/6Hx1
+         7Ox/pHW9ei/dQPA0rS9kMzzx/b9wx3tH5JB9u+MB6iokAe8LE9eA2ownxD6tmGOy6E4X
+         cotTEDAAFNDxIRyXO+isinTjR25ud9qhRDNQ3y7ZRI4iQ5jrk5yKqDUUPDvIL+UVhrpY
+         o/NJ6CY6As6lVOD64Gmjg82z6KkVMMOrzoRXllKUjbBrK1z5ChUi80O1AW0NBKfNxUrU
+         HchPQ05e3Bnh6YnwZFLIB5OfPJx2mgmQoOcb19srtz1G4Vg0shzODfWZTh9X4sNMloT2
+         yFMw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=t+PfCPeK;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jTiM22Wy;
+       spf=pass (google.com: domain of 0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) smtp.mailfrom=0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@mailer.finshots.in
+Return-Path: <0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@mailer.finshots.in>
+Received: from a8-94.smtp-out.amazonses.com (a8-94.smtp-out.amazonses.com. [54.240.8.94])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8846e5f5cedsi15962116d6.639.2025.11.20.19.40.36
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 20 Nov 2025 19:40:36 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) client-ip=54.240.8.94;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=t+PfCPeK;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jTiM22Wy;
+       spf=pass (google.com: domain of 0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) smtp.mailfrom=0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1763696436;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=NKMGmm6BpoCLPt36GPaSSwCIwrBbFFHAIOro1oNBSRg=;
+	b=t+PfCPeKLbEjDl9r0k33Wf9WF1x8jdytsAllLdotXDtVnPoJGLcY5jg3T4GAQUGK
+	KXYdKCNL7HD6A+Bq8jayHq1TZ5aGX0hs6wFPqc8Jf7UiFuXZXIV55kqYJYwph57jnfU
+	6NfDJr8a4P2HJL4hkCr1/vDkgJXu/JgaZf025mHI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1763696436;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=NKMGmm6BpoCLPt36GPaSSwCIwrBbFFHAIOro1oNBSRg=;
+	b=jTiM22Wyelctob8o1U6lVBlzHXoGU6kFnZwWBtvN3hf7jmVMQAGQDSpGXmcCmzeD
+	7T6dEzZD/3PTqRdKW0er/UPzhll9XHkrrsDiUx2MZt8bC5WWM0reJmyobZMnFfK7blk
+	LVaIXV8znIrucu+Z8klNaFQuWvOCGmBtA8ilYY3A=
+Content-Type: multipart/alternative;
+ boundary="===============4785438349660640789=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Understanding_the_economics_behind_India=E2=80=99s_egg_prices?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 21 Nov 2025 03:40:35 +0000
+Message-ID: <0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.11.21-54.240.8.94
+
+--===============4785438349660640789==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take you on a tour of India’s egg industry and explain how the eggs many of us consume are priced.
+
+But here’s a quick sidenote before we begin. This weekend, we’re hosting a free 2-day Insurance Masterclass built around simple rules for shortlisting the right plan, because many people buy policies that don’t fit their needs, miss key features, or overlook small details that cause trouble later.
+
+📅 Saturday, 22 Nov ⏰at 10 AM: Life Insurance
+How to protect your family, choose the right cover, and understand what really matters during a claim.
+
+📅 Sunday, 23 Nov ⏰at 10 AM: Health Insurance
+How claims are processed, common deductions, buyer mistakes, and how to choose a plan that actually works.
+
+Seats are filling fast, so click here to register while seats last.
+
+Now, on to today’s story.
+
+
+The Story
+
+Namakkal, a district in Tamil Nadu, is widely recognised as the Egg Capital of India. It produces about 6 crore eggs every day, and over 10% of these are exported. And prices of eggs in the Egg Capital have hit the ₹6 mark for the very first time. For context, each egg now costs ₹6.05 at Namakkal’s poultry farms versus last year’s highest rate of ₹5.95.
+
+This means that buying eggs next time might cost you a little extra. So we thought, why not dive into how eggs are priced in India and why egg prices have hit record highs right now?
+
+And before you think, “Why should I know all this?”, remember, the egg industry is central to India’s economy and export story. The country ranks second globally in total egg production, producing over 14,200 crore eggs annually. And Namakkal accounts for a large share of India’s egg exports, close to 80–90% depending on the year. Which is why this story matters.
+
+At the centre of this entire pricing puzzle is the National Egg Coordination Committee (NECC), a non-government, farmer-driven cooperative-style body that plays a huge role in price discovery. And if NECC doesn’t ring a bell, maybe the ad jingle from the 1990s will: “Sunday ho ya Monday, roz khao ande”, which translates to “whether it’s Sunday or Monday, eat eggs every day.” This jingle was pushed out by the advertising agency working with NECC, all in the hope that Indians would warm up to eggs and eat them more often.
+
+And there’s a fun little backstory behind why NECC even felt the need to popularise eggs in the first place.
+
+Back in the late 1970s and early 1980s, egg prices in India had fallen below production costs. At the time, traders, not farmers, determined prices. They often ignored production costs or demand-supply realities and would buy eggs at artificially low rates. They’d then dump them into cold storage, and release them during peak seasons. And when farmers would try to raise prices during high-demand months, traders would simply refuse to buy from them because they already had stockpiles.
+
+With no price-stabilising mechanism, farmers were stuck in a vicious cycle. For context, between 1979 and 1981, the cost of inputs, especially feed, shot up by over 250%, but the price of eggs barely moved. Thousands of poultry farmers went bankrupt and many had to shut shop.
+
+Enter Dr. B. V. Rao, the founder of Venkateshwara Hatcheries — or, as you probably know it, Venky’s. Inspired by how Dr. Verghese Kurien revolutionised India’s dairy industry, he wanted to do the same for eggs. He travelled across the country, brought farmers together, helped them meet traders and policymakers, and tried to unite a fragmented sector.
+
+His goal was simple — create collective bargaining strength to prevent catastrophic price collapses.
+
+This eventually led to the creation of a common platform called the NECC.
+
+In 1982, NECC declared its first official egg prices. And from that day, it became a price-discovery platform that protected farmers from manipulation and helped ensure they received fair, stable prices.
+
+But fairness wasn’t enough. Back then, Indians weren’t eating enough eggs due to myths like they were “heaty”, “unhealthy”, “not meant for summers”, and so on. So NECC also took on the job of boosting consumption. The ad campaign that followed — “Sunday ho ya Monday…”, became iconic, and many countries later replicated the model.
+
+All of this helped NECC become the industry’s central price-setting voice. As of 2022, NECC had over 25,000 farmer members, and it set prices through a zonal system. Zonal committees met frequently and considered supply, demand, input costs such as feed, labour, electricity, veterinary costs, and local consumption patterns to arrive at daily price declarations.
+
+But here’s the catch. Even though NECC revolutionised the industry, it wasn’t a government body. It had no legal authority to fix prices. Its prices were meant to be advisory, not binding.
+
+But that wasn’t how things turned out.
+
+In 2022, the Competition Commission of India (CCI) pulled up NECC for exactly this reason. CCI found that while NECC called its prices “declared rates”, the industry treated them as mandatory. Zonal heads coordinated on WhatsApp and phone calls, farmers were discouraged from selling below NECC rates, and there were even informal threats of penalties. NECC also urged farmers to cull flocks early (essentially reducing the number of birds, sometimes even healthy ones, to cut supply) or hold back eggs in storage during low-demand periods to prevent prices from falling.
+
+And CCI wasn’t having any of this. It concluded that these actions amounted to cartel-like price-fixing, which is illegal. After which NECC could continue sharing price data, but had to clearly state that its prices were only suggestions, and farmers were free to choose their own rates.
+
+The thing, however, is this. When 25,000 farmers in a concentrated sector follow the same platform, “suggested prices” naturally become de facto market prices. Retailers can’t really buy outside NECC-aligned sources without losing access to the bulk of the supply.
+
+Sure, some regions operate outside NECC’s ecosystem and some commercial or small farms independently set prices. But broadly, NECC still shapes the market.
+
+And now that you know exactly how egg pricing works in India and why it works this way, that brings us back to Namakkal.
+
+Namakkal is technically the export hub, with over 1,000 producer members, even though Andhra Pradesh is India’s largest egg producer, contributing nearly 18% of the country’s output. And that’s simply because Namakkal sits much closer to ports like Thoothukudi and Kochi. Its eggs reach Middle Eastern markets in about four days — far quicker than the roughly two weeks it takes from Andhra Pradesh, which is also why the benchmark price from Namakkal carries weight.
+
+And right now, Namakkal’s benchmark price has hit record highs for a few reasons.
+
+For one, production has dropped. Continuous rains this year moistened and damaged feed, especially maize brought in from neighbouring states, causing fungal infections. Since feed quality directly affects output, production fell by roughly 7–10%.
+
+At the same time, demand has shot up. Winter naturally pushes people to eat more eggs, everyday consumption rises, and bakeries ramp up production for cakes, cookies, and festive desserts, adding another 20–30 lakh eggs a day during Christmas and New Year. And that’s enough to push prices up, especially when production is already struggling.
+
+And maybe the protein craze in India has added a bit of fuel to the fire too. Eggs are still the cheapest source of protein around. One regular egg gives you about 5–6 grams of protein, which works out to roughly ₹1 per gram (even at a higher retail price of ₹8) — far more affordable than pricey protein powders that not everyone can buy. And with nearly a quarter of India eating eggs, that extra demand definitely shows up.
+
+But while this benchmark price rise is great on paper for poultry farmers, it’s not exactly a windfall. Their production cost in Namakkal sits around ₹4.50–4.75 per egg, which means they’re still operating on pretty thin margins even at ₹6 a piece.
+
+So how do we improve their margins, you ask?
+
+One way is to reduce volatility in feed costs. Feed accounts for 60–70% of total production expenses, with maize and soybean meal as the core ingredients. Unlike farmers in developed markets who hedge feed prices through commodity futures (basically, advance contracts that let them lock in today’s feed prices for future use), Indian farmers have no hedging mechanisms. If the government creates support frameworks or stabilisation policies for feed, similar to MSP (Minimum Support Price)-style systems used for grains in some states, it could help protect farmers during volatile seasons.
+
+Another problem we’d need to tackle is disease management. India follows a “detect and cull” policy for avian influenza rather than preventive vaccination, unlike Europe or the US. This means every outbreak risks mass culling and productivity loss. Vaccination can mitigate this, and the government has begun moving in this direction.
+
+And hopefully, these measures will finally give farmers some breathing room with better margins, steadier incomes, and the comfort of knowing that they’re getting a fair price for the eggs they work so hard to produce.
+
+Until next time…
+
+If this story unscrambled India’s egg industry for you in the simplest way possible, don’t forget to share it with your friends, family, or even strangers on WhatsApp, LinkedIn, and X. And tell them to subscribe to Finshots too. Plis!
+--===============4785438349660640789==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/bghlDw3pfXu0XdqgUvrgV=
+qAe3vE=3D453"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Understanding the economics behind India=E2=80=99s egg prices</h4=
+>
+            <img src=3D"https://cdn.finshots.app/images/2025/11/Egg-Pricing=
+-Finshots.jpg" alt=3D"Understanding the economics behind India=E2=80=99s eg=
+g prices | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take you on a tour of India=E2=80=99s egg industry and=
+ explain how the eggs many of us consume are priced.</em></p><p>But here=E2=
+=80=99s a quick sidenote before we begin. This weekend, we=E2=80=99re hosti=
+ng a free 2-day Insurance Masterclass built around simple rules for shortli=
+sting the right plan, because many people buy policies that don=E2=80=99t f=
+it their needs, miss key features, or overlook small details that cause tro=
+uble later.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">=F0=
+=9F=93=85 Saturday, 22 Nov =E2=8F=B0</strong>at<strong style=3D"color:color=
+(var(--darkgrey) l(-5%))">=C2=A010 AM: Life Insurance</strong><br>How to pr=
+otect your family, choose the right cover, and understand what really matte=
+rs during a claim.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%=
+))">=F0=9F=93=85 Sunday, 23 Nov =E2=8F=B0</strong>at=C2=A0<strong style=3D"=
+color:color(var(--darkgrey) l(-5%))">10 AM: Health Insurance</strong><br>Ho=
+w claims are processed, common deductions, buyer mistakes, and how to choos=
+e a plan that actually works.</p><p>Seats are filling fast, so <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.webinarninja.c=
+om%2Fseries-webinars%2F7095%2Fregister%3Fin_tok=3D61665c2a-d6f5-4e8a-9005-7=
+56e808b3f74%26utm_source=3DFinshots%26utm_medium=3DNewsletter/1/0100019aa47=
+fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/-2fNeqsljUblcWl19-9ER_VSK=
+Xk=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><u>click here to register</u></a>=C2=A0while se=
+ats last.</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Now, on t=
+o today=E2=80=99s story.</em></p><hr style=3D"border:0; border-top:1px soli=
+d #e3e9ed; display:block; height:1px; padding:0; position:relative; width:1=
+00%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p=
+>Namakkal, a district in Tamil Nadu, is widely recognised as the Egg Capita=
+l of India. It produces about <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.newindianexpress.com%2Fstates%2Ftamil-nadu%2F2025=
+%2FJul%2F10%2Ffrom-middle-east-to-us-namakkal-eggs-break-out-of-shells-to-g=
+o-global-2/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/y=
+Rcp6w_ZJslGKPQlVo2uR0aumZU=3D453" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>6 crore eggs</u></a>=
+ every day, and over 10% of these are exported. And prices of eggs in the E=
+gg Capital have <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.newindianexpress.com%2Fstates%2Ftamil-nadu%2F2025%2FNov%2F19%2F=
+namakkal-farm-gate-price-of-eggs-hits-record-rs-6-apiece-for-first-time/1/0=
+100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/eWcHED5QkuO6GgD=
+lcaqLnyk3cbA=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><u>hit the =E2=82=B96 mark</u></a> fo=
+r the very first time. For context, each egg now costs =E2=82=B96.05 at Nam=
+akkal=E2=80=99s poultry farms versus last year=E2=80=99s highest rate of =
+=E2=82=B95.95.</p><p>This means that buying eggs next time might cost you a=
+ little extra. So we thought, why not dive into how eggs are priced in Indi=
+a and why egg prices have hit record highs right now?</p><p>And before you =
+think, =E2=80=9CWhy should I know all this?=E2=80=9D, remember, the egg ind=
+ustry is central to India=E2=80=99s economy and export story. The country r=
+anks second globally in total egg production, producing <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fdahd.gov.in%2Fsites%2Fdefau=
+lt%2Ffiles%2F2024-11%2FBAHS-2024.pdf/1/0100019aa47fe29c-5b727e00-9a30-44e1-=
+846f-7d004ceb266e-000000/zFf-6oD1oPW___AvOjbxg3yqIfQ=3D453" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>over 14,200 crore eggs</u></a> annually. And Namakkal accounts for a =
+large share of India=E2=80=99s egg exports, close to 80=E2=80=9390% dependi=
+ng on the year. Which is why this story matters.</p><p>At the centre of thi=
+s entire pricing puzzle is the National Egg Coordination Committee (NECC), =
+a non-government, farmer-driven cooperative-style body that plays a huge ro=
+le in price discovery. And if NECC doesn=E2=80=99t ring a bell, maybe the <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fbrandequi=
+ty.economictimes.indiatimes.com%2Fnews%2Fadvertising%2Fneccs-egg-ceptional-=
+campaign-and-the-story-bts%2F93221527%23:~:text=3DRead%2520by%25204358%2520=
+Professionals,Bombay%2520had%2520been%2520sold%2520out./1/0100019aa47fe29c-=
+5b727e00-9a30-44e1-846f-7d004ceb266e-000000/RwzQG6G1KbW33lgUHvnXX9Yh9_Y=3D4=
+53" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>ad jingle</u></a> from the 1990s will: =E2=80=9CSu=
+nday ho ya Monday, roz khao ande=E2=80=9D, which translates to =E2=80=9Cwhe=
+ther it=E2=80=99s Sunday or Monday, eat eggs every day.=E2=80=9D This jingl=
+e was pushed out by the advertising agency working with NECC, all in the ho=
+pe that Indians would warm up to eggs and eat them more often.</p><p>And th=
+ere=E2=80=99s a fun little backstory behind why NECC even felt the need to =
+popularise eggs in the first place.</p><p>Back in the late 1970s and early =
+1980s, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ff=
+rontline.thehindu.com%2Fother%2Fadvertorial%2Farticle30216051.ece/1/0100019=
+aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/RDCe85HKVkaA6BpA0h_ZN=
+d9wORM=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>egg prices in India had fallen</u></a> b=
+elow production costs. At the time, traders, not farmers, determined prices=
+. They often ignored production costs or demand-supply realities and would =
+buy eggs at artificially low rates. They=E2=80=99d then dump them into cold=
+ storage, and release them during peak seasons. And when farmers would try =
+to raise prices during high-demand months, traders would simply refuse to b=
+uy from them because they already had stockpiles.</p><p>With no price-stabi=
+lising mechanism, farmers were stuck in a vicious cycle. For context, betwe=
+en 1979 and 1981, the cost of inputs, especially feed, shot up by over 250%=
+, but the price of eggs barely moved. Thousands of poultry farmers went ban=
+krupt and many had to shut shop.</p><p>Enter Dr. B. V. Rao, the founder of =
+Venkateshwara Hatcheries =E2=80=94 or, as you probably know it, Venky=E2=80=
+=99s. Inspired by how Dr. Verghese Kurien <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fbrands-that-built=
+-india%2F/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/rl=
+BLu2pfinr0hv9EtMWVsmW8Fmw=3D453" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>revolutionised India=
+=E2=80=99s dairy industry</u></a>, he wanted to do the same for eggs. He tr=
+avelled across the country, brought farmers together, helped them meet trad=
+ers and policymakers, and tried to unite a fragmented sector.</p><p>His goa=
+l was simple =E2=80=94 create collective bargaining strength to prevent cat=
+astrophic price collapses.</p><p>This eventually led to the creation of a c=
+ommon platform called the NECC.</p><p>In 1982, NECC declared its first offi=
+cial egg prices. And from that day, it became a price-discovery platform th=
+at protected farmers from manipulation and helped ensure they received fair=
+, stable prices.</p><p>But fairness wasn=E2=80=99t enough. Back then, India=
+ns weren=E2=80=99t eating enough eggs due to myths like they were =E2=80=9C=
+heaty=E2=80=9D, =E2=80=9Cunhealthy=E2=80=9D, =E2=80=9Cnot meant for summers=
+=E2=80=9D, and so on. So NECC also took on the job of boosting consumption.=
+ The ad campaign that followed =E2=80=94 =E2=80=9CSunday ho ya Monday=E2=80=
+=A6=E2=80=9D, became iconic, and many countries later replicated the model.=
+</p><p>All of this helped NECC become the industry=E2=80=99s central price-=
+setting voice. As of 2022, NECC had <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fbusiness%2FIndustry%2Fnecc-a=
+ppeals-to-govt-for-supply-of-damaged-wheat-paddy-to-be-used-in-poultry-feed=
+%2Farticle65347846.ece/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb2=
+66e-000000/PlaqV06YzINSeHZsNs2qzygEt4A=3D453" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>over 25,=
+000 farmer members</u></a>, and it set prices through a zonal system. Zonal=
+ committees met frequently and considered supply, demand, input costs such =
+as feed, labour, electricity, veterinary costs, and local consumption patte=
+rns to arrive at daily price declarations.</p><p>But here=E2=80=99s the cat=
+ch. Even though NECC revolutionised the industry, it wasn=E2=80=99t a gover=
+nment body. It had no legal authority to fix prices. Its prices were meant =
+to be advisory, not binding.</p><p>But that wasn=E2=80=99t how things turne=
+d out.</p><p>In 2022, the Competition Commission of India (CCI) <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mondaq.com%2Fin=
+dia%2Fantitrust-eu-competition%2F1165666%2Fcci-admonishes-and-restrains-nec=
+c-from-fixing-egg-prices-in-india/1/0100019aa47fe29c-5b727e00-9a30-44e1-846=
+f-7d004ceb266e-000000/OhlF1Z6yo-B4DQ8N0o_otZFbFAM=3D453" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>pulled up NECC</u></a> for exactly this reason. CCI found that while NEC=
+C called its prices =E2=80=9Cdeclared rates=E2=80=9D, the industry treated =
+them as mandatory. Zonal heads coordinated on WhatsApp and phone calls, far=
+mers were discouraged from selling below NECC rates, and there were even in=
+formal threats of penalties. NECC also urged farmers to cull flocks early (=
+essentially reducing the number of birds, sometimes even healthy ones, to c=
+ut supply) or hold back eggs in storage during low-demand periods to preven=
+t prices from falling.</p><p>And CCI wasn=E2=80=99t having any of this. It =
+concluded that these actions amounted to cartel-like price-fixing, which is=
+ illegal. After which NECC could continue sharing price data, but had to cl=
+early state that its prices were only suggestions, and farmers were free to=
+ choose their own rates.</p><p>The thing, however, is this. When 25,000 far=
+mers in a concentrated sector follow the same platform, =E2=80=9Csuggested =
+prices=E2=80=9D naturally become de facto market prices. Retailers can=E2=
+=80=99t really buy outside NECC-aligned sources without losing access to th=
+e bulk of the supply.</p><p>Sure, some regions operate outside NECC=E2=80=
+=99s ecosystem and some commercial or small farms independently set prices.=
+ But broadly, NECC still shapes the market.</p><p>And now that you know exa=
+ctly how egg pricing works in India and why it works this way, that brings =
+us back to Namakkal.</p><p>Namakkal is technically the export hub, with ove=
+r 1,000 producer members, even though Andhra Pradesh is India=E2=80=99s lar=
+gest egg producer, contributing nearly 18% of the country=E2=80=99s output.=
+ And that=E2=80=99s simply because Namakkal sits much closer to ports like =
+Thoothukudi and Kochi. Its eggs reach Middle Eastern markets in about four =
+days =E2=80=94 far quicker than the roughly two weeks it takes from Andhra =
+Pradesh, which is also why the benchmark price from Namakkal carries weight=
+.</p><p>And right now, Namakkal=E2=80=99s benchmark price has hit record hi=
+ghs for a few reasons.</p><p>For one, production has dropped. Continuous ra=
+ins this year <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.dtnext.in%2Fnews%2Ftamilnadu%2Fegg-price-soars-to-rs-6-as-product=
+ion-drops-in-namakkal-853409/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d0=
+04ceb266e-000000/m73HVNNSRkr9jaEPHOA8wxAUGR8=3D453" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>mo=
+istened and damaged feed</u></a>, especially maize brought in from neighbou=
+ring states, causing fungal infections. Since feed quality directly affects=
+ output, production fell by roughly 7=E2=80=9310%.</p><p>At the same time, =
+demand has shot up. Winter naturally pushes people to eat more eggs, everyd=
+ay consumption rises, and bakeries ramp up production for cakes, cookies, a=
+nd festive desserts, adding another <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fcity%2Fkolkata%2F=
+egg-prices-soar-to-rs-8-amid-christmas-demand-surge-in-kolkata%2Farticlesho=
+w%2F115777427.cms/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-0=
+00000/cEGpDeIUPGdeY2LQiEJwBEQkGOY=3D453" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>20=E2=80=9330=
+ lakh eggs</u></a> a day during Christmas and New Year. And that=E2=80=99s =
+enough to push prices up, especially when production is already struggling.=
+</p><p>And maybe the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-are-fmcg-companies-suddenly-obsess=
+ed-with-protein-2%2F/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266=
+e-000000/_4-wMK1qk8z0GbpnW8wbRfzxmFg=3D453" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>protein cr=
+aze in India</u></a> has added a bit of fuel to the fire too. Eggs are stil=
+l the cheapest source of protein around. One regular egg gives you about 5=
+=E2=80=936 grams of protein, which works out to roughly =E2=82=B91 per gram=
+ (even at a higher retail price of =E2=82=B98) =E2=80=94 far more affordabl=
+e than pricey protein powders that not everyone can buy. And with <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.jgnt.co%2Fe=
+ggetarianism-india-eggs-vegetarianism/1/0100019aa47fe29c-5b727e00-9a30-44e1=
+-846f-7d004ceb266e-000000/b7Y9_oH529Jan8ggvsQoy_R_AAY=3D453" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>nearly a quarter of India</u></a> eating eggs, that extra demand def=
+initely shows up.</p><p>But while this benchmark price rise is great on pap=
+er for poultry farmers, it=E2=80=99s not exactly a windfall. Their producti=
+on cost in Namakkal sits around <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.newindianexpress.com%2Fstates%2Ftamil-nadu%2F20=
+25%2FJul%2F25%2Faadi-cracks-up-egg-price-by-rs-1-in-a-month-namakkal-poultr=
+y-sector-faces-heat/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e=
+-000000/u5L7rwzJy1IuKTHPHOQyHLim3Tg=3D453" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B94.=
+50=E2=80=934.75 per egg</u></a>, which means they=E2=80=99re still operatin=
+g on pretty thin margins even at =E2=82=B96 a piece.</p><p>So how do we imp=
+rove their margins, you ask?</p><p>One way is to reduce volatility in feed =
+costs. Feed accounts for 60=E2=80=9370% of total production expenses, with =
+maize and soybean meal as the core ingredients. Unlike farmers in developed=
+ markets who hedge <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Feconomy%2Fagriculture%2Feg=
+g-prices-surge-amid-winter-demand-export-to-countries-like-bangladesh%2Fart=
+icleshow%2F116179338.cms/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ce=
+b266e-000000/z0Aettcw3fd_B_AJAjaZaKNloLU=3D453" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>feed p=
+rices</u></a> through commodity futures (basically, advance contracts that =
+let them lock in today=E2=80=99s feed prices for future use), Indian farmer=
+s have no hedging mechanisms. If the government creates support frameworks =
+or stabilisation policies for feed, similar to <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fan-explainer=
+-on-msp-and-farmers-protest%2F/1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7=
+d004ceb266e-000000/36TeWw4l276euoTk2MFeaKR-D6w=3D453" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+MSP (Minimum Support Price)-style</u></a> systems used for grains in some s=
+tates, it could help protect farmers during volatile seasons.</p><p>Another=
+ problem we=E2=80=99d need to tackle is disease management. India follows a=
+ =E2=80=9Cdetect and cull=E2=80=9D policy for avian influenza rather than p=
+reventive vaccination, unlike Europe or the US. This means every outbreak r=
+isks mass culling and productivity loss. Vaccination can mitigate this, and=
+ <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.pib=
+.gov.in%2FPressReleasePage.aspx%3FPRID=3D2119198/1/0100019aa47fe29c-5b727e0=
+0-9a30-44e1-846f-7d004ceb266e-000000/8EyYRFlMK0UvWGjaYni1tDcMqvE=3D453" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>the government has begun</u></a> moving in this direction=
+.</p><p>And hopefully, these measures will finally give farmers some breath=
+ing room with better margins, steadier incomes, and the comfort of knowing =
+that they=E2=80=99re getting a fair price for the eggs they work so hard to=
+ produce.</p><p>Until next time=E2=80=A6</p><p><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">If this story unscrambled India=E2=80=99s egg industr=
+y for you in the simplest way possible, don=E2=80=99t forget to share it wi=
+th your friends, family, or even strangers on </em><a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=
+=3DAn%2520explainer%2520on%2520how%2520egg%2520pricing%2520works%2520in%252=
+0India%2520and%2520why%2520prices%2520in%2520Namakkal%2520have%2520climbed%=
+2520to%2520a%2520record%2520high%2520of%2520%25E2%2582%25B96%2520per%2520pi=
+ece.%2520https%253A%252F%252Fditto.sh%252F1c3kxw/1/0100019aa47fe29c-5b727e0=
+0-9a30-44e1-846f-7d004ceb266e-000000/OsrOevNv5EfJgziaxNmiDgwQU7E=3D453" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</=
+em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2F=
+shareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fl071wp/1/0100019a=
+a47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/PnWfVvebAk83bknaqJqtpK=
+K8xYw=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, =
+and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fyob9g5%26via=
+=3Dfinshots%26text=3DAn%2520explainer%2520on%2520how%2520egg%2520pricing%25=
+20works%2520in%2520India%2520and%2520why%2520prices%2520in%2520Namakkal%252=
+0have%2520climbed%2520to%2520a%2520record%2520high%2520of%2520%25E2%2582%25=
+B96%2520per%2520piece./1/0100019aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb2=
+66e-000000/gl-S5-6IyLnOlm44fNyaLenbj6U=3D453" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">. And tell them to=C2=A0</em><a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F%3Futm_source=
+=3Dfinshots%26utm_medium=3Dnewsletter%23subscribe/1/0100019aa47fe29c-5b727e=
+00-9a30-44e1-846f-7d004ceb266e-000000/13142Afj0-oUV2fdeNtlj0vFKzM=3D453" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">subscribe=
+ to Finshots</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=
+=A0too. Plis!</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019aa47fe29c-5b727e00-9a30-44e1-84=
+6f-7d004ceb266e-000000/yDXSh-C9ou-G3Opiuf5oqUoaG-s=3D453" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019aa47fe29c-5b727e00-9a30-44e=
+1-846f-7d004ceb266e-000000/KE4qVMJEX-8nTNot2qWTYVpEbNo=3D453" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019aa4=
+7fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/kbOk7ff7v5JjWLo7mtpsMeFZ=
+Kw4=3D453" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F9f99f9f7-6201-4871-8ad2-4dc53a84a6fd%2F/1/010001=
+9aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/uSRGir-12KGVYbYL839J=
+J5gxpeo=3D453" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9aa47fe29c-5b727e00-9a30-44e1-846f-7d004ceb266e-000000/YCcTYSua53Y8XNUmqnrg=
+Adp19hI=3D453" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4785438349660640789==--

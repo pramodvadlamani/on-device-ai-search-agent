@@ -1,0 +1,572 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3692:b0:1ce:d89e:f2a5 with SMTP id s18csp1859672pze;
+        Sun, 3 Nov 2024 19:41:07 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGdSHzE8Vw64FW8MAQT/mJEclAnF2yXCZ/CHJc44YWPhclWuz76F7/oPQ9ZD31VoojV+iWU
+X-Received: by 2002:a05:622a:1a8a:b0:461:1be:9b55 with SMTP id d75a77b69052e-461717909d4mr302006731cf.40.1730691667488;
+        Sun, 03 Nov 2024 19:41:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1730691667; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Jib26UWFaHZBrR/1mW2qZb+wQe6MEOjcS7LKpDQZdOikz1zTbjepcSlbEsH397Wg3t
+         0WfTFvAMkJQayWtUzk9rPEK5JvHXS2zPY0SKKNPQdBZ6dGEllTB8eddzr4gO9vtzQzRI
+         zHjFzzuE1JoKNp3AIW09IDgXhkcRsQr6zoWZ6xZJAV/9QDRcBkqRKsIeh7PciiP/QmZ4
+         Ow484vNhjqtdIlj/28cONPaIOzwO9K6DA3+Dnxka4VD4B36H6WpAtrs8wRvP3nvd4+eb
+         cztEJPVh6H5yDeFiDnV5YnMLLhg84vT2Hmwi2ctftRuGxUYQUAYvhU2RwAQm0GC1EXTT
+         +H5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=I6OgiWUwd3lpoJDsohpSyT6Uwyxa5uxPXPsfi26nW/w=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Xm+k+ryqnS7kGwfZ5ErevMbUMNCXg7eUYyejVA0L0qjE7eWjBRjiS1qHaXCXgGFEk+
+         OODry6IFWrXRZ7Xs31VjStVR4f5mf/qzqgPW/XmflvjT7E+D6vP/qkf7Op3PRdTzRY7p
+         swaxYWJnU8jm6JPoW9bx0oGZOf01Op6+djx0N2pXOgvYmrQGgh18oEQnIJ7c+HSisNqz
+         zExBTshwK8kqaiU4Hco6JnoX0d/pWjLEd/YBNwZiA3C0GrMMfD3/vNwzEgpQBZLZ0rWV
+         pGrK4rJskki9S2fhZtTtUf7IZT+Lam75O0au7w9PvesfCrPmCjwwGLBkq3qf+xIOymyl
+         Gj0g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=p7+gmQGO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=k1EhNhvU;
+       spf=pass (google.com: domain of 01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@mailer.finshots.in
+Return-Path: <01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-462ad0b150bsi105332311cf.139.2024.11.03.19.41.07
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 03 Nov 2024 19:41:07 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=p7+gmQGO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=k1EhNhvU;
+       spf=pass (google.com: domain of 01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1730691667;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=7MHENkbwEH4hdMruTHY2xQAkXFUmtSiebCoQVf7cSeU=;
+	b=p7+gmQGOKS3hTxfmzWmohpGsbQVeMce5B1o/8mI86nskTq7plLOq3hz65Pdd6zeq
+	C2UFqjGCgmr+ILDAidJDG10cTY1J4cbMZ/PEw6ooYwiO1b4557JEUs5hBV5jg/+HO8j
+	g9KZVN/Q1OeKfSjA5+v6Y6vccQ4PcwldwJvLK6iI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1730691667;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=7MHENkbwEH4hdMruTHY2xQAkXFUmtSiebCoQVf7cSeU=;
+	b=k1EhNhvU80/oG8BlmeIvfGF5l9gP8Dl6YKOzGRwEaCKtMEwgoQy2TkIbAjcvtfVV
+	n4VSOfB4uUhfodc2XeDD+xzv8sMhnOBUidVSB7Hi8FSSq6axjEba70xRJ17lk6apawa
+	0AxpTJX5EKJsZeXwgPylpTsYjZQsxFXlTTXBG5Lg=
+Content-Type: multipart/alternative;
+ boundary="===============1618277138336921997=="
+MIME-Version: 1.0
+Subject: Should RBI let the rupee fall?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 4 Nov 2024 03:41:06 +0000
+Message-ID: <01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.04-23.251.230.210
+
+--===============1618277138336921997==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you about how a stronger rupee might be hurting the
+economy and if the RBI should just let it fall.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+India is a currency manipulator!
+
+And it’s not us saying this. Back in 2020, the US Treasury actually added India
+to its watchlist for potential currency manipulation.1 Sure, they changed their
+tune two years later and took us off it. But it didn’t end there.
+
+Even the IMF (International Monetary Fund) thought the RBI (Reserve Bank of
+India) was doing a bit too much to control the rupee-dollar exchange rate.2 And
+now, some experts, including former economic advisors and IMF folks, feel that
+the RBI is still over-managing the rupee to keep it stable.3
+
+And if all this sounds overly complicated, let’s simplify things a bit and start
+with what the rupee-dollar exchange rate means and how the RBI manages it.
+
+See, the rupee-dollar exchange rate is simply how many rupees you need to buy a
+dollar, or how much you’ll get in rupees if you sell a dollar in the market
+today. Right now, if you sold $1, you’d get about ₹84.
+
+But this rate doesn’t stay fixed. It shifts based on various factors. For
+example, if foreign investors lose confidence in India’s economy and pull out
+their money, the rupee might weaken. Or if there’s a high demand for dollars,
+like when countries start building up their foreign reserves, the rupee could
+weaken, too.
+
+On the flip side, if more foreign money flows into India or there’s a stronger
+demand for the rupee, the rupee strengthens.
+
+That’s how the rate moves naturally, with no one stepping in. And when the rupee
+finds its value this way, we call it a flexible or “floating” exchange rate.
+
+But sometimes, the RBI steps in to manage the rate and protect the economy from
+sudden shocks. For example, the RBI might buy foreign currency to increase its
+reserves, just to have extra funds for paying imports. When it does this, it’s
+essentially paying out rupees to buy other currencies, which can make the rupee
+weaker. The opposite happens if it sells foreign currency.
+
+And despite a steady rise in its foreign exchange reserves, which peaked at $700
+billion a couple of months ago, the RBI might be overdoing it in controlling the
+rupee-dollar exchange rate. It seems as if it’s using its foreign exchange
+reserves a bit too much, too often.4
+
+The reason is simple. Until around 2019, the RBI mostly let the rupee find its
+own value, allowing it to fluctuate naturally. It would only dip into foreign
+exchange reserves during major crises. For instance, during the 2008 global
+financial crisis or the 2013 taper tantrum when the US Fed’s policies led to
+higher interest rates, the RBI sold dollars from its reserves to keep the rupee
+from dropping too fast. But in calmer times, it stayed hands-off.
+
+Since 2019, though, the RBI has taken a more active approach. It boosted its
+reserves when foreign money flowed into India and started selling from these
+reserves whenever the rupee faced pressure to drop. For context, between
+February and October 2022 alone, it used up a massive $105 billion from its
+reserves to keep the rupee steady as the US Fed raised interest rates to control
+inflation.
+
+This intervention didn’t just keep the rupee stable and cushion it from big
+swings, it did two other things, too.
+
+One, it pushed up the rupee’s real effective exchange rate (REER). Think of it
+as the value of a country’s currency compared to a basket of other currencies,
+adjusting for inflation and  ties with its important trading partners. So if
+India’s inflation is higher than in the US, which it currently is, it means that
+our goods and services are pricier. This can make our exports less competitive
+in the global market. Ideally, if the REER is 100, the currency is considered
+fairly valued. Below 100 means it’s undervalued, while above 100 means
+overvalued.
+
+Right now, Reuters says that the rupee may be about 5% overvalued, with the REER
+at around 105. And some think that’s because the RBI is propping up the rupee.5
+
+Two, an overvalued rupee makes Indian exports even less competitive because
+foreign buyers need to spend more of their currency (like dollars) to buy Indian
+goods and services. This could slow our export growth. To put things in
+perspective, non-oil exports have grown slowly, averaging just 4.5% annually
+from 2019 to 2024, which is almost half the growth rate seen between 1994 and
+2018.
+
+So, should the RBI just let the rupee fall and find its natural value like it
+used to, you ask?
+
+Well, in theory, that sounds pretty straightforward. But in practice, it’s not
+so simple.
+
+Take China, for example. China’s central bank often steps in to keep its
+currency slightly weaker so exports stay competitive and cheaper. But that
+approach works for China because its economy relies heavily on exports, and
+inflation is usually low.
+
+In India though, things are a bit different. Even if the RBI lets the rupee
+weaken, it might not boost exports as much as you’d think. If you’re wondering
+why, here’s the thing. India’s inflation has been high
+[https://finshots.in/archive/how-to-tackle-stubborn-inflation-rbi-government-shaktikanta-das/]
+, especially with food prices surging due to unpredictable weather and lower
+crop yields. This rise in prices affects everything.6 And exporters who rely on
+imported raw materials still end up paying more to make their goods. So even if
+the rupee falls, Indian goods could still seem pricey in the global market.
+
+Plus, if global customers demand discounts due to inflation, that eats into
+exporters’ profits too. In fact, an analysis by The Print shows that exporters
+might only benefit by about 0.1% to 0.3% with a weaker rupee.7 And that there’s
+really only a tiny statistical connection between competitive exports and a
+weaker currency. So, letting the rupee weaken doesn’t necessarily mean that our
+exports will suddenly become a lot more competitive. It’s just not a guaranteed
+fix for export growth.
+
+And maybe that’s what the RBI realises too. Perhaps it feels that prices in
+India are way too high. So it’s using this method of dipping into reserves to
+keep the rupee stable instead of letting it fluctuate too much.
+
+After all, that’s the RBI’s job, right? So, yeah, instead of calling it a
+currency manipulator, let’s just say that the RBI is just doing what it’s meant
+to do.
+
+Until next time…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20the%20rupee%20has%20remained%20stable%20for%20a%20while%20and%20whether%20the%20RBI%20should%20let%20it%20fall.%20https%3A%2F%2Fditto.sh%2F21ftcb]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/2866b6] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/3bupdy&via=finshots&text=An%20explainer%20on%20why%20the%20rupee%20has%20remained%20stable%20for%20a%20while%20and%20whether%20the%20RBI%20should%20let%20it%20fall.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Bloomberg [1
+[https://www.bloomberg.com/news/articles/2023-10-12/india-s-das-says-us-should-rethink-its-currency-manipulator-list]
+], Livemint [2
+[https://www.livemint.com/money/imf-reclassifies-india-s-exchange-rate-regime-to-stabilized-arrangement-from-floating-11702994795913.html]
+], Business Standard [3
+[https://www.business-standard.com/opinion/columns/explained-has-india-s-exchange-rate-regime-changed-for-the-worse-124102801222_1.html]
+] [4
+[https://www.business-standard.com/opinion/columns/why-exchange-rate-volatility-is-essential-for-economic-flexibility-124101701598_1.html]
+], Reuters [5
+[https://www.reuters.com/markets/currencies/rbis-routine-interventions-halt-major-movements-indian-rupee-2024-11-01/]
+], Zerodha z-connect [6
+[https://zerodha.com/z-connect/subtext/its-the-economy-stupid-rupee-is-holding-its-ground]
+], The Print [7
+[https://theprint.in/india/who-said-a-falling-rupee-is-good-for-exports-doesnt-really-work-that-way-data-shows/1186076/]
+]
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today!
+
+Click here to book a FREE call [https://ditto.sh/lv04th] with our
+IRDAI-certified advisors to understand the importance of Term Insurance.
+--===============1618277138336921997==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/vPNkK_D5ct_6GHGwfJ-QN=
+Uda0BU=3D398"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Should RBI let the rupee fall?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/RBIRupeefal=
+l.jpg" alt=3D"Should RBI let the rupee fall? | Finshots Daily Newsletter" s=
+tyle=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you about how a strong=
+er rupee might be hurting the economy and if the RBI should just let it fal=
+l.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px so=
+lid #e3e9ed; display:block; height:1px; padding:0; position:relative; width=
+:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3=
+ id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 =
+0.2em">The Story</h3><p>India is a currency manipulator!</p><p>And it=E2=80=
+=99s not us saying this. Back in 2020, the US Treasury actually added India=
+ to its watchlist for potential currency manipulation.<sup>1</sup> Sure, th=
+ey changed their tune two years later and took us off it. But it didn=E2=80=
+=99t end there.</p><p>Even the IMF (International Monetary Fund) thought th=
+e RBI (Reserve Bank of India) was doing a bit too much to control the rupee=
+-dollar exchange rate.<sup>2</sup> And now, some experts, including former =
+economic advisors and IMF folks, feel that the RBI is still over-managing t=
+he rupee to keep it stable.<sup>3</sup></p><p>And if all this sounds overly=
+ complicated, let=E2=80=99s simplify things a bit and start with what the r=
+upee-dollar exchange rate means and how the RBI manages it.</p><p>See, the =
+rupee-dollar exchange rate is simply how many rupees you need to buy a doll=
+ar, or how much you=E2=80=99ll get in rupees if you sell a dollar in the ma=
+rket today. Right now, if you sold $1, you=E2=80=99d get about =E2=82=B984.=
+</p><p>But this rate doesn=E2=80=99t stay fixed. It shifts based on various=
+ factors. For example, if foreign investors lose confidence in India=E2=80=
+=99s economy and pull out their money, the rupee might weaken. Or if there=
+=E2=80=99s a high demand for dollars, like when countries start building up=
+ their foreign reserves, the rupee could weaken, too.</p><p>On the flip sid=
+e, if more foreign money flows into India or there=E2=80=99s a stronger dem=
+and for the rupee, the rupee strengthens.</p><p>That=E2=80=99s how the rate=
+ moves naturally, with no one stepping in. And when the rupee finds its val=
+ue this way, we call it a flexible or =E2=80=9Cfloating=E2=80=9D exchange r=
+ate.</p><p>But sometimes, the RBI steps in to manage the rate and protect t=
+he economy from sudden shocks. For example, the RBI might buy foreign curre=
+ncy to increase its reserves, just to have extra funds for paying imports. =
+When it does this, it=E2=80=99s essentially paying out rupees to buy other =
+currencies, which can make the rupee weaker. The opposite happens if it sel=
+ls foreign currency.</p><p>And despite a steady rise in its foreign exchang=
+e reserves, which peaked at $700 billion a couple of months ago, the RBI mi=
+ght be overdoing it in controlling the rupee-dollar exchange rate. It seems=
+ as if it=E2=80=99s using its foreign exchange reserves a bit too much, too=
+ often.<sup>4</sup></p><!--kg-card-begin: image--><figure class=3D"kg-card =
+kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/11/India-Da=
+ta-Hub.png" class=3D"kg-image" style=3D"display:block; height:auto; margin:=
+1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: imag=
+e--><p>The reason is simple. Until around 2019, the RBI mostly let the rupe=
+e find its own value, allowing it to fluctuate naturally. It would only dip=
+ into foreign exchange reserves during major crises. For instance, during t=
+he 2008 global financial crisis or the 2013 taper tantrum when the US Fed=
+=E2=80=99s policies led to higher interest rates, the RBI sold dollars from=
+ its reserves to keep the rupee from dropping too fast. But in calmer times=
+, it stayed hands-off.</p><p>Since 2019, though, the RBI has taken a more a=
+ctive approach. It boosted its reserves when foreign money flowed into Indi=
+a and started selling from these reserves whenever the rupee faced pressure=
+ to drop. For context, between February and October 2022 alone, it used up =
+a massive $105 billion from its reserves to keep the rupee steady as the US=
+ Fed raised interest rates to control inflation.</p><p>This intervention di=
+dn=E2=80=99t just keep the rupee stable and cushion it from big swings, it =
+did two other things, too.</p><p>One, it pushed up the rupee=E2=80=99s real=
+ effective exchange rate (REER). Think of it as the value of a country=E2=
+=80=99s currency compared to a basket of other currencies, adjusting for in=
+flation and =C2=A0ties with its important trading partners. So if India=E2=
+=80=99s inflation is higher than in the US, which it currently is, it means=
+ that our goods and services are pricier. This can make our exports less co=
+mpetitive in the global market. Ideally, if the REER is 100, the currency i=
+s considered fairly valued. Below 100 means it=E2=80=99s undervalued, while=
+ above 100 means overvalued.</p><p>Right now, Reuters says that the rupee m=
+ay be about 5% overvalued, with the REER at around 105. And some think that=
+=E2=80=99s because the RBI is propping up the rupee.<sup>5</sup></p><p>Two,=
+ an overvalued rupee makes Indian exports even less competitive because for=
+eign buyers need to spend more of their currency (like dollars) to buy Indi=
+an goods and services. This could slow our export growth. To put things in =
+perspective, non-oil exports have grown slowly, averaging just 4.5% annuall=
+y from 2019 to 2024, which is almost half the growth rate seen between 1994=
+ and 2018.</p><p>So, should the RBI just let the rupee fall and find its na=
+tural value like it used to, you ask?</p><p>Well, in theory, that sounds pr=
+etty straightforward. But in practice, it=E2=80=99s not so simple.</p><p>Ta=
+ke China, for example. China=E2=80=99s central bank often steps in to keep =
+its currency slightly weaker so exports stay competitive and cheaper. But t=
+hat approach works for China because its economy relies heavily on exports,=
+ and inflation is usually low.</p><p>In India though, things are a bit diff=
+erent. Even if the RBI lets the rupee weaken, it might not boost exports as=
+ much as you=E2=80=99d think. If you=E2=80=99re wondering why, here=E2=80=
+=99s the thing. India=E2=80=99s <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fhow-to-tackle-stubborn-infl=
+ation-rbi-government-shaktikanta-das%2F/1/01000192f5431355-41f2ef28-0b40-44=
+78-9089-97f8c99edd82-000000/3Q96lEVajyGOvrH7X_rUK4Or9gI=3D398" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">inflation has been high</a>, especially with food prices surging due =
+to unpredictable weather and lower crop yields. This rise in prices affects=
+ everything.<sup>6</sup> And exporters who rely on imported raw materials s=
+till end up paying more to make their goods. So even if the rupee falls, In=
+dian goods could still seem pricey in the global market.</p><p>Plus, if glo=
+bal customers demand discounts due to inflation, that eats into exporters=
+=E2=80=99 profits too. In fact, an analysis by The Print shows that exporte=
+rs might only benefit by about 0.1% to 0.3% with a weaker rupee.<sup>7</sup=
+> And that there=E2=80=99s really only a tiny statistical connection betwee=
+n competitive exports and a weaker currency. So, letting the rupee weaken d=
+oesn=E2=80=99t necessarily mean that our exports will suddenly become a lot=
+ more competitive. It=E2=80=99s just not a guaranteed fix for export growth=
+.</p><p>And maybe that=E2=80=99s what the RBI realises too. Perhaps it feel=
+s that prices in India are way too high. So it=E2=80=99s using this method =
+of dipping into reserves to keep the rupee stable instead of letting it flu=
+ctuate too much.</p><p>After all, that=E2=80=99s the RBI=E2=80=99s job, rig=
+ht? So, yeah, instead of calling it a currency manipulator, let=E2=80=99s j=
+ust say that the RBI is just doing what it=E2=80=99s meant to do.</p><p>Unt=
+il next time=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story on=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.wha=
+tsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520the%2520rupee=
+%2520has%2520remained%2520stable%2520for%2520a%2520while%2520and%2520whethe=
+r%2520the%2520RBI%2520should%2520let%2520it%2520fall.%2520https%253A%252F%2=
+52Fditto.sh%252F21ftcb/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99ed=
+d82-000000/zD9FaGftk6r5a9lZ_MH3kC__VXI=3D398" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a=
+>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.l=
+inkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F286=
+6b6/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/SMC_fagK=
+-kcYxVqJaM1iJsGkw54=3D398" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%=
+2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F3bupdy%26via=3Dfinshots%26text=3DAn%=
+2520explainer%2520on%2520why%2520the%2520rupee%2520has%2520remained%2520sta=
+ble%2520for%2520a%2520while%2520and%2520whether%2520the%2520RBI%2520should%=
+2520let%2520it%2520fall./1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99=
+edd82-000000/zAyV6A_bTFUVxKoGkDpZIBDmFAI=3D398" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</e=
+m></p><p>=F0=9F=93=A2 Ready for even more simplified updates? Dive into Fin=
+shots TV, our YouTube channel, where we break down the latest in business a=
+nd finance into easy-to-understand videos =E2=80=94 just like our newslette=
+r, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshot=
+stv/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/zY7rHQRA=
+byfTwWR5R5FDNNtIC1M=3D398" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">here</a> to hit that subscribe=
+ button and join the Finshots community today!</p><p><em>Story Sources: Blo=
+omberg [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.bloomberg.com%2Fnews%2Farticles%2F2023-10-12%2Findia-s-das-says-us-shou=
+ld-rethink-its-currency-manipulator-list/1/01000192f5431355-41f2ef28-0b40-4=
+478-9089-97f8c99edd82-000000/eZxaatpI6zkbTi4At76THxHTZiw=3D398" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">1</a>], Livemint [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.livemint.com%2Fmoney%2Fimf-reclassifies-india-s-exchan=
+ge-rate-regime-to-stabilized-arrangement-from-floating-11702994795913.html/=
+1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/E7GHCSKE0QTf=
+3X-omZHz7pbxSYw=3D398" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">2</a>], Business Standard [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Fopinion%2Fcolumns%2Fexplained-has-india-s-exchange-rate-regime=
+-changed-for-the-worse-124102801222_1.html/1/01000192f5431355-41f2ef28-0b40=
+-4478-9089-97f8c99edd82-000000/N2zCwNzu1vNyIfmN0GcsItEgF3o=3D398" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">3</a>] [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.business-standard.com%2Fopinion%2Fcolumns%2Fwhy-exchange-rate-=
+volatility-is-essential-for-economic-flexibility-124101701598_1.html/1/0100=
+0192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/ThJjxAiX88BiTrIpRc=
+S0B15WRrg=3D398" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">4</a>], Reuters [<a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fmarkets%2Fcur=
+rencies%2Frbis-routine-interventions-halt-major-movements-indian-rupee-2024=
+-11-01%2F/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/fy=
+DTznEBG76WRCQxmxNDh9uEHRQ=3D398" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">5</a>], Zerodha z-connec=
+t [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fzerod=
+ha.com%2Fz-connect%2Fsubtext%2Fits-the-economy-stupid-rupee-is-holding-its-=
+ground/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/_yIXA=
+RADfSFJPIk93uba7Jdxd6g=3D398" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">6</a>], The Print [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftheprint.in%2Fi=
+ndia%2Fwho-said-a-falling-rupee-is-good-for-exports-doesnt-really-work-that=
+-way-data-shows%2F1186076%2F/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f=
+8c99edd82-000000/82XWSYAjxlDcQlEqofLiuxYcKP8=3D398" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">7</a>=
+]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px sol=
+id #e3e9ed; display:block; height:1px; padding:0; position:relative; width:=
+100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 =
+id=3D"your-ultimate-term-insurance-checklist-" style=3D"font-size:26px; fon=
+t-weight:700; margin:0.5em 0 0.2em">Your ultimate Term Insurance checklist!=
+</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><im=
+g src=3D"https://cdn.finshots.app/images/2024/11/HOW-TO-SELECT-A-TERM-INSUR=
+ANCE-PLAN-V2-Spet-2024-2.png" class=3D"kg-image" style=3D"display:block; he=
+ight:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!-=
+-kg-card-end: image--><p>Secure the future of your family today!</p><p><a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Fl=
+v04th/1/01000192f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/tMPDLU=
+8k5l7FYb3sadTqodvCgFM=3D398" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">Click here to book a FREE ca=
+ll</a> with our IRDAI-certified advisors to understand the importance of Te=
+rm Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192f5431355-41f2ef28-0b40-4478-90=
+89-97f8c99edd82-000000/CJd1QQCONrP95QGm7mwMslHORI0=3D398" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192f5431355-41f2ef28-0b40-447=
+8-9089-97f8c99edd82-000000/BL-PJgVF5LAbQZG60i3SzBSrKzI=3D398" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000192f5=
+431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/YvmlmnQlfwmrI8qwjYS72Unt=
+Fzg=3D398" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fbd3f3829-b016-4474-8fe1-123b1f867a2f%2F/1/010001=
+92f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/j9TkBvNZvvFWXpDhA_C8=
+BgbgpBc=3D398" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92f5431355-41f2ef28-0b40-4478-9089-97f8c99edd82-000000/sDX7ujqFZ0swBcxhQ2Dk=
+fcoyiH4=3D398" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1618277138336921997==--

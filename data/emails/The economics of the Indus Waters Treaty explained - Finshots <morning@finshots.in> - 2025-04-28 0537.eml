@@ -1,0 +1,536 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12ce:b0:1f3:3336:da71 with SMTP id v14csp5595273pzg;
+        Sun, 27 Apr 2025 20:37:38 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEZCpVGPUNis6yCrq3E0aKhKmkJr51xAFXQZ8xv2h7eCrxmkSSkpOibopjqB5choug1V/83
+X-Received: by 2002:ac8:590c:0:b0:477:6f1f:907 with SMTP id d75a77b69052e-48022c31940mr157224091cf.6.1745811458167;
+        Sun, 27 Apr 2025 20:37:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1745811458; cv=none;
+        d=google.com; s=arc-20240605;
+        b=I6f9y5UbzzdE1llPoHZBi2m1iCemlAV3Gq2XcEzfO8/XqzEOEH8H5EIVQ6Ojodjnrc
+         jcVAeXAIkGy10FYthLBi2Hp+EExHoMgaK41Qw1HyOs1fNMI/brkHaOsdPz8BBJriZibl
+         oH8f9gvb9sahAG6kj6icfwdo9GjMJJlxbyF7vgC7q8AH7Q2CZ0J6y7182E3TfFaoqBp8
+         fnKaVZqOsoZ0WHbzIYVOfYaE+9VHMS2hjDU9PvGcsaY1BtOUSBB3S7XkzEoRf/USAkBL
+         t3ihaOpm3Mlu+bO1UZxznYzqmHWU4HBkAup2l/SUKirSiJNnQJi6bBAT4ewcZGLB7f0k
+         L4vQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=LXE/nSENVlCiXUYF2G+KYjszXbN6xPsc5QbtJeXTIyk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=S3a9lccsqyIkqT+Me5o/dujVnuQYL8s+/9YYYC/2may7y6zMxwz0euz68uIW/xF4FU
+         cCwUjxFZloA4zVe77hieJayUm7ZlBF4DF4ODg6zlKMr1QpL3LZhmQOx6bsMO29mmrG6X
+         lM/zTRPl4BjL5vwFPfaL8eZDMEmdZ7sb26odcFUi2pNiOyqMzzsWCCrByxGfMRhHoCmF
+         t32XK63XrWWSb+8+SDBfltlfwpASfd8hanFFr6+ui85ufpUNWL7x/H0thIari0gJMBdN
+         bQOslybGSsjqLIEF+F68AvUtEE9iIPbyj89F/xgKd39TXBeIxeb+N4S1RIkr9n7oysXP
+         KhgA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=TIQUHZmv;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=c7qH8LSI;
+       spf=pass (google.com: domain of 010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@mailer.finshots.in designates 54.240.11.172 as permitted sender) smtp.mailfrom=010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@mailer.finshots.in
+Return-Path: <010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@mailer.finshots.in>
+Received: from a11-172.smtp-out.amazonses.com (a11-172.smtp-out.amazonses.com. [54.240.11.172])
+        by mx.google.com with ESMTPS id d75a77b69052e-47ea1987078si99172611cf.235.2025.04.27.20.37.37
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Apr 2025 20:37:38 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@mailer.finshots.in designates 54.240.11.172 as permitted sender) client-ip=54.240.11.172;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=TIQUHZmv;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=c7qH8LSI;
+       spf=pass (google.com: domain of 010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@mailer.finshots.in designates 54.240.11.172 as permitted sender) smtp.mailfrom=010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1745811457;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=6YdTs8tiZOlX90QVBWJinffXUuaWd8WQX6AZxX8Soec=;
+	b=TIQUHZmvCDvetlzbs06PSDfpIDJqNx7w3o95dJEBQKPn9KrF1SWC7C4XyRjQyzd9
+	TuNAm2dUO8DkhptBvHAeY3oTzqJRz4l/zZWjEfNhzrIS1HzqqrtSoAj1KdjmyLHJSjn
+	wwuBEoA1SBqS5eqFtKJwyj6OiWCG3SA3FqXcr/VY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1745811457;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=6YdTs8tiZOlX90QVBWJinffXUuaWd8WQX6AZxX8Soec=;
+	b=c7qH8LSI9DI83jm2U6EbucmomZXKkkvxD8oWwqPxeZpdkkmJPZ9FrZ4Ux0764vll
+	ws6ejXiPrchENdS0mO9ShEDRuL8+83CX9jj9x9hXpFz+9cxGyfvOMFHRvKPak9pFCuI
+	vDMGwz1ln+tNoGcfqKr5VnJq17MsmrWB4u2xJ/1c=
+Content-Type: multipart/alternative;
+ boundary="===============7068163676071829685=="
+MIME-Version: 1.0
+Subject: The economics of the Indus Waters Treaty explained
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 28 Apr 2025 03:37:37 +0000
+Message-ID: <010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.28-54.240.11.172
+
+--===============7068163676071829685==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you how keeping the Indus Waters Treaty in abeyance affects the economies of both India and Pakistan.
+
+
+The Story
+
+Back in 1960, India and Pakistan did something quite remarkable. They signed an agreement called the Indus Waters Treaty. It was meant to settle a long-standing fight over who got to use the waters of the Indus River, a crucial lifeline for both countries that had recently gone their separate, and rather hostile, ways.
+
+To give you some context and a quick geography lesson — when India and Pakistan split, the new border didn’t just divide land and people, but also the rivers that fed Pakistan’s fields. All the main tributaries of the Indus River originated in India before flowing into Pakistan. And if India controlled the flow, Pakistan’s water supply could be in serious trouble.
+
+So after nearly nine years of negotiation, and with the World Bank stepping in as an arbitrator in case things went wrong, both countries finally signed the Indus Waters Treaty. India got exclusive rights over the eastern rivers — Ravi, Beas and Sutlej, while Pakistan got the western ones — Indus, Jhelum and Chenab, with a few exceptions for India’s limited use upstream.
+
+And for years, the Treaty held strong through wars and endless tensions between the two countries. In a way, it became a rare symbol of cooperation between two bitterly divorced partners who could barely agree on anything else.
+
+But after a brutal terrorist attack on Indian tourists in Kashmir’s Pahalgam, India took a historic step. It decided to suspend the Treaty until Pakistan clearly ends its support for cross-border terrorism.
+
+And that got us thinking. How would nearly breaking a Treaty that lasted for over six decades affect the economies of both countries?
+
+Well, for starters, it doesn’t mean India can suddenly turn off the taps and stop water from flowing to Pakistan. What it actually affects is the sharing of critical information.
+
+You see, the Treaty binds India to share river data like discharge levels and flood forecasts — essential for Pakistan to plan ahead. But if India holds the Treaty in abeyance, it could withhold this data, raising Pakistan’s risk of facing unexpected floods or droughts.
+
+India would also no longer be bound to release a minimum amount of water during the dry season. Which gives it the freedom to store more water upstream, all without checking with Pakistan.
+
+And what could that hurt?
+
+Well, two things.
+
+First up, agriculture. Pakistan gets around 80% of the Indus basin water, making it one of the largest irrigation systems in the world. About 80% of Pakistan’s farmland or nearly 16 million hectares, depends on this water, and 90% of it goes into irrigation.
+
+Now, here’s the catch. Water levels in the Tarbela Dam on the Indus River are already critically low. If India decides to hold back more water in its reservoirs, Pakistan’s farmers might struggle to sow key crops like cotton and paddy on time. Crops need water to germinate, and without it, the cotton yield could drop even further. That’s a big deal because cotton drives over 60% of Pakistan’s exports and makes up 8.5% of its GDP, both of which are already under stress. It could also trigger a ripple effect on Pakistan’s massive textile sector.
+
+Meanwhile, on the paddy front, Pakistan could lose some of its basmati rice market share to India as India already dominates 65% of the global basmati trade, while Pakistan holds the remaining 35%. And if Pakistan’s basmati crop suffers, that gap could widen even more.
+
+Then there’s power. Sure, Pakistan leans heavily on coal, but it’s trying to double its renewable energy share from the current 33%. A big chunk of that comes from hydroelectricity — the country’s largest source of green power. Major hydropower plants like Tarbela, Neelum-Jhelum and Mangla depend on the Indus and Jhelum rivers.
+
+If water flow drops, it could squeeze power generation, hit factory production — especially cotton and sugar industries — and drive electricity prices even higher. And that’s bad news because Pakistan’s power sector is already drowning in $9 trillion of circular debt — a vicious cycle where distribution companies couldn’t recover costs from consumers, piling up unpaid bills across the supply chain and throwing the sector’s finances into chaos.
+
+To keep the lights on, electricity prices in Pakistan have already shot up by 150% since 2021. So another spike could be dangerous as the electricity demand in Pakistan is quite price sensitive. A 1% rise in prices can pull down consumption by 0.3%.
+
+Add to that a fragile power sector hanging by a thread, heavily dependent on external debt from bodies like the IMF. Pakistan’s total external debt has ballooned past $130 billion, while foreign exchange reserves have shrunk to just $8 billion, barely enough to cover 1.5 months of imports. So yeah, any ripple in the power sector could quickly turn into a full-blown economic crisis. And you can see how water trouble could spark a bigger economic mess.
+
+But that’s just one side of the story.
+
+If you flip the lens to India, there are consequences too. See, the Indus Waters Treaty doesn’t actually have a provision for unilateral suspension. And any changes need both countries to agree. So if India steps away unilaterally, it’s pretty much operating outside the framework.
+
+And it could have some economic ripple effects too.
+
+On the bright side, farmers in Jammu & Kashmir and Ladakh could benefit. Right now, India is allowed to irrigate about 13 lakh acres in these regions using water from the western rivers. But it has only tapped into about half of that. If India builds new canals, reservoirs and distribution systems, it could bring more land under cultivation. That’s huge, especially for crops like apples, walnuts and saffron. Farmers have been struggling lately, with cheaper Iranian saffron flooding the market and hurting prices. Even apple yields have taken a hit. Which means more area under cultivation with high irrigation could change the game.
+
+Plus, India could fast-track its hydropower projects on the western rivers. Dams like Kishanganga and Ratle could be redesigned to store more water, boosting India’s renewable energy capacity without worrying about Pakistan’s objections.
+
+But it’s not all a cakewalk. Building additional storage infrastructure takes massive investment and years of work. Plus, India can’t just store water indefinitely to block Pakistan because the volumes in the western rivers are so huge, they could flood India’s own upstream regions too. And ramping up dam construction could harm the fragile Himalayan ecosystems, disrupting natural river flows and potentially causing even more climate issues.
+
+Then there’s another problem. China. If India steps outside the Treaty’s framework, it could set a dangerous precedent — one that might come back to bite. That’s because India itself is a downstream country along the Brahmaputra and other rivers that flow from China. So, by unilaterally suspending the Treaty, it might be sending China the message that it’s okay to act outside agreements too.
+
+China’s multi-billion dollar CPEC (China–Pakistan Economic Corridor) project includes the Indus Cascade — a series of dams planned on the Indus. And if India gets in the way, China could retaliate by limiting Brahmaputra data sharing.
+
+So, that’s how stepping back from the Treaty could throw a curveball not just for Pakistan, but for India too. The ripple effects are still unfolding, and we’ll have to wait and see how this all plays out in the days to come.
+
+Until then...
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============7068163676071829685==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+67a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/ny_3ZMRtSDtvO7ivpxqSa=
+XK2tQM=3D423"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The economics of the Indus Waters Treaty explained</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/Indus-treat=
+y.jpg" alt=3D"The economics of the Indus Waters Treaty explained | Finshots=
+ Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you how keeping the Indus Waters Treaty in abeyan=
+ce affects the economies of both India and Pakistan.</em></p><hr style=3D"b=
+order:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0=
+; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"=
+><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5e=
+m 0 0.2em">The Story</h3><p>Back in 1960, India and Pakistan did something =
+quite remarkable. They signed an agreement called the Indus Waters Treaty. =
+It was meant to settle a long-standing fight over who got to use the waters=
+ of the Indus River, a crucial lifeline for both countries that had recentl=
+y gone their separate, and rather hostile, ways.</p><p>To give you some <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehind=
+u.com%2Fopinion%2Fop-ed%2FK.-V.-Padmanabhan-writes-on-How-the-Indus-Treaty-=
+was-signed%2Farticle55931398.ece/1/010001967a78c657-54e281c1-c357-4384-9f4c=
+-f546e17a3b74-000000/Ntm3B2bvTEpVyYkMvTGtdDLE5d4=3D423" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>context</u></a> and a quick geography lesson =E2=80=94 when India and Pak=
+istan split, the new border didn=E2=80=99t just divide land and people, but=
+ also the rivers that fed Pakistan=E2=80=99s fields. All the main tributari=
+es of the Indus River originated in India before flowing into Pakistan. And=
+ if India controlled the flow, Pakistan=E2=80=99s water supply could be in =
+serious trouble.</p><p>So after nearly nine years of negotiation, and with =
+the World Bank stepping in as an arbitrator in case things went wrong, both=
+ countries finally signed the <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.mea.gov.in%2Fbilateral-documents.htm%3Fdtl%252F64=
+39%252FIndus/1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000=
+/hi6MGsKlAnVdg7tJ5kcc5sPmDQc=3D423" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>Indus Waters Treat=
+y</u></a>. India got exclusive rights over the eastern rivers =E2=80=94 Rav=
+i, Beas and Sutlej, while Pakistan got the western ones =E2=80=94 Indus, Jh=
+elum and Chenab, with a few exceptions for India=E2=80=99s limited use upst=
+ream.</p><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.fi=
+nshots.app/images/2025/04/river-maps.png" class=3D"kg-image" alt=3D"" loadi=
+ng=3D"lazy" width=3D"1603" height=3D"auto" style=3D"display:block; height:a=
+uto; margin:1.5em auto; max-width:700px"></figure><p>And for years, the Tre=
+aty held strong through wars and endless tensions between the two countries=
+. In a way, it became a rare symbol of cooperation between two bitterly div=
+orced partners who could barely agree on anything else.</p><p>But after a b=
+rutal terrorist attack on Indian tourists in Kashmir=E2=80=99s Pahalgam, In=
+dia took a historic step. It decided to suspend the Treaty until Pakistan c=
+learly ends its support for cross-border terrorism.</p><p>And that got us t=
+hinking. How would nearly breaking a Treaty that lasted for over six decade=
+s affect the economies of both countries?</p><p>Well, for starters, it does=
+n=E2=80=99t mean India can suddenly turn off the taps and stop water from f=
+lowing to Pakistan. What it actually affects is the sharing of critical inf=
+ormation.</p><p>You see, the Treaty binds India to share river data like di=
+scharge levels and flood forecasts =E2=80=94 essential for Pakistan to plan=
+ ahead. But if India holds the Treaty in abeyance, it could withhold this d=
+ata, raising Pakistan=E2=80=99s risk of facing unexpected floods or drought=
+s.</p><p>India would also no longer be bound to release a minimum amount of=
+ water during the dry season. Which gives it the freedom to store more wate=
+r upstream, all without checking with Pakistan.</p><p>And what could that h=
+urt?</p><p>Well, two things.</p><p>First up, <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Feconomy=
+%2Fagri-business%2Findias-decision-to-suspend-indus-water-treaty-will-impac=
+t-pakistan-in-four-major-ways%2Farticle69485565.ece/1/010001967a78c657-54e2=
+81c1-c357-4384-9f4c-f546e17a3b74-000000/nQLcNgI6LdpNb79Dmlf5napwBtQ=3D423" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>agriculture</u></a>. Pakistan gets around 80% of the I=
+ndus basin water, making it one of the largest irrigation systems in the wo=
+rld. About 80% of Pakistan=E2=80=99s farmland or nearly 16 million hectares=
+, depends on this water, and 90% of it goes into irrigation.</p><p>Now, her=
+e=E2=80=99s the catch. Water levels in the Tarbela Dam on the Indus River a=
+re already critically low. If India decides to hold back more water in its =
+reservoirs, Pakistan=E2=80=99s farmers might struggle to sow key crops like=
+ cotton and paddy on time. Crops need water to germinate, and without it, t=
+he cotton yield could drop even further. That=E2=80=99s a big deal because =
+cotton drives <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Ficac.org%2FContent%2FEventDocuments%2FPdfFiles60cc60b1_7043_41da_96b4=
+_2f0f9fe6cf4e%2FPakistan_Country_Report.pdf/1/010001967a78c657-54e281c1-c35=
+7-4384-9f4c-f546e17a3b74-000000/0ajgmH8tsIDcGrgBo13yO5GPYno=3D423" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>over 60%</u></a> of Pakistan=E2=80=99s exports and makes up <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fnipapeshaw=
+ar.gov.pk%2FKJPPM%2FPDF%2FCIP%2FRG-9.pdf/1/010001967a78c657-54e281c1-c357-4=
+384-9f4c-f546e17a3b74-000000/7IQ5xfPcmWrYDq9NTOG1zRdKiSo=3D423" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><u>8.5%</u></a> of its GDP, both of which are already under stress. =
+It could also trigger a ripple effect on Pakistan=E2=80=99s massive textile=
+ sector.</p><p>Meanwhile, on the paddy front, Pakistan could lose some of i=
+ts basmati rice market share to India as India already dominates 65% of the=
+ global basmati trade, while Pakistan holds the remaining 35%. And if Pakis=
+tan=E2=80=99s <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.aljazeera.com%2Fnews%2F2024%2F10%2F2%2Frice-battle-heats-up-as-in=
+dia-pakistan-lift-export-curbs/1/010001967a78c657-54e281c1-c357-4384-9f4c-f=
+546e17a3b74-000000/DAu-XmfD8FDFQwfx8JgqO_ffNHM=3D423" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+basmati crop</u></a> suffers, that gap could widen even more.</p><p>Then th=
+ere=E2=80=99s power. Sure, Pakistan leans heavily on coal, but it=E2=80=99s=
+ trying to double its renewable energy share from the current <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indiatoday.in%2Fi=
+ndia%2Fstory%2Fpakistan-power-supply-crisis-indus-waters-treaty-suspended-2=
+713659-2025-04-24/1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-0=
+00000/ijNABhjTVCmVfzisKBXUnYho-yc=3D423" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>33%</u></a>. =
+A big chunk of that comes from hydroelectricity =E2=80=94 the country=E2=80=
+=99s largest source of green power. Major hydropower plants like Tarbela, N=
+eelum-Jhelum and Mangla depend on the Indus and Jhelum rivers.</p><p>If wat=
+er flow drops, it could squeeze power generation, hit factory production =
+=E2=80=94 especially cotton and sugar industries =E2=80=94 and drive electr=
+icity prices even higher. And that=E2=80=99s bad news because Pakistan=E2=
+=80=99s power sector is already drowning in <a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fenergy.economictimes.indiatimes.com%2Fn=
+ews%2Fpower%2Fpak-govt-inks-deal-with-commercial-banks-to-settle-rs-1-25-tr=
+illion-circular-debt-in-power-sector%2F118786762%23:~:text=3DAccording%2520=
+to%2520the%2520deal%252C%2520the,the%2520deal%2520told%2520The%2520Express/=
+1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/5DHrfouwbFiv=
+WCVuiszBqtt9SKE=3D423" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>$9 trillion</u></a> of circular=
+ debt =E2=80=94 a vicious cycle where distribution companies couldn=E2=80=
+=99t recover costs from consumers, piling up unpaid bills across the supply=
+ chain and throwing the sector=E2=80=99s finances into chaos.</p><p>To keep=
+ the lights on, electricity prices in Pakistan have already shot up by <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomber=
+g.com%2Fnews%2Farticles%2F2024-08-13%2Fit-can-cost-more-to-power-a-house-th=
+an-rent-it-in-pakistan/1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3=
+b74-000000/eH1qDfDNzNHvmYNLYzbdefeAcXw=3D423" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>150%</u>=
+</a> since 2021. So another spike could be dangerous as the electricity dem=
+and in Pakistan is quite price sensitive. A <a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.dawn.com%2Fnews%2F1865802%2Fcircula=
+r-debt-the-hidden-force-behind-rising-electricity-costs/1/010001967a78c657-=
+54e281c1-c357-4384-9f4c-f546e17a3b74-000000/qTWu4uCk9PRJDO5gzx17_onlXWw=3D4=
+23" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>1% rise</u></a> in prices can pull down consumptio=
+n by 0.3%.</p><p>Add to that a fragile power sector hanging by a thread, he=
+avily dependent on external debt from bodies like the IMF. Pakistan=E2=80=
+=99s total external debt has ballooned past <a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Feconomy%2Fpakistan-s=
+imla-agreement-india-pahalgam-terror-attack-with-over-100-billion-in-extern=
+al-debt-can-pakistan-afford-a-war-11745499620113.html/1/010001967a78c657-54=
+e281c1-c357-4384-9f4c-f546e17a3b74-000000/ibKD9gXfVMtAsS2umJnMHO711YU=3D423=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>$130 billion</u></a>, while foreign exchange reserve=
+s have shrunk to just <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.news18.com%2Fworld%2Fdebt-in-billions-crippled-foreign-re=
+serves-why-war-with-india-is-economic-suicide-for-pakistan-ws-dl-9312803.ht=
+ml/1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/I37COak4c=
+Plvr6Q9qT_x54FOAbk=3D423" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>$8 billion</u></a>, barely e=
+nough to cover 1.5 months of imports. So yeah, any ripple in the power sect=
+or could quickly turn into a full-blown economic crisis. And you can see ho=
+w water trouble could spark a bigger economic mess.</p><p>But that=E2=80=99=
+s just one side of the story.</p><p>If you flip the lens to India, there ar=
+e consequences too. See, the Indus Waters Treaty doesn=E2=80=99t actually h=
+ave a provision for unilateral suspension. And any changes need both countr=
+ies to agree. So if India steps away unilaterally, it=E2=80=99s pretty much=
+ operating outside the framework.</p><p>And it could have some economic rip=
+ple effects too.</p><p>On the bright side, farmers in Jammu &amp; Kashmir a=
+nd Ladakh could benefit. Right now, India is allowed to irrigate about 13 l=
+akh acres in these regions using water from the western rivers. But it has =
+only tapped into about half of that. If India builds new canals, reservoirs=
+ and distribution systems, it could bring more land under cultivation. That=
+=E2=80=99s huge, especially for crops like apples, walnuts and saffron. Far=
+mers have been struggling lately, with cheaper <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fkashmirs-saf=
+fron-farmers-are-smiling-again%2F/1/010001967a78c657-54e281c1-c357-4384-9f4=
+c-f546e17a3b74-000000/-dGNXDnD2ECNPBSfZV3IZ9v5DOI=3D423" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>Iranian saffron</u></a> flooding the market and hurting prices. Even <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in=
+%2Farchive%2Fkashmirs-apple-trade-is-rotting%2F/1/010001967a78c657-54e281c1=
+-c357-4384-9f4c-f546e17a3b74-000000/NXMSsOGMCfzimiRBCBGTK-Yn3NI=3D423" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>apple yields</u></a> have taken a hit. Which means more ar=
+ea under cultivation with high irrigation could change the game.</p><p>Plus=
+, India could fast-track its <a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Fnew-updates%2Fin=
+dus-water-treaty-can-india-really-turn-off-the-indus-tap-for-pakistan%2Fart=
+icleshow%2F120575133.cms/1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17=
+a3b74-000000/YlOwpkVq9pCaKzOU7XPK0LTcAVY=3D423" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>hydrop=
+ower projects</u></a> on the western rivers. Dams like Kishanganga and Ratl=
+e could be redesigned to store more water, boosting India=E2=80=99s renewab=
+le energy capacity without worrying about Pakistan=E2=80=99s objections.</p=
+><p>But it=E2=80=99s not all a cakewalk. Building additional storage infras=
+tructure takes massive investment and years of work. Plus, India can=E2=80=
+=99t just store water indefinitely to block Pakistan because the volumes in=
+ the western rivers are so huge, they could flood India=E2=80=99s own upstr=
+eam regions too. And ramping up dam construction could harm the fragile Him=
+alayan ecosystems, disrupting natural river flows and potentially causing e=
+ven more climate issues.</p><p>Then there=E2=80=99s another problem. China.=
+ If India steps outside the Treaty=E2=80=99s framework, it could set a dang=
+erous precedent =E2=80=94 one that might come back to bite. That=E2=80=99s =
+because India itself is a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.dawn.com%2Fnews%2F1906274%2Fwhat-indias-indus-waters-=
+treaty-suspension-means-for-pakistan/1/010001967a78c657-54e281c1-c357-4384-=
+9f4c-f546e17a3b74-000000/-pLg2N-ZVyoReGBhcbYhAVF4RmM=3D423" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>downstream country</u></a> along the Brahmaputra and other rivers tha=
+t flow from China. So, by unilaterally suspending the Treaty, it might be s=
+ending China the message that it=E2=80=99s okay to act outside agreements t=
+oo.</p><p>China=E2=80=99s multi-billion dollar CPEC (China=E2=80=93Pakistan=
+ Economic Corridor) project includes the Indus Cascade =E2=80=94 a series o=
+f dams planned on the Indus. And if India gets in the way, China could reta=
+liate by limiting Brahmaputra data sharing.</p><p>So, that=E2=80=99s how st=
+epping back from the Treaty could throw a curveball not just for Pakistan, =
+but for India too. The ripple effects are still unfolding, and we=E2=80=99l=
+l have to wait and see how this all plays out in the days to come.</p><p>Un=
+til then...</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=
+=80=99t forget to share this story on </em><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520s=
+tory%2520that%2520explores%2520how%2520keeping%2520the%2520Indus%2520Waters=
+%2520Treaty%2520in%2520abeyance%2520could%2520impact%2520the%2520economies%=
+2520of%2520both%2520India%2520and%2520Pakistan.%2520https%253A%252F%252Fdit=
+to.sh%252F1hscyr/1/010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-00=
+0000/Wb1406VnoxqXyvejVq32vb4e15M=3D423" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(=
+var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Fditto.sh%2Fjvn3zb/1/010001967a78c657-54e281c1-c357-4384-9f4c=
+-f546e17a3b74-000000/StBZ-PMeljG0J5vWClh-An5bnxM=3D423" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=
+=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Fu=
+rl=3Dhttps:%2F%2Fditto.sh%2Fnb7opr%26via=3Dfinshots%26text=3DA%2520story%25=
+20that%2520explores%2520how%2520keeping%2520the%2520Indus%2520Waters%2520Tr=
+eaty%2520in%2520abeyance%2520could%2520impact%2520the%2520economies%2520of%=
+2520both%2520India%2520and%2520Pakistan./1/010001967a78c657-54e281c1-c357-4=
+384-9f4c-f546e17a3b74-000000/n3ND1WV1hdkf3anZqfl0h4g-PRA=3D423" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; =
+border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positio=
+n:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=
+=3D"75-of-indians-are-not-covered-by-life-insurance" style=3D"font-size:26p=
+x; font-weight:700; margin:0.5em 0 0.2em">75% of Indians are NOT covered by=
+ Life Insurance!</h3><p>Don=E2=80=99t be a part of the herd =E2=80=94 take =
+the first step and lead the way.</p><p>A term life insurance plan offers a =
+crucial safety net for your loved ones, ensuring they=E2=80=99ll be financi=
+ally supported even in your absence.</p><p><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/=
+010001967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/jeLY255IVji_kb=
+AL0qmBVfhY-Kk=3D423" rel=3D"nofollow" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">Book a FREE call wi=
+th Ditto</a>=C2=A0to learn more about term life insurance and find the best=
+ plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001967a78c657-54e281c1-c357-4384-9f=
+4c-f546e17a3b74-000000/obhNl85ckGMrVBE9QTkKrGUA5ZM=3D423" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001967a78c657-54e281c1-c357-438=
+4-9f4c-f546e17a3b74-000000/5uYAts_XeJhPZjhobn6fEU8qux0=3D423" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001967a=
+78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/GXXuo9u9nn8kwJs96iPP85T9=
+wFQ=3D423" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe8689f99-8abb-47d1-af13-a2fe797691eb%2F/1/010001=
+967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/Wa6R5G1X2EMVYRQNLl11=
+UoBC5ZY=3D423" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+967a78c657-54e281c1-c357-4384-9f4c-f546e17a3b74-000000/2mExZesDJ6DaT-Z1nMQe=
+-h8kGxI=3D423" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7068163676071829685==--

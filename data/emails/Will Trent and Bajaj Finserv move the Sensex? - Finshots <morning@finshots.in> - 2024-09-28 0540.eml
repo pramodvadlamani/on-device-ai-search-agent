@@ -1,0 +1,620 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:7208:34a:b0:8b:261e:9da6 with SMTP id o10csp753524rbb;
+        Fri, 27 Sep 2024 20:40:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEM3dxnx9DAERASJE9LIv7SkjcoOM4uTYlo/JQwNtP75f0R2HWfw22W3auaAdKdUj75bdE6
+X-Received: by 2002:a05:620a:450c:b0:7a9:b3a1:94ca with SMTP id af79cd13be357-7ae3784d60dmr732349485a.35.1727494817033;
+        Fri, 27 Sep 2024 20:40:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1727494817; cv=none;
+        d=google.com; s=arc-20240605;
+        b=bx5p4fBDh3pm9UJQpo3LZ/tVXTGELyAQW9ONRXytrTFSu+utYzwR/GMLZDuPNFO5Vg
+         XkanlMAhy1/vNVsipPiFRx8quyTT+k6ef77ZzEORRDOHjtiGkXSDRxax/4nDCvlUisRL
+         /kjmDCIn6C4CDITif+PF9HJJGEJaGQ319015jc708TS+huaDOBl+UqOqly3iqKjMAptK
+         ZKh1gE5Z3h1GQ+8KQZHmfbQa99rU0VZ1cWd2y2kN2Op5yiRKg/iq4rsDjxzBn7guzLZ+
+         /tC4VAOA1RbPN9ufUUpwzoO3FQ/YRuqM82o3VPYxp+sg2FI9hBHTWAbbS743Oy/JYBgd
+         7eIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=UL+L3iPawQix6jmN4YzKMMuC/I50SVYJKPKgLtgJqS0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=WgGJ4qC4DbysEouN0rH1bz6UW1kwOJNc6NcQjPqhqocIvWQz4uvfaMtHriIhPB4F6f
+         vRaKDRACh/lk61TSCTS4hbU35jrd2kJ6oVMRbZpH+C0rLaESV7dKKkb/Ebc89N+gytrx
+         6+cMOvrNQNRVLUiO9lzJ8P2GEXvU4Nx4MXyaKaBlXVoiSS6molQpEfkkGvAR751XTNmd
+         Yi/5soryJosIR2MH6vzrgFFyVQLbofHv8i8Y2FmJqrGEedhzptMuA7uktmYTe0WpGvwN
+         3+AxvhlfNQv9EgXgSBCxjbEFXLq9l8ArjiEaKHy6nGIzoOTwyrgA6zfxpSuqjjKMyvWB
+         N8TQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Ol9LNTM5;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=N847fNjU;
+       spf=pass (google.com: domain of 0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@mailer.finshots.in
+Return-Path: <0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7ae37855b78si363134185a.516.2024.09.27.20.40.16
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 27 Sep 2024 20:40:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Ol9LNTM5;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=N847fNjU;
+       spf=pass (google.com: domain of 0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1727494816;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=S0c1crP45vstXLl+hTtbesV8w+a+z3G5OHZZRiFrcko=;
+	b=Ol9LNTM5sQM1VX1Es/oqTlROQWu5yZ1ZaPlZIGM4UkBtCteKIkDtMwwokfHr9V9G
+	Q4GD7oaeh7mRVqZzWlG+x1Ff82miwEy9JvaqKWMnLA4xtgOjqogZbWDHc/5z9zAvp+c
+	WTy1kd+4zlSGhXduC4M1XFESGqgEOSt3l3BENmWQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1727494816;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=S0c1crP45vstXLl+hTtbesV8w+a+z3G5OHZZRiFrcko=;
+	b=N847fNjUv4cGBGy2y7vLlnufbjN7J7L6dKKvwItv+ueIA/YhVLgOMC/e3ELvFFb5
+	jYAoKEPExzcBc5Hw1lNua6PjBIU14g8Uhm1vdKuJk/EsmVUsUzbHW6R0AFiqeKDaxYG
+	Cxo//Uy2tqFhd9kCxePraXhrGtJY6RmAzVxNCLI4=
+Content-Type: multipart/alternative;
+ boundary="===============8119433326265951402=="
+MIME-Version: 1.0
+Subject: Will Trent and Bajaj Finserv move the Sensex?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 28 Sep 2024 03:40:16 +0000
+Message-ID: <0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.28-23.251.230.211
+
+--===============8119433326265951402==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we unpack how the upcoming Sensex reshuffle could impact
+stocks, markets and your returns.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+If the Indian cricket team is gearing up for a big tournament, selectors have a
+tough call to make. Veteran players have been solid for years but might be
+nearing the end of their prime. Meanwhile, there’s a rising star smashing sixes
+in every match. So, the big question is ― Do they stick with the tried and
+tested, or bring in fresh talent?
+
+The same tough decisions play out in the stock market every six months. But
+instead of 11 cricketers, it’s India’s top companies under review. 30 for the 
+Sensex and 50 for the Nifty. Think of these as the “teams” of India’s biggest
+companies. And just like selectors, the index managers reshuffle these companies
+to keep only the best on board.
+
+And mind you, it’s not some random swapping of names. It’s serious business,
+with strict rules. First, the managers look at something called ‘free-float
+market capitalisation.’ Simply put, it’s how many shares of the company are
+available for regular people to buy apart from the owners. The more shares the
+public can trade, the better its chances of making it to the top.
+
+Then, the second stat they care about is ‘liquidity’ – how easily these shares
+can be bought and sold without making prices swing wildly. If everyone’s trading
+the stock like crazy, that’s another tick in the box.
+
+This reshuffling happens every six months. And even big names can get dropped.
+Wipro, for example, was replaced by Adani Ports in the recent Sensex reshuffle.
+And because of changes like this, today’s Sensex looks quite different from when
+it was first established in 1986. Here’s a look:
+
+That brings us to two companies making headlines ahead of the December reshuffle
+— Trent
+[https://finshots.in/markets/trents-dream-run-continues-thanks-to-zudio/] and
+Bajaj Finserv.1 Trent is expected to be added in the Sensex, while Bajaj Finserv
+might be removed. So why are they in the spotlight, and what could this mean for
+their stocks and market returns?
+
+Let’s start with Trent, looking at the two criteria we just discussed. The
+company’s promoter ownership stands at 37%, which means that the public holds
+the remaining 63%, worth around ₹1.7 lakh crores. That’s a strong free float.
+Bajaj Finserv, on the other hand, has a higher promoter holding of over 60%,
+leaving a much smaller free float of 39%, valued at around ₹1 lakh crores.
+
+Then there’s the liquidity criteria, which we measure by something called stock
+turnover. It simply shows how often a company’s shares are bought and sold in
+the market. And a higher stock turnover means that it’s easier to trade the
+stock without its price getting affected too much. Over the last 6 months,
+Trent’s average daily turnover was about ₹470 crores, while Bajaj Finserv’s was
+around ₹320 crores. So, Trent looks stronger here too.
+
+But let’s for a moment also look at the real buzz that’s happening inside these
+companies.
+
+Trent’s stock has been on a roll, skyrocketing 160% this year, driven by its
+fast-fashion brand Zudio
+[https://www.instagram.com/finshots.in/p/DAC9Ar4KbpX/?img_index=1]. Zudio now
+makes up for a huge chunk of Trent’s revenues, with sales up 50% and profits
+soaring 275% in FY24. And thanks to its low-cost franchise-owned
+company-operated model (FOCO), the company keeps expenses down while scaling up
+fast — now boasting 560 stores across India.
+
+Bajaj Finserv, meanwhile, had a more modest run, rising 19% which is the same as
+Sensex’s return in 2024.
+
+Now this doesn’t mean that Bajaj Finserv’s business is not moving or
+underperforming. It just shows that it’s not catching the same buzz as Trent.
+
+And there will be a lot of things changing if these stocks do make the cut,
+among the other contenders.
+
+See, when a company gets added to the Sensex, it’s like getting picked for the
+national team. Mutual funds, foreign investors and big money start flowing in.
+Stock prices often rise, and the company becomes the talk of the town. Just look
+at Adani Ports when it was added. It saw a sharp rise in stock price, and
+analysts predicted massive fund inflows that changed the stock’s valuation. But
+if a company gets dropped, it can trigger fund outflows.
+
+And as a shareholder, this could affect you too. Because mutual funds and
+exchange traded funds (ETFs) that replicate the Sensex have to adjust their
+holdings when the Sensex reshuffles to match the exact representation. This
+translates into a lot of money flowing in and out of these stocks.
+
+Right now, the finance sector, in which Bajaj Finserv operates, accounts for
+about 36% of the index weightage.2 If the stock gets dropped, it could shake up
+both the sector weightage as well as the index. On the flip side, if Trent gets
+added, it could be a huge boost for the retail sector, which currently has no
+representation in the index.
+
+And the numbers back it up. When Trent was recently added to the Nifty 50 index
+in September, analysts predicted passive inflows of over ₹3,900 lakh crores.3
+
+Now for the upcoming Sensex reshuffle in December, estimates suggest inflows of
+about ₹3,700 crores into Trent and outflows of nearly ₹2,100 crores from Bajaj
+Finserv. That’s big money.
+
+So yeah, this index reshuffling shows us how top companies, with strong growth,
+high liquidity, and good public ownership, are added to the Sensex every six
+months. And it reinforces why index investing through Sensex or Nifty, is one of
+the safest ways to build wealth, as you’re backing India’s leading companies.
+
+In a way, the reshuffle ensures the Sensex reflects the survival of the fittest.
+Companies like HUL, L&T, ITC and Reliance have been part of it since 1986,
+proving their strength.
+
+But that might make you wonder — does the Sensex really capture the full picture
+of the economy?
+
+Well, we can’t say so. Because the Sensex represents just 30 companies selected
+based on specific criteria, while many other businesses are also driving India’s
+growth.
+
+So, a better way to think of the Sensex would be to see it as a momentum
+strategy of top Indian stocks. It keeps getting updated to include companies
+with the best performance and potential, ensuring it always reflects the most
+relevant players.
+
+But wait… does this rebalancing strategy really work?
+
+What if you had just bought the original 30 Sensex stocks and held onto them
+forever? Could you beat the reshuffled portfolio?
+
+You could take a cue from the US, where the S&P 500, an older and more mature
+index, goes through regular reshuffling. A fascinating test
+[https://www.marketsentiment.co/p/patience-as-an-edge-3cb] was conducted where
+the stocks of the S&P 500 were picked from 1993 and left untouched for 30 years.
+4 And guess what? The “Do Nothing” portfolio actually outperformed the S&P 500
+itself and that too with less volatility! Even without newer names like Tesla
+and Domino’s, the old portfolio still outshined.
+
+But before you get too excited, this isn’t some foolproof strategy. For
+instance, if you only bought the top 10 stocks instead of all the S&P 500
+stocks, you’d have underperformed the S&P 500 by a huge margin.
+
+So, that’s the deal with index rejigs and how they can influence stocks and your
+market returns.
+
+It’s important, but it’s not a silver bullet. And while this test worked in the
+US, we’d need to run similar tests in India with Sensex companies to draw any
+conclusions. If that happens, maybe it’ll be a story for another day?
+
+In the meantime, we’ll just have to wait and see if Trent and Bajaj Finserv make
+it through the reshuffle, especially with companies like Zomato eyeing a spot in
+the Sensex if it joins the derivatives market. Even if they do make it, they
+might not drastically move the index. But their inclusion (or exclusion) could
+still spark significant fund flows and stock price shifts. But whether our guess
+hits or misses the mark is something we’ll find out only in November, when the
+stock names for the rejig will be revealed.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20the%20upcoming%20Sensex%20rejig%20could%20impact%20stocks%2C%20markets%2C%20and%20your%20returns.%20https%3A%2F%2Fditto.sh%2F551xf3]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/zyv51b] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/z5znia&via=finshots&text=An%20explainer%20on%20how%20the%20upcoming%20Sensex%20rejig%20could%20impact%20stocks%2C%20markets%2C%20and%20your%20returns.]
+.
+
+Story sources: Business Standard [1
+[https://www.business-standard.com/companies/news/bajaj-finserv-may-be-replaced-by-tata-group-s-trent-in-benchmark-sensex-124091600898_1.html]
+]; BSE [2
+[https://www.bseindia.com/sensex/IndicesWatch_Sector.aspx?iname=BSE30&index_Code=16]
+], Financial Express [3
+[https://www.financialexpress.com/market/index-rejig-trent-bel-canara-bank-bhel-jsw-energy-among-top-stocks-to-enter-nifty-50-nifty-next-50-bank-nifty-and-nifty-100-starting-september-3592493/]
+]; Market Sentiment [4
+[https://www.marketsentiment.co/p/patience-as-an-edge-3cb]]
+
+
+--------------------------------------------------------------------------------
+
+📢We're Hiring!
+Hey there,
+
+I’m Shrehith, one of the co-founders of Finshots and Ditto, and I’ve been
+entrusted with an important mission—finding talented marketers to join our
+growing team.
+
+You’re probably familiar with Ditto, our insurance advisory platform where we
+break down the complexities of insurance and make it a LOT less daunting. Along
+the way, we’ve learned just how crucial content and marketing are in making that
+happen.
+
+That’s why we’re on the lookout for talented, driven, and—most
+importantly—empathetic people to join our marketing team. We’re currently
+looking for Content Writers, Digital Marketers, and SEO Content
+Specialists—folks who can help us simplify topics that are often seen as
+complicated and even a bit dull, and turn them into something engaging and easy
+to understand, maybe even fun?
+
+Think this sounds like you? Head over to Ditto's Careers page
+[https://joinditto.freshteam.com/jobs] and apply! Or, if you know someone who’d
+be a great fit, please pass this on—it might just kick-start an incredible
+journey for them!
+
+P.S. A tip: Reach out to someone from our team for a referral to give your
+application an extra edge! Good luck! 🙂
+
+‌‌
+--===============8119433326265951402==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <style type=3D"text/css">@media (min-width: 850px) {
+    .container {
+        width: 850px;
+        padding: 0
+        }
+    .articleText {
+        border-radius: 10px
+        }
+    }
+a:hover {text-decoration:underline}
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    .articleText h3 {
+        font-size: 24px
+        }
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }
+@media (min-width: 700px) {
+    .finshots-card {
+        margin: 20px
+        }
+    }
+@media (max-width: 450px) {
+    .finshots-logo {
+        width: 150px
+        }
+    .zerodha-logo {
+        width: 100px
+        }
+    }</style>
+    </head>
+    <body style=3D"background:#f0f1f3; box-sizing:border-box; font-family:H=
+elvetica, Arial, sans-serif; margin:0">
+        <div>
+            <div class=3D"container" style=3D"margin:auto; max-width:760px;=
+ padding:5px 0">
+               =20
+                <table style=3D"width:100%">
+                    <tr>
+                        <td width=3D"50%" align=3D"left">
+                            <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dz=
+erodhaMarkets/1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-00000=
+0/l3xYPcUW7lmvsUyVDK5ixs6gT_Q=3D393" style=3D"margin-left:10px;"><img class=
+=3D"finshots-logo" src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/fins=
+hots_markets.png" alt=3D"Finshots" style=3D"margin-bottom:20px; margin-top:=
+20px; max-width:200px"></a>
+                        </td>
+                      =20
+                    </tr>
+                </table>
+               =20
+                <div class=3D"articleText" style=3D"font-size:16px; line-he=
+ight:1.5; margin-bottom:15px; padding-bottom:20px; width:100%; background:#=
+fff; padding-top:10px" width=3D"100%">
+                    <div style=3D"margin:auto;max-width:90%;">
+                   =20
+                        <p><strong></strong></p>
+                        <p><em>In today=E2=80=99s Finshots, we unpack how t=
+he upcoming Sensex reshuffle could impact stocks, markets and your returns.=
+</em></p><!--kg-card-begin: hr--><hr style=3D"align:center; border:0; borde=
+r-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rel=
+ative; width:50%; margin:30px auto" height=3D"1" width=3D"50%"><!--kg-card-=
+end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; ma=
+rgin:0.5em 0 0.2em">The Story</h3><p>If the Indian cricket team is gearing =
+up for a big tournament, selectors have a tough call to make. Veteran playe=
+rs have been solid for years but might be nearing the end of their prime. M=
+eanwhile, there=E2=80=99s a rising star smashing sixes in every match. So, =
+the big question is =E2=80=95 Do they stick with the tried and tested, or b=
+ring in fresh talent?</p><p>The same tough decisions play out in the stock =
+market every six months. But instead of 11 cricketers, it=E2=80=99s India=
+=E2=80=99s top companies under review. 30 for the <em>Sensex</em> and 50 fo=
+r the <em>Nifty</em>. Think of these as the =E2=80=9Cteams=E2=80=9D of Indi=
+a=E2=80=99s biggest companies. And just like selectors, the index managers =
+reshuffle these companies to keep only the best on board.</p><p>And mind yo=
+u, it=E2=80=99s not some random swapping of names. It=E2=80=99s serious bus=
+iness, with strict rules. First, the managers look at something called =E2=
+=80=98free-float market capitalisation.=E2=80=99 Simply put, it=E2=80=99s h=
+ow many shares of the company are available for regular people to buy apart=
+ from the owners. The more shares the public can trade, the better its chan=
+ces of making it to the top.</p><p>Then, the second stat they care about is=
+ =E2=80=98liquidity=E2=80=99 =E2=80=93 how easily these shares can be bough=
+t and sold without making prices swing wildly. If everyone=E2=80=99s tradin=
+g the stock like crazy, that=E2=80=99s another tick in the box.</p><p>This =
+reshuffling happens every six months. And even big names can get dropped. W=
+ipro, for example, was replaced by Adani Ports in the recent Sensex reshuff=
+le. And because of changes like this, today=E2=80=99s Sensex looks quite di=
+fferent from when it was first established in 1986. Here=E2=80=99s a look:<=
+/p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card" style=
+=3D"margin:0.5em 0 0.3em"><img src=3D"https://cdn.finshots.app/images/2024/=
+09/Sensex-V4--1-.png" class=3D"kg-image" style=3D"display:block; height:aut=
+o; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card=
+-end: image--><p>That brings us to two companies making headlines ahead of =
+the December reshuffle =E2=80=94 <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Ftrents-dream-run-continues=
+-thanks-to-zudio%2F/1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66=
+-000000/eMW56uNZdkMH6f3ilHunFqiL1Oo=3D393" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">Trent</a> and =
+Bajaj Finserv.<sup>1</sup> Trent is expected to be added in the Sensex, whi=
+le Bajaj Finserv might be removed. So why are they in the spotlight, and wh=
+at could this mean for their stocks and market returns?</p><p>Let=E2=80=99s=
+ start with Trent, looking at the two criteria we just discussed. The compa=
+ny=E2=80=99s promoter ownership stands at 37%, which means that the public =
+holds the remaining 63%, worth around =E2=82=B91.7 lakh crores. That=E2=80=
+=99s a strong free float. Bajaj Finserv, on the other hand, has a higher pr=
+omoter holding of over 60%, leaving a much smaller free float of 39%, value=
+d at around =E2=82=B91 lakh crores.</p><p>Then there=E2=80=99s the liquidit=
+y criteria, which we measure by something called <em>stock turnover.</em> I=
+t simply shows how often a company=E2=80=99s shares are bought and sold in =
+the market. And a higher stock turnover means that it=E2=80=99s easier to t=
+rade the stock without its price getting affected too much. Over the last 6=
+ months, Trent=E2=80=99s average daily turnover was about =E2=82=B9470 cror=
+es, while Bajaj Finserv=E2=80=99s was around =E2=82=B9320 crores. So, Trent=
+ looks stronger here too.</p><p>But let=E2=80=99s for a moment also look at=
+ the real buzz that=E2=80=99s happening inside these companies.</p><p>Trent=
+=E2=80=99s stock has been on a roll, skyrocketing 160% this year, driven by=
+ its fast-fashion brand <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.instagram.com%2Ffinshots.in%2Fp%2FDAC9Ar4KbpX%2F%3Fimg_=
+index=3D1/1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/Ji=
+Rx4JT9BJSnf8ym25a8xlFQUwg=3D393" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">Zudio</a>. Zudio now mak=
+es up for a huge chunk of Trent=E2=80=99s revenues, with sales up 50% and p=
+rofits soaring 275% in FY24. And thanks to its low-cost franchise-owned com=
+pany-operated model (FOCO), the company keeps expenses down while scaling u=
+p fast =E2=80=94 now boasting 560 stores across India.</p><p>Bajaj Finserv,=
+ meanwhile, had a more modest run, rising 19% which is the same as Sensex=
+=E2=80=99s return in 2024.</p><p>Now this doesn=E2=80=99t mean that Bajaj F=
+inserv=E2=80=99s business is not moving or underperforming. It just shows t=
+hat it=E2=80=99s not catching the same buzz as Trent.</p><p>And there will =
+be a lot of things changing if these stocks do make the cut, among the othe=
+r contenders.</p><p>See, when a company gets added to the Sensex, it=E2=80=
+=99s like getting picked for the national team. Mutual funds, foreign inves=
+tors and big money start flowing in. Stock prices often rise, and the compa=
+ny becomes the talk of the town. Just look at Adani Ports when it was added=
+. It saw a sharp rise in stock price, and analysts predicted massive fund i=
+nflows that changed the stock=E2=80=99s valuation. But if a company gets dr=
+opped, it can trigger fund outflows.</p><p>And as a shareholder, this could=
+ affect you too. Because mutual funds and exchange traded funds (ETFs) that=
+ replicate the Sensex have to adjust their holdings when the Sensex reshuff=
+les to match the exact representation. This translates into a lot of money =
+flowing in and out of these stocks.</p><p>Right now, the finance sector, in=
+ which Bajaj Finserv operates, accounts for about 36% of the index weightag=
+e.<sup>2</sup> If the stock gets dropped, it could shake up both the sector=
+ weightage as well as the index. On the flip side, if Trent gets added, it =
+could be a huge boost for the retail sector, which currently has no represe=
+ntation in the index.</p><p>And the numbers back it up. When Trent was rece=
+ntly added to the Nifty 50 index in September, analysts predicted passive i=
+nflows of over =E2=82=B93,900 lakh crores.<sup>3</sup></p><p>Now for the up=
+coming Sensex reshuffle in December, estimates suggest inflows of about =E2=
+=82=B93,700 crores into Trent and outflows of nearly =E2=82=B92,100 crores =
+from Bajaj Finserv. That=E2=80=99s big money.</p><p>So yeah, this index res=
+huffling shows us how top companies, with strong growth, high liquidity, an=
+d good public ownership, are added to the Sensex every six months. And it r=
+einforces why index investing through Sensex or Nifty, is one of the safest=
+ ways to build wealth, as you=E2=80=99re backing India=E2=80=99s leading co=
+mpanies.</p><p>In a way, the reshuffle ensures the Sensex reflects the surv=
+ival of the fittest. Companies like HUL, L&amp;T, ITC and Reliance have bee=
+n part of it since 1986, proving their strength.</p><p>But that might make =
+you wonder =E2=80=94 does the Sensex really capture the full picture of the=
+ economy?</p><p>Well, we can=E2=80=99t say so. Because the Sensex represent=
+s just 30 companies selected based on specific criteria, while many other b=
+usinesses are also driving India=E2=80=99s growth.</p><p>So, a better way t=
+o think of the Sensex would be to see it as a momentum strategy of top Indi=
+an stocks. It keeps getting updated to include companies with the best perf=
+ormance and potential, ensuring it always reflects the most relevant player=
+s.</p><p>But wait=E2=80=A6 does this rebalancing strategy really work?</p><=
+p>What if you had just bought the original 30 Sensex stocks and held onto t=
+hem forever? Could you beat the reshuffled portfolio?</p><p>You could take =
+a cue from the US, where the S&amp;P 500, an older and more mature index, g=
+oes through regular reshuffling.<a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.marketsentiment.co%2Fp%2Fpatience-as-an-edge-3c=
+b/1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/pC19kUROVd=
+W9K4fpy2vPp8S17Do=3D393" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"> A fascinating test</a> was cond=
+ucted where the stocks of the S&amp;P 500 were picked from 1993 and left un=
+touched for 30 years.<sup>4</sup> And guess what? The =E2=80=9CDo Nothing=
+=E2=80=9D portfolio actually outperformed the S&amp;P 500 itself and that t=
+oo with less volatility! Even without newer names like Tesla and Domino=E2=
+=80=99s, the old portfolio still outshined.</p><p>But before you get too ex=
+cited, this isn=E2=80=99t some foolproof strategy. For instance, if you onl=
+y bought the top 10 stocks instead of all the S&amp;P 500 stocks, you=E2=80=
+=99d have underperformed the S&amp;P 500 by a huge margin.</p><p>So, that=
+=E2=80=99s the deal with index rejigs and how they can influence stocks and=
+ your market returns.</p><p>It=E2=80=99s important, but it=E2=80=99s not a =
+silver bullet. And while this test worked in the US, we=E2=80=99d need to r=
+un similar tests in India with Sensex companies to draw any conclusions. If=
+ that happens, maybe it=E2=80=99ll be a story for another day?</p><p>In the=
+ meantime, we=E2=80=99ll just have to wait and see if Trent and Bajaj Finse=
+rv make it through the reshuffle, especially with companies like Zomato eye=
+ing a spot in the Sensex if it joins the derivatives market. Even if they d=
+o make it, they might not drastically move the index. But their inclusion (=
+or exclusion) could still spark significant fund flows and stock price shif=
+ts. But whether our guess hits or misses the mark is something we=E2=80=99l=
+l find out only in November, when the stock names for the rejig will be rev=
+ealed.</p><p>Until then=E2=80=A6</p><p><em><em><em><em>Don't forget to shar=
+e this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520how%25=
+20the%2520upcoming%2520Sensex%2520rejig%2520could%2520impact%2520stocks%252=
+C%2520markets%252C%2520and%2520your%2520returns.%2520https%253A%252F%252Fdi=
+tto.sh%252F551xf3/1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-0=
+00000/DHD4UfCce44bHlXonxfWid5wtPE=3D393" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linked=
+in.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fzyv51b/1=
+/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/fcYfXjPE12Ha1=
+ri4eJCKaf3GDoo=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">LinkedIn</a> and </em></em><a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fi=
+ntent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fz5znia%26via=3Dfinshots%26text=
+=3DAn%2520explainer%2520on%2520how%2520the%2520upcoming%2520Sensex%2520reji=
+g%2520could%2520impact%2520stocks%252C%2520markets%252C%2520and%2520your%25=
+20returns./1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/j=
+32_kqUwf7buP1BkTtFOCDOJuG0=3D393" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">X</a><em><em>.</em></em=
+></em></em></p><p><em>Story sources: Business Standard [</em><a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.=
+com%2Fcompanies%2Fnews%2Fbajaj-finserv-may-be-replaced-by-tata-group-s-tren=
+t-in-benchmark-sensex-124091600898_1.html/1/0100019236b701e4-38e4549c-4253-=
+4501-bb43-6267e0e52b66-000000/WhJb0pQB_usswTDBUon7S0W7MGw=3D393" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><em>1</em></a><em>]; BSE [</em><a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.bseindia.com%2Fsensex%2FIndicesWatch_Sec=
+tor.aspx%3Finame=3DBSE30%26index_Code=3D16/1/0100019236b701e4-38e4549c-4253=
+-4501-bb43-6267e0e52b66-000000/5_DqH8Y7FiqfMcvKdGTksgok2gs=3D393" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><em>2</em></a><em>], Financial Express [</em><a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.financialexpress.com%2Fma=
+rket%2Findex-rejig-trent-bel-canara-bank-bhel-jsw-energy-among-top-stocks-t=
+o-enter-nifty-50-nifty-next-50-bank-nifty-and-nifty-100-starting-september-=
+3592493%2F/1/0100019236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/I=
+5-0OSxG3uwq8iBvcKqAKXxq4bk=3D393" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em>3</em></a><em>]; Ma=
+rket Sentiment [</em><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.marketsentiment.co%2Fp%2Fpatience-as-an-edge-3cb/2/0100019=
+236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/w-aR8uOhQLOLIil68XP5F=
+fsogKY=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><em>4</em></a><em>]</em></p><!--kg-card-beg=
+in: hr--><hr style=3D"align:center; border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:50%; margin=
+:30px auto" height=3D"1" width=3D"50%"><!--kg-card-end: hr--><h3 id=3D"-we-=
+re-hiring-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"=
+>=F0=9F=93=A2We're Hiring!</h3><p>Hey there,</p><p>I=E2=80=99m Shrehith, on=
+e of the co-founders of Finshots and Ditto, and I=E2=80=99ve been entrusted=
+ with an important mission=E2=80=94finding talented marketers to join our g=
+rowing team.</p><p>You=E2=80=99re probably familiar with Ditto, our insuran=
+ce advisory platform where we break down the complexities of insurance and =
+make it a LOT less daunting. Along the way, we=E2=80=99ve learned just how =
+crucial content and marketing are in making that happen.</p><p>That=E2=80=
+=99s why we=E2=80=99re on the lookout for talented, driven, and=E2=80=94mos=
+t importantly=E2=80=94empathetic people to join our marketing team. We=E2=
+=80=99re currently looking for Content Writers, Digital Marketers, and SEO =
+Content Specialists=E2=80=94folks who can help us simplify topics that are =
+often seen as complicated and even a bit dull, and turn them into something=
+ engaging and easy to understand, maybe even fun?</p><p>Think this sounds l=
+ike you? Head over to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs/1/0100019236b701e4-38e4549c-42=
+53-4501-bb43-6267e0e52b66-000000/aRRSXCUUMCDX7dSMaLPTVVkFfP0=3D393" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">Ditto's Careers page</a> and apply! Or, if you know someone wh=
+o=E2=80=99d be a great fit, please pass this on=E2=80=94it might just kick-=
+start an incredible journey for them!</p><p><em><em>P.S. A tip: Reach out t=
+o someone from our team for a referral to give your application an extra ed=
+ge! Good luck!</em></em> =F0=9F=99=82</p><p>=E2=80=8C=E2=80=8C</p>
+                       =20
+                        <br>
+                    </div>
+         =20
+                </div>     =20
+            </div>
+
+            <footer>
+                <div class=3D"container" style=3D"margin:auto; max-width:76=
+0px; padding:5px 0; color:#283444; font-family:Helvetica, Arial, sans-serif=
+; font-size:13px; line-height:1; text-align:left" align=3D"left">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day, </p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Crafted with =E2=9D=A4=EF=B8=8F by <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%3Futm_source=3DemailHead=
+er%26utm_medium=3DzerodhaMarkets/2/0100019236b701e4-38e4549c-4253-4501-bb43=
+-6267e0e52b66-000000/Tx5KN8hNCLH5p3mLWZPIOYW_YzE=3D393" style=3D"color: #29=
+9FF2; text-decoration:none;"><strong>Finshots</strong></a>.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Want more? Follow us on <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Ffinshots/1/0100019236b701=
+e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/zKi7fctf1DHdhR7vP992wussR20=
+=3D393" style=3D"text-decoration: underline; color: #299FF2;">Twitter</a></=
+strong></p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Not interested in these updates? You can <a style=3D"color:#299=
+FF2;" href=3D"" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">All content provided in this email is for informational and edu=
+cational purposes only and is not meant to represent trade or investment re=
+commendations.</p>
+                    </div>
+                </div>
+            </footer>
+
+            </div>
+       =20
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9236b701e4-38e4549c-4253-4501-bb43-6267e0e52b66-000000/2d09PuRtKj_EDkUv32G-=
+7zRx6aw=3D393" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8119433326265951402==--

@@ -1,0 +1,621 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:4881:b0:1ce:d89e:f2a5 with SMTP id av1csp90007pzc;
+        Mon, 10 Feb 2025 19:43:59 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHDY6/4TjgttrW4bLAz0sP9Fu6oY8cUDtQHztAtxTpzktZZDsuxZygsabxaQiN0UktPZWcs
+X-Received: by 2002:a05:620a:410d:b0:7b7:106a:19b7 with SMTP id af79cd13be357-7c047c19c7amr2025388885a.18.1739245438987;
+        Mon, 10 Feb 2025 19:43:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1739245438; cv=none;
+        d=google.com; s=arc-20240605;
+        b=JW7mGmdqYPIE5ZGcYabaNyu23DSi7mPzXlNBZ4RERGQgnPNILJjIo5vEF3aNFWqjmC
+         cRRbIXKB35C6eZOSICqTFb1E8avV/2qEpnpqJ5+MOo08arlFR12jP8j/OtQiK/gNETtN
+         BfKhpCmdw/G0Y5oy5LyoiU5n0cPkDScpVJCZrzlx9BtGIRZa+tKzR1rdjtwxBVE4vuS5
+         fNJEkWhZfiGnlQkJ8p/CHbvDct7vg7sQ6lJ4sD724BCoAfaJ+VhZVrpN1Fz3ot6A/cQe
+         0IR6xVwz+63q8e3aHsiUiof1cb8a9xkssq8sDQ8mQbbQ+PIBKvucr2BgpAIdeejPNNcf
+         ETPQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=l+T8KriUwSZpZO1jwF8HhyBTccHEhORislH21/GjM0c=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Nmz0dMYHbeKbpVE+lnAEC4QlMLHgvN/z/uc5u6PJhIRMvn9vnGhBhpVaoNzmH4zCh9
+         GjjzYjSfa5HxHwXREBY33CjoqhYKvEcyDc7BBuzmB+AGqPRxEU/DVG0KkNO9COIq1g5Y
+         ydNrL7rPQmM/0xD7Zn46g7G0hlpB9JswDE3TJwgkjryPadMHsSOLkgY7QNrzR2AlAq5s
+         W4ekQfdg4hjlxj/Wwf3KsVcrJDrm/raUtdXtDRoIJhDDVA6tUopnUR6+fMMGePK519Mq
+         yE9NiRZPD3PrBYvxQMFLKHG89VZg14geTeAu1rdzJs3lNSEtz9cGg0zkxaa4f22H/z4E
+         TIJA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=nU3MfnRy;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=tmO0uWSI;
+       spf=pass (google.com: domain of 01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@mailer.finshots.in designates 54.240.11.15 as permitted sender) smtp.mailfrom=01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@mailer.finshots.in
+Return-Path: <01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@mailer.finshots.in>
+Received: from a11-15.smtp-out.amazonses.com (a11-15.smtp-out.amazonses.com. [54.240.11.15])
+        by mx.google.com with ESMTPS id af79cd13be357-7c068a1f7c9si113017685a.23.2025.02.10.19.43.58
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 10 Feb 2025 19:43:58 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@mailer.finshots.in designates 54.240.11.15 as permitted sender) client-ip=54.240.11.15;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=nU3MfnRy;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=tmO0uWSI;
+       spf=pass (google.com: domain of 01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@mailer.finshots.in designates 54.240.11.15 as permitted sender) smtp.mailfrom=01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1739245438;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=GfdE1waMMelXG6sDPaJ9/gT9R4vciPAmdNI5Js6qSyU=;
+	b=nU3MfnRyYf2iOj45AlvXMaH2l5tN7UVinI60xv2CWHjVvTsHX63lLIDlL7vPYRvc
+	E6PXTrRjvpXlLJFWLpzl0EIMNfUz565ibF0zNxRpVq9TAj1XFcLvx8s81XP/I08muE9
+	/5aqiMa4FHPwNmyO3RT8z3ESHiO/UrxjmGasJtac=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1739245438;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=GfdE1waMMelXG6sDPaJ9/gT9R4vciPAmdNI5Js6qSyU=;
+	b=tmO0uWSItK0AkwLCOFUGH53UI+pex8ltPGJUAolTY+8vwNvxapg1mwMtzyxDT3yJ
+	pA3JqDZAot2EckNPxmfC5BuyowHNx6Fc7hgx9pSJnm41Et5G8AGKgMAgOSpv0UvePjq
+	591zO4uTiMj06TwkHFu/8uPD0kD1NasRL12TXOIw=
+Content-Type: multipart/alternative;
+ boundary="===============5058750596207952921=="
+MIME-Version: 1.0
+Subject: The Brightcom saga gets a final verdict!
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 11 Feb 2025 03:43:58 +0000
+Message-ID: <01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.02.11-54.240.11.15
+
+--===============5058750596207952921==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots we tell you about how SEBI caught onto the accounting tricks Brightcom Group has been pulling for years.
+
+The Story
+
+Brightcom Group Ltd (BGL) has been a master of disguise. It has changed names four times, flipped business strategies, and managed to stay in SEBI’s crosshairs without ever really getting caught. And while doing so, it also managed to attract well-known investors, drew the ire of retail shareholders, all while spinning a grand narrative of global dominance in digital marketing (through its three divisions: media marketing, software services, and future technologies).
+
+Yet, despite its shifting identity and red flags, many investors remained hopeful. We even wrote about it a few years back…
+
+But despite all this, there’s a steady group of people who still believe in the gospel of Brightcom — some 7860 members of the “Brightcom Group Investors Group.” They continue to hold great conviction in the company’s prospects and we hope that their conviction pays off.
+
+So, did that conviction pay off?
+
+Well, the stock sits at ₹10 flat (languishing from its high of over ₹100 in 2021), with about 6 lakh retail investors holding over 80% of the company today. And the kicker here is that most of them aren’t invested by choice. The stock is suspended from trading on both the BSE and NSE. And now, SEBI has confirmed what many suspected all along, issuing a final order detailing multiple violations by BGL.
+
+So, let’s break it down.
+
+Violation #1 – Hiding impairment losses
+
+Brightcom’s promoters had a simple trick up their sleeve: tweak numbers, hide losses, and keep the stock price flying high. And from what it seems, they pushed things under the carpet for as long as possible.
+
+Take impairment losses, for example. When a company realises an asset has lost value and won’t generate the returns it once expected, accounting rules require it to recognise the loss immediately (under Ind AS 36 - Impairment of Assets). These losses should be recorded in the Profit & Loss (P&L) statement to reflect the true value of an asset on the company’s books. And it helps in preventing any inflated valuations on the books that could mislead investors.
+
+Brightcom however had a different approach. From 2016 to 2019, there were signs that assets were turning into dead weight or impaired losses. Did it recognize these losses? Nope. It waited. And waited. Until, suddenly, in 2019-20, it dropped a bombshell: an impairment loss of ₹868.3 crore. Its defence? That it only recognized them when they became ‘permanent’. Or basically saying that ‘we didn’t hide losses; we just didn’t think they were losses yet.’
+
+And instead of placing this loss in P&L (where it would impact the net profits), the company conveniently parked it under “Other Comprehensive Income” (OCI). 
+
+Why does this matter? Well, any profit or loss directly affects the reporting net profits—the number investors obsess over. After all, net profit figures are the foundation for key financial ratios and valuation metrics that analysts and investors rely on.
+
+So, had the impairment loss of ₹868 crores been subtracted from net profits of ₹440 crores, the company would have reported a net loss of ₹428 crores instead. And stock prices would have dropped, and investors would have started asking tough questions. But by slipping the loss into OCI, Brightcom managed to keep up appearances. On paper, it still flaunted an after-tax profit of ₹440 crores instead of exposing crores in losses, all thanks to its creative accounting at work. And to an average investor looking at Brightcom’s financials, nothing seemed amiss. 
+
+#2 – Misleading shareholding patterns
+
+Now, while these impairment losses were being quietly swept under the rug, BGL’s promoters were also quietly cashing out.
+
+Think about it this way. The promoters knew the books bled losses, not profits. So, before the truth surfaced and the stock crashed, all they wanted was to sell their shares at high prices as quickly as possible. And that’s exactly what they did.
+
+Between 2014 and 2022, promoter shareholding fell from 40% to just 3.5%. Ouch.
+
+Normally, such a massive sell-off would trigger panic. But Brightcom’s stock remained unaffected. Why? Well, because promoters managed to keep retail investors in the dark by misreporting its shareholding.
+
+For instance, as of June 30, 2022, the company reported promoter shareholding at 18.47% on stock exchanges. But SEBI found that the real number was a mere 3.51%:
+
+So what this did was create the illusion that promoters still had skin in the game. And SEBI discovered that Brightcom misrepresented its shareholding pattern in 31 out of 34 quarters between 2014 and 2022. That’s nearly a decade of deception!
+
+But the shenanigans didn’t stop there…
+
+Because there’s also a violation #3 – wrongly capitalising R&D costs
+
+Seems like Brightcom had a knack for playing around with accounting rules. For example, let’s talk about its ₹504 crores worth of Research & Development (R&D) costs in question.
+
+Typically, when a company spends money on R&D, it’s supposed to record it as an expense—unless, of course, that research actually results in a clearly defined product that will generate future revenue. But Brightcom chose to classify its ₹504 crore R&D spend as an asset instead of an expense.
+
+So, instead of reducing profits by ₹504 crore (as it should have), Brightcom boosted its balance sheet with a shiny new “asset” by capitalizing it. Profits were up by ₹504 crores. Assets went up by ₹504 crores. But in true sense, it should have been ₹504 crores in expenses subtracted from profits.
+
+Investors looking at the financial statements thought, “Wow, this company is doing great! Profits are strong, and their assets are growing!” But in reality, it was just shifting expenses around to make things look financially healthier. 
+
+And that brings us to another similar violation that BGL pulled off which is…
+
+#4: Incorrect reporting of intangible assets
+
+When a company develops an intangible asset, like a new technology or patent or a proprietary software, it must decide whether to treat this cost as an expense or capitalise them as an asset. 
+
+And accounting rules have a clear say here - if the asset isn’t generating revenue yet, the costs should be expensed immediately in the P&L. But if it’s already generating revenue, it can be capitalized on the balance sheet as an asset. And misclassifying these costs (i.e. either recognizing them too early or too late or treating an expense as an asset) can distort the true financial position.
+
+For instance, if you spend ₹100 on developing a software today which isn’t ready yet, it should still be recorded as an expense in the P&L. But if you call that ₹100 an “intangible asset”, it sits on your balance sheet instead, making it seem like you’ve built something valuable which is already generating revenue.
+
+And what did BGL do with its intangibles? Well, it delayed recording them as expenses and instead lumped everything into “intangible assets” at the end of each year or even the next year.
+
+As the order states… For example, in FY 2015-16, the additions to “Intangibles under Development” and “Capital Work in Progress” were INR 102 crore and INR 70 crore respectively and this was reflected in FY 2016-2017 “Intangible Assets” as addition of INR 172 crore. (This pattern is seen across all financial years except in the case of FY 2014-15)
+
+And this changed things by giving promoters complete control over when and where these assets appeared on financials. Instead of letting costs impact profits as they occurred, they could show them as assets at key moments…say before raising funds from any investors or during quarterly result announcements.
+
+So yeah, by now you would know that anyone glancing through BGL’s financials was being taken for a ride, year after year.
+
+And while SEBI pointed at these violations, Brightcom had an explanation for everything. On fudging shareholding data, it claimed that the transfers were done legally and just part of corporate restructuring. On R&D costs, it insisted that it was simply following industry norms. And regarding intangible assets, it brushed it off as a timing issue for operational alignment.
+
+But well, SEBI wasn’t having any of it and slammed them all with detailed explanations.
+
+And that brings us to the question - What happens now?
+
+Well, the company and its promoters are barred from the stock market and have been hit with penalties. However, many believe the penalties seem oddly light—the promoters allegedly misrepresented hundreds of crores and benefitted from it while facing just ₹34 crore in fines.
+
+But as the order points out that the promoters are at more stringent penalty than the company itself…
+
+Finally, in my view, Noticee No 1 (BGL) deserves comparatively lesser penalty and period of restraint for the reason that it is now largely owned by public shareholders who have borne the brunt of the fraud perpetrated by the promoter directors.
+
+And it has also outlined for what might come next...
+
+SEBI shall determine the quantum of illegal gains/ benefit made by way of the fraudulent scheme as established in this Order and action may be initiated in accordance with law.
+
+As for retail investors stuck with Brightcom shares, the stock remains untradeable, and there's no telling if or when it will relist.
+
+In response, BGL recently held an AGM and offered some vague assurances. As per the AGM minutes…
+
+“The company’s legal team is reviewing the order in detail.” … “The company remains committed to transparency and will continue to provide regular updates as and when appropriate.” … “The exchanges will notify the company and shareholders as soon as they are ready. We will keep the community informed as soon as there is clear visibility on the relisting timeline.”
+
+Uh oh. In short, it's asking investors to sit tight and hope for the best.
+
+And there’s also a bigger issue at play here. You see, Brightcom was once a part of the Nifty Alpha 50 index. Meaning many mutual funds and ETFs had exposure to it. And as a result, this simply means that countless passive investors unknowingly held its shares through these funds.
+
+Nevertheless, this story also is for anyone who isn’t a shareholder in the company.
+
+Despite numerous warning signs, many investors held on, convincing themselves they had found an undervalued gem backed by big names. But when a stock is littered with fraud allegations, it pays to question every assumption before betting small or big.
+
+And perhaps the biggest takeaway? If you ever find yourself thinking “Why am I so lucky to have found this once-in-a-lifetime opportunity?,” it’s worth considering that you might just be missing something.
+
+For Brightcom investors and shareholders, that moment of realization came far too late.
+
+Now, all they can do is wait, hoping the stock will trade again someday so they can finally cut their losses. And we can only hope that day comes sooner than later.
+
+Until then...
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============5058750596207952921==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+4f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/YwPr1lr27RZYlhgmMnqfa=
+WK6lLU=3D412"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Brightcom saga gets a final verdict!</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/02/Brightcom-P=
+enality.jpg" alt=3D"The Brightcom saga gets a final verdict! | Finshots Dai=
+ly Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots we tell you about how SEBI caught onto the accounting tric=
+ks Brightcom Group has been pulling for years.</em></p><hr style=3D"border:=
+0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posi=
+tion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><p><s=
+trong style=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong></p><=
+p>Brightcom Group Ltd (BGL) has been a master of disguise. It has changed n=
+ames four times, flipped business strategies, and managed to stay in SEBI=
+=E2=80=99s crosshairs without ever really getting caught. And while doing s=
+o, it also managed to attract well-known investors, drew the ire of retail =
+shareholders, all while spinning a grand narrative of global dominance in d=
+igital marketing (through its three divisions: media marketing, software se=
+rvices, and future technologies).</p><p>Yet, despite its shifting identity =
+and red flags, many investors remained hopeful. We even<a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fthe-=
+curious-case-of-brightcom-group%2F/1/01000194f31b465e-e00bd735-75ac-4fd9-88=
+3b-d771be5c791d-000000/zjE1tM3gcavdtXW6nbXvk21MfxQ=3D412" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+> <u>wrote about it</u></a> a few years back=E2=80=A6</p><blockquote style=
+=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.5em"><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">But despite all this, there=E2=
+=80=99s a steady group of people who still believe in the gospel of Brightc=
+om=E2=80=8A=E2=80=94=E2=80=8Asome 7860 members of the =E2=80=9CBrightcom Gr=
+oup Investors Group.=E2=80=9D They continue to hold great conviction in the=
+ company=E2=80=99s prospects and we hope that their conviction pays off.</e=
+m></blockquote><p>So, did that conviction pay off?</p><p>Well, the stock si=
+ts at =E2=82=B910 flat (languishing from its high of over =E2=82=B9100 in 2=
+021), with about 6 lakh retail investors holding over 80% of the company to=
+day. And the kicker here is that most of them aren=E2=80=99t invested by ch=
+oice. The stock is suspended from trading on both the BSE and NSE. And now,=
+ SEBI has confirmed what many suspected all along, issuing a <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi.gov.in%2Fenfo=
+rcement%2Forders%2Ffeb-2025%2Ffinal-order-in-the-matter-of-brightcom-group-=
+ltd-_91693.html/1/01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000=
+000/zI7_sIxDaG8wiXfQaKkczj6mEL0=3D412" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>final order</u>=
+</a> detailing multiple violations by BGL.</p><p>So, let=E2=80=99s break it=
+ down.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))"><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">Violation #1 =E2=80=93 Hiding imp=
+airment losses</em></strong></p><p>Brightcom=E2=80=99s promoters had a simp=
+le trick up their sleeve: tweak numbers, hide losses, and keep the stock pr=
+ice flying high. And from what it seems, they pushed things under the carpe=
+t for as long as possible.</p><p>Take impairment losses, for example. When =
+a company realises an asset has lost value and won=E2=80=99t generate the r=
+eturns it once expected, accounting rules require it to recognise the loss =
+immediately (under Ind AS 36 - Impairment of Assets). These losses should b=
+e recorded in the Profit &amp; Loss (P&amp;L) statement to reflect the true=
+ value of an asset on the company=E2=80=99s books. And it helps in preventi=
+ng any inflated valuations on the books that could mislead investors.</p><p=
+>Brightcom however had a different approach. From 2016 to 2019, there were =
+signs that assets were turning into dead weight or impaired losses. Did it =
+recognize these losses? Nope. It waited. And waited. Until, suddenly, in 20=
+19-20, it dropped a bombshell: an impairment loss of =E2=82=B9868.3 crore. =
+Its defence? That it only recognized them when they became =E2=80=98permane=
+nt=E2=80=99. Or basically saying that =E2=80=98we didn=E2=80=99t hide losse=
+s; we just didn=E2=80=99t think they were losses yet.=E2=80=99</p><p>And in=
+stead of placing this loss in P&amp;L (where it would impact the net profit=
+s), the company conveniently parked it under =E2=80=9COther Comprehensive I=
+ncome=E2=80=9D (OCI).=C2=A0</p><p>Why does this matter? Well, any profit or=
+ loss directly affects the reporting net profits=E2=80=94the number investo=
+rs obsess over. After all, net profit figures are the foundation for key fi=
+nancial ratios and valuation metrics that analysts and investors rely on.</=
+p><p>So, had the impairment loss of =E2=82=B9868 crores been subtracted fro=
+m net profits of =E2=82=B9440 crores, the company would have reported a net=
+ loss of =E2=82=B9428 crores instead. And stock prices would have dropped, =
+and investors would have started asking tough questions.=C2=A0But by slippi=
+ng the loss into OCI, Brightcom managed to keep up appearances. On paper, i=
+t still flaunted an after-tax profit of =E2=82=B9440 crores instead of expo=
+sing crores in losses, all thanks to its creative accounting at work. And t=
+o an average investor looking at Brightcom=E2=80=99s financials, nothing se=
+emed amiss.=C2=A0</p><figure class=3D"kg-card kg-image-card"><img src=3D"ht=
+tps://lh7-rt.googleusercontent.com/docsz/AD_4nXdSG8Vo1cgg2jQrkm_ZZY960mmxF6=
+D4e46cTMMbFFPuG64Zu04l8UWuPAVQzfTMoGRdMqzEUM2rpjgVKuKslNvxceZsplbLBZ-3_jh21=
+l7HYeCUBsM6gEBOPHLfBtt9CCeoiDHqWQ?key=3D6fXxiWxWrB5fGFUSb5NROvRo" class=3D"=
+kg-image" alt=3D"" loading=3D"lazy" width=3D"691" height=3D"auto" style=3D"=
+display:block; height:auto; margin:1.5em auto; max-width:700px"></figure><p=
+><strong style=3D"color:color(var(--darkgrey) l(-5%))"><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">#2 =E2=80=93 Misleading shareholding patterns=
+</em></strong></p><p>Now, while these impairment losses were being quietly =
+swept under the rug, BGL=E2=80=99s promoters were also quietly cashing out.=
+</p><p>Think about it this way. The promoters knew the books bled losses, n=
+ot profits. So, before the truth surfaced and the stock crashed, all they w=
+anted was to sell their shares at high prices as quickly as possible. And t=
+hat=E2=80=99s exactly what they did.</p><p>Between 2014 and 2022, promoter =
+shareholding fell from 40% to just 3.5%. Ouch. </p><p>Normally, such a mass=
+ive sell-off would trigger panic. But Brightcom=E2=80=99s stock remained un=
+affected. Why? Well, because promoters managed to keep retail investors in =
+the dark by misreporting its shareholding.</p><p>For instance, as of June 3=
+0, 2022, the company reported promoter shareholding at 18.47% on stock exch=
+anges. But SEBI found that the real number was a mere 3.51%:</p><figure cla=
+ss=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleusercontent.c=
+om/docsz/AD_4nXdLUhJ8QJnU2bt0FG3qLeXk6kRv_ZiAoTiy43mTTuiuuKwgccjTPe5-Zucm6F=
+j42dDKYiJCAVI8UDxZ6X0ZHXy0FLJBN2qtv8EHodlLmxYgTk3cUMPEIsLRSS7P-BdjtX8x2eoxt=
+w?key=3D6fXxiWxWrB5fGFUSb5NROvRo" class=3D"kg-image" alt=3D"" loading=3D"la=
+zy" width=3D"746" height=3D"auto" style=3D"display:block; height:auto; marg=
+in:1.5em auto; max-width:700px"></figure><p>So what this did was create the=
+ illusion that promoters still had skin in the game. And SEBI discovered th=
+at Brightcom misrepresented its shareholding pattern in 31 out of 34 quarte=
+rs between 2014 and 2022. That=E2=80=99s nearly a decade of deception!</p><=
+p>But the shenanigans didn=E2=80=99t stop there=E2=80=A6</p><p><em style=3D=
+"color:color(var(--darkgrey) l(-5%))">Because there=E2=80=99s also a violat=
+ion <strong style=3D"color:color(var(--darkgrey) l(-5%))">#3 =E2=80=93 wron=
+gly capitalising R&amp;D costs</strong></em></p><p>Seems like Brightcom had=
+ a knack for playing around with accounting rules. For example, let=E2=80=
+=99s talk about its =E2=82=B9504 crores worth of Research &amp; Development=
+ (R&amp;D) costs in question.</p><p>Typically, when a company spends money =
+on R&amp;D, it=E2=80=99s supposed to record it as an expense=E2=80=94unless=
+, of course, that research actually results in a clearly defined product th=
+at will generate future revenue. But Brightcom chose to classify its =E2=82=
+=B9504 crore R&amp;D spend as an asset instead of an expense.</p><p>So, ins=
+tead of reducing profits by =E2=82=B9504 crore (as it should have), Brightc=
+om boosted its balance sheet with a shiny new =E2=80=9Casset=E2=80=9D by ca=
+pitalizing it. Profits were up by =E2=82=B9504 crores. Assets went up by =
+=E2=82=B9504 crores. But in true sense, it should have been =E2=82=B9504 cr=
+ores in expenses subtracted from profits.</p><p>Investors looking at the fi=
+nancial statements thought, =E2=80=9CWow, this company is doing great! Prof=
+its are strong, and their assets are growing!=E2=80=9D But in reality, it w=
+as just shifting expenses around to make things look financially healthier.=
+=C2=A0</p><p>And that brings us to another similar violation that BGL pulle=
+d off which is=E2=80=A6</p><p><strong style=3D"color:color(var(--darkgrey) =
+l(-5%))"><em style=3D"color:color(var(--darkgrey) l(-5%))">#4: Incorrect re=
+porting of intangible assets</em></strong></p><p>When a company develops an=
+ intangible asset, like a new technology or patent or a proprietary softwar=
+e, it must decide whether to treat this cost as an expense or capitalise th=
+em as an asset.=C2=A0</p><p>And accounting rules have a clear say here - if=
+ the asset isn=E2=80=99t generating revenue yet, the costs should be expens=
+ed immediately in the P&amp;L. But if it=E2=80=99s already generating reven=
+ue, it can be capitalized on the balance sheet as an asset. And misclassify=
+ing these costs (i.e. either recognizing them too early or too late or trea=
+ting an expense as an asset) can distort the true financial position.</p><p=
+>For instance, if you spend =E2=82=B9100 on developing a software today whi=
+ch isn=E2=80=99t ready yet, it should still be recorded as an expense in th=
+e P&amp;L. But if you call that =E2=82=B9100 an =E2=80=9Cintangible asset=
+=E2=80=9D, it sits on your balance sheet instead, making it seem like you=
+=E2=80=99ve built something valuable which is already generating revenue.</=
+p><p>And what did BGL do with its intangibles? Well, it delayed recording t=
+hem as expenses and instead lumped everything into =E2=80=9Cintangible asse=
+ts=E2=80=9D at the end of each year or even the next year.</p><p>As the ord=
+er states=E2=80=A6 <em style=3D"color:color(var(--darkgrey) l(-5%))">For ex=
+ample, in FY 2015-16, the additions to =E2=80=9CIntangibles under Developme=
+nt=E2=80=9D and =E2=80=9CCapital Work in Progress=E2=80=9D were INR 102 cro=
+re and INR 70 crore respectively and this was reflected in FY 2016-2017 =E2=
+=80=9CIntangible Assets=E2=80=9D as addition of INR 172 crore. (This patter=
+n is seen across all financial years except in the case of FY 2014-15)</em>=
+</p><p>And this changed things by giving promoters complete control over wh=
+en and where these assets appeared on financials. Instead of letting costs =
+impact profits as they occurred, they could show them as assets at key mome=
+nts=E2=80=A6say before raising funds from any investors or during quarterly=
+ result announcements.</p><p>So yeah, by now you would know that anyone gla=
+ncing through BGL=E2=80=99s financials was being taken for a ride, year aft=
+er year.</p><p>And while SEBI pointed at these violations, Brightcom had an=
+ explanation for everything. On fudging shareholding data, it claimed that =
+the transfers were done legally and just part of corporate restructuring. O=
+n R&amp;D costs, it insisted that it was simply following industry norms. A=
+nd regarding intangible assets, it brushed it off as a timing issue for ope=
+rational alignment.</p><p>But well, SEBI wasn=E2=80=99t having any of it an=
+d slammed them all with detailed explanations.</p><p>And that brings us to =
+the question - What happens now?</p><p>Well, the company and its promoters =
+are barred from the stock market and have been hit with penalties. However,=
+ many believe the penalties seem oddly light=E2=80=94the promoters allegedl=
+y misrepresented hundreds of crores and benefitted from it while facing jus=
+t =E2=82=B934 crore in fines.</p><p>But as the order points out that the pr=
+omoters are at more stringent penalty than the company itself=E2=80=A6</p><=
+blockquote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; paddin=
+g:0 1.5em"><em style=3D"color:color(var(--darkgrey) l(-5%))">Finally, in my=
+ view, Noticee No 1 (BGL) deserves comparatively lesser penalty and period =
+of restraint for the reason that it is now largely owned by public sharehol=
+ders who have borne the brunt of the fraud perpetrated by the promoter dire=
+ctors.</em></blockquote><p>And it has also outlined for what might come nex=
+t...</p><blockquote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5e=
+m; padding:0 1.5em">SEBI shall determine the quantum of illegal gains/ bene=
+fit made by way of the fraudulent scheme as established in this Order and a=
+ction may be initiated in accordance with law.</blockquote><figure class=3D=
+"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleusercontent.com/do=
+csz/AD_4nXeSaomTGiQgJLv5Bsv9J15z5QawNPNYV-FvQN4AQricgHsS-VV_AXqAj-pne4bQDYf=
+vwES2MrRZ2wlvFGtIWOCxAUCfkd50u4gYdX3_Zf8jevxT-QLFde6L8MM6-L4dIOeVaMAIUg?key=
+=3D6fXxiWxWrB5fGFUSb5NROvRo" class=3D"kg-image" alt=3D"" loading=3D"lazy" w=
+idth=3D"514" height=3D"auto" style=3D"display:block; height:auto; margin:1.=
+5em auto; max-width:700px"></figure><p>As for retail investors stuck with B=
+rightcom shares, the stock remains untradeable, and there's no telling if o=
+r when it will relist.</p><p>In response, BGL recently held an AGM and offe=
+red some vague assurances. As per the AGM minutes=E2=80=A6</p><p><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">=E2=80=9CThe company=E2=80=99s leg=
+al team is reviewing the order in detail.=E2=80=9D =E2=80=A6 =E2=80=9CThe c=
+ompany remains committed to transparency and will continue to provide regul=
+ar updates as and when appropriate.=E2=80=9D =E2=80=A6 =E2=80=9CThe exchang=
+es will notify the company and shareholders as soon as they are ready. We w=
+ill keep the community informed as soon as there is clear visibility on the=
+ relisting timeline.=E2=80=9D</em></p><p>Uh oh. In short, it's asking inves=
+tors to sit tight and hope for the best.</p><p>And there=E2=80=99s also a b=
+igger issue at play here. You see, Brightcom was once a<a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com=
+%2Fprime%2Fmoney-and-markets%2Fhow-brightcom-is-giving-sleepless-nights-to-=
+kotak-nifty-alpha-50-etf%2Fprimearticleshow%2F92418589.cms%3Ffrom=3Dmdr/1/0=
+1000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/i8EYiBMYZlviNOc=
+9Ys6SshVI9sk=3D412" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"> <u>part of the Nifty Alpha 50 index<=
+/u></a>. Meaning many mutual funds and ETFs had exposure to it. And as a re=
+sult, this simply means that countless passive investors unknowingly held i=
+ts shares through these funds.</p><p>Nevertheless, this story also is for a=
+nyone who isn=E2=80=99t a shareholder in the company.</p><p>Despite numerou=
+s warning signs, many investors held on, convincing themselves they had fou=
+nd an undervalued gem backed by big names. But when a stock is littered wit=
+h fraud allegations, it pays to question every assumption before betting sm=
+all or big.</p><p>And perhaps the biggest takeaway? If you ever find yourse=
+lf thinking =E2=80=9CWhy am I so lucky to have found this once-in-a-lifetim=
+e opportunity?,=E2=80=9D it=E2=80=99s worth considering that you might just=
+ be missing something. </p><p>For Brightcom investors and shareholders, tha=
+t moment of realization came far too late.</p><p>Now, all they can do is wa=
+it, hoping the stock will trade again someday so they can finally cut their=
+ losses. And we can only hope that day comes sooner than later.</p><p>Until=
+ then...</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=
+=99t forget to share this story on=C2=A0</em><a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%25=
+20explainer%2520on%2520how%2520SEBI%2520caught%2520onto%2520the%2520account=
+ing%2520tricks%2520Brightcom%2520Group%2520has%2520been%2520pulling%2520for=
+%2520years.%2520https%253A%252F%252Fditto.sh%252Fljobmq/1/01000194f31b465e-=
+e00bd735-75ac-4fd9-883b-d771be5c791d-000000/gfbsCVYCKkIbc3Zd5dqU-Gpf0SE=3D4=
+12" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">Wha=
+tsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0</em=
+><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.lin=
+kedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fimmh2=
+z/1/01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/Too3Omzymg=
+o_2ViDFegs05AzjAY=3D412" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditt=
+o.sh%2F5byn7k%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520how%252=
+0SEBI%2520caught%2520onto%2520the%2520accounting%2520tricks%2520Brightcom%2=
+520Group%2520has%2520been%2520pulling%2520for%2520years./1/01000194f31b465e=
+-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/0ydGn9xId-hMzoAoSIeNGzlsmD8=3D=
+412" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X<=
+/em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr sty=
+le=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pa=
+dding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><h3 id=3D"only-17-of-millennials-have-a-term-plan%E2%9D%97" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Only 17% of mill=
+ennials have a term plan=E2=9D=97</h3><p>Here=E2=80=99s why getting a term =
+plan early can do wonders for you &amp; your family:</p><p>=E2=9C=85<strong=
+ style=3D"color:color(var(--darkgrey) l(-5%))">Protection</strong>: Simply =
+put, term insurance is where you pay a small amount of money in exchange fo=
+r a large amount of protection. This protection usually kicks in in the eve=
+nt the policyholder passes away.</p><p>But not just that, if you ever devel=
+op a critical illness (eg. cancer) and have to quit your job, a term plan c=
+an give you a lump sum amount to make up for the lost income.</p><p>=E2=9C=
+=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Secure Your Parent=
+s</strong>: As your parents near retirement, they may start to rely on your=
+ income. And so, a term plan will give you peace knowing that they'll be fi=
+nancially supported even in your absence.</p><p>=E2=9C=85<strong style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">Low Premiums Forever</strong>: A term p=
+lan of =E2=82=B91 crore will cost you much lower premiums at 25 years than =
+at 35. You can even get a =E2=82=B91 crore cover for as little as =E2=82=B9=
+10,000 a year if you are young and healthy. Plus, once these premiums are l=
+ocked in, they remain the same throughout the term!</p><p>So don=E2=80=99t =
+delay it! As they say, =E2=80=9CThe best time to buy term insurance was yes=
+terday; the next best time is today.=E2=80=9D</p><p><a href=3D"https://rn61=
+9dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F06jff6%3Fref=3Dfinsh=
+ots.in/1/01000194f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/KAhB2=
+EayvDYaQoIglIr1H2eCh9E=3D412" rel=3D"nofollow" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">Click here=
+ to book a FREE call</a>=C2=A0with Ditto Insurance=E2=80=99s certified advi=
+sors and get your personalised term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000194f31b465e-e00bd735-75ac-4fd9-88=
+3b-d771be5c791d-000000/Lf6-s-2tvV9B0FX-34Y6N1_nhYQ=3D412" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000194f31b465e-e00bd735-75ac-4fd=
+9-883b-d771be5c791d-000000/i2OJK0xmh6jwvh8K4JPcykg2oIc=3D412" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000194f3=
+1b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/er-Z7rSKGVTeZDjJD8HyfK65=
+9kQ=3D412" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F8ed00ab9-5180-4a89-af37-7c26fff0f70b%2F/1/010001=
+94f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/wYtVjTQKcl7Rqq_RJR16=
+GK35Bto=3D412" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+94f31b465e-e00bd735-75ac-4fd9-883b-d771be5c791d-000000/i4CtG6qvch7ruSsnLQ4C=
+1BXao5U=3D412" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5058750596207952921==--

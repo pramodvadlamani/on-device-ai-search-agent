@@ -1,0 +1,662 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp5423738pzb;
+        Thu, 21 Nov 2024 19:38:16 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEw7mnoqc7kM4BiZznNfTmKyTNSryCjXI5RcSZ8y1uVeDZK/6odM1nq/dAjTwUevS/kaFXS
+X-Received: by 2002:a05:622a:4cc4:b0:458:5ed8:628 with SMTP id d75a77b69052e-4653d534463mr19713261cf.2.1732246695720;
+        Thu, 21 Nov 2024 19:38:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732246695; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Aoovs1q9TtFGNK/UBQQAl/OGSKT6TnQcCOhZrVo5qM5ZLxU+IsfZvUcYfsjFd91Xc9
+         NrQf9Pfkqp7qobFLn/mPescrN/McHhjGzAdyDZp3C0NXIVWcGUXQoTZBl+HRNQViO26n
+         /Im2sGbAwo4TKSTGjvrKSPSk6aYs/mGHU5UNwNbgfIhKXnC+gVCvVmkd3u06sWRzd8tS
+         6sHxrso2ZvbcCKM30/tPH/YhZqFNjjeCQRLSIL/D7lqj7Y6WZf7HMQi0bJ69/L8NF+sJ
+         b4s59EUJcf942tvBH08Nl7CpRJagIyLX3U+MyhOVaeaSHEWgvlNHLCz/XpGE7iHmtA84
+         UIYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=pUdLPq5b9dirZ04ipn+lOS+SqhZkpSBDDhWezqOsq/E=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=a5nRqeJ2/ONR7MlKvfV5Yjyz03BXhedfvxDYZddNcnejINpnkNlwrhI98+ky5nKjXQ
+         HEoGC4WCuDU1YahJp8VEEBxlJOD6IGhSamtR5rACAXIC99sopXpZOpKSoWMx/Tb3kU55
+         H/NNv56FCfNN5kDLz1UO8A+eFCPsQaBDqO/yxikwIAE0n16gLpPQupN5oW91eIWgaqGX
+         /FGDPFF2AzosuFIqAt1qqM2U7sAyqme30LUFlIr3dQbaVl43BTMILQF4HMO7ojTncfio
+         28cn0nyrnfrjPXiLIQOsMEKXecKBdMcQZaJbqoKF6Vreyq8x1yLz+0/FmypdfI1B+Rt9
+         wJmg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=l9athB4B;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mXHO1cQ7;
+       spf=pass (google.com: domain of 0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@mailer.finshots.in
+Return-Path: <0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-4653c488066si11953751cf.424.2024.11.21.19.38.15
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 21 Nov 2024 19:38:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=l9athB4B;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mXHO1cQ7;
+       spf=pass (google.com: domain of 0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732246695;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=dauP7yd2SoSkQE90tYY1th52PkLavukfBiiKikgOYlo=;
+	b=l9athB4BFhYuElpmHqfgzXGjQ8VXMygXur3dC2964csFIQAvpP1D9mXx1FLSY4O6
+	ax9dujS+xsW4aF5x/uS0fIlOIgZ2PA84SYKjydUeyKJlHVRA2YWu2ctnM/qFwiSq8Bw
+	XqlBWTluolNre3Rv0hUGZiTrfHA/d0PkI+r3CfzE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732246695;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=dauP7yd2SoSkQE90tYY1th52PkLavukfBiiKikgOYlo=;
+	b=mXHO1cQ7bGA51ClWq+hu3caeqZg7WRez83QG9f5gyvAvQHsMENdqHEqDpWtQWn4Y
+	f7FylMCxrtG9xZzMBSb0whaN+9+GGoa4eqP8Yg5mHpCgJAydayXwj7v1GyxYJfLZz2p
+	KdZHQilG9egjhVfL7I9k+6+qloX3Co76H6P26rRw=
+Content-Type: multipart/alternative;
+ boundary="===============1987462040461296172=="
+MIME-Version: 1.0
+Subject: Is global inequality a deliberate choice?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 22 Nov 2024 03:38:15 +0000
+Message-ID: <0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.22-23.251.230.209
+
+--===============1987462040461296172==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explore economist Thomas Piketty’s possible solution to
+tackle global inequality and the dilemma it brings with it.
+
+But before we begin we have a simple explainer on the Adani U.S. scam. 
+
+The U.S. SEC and Department of Justice have accused Gautam Adani and his
+associates of bribery and fraud. This has caused a wipeout of close to Rs 3 lakh
+crore in investor wealth as Adani Group stocks tumbled over 20%. But what are
+the accusations, and why are US agencies holding Adani under scanner?
+
+Find out here [https://youtu.be/-zT85EaRHhg].
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Earlier this week, the World Inequality Database (WID) dropped some shocking
+numbers. Sub-Saharan Africa’s average monthly income per person is 15 times
+lower than North America’s.1 And the per capita income in South Asia, which
+includes us Indians, is about one-seventh of what folks in North America earn.
+
+But hold on. In South Africa, the richest 10% own a staggering 65% of the
+country’s wealth, making it the most unequal economy globally. And India isn’t
+far behind. The wealthiest 10% control around 60% of the nation’s riches. And
+according to Oxfam, that number could climb to a jaw-dropping 70%.
+
+That’s quite a stark gap, isn’t it?
+
+But let’s be honest. You probably aren’t all that surprised. It’s capitalism
+doing its thing.
+
+Many modern economists argue that extreme inequality is just part and parcel of
+a market economy — a system driven by supply and demand, with minimal government
+interference. The idea here is that wealth gaps naturally arise because talent,
+hard work or entrepreneurial skills aren’t evenly distributed among individuals
+or across nations. And to some extent, that makes sense. In fact, some even
+caution that trying to reduce inequality in a capitalist system could slow down
+wealth creation and hamper economic growth.
+
+But not everyone buys into this explanation.
+
+Take for instance, French economist Thomas Piketty — yes, the one behind the
+global bestseller Capital in the Twenty-First Century, who has a different take.
+
+He argues that inequality in income, wealth and social status isn’t some
+inevitable outcome of talent or market forces. Instead, he says that it’s shaped
+by deliberate societal and political choices. Policies on taxes, social
+spending, and access to public goods like healthcare and education play a huge
+role in deciding whether a society becomes more equal or tilts further toward
+inequality.
+
+And history backs him up.
+
+Before World War I, Western Europe’s wealth was concentrated in the hands of the
+elite, and the middle class was practically non-existent. However, the
+devastation caused by the two world wars forced governments to rethink their
+approach. Welfare states emerged, heavy taxes were imposed on the wealthy, and
+redistribution policies took centre stage. The result? The middle class now owns
+around 40% of Western Europe’s wealth. And guess what? These policies didn’t
+crush economic growth but fueled stability and prosperity.
+
+Another example is modern-day Sweden. It often gets the spotlight as a shining
+example of prosperity and equality — a society where fairness and success seem
+to go hand in hand.2
+
+But back in the late 19th century, it was one of the most unequal countries in
+Europe. Only the wealthiest 20% of men could vote, and the richer you were, the
+more votes you had. Now, that’s far from what a well-intended democracy would be
+like, no? So how did the transformation happen?
+
+You see, Sweden didn’t become an egalitarian society by chance. It was the
+result of a determined working class. They pushed for universal voting rights,
+progressive taxation and prioritised investments in public education and
+healthcare. What’s remarkable is that they achieved all this without resorting
+to a violent revolution.
+
+In fact, Piketty points out that public spending on education in Western Europe
+surged from less than 0.5% of national income before World War I to nearly 6%
+today. This investment created opportunities for millions and helped establish a
+thriving middle class.
+
+Even the US followed a similar playbook. Its early focus on education was a game
+changer. By the 1950s, universal access to secondary schooling drove massive
+industrial productivity. Meanwhile, countries like Germany, France and Japan
+lagged behind, taking decades to catch up.
+
+Here’s something odd though. While education and healthcare are vital for
+reducing inequality, many countries are pulling back on their investments in
+these areas, leaving citizens to figure out these ultra-necessary things for
+themselves. This misstep has only fuelled inequality.
+
+Take Canada, for instance. Back in 1971, spending on education hit its peak at
+about 7% of national income.3 By 2022, that number had plummeted to just 4%. The
+end result was that students were drowning in debt, undoing much of the progress
+education once made in bridging inequalities.
+
+Closer to home in India, the situation is just as worrying. As of now, India
+spends about 4% of its GDP on education. But with education inflation sitting at
+12%, these costs are ballooning.4 At this rate, education expenses double every
+six years, making it increasingly difficult to allocate more funds to education
+in the years ahead. Healthcare costs are even more alarming — rising at 14%
+annually.5 According to the NITI Aayog, a staggering 7% of India’s population,
+or about 10 crore people, fall into poverty every year due to medical expenses.6
+
+And it’s not just education and healthcare. Investment in social safety nets is
+also alarmingly uneven. Wealthy nations spend around 13% of their income on
+social security, while the poorest countries allocate just 1.5%. This disparity
+takes a direct toll on people’s quality of life, widening the gap between
+nations that thrive and those that struggle.
+
+Scary, isn’t it? But more than that, it highlights a harsh reality. Despite
+economic growth, countries like India are stuck in a vicious cycle of poverty.
+The middle-income trap
+[https://finshots.in/archive/india-middle-income-trap-niti-aayog-viksit-bharat-2047-developed-india/] 
+isn’t budging, and the dream of transitioning into a high-income economy feels
+far out of reach.
+
+And that’s where Piketty’s ideas start making a lot of sense. Redistribution
+through progressive taxes and prioritising investments in essentials like
+education and healthcare could be game-changers in reducing poverty and
+inequality. He even suggests a fair income ratio, where the richest earn no more
+than 10 times what the poorest make — a stark contrast to the 1:50 or even 1:100
+ratios we see today. 
+
+But there’s another side to Piketty’s argument — one that challenges his
+perspective.
+
+Sure, Piketty suggests that wealth often stems from exploitation. But does that
+hold true across the board?
+
+Take Taylor Swift, for example.7 She didn’t inherit her empire; she built it.
+She started small — writing songs, performing as a teenager and building a loyal
+fan base. Over time, she created a business empire worth billions of dollars.
+Her wealth comes from millions of fans who willingly pay for her music, concerts
+and merchandise because they see more value in it than the price they pay.
+
+Or look at innovators like Eric Yuan, the mind behind Zoom. His success story is
+about solving a real-world problem, offering value to millions and creating
+wealth in the process.
+
+To put it simply, these billionaires didn’t accumulate their wealth through
+exploitation. They earned it. And Nobel laureate William Nordhaus even
+discovered that consumers reap 98% of the value from innovations like these,
+with only a small slice going to the creators themselves.
+
+So yeah, while Piketty paints inequality as a deliberate social and political
+choice, the modern era of innovation tells a different tale — one of mutual
+benefit and economic growth. Taxing wealth might seem like an easy fix, but it
+begs the question — Are we discouraging innovation by penalising those who
+create wealth?
+
+You tell us.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20where%20we%20explore%20economist%20Thomas%20Piketty%E2%80%99s%20possible%20solution%20to%20tackle%20global%20inequality%20and%20the%20dilemma%20it%20brings%20with%20it.%20https%3A%2F%2Fditto.sh%2F3rl3iq]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/urzb6y] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/7etms2&via=finshots&text=A%20story%20where%20we%20explore%20economist%20Thomas%20Piketty%E2%80%99s%20possible%20solution%20to%20tackle%20global%20inequality%20and%20the%20dilemma%20it%20brings%20with%20it.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: World Inequality Database [1
+[https://wid.world/news-article/10-facts-on-global-inequality-in-2024/]]; The
+Conversation [2
+[https://theconversation.com/is-inequality-a-natural-phenomenon-thomas-piketty-argues-it-isnt-and-proposes-a-way-forward-240325]
+]; The Tyee [3
+[https://thetyee.ca/Culture/2024/10/07/Thomas-Piketty-Plan-Save-World/]];
+Businessworld [4
+[https://www.businessworld.in/article/staying-ahead-of-education-inflation-535322#goog_rewarded]
+]; Business Standard [5
+[https://www.business-standard.com/finance/insurance/medical-inflation-driving-up-ticket-sizes-for-retail-health-insurers-124031201091_1.html]
+]; The Wire [6
+[https://thewire.in/health/ten-cr-people-pushed-into-poverty-every-year-due-to-healthcare-will-the-new-govt-act-at-least-now]
+]; Hoover [7 [https://www.hoover.org/research/piketty-vs-taylor-swift]]
+
+
+--------------------------------------------------------------------------------
+
+A message from one of our customers
+Nearly 83% of Indian millennials don’t have term life insurance!!!
+
+The reason?
+
+Well, some think it’s too expensive. Others haven’t even heard of it. And the
+rest fear spam calls and the misselling of insurance products.
+
+But a term policy is crucial for nearly every Indian household. When you buy a
+term insurance product, you pay a small fee every year to protect your downside.
+
+And in the event of your passing, the insurance company pays out a large sum of
+money to your family or your loved ones. In fact, if you’re young, you can get a
+policy with 1 Cr+ cover at a nominal premium of just 10k a year.
+
+But who can you trust with buying a term plan?
+
+Well, Shamsher - the gentleman who left the above review - spoke to Ditto.
+
+Ditto offered him:
+
+ 1. Spam-free advice
+ 2. 100% Free consultation
+ 3. Direct WhatsApp support for any urgent requirements
+
+You too can talk to Ditto’s advisors now, by clicking the link here
+[https://joinditto.in/?utm_source=Finshots&utm_medium=Newsletter&utm_campaign=30-11-2022&utm_term=CA_T&utm_content=Insights]
+.
+--===============1987462040461296172==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/br4he2cXXp6pk20kMoCQV=
+8_bRDI=3D401"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is global inequality a deliberate choice?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/income-ineq=
+uality2.jpg" alt=3D"Is global inequality a deliberate choice? | Finshots Da=
+ily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we explore economist Thomas Pi=
+ketty=E2=80=99s possible solution to tackle global inequality and the dilem=
+ma it brings with it.</em></p><p><em>But before we begin we have a simple e=
+xplainer on the Adani U.S. scam. </em></p><p><em>The U.S. SEC and Departmen=
+t of Justice have accused Gautam Adani and his associates of bribery and fr=
+aud. This has caused a wipeout of close to Rs 3 lakh crore in investor weal=
+th as Adani Group stocks tumbled over 20%. But what are the accusations, an=
+d why are US agencies holding Adani under scanner?</em></p><p><em>Find out =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fyoutu.be=
+%2F-zT85EaRHhg/1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-0000=
+00/SM5z-46EhtAcHj8PhiHcxCCQ1wk=3D401" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">here</a>.</em></p><=
+!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-s=
+tory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The S=
+tory</h3><p>Earlier this week, the World Inequality Database (WID) dropped =
+some shocking numbers. Sub-Saharan Africa=E2=80=99s average monthly income =
+per person is 15 times lower than North America=E2=80=99s.<sup>1</sup> And =
+the per capita income in South Asia, which includes us Indians, is about on=
+e-seventh of what folks in North America earn.</p><p>But hold on. In South =
+Africa, the richest 10% own a staggering 65% of the country=E2=80=99s wealt=
+h, making it the most unequal economy globally. And India isn=E2=80=99t far=
+ behind. The wealthiest 10% control around 60% of the nation=E2=80=99s rich=
+es. And according to Oxfam, that number could climb to a jaw-dropping 70%.<=
+/p><p>That=E2=80=99s quite a stark gap, isn=E2=80=99t it?</p><p>But let=E2=
+=80=99s be honest. You probably aren=E2=80=99t all that surprised. It=E2=80=
+=99s capitalism doing its thing.</p><p>Many modern economists argue that ex=
+treme inequality is just part and parcel of a market economy =E2=80=94 a sy=
+stem driven by supply and demand, with minimal government interference. The=
+ idea here is that wealth gaps naturally arise because talent, hard work or=
+ entrepreneurial skills aren=E2=80=99t evenly distributed among individuals=
+ or across nations. And to some extent, that makes sense. In fact, some eve=
+n caution that trying to reduce inequality in a capitalist system could slo=
+w down wealth creation and hamper economic growth.</p><p>But not everyone b=
+uys into this explanation.</p><p>Take for instance, French economist Thomas=
+ Piketty =E2=80=94 yes, the one behind the global bestseller <em>Capital in=
+ the Twenty-First Century</em>, who has a different take.</p><p>He argues t=
+hat inequality in income, wealth and social status isn=E2=80=99t some inevi=
+table outcome of talent or market forces. Instead, he says that it=E2=80=99=
+s shaped by deliberate societal and political choices. Policies on taxes, s=
+ocial spending, and access to public goods like healthcare and education pl=
+ay a huge role in deciding whether a society becomes more equal or tilts fu=
+rther toward inequality.</p><p>And history backs him up.</p><p>Before World=
+ War I, Western Europe=E2=80=99s wealth was concentrated in the hands of th=
+e elite, and the middle class was practically non-existent. However, the de=
+vastation caused by the two world wars forced governments to rethink their =
+approach. Welfare states emerged, heavy taxes were imposed on the wealthy, =
+and redistribution policies took centre stage. The result? The middle class=
+ now owns around 40% of Western Europe=E2=80=99s wealth. And guess what? Th=
+ese policies didn=E2=80=99t crush economic growth but fueled stability and =
+prosperity.</p><p>Another example is modern-day Sweden. It often gets the s=
+potlight as a shining example of prosperity and equality =E2=80=94 a societ=
+y where fairness and success seem to go hand in hand.<sup>2</sup></p><p>But=
+ back in the late 19th century, it was one of the most unequal countries in=
+ Europe. Only the wealthiest 20% of men could vote, and the richer you were=
+, the more votes you had. Now, that=E2=80=99s far from what a well-intended=
+ democracy would be like, no? So how did the transformation happen?</p><p>Y=
+ou see, Sweden didn=E2=80=99t become an egalitarian society by chance. It w=
+as the result of a determined working class. They pushed for universal voti=
+ng rights, progressive taxation and prioritised investments in public educa=
+tion and healthcare. What=E2=80=99s remarkable is that they achieved all th=
+is without resorting to a violent revolution.</p><p>In fact, Piketty points=
+ out that public spending on education in Western Europe surged from less t=
+han 0.5% of national income before World War I to nearly 6% today. This inv=
+estment created opportunities for millions and helped establish a thriving =
+middle class.</p><p>Even the US followed a similar playbook. Its early focu=
+s on education was a game changer. By the 1950s, universal access to second=
+ary schooling drove massive industrial productivity. Meanwhile, countries l=
+ike Germany, France and Japan lagged behind, taking decades to catch up.</p=
+><p>Here=E2=80=99s something odd though. While education and healthcare are=
+ vital for reducing inequality, many countries are pulling back on their in=
+vestments in these areas, leaving citizens to figure out these ultra-necess=
+ary things for themselves. This misstep has only fuelled inequality.</p><p>=
+Take Canada, for instance. Back in 1971, spending on education hit its peak=
+ at about 7% of national income.<sup>3</sup> By 2022, that number had plumm=
+eted to just 4%. The end result was that students were drowning in debt, un=
+doing much of the progress education once made in bridging inequalities.</p=
+><p>Closer to home in India, the situation is just as worrying. As of now, =
+India spends about 4% of its GDP on education. But with education inflation=
+ sitting at 12%, these costs are ballooning.<sup>4</sup> At this rate, educ=
+ation expenses double every six years, making it increasingly difficult to =
+allocate more funds to education in the years ahead. Healthcare costs are e=
+ven more alarming =E2=80=94 rising at 14% annually.<sup>5</sup> According t=
+o the NITI Aayog, a staggering 7% of India=E2=80=99s population, or about 1=
+0 crore people, fall into poverty every year due to medical expenses.<sup>6=
+</sup></p><p>And it=E2=80=99s not just education and healthcare. Investment=
+ in social safety nets is also alarmingly uneven. Wealthy nations spend aro=
+und 13% of their income on social security, while the poorest countries all=
+ocate just 1.5%. This disparity takes a direct toll on people=E2=80=99s qua=
+lity of life, widening the gap between nations that thrive and those that s=
+truggle.</p><p>Scary, isn=E2=80=99t it? But more than that, it highlights a=
+ harsh reality. Despite economic growth, countries like India are stuck in =
+a vicious cycle of poverty. The <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findia-middle-income-trap-ni=
+ti-aayog-viksit-bharat-2047-developed-india%2F/1/0100019351f2ed3f-ed8d3394-=
+0f66-414a-bbc2-f59c0b42e65e-000000/1YJQvTyM5T33x0KfN4lm6cjReOg=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">middle-income trap</a> isn=E2=80=99t budging, and the dream of=
+ transitioning into a high-income economy feels far out of reach.</p><p>And=
+ that=E2=80=99s where Piketty=E2=80=99s ideas start making a lot of sense. =
+Redistribution through progressive taxes and prioritising investments in es=
+sentials like education and healthcare could be game-changers in reducing p=
+overty and inequality. He even suggests a fair income ratio, where the rich=
+est earn no more than 10 times what the poorest make =E2=80=94 a stark cont=
+rast to the 1:50 or even 1:100 ratios we see today. </p><p>But there=E2=80=
+=99s another side to Piketty=E2=80=99s argument =E2=80=94 one that challeng=
+es his perspective.</p><p>Sure, Piketty suggests that wealth often stems fr=
+om exploitation. But does that hold true across the board?</p><p>Take Taylo=
+r Swift, for example.<sup>7</sup> She didn=E2=80=99t inherit her empire; sh=
+e built it. She started small =E2=80=94 writing songs, performing as a teen=
+ager and building a loyal fan base. Over time, she created a business empir=
+e worth billions of dollars. Her wealth comes from millions of fans who wil=
+lingly pay for her music, concerts and merchandise because they see more va=
+lue in it than the price they pay.</p><p>Or look at innovators like Eric Yu=
+an, the mind behind Zoom. His success story is about solving a real-world p=
+roblem, offering value to millions and creating wealth in the process.</p><=
+p>To put it simply, these billionaires didn=E2=80=99t accumulate their weal=
+th through exploitation. They earned it. And Nobel laureate William Nordhau=
+s even discovered that consumers reap 98% of the value from innovations lik=
+e these, with only a small slice going to the creators themselves.</p><p>So=
+ yeah, while Piketty paints inequality as a deliberate social and political=
+ choice, the modern era of innovation tells a different tale =E2=80=94 one =
+of mutual benefit and economic growth. Taxing wealth might seem like an eas=
+y fix, but it begs the question =E2=80=94 Are we discouraging innovation by=
+ penalising those who create wealth?</p><p>You tell us.</p><p>Until then=E2=
+=80=A6</p><p><em>Don=E2=80=99t forget to share this story on <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsen=
+d%3Ftext=3DA%2520story%2520where%2520we%2520explore%2520economist%2520Thoma=
+s%2520Piketty%25E2%2580%2599s%2520possible%2520solution%2520to%2520tackle%2=
+520global%2520inequality%2520and%2520the%2520dilemma%2520it%2520brings%2520=
+with%2520it.%2520https%253A%252F%252Fditto.sh%252F3rl3iq/1/0100019351f2ed3f=
+-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/YPIghefJEoQ5pGid8Jim48NPb3c=3D=
+401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%=
+26url=3Dhttps:%2F%2Fditto.sh%2Furzb6y/1/0100019351f2ed3f-ed8d3394-0f66-414a=
+-bbc2-f59c0b42e65e-000000/Yny6ejJPNLlPLK_0N8UP0WJefZg=3D401" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F7e=
+tms2%26via=3Dfinshots%26text=3DA%2520story%2520where%2520we%2520explore%252=
+0economist%2520Thomas%2520Piketty%25E2%2580%2599s%2520possible%2520solution=
+%2520to%2520tackle%2520global%2520inequality%2520and%2520the%2520dilemma%25=
+20it%2520brings%2520with%2520it./1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2=
+-f59c0b42e65e-000000/fBqBAtJbiZJOh1B9AE3oz0u_fEQ=3D401" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">X=
+</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified updates? Dive =
+into Finshots TV, our YouTube channel, where we break down the latest in bu=
+siness and finance into easy-to-understand videos =E2=80=94 just like our n=
+ewsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F=
+@finshotstv/1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/=
+vzFodnLh9V-sVRCbL6mDEaMcpf4=3D401" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">here</a> to hit that s=
+ubscribe button and join the Finshots community today!</p><p><em>Story Sour=
+ces: World Inequality Database [<a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwid.world%2Fnews-article%2F10-facts-on-global-inequ=
+ality-in-2024%2F/1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-00=
+0000/BRf-1_cmjp6KbI4D28ehp1si6No=3D401" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">1</a>]; The Conve=
+rsation [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Ftheconversation.com%2Fis-inequality-a-natural-phenomenon-thomas-piketty-ar=
+gues-it-isnt-and-proposes-a-way-forward-240325/1/0100019351f2ed3f-ed8d3394-=
+0f66-414a-bbc2-f59c0b42e65e-000000/nI8iDcSEzqTAyr-iiRJv2EjXM5Q=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">2</a>]; The Tyee [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fthetyee.ca%2FCulture%2F2024%2F10%2F07%2FThomas-Piket=
+ty-Plan-Save-World%2F/1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e6=
+5e-000000/34OQrRHe3c9wsBI3MRNGojIvKLw=3D401" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>]; Busi=
+nessworld [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.businessworld.in%2Farticle%2Fstaying-ahead-of-education-inflation-53=
+5322%23goog_rewarded/1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65=
+e-000000/3d4v0RlMZA5RXY0eN5DzwcjiA5U=3D401" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">4</a>]; Busin=
+ess Standard [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.business-standard.com%2Ffinance%2Finsurance%2Fmedical-inflation-d=
+riving-up-ticket-sizes-for-retail-health-insurers-124031201091_1.html/1/010=
+0019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/67JQq7zr3QnGv0dbZ=
+D_MTARRY_M=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">5</a>]; The Wire [<a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthewire.in%2Fhealth%2Ften-cr-=
+people-pushed-into-poverty-every-year-due-to-healthcare-will-the-new-govt-a=
+ct-at-least-now/1/0100019351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000=
+000/OIeHpza0ZdO1r4S8JnRoesH3aos=3D401" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">6</a>]; Hoover [<a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hoover=
+.org%2Fresearch%2Fpiketty-vs-taylor-swift/1/0100019351f2ed3f-ed8d3394-0f66-=
+414a-bbc2-f59c0b42e65e-000000/BhXK5OagjU1eIkgMYESUbOBPK8A=3D401" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">7</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; borde=
+r-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rel=
+ative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-e=
+nd: hr--><h3 id=3D"a-message-from-one-of-our-customers" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">A message from one of our cust=
+omers</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card=
+"><img src=3D"https://cdn.finshots.app/images/2024/10/WhatsApp-Image-2023-0=
+4-27-at-1.04.25-PM-1.jpeg" class=3D"kg-image" style=3D"display:block; heigh=
+t:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg=
+-card-end: image--><p>Nearly 83% of Indian millennials don=E2=80=99t have t=
+erm life insurance!!!</p><p>The reason?</p><p>Well, some think it=E2=80=99s=
+ too expensive. Others haven=E2=80=99t even heard of it. And the rest fear =
+spam calls and the misselling of insurance products.</p><p>But a term polic=
+y is crucial for nearly every Indian household. When you buy a term insuran=
+ce product, you pay a small fee every year to protect your downside.</p><p>=
+And in the event of your passing, the insurance company pays out a large su=
+m of money to your family or your loved ones. In fact, if you=E2=80=99re yo=
+ung, you can get a policy with 1 Cr+ cover at a nominal premium of just 10k=
+ a year.</p><p>But who can you trust with buying a term plan?</p><p>Well, S=
+hamsher - the gentleman who left the above review - spoke to Ditto.</p><p>D=
+itto offered him:</p><ol><li style=3D"margin-top:0">Spam-free advice</li><l=
+i>100% Free consultation</li><li>Direct WhatsApp support for any urgent req=
+uirements</li></ol><p>You too can talk to Ditto=E2=80=99s advisors now, by =
+clicking the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fjoinditto.in%2F%3Futm_source=3DFinshots%26utm_medium=3DNewsletter%26ut=
+m_campaign=3D30-11-2022%26utm_term=3DCA_T%26utm_content=3DInsights/1/010001=
+9351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/zmjRvn2nnjyfHBp-GM8l=
+rgMGsiY=3D401" rel=3D"noopener" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><em><em>link here</em></e=
+m></a><em><em>.</em></em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019351f2ed3f-ed8d3394-0f66-414a-bb=
+c2-f59c0b42e65e-000000/RiXAqOrEN8zQKoNu4OMGvnyqoCs=3D401" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019351f2ed3f-ed8d3394-0f66-414=
+a-bbc2-f59c0b42e65e-000000/qljsannWlfPpQAxRDuLxN-cO3_4=3D401" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019351=
+f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/bLNABDdVT7yaiELABFRIG1E0=
+81k=3D401" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F097177f9-8aae-499d-ad55-140f4a38fe19%2F/1/010001=
+9351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/VBIz3MQjt2ThUsthXEc0=
+StIuEYo=3D401" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9351f2ed3f-ed8d3394-0f66-414a-bbc2-f59c0b42e65e-000000/EsrokUJxAdiaFgJhfXfE=
+SnxgYi0=3D401" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1987462040461296172==--

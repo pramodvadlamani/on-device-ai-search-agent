@@ -1,0 +1,646 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f9cf:0:b0:374:b720:f0c6 with SMTP id w15csp478640wrr;
+        Thu, 19 Sep 2024 20:39:05 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG4uFkZZ/B6DXbb0RVYpIO2t9Yfx0WAs99JUc9zyuse6YnjjGw+rETiO5tMQ3avpY3OPCLb
+X-Received: by 2002:a05:620a:290a:b0:7a6:5cb3:8794 with SMTP id af79cd13be357-7acb8215671mr238378285a.62.1726803545257;
+        Thu, 19 Sep 2024 20:39:05 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1726803545; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Oh1GL7lQTKgIgOpfouSgfcDyYMykcEI3utXxjZ0JljHhrokV0gRGk7IQpsFDp94Iqx
+         22vxXPdvKNIKWaQQJlJDv0xpWtqzJE87C+KTulsbv2X6nzfHLhBehBeCd+51ltegBjTt
+         ccQfxmqNrWQIRgTlRbU9oSnvYGXr2/DAn6C3b3q1kDRtCzh30DTLQZf0ZfrAj4XOAxjn
+         FvFMg9kNQd14HoNWN1tNz92RrqvenUr/0riH2YfFNxM6xkW0OZz9zEB3rykDpI3c/5YY
+         NIickA1OtjqHkT3pZjJzNO1IUQepllO1rBemZ6QrilbBibeMOHRckwCeKJp7FSTllMFS
+         JXBw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=VqtFcLKXty67+OHft3gRoymd2cbxMWGAxdzAZEIYV/M=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=fT3NjJSURxhVWYI/p2RxCRdGnRm+fpAJ4lqA+EYhVEllrzkXoQ9OU3Amo3ATXxkELM
+         raF9P/6dnf5WuSrXOWj+9AW3OzeUHCVH9KoMMQn1Yba8sWhE3sHCqXqlEurky6HhbtLt
+         vx45Upmdp8Kq6VT6ljN88FaemZ2zRJf8atM33refaZklT6Pp9LBIHeiAB1pXPI7kwQf9
+         lsqTq7RSkQ7UG+koWPWET+dsHeVg0WABKVR0eVRQuYh1tTdzit1F8UtB8x7uuZz6mnO0
+         xDuj8AUa2biDiWmukCRYZKbZK/O8NZfoQ8epoFpJOKcarnL/466/xMBTXNFLvxTXXCGm
+         4IMw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=LOtahLAD;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="T+JgZ/Sp";
+       spf=pass (google.com: domain of 010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@mailer.finshots.in
+Return-Path: <010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7acb08c7ccdsi337615485a.371.2024.09.19.20.39.05
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 19 Sep 2024 20:39:05 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=LOtahLAD;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="T+JgZ/Sp";
+       spf=pass (google.com: domain of 010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1726803544;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=X4UO/tZBp6a02SmhDtX+s5GS1C6gatJRGfe3n8B0vbU=;
+	b=LOtahLADNcmxbk0sA4yPy8duJPeU4+3NSCCbV8JXI/T2SMRY1dNKTzPyJ41O3uai
+	JUPfF3+nPopd8luUX6LIrs1i0Noz0F1DlUzVxaUgYCnN9ySGqILLWmadZr5MKqG+P5c
+	5cjKGaSY5IyVuJQ5FcdUzyb+1w85kPE+CwjLNufE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1726803544;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=X4UO/tZBp6a02SmhDtX+s5GS1C6gatJRGfe3n8B0vbU=;
+	b=T+JgZ/Sp5OnWA/PUTLV4BsQHOqfuD8rOuPTynYXk3yGA0/iXq1267rmIUTRmJ+Rc
+	URWoSXumVpApr8gtI5C83lu1CiTLfWAT93g7m5OAjB4Tzx/vR8MB9h+jPjXNAW2w7EN
+	O+YyrifoxESCGza2zjRMQ2Fddkq2Y9GcMIEacGOU=
+Content-Type: multipart/alternative;
+ boundary="===============7589172336757084658=="
+MIME-Version: 1.0
+Subject: Why should you care about the US Fed rate cut?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 20 Sep 2024 03:39:04 +0000
+Message-ID: <010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.20-23.251.230.211
+
+--===============7589172336757084658==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explain what happens when the US central bank cuts
+interest rates and why it matters to you.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Everyone’s talking about it — the US Federal Reserve (Fed) just cut rates for
+the first time in 4 years
+[https://www.wsj.com/economy/central-banking/fed-cuts-rates-by-half-percentage-point-03566d82]
+! And hey, not all of us are economics whizzes, so we thought we’d break it
+down. After all, why on earth should a US interest rate cut matter to you,
+right?
+
+Well, we hate to break it to you, but it does.
+
+Let’s set some context first.
+
+See, the pandemic messed things up for everyone. No business or economy was
+spared. Not even the US. Supply chains were clogged, and when there’s less stuff
+in supply, prices naturally rise. So, that’s exactly what happened. Then, as
+people started leaving their homes, the demand for goods and services soared
+too. But with supply chains still in a mess, there wasn’t enough stuff to go
+around again. And that drove prices even higher.
+
+But that’s only half the story. The other part is that the US government also
+stepped in during the pandemic by rolling out massive support programs, pumping
+about $5 trillion
+[https://www.nber.org/digest/20239/unpacking-causes-pandemic-era-inflation-us] 
+into the economy! With all this extra cash, people and businesses had more money
+to spend, which sent demand through the roof.
+
+Add to that the fact that there weren’t enough workers to fill all the open
+jobs, and this made things worse. For context, between mid-2021 and early 2022,
+the number of US job openings doubled
+[https://www.nber.org/digest/20239/unpacking-causes-pandemic-era-inflation-us] 
+compared to unemployed workers! To attract employees, companies had to offer
+higher wages. And more money in the pocket meant more demand… you get the
+drill... It drove up the cost of goods and services all over again.
+
+So it was no surprise that US inflation skyrocketed and hit a 40-year high of
+9.1%
+[https://edition.cnn.com/2022/07/13/economy/cpi-inflation-june/index.html#:~:text=Inflation%20surged%20to%20a%20new,the%20Bureau%20of%20Labor%20Statistics.] 
+in mid-2022. People started feeling the pinch, and the US Fed had to step in.
+The central bank said “Hey, let’s crank up interest rates to make borrowing more
+expensive. This way, people and businesses will spend less, and inflation will
+cool down.” And that’s how the Fed decided to bring inflation down to their now
+magic number ― 2%.
+
+This 2% inflation target wasn’t an original US idea. It might have actually been 
+borrowed from New Zealand
+[https://finance.yahoo.com/news/why-the-fed-targets-2-inflation-125410034.html].
+Back in 1988, New Zealand was battling decades of high inflation. Their Finance
+Minister, Roger Douglas, went on TV and set an ambitious goal ― to bring
+inflation down to a range between 0% to 2%. And that 2% inflation target soon
+became the global norm.
+
+By 2012, the US adopted the 2% target, thinking that keeping inflation low and
+steady would help the economy in the long run. This also gave them room to
+adjust interest rates when inflation went off track.
+
+And that’s exactly what the US Fed started doing. When inflation surged, it
+stepped in and raised interest rates 11 times
+[https://www.nerdwallet.com/article/finance/jobs-report-unemployment-rate] in
+2022 and 2023, to cool things down. The logic is simple. Raising interest rates
+makes borrowing more expensive, so people and companies tend to spend less. This
+helps bring down inflation.
+
+But there’s a catch. Higher rates also mean borrowing costs go up for companies,
+leading to cost-cutting, slower expansion, layoffs and less hiring. So as a side
+effect of the rate hikes, US unemployment, which had been at its lowest since
+1969 [https://finshots.in/archive/the-phillips-curve-problem-for-central-banks/]
+, started creeping up.
+
+So, last year, the Fed hit pause on raising rates even further and kept them
+steady instead. Until just a few days ago, when it finally decided to cut them!
+
+Yup. From hiking interest rates, to hitting a pause, to cutting them.
+
+And it’s all thanks to unemployment again. Because US unemployment had climbed
+up nearly 1%
+[https://www.hindustantimes.com/world-news/us-news/federal-reserve-cuts-key-rate-by-sizable-half-point-signaling-end-to-its-inflation-fight-101726683027699.html] 
+from its record low in April 2023, reaching 4.2%. Now, 4.2% isn’t too bad, but
+when unemployment starts creeping up like this, it often keeps rising. This can
+even spark a recession, because of something called the Sahm Rule
+[https://economictimes.indiatimes.com/markets/stocks/news/unemployment-rise-spurs-fears-of-slowdown-yet-recession-signals-have-been-wrong-so-far/articleshow/112280577.cms?from=mdr]
+. Named after former Fed economist Claudia Sahm, this rule says that if the
+three-month average unemployment rate rises by 0.5% from its lowest point in the
+past year, a recession is probably already underway. It’s actually been a
+reliable indicator for every US recession since 1970.
+
+So, to prevent a bigger slowdown, the Fed cut rates by 0.5%.
+
+Now, if you’ve been patiently reading this till here, you’re probably wondering
+“Why should I care if the US central bank cuts interest rates?”
+
+Well, you see, the US plays a huge role in the global economy, and central banks
+everywhere keep a close eye on its moves to shape their own economic strategies.
+
+There’s an old saying, “When the US sneezes, the world catches a cold.” So, the
+Fed’s actions, like interest rate cuts, can ripple through other economies.
+
+For starters, lower US rates can make investing in countries like India more
+attractive. This strategy, known as carry trade, is where
+[https://www.youtube.com/watch?v=rVDE5Q74EhM] investors borrow money in the US
+(where rates are low) and invest it where rates are higher, making a profit on
+the difference. With more dollars circulating, the value of the dollar drops
+compared to other currencies. This could lead to more capital flowing into
+markets like India, potentially giving a lift to stock markets ― just like we
+saw yesterday, with most Indian indices trending upwards.
+
+A cut in US interest rate also makes it cheaper for Indian companies to repay
+loans taken in US dollars. Because a lower interest rate reduces the cost of
+loan interest repayments. On top of that, a weaker dollar also means you need
+fewer rupees to settle the same amount of debt. Let’s say $1 is worth ₹85 today.
+If a rate cut weakens the dollar to ₹84, repaying a $100 million loan becomes
+cheaper — from ₹850 crores to ₹840 crores.
+
+Then there’s the role of the US as the “lender of last resort”. This essentially
+means that the US steps in to lend money to countries in financial distress,
+preventing their economies from collapsing and causing global panic. Without
+this support, the economic troubles of one country could spill over to others
+and impact the US. So to manage this, it uses something called swap lines. These
+are financial arrangements between the US Fed and other central banks. Through
+swap lines, the Fed provides US dollars to foreign central banks, which then
+lend those dollars to their own financial institutions. This helps maintain
+global liquidity and trust in the dollar.
+
+Without swap lines, foreign central banks might start selling their US Treasury
+bonds to raise money. These bonds are considered super safe because they’re
+backed by the US government. But if too many are sold at once, it could shake up
+the markets. So instead of letting that happen, the Fed steps in with temporary
+loans to these banks. And now, with lower interest rates, foreign banks can
+borrow dollars more cheaply, helping to keep global markets more stable.
+
+But it’s not all sunshine and rainbows.
+
+Take India’s IT sector, for example. Many Indian IT companies earn their revenue
+in US dollars. For context, in FY23, India’s tech industry raked in about $245
+billion [https://www.investindia.gov.in/sector/it-bpm], mostly from service
+exports. So, lower rates and a weaker dollar could actually mean reduced
+revenues for these companies.
+
+Then you have the effect on crude oil. When the US cuts interest rates, the
+dollar weakens, making commodities like crude oil more attractive to global
+buyers. This drives up oil prices, and for a country like India, which relies
+heavily on oil imports, it’s a big deal. The US is one of the largest crude oil
+suppliers to India. So, if oil prices spike due to lower US interest rates, like
+they’re doing now, India could end up paying a lot more for its energy needs.
+That could even push up inflation back home, making everything from fuel to
+groceries more expensive.
+
+That’s a tough spot, especially with the US Fed hinting at more rate cuts in the
+coming months — up to six more times until 2025 – to bring them down to a sweet
+spot of 3% to 3.5% from the current 4.75% to 5% range.
+
+And let’s not forget that lowering rates might help with unemployment in the US,
+but it can also push inflation higher all over again.
+
+So yeah, in the end it’s a tricky balancing act that keeps central banks like
+the US Fed on their toes.
+
+Until next time…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20what%20happens%20now%20that%20the%20US%20Federal%20Reserve%20has%20cut%20interest%20rates.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fwhy-should-you-care-about-the-us-fed-us-federal-reserve-rate-cut-jerome-powell-reserve-bank-of-india-central-bank-inflation-unemployment]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/wwowrb] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/why-should-you-care-about-the-us-fed-us-federal-reserve-rate-cut-jerome-powell-reserve-bank-of-india-central-bank-inflation-unemployment&via=finshots&text=A%20story%20that%20dives%20into%20what%20happens%20now%20that%20the%20US%20Federal%20Reserve%20has%20cut%20interest%20rates.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION FINSHOTS FAMILY!
+We are organising an EXCLUSIVE webinar on one of the most important financial
+topics — LIFE INSURANCE.
+
+Who is it for?
+
+ * People in their 20s and 30s planning for life insurance
+ * Those curious about the differences between Endowment Plans, ULIPs and Term
+   Insurance
+ * Anyone wondering if it’s too late to get Term Life Insurance
+ * Getting married or having kids soon? Find out how you can protect your loved
+   ones!
+
+LIMITED SLOTS AVAILABLE! Click here [https://lu.ma/zt3jgxhn] to Register Now.
+--===============7589172336757084658==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+20d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/2dtoSFvZwNUOy_ASrCW1P=
+Xn9DDo=3D392"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why should you care about the US Fed rate cut?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/USFedRate.j=
+pg" alt=3D"Why should you care about the US Fed rate cut? | Finshots Daily =
+Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we explain what happens when t=
+he US central bank cuts interest rates and why it matters to you.</em></p><=
+!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-s=
+tory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The S=
+tory</h3><p>Everyone=E2=80=99s talking about it =E2=80=94 the US Federal Re=
+serve (Fed) just <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.wsj.com%2Feconomy%2Fcentral-banking%2Ffed-cuts-rates-by-half-p=
+ercentage-point-03566d82/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc0829=
+35cd9-000000/_znSjJGFtZPvl9YymoFFWJMqzNU=3D392" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">cut rates=
+ for the first time in 4 years</a>! And hey, not all of us are economics wh=
+izzes, so we thought we=E2=80=99d break it down. After all, why on earth sh=
+ould a US interest rate cut matter to you, right?</p><p>Well, we hate to br=
+eak it to you, but it does.</p><p>Let=E2=80=99s set some context first.</p>=
+<p>See, the pandemic messed things up for everyone. No business or economy =
+was spared. Not even the US. Supply chains were clogged, and when there=E2=
+=80=99s less stuff in supply, prices naturally rise. So, that=E2=80=99s exa=
+ctly what happened. Then, as people started leaving their homes, the demand=
+ for goods and services soared too. But with supply chains still in a mess,=
+ there wasn=E2=80=99t enough stuff to go around again. And that drove price=
+s even higher.</p><p>But that=E2=80=99s only half the story. The other part=
+ is that the US government also stepped in during the pandemic by rolling o=
+ut massive support programs, <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.nber.org%2Fdigest%2F20239%2Funpacking-causes-pande=
+mic-era-inflation-us/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd=
+9-000000/zvSImjyWUn8-J3HGBcNgzMP59-g=3D392" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">pumping about=
+ $5 trillion</a> into the economy! With all this extra cash, people and bus=
+inesses had more money to spend, which sent demand through the roof.</p><p>=
+Add to that the fact that there weren=E2=80=99t enough workers to fill all =
+the open jobs, and this made things worse. For context, between mid-2021 an=
+d early 2022, the number of US job openings <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.nber.org%2Fdigest%2F20239%2Funpacki=
+ng-causes-pandemic-era-inflation-us/2/010001920d830ac9-17f2c867-943c-4813-b=
+dac-6cc082935cd9-000000/O_r_6hZG-eDiXzzIX7tt3pTxvyU=3D392" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">doubled</a> compared to unemployed workers! To attract employees, compani=
+es had to offer higher wages. And more money in the pocket meant more deman=
+d=E2=80=A6 you get the drill... It drove up the cost of goods and services =
+all over again.</p><p>So it was no surprise that US inflation skyrocketed a=
+nd hit a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fedition.cnn.com%2F2022%2F07%2F13%2Feconomy%2Fcpi-inflation-june%2Findex.ht=
+ml%23:~:text=3DInflation%2520surged%2520to%2520a%2520new,the%2520Bureau%252=
+0of%2520Labor%2520Statistics./1/010001920d830ac9-17f2c867-943c-4813-bdac-6c=
+c082935cd9-000000/YH1KAn88oQkuhLfR474qVNdYf-E=3D392" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">40-y=
+ear high of 9.1%</a> in mid-2022. People started feeling the pinch, and the=
+ US Fed had to step in. The central bank said =E2=80=9CHey, let=E2=80=99s c=
+rank up interest rates to make borrowing more expensive. This way, people a=
+nd businesses will spend less, and inflation will cool down.=E2=80=9D And t=
+hat=E2=80=99s how the Fed decided to bring inflation down to their now magi=
+c number =E2=80=95 2%.</p><p>This 2% inflation target wasn=E2=80=99t an ori=
+ginal US idea. It might have actually been <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ffinance.yahoo.com%2Fnews%2Fwhy-the-fed-t=
+argets-2-inflation-125410034.html/1/010001920d830ac9-17f2c867-943c-4813-bda=
+c-6cc082935cd9-000000/bGFg28988_ToMJjLEOZR-YIMu4E=3D392" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+borrowed from New Zealand</a>. Back in 1988, New Zealand was battling decad=
+es of high inflation. Their Finance Minister, Roger Douglas, went on TV and=
+ set an ambitious goal =E2=80=95 to bring inflation down to a range between=
+ 0% to 2%. And that 2% inflation target soon became the global norm.</p><p>=
+By 2012, the US adopted the 2% target, thinking that keeping inflation low =
+and steady would help the economy in the long run. This also gave them room=
+ to adjust interest rates when inflation went off track.</p><p>And that=E2=
+=80=99s exactly what the US Fed started doing. When inflation surged, it st=
+epped in and raised interest rates <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.nerdwallet.com%2Farticle%2Ffinance%2Fjobs-re=
+port-unemployment-rate/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935=
+cd9-000000/v8rlxaJ7JeUKAVMRK1oC9h1DqR0=3D392" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">11 times</a=
+> in 2022 and 2023, to cool things down. The logic is simple. Raising inter=
+est rates makes borrowing more expensive, so people and companies tend to s=
+pend less. This helps bring down inflation.</p><p>But there=E2=80=99s a cat=
+ch. Higher rates also mean borrowing costs go up for companies, leading to =
+cost-cutting, slower expansion, layoffs and less hiring. So as a side effec=
+t of the rate hikes, US unemployment, which had been at its lowest <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fa=
+rchive%2Fthe-phillips-curve-problem-for-central-banks%2F/1/010001920d830ac9=
+-17f2c867-943c-4813-bdac-6cc082935cd9-000000/PQvZJ1-ErP_IrHtYBvJ6pAJH--M=3D=
+392" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">since 1969</a>, started creeping up.</p><p>So, last =
+year, the Fed hit pause on raising rates even further and kept them steady =
+instead. Until just a few days ago, when it finally decided to cut them!</p=
+><p>Yup. From hiking interest rates, to hitting a pause, to cutting them.</=
+p><p>And it=E2=80=99s all thanks to unemployment again. Because US unemploy=
+ment had <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.hindustantimes.com%2Fworld-news%2Fus-news%2Ffederal-reserve-cuts-key-r=
+ate-by-sizable-half-point-signaling-end-to-its-inflation-fight-101726683027=
+699.html/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/5mB=
+eUtB8W0sSfmjyEEqx_UWPL-Y=3D392" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">climbed up nearly 1%</a> =
+from its record low in April 2023, reaching 4.2%. Now, 4.2% isn=E2=80=99t t=
+oo bad, but when unemployment starts creeping up like this, it often keeps =
+rising. This can even spark a recession, because of something called the <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomicti=
+mes.indiatimes.com%2Fmarkets%2Fstocks%2Fnews%2Funemployment-rise-spurs-fear=
+s-of-slowdown-yet-recession-signals-have-been-wrong-so-far%2Farticleshow%2F=
+112280577.cms%3Ffrom=3Dmdr/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc08=
+2935cd9-000000/ot_iB4UJqNGTrgwQl1xLJvEYJJ8=3D392" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">Sahm Ru=
+le</a>. Named after former Fed economist Claudia Sahm, this rule says that =
+if the three-month average unemployment rate rises by 0.5% from its lowest =
+point in the past year, a recession is probably already underway. It=E2=80=
+=99s actually been a reliable indicator for every US recession since 1970.<=
+/p><p>So, to prevent a bigger slowdown, the Fed cut rates by 0.5%.</p><p>No=
+w, if you=E2=80=99ve been patiently reading this till here, you=E2=80=99re =
+probably wondering =E2=80=9CWhy should I care if the US central bank cuts i=
+nterest rates?=E2=80=9D</p><p>Well, you see, the US plays a huge role in th=
+e global economy, and central banks everywhere keep a close eye on its move=
+s to shape their own economic strategies.</p><p>There=E2=80=99s an old sayi=
+ng, =E2=80=9CWhen the US sneezes, the world catches a cold.=E2=80=9D So, th=
+e Fed=E2=80=99s actions, like interest rate cuts, can ripple through other =
+economies.</p><p>For starters, lower US rates can make investing in countri=
+es like India more attractive. This strategy, known as <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=
+=3DrVDE5Q74EhM/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-0000=
+00/tPA800yXpxq78y0Jc9ZiOBxoB8g=3D392" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">carry trade, is whe=
+re</a> investors borrow money in the US (where rates are low) and invest it=
+ where rates are higher, making a profit on the difference. With more dolla=
+rs circulating, the value of the dollar drops compared to other currencies.=
+ This could lead to more capital flowing into markets like India, potential=
+ly giving a lift to stock markets =E2=80=95 just like we saw yesterday, wit=
+h most Indian indices trending upwards.</p><p>A cut in US interest rate als=
+o makes it cheaper for Indian companies to repay loans taken in US dollars.=
+ Because a lower interest rate reduces the cost of loan interest repayments=
+. On top of that, a weaker dollar also means you need fewer rupees to settl=
+e the same amount of debt. Let=E2=80=99s say $1 is worth =E2=82=B985 today.=
+ If a rate cut weakens the dollar to =E2=82=B984, repaying a $100 million l=
+oan becomes cheaper =E2=80=94 from =E2=82=B9850 crores to =E2=82=B9840 cror=
+es.</p><p>Then there=E2=80=99s the role of the US as the =E2=80=9Clender of=
+ last resort=E2=80=9D. This essentially means that the US steps in to lend =
+money to countries in financial distress, preventing their economies from c=
+ollapsing and causing global panic. Without this support, the economic trou=
+bles of one country could spill over to others and impact the US. So to man=
+age this, it uses something called swap lines. These are financial arrangem=
+ents between the US Fed and other central banks. Through swap lines, the Fe=
+d provides US dollars to foreign central banks, which then lend those dolla=
+rs to their own financial institutions. This helps maintain global liquidit=
+y and trust in the dollar.</p><p>Without swap lines, foreign central banks =
+might start selling their US Treasury bonds to raise money. These bonds are=
+ considered super safe because they=E2=80=99re backed by the US government.=
+ But if too many are sold at once, it could shake up the markets. So instea=
+d of letting that happen, the Fed steps in with temporary loans to these ba=
+nks. And now, with lower interest rates, foreign banks can borrow dollars m=
+ore cheaply, helping to keep global markets more stable.</p><p>But it=E2=80=
+=99s not all sunshine and rainbows.</p><p>Take India=E2=80=99s IT sector, f=
+or example. Many Indian IT companies earn their revenue in US dollars. For =
+context, in FY23, India=E2=80=99s tech industry raked in <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.investindia.gov.in%2Fs=
+ector%2Fit-bpm/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-0000=
+00/R1vblrXUNpEm-GObmvqjm6DvwJI=3D392" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">about $245 billion<=
+/a>, mostly from service exports. So, lower rates and a weaker dollar could=
+ actually mean reduced revenues for these companies.</p><p>Then you have th=
+e effect on crude oil. When the US cuts interest rates, the dollar weakens,=
+ making commodities like crude oil more attractive to global buyers. This d=
+rives up oil prices, and for a country like India, which relies heavily on =
+oil imports, it=E2=80=99s a big deal. The US is one of the largest crude oi=
+l suppliers to India. So, if oil prices spike due to lower US interest rate=
+s, like they=E2=80=99re doing now, India could end up paying a lot more for=
+ its energy needs. That could even push up inflation back home, making ever=
+ything from fuel to groceries more expensive.</p><p>That=E2=80=99s a tough =
+spot, especially with the US Fed hinting at more rate cuts in the coming mo=
+nths =E2=80=94 up to six more times until 2025 =E2=80=93 to bring them down=
+ to a sweet spot of 3% to 3.5% from the current 4.75% to 5% range.</p><p>An=
+d let=E2=80=99s not forget that lowering rates might help with unemployment=
+ in the US, but it can also push inflation higher all over again.</p><p>So =
+yeah, in the end it=E2=80=99s a tricky balancing act that keeps central ban=
+ks like the US Fed on their toes.</p><p>Until next time=E2=80=A6</p><p><em>=
+Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%25=
+20that%2520dives%2520into%2520what%2520happens%2520now%2520that%2520the%252=
+0US%2520Federal%2520Reserve%2520has%2520cut%2520interest%2520rates.%2520htt=
+ps%253A%252F%252Ffinshots.in%252Farchive%252Fwhy-should-you-care-about-the-=
+us-fed-us-federal-reserve-rate-cut-jerome-powell-reserve-bank-of-india-cent=
+ral-bank-inflation-unemployment/1/010001920d830ac9-17f2c867-943c-4813-bdac-=
+6cc082935cd9-000000/EUApYES_uPrVikY9A76T1hh5pFc=3D392" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Wh=
+atsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto=
+.sh%2Fwwowrb/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000=
+/Mi54Q7Qj15TeDh6eSQtc1ESAAWY=3D392" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%=
+2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fwhy-should-you=
+-care-about-the-us-fed-us-federal-reserve-rate-cut-jerome-powell-reserve-ba=
+nk-of-india-central-bank-inflation-unemployment%26via=3Dfinshots%26text=3DA=
+%2520story%2520that%2520dives%2520into%2520what%2520happens%2520now%2520tha=
+t%2520the%2520US%2520Federal%2520Reserve%2520has%2520cut%2520interest%2520r=
+ates./1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/zdLokf=
+Ir_NGin-XUwtFvcAGGxvc=3D392" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=
+=A2 Ready for even more simplified updates? Dive into Finshots TV, our YouT=
+ube channel, where we break down the latest in business and finance into ea=
+sy-to-understand videos =E2=80=94 just like our newsletter, but with visual=
+s!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001920d83=
+0ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/sl_RKRdGwH6TVjpE4lGQJB28er=
+g=3D392" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">here</a> to hit that subscribe button and join t=
+he Finshots community today!</p><!--kg-card-begin: hr--><hr style=3D"border=
+:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; pos=
+ition:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--=
+kg-card-end: hr--><h3 id=3D"-attention-finshots-family-" style=3D"font-size=
+:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION FINSHOT=
+S FAMILY!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-=
+card"><img src=3D"https://cdn.finshots.app/images/2024/09/banner-22nd-sep.j=
+pg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em au=
+to; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>W=
+e are organising an EXCLUSIVE webinar on one of the most important financia=
+l topics =E2=80=94 LIFE INSURANCE.</p><p>Who is it for?</p><ul><li style=3D=
+"margin-top:0">People in their 20s and 30s planning for life insurance</li>=
+<li>Those curious about the differences between Endowment Plans, ULIPs and =
+Term Insurance</li><li>Anyone wondering if it=E2=80=99s too late to get Ter=
+m Life Insurance</li><li>Getting married or having kids soon? Find out how =
+you can protect your loved ones!</li></ul><p>LIMITED SLOTS AVAILABLE! <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Flu.ma%2Fzt3jg=
+xhn/1/010001920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/ADR9x6ql=
+PXyKDdU8J8X6G2-LBss=3D392" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">Click here</a> to Register Now=
+.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001920d830ac9-17f2c867-943c-4813-bd=
+ac-6cc082935cd9-000000/JOhFHRbfX9uiymIoL6KtfRyRZdc=3D392" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001920d830ac9-17f2c867-943c-481=
+3-bdac-6cc082935cd9-000000/KXhONjoujbP7nzeytwSlNhilYYE=3D392" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001920d=
+830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/kY3ECogJ3nJ3JLs1qOnXl1fc=
+_as=3D392" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fabeb4990-ab7d-4de1-b8e4-c60d46d8aaa7%2F/1/010001=
+920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/adH-k9TszkcJSrTig-Nf=
+3tAGTic=3D392" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+920d830ac9-17f2c867-943c-4813-bdac-6cc082935cd9-000000/apJmsjIeZv73tIkVqQql=
+94fHu54=3D392" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7589172336757084658==--

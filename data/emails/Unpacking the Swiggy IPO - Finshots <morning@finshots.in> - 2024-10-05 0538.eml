@@ -1,0 +1,650 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:279d:b0:1ce:d89e:f2a5 with SMTP id s29csp597813pzf;
+        Fri, 4 Oct 2024 20:38:51 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGWj7TjQsqYjhMkqbRW05KVtMJfGgBBfNMvOF/W8J4L731RjFE8T5DHcomsefZ58ZpneJDU
+X-Received: by 2002:a05:6214:2b9b:b0:6cb:3fd6:932f with SMTP id 6a1803df08f44-6cb9a45a97emr65133776d6.32.1728099531419;
+        Fri, 04 Oct 2024 20:38:51 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728099531; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ZRZIwEmSoBmLlkcQl5HPnS2IedPJJdrixkC8xebp1MwoESZV9JIErXGMtfQQW+3HY6
+         I1fQws8/FFgahtL5qeHDh9n9C9qiw/rfL36Va3A2TrFLb4+xvHdRhfBsrCym+s8UqGPu
+         hATxTf6rpMKqQm3cErgkg5eYHcELLjyph5lVA2LJ+G0tFdhXI0CLnaCkk6xaw6qJmKgQ
+         pubiBcB7r06vDYfS6ljZPzbyxcfVNV86sqFi3jIHJjtkiFT4HL7EFNh3o1mSaMPdQUKN
+         T7aAQ+NxRGf8iM0R9igV0k3AWEVKGsOSogNMyHfUg1hCNPb57UBno7346TvkadfiQcp7
+         tu7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=fRj/zC+uRCcahvN96iLwVfJtEefOHxTlUnNWimdVhqI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=HoD9h90bWlu4FYjChTQw2zU0o8Ru3vGCetJKRhZWPGCkMc/BYg5y874DEPcuNaIYqU
+         1xdg3c9Nvwly9Ya1Akz21TQolhW59S29JWqfZsREVvr7p4SZdaXc9dwWZC67wLOa2MRZ
+         o4F0xU0Ko/uZUDEeKZlWBaTXFmUVarPP7mSr/MVAKUj1DhVt7uBILHTsTy3hDLg4vPmi
+         x1WgzOocBhJLjAHbobJcvAg99z+UTo0ap0DPAS4ERBdXjeTR+nyvn7pkqrAm0rgWeFac
+         mZMpjMQniKNChxsSozQH5Mwe1LUKgkBTI2kQFCyj7/+BeeAg3DbWv+tjFmttirdoVoab
+         SF1Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GtHhVkPa;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=uRDQ2CI2;
+       spf=pass (google.com: domain of 010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@mailer.finshots.in
+Return-Path: <010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6cba4771a9asi12846856d6.413.2024.10.04.20.38.51
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Oct 2024 20:38:51 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GtHhVkPa;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=uRDQ2CI2;
+       spf=pass (google.com: domain of 010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728099530;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=2BNHavVNJSI+ZIwcH/fMRpjfR6TXRN0xQy+ZoM/qvfw=;
+	b=GtHhVkPadg7NjMQM4l3EDIGr99zvV+FFEPjn563wp1I9Q2ViZZMOWkAGWqHxuL/b
+	iQ/gity+iiQ7ODYF+Eq0iCecUiAd8KhCSAoEzhqFpYckj3c4G6w6I6LaxNUfDQMnAwU
+	BljPA7Dcb7DrIVedBF+KOOxLvMV81kFW/j9x/rOI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728099530;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=2BNHavVNJSI+ZIwcH/fMRpjfR6TXRN0xQy+ZoM/qvfw=;
+	b=uRDQ2CI23t/xRVNp+paunrBHJlGTvKX2ljvIHKs1wVRrrxp4iTkAE/yBfOPct421
+	MdDNY5+tp6eeATHpIG+JyfUkIs2WGqgiDeauuFeoTnOKLxqmIiX0a3ceRygbjxanqaW
+	7MDMEmMjZJiDcnc2+MvB/6kkQC7RXzAfE4XlZPo4=
+Content-Type: multipart/alternative;
+ boundary="===============2686174215004224621=="
+MIME-Version: 1.0
+Subject: Unpacking the Swiggy IPO
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 5 Oct 2024 03:38:50 +0000
+Message-ID: <010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.05-23.251.230.211
+
+--===============2686174215004224621==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a closer look at Swiggy's much anticipated IPO and
+what it means for the food and grocery delivery giant.
+
+But then, Swiggy’s IPO may still be a while away, and you’ve probably seen
+influencers buzzing about grabbing its unlisted shares lately. But should you
+even consider buying them? Find out in this video of Finshots TV
+[https://youtu.be/OaSK1aCXf80]!
+
+
+--------------------------------------------------------------------------------
+
+The Story
+A few years ago, if you wanted groceries delivered, you had to wait for hours,
+maybe even days. And if you ran out of batteries for your remote, the only
+solution was rushing to the nearest store. That was just how things worked.
+
+But then quick commerce swooped in and changed the game. The idea was simple —
+deliver anything from groceries to snacks in under 10 to 15 minutes. And today,
+platforms like Swiggy Instamart, Blinkit (Zomato’s quick commerce arm) and Zepto
+have revolutionised the delivery landscape. So it’s no wonder that consumers now
+expect everything delivered right at their doorstep, and they expect it fast.
+
+And one company making waves in this space is Swiggy, and it’s gearing up for
+something big — an IPO
+[https://www.sebi.gov.in/filings/public-issues/sep-2024/swiggy-limited-updated-drhp-i_87047.html]
+. It’s eyeing ₹50 billion in fresh equity from its IPO, out of a total offer of
+over ₹116 billion.
+
+But wait… why are we talking about Swiggy in the quick commerce game? Isn’t it
+primarily a food delivery company?
+
+Well, not anymore. Swiggy’s future is also heavily tied to its quick commerce
+arm, Instamart, which accounts for over 9% of its total revenues in just about 3
+years. And although that may not seem like much, it’s actually Swiggy’s third
+largest revenue stream and it’s eager to double down and grow it even further.
+
+But here’s the thing. Quick commerce isn’t just about speed. To truly win in
+this space, companies have to keep their eyes on three key areas — market share,
+customer acquisition costs (CAC) and average order value (AOV).
+
+The reasons are pretty simple.
+
+Quick commerce runs on razor-thin margins, and it’s incredibly
+capital-intensive. Companies have to build an entire logistics network with dark
+stores — those small, strategically located warehouses that make ultra-fast
+deliveries possible.
+
+It doesn’t stop there. They also have to keep bringing in new customers while
+encouraging them to order more frequently. But there’s a catch. If their CAC
+(the cost of acquiring each new customer) keeps climbing and the AOV (how much
+customers spend) stays low, they’re in trouble.
+
+That’s why managing cash flow efficiently is vital. With ballooning costs,
+creating a sustainable business model boils down to finding the right balance
+between growth and profitability.
+
+And that’s what Swiggy, Blinkit and Zepto are trying to do. They’re all battling
+for dominance in this space.
+
+But Swiggy didn’t always bank on quick commerce. When it launched in 2014, it
+was all about food delivery. It dominated the space, going neck to neck with
+Zomato.
+
+But by 2022, Swiggy’s leadership noticed something. Food delivery had plateaued,
+growth was slowing and margins were thinning even further. So, they pivoted to
+focus on a new segment.
+
+Enter Instamart, Swiggy’s quick commerce arm.
+
+And the pivot has paid off — at least in terms of scale. Instamart’s revenue
+shot up by 100% to nearly ₹10.8 billion in FY24, far outpacing the 17% growth in
+Swiggy’s food delivery vertical. In terms of gross order value (GOV), Instamart
+surged by 58% in FY24, compared to just 15% for food delivery.
+
+But here’s the thing again. Success in quick commerce doesn’t come cheap.
+
+Running a successful quick commerce operation requires a network of dark stores,
+a vast logistics team and hefty marketing budgets. Swiggy has expanded its dark
+store network to over 550 locations today. But this expansion, along with rising
+CAC, which jumped to ₹5,300 in FY24 — a whopping 75% increase over the previous
+year, caused Swiggy’s expenses to surge!1
+
+And while Instamart’s contribution to Swiggy’s top line has been rising, it’s
+also become Swiggy’s Achilles heel. Because for the first three months of FY25,
+Instamart accounted for around 90% of Swiggy’s EBITDA (Earnings Before Interest,
+Taxes, Depreciation and Amortisation) losses. Its operating losses increased to
+₹3.2 billion, which is a huge chunk of Swiggy’s total operating loss of ₹3.5
+billion. These numbers paint a stark picture of the cash-burning nature of the
+quick commerce business.
+
+Also, you can’t forget the fierce competition in this space. 
+
+In just two years, quick commerce in India has exploded, with GMV (Gross
+Merchandise Value) surging from $0.5 billion in FY22 to $3.3 billion in FY24 — a
+staggering 280% growth.2 And Blinkit, now owned by Zomato, has outperformed
+Instamart, even though Swiggy was the first major player to dive into quick
+commerce in India. In FY24 Blinkit’s AOV was 35% higher than Instamart’s. It
+stood at around ₹610 compared to Instamart’s ₹460. Plus, Blinkit’s customer
+retention rates are better. It also holds a 40% market share, while Instamart
+trails with 32%.3 And then there’s Zepto, which has quickly grabbed 28% of the
+market by offering aggressive pricing and launching private labels.
+
+And that’s exactly why Swiggy’s core food delivery business remains a crucial
+pillar of its financial stability as it accounts for about 50% of its total
+revenues with a ₹247 billion GOV.
+
+In FY24, Swiggy reported an operating revenue of ₹112.5 billion, a 36% jump from
+the previous year, while reducing its net losses by 44% to ₹23.5 billion.4 These
+are promising signs that Swiggy's food delivery vertical is edging closer to
+sustained profitability, offering a buffer as the company bears the high costs
+of expanding quick commerce.
+
+So yeah, Swiggy’s upcoming IPO is a critical moment for the company as it mainly
+wants to use the funds to expand its dark store network and optimise delivery
+infrastructure. And this investment is essential if Swiggy wants to lower its
+unit costs and make Instamart profitable in the long run.
+
+But there’s a twist. A significant chunk of the IPO — over ₹66 billion — is an
+Offer for Sale (OFS), meaning it’s structured to give an exit to existing
+investors. While the fresh equity will provide Swiggy with much-needed capital,
+potential investors might wonder if enough of the funds will be used for future
+growth.
+
+And Swiggy’s road ahead is not without challenges. Zomato has outperformed
+Swiggy in food delivery in FY24.5 It has delivered more food with a gross order
+value of ₹320 billion compared to ₹247 billion of Swiggy’s. It has a higher
+contribution margin of about 7% compared to 5.5% for Swiggy’s. Plus, it’s
+profitable with an EBITDA of ₹9 billion versus Swiggy’s loss of ₹472 million,
+and it has more transacting users on its platform (18 million vs 13 million).
+
+In the quick-commerce space, Blinkit is nearing breakeven and Zepto is scaling
+rapidly. You can’t say the same for Instamart just yet, as it reported operating
+losses of ₹1.4 billion in FY24, compared to Blinkit’s smaller loss of ₹3.8
+billion.
+
+On top of that, regulatory scrutiny around the environmental impact of rapid
+10-minute deliveries could pose risks to the entire quick commerce model,
+particularly as sustainability concerns rise.
+
+And finally, you can’t ignore the deep-pocketed retail giants like Reliance,
+Tata and Walmart, who are eyeing the quick commerce space. These conglomerates
+have extensive supply chains and resources that could easily outmuscle Swiggy if
+they decide to ramp up operations.
+
+So to stay in the game for now, Swiggy is relying on its tried and tested
+strengths ― its tech infra, logistics, brand recognition and large customer base
+to navigate this landscape. It has a decade of experience under its belt, and it
+has built an extensive logistics framework that it can leverage to expand
+Instamart further.
+
+For investors eyeing Swiggy’s IPO, the message is clear: this is a long-term
+play. Swiggy’s IPO is undoubtedly a big step for the company, especially as it
+looks to expand its dark store network and improve its delivery systems. But
+with strong competition and rising expenses, the road ahead won’t be easy.
+
+The company is also counting on its core food delivery business to provide
+stability as it dives deeper into quick commerce. With the IPO on the horizon,
+Swiggy is banking on a solid financial boost to help it stay competitive and
+keep growing.
+
+But whether it can balance its rapid growth with sustainable profitability
+remains to be seen. And we’ll only know more about the company’s valuations when
+the IPO price band is announced soon.
+
+So, will the Swiggy IPO pop the markets? You tell us.
+
+Until next time…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20closer%20look%20at%20Swiggy's%20upcoming%20IPO%20and%20what%20it%20means%20for%20the%20food%20and%20grocery%20delivery%20giant.%20https%3A%2F%2Fditto.sh%2Fd5latp]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/7f7fmw] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/03a9sb&via=finshots&text=A%20closer%20look%20at%20Swiggy's%20upcoming%20IPO%20and%20what%20it%20means%20for%20the%20food%20and%20grocery%20delivery%20giant.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: The Morning Context [1
+[https://themorningcontext.com/internet/swiggys-new-investors-in-for-a-long-wild-ride]
+], Economic Times [2
+[https://economictimes.indiatimes.com/industry/services/retail/quick-commerce-sale-in-india-surge-by-280-per-cent-over-two-years-report/articleshow/113760320.cms?from=mdr]
+] [3
+[https://economictimes.indiatimes.com/tech/technology/zepto-improves-quick-commerce-market-share-instamart-loses-ground-hsbc-report/articleshow/109371849.cms?from=mdr]
+], Zerodha [4 [https://zerodha.com/ipo/389561/swiggy/]], Bastion Research [5
+[https://bastionresearch.in/swiggy-vs-zomato/]]
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We are organising a FREE webinar on one of the most important financial topics —
+HEALTH INSURANCE.
+
+What will it cover?
+
+ * Navigating how Health Insurance can be planned for people of all ages
+ * Corporate Health Plans vs Personal Health Plans. Which is better?
+ * Why earlier is better for Health Insurance?
+ * Getting married or having kids? Discover why health coverage is important!
+
+LIMITED SLOTS AVAILABLE! Click here to Register Now [https://bit.ly/47WjqgL].
+--===============2686174215004224621==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <style type=3D"text/css">@media (min-width: 850px) {
+    .container {
+        width: 850px;
+        padding: 0
+        }
+    .articleText {
+        border-radius: 10px
+        }
+    }
+a:hover {text-decoration:underline}
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    .articleText h3 {
+        font-size: 24px
+        }
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }
+@media (min-width: 700px) {
+    .finshots-card {
+        margin: 20px
+        }
+    }
+@media (max-width: 450px) {
+    .finshots-logo {
+        width: 150px
+        }
+    .zerodha-logo {
+        width: 100px
+        }
+    }</style>
+    </head>
+    <body style=3D"background:#f0f1f3; box-sizing:border-box; font-family:H=
+elvetica, Arial, sans-serif; margin:0">
+        <div>
+            <div class=3D"container" style=3D"margin:auto; max-width:760px;=
+ padding:5px 0">
+               =20
+                <table style=3D"width:100%">
+                    <tr>
+                        <td width=3D"50%" align=3D"left">
+                            <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dz=
+erodhaMarkets/1/010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-00000=
+0/4w89xUA_c3iy5ZZ4Du1YRlNDA-M=3D394" style=3D"margin-left:10px;"><img class=
+=3D"finshots-logo" src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/fins=
+hots_markets.png" alt=3D"Finshots" style=3D"margin-bottom:20px; margin-top:=
+20px; max-width:200px"></a>
+                        </td>
+                      =20
+                    </tr>
+                </table>
+               =20
+                <div class=3D"articleText" style=3D"font-size:16px; line-he=
+ight:1.5; margin-bottom:15px; padding-bottom:20px; width:100%; background:#=
+fff; padding-top:10px" width=3D"100%">
+                    <div style=3D"margin:auto;max-width:90%;">
+                   =20
+                        <p><strong></strong></p>
+                        <p><em>In today=E2=80=99s Finshots, we take a close=
+r look at Swiggy's much anticipated IPO and what it means for the food and =
+grocery delivery giant.</em><br><br>But then, Swiggy=E2=80=99s IPO may stil=
+l be a while away, and you=E2=80=99ve probably seen influencers buzzing abo=
+ut grabbing its unlisted shares lately. But should you even consider buying=
+ them? Find out in <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fyoutu.be%2FOaSK1aCXf80/1/010001925ac237bf-431b0845-992a-447e-914=
+d-86c9cb8538db-000000/4lOkjce9HQbwxFatUBLFgj8WrnA=3D394" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+this video of Finshots TV</a>!</p><!--kg-card-begin: hr--><hr style=3D"alig=
+n:center; border:0; border-top:1px solid #e3e9ed; display:block; height:1px=
+; padding:0; position:relative; width:50%; margin:30px auto" height=3D"1" w=
+idth=3D"50%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>A few years a=
+go, if you wanted groceries delivered, you had to wait for hours, maybe eve=
+n days. And if you ran out of batteries for your remote, the only solution =
+was rushing to the nearest store. That was just how things worked.</p><p>Bu=
+t then quick commerce swooped in and changed the game. The idea was simple =
+=E2=80=94 deliver anything from groceries to snacks in under 10 to 15 minut=
+es. And today, platforms like Swiggy Instamart, Blinkit (Zomato=E2=80=99s q=
+uick commerce arm) and Zepto have revolutionised the delivery landscape. So=
+ it=E2=80=99s no wonder that consumers now expect everything delivered righ=
+t at their doorstep, and they expect it fast.</p><!--kg-card-begin: image--=
+><figure class=3D"kg-card kg-image-card" style=3D"margin:0.5em 0 0.3em"><im=
+g src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcYWhwQEhLZcB8tzB5=
+SqQZbyWCSvmtruWg_46tbGGI0-q8QfW47GCB9bHBdKIgaRLq-NWemThEV8LVWcmodfFoJiubV-p=
+_lFPhh4Lzs0i_Rx0LBG2Y5e329-KcreWtVGDx-d7kPBkLDGqk9f1tFu01K2tSd?key=3DsJl3nW=
+sA4g51gbL3qUwI_A" class=3D"kg-image" style=3D"display:block; height:auto; m=
+argin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end=
+: image--><p>And one company making waves in this space is Swiggy, and it=
+=E2=80=99s gearing up for something big =E2=80=94 <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi.gov.in%2Ffilings%2Fpubli=
+c-issues%2Fsep-2024%2Fswiggy-limited-updated-drhp-i_87047.html/1/010001925a=
+c237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/u9rPAMARlL47iGTbU7IHeclZ=
+rXo=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">an IPO</a>. It=E2=80=99s eyeing =E2=82=B950 bi=
+llion in fresh equity from its IPO, out of a total offer of over =E2=82=B91=
+16 billion.</p><p>But wait=E2=80=A6 why are we talking about Swiggy in the =
+quick commerce game? Isn=E2=80=99t it primarily a food delivery company?</p=
+><p>Well, not anymore. Swiggy=E2=80=99s future is also heavily tied to its =
+quick commerce arm, Instamart, which accounts for over 9% of its total reve=
+nues in just about 3 years. And although that may not seem like much, it=E2=
+=80=99s actually Swiggy=E2=80=99s third largest revenue stream and it=E2=80=
+=99s eager to double down and grow it even further.</p><p>But here=E2=80=99=
+s the thing. Quick commerce isn=E2=80=99t just about speed. To truly win in=
+ this space, companies have to keep their eyes on three key areas =E2=80=94=
+ market share, customer acquisition costs (CAC) and average order value (AO=
+V).</p><p>The reasons are pretty simple.</p><p>Quick commerce runs on razor=
+-thin margins, and it=E2=80=99s incredibly capital-intensive. Companies hav=
+e to build an entire logistics network with dark stores =E2=80=94 those sma=
+ll, strategically located warehouses that make ultra-fast deliveries possib=
+le.</p><p>It doesn=E2=80=99t stop there. They also have to keep bringing in=
+ new customers while encouraging them to order more frequently. But there=
+=E2=80=99s a catch. If their CAC (the cost of acquiring each new customer) =
+keeps climbing and the AOV (how much customers spend) stays low, they=E2=80=
+=99re in trouble.</p><p>That=E2=80=99s why managing cash flow efficiently i=
+s vital. With ballooning costs, creating a sustainable business model boils=
+ down to finding the right balance between growth and profitability.</p><p>=
+And that=E2=80=99s what Swiggy, Blinkit and Zepto are trying to do. They=E2=
+=80=99re all battling for dominance in this space.</p><p>But Swiggy didn=E2=
+=80=99t always bank on quick commerce. When it launched in 2014, it was all=
+ about food delivery. It dominated the space, going neck to neck with Zomat=
+o.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card" st=
+yle=3D"margin:0.5em 0 0.3em"><img src=3D"https://cdn.finshots.app/images/20=
+24/10/SwiggyBusiness.jpg" class=3D"kg-image" style=3D"display:block; height=
+:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-=
+card-end: image--><p>But by 2022, Swiggy=E2=80=99s leadership noticed somet=
+hing. Food delivery had plateaued, growth was slowing and margins were thin=
+ning even further. So, they pivoted to focus on a new segment.</p><p>Enter =
+Instamart, Swiggy=E2=80=99s quick commerce arm.</p><p>And the pivot has pai=
+d off =E2=80=94 at least in terms of scale. Instamart=E2=80=99s revenue sho=
+t up by 100% to nearly =E2=82=B910.8 billion in FY24, far outpacing the 17%=
+ growth in Swiggy=E2=80=99s food delivery vertical. In terms of gross order=
+ value (GOV), Instamart surged by 58% in FY24, compared to just 15% for foo=
+d delivery.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image=
+-card" style=3D"margin:0.5em 0 0.3em"><img src=3D"https://cdn.finshots.app/=
+images/2024/10/SwiggyBusinessGraph--1-.jpg" class=3D"kg-image" style=3D"dis=
+play:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto=
+"></figure><!--kg-card-end: image--><p>But here=E2=80=99s the thing again. =
+Success in quick commerce doesn=E2=80=99t come cheap.</p><p>Running a succe=
+ssful quick commerce operation requires a network of dark stores, a vast lo=
+gistics team and hefty marketing budgets. Swiggy has expanded its dark stor=
+e network to over 550 locations today. But this expansion, along with risin=
+g CAC, which jumped to =E2=82=B95,300 in FY24 =E2=80=94 a whopping 75% incr=
+ease over the previous year, caused Swiggy=E2=80=99s expenses to surge!<sup=
+>1</sup></p><p>And while Instamart=E2=80=99s contribution to Swiggy=E2=80=
+=99s top line has been rising, it=E2=80=99s also become Swiggy=E2=80=99s Ac=
+hilles heel. Because for the first three months of FY25, Instamart accounte=
+d for around 90% of Swiggy=E2=80=99s EBITDA (Earnings Before Interest, Taxe=
+s, Depreciation and Amortisation) losses. Its operating losses increased to=
+ =E2=82=B93.2 billion, which is a huge chunk of Swiggy=E2=80=99s total oper=
+ating loss of =E2=82=B93.5 billion. These numbers paint a stark picture of =
+the cash-burning nature of the quick commerce business.</p><p>Also, you can=
+=E2=80=99t forget the fierce competition in this space. </p><p>In just two =
+years, quick commerce in India has exploded, with GMV (Gross Merchandise Va=
+lue) surging from $0.5 billion in FY22 to $3.3 billion in FY24 =E2=80=94 a =
+staggering 280% growth.<sup>2</sup> And Blinkit, now owned by Zomato, has o=
+utperformed Instamart, even though Swiggy was the first major player to div=
+e into quick commerce in India. In FY24 Blinkit=E2=80=99s AOV was 35% highe=
+r than Instamart=E2=80=99s. It stood at around =E2=82=B9610 compared to Ins=
+tamart=E2=80=99s =E2=82=B9460. Plus, Blinkit=E2=80=99s customer retention r=
+ates are better. It also holds a 40% market share, while Instamart trails w=
+ith 32%.<sup>3</sup> And then there=E2=80=99s Zepto, which has quickly grab=
+bed 28% of the market by offering aggressive pricing and launching private =
+labels.</p><p>And that=E2=80=99s exactly why Swiggy=E2=80=99s core food del=
+ivery business remains a crucial pillar of its financial stability as it ac=
+counts for about 50% of its total revenues with a =E2=82=B9247 billion GOV.=
+</p><p>In FY24, Swiggy reported an operating revenue of =E2=82=B9112.5 bill=
+ion, a 36% jump from the previous year, while reducing its net losses by 44=
+% to =E2=82=B923.5 billion.<sup>4</sup> These are promising signs that Swig=
+gy's food delivery vertical is edging closer to sustained profitability, of=
+fering a buffer as the company bears the high costs of expanding quick comm=
+erce.</p><p>So yeah, Swiggy=E2=80=99s upcoming IPO is a critical moment for=
+ the company as it mainly wants to use the funds to expand its dark store n=
+etwork and optimise delivery infrastructure. And this investment is essenti=
+al if Swiggy wants to lower its unit costs and make Instamart profitable in=
+ the long run.</p><p>But there=E2=80=99s a twist. A significant chunk of th=
+e IPO =E2=80=94 over =E2=82=B966 billion =E2=80=94 is an Offer for Sale (OF=
+S), meaning it=E2=80=99s structured to give an exit to existing investors. =
+While the fresh equity will provide Swiggy with much-needed capital, potent=
+ial investors might wonder if enough of the funds will be used for future g=
+rowth.</p><p>And Swiggy=E2=80=99s road ahead is not without challenges. Zom=
+ato has outperformed Swiggy in food delivery in FY24.<sup>5</sup> It has de=
+livered more food with a gross order value of =E2=82=B9320 billion compared=
+ to =E2=82=B9247 billion of Swiggy=E2=80=99s. It has a higher contribution =
+margin of about 7% compared to 5.5% for Swiggy=E2=80=99s. Plus, it=E2=80=99=
+s profitable with an EBITDA of =E2=82=B99 billion versus Swiggy=E2=80=99s l=
+oss of =E2=82=B9472 million, and it has more transacting users on its platf=
+orm (18 million vs 13 million).</p><p>In the quick-commerce space, Blinkit =
+is nearing breakeven and Zepto is scaling rapidly. You can=E2=80=99t say th=
+e same for Instamart just yet, as it reported operating losses of =E2=82=B9=
+1.4 billion in FY24, compared to Blinkit=E2=80=99s smaller loss of =E2=82=
+=B93.8 billion.</p><p>On top of that, regulatory scrutiny around the enviro=
+nmental impact of rapid 10-minute deliveries could pose risks to the entire=
+ quick commerce model, particularly as sustainability concerns rise.</p><p>=
+And finally, you can=E2=80=99t ignore the deep-pocketed retail giants like =
+Reliance, Tata and Walmart, who are eyeing the quick commerce space. These =
+conglomerates have extensive supply chains and resources that could easily =
+outmuscle Swiggy if they decide to ramp up operations.</p><p>So to stay in =
+the game for now, Swiggy is relying on its tried and tested strengths =E2=
+=80=95 its tech infra, logistics, brand recognition and large customer base=
+ to navigate this landscape. It has a decade of experience under its belt, =
+and it has built an extensive logistics framework that it can leverage to e=
+xpand Instamart further.</p><p>For investors eyeing Swiggy=E2=80=99s IPO, t=
+he message is clear: this is a long-term play. Swiggy=E2=80=99s IPO is undo=
+ubtedly a big step for the company, especially as it looks to expand its da=
+rk store network and improve its delivery systems. But with strong competit=
+ion and rising expenses, the road ahead won=E2=80=99t be easy.</p><p>The co=
+mpany is also counting on its core food delivery business to provide stabil=
+ity as it dives deeper into quick commerce. With the IPO on the horizon, Sw=
+iggy is banking on a solid financial boost to help it stay competitive and =
+keep growing.</p><p>But whether it can balance its rapid growth with sustai=
+nable profitability remains to be seen. And we=E2=80=99ll only know more ab=
+out the company=E2=80=99s valuations when the IPO price band is announced s=
+oon.</p><p>So, will the Swiggy IPO pop the markets? You tell us.</p><p>Unti=
+l next time=E2=80=A6</p><p><em>Don't forget to share this story on <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DA%2520closer%2520look%2520at%2520Swiggy's%2520upcoming%25=
+20IPO%2520and%2520what%2520it%2520means%2520for%2520the%2520food%2520and%25=
+20grocery%2520delivery%2520giant.%2520https%253A%252F%252Fditto.sh%252Fd5la=
+tp/1/010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/cu0-2uwzs=
+loafDdKdAlVwPMTw90=3D394" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareA=
+rticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F7f7fmw/1/010001925ac237=
+bf-431b0845-992a-447e-914d-86c9cb8538db-000000/RaFpCLkgjHnT5lAPVg18qxU8kmk=
+=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2F03a9sb%26via=3Dfinshots%26text=3DA%2520closer%2520look%=
+2520at%2520Swiggy's%2520upcoming%2520IPO%2520and%2520what%2520it%2520means%=
+2520for%2520the%2520food%2520and%2520grocery%2520delivery%2520giant./1/0100=
+01925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/40W0tWikJXFF7s6jhK=
+QmrJTbp5s=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for=
+ even more simplified updates? Dive into Finshots TV, our YouTube channel, =
+where we break down the latest in business and finance into easy-to-underst=
+and videos =E2=80=94 just like our newsletter, but with visuals!</p><p>Don=
+=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001925ac237bf-431b084=
+5-992a-447e-914d-86c9cb8538db-000000/abpLZQ8YwHSrzLMeRyQ7bqKPtPY=3D394" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">here</a> to hit that subscribe button and join the Finshots =
+community today!</p><p><em>Story Sources: The Morning Context [<a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthemorningcontext.co=
+m%2Finternet%2Fswiggys-new-investors-in-for-a-long-wild-ride/1/010001925ac2=
+37bf-431b0845-992a-447e-914d-86c9cb8538db-000000/V40WiOCEYFREwyD9-MfqeLBhHz=
+E=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">1</a>], Economic Times [<a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fi=
+ndustry%2Fservices%2Fretail%2Fquick-commerce-sale-in-india-surge-by-280-per=
+-cent-over-two-years-report%2Farticleshow%2F113760320.cms%3Ffrom=3Dmdr/1/01=
+0001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/wYXNMIuKO4LnaQTV=
+hJnY2CzHufg=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">2</a>] [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Ftech%2F=
+technology%2Fzepto-improves-quick-commerce-market-share-instamart-loses-gro=
+und-hsbc-report%2Farticleshow%2F109371849.cms%3Ffrom=3Dmdr/1/010001925ac237=
+bf-431b0845-992a-447e-914d-86c9cb8538db-000000/5oCMkubVyJYmgmTyEoQmrvcVEhI=
+=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">3</a>], Zerodha [<a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fzerodha.com%2Fipo%2F389561%2Fswiggy%2F/1=
+/010001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/EGO82Xbd--T54=
+oUq0XPIPFXACCI=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">4</a>], Bastion Research [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fbastionresearch=
+.in%2Fswiggy-vs-zomato%2F/1/010001925ac237bf-431b0845-992a-447e-914d-86c9cb=
+8538db-000000/NLLTzwte2rpz7iNKDfMhCFq23Co=3D394" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">5</a>]</=
+em></p><!--kg-card-begin: hr--><hr style=3D"align:center; border:0; border-=
+top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relat=
+ive; width:50%; margin:30px auto" height=3D"1" width=3D"50%"><!--kg-card-en=
+d: hr--><h3 id=3D"-attention-finshots-family" style=3D"font-size:26px; font=
+-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION: FINSHOTS FAMILY</=
+h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card" style=
+=3D"margin:0.5em 0 0.3em"><img src=3D"https://cdn.finshots.app/images/2024/=
+10/Finshots-Banner---5th-Oct.jpg" class=3D"kg-image" style=3D"display:block=
+; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure=
+><!--kg-card-end: image--><p>We are organising a FREE webinar on one of the=
+ most important financial topics =E2=80=94 HEALTH INSURANCE.</p><p>What wil=
+l it cover?</p><ul><li style=3D"margin-top:0">Navigating how Health Insuran=
+ce can be planned for people of all ages</li><li>Corporate Health Plans vs =
+Personal Health Plans. Which is better?</li><li>Why earlier is better for H=
+ealth Insurance?</li><li>Getting married or having kids? Discover why healt=
+h coverage is important!</li></ul><p>LIMITED SLOTS AVAILABLE! <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fbit.ly%2F47WjqgL/1/01=
+0001925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/yehd7b-H96j8yoAo=
+W9Mv_3t5JQc=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">Click here to Register Now</a>.</p><p>=
+</p>
+                       =20
+                        <br>
+                    </div>
+         =20
+                </div>     =20
+            </div>
+
+            <footer>
+                <div class=3D"container" style=3D"margin:auto; max-width:76=
+0px; padding:5px 0; color:#283444; font-family:Helvetica, Arial, sans-serif=
+; font-size:13px; line-height:1; text-align:left" align=3D"left">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day, </p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Crafted with =E2=9D=A4=EF=B8=8F by <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%3Futm_source=3DemailHead=
+er%26utm_medium=3DzerodhaMarkets/2/010001925ac237bf-431b0845-992a-447e-914d=
+-86c9cb8538db-000000/psYQEuN6Ngj-SvcVV7174aQlvDk=3D394" style=3D"color: #29=
+9FF2; text-decoration:none;"><strong>Finshots</strong></a>.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Want more? Follow us on <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Ffinshots/1/010001925ac237=
+bf-431b0845-992a-447e-914d-86c9cb8538db-000000/7lgmgxOm2LWkSoALx3C9oovjRw4=
+=3D394" style=3D"text-decoration: underline; color: #299FF2;">Twitter</a></=
+strong></p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Not interested in these updates? You can <a style=3D"color:#299=
+FF2;" href=3D"" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">All content provided in this email is for informational and edu=
+cational purposes only and is not meant to represent trade or investment re=
+commendations.</p>
+                    </div>
+                </div>
+            </footer>
+
+            </div>
+       =20
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+925ac237bf-431b0845-992a-447e-914d-86c9cb8538db-000000/PHO1i0OymiDpnURJUh4G=
+A6yvhA4=3D394" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2686174215004224621==--

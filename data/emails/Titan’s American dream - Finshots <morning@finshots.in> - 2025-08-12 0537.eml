@@ -1,0 +1,555 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:c201:b0:240:9cd4:c078 with SMTP id bt1csp133324pzb;
+        Mon, 11 Aug 2025 20:37:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHl6G9ZephfotERm6ZCRQD4a5030RclILhAOE6HF04mranNG4kmXnXJ81gUsRzMr6Vpmo6u
+X-Received: by 2002:ac8:7c52:0:b0:4b0:74ac:db48 with SMTP id d75a77b69052e-4b0ecba9d41mr26027651cf.5.1754969837224;
+        Mon, 11 Aug 2025 20:37:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1754969837; cv=none;
+        d=google.com; s=arc-20240605;
+        b=NHW+fHMcftzb7Md+LVOcDQmod4z2jwYU/JxYtgdz3uCeEeszi5Bf5FPILDmhzFBB7H
+         hh1ylQYqWJ5pNC4fU/0p07MWt+Ci5gglBnEZ7rTm54fg7VY+mGk6y5+n8Kr7g2Bk6UNO
+         j+Fi87zNNte5rKyiIoUJ2GRIkYRCx8tDjwnKCUAe7rjV+nH/5RSBr2WWjEdKsQ4bVxw+
+         iPFq8YJHmRTaDgisW/4+Y6T2bmY+vl4ZZy2l6WcQVs10pv/wusxP7NrEfd4urHBr35lu
+         9WziKoxr2DfWypq65Ro/6jWa1eSudFv1CHfLLTxbROCZePeNb+asloNPtyHM2o7Wkuq8
+         FQ+Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=6QgH5Qwjab7XiAVMFT/iTNrZc4SyKR+4gP9LaP9SffA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=c6wwfroDmcWbsH/c9f5pO69OL2SdBFkz67H3PLk4nQdXPPu7cAMYWC+hvtYLDHj5jp
+         ys6qCQc/oQesNpaNOVvmy1Ffk2cWpbRL+hURkaeoEDQCsaFKV5TZmJCPrRtMP8EA1EnR
+         CVJEqJUHYbNNdQzqzqGlCqkj7urLPlK1HqazPP/XzWv/8E1ECcigvSQIfiWWN99AXPvt
+         s1/FMg0T+4UlgXF4DdqyGplydnJnB0ZhokZ/5u+Bi3nl5TDE6cHgOR6zoWCy4HeHvQOp
+         7kg4IrLXAGsUlng0NX0zEihc4pQiks6Ymvy29hc8bzPLawqOSl0jx1IhIr3fZsqQuhCu
+         HXYg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=xTSP6HXH;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=ebwyrU0b;
+       spf=pass (google.com: domain of 010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@mailer.finshots.in designates 54.240.8.28 as permitted sender) smtp.mailfrom=010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@mailer.finshots.in
+Return-Path: <010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@mailer.finshots.in>
+Received: from a8-28.smtp-out.amazonses.com (a8-28.smtp-out.amazonses.com. [54.240.8.28])
+        by mx.google.com with ESMTPS id d75a77b69052e-4af2230f787si112393251cf.891.2025.08.11.20.37.16
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 11 Aug 2025 20:37:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@mailer.finshots.in designates 54.240.8.28 as permitted sender) client-ip=54.240.8.28;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=xTSP6HXH;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=ebwyrU0b;
+       spf=pass (google.com: domain of 010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@mailer.finshots.in designates 54.240.8.28 as permitted sender) smtp.mailfrom=010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1754969836;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=NlRSXagEqJUOMltDpNOLCWqfj4NATrOINvoQ0qPJ4nA=;
+	b=xTSP6HXHQ4MF8JvdUA/c2aKRfHhiVwz7eq8VZ5WDRoa3SUilQVQUe/iEn4pStn3d
+	Re7nW7Uk9IaKRJiH2yBE5sy+G+RRMdYuLUSQC3FnLCHmlFEnvgIbNLXRWR7to4JVq23
+	HRk1vHIvqbc4fuFE9G+Qt7yAUY08PlyTL1TAKY0E=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1754969836;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=NlRSXagEqJUOMltDpNOLCWqfj4NATrOINvoQ0qPJ4nA=;
+	b=ebwyrU0b+joszL3oaoOn/XgjCfBXXvolLOvG1vQV8DbgangswxEzbAOD/5gRHUEu
+	K+jluN/e+9Jz6SmrByw2Ss++aGd3ialDHFpXX8kxQFbzS95eQpSycM3MCqjx9vgNjub
+	Ykm4GPQ2IvfoSe9k6ZJSigBwBB3vlxo+EsVY6dtA=
+Content-Type: multipart/alternative;
+ boundary="===============5748936992541192199=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Titan=E2=80=99s_American_dream?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 12 Aug 2025 03:37:16 +0000
+Message-ID: <010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.08.12-54.240.8.28
+
+--===============5748936992541192199==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Titan is eyeing the US to grow its jewellery business, even though Americans aren’t exactly known for splurging on gold.
+
+But before we begin, here’s an exciting announcement
+
+Got a crazy startup idea? Pitch it to us and win ₹10,00,000 + get FUNDED by Zerodha Rainmatter! Find out more by clicking here.
+
+
+The Story
+
+We’ve skipped covering the whole “US tariffs and India” saga recently, mostly because we’ve done our fair share of stories on it before. But we had to write this story mainly because India’s largest listed gold jewellery maker, Titan, seems a little jittery about the latest round of US tariffs.
+
+And if you’ve been skimming the headlines lately, you probably know this. Titan is eyeing the Middle East, particularly the Gulf Cooperation Council (GCC) countries like the UAE, Saudi Arabia, Qatar, Oman, Kuwait and Bahrain, as a possible manufacturing base to serve the US market.
+
+If you’re wondering why, well, it’s pretty straightforward. Recently, US President Donald Trump slapped a 50% tariff on goods coming from India. That’s a shock for exporters and Titan isn’t spared the worry either, especially since it has big dreams for America. For context, its flagship jewellery brand Tanishq already has a few stores there and plans to open more, while CaratLane, its diamond-focused brand, made its US debut just last year. So suddenly, exporting jewellery directly from India to the US looks like a pretty expensive affair.
+
+On the flip side though, goods flowing from the UAE to the US currently attract just a 10% tariff. Which means if Titan sets up shop in the Gulf to make jewellery for the US, it can save big on costs and make its exports far more competitive.
+
+But this also begs the question, “Americans aren’t exactly known for splurging on gold jewellery, and Titan is still a relatively unknown name there. So… why chase the US market at all?”
+
+For starters, and you’ve probably guessed this already, Titan isn’t planning to win over all of America at once. Its first move is to focus on regions with large Indian expat communities. Think New Jersey, Texas, Chicago and the West Coast.
+
+For these communities, Titan and Tanishq aren’t just jewellery brands. Gold and diamond jewellery play a starring role in weddings, festivals and family milestones, so the emotional connection runs deep. And that loyalty is showing up in Titan’s numbers.
+
+Right now, Titan has 24 international jewellery stores. And in Q1FY26 (three months ending June 2025), revenue from its international jewellery business jumped by an impressive 48% year-on-year to ₹554 crores. And while there isn’t a breakdown of exactly how much of that came from the US, Titan’s latest Investor Presentation said that the surge was driven by strong double-digit growth in both the UAE and North America. What’s impressive is that this momentum also helped the international jewellery business turn a positive operating profit for the very first time.
+
+But that’s not the only reason Titan has its eyes on the US.
+
+It also wants to build itself into a global brand. And what better way to do that than to enter one of the toughest, most competitive markets in the world and make a name there? If you can crack the US, the rest of the world tends to notice.
+
+But it’s not as if it’s betting on a sudden boom in American jewellery demand. The thing is that it has a bigger game plan — to evolve into a lifestyle company that sells premium products like watches and handbags. But it also knows that US consumers won’t buy an Indian-made bag or watch, even if it’s premium, when they already have brands like Coach, Michael Kors and Rolex.
+
+That’s where jewellery comes in. Titan knows that NRI customers, especially Indians in the US may not rush to buy its premium bags or watches right away. But weddings, festivals and family milestones will ensure that they come for its jewellery instead of buying from a US jewellery brand which may not resonate with traditional Indian designs. And once the Tanishq name becomes familiar and trusted, it’s easier to nudge customers toward its other premium offerings.
+
+If you think about it, the NRI audience also makes for a strong starting point. They’re less price-sensitive when it comes to gold jewellery, even if prices soar during the festive season. For them, it’s an emotional buy, which means they might also be open to spending on something premium.
+
+And this isn’t just about sales in the US. It’s also about diversifying away from India and gaining a stronger global footprint. The timing works out neatly too. Just last month, Titan bought a 67% stake in Damas Jewellery, the Middle East’s leading jewellery retailer. That gives Titan not only a supply chain hub for the US but also another strong sales channel.
+
+Put all of this together and you’ll see why it’s adding more stores in the US, even though it’s still in the early growth phase and international revenue makes up only about 4% of its overall pie. By FY28, the goal is to double annual revenue from the international business to around ₹4,000 crores.
+
+But even with all these big ambitions, there are a few risks you can’t brush aside.
+
+One of them is lab grown diamonds (LGDs). See, back in 2022, Titan picked up a 17.5% stake in Great Heights Inc., an LGD maker based in Connecticut. Sounds like it was hedging its bets, right?
+
+But here’s the twist. Amrit Pal Singh, Titan’s business head for North America, recently said that the company had no plans to include LGDs in its North American range.
+
+That’s not just a bold call but also a contradicting one, especially when you look at the trends. LGDs have been gaining popularity lately. In fact, they now make up more than 20% of global diamond jewellery sales, compared to less than 1% in 2016. And the US market is following a similar pattern. Last year, over half of all engagement rings sold in the US had a lab-created diamond. That’s a jump of 40% compared to 2019.
+
+So, by sticking to natural diamonds, Tanishq could miss out on a chunk of the market. But then again, Titan’s long term game is to position itself as a premium lifestyle brand. And in the luxury playbook, natural diamonds still carry that aura of exclusivity. LGDs, with their lower costs, have pulled down prices. But that also means natural diamonds stand out even more. So maybe, Titan’s thinking isn’t entirely misplaced.
+
+The bigger worry, though, has nothing to do with jewellery. It’s about people. Specifically, the flow of young Indians moving to the US. Stricter H1-B visa rules under the Trump administration’s policies could make it harder for them to work in the US after finishing their studies. The idea is to prioritise American workers over hiring from abroad.
+
+And that matters for Titan because its US play largely revolves around Indian Americans. Sure, the existing market — made up of families who moved years ago and are now citizens or residents, is still there. But future growth depends on more Indians making the move, and that’s where the uncertainty creeps in.
+
+So yeah, Titan might have to make its mark in the US much faster, building brand recognition before the pipeline of new customers slows. At the same time, it might need to lean more on the Gulf, where Indian migration is still steady and even locals have a deep love for gold and jewellery. Because if the US growth story starts to lose steam, the path to becoming a truly global brand could be tougher than Titan expects.
+
+Until then…
+
+P.S.: You’re probably wondering why Titan bought a stake in Great Heights if it doesn’t plan to sell LGDs in North America. We had the same question. And while there’s no official answer, it could be that this investment gives Titan insider access to market developments and consumer trends in LGDs, so it can plan its next steps wisely. Smart cookie!
+
+Don’t forget to share this with your friends, family or even strangers on WhatsApp, LinkedIn and X.
+
+
+🚨 ATTENTION: FINSHOTS FAMILY
+
+This Independence Day weekend, gift yourself freedom from financial stress. In just two days and two masterclasses, discover how the right insurance can protect your family’s future without overspending. Zero confusion, only clarity.
+
+Registering will give you access to both Masterclasses:
+
+1️⃣ Life Insurance Masterclass
+📅 Date: Saturday, 16th August ⏰ Time: 11:00 AM - 12:30 PM
+
+You'll learn:
+✔️ How to secure your family's financial future without overspending
+✔️ Why mixing insurance and investments can be costly
+✔️ Term, ULIP, or Endowment — which plan suits you best?
+✔️ How starting life insurance early helps you save significantly
+
+2️⃣ Health Insurance Masterclass
+📅 Date: Sunday, 17th August ⏰ Time: 11:00 AM - 12:30 PM
+
+You'll discover:
+✔️ How to choose health insurance that fully protects your family
+✔️ Essential tips for managing medical expenses efficiently
+✔️ Mistakes to avoid when selecting health insurance
+✔️ Strategies to get the most value from your health insurance plan﻿﻿
+
+Live Q&A — Get Your Questions Answered by an Expert in both webinars.
+
+LIMITED SLOTS AVAILABLE! Click here to reserve your spot now — only 300 seats for the series!
+--===============5748936992541192199==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+89c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/uV_8QqW8YToAX3a1MSwXL=
+KVnqw4=3D438"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Titan=E2=80=99s American dream</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/08/Titan-Shift=
+-FinshotsV2.jpg" alt=3D"Titan=E2=80=99s American dream | Finshots Daily New=
+sletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why Titan is eyeing the US to grow its jewell=
+ery business, even though Americans aren=E2=80=99t exactly known for splurg=
+ing on gold.</em></p><p>But before we begin, here=E2=80=99s an exciting ann=
+ouncement</p><p>Got a crazy startup idea? Pitch it to us and win =E2=82=B91=
+0,00,000 + get FUNDED by Zerodha Rainmatter!=C2=A0<a href=3D"http://rn619dm=
+j.r.us-east-1.awstrack.me/L0/http:%2F%2Fbit.ly%2F3IL96Qa%3Fref=3Dfinshots.i=
+n/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/mHWA5MJ0-h=
+nx9G0aH6glxEZxS-g=3D438" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">Find out more by clicking here</=
+a>.</p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; =
+height:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-we=
+ight:700; margin:0.5em 0 0.2em">The Story</h3><p>We=E2=80=99ve skipped cove=
+ring the whole =E2=80=9CUS tariffs and India=E2=80=9D saga recently, mostly=
+ because we=E2=80=99ve done <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Ftata-motors-biggest-deal-pricey=
+-coconut-oil-meme-stock-mania-nsdl-ipo-indian-it-industry%2F/1/010001989c5a=
+8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/lZL6FJzWrTwHjNAKgPR0ld4FFh=
+Q=3D438" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>our fair share of stories</u></a> on it befor=
+e. But we had to write this story mainly because India=E2=80=99s largest li=
+sted gold jewellery maker, Titan, seems a little jittery about the latest r=
+ound of US tariffs.</p><p>And if you=E2=80=99ve been skimming the headlines=
+ lately, you probably know this. Titan is eyeing the Middle East, particula=
+rly the Gulf Cooperation Council (GCC) countries like the UAE, Saudi Arabia=
+, Qatar, Oman, Kuwait and Bahrain, as a possible <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fworld%2Findia%2F=
+indian-jeweller-titan-eyes-shifting-some-manufacturing-gulf-us-trade-tensio=
+ns-2025-08-05%2F/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-00=
+0000/De4U-z3dRf23EXinsMlfXJINVMk=3D438" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>manufacturing =
+base</u></a> to serve the US market.</p><p>If you=E2=80=99re wondering why,=
+ well, it=E2=80=99s pretty straightforward. Recently, US President Donald T=
+rump slapped a 50% tariff on goods coming from India. That=E2=80=99s a shoc=
+k for exporters and Titan isn=E2=80=99t spared the worry either, especially=
+ since it has big dreams for America. For context, its flagship jewellery b=
+rand Tanishq already has a few stores there and plans to open more, while C=
+aratLane, its diamond-focused brand, made its US debut just last year. So s=
+uddenly, exporting jewellery directly from India to the US looks like a pre=
+tty expensive affair.</p><p>On the flip side though, goods flowing from the=
+ UAE to the US currently attract just a 10% tariff. Which means if Titan se=
+ts up shop in the Gulf to make jewellery for the US, it can save big on cos=
+ts and make its exports far more competitive.</p><p>But this also begs the =
+question, =E2=80=9CAmericans aren=E2=80=99t exactly known for splurging on =
+gold jewellery, and Titan is still a relatively unknown name there. So=E2=
+=80=A6 why chase the US market at all?=E2=80=9D</p><p>For starters, and you=
+=E2=80=99ve probably guessed this already, Titan isn=E2=80=99t planning to =
+win over all of America at once. Its first move is to focus on regions with=
+ large Indian expat communities. Think New Jersey, Texas, Chicago and the W=
+est Coast.</p><p>For these communities, Titan and Tanishq aren=E2=80=99t ju=
+st jewellery brands. Gold and diamond jewellery play a starring role in wed=
+dings, festivals and family milestones, so the emotional connection runs de=
+ep. And that loyalty is showing up in Titan=E2=80=99s numbers.</p><p>Right =
+now, Titan has <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fstockdiscovery.s3.amazonaws.com%2Finsight%2Findia%2F81%2FInvestor%25=
+20Presentation%2FIP-Aug25.pdf/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-58=
+98bfcd1247-000000/Xgiqd2yi6dPccY22w7hHcvipI3U=3D438" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>2=
+4 international jewellery stores</u></a>. And in Q1FY26 (three months endin=
+g June 2025), revenue from its international jewellery business jumped by a=
+n impressive 48% year-on-year to =E2=82=B9554 crores. And while there isn=
+=E2=80=99t a breakdown of exactly how much of that came from the US, Titan=
+=E2=80=99s latest Investor Presentation said that the surge was driven by s=
+trong double-digit growth in both the UAE and North America. What=E2=80=99s=
+ impressive is that this momentum also helped the international jewellery b=
+usiness turn a positive operating profit for the very first time.</p><p>But=
+ that=E2=80=99s not the only reason Titan has its eyes on the US.</p><p>It =
+also wants to build itself into a global brand. And what better way to do t=
+hat than to enter one of the toughest, most competitive markets in the worl=
+d and make a name there? If you can crack the US, the rest of the world ten=
+ds to notice.</p><p>But it=E2=80=99s not as if it=E2=80=99s betting on a su=
+dden boom in American jewellery demand. The thing is that it has a bigger g=
+ame plan =E2=80=94 to evolve into a <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.fortuneindia.com%2Flong-reads%2Fvenkat-time=
+s-it-right-for-titans-global-foray%2F118696/1/010001989c5a8cb8-cda8c452-34b=
+e-4d47-9444-5898bfcd1247-000000/VpW_VyUv_mNsd_qsxlitufFymRA=3D438" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>lifestyle company</u></a> that sells premium products like wat=
+ches and handbags. But it also knows that US consumers won=E2=80=99t buy an=
+ Indian-made bag or watch, even if it=E2=80=99s premium, when they already =
+have brands like Coach, Michael Kors and Rolex.</p><p>That=E2=80=99s where =
+jewellery comes in. Titan knows that NRI customers, especially Indians in t=
+he US may not rush to buy its premium bags or watches right away. But weddi=
+ngs, festivals and family milestones will ensure that they come for its jew=
+ellery instead of buying from a US jewellery brand which may not resonate w=
+ith traditional Indian designs. And once the Tanishq name becomes familiar =
+and trusted, it=E2=80=99s easier to nudge customers toward its other premiu=
+m offerings.</p><p>If you think about it, the NRI audience also makes for a=
+ strong starting point. They=E2=80=99re <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2Fvideo%2F2025%2F08%2F11%2Find=
+ian-jeweler-titans-gold-strategy-to-boost-global-reach.html/1/010001989c5a8=
+cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/9lNsk1s8e3jnihxJaGKM0G0KVuM=
+=3D438" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>less price-sensitive</u></a> when it comes to =
+gold jewellery, even if prices soar during the festive season. For them, it=
+=E2=80=99s an emotional buy, which means they might also be open to spendin=
+g on something premium.</p><p>And this isn=E2=80=99t just about sales in th=
+e US. It=E2=80=99s also about diversifying away from India and gaining a st=
+ronger global footprint. The timing works out neatly too. Just last month, =
+Titan bought a 67% stake in <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusiness%2Findia-business=
+%2Ftitan-to-buy-67-in-dubais-damas-jeweller-for-1-6k-cr%2Farticleshow%2F122=
+824823.cms/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/Q=
+-CTk0E51-x3nllZK_20yxEYRAI=3D438" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>Damas Jewellery</u><=
+/a>, the Middle East=E2=80=99s leading jewellery retailer. That gives Titan=
+ not only a supply chain hub for the US but also another strong sales chann=
+el.</p><p>Put all of this together and you=E2=80=99ll see why it=E2=80=99s =
+adding more stores in the US, even though it=E2=80=99s still in the early g=
+rowth phase and international revenue makes up only about 4% of its overall=
+ pie. By FY28, the goal is to double annual revenue from the international =
+business to around =E2=82=B94,000 crores.</p><p>But even with all these big=
+ ambitions, there are a few risks you can=E2=80=99t brush aside.</p><p>One =
+of them is lab grown diamonds (LGDs). See, back in 2022, Titan picked up a =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.icic=
+idirect.com%2Fresearch%2Fequity%2Ftrending-news%2Ftitan-forays-into-lab-gro=
+wn-diamond-segment-through-stake-acquisition-in-us-based-company/1/01000198=
+9c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/oAKPuCvBKUM0-nSZKu1ilr=
+VmpwQ=3D438" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><u>17.5% stake</u></a> in Great Heights Inc.=
+, an LGD maker based in Connecticut. Sounds like it was hedging its bets, r=
+ight?</p><p>But here=E2=80=99s the twist. <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Frapaport.com%2Fnews%2Ftitans-tanishq-bull=
+ish-on-us-expansion-but-lab-grown-diamonds-still-off-the-table%2F/1/0100019=
+89c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/GP-dGpuPWVOogHDbcxY9Z=
+OFqFwQ=3D438" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>Amrit Pal Singh</u></a>, Titan=E2=80=99s=
+ business head for North America, recently said that the company had no pla=
+ns to include LGDs in its North American range.</p><p>That=E2=80=99s not ju=
+st a bold call but also a contradicting one, especially when you look at th=
+e trends. LGDs have been gaining popularity lately. In fact, they now make =
+up more than <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.wsj.com%2Fbusiness%2Fretail%2Fde-beers-diamonds-price-lab-grown-46=
+8b33ab/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/Wt_pu=
+L0oDAFGLdeMWZywFOxcNls=3D438" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>20%</u></a> of global di=
+amond jewellery sales, compared to less than 1% in 2016. And the US market =
+is following a similar pattern. Last year, over half of all engagement ring=
+s sold in the US had a lab-created diamond. That=E2=80=99s a jump of 40% co=
+mpared to 2019.</p><p>So, by sticking to natural diamonds, Tanishq could mi=
+ss out on a chunk of the market. But then again, Titan=E2=80=99s long term =
+game is to position itself as a premium lifestyle brand. And in the luxury =
+playbook, natural diamonds still carry that aura of exclusivity. LGDs, with=
+ their lower costs, have pulled down prices. But that also means natural di=
+amonds stand out even more. So maybe, Titan=E2=80=99s thinking isn=E2=80=99=
+t entirely misplaced.</p><p>The bigger worry, though, has nothing to do wit=
+h jewellery. It=E2=80=99s about people. Specifically, the flow of young Ind=
+ians moving to the US. Stricter <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fare-h-1b-visa-holders-snatc=
+hing-american-jobs-donald-trump-elon-musk%2F/1/010001989c5a8cb8-cda8c452-34=
+be-4d47-9444-5898bfcd1247-000000/qHQUx0BA6-tFoRMNWJ9598dWCWA=3D438" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>H1-B visa</u></a> rules under the Trump administration=E2=
+=80=99s policies could make it harder for them to <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnr=
+i%2Fmigrate%2Ftrump-has-come-for-indias-trade-are-visas-next%2Farticleshow%=
+2F123157042.cms%3Ffrom=3Dmdr/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-589=
+8bfcd1247-000000/iSn1S3J8GMRAE2RN82H76S8eaYA=3D438" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>wo=
+rk in the US</u></a> after finishing their studies. The idea is to prioriti=
+se American workers over hiring from abroad.</p><p>And that matters for Tit=
+an because its US play largely revolves around Indian Americans. Sure, the =
+existing market =E2=80=94 made up of families who moved years ago and are n=
+ow citizens or residents, is still there. But future growth depends on more=
+ Indians making the move, and that=E2=80=99s where the uncertainty creeps i=
+n.</p><p>So yeah, Titan might have to make its mark in the US much faster, =
+building brand recognition before the pipeline of new customers slows. At t=
+he same time, it might need to lean more on the Gulf, where Indian migratio=
+n is still steady and even locals have a deep love for gold and jewellery. =
+Because if the US growth story starts to lose steam, the path to becoming a=
+ truly global brand could be tougher than Titan expects.</p><p>Until then=
+=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">P.S.: You=
+=E2=80=99re probably wondering why Titan bought a stake in Great Heights if=
+ it doesn=E2=80=99t plan to sell LGDs in North America. We had the same que=
+stion. And while there=E2=80=99s no official answer, it could be that this =
+investment gives Titan insider access to market developments and consumer t=
+rends in LGDs, so it can plan its next steps wisely. Smart cookie!</em></p>=
+<p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget t=
+o share this with your friends, family or even strangers on </em><a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2=
+Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520Titan%2520wants%2520to%2=
+520expand%2520to%2520the%2520US.%2520https%253A%252F%252Fditto.sh%252Fkdxy3=
+g/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/x12QOvLc0x=
+8kn6cqg69Y5lbNZM8=3D438" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2Fznk2lj/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-0=
+00000/gm4qIhfClkE1HkOgKqcuGPG4ZRE=3D438" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%=
+2Fditto.sh%2Fh7pcmq%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520w=
+hy%2520Titan%2520wants%2520to%2520expand%2520to%2520the%2520US./1/010001989=
+c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/O6efL2_Xrkry6bYCmbu3-Ub=
+N6ho=3D438" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5=
+%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>=
+<hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:=
+1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" =
+width=3D"100%"><h3 id=3D"%F0%9F%9A%A8-attention-finshots-family" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8 ATTENTIO=
+N: FINSHOTS FAMILY</h3><figure class=3D"kg-card kg-image-card"><a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftinyurl.com%2F297anr=
+a5/1/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/kaB_shzWJ=
+GvNTkiAy0QHZbKSgyI=3D438"><img src=3D"https://cdn.finshots.app/images/2025/=
+08/Ditto-Banner---Masterclass-Finshots-3.png" class=3D"kg-image" alt=3D"" l=
+oading=3D"lazy" width=3D"1200" height=3D"auto" style=3D"display:block; heig=
+ht:auto; margin:1.5em auto; max-width:700px"></a></figure><p>This Independe=
+nce Day weekend, gift yourself freedom from financial stress. In just two d=
+ays and two masterclasses, discover how the right insurance can protect you=
+r family=E2=80=99s future without overspending. Zero confusion, only clarit=
+y.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Registering =
+will give you access to both Masterclasses:</strong></p><p>1=EF=B8=8F=E2=83=
+=A3 <strong style=3D"color:color(var(--darkgrey) l(-5%))">Life Insurance Ma=
+sterclass</strong> <br>=F0=9F=93=85 Date: Saturday, 16th August =E2=8F=B0 T=
+ime: 11:00 AM - 12:30 PM</p><p><strong style=3D"color:color(var(--darkgrey)=
+ l(-5%))">You'll learn:</strong><br>=E2=9C=94=EF=B8=8F How to secure your f=
+amily's financial future without overspending<br>=E2=9C=94=EF=B8=8F Why mix=
+ing insurance and investments can be costly<br>=E2=9C=94=EF=B8=8F Term, ULI=
+P, or Endowment =E2=80=94 which plan suits you best?<br>=E2=9C=94=EF=B8=8F =
+How starting life insurance early helps you save significantly</p><p>2=EF=
+=B8=8F=E2=83=A3 <strong style=3D"color:color(var(--darkgrey) l(-5%))">Healt=
+h Insurance Masterclass</strong> <br>=F0=9F=93=85 Date: Sunday, 17th August=
+ =E2=8F=B0 Time: 11:00 AM - 12:30 PM</p><p><strong style=3D"color:color(var=
+(--darkgrey) l(-5%))">You'll discover:</strong><br>=E2=9C=94=EF=B8=8F How t=
+o choose health insurance that fully protects your family<br>=E2=9C=94=EF=
+=B8=8F Essential tips for managing medical expenses efficiently<br>=E2=9C=
+=94=EF=B8=8F Mistakes to avoid when selecting health insurance<br>=E2=9C=94=
+=EF=B8=8F Strategies to get the most value from your health insurance plan=
+=EF=BB=BF=EF=BB=BF</p><p>Live Q&amp;A =E2=80=94 Get Your Questions Answered=
+ by an Expert in both webinars.</p><p>LIMITED SLOTS AVAILABLE! <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftinyurl.com%2F297anr=
+a5/2/010001989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/dPszrZia-=
+S5VBDSxPrRLcKGIP4s=3D438" rel=3D"noreferrer" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">Click here t=
+o reserve your spot now</a> =E2=80=94 only 300 seats for the series!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001989c5a8cb8-cda8c452-34be-4d47-94=
+44-5898bfcd1247-000000/0J7VNZRYszl4QObj8exeJ39pK7c=3D438" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001989c5a8cb8-cda8c452-34be-4d4=
+7-9444-5898bfcd1247-000000/rQJj-Mt0K3Bx05uWiCETO8uMZDM=3D438" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001989c=
+5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/lMAiEEwU_CNSxAvZ3eeqF4AZ=
+3D0=3D438" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fa4fd719f-4ec4-445a-a37a-0128fac8fc8d%2F/1/010001=
+989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/sD_rhucDrSPuT7hhc-WF=
+f_k_ugQ=3D438" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+989c5a8cb8-cda8c452-34be-4d47-9444-5898bfcd1247-000000/3v-Ct03gfc50mwSTBtkR=
+FpVmQ04=3D438" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5748936992541192199==--

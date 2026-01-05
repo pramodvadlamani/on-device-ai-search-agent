@@ -1,0 +1,503 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:6e09:0:b0:35f:cf9:1617 with SMTP id h9csp4036044wrz;
+        Sun, 7 Jul 2024 20:41:03 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGQIUiQbRnaYSQm43opkuX6O92KP5BxeXXTFz7bmrbSSVHAQllffKcpmLLz36+A+Tji9sqA
+X-Received: by 2002:a05:620a:2996:b0:79f:ca7:45e with SMTP id af79cd13be357-79f0ca7089bmr209840185a.16.1720410062653;
+        Sun, 07 Jul 2024 20:41:02 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1720410062; cv=none;
+        d=google.com; s=arc-20160816;
+        b=s9vDRC9kkPuqBJA1SmeXII5dPOD28h9MOFGs9Zqk0NBxNVWv6+E903wRT5bx7BzvNi
+         6ufyq8otKVVINyQqmpFUnRyCChlJ+UddJINJ9NewFf/IdRJzddXSgsA9NWcRBO9qpWy7
+         Ny5sr2RmsB2PIAjiA6tXWuDavvoLQD75BipqgCe/pQX6tCSPZQZYwsocDOymuChdnyGo
+         8DnQRq5C63dQqXVUV1IsasgevdsulWBBGFSqSp3P2oZUL71+EInfmS7STftdS40p7IV5
+         Y8VWwWAvhDWRuNYVjiGd6pe0mG2Ilmd3ARychX7llABXbCn8OrPQkIRWTKA6rD7aR3K7
+         9kYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=3bOnekkmiylgYP3JPtzJ7XF98tmaCPBj4eubhcD10HQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=qMvclM0DfAF9ci2dFKw1+YNCciBr1gYXDrXNSY+y8BTKIpSz/S/hAoXirc2JE+1CRb
+         Dcf8c3/EeGqEVfGjxZ/QhhayF9XF0qaSLaiWN+Mh+qq21sPZI3NHQzvj9iQv0hHFo4f4
+         5QA0YHtcD6j7WsfD8T+99Z5GohtQp84qWuQrJ8r0XulFSyxV384/eDlxT0DmT/X14fUG
+         sYscymxxyrN/hGzq3fAt6UGPdzpwgsATsVl6oNpswPNmpJwEzeMlRi0CXNRXe1IZiu4f
+         ZdaqzXxMkChRGYlFKCR7DC7vgVKgfM8i+fXnDwjidkyUoVeqrEdRW8ZOcCdwEkntOQE1
+         A/hQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hhRrNMdG;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ZTEYQiii;
+       spf=pass (google.com: domain of 01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@mailer.finshots.in
+Return-Path: <01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-447e9dc78e7si23774581cf.262.2024.07.07.20.41.02
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 07 Jul 2024 20:41:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hhRrNMdG;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ZTEYQiii;
+       spf=pass (google.com: domain of 01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1720410062;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=W2LG8O7GzUYfquNoACu3nPntwlLFoTo+qjP9OXbl3ZI=;
+	b=hhRrNMdGjX8fNl+d0KQbnIUGOQVSIDSANdDijPi3EQPtvXgMGmo4cG3CWAoyuFAA
+	57Ip6/uNbOrYkKR5SCWAubhiCxWo8pc2WpfcGTtHhFzwUQzIN5VEIfmYbSbpuKtbl/S
+	BJrAFG5NSXWJQotVSXJm2LbmJHFPm/q1lwANwgn8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1720410062;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=W2LG8O7GzUYfquNoACu3nPntwlLFoTo+qjP9OXbl3ZI=;
+	b=ZTEYQiiirOM/Lm8kiXFD4q0c7LD2JD+RSrWedyM7X2FNF1cFX7kECAAvOkpWyG6W
+	RAQ9fv0ufjfY+vfPqgbaroS+zJbYdjpsP0AjFCAuwfFaGUnQPsoOrpimQXEhwgEvjUV
+	v8hbz/V1tADn6wkinDTySoWdBVL0K5jxujPKGHmo=
+Content-Type: multipart/alternative;
+ boundary="===============3261769628756106489=="
+MIME-Version: 1.0
+Subject: A postmortem of Koo
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 8 Jul 2024 03:41:01 +0000
+Message-ID: <01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.08-23.251.230.209
+
+--===============3261769628756106489==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots, we see why Koo finally decided to shut down.
+
+Also, we will be referring to X as Twitter because it's a lot cleaner that way.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Koo, an Indian social media app that was once positioned to rival Elon Musk’s
+Twitter, is shutting down following failed acquisition talks.
+
+You probably remember this.
+
+Back when there were rising tensions between Twitter and the Indian government
+over content and censorship, one company stood out promising to abide by local
+rules. That was Koo. They said there were building a Twitter for India, but one
+that’s best suited to adapt to the diverse needs of what is an extremely diverse
+country.
+
+And yet, despite raising boatloads of money and really giving it a fair shot,
+the company seems to have finally shut down.
+
+So what went wrong for Koo?
+
+One popular explanation is that Koo raised too much money too quickly without
+fully validating the idea — an all too common theme among Indian startups.
+However, in reality, Koo probably needed the money to even stand a chance at
+competing against Twitter.
+
+They raised $70 million in total.
+
+But they started small with an undisclosed seed round and a $4 million Series A
+round in Feb 2021. This money helped them build a team and support the growing
+user base (which in early 2021 reached a high of 4.5 million). Now you may not
+know this, but on an app like Koo, millions of users translate to millions of
+tiny updates that require rapid analysis and delivery. These computations cost
+money and the infrastructure (tech) costs alone added up to a neat ~$3 million
+that year (FY22).
+
+So the fundraise made sense.
+
+It’s another matter that they also raised $30 million in May of that same year
+and a bulk of it (~$16 million) was spent on advertising and promotion revenues.
+That’s ~60% of their total expense. One can only surmise then that the company
+was spending large sums of money to drive app installs.
+
+Kind of makes sense, but then again, you’d expect a social media platform to
+leverage network effects to drive app installs i.e. a friend of a friend who’s
+on Koo asking you to install the app because they’re on it. This is how Twitter
+became a thing about a decade ago. And Twitter wasn’t spending 60% of their
+expenses on advertising and promotion. In fact, back in 2010, Twitter was
+spending a meagre ~6% of its expenses on marketing and promotion. So clearly,
+Koo wasn’t all-organic. The founders were pumping money to drive user adoption
+and achieve scale.
+
+Once again, this isn’t to say that this was a bad strategy. It could have been a
+masterstroke if people were hooked on Koo. But that didn’t happen.
+
+If you’re asking why? Well, it’s probably because it’s incredibly hard to build
+a social media app that’s sticky. People have only so much time. If they’re
+spending it on Twitter, they’re not spending it on Koo. And Koo’s offering just
+wasn’t compelling enough.
+
+Koo’s big promise was regional language support. But Indians who wanted to share
+updates in the local language were already using apps like ShareChat. Granted,
+they’re not the same thing. But they aren’t that different either. So in many
+ways, it wasn’t easy to get them interested in Koo.
+
+There was also one other problem with the desi platform. In an interview,
+Aprameya Radhakrishna, Co-Founder and CEO of Koo said he didn’t like Twitter
+because of the incessant trolling. He likened it to a platform of hate. And he
+said he wanted to do something different with Koo — build a more forgiving
+community. How he intended to do this while building a clone — we don’t know.
+
+But part of the appeal of Twitter is that it is a no-holds-barred digital
+jungle. Every word you tweet is scrutinised, fact-checked and dissected by
+people who seemingly revel in the act of critique. It can be an incredibly
+hostile space.
+
+However, it’s also quite addictive, even for people who don’t do that much
+tweeting. For instance, 25% of the users generate nearly 97% of all tweets. The
+rest simply watch from the sidelines — like a nosy neighbour peering over the
+windowsill to watch a couple argue over laundry duty. You simply can’t resist
+the temptation.
+
+As one user on Koo noted — “In my brief stint on Koo, I did not witness drama.
+There were no needless arguments, no pointless trolling and no muck-slinging. It
+was all a bit too plain and for a power user like myself, it was just not
+compelling enough.” So maybe Twitter users never saw it as an alternative to
+Twitter. It was something else. Something in between, like a transition. Not
+quite Twitter, but not quite ShareChat either.
+
+So in the end, daily active users dipped. Costs remained elevated and there was
+no revenue to speak of.
+
+Koo did try its hand at advertising
+[https://www.afaqs.com/news/digital/koo-makes-ads-more-engaging-launches-new-branding-avenue-for-brands]
+, but with the active user numbers trending downward, this was always going to
+be a hard sell. And eventually, when the funding dried up, Koo had to throw in
+the towel. There was no knight in shining armour to rescue the beleaguered
+startup.
+
+In the end, despite being heralded as a real desi competitor to Twitter, Koo
+couldn’t capture the imagination of the Indian public. Maybe, if the company had
+access to patient capital and constant funding, they could have figured
+something out. But in the absence of both, perhaps this was a foregone
+conclusion from Day 1.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20Koo%20failed%20to%20work%20in%20India%20https://finshots.in/archive/a-postmortem-of-koo/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/a-postmortem-of-koo/] 
+and X (Twitter)
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/a-postmortem-of-koo/&via=finshots&text=An%20explainer%20on%20why%20Koo%20failed%20to%20work%20in%20India]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============3261769628756106489==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000/kZug7Qvjcn0ui7kE5d5wR=
+_zYu5E=3D381"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">A postmortem of Koo</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/koo.jpg" al=
+t=3D"A postmortem of Koo | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots, we see why Koo finally decided to shut=
+ down.</em></p><p><em>Also, we will be referring to X as Twitter because it=
+'s a lot cleaner that way.</em></p><!--kg-card-begin: hr--><hr style=3D"bor=
+der:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; =
+position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><=
+!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-wei=
+ght:700; margin:0.5em 0 0.2em">The Story</h3><p>Koo, an Indian social media=
+ app that was once positioned to rival Elon Musk=E2=80=99s Twitter, is shut=
+ting down following failed acquisition talks.</p><p>You probably remember t=
+his.</p><p>Back when there were rising tensions between Twitter and the Ind=
+ian government over content and censorship, one company stood out promising=
+ to abide by local rules. That was Koo. They said there were building a Twi=
+tter for India, but one that=E2=80=99s best suited to adapt to the diverse =
+needs of what is an extremely diverse country.</p><p>And yet, despite raisi=
+ng boatloads of money and really giving it a fair shot, the company seems t=
+o have finally shut down.</p><p>So what went wrong for Koo?</p><p>One popul=
+ar explanation is that Koo raised too much money too quickly without fully =
+validating the idea=E2=80=8A=E2=80=94=E2=80=8Aan all too common theme among=
+ Indian startups. However, in reality, Koo probably needed the money to eve=
+n stand a chance at competing against Twitter.</p><p>They raised $70 millio=
+n in total.</p><p>But they started small with an undisclosed seed round and=
+ a $4 million Series A round in Feb 2021. This money helped them build a te=
+am and support the growing user base (which in early 2021 reached a high of=
+ 4.5 million). Now you may not know this, but on an app like Koo, millions =
+of users translate to millions of tiny updates that require rapid analysis =
+and delivery. These computations cost money and the infrastructure (tech) c=
+osts alone added up to a neat ~$3 million that year (FY22).</p><p>So the fu=
+ndraise made sense.</p><p>It=E2=80=99s another matter that they also raised=
+ $30 million in May of that same year and a bulk of it (~$16 million) was s=
+pent on advertising and promotion revenues. That=E2=80=99s ~60% of their to=
+tal expense. One can only surmise then that the company was spending large =
+sums of money to drive app installs.</p><p>Kind of makes sense, but then ag=
+ain, you=E2=80=99d expect a social media platform to leverage network effec=
+ts to drive app installs i.e. a friend of a friend who=E2=80=99s on Koo ask=
+ing you to install the app because they=E2=80=99re on it. This is how Twitt=
+er became a thing about a decade ago. And Twitter wasn=E2=80=99t spending 6=
+0% of their expenses on advertising and promotion. In fact, back in 2010, T=
+witter was spending a meagre ~6% of its expenses on marketing and promotion=
+. So clearly, Koo wasn=E2=80=99t all-organic. The founders were pumping mon=
+ey to drive user adoption and achieve scale.</p><p>Once again, this isn=E2=
+=80=99t to say that this was a bad strategy. It could have been a masterstr=
+oke if people were hooked on Koo. But that didn=E2=80=99t happen.</p><p>If =
+you=E2=80=99re asking why? Well, it=E2=80=99s probably because it=E2=80=99s=
+ incredibly hard to build a social media app that=E2=80=99s sticky. People =
+have only so much time. If they=E2=80=99re spending it on Twitter, they=E2=
+=80=99re not spending it on Koo. And Koo=E2=80=99s offering just wasn=E2=80=
+=99t compelling enough.</p><p>Koo=E2=80=99s big promise was regional langua=
+ge support. But Indians who wanted to share updates in the local language w=
+ere already using apps like ShareChat. Granted, they=E2=80=99re not the sam=
+e thing. But they aren=E2=80=99t that different either. So in many ways, it=
+ wasn=E2=80=99t easy to get them interested in Koo.</p><p>There was also on=
+e other problem with the desi platform. In an interview, Aprameya Radhakris=
+hna, Co-Founder and CEO of Koo said he didn=E2=80=99t like Twitter because =
+of the incessant trolling. He likened it to a platform of hate. And he said=
+ he wanted to do something different with Koo=E2=80=8A=E2=80=94=E2=80=8Abui=
+ld a more forgiving community. How he intended to do this while building a =
+clone=E2=80=8A=E2=80=94=E2=80=8Awe don=E2=80=99t know.</p><p>But part of th=
+e appeal of Twitter is that it is a no-holds-barred digital jungle. Every w=
+ord you tweet is scrutinised, fact-checked and dissected by people who seem=
+ingly revel in the act of critique. It can be an incredibly hostile space.<=
+/p><p>However, it=E2=80=99s also quite addictive, even for people who don=
+=E2=80=99t do that much tweeting. For instance, 25% of the users generate n=
+early 97% of all tweets. The rest simply watch from the sidelines=E2=80=8A=
+=E2=80=94=E2=80=8Alike a nosy neighbour peering over the windowsill to watc=
+h a couple argue over laundry duty. You simply can=E2=80=99t resist the tem=
+ptation.</p><p>As one user on Koo noted=E2=80=8A=E2=80=94=E2=80=8A=E2=80=9C=
+In my brief stint on Koo, I did not witness drama. There were no needless a=
+rguments, no pointless trolling and no muck-slinging. It was all a bit too =
+plain and for a power user like myself, it was just not compelling enough.=
+=E2=80=9D So maybe Twitter users never saw it as an alternative to Twitter.=
+ It was something else. Something in between, like a transition. Not quite =
+Twitter, but not quite ShareChat either.</p><p>So in the end, daily active =
+users dipped. Costs remained elevated and there was no revenue to speak of.=
+</p><p>Koo did try its hand at <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.afaqs.com%2Fnews%2Fdigital%2Fkoo-makes-ads-more-=
+engaging-launches-new-branding-avenue-for-brands/1/01000190906e3c79-705bf06=
+d-c17f-4941-8943-a747b6619fb8-000000/L0bLhgKyYiUCbKLulNDa0fQfVoc=3D381" rel=
+=3D"noopener" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">advertising</a>, but with the active user n=
+umbers trending downward, this was always going to be a hard sell. And even=
+tually, when the funding dried up, Koo had to throw in the towel. There was=
+ no knight in shining armour to rescue the beleaguered startup.</p><p>In th=
+e end, despite being heralded as a real desi competitor to Twitter, Koo cou=
+ldn=E2=80=99t capture the imagination of the Indian public. Maybe, if the c=
+ompany had access to patient capital and constant funding, they could have =
+figured something out. But in the absence of both, perhaps this was a foreg=
+one conclusion from Day 1.</p><p>Until then=E2=80=A6</p><p><em>Don't forget=
+ to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%25=
+20why%2520Koo%2520failed%2520to%2520work%2520in%2520India%2520https:%2F%2Ff=
+inshots.in%2Farchive%2Fa-postmortem-of-koo%2F/1/01000190906e3c79-705bf06d-c=
+17f-4941-8943-a747b6619fb8-000000/6gCOZczg_z6YprhC9RYeg7fDk14=3D381" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fa-postmortem-of-koo%2F/1/01000190906e3c79=
+-705bf06d-c17f-4941-8943-a747b6619fb8-000000/-YGF7BYpsxzpQbI77TjjnDXq6x4=3D=
+381" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:=
+%2F%2Ffinshots.in%2Farchive%2Fa-postmortem-of-koo%2F%26via=3Dfinshots%26tex=
+t=3DAn%2520explainer%2520on%2520why%2520Koo%2520failed%2520to%2520work%2520=
+in%2520India/1/01000190906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000=
+/c5Bbs8bi3Fd3m2h_57J0lS-xFn4=3D381" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">X (Twitter)</a>.</em>=
+</p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels. Click <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2F=
+channel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190906e3c79-705bf06d-c17f-4941-89=
+43-a747b6619fb8-000000/_ujs37ESHy8sgWh7jrO9LSZB-no=3D381" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>here</a> to follow us and get your daily financial fix in just 3 minutes.<=
+/p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e=
+9ed; display:block; height:1px; padding:0; position:relative; width:100%; m=
+argin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-=
+term-life-insurance-prices-are-about-to-increase-" style=3D"font-size:26px;=
+ font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Pri=
+ces are About to INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"=
+kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/07/=
+WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"d=
+isplay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"au=
+to"></figure><!--kg-card-end: image--><p>A prominent insurer is set to rais=
+e their term insurance rates in the next few weeks. This means if you don=
+=E2=80=99t secure a term plan now, your premiums could significantly go up!=
+</p><p>Here=E2=80=99s why this matters: When you purchase a term life insur=
+ance policy, you pay a premium or a small fee each year to protect against =
+financial risks. In the unfortunate event of your passing, the insurance co=
+mpany pays out a substantial sum to your family or loved ones.</p><p>The be=
+st part? By buying early, you can lock in your premiums, ensuring they're n=
+ot affected by any future rate hikes.</p><p>If you've been considering a te=
+rm plan, now is the perfect time to act. To assist you in the process, our =
+advisory team at Ditto is here to help. Click on the <a href=3D"https://bn9=
+wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/0100019090=
+6e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000/1RX2lxHbDMWCz-0SXav4cR1D=
+xHM=3D381" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">link here</a> to book a FREE call with our IRD=
+AI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190906e3c79-705bf06d-c17f-4941-89=
+43-a747b6619fb8-000000/TepkAgaLtbbaCNLgBY31eBes3mE=3D381" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190906e3c79-705bf06d-c17f-494=
+1-8943-a747b6619fb8-000000/HuOSvqv5NWfOtuzJsdisqgcsMR0=3D381" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019090=
+6e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000/6xc6CmE_yC6DI7pT4Hnt7f1D=
+TJU=3D381" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F76ae50de-2610-465d-829b-6d1b959b8ba5%2F/1/010001=
+90906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000/iLAKbzH-94qVKFt8OoFJ=
+qjvYEiA=3D381" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90906e3c79-705bf06d-c17f-4941-8943-a747b6619fb8-000000/SvwTBEXz5-h_oVXy6o2L=
+hiIyHsE=3D381" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3261769628756106489==--

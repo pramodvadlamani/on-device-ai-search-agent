@@ -1,0 +1,530 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1f17:b0:218:386f:fb9d with SMTP id ry23csp2024294pzb;
+        Sat, 31 May 2025 20:19:18 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFQmzaTacJzUAopVzpja7WIZcqtWcLQyRW+kh/TGLpXrfllmBfdSXxh4HCOR/G3Wboi3P1r
+X-Received: by 2002:ac8:5c93:0:b0:4a4:3b41:9170 with SMTP id d75a77b69052e-4a443ef5537mr103736911cf.24.1748747958239;
+        Sat, 31 May 2025 20:19:18 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1748747958; cv=none;
+        d=google.com; s=arc-20240605;
+        b=V+2vfr6uX/RPpH4Bb23qeoPoZeEV/chmTIRdYRy74eGx8DA/u8u+/mhI2J2wUv4Jhr
+         Pt5dczzeE8N1foE0tLhve7/zSRkyIvhSy4BBGx5ojXm5IMvVvEblpD7j6gN2svPAWmaE
+         Y73+CsKgRq02wKqI+MKreG0p1vKNR8G+e9VJZpPSXIfW/PXNbTfg3zpVEWqd4jQk9zZo
+         Ye6u7/IT7ic4KuMdZYQz15Go/d6IKTAdWe+Nd1vOrQXz0ZfHJ48fw5sI2qktV+U+THPk
+         Pxf4mBt2dPHT47P57lD90Zj3FGpxe3aGzUKlpYskkPvQIBne4GrIKvUcvZzJPILcK5Yw
+         HETA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=btA3VSK7T/ltLDJVN837L+w2dHg0pbPIM464sbmXUd8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=kwnIioF+su/FI1ZBYjk0y30cqoIX2Q16PMzlOPwr/R5UFplBVFsKRSPIzAJ8QPCRG2
+         LyGkck0TDBdgyRoCXhzt8Y6Xc1HiBP1ysjbZOGrCgSsl09pXJZAOWmp8LF4sWpNko9ww
+         5i0RzO0F1xyf4iM7Z7f9TgwFmp9UYYjSDVKRTNT2rubLBM/8gWP1noSijvNUNAfXv387
+         npm2Fkyl57N8fn79YYoG+Ovs1Sy7RtKXgPKV24kRoW6/9N3FFy5khHNtRu8EwL38RrL2
+         NG2tKsTwBWLMOCV5gRsHbinx3Zbw+ZTQ0E8S0vsyYsbwHx7IlmDiGJahNosxhP393h7g
+         PH4w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=FqKnxwJn;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=m2aCPidU;
+       spf=pass (google.com: domain of 0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@mailer.finshots.in
+Return-Path: <0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@mailer.finshots.in>
+Received: from a11-56.smtp-out.amazonses.com (a11-56.smtp-out.amazonses.com. [54.240.11.56])
+        by mx.google.com with ESMTPS id d75a77b69052e-4a4359fcad0si72304071cf.225.2025.05.31.20.19.18
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 31 May 2025 20:19:18 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) client-ip=54.240.11.56;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=FqKnxwJn;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=m2aCPidU;
+       spf=pass (google.com: domain of 0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1748747957;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=gDxuEgXydeQ2AMfm+WaJl47j9Op9f4sxWeYuYYqONwI=;
+	b=FqKnxwJnRFmGo2eD7caRTXSj5zQLv8rZyi74qnT74nbk+eCQqsC90pXsSxmydcYu
+	GdHunDxKi0qk6KT5zG19ku82bbxFkbIlJf+nakyu8B7lniGZ+JdC/BDh2D+3n3qbqFn
+	TB6FvjECQmIv333GrQhaoedZ0J6P7iy4oQ4phyTg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1748747957;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=gDxuEgXydeQ2AMfm+WaJl47j9Op9f4sxWeYuYYqONwI=;
+	b=m2aCPidUdb8O1xF9GHbIa/DTpzEqBHg4DMOIrLctZ3h+Bm44TnsNmeeoI2bJ3sfz
+	AHAdkc3wqx47zQenaoNSJrvIt9abEip8cwwqgoQrBNIWHIs/w+ghpko/VAnuzkfjOSK
+	gVDCCI3p47CKcUND/TUAJvv7TWKKSL5o5VhaPJQY=
+Content-Type: multipart/alternative;
+ boundary="===============2618515457515187672=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Why_are_orange_cats_orange=2C_what_the_creatine_and_mo?=
+ =?utf-8?q?re=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 1 Jun 2025 03:19:17 +0000
+Message-ID: <0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.01-54.240.11.56
+
+--===============2618515457515187672==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Today we’re putting our paws together for science. Specifically, for the orange cats of the world who’ve just helped crack a genetic mystery wide open.
+
+For years, they’ve been the meme darlings of the internet. Chaotic, clingy and somehow always caught mid-mischief.
+
+But now, researchers at Stanford and Kyushu Universities have found what makes these ginger furballs genetically unique. Turns out, their fiery coats are thanks to a tiny missing chunk of DNA near a gene called ARHGAP36. This deletion flips a switch in pigment cells, blocks the black and brings out the orange. It’s a mutation not seen in any other animal. Ever. Just domestic cats.
+
+And since male cats have only one X chromosome, they need just one copy of this gene to go full Garfield, while females need two. This also explains why most orange cats are boys.
+
+But the most interesting bit is that this scientific breakthrough wouldn’t have been possible without the help of cat owners. Researchers couldn’t exactly coax cats into donating DNA samples because have you ever tried convincing a cat to do anything? 🤣 So, pet parents across the globe stepped in, sending in cheek swabs and helping decode a centuries-old genetic mystery.
+
+And while scientists haven’t yet linked this DNA glitch to the infamous “orange cat energy”, the research might just pave the way to understanding how subtle mutations affect humans too.
+
+Here’s a soundtrack to put you in the mood 🎵
+
+‘Bavra Mann Dekhne Chala Ek Sapna’ by Swanand Kirkire
+
+What caught our eye this week 👀
+
+Why is everyone talking about creatine?
+
+If your social media feed is suddenly filled with fitness influencers chanting “creatine”, you’re not alone. The humble supplement, once just a gym goer’s best friend, is now being touted as brain fuel.
+
+Yup! Some supplement brands are marketing creatine as something that can boost memory, beat fatigue, and even help with depression.
+
+But is this real, or just another case of hype wrapped in ads?
+
+Well, to get that, let’s first understand what creatine really is.
+
+It’s a compound your body naturally makes in the liver, kidneys and pancreas. Its job is to provide quick energy to your muscles during intense activity. And when you exercise, especially when lifting, you cause tiny tears in your muscles. Here, creatine also helps speed up recovery. So yeah, exercise is a key part of the story.
+
+But now, studies suggest that creatine might help beyond the gym, potentially improving brain health too. That’s where the excitement really kicks in.
+
+Now, you can get creatine from food — mainly from things like red meat, fish and poultry. But to hit the recommended 5g a day, you’d need to eat nearly a 900 g of meat. That’s not exactly practical and it’s definitely not feasible for vegetarians or vegans. So supplements become the easy fix.
+
+So it’s no wonder that the global creatine supplement market is expected to quadruple to $4 billion in the next five years. That’s a 30% annual growth rate.
+
+But before you jump on the bandwagon, here’s the thing. Creatine is well researched and generally safe. But if you take high doses too fast, it might cause water weight gain or stomach discomfort. And while there’s growing research, most of it still focuses on men. That said, new studies do show benefits for women too — like supporting bone density post-menopause.
+
+Still, it’s easy to mistake it for a magic powder. And even though side effects are minimal, it’s always a good idea to check with a doctor or dietician before you start. Especially in India, where creatine isn’t clearly regulated under food safety laws. FSSAI has even cracked down on unauthorised sales.
+
+So yeah, creatine might help. But it isn’t a replacement for sleeping well, eating better and moving more. And besides, your health decisions shouldn’t be driven by a trend.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+30th May 1987 — When Goa became a state
+
+Goa isn’t just about beaches, casinos and sunsets on Instagram stories. Dig a little deeper and you’ll find a place that has seen empire after empire, rebellion after rebellion and a 450-year-long colonial hangover that refused to go away even after India gained independence in 1947.
+
+You see, while the rest of India was voting in its first elections and writing its Constitution, Goa was still under the grip of Portugal. The dictator António de Oliveira Salazar wasn’t keen on letting go. And it took the Indian government to launch Operation Vijay – a swift 36-hour military action in December 1961 – to finally liberate Goa, along with Daman and Diu.
+
+But Goa’s political journey didn’t end there.
+
+From 1961 to 1987, it remained a Union Territory, governed from Delhi, with limited legislative autonomy. There were elections, yes. But laws needed Centre approval. Big decisions weren’t always made locally.
+
+All that changed on May 30, 1987. Goa officially became India’s 25th state. Daman and Diu stayed behind as a Union Territory, while Goa got its own state government, capital (Panaji) and a declared official language – Konkani, in the Devanagari script.
+
+And statehood didn’t just redrew Goa’s political map, it jumpstarted a new kind of economic story. At the time of liberation in 1961, Goa’s gross state domestic product was modest. Today, it’s north of ₹1 lakh crore. And more strikingly, Goa’s per capita income has doubled since 1970–71. In 2022–23, it stood at three times the national average, making it the second richest state in India after Sikkim. A big reason for that is of course tourism. In the early ’80s, Goa welcomed lakhs of visitors every year and it today draws over 10 million annually.
+
+But that growth hasn’t come without trade-offs. Real estate prices have skyrocketed, water and power systems buckle under seasonal demand and environmental damage like unchecked construction, beach erosion and deforestation is becoming harder to ignore.
+
+And all that history is what makes May 30th more than just a ceremonial flag-waving day for Goa. It marks the state that took charge of its own story — one that still balances beauty, identity and ambition.
+
+Readers Recommend 🗒️
+
+This week, our reader Aditya Prajapati recommends the docuseries “This Giant Beast That is the Global Economy". 
+
+He says it’s a fascinating look at the complexities and often corrupt aspects of the global economy.
+
+Thanks for the rec, Aditya!
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winner of our previous weekly quiz. And the winner is…🥁
+
+Ranju Jha! Congratulations. Keep an eye on your inbox and we’ll get in touch with you soon to send over your Finshots merch. And for the rest of you, don’t forget to check out our Weekly Wrapup for the latest quiz. Answer all the questions correctly, and who knows, you might just see your name here next week! 
+
+That’s it from us this week.
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+We’ll see you next Sunday!
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============2618515457515187672==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/_-SEayex_Ki1W9ZPv9cg1=
+Y8UOQg=3D428"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Why are orange cats orange, what the creatine and mor=
+e=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/Creatine.jp=
+g" alt=3D"=F0=9F=8D=B3Why are orange cats orange, what the creatine and mor=
+e=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Today we=E2=80=99re putting our paws together =
+for science. Specifically, for the orange cats of the world who=E2=80=99ve =
+just helped crack a genetic mystery wide open.</p><p>For years, they=E2=80=
+=99ve been the meme darlings of the internet. Chaotic, clingy and somehow a=
+lways caught mid-mischief.</p><p>But now, <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fmagazines%=
+2Fpanache%2Fwhy-is-it-always-the-orange-cat-scientists-uncover-the-genetic-=
+secret-that-could-prove-they-are-freaks-of-nature%2Fprintarticle%2F12137818=
+6.cms/1/0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/MCP7_Y=
+k9cnsmBO4_uquyUn0z8EM=3D428" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>researchers</u></a> at St=
+anford and Kyushu Universities have found what makes these ginger furballs =
+genetically unique. Turns out, their fiery coats are thanks to a tiny missi=
+ng chunk of DNA near a gene called ARHGAP36. This deletion flips a switch i=
+n pigment cells, blocks the black and brings out the orange. It=E2=80=99s a=
+ mutation not seen in any other animal. Ever. Just domestic cats.</p><p>And=
+ since male cats have only one X chromosome, they need just one copy of thi=
+s gene to go full Garfield, while females need two. This also explains why =
+most orange cats are boys.</p><p>But the most interesting bit is that this =
+scientific breakthrough wouldn=E2=80=99t have been possible without the hel=
+p of <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Find=
+ianexpress.com%2Farticle%2Fopinion%2Feditorials%2Fthe-mystery-of-orange-cat=
+s-decoded-with-some-help-from-cat-parents-10032834%2F/1/0100019729803600-cd=
+cba7ce-001e-43b4-979a-5708d4df5b60-000000/sUB5yU4CHVtlTuJi6G47ilqQOyI=3D428=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>cat owners</u></a>. Researchers couldn=E2=80=99t exa=
+ctly coax cats into donating DNA samples because have you ever tried convin=
+cing a cat to do anything? =F0=9F=A4=A3 So, pet parents across the globe st=
+epped in, sending in cheek swabs and helping decode a centuries-old genetic=
+ mystery.</p><p>And while scientists haven=E2=80=99t yet linked this DNA gl=
+itch to the infamous =E2=80=9Corange cat energy=E2=80=9D, the research migh=
+t just pave the way to understanding how subtle mutations affect humans too=
+.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Here=E2=80=99=
+s a soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com=
+%2Fwatch%3Fv=3DQNB4ah9r79M/1/0100019729803600-cdcba7ce-001e-43b4-979a-5708d=
+4df5b60-000000/fQwoPLe2PHR9N_bhQ-z9SsrmPzc=3D428" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=
+=80=98Bavra Mann Dekhne Chala Ek Sapna=E2=80=99</u></a> by Swanand Kirkire<=
+/p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">What caught our=
+ eye this week =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">Why is everyone talking about creatine?</em></p><p>If you=
+r social media feed is suddenly filled with fitness influencers chanting =
+=E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.menshealth.com%2Fnutrition%2Fa64874952%2Fcreatine-brain-health-intelli=
+gence%2F/1/0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/gRJ=
+Zcn5mcXHssVi4ryH2D35zJZQ=3D428" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>creatine</u></a>=E2=80=
+=9D, you=E2=80=99re not alone. The humble supplement, once just a gym goer=
+=E2=80=99s best friend, is now being touted as brain fuel.</p><p>Yup! Some =
+supplement brands are marketing creatine as something that can boost memory=
+, beat fatigue, and even help with depression.</p><p>But is this real, or j=
+ust another case of hype wrapped in ads?</p><p>Well, to get that, let=E2=80=
+=99s first understand what creatine really is.</p><p>It=E2=80=99s a <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.axios.com%2=
+F2025%2F05%2F14%2Fcreatine-health-lifespan-brain-function/1/010001972980360=
+0-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/XozPy1jf9sHj6AvjjlebG-Yosm0=
+=3D428" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>compound</u></a> your body naturally makes in =
+the liver, kidneys and pancreas. Its job is to provide quick energy to your=
+ muscles during intense activity. And when you exercise, especially when li=
+fting, you cause tiny tears in your muscles. Here, creatine also helps spee=
+d up recovery. So yeah, exercise is a key part of the story.</p><p>But now,=
+ studies suggest that creatine might help beyond the gym, potentially impro=
+ving brain health too. That=E2=80=99s where the excitement really kicks in.=
+</p><p>Now, you can get creatine from food =E2=80=94 mainly from things lik=
+e red meat, fish and poultry. But to hit the recommended 5g a day, you=E2=
+=80=99d need to eat nearly a 900 g of meat. That=E2=80=99s not exactly prac=
+tical and it=E2=80=99s definitely not feasible for vegetarians or vegans. S=
+o supplements become the easy fix.</p><p>So it=E2=80=99s no wonder that the=
+ global creatine supplement market is expected to quadruple to <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Fhealth=
+%2Fwellness%2Fcreatine-health-fitness-benefits-63cdff4f/1/0100019729803600-=
+cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/L1Ru46u9V9gTERjiuWgSp6ub_RA=3D4=
+28" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>$4 billion</u></a> in the next five years. That=E2=
+=80=99s a 30% annual growth rate.</p><p>But before you jump on the bandwago=
+n, here=E2=80=99s the thing. Creatine is <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Ffuture%2Farticle%2F20250523-=
+the-surprising-health-benefits-of-taking-creatine-powder/1/0100019729803600=
+-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/_2ccCVUKD3zEyARBPAvemaT5v8c=3D=
+428" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>well researched</u></a> and generally safe. But i=
+f you take high doses too fast, it might cause water weight gain or stomach=
+ discomfort. And while there=E2=80=99s growing research, most of it still f=
+ocuses on men. That said, new studies do show benefits for women too =E2=80=
+=94 like supporting bone density post-menopause.</p><p>Still, it=E2=80=99s =
+easy to mistake it for a magic powder. And even though side effects are min=
+imal, it=E2=80=99s always a good idea to check with a doctor or dietician b=
+efore you start. Especially in India, where creatine isn=E2=80=99t clearly =
+regulated under <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.newindianexpress.com%2Fcities%2Fthiruvananthapuram%2F2018%2FMar=
+%2F28%2Fstern-action-against-illegal-manufacture-export-and-sale-of-creatin=
+e-monohydrate-in-kerala-1793481.html/1/0100019729803600-cdcba7ce-001e-43b4-=
+979a-5708d4df5b60-000000/28WylmY85YENyyBsZvXBCznJNvc=3D428" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>food safety laws</u></a>. FSSAI has even cracked down on unauthorised=
+ sales.</p><p>So yeah, creatine might help. But it isn=E2=80=99t a replacem=
+ent for sleeping well, eating better and moving more. And besides, your hea=
+lth decisions shouldn=E2=80=99t be driven by a trend.</p><p><strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">Infographic =F0=9F=93=8A</strong><=
+/p><figure class=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googl=
+eusercontent.com/docsz/AD_4nXcFkPSYghv5L0EENd78aZYfJ-BEGkrD92TWkoM9XpJyBmNh=
+19XCDJhj7d_ptusDIafToe2I8Nx2a5CkH22ZFDIebRv9rbCUKhTr3WUZu79vUu_0gatEM1V7LUo=
+2SPmWWdasmBCT?key=3DhASy8Yr1Ratq0YDLpBqaHA" class=3D"kg-image" alt=3D"" loa=
+ding=3D"lazy" width=3D"512" height=3D"auto" style=3D"display:block; height:=
+auto; margin:1.5em auto; max-width:700px"></figure><p><strong style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">This Day in Financial History =F0=9F=93=9C=
+</strong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">30th May =
+1987 =E2=80=94 When Goa became a state</em></p><p>Goa isn=E2=80=99t just ab=
+out beaches, casinos and sunsets on Instagram stories. Dig a little deeper =
+and you=E2=80=99ll find a place that has seen empire after empire, rebellio=
+n after rebellion and a 450-year-long colonial hangover that refused to go =
+away even after India gained independence in 1947.</p><p>You see, while the=
+ rest of India was voting in its first elections and writing its Constituti=
+on, Goa was still under the grip of Portugal. The dictator Ant=C3=B3nio de =
+Oliveira Salazar wasn=E2=80=99t keen on letting go. And it took the Indian =
+government to launch Operation Vijay =E2=80=93 a swift 36-hour military act=
+ion in December 1961 =E2=80=93 to finally liberate Goa, along with Daman an=
+d Diu.</p><p>But Goa=E2=80=99s political journey didn=E2=80=99t end there.<=
+/p><p>From 1961 to 1987, it remained a Union Territory, governed from Delhi=
+, with limited legislative autonomy. There were elections, yes. But laws ne=
+eded Centre approval. Big decisions weren=E2=80=99t always made locally.</p=
+><p>All that changed on <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.goavidhansabha.gov.in%2Finfrastructure_detail.php%3Fi_i=
+d=3D6/1/0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/L9BS3K=
+ppXVMtxDmmOJ029ws25F4=3D428" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>May 30, 1987</u></a>. Goa=
+ officially became India=E2=80=99s 25th state. Daman and Diu stayed behind =
+as a Union Territory, while Goa got its own state government, <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.heraldgoa.in%2Fgo=
+a%2Fgoa%2Fwhy-is-goa-statehood-day-celebrated-date-history-and-all-you-need=
+-to-know%2F423385/1/0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-0=
+00000/-B3zgxYRvr2ziICaHMHSF_xJ3MU=3D428" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>capital</u></=
+a> (Panaji) and a declared official language =E2=80=93 Konkani, in the Deva=
+nagari script.</p><p>And statehood didn=E2=80=99t just redrew Goa=E2=80=99s=
+ political map, it jumpstarted a new kind of economic story. At the time of=
+ liberation in 1961, Goa=E2=80=99s gross state domestic product was modest.=
+ Today, it=E2=80=99s north of =E2=82=B91 lakh crore. And more strikingly, G=
+oa=E2=80=99s per capita income has doubled since 1970=E2=80=9371. In 2022=
+=E2=80=9323, it stood at <a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.prudentmedia.in%2Fgeneral%2Fgoa-on-a-high-emerges-as-2=
+nd-richest-state-in-india%2F31410.html/1/0100019729803600-cdcba7ce-001e-43b=
+4-979a-5708d4df5b60-000000/qN8mzfBvMIJDuXcFj75XqKF-X_w=3D428" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>three times</u></a> the national average, making it the second rich=
+est state in India after Sikkim. A big reason for that is of course tourism=
+. In the early =E2=80=9980s, Goa welcomed lakhs of visitors every year and =
+it today draws over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.cnbctv18.com%2Ftravel%2Fdestinations%2Fgoa-received-10-mill=
+ion-visitors-in-2024-domestic-tourist-arrivals-rose-22-compared-to-2023-195=
+40973.htm/1/0100019729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/pm=
+U8oPvPzE1XcRzwOXhZwdCMh2o=3D428" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>10 million</u></a> an=
+nually.</p><p>But that growth hasn=E2=80=99t come without trade-offs. Real =
+estate prices have skyrocketed, water and power systems buckle under season=
+al demand and environmental damage like unchecked construction, beach erosi=
+on and deforestation is becoming harder to ignore.</p><p>And all that histo=
+ry is what makes May 30th more than just a ceremonial flag-waving day for G=
+oa. It marks the state that took charge of its own story =E2=80=94 one that=
+ still balances beauty, identity and ambition.</p><p><strong style=3D"color=
+:color(var(--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</st=
+rong></p><p>This week, our reader Aditya Prajapati recommends the docuserie=
+s =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.imdb.com%2Ftitle%2Ftt8450534%2F/1/0100019729803600-cdcba7ce-001e-43b=
+4-979a-5708d4df5b60-000000/AvqjsGN4-x942r-HsUIq9vfq5Cs=3D428" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><em style=3D"color:color(var(--darkgrey) l(-5%))"><u>This Giant Beast =
+That is the Global Economy"</u></em></a><em style=3D"color:color(var(--dark=
+grey) l(-5%))">.</em>=C2=A0</p><p>He says it=E2=80=99s a fascinating look a=
+t the complexities and often corrupt aspects of the global economy.</p><p>T=
+hanks for the rec, Aditya!</p><p><strong style=3D"color:color(var(--darkgre=
+y) l(-5%))">Finshots Weekly Quiz =F0=9F=A7=A9</strong></p><p>It=E2=80=99s t=
+ime to announce the winner of our previous weekly quiz. And the winner is=
+=E2=80=A6=F0=9F=A5=81</p><p><strong style=3D"color:color(var(--darkgrey) l(=
+-5%))">Ranju Jha!</strong> Congratulations. Keep an eye on your inbox and w=
+e=E2=80=99ll get in touch with you soon to send over your Finshots merch. A=
+nd for the rest of you, don=E2=80=99t forget to check out our Weekly Wrapup=
+ for the latest quiz. Answer all the questions correctly, and who knows, yo=
+u might just see your name here next week!=C2=A0</p><p>That=E2=80=99s it fr=
+om us this week.</p><p>Until then, send us your book, music, business movie=
+s, documentaries or podcast recommendations. We=E2=80=99ll feature them in =
+the newsletter! Also, don=E2=80=99t forget to tell us what you thought of t=
+oday's edition. Just hit reply to this email (or if you=E2=80=99re reading =
+this on the web, drop us a message: <u>morning@finshots.in</u>).</p><p>We=
+=E2=80=99ll see you next Sunday!</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share =
+this edition on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2=
+520edition%2520where%2520we%2520talk%2520about%2520orange%2520cats%252C%252=
+0creatine%2520being%2520touted%2520as%2520brain%2520fuel%2520and%2520more.%=
+2520https%253A%252F%252Fditto.sh%252F3kai6e/1/0100019729803600-cdcba7ce-001=
+e-43b4-979a-5708d4df5b60-000000/OqoM53o0MmM84PqQ88iBa3cq9GI=3D428" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></=
+a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshare=
+Article%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F0cywsy/1/0100019729803=
+600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/TVXIKuxb9uwone_8HPvC4cvx8z8=
+=3D428" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> and </=
+em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fsq3kna%26via=3Dfinsh=
+ots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520t=
+alk%2520about%2520orange%2520cats%252C%2520creatine%2520being%2520touted%25=
+20as%2520brain%2520fuel%2520and%2520more./1/0100019729803600-cdcba7ce-001e-=
+43b4-979a-5708d4df5b60-000000/YNG1Fwm214fj6Sl3JB0gF0gidTk=3D428" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019729803600-cdcba7ce-001e-43b4-97=
+9a-5708d4df5b60-000000/UE1jPlBGeP_62UFG3Veza4cKnos=3D428" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019729803600-cdcba7ce-001e-43b=
+4-979a-5708d4df5b60-000000/_njx1YI13ELg-aqSnhi63Wk4orc=3D428" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019729=
+803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/fUV1Rj99kraKeuSq0BjOYwdY=
+2C0=3D428" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc0711790-f961-4c91-94ef-c7a24efad248%2F/1/010001=
+9729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/CrzZeJbNTOQpmyq2f43F=
+PfsOnYc=3D428" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9729803600-cdcba7ce-001e-43b4-979a-5708d4df5b60-000000/jgilq_cmnbOj-87VQFS7=
+o3JArno=3D428" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2618515457515187672==--

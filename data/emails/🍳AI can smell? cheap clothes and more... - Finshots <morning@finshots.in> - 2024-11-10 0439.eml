@@ -1,0 +1,624 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3692:b0:1ce:d89e:f2a5 with SMTP id s18csp5922189pze;
+        Sat, 9 Nov 2024 19:39:53 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFXG8s08JuOzUP7GIdt6bxxLuyC7kjZgwBqgLhkfuogdUn0K5ic2OScLx1KEb3Zk9FK9FnF
+X-Received: by 2002:a05:622a:134c:b0:461:d06:7760 with SMTP id d75a77b69052e-463085b80eamr147009961cf.4.1731209993480;
+        Sat, 09 Nov 2024 19:39:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1731209993; cv=none;
+        d=google.com; s=arc-20240605;
+        b=DXHc21/QEo4QBIyTshlscMWOIF8ZUzVDLGK2EzuJVFvIK/qsanAjknWd/cUawBGmjp
+         6ocvxjKzFK4h6aRzFOXHiAun2a8vzp6jRePHIpDn7PnZTDaW+dNjETxq/5fga7BvgDlh
+         DYSuHLtQqpTZLoFol1d3oYKn1ZYKXLCeyzgOD2t/eKSnH8H1lUC61xzkXOSRaYyBg9/O
+         iUIg0VBDga4YFqL98pgo5Rf1FQvZ28SMVamhkEzAFkcSVcuOO/exRDO5RsIn5mrMGK4u
+         Ltld1uLllQRh0ek40pz+KVkBLlM2jW1OePM7rq5RITcySy+VNKlYtN9sgO8mFlCIyAwS
+         qBkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=/iK6WNdXnU0tKQxTGeJSD7riKwPSzZDow87dtF4TeF8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=dFkON+WLrIVCAcrpnAM+LpVOR3HKKRvurf1prh1sh3UvlzN4Hr+aSqEGDIZfYobHb2
+         4uEJptIDk9ZSiLksU4ixm+t08tCaHO8+6B2bU4fUyGQz4zN5S61SlUVbY822Z/9uEgzo
+         RXaaE4bLc4UGmqFN59oFRF4U3p404pq2qiLXrqgbQK+apbj1wpENyQqE3CXclLF7KB57
+         D78R0xEtyi18tbMQCYcRH7WREHahz+1EYQpunwy3fEExMjcr41nFq3156n4kW9I/qXVz
+         f77sTtSrrKXQRzMBXl1MBkEwUWcEfis0gOkE9dRdpYLQwy7RawD1OhN26E6bmcF+3L25
+         xf+g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bOeH2Xbe;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=rLgM5Tje;
+       spf=pass (google.com: domain of 0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@mailer.finshots.in
+Return-Path: <0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-462ff40f364si75873451cf.61.2024.11.09.19.39.53
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 09 Nov 2024 19:39:53 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bOeH2Xbe;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=rLgM5Tje;
+       spf=pass (google.com: domain of 0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1731209993;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=MaCX6B/CORge3unzWgOa2Hua0agrAcQqPymO93Oxlp8=;
+	b=bOeH2XbeNz9O7moVB7hJHZMBICTJEB2pmsUWspPtYcGRbXp3BZCN1anZIjiSBKQR
+	wJSzhssqwz2XWYl1fCcsXm6Hk6ljj3WsOsi0lXF7T7f6lJOBKy52rREYUgWAiczq4W4
+	bWR9eQpCoAlAG5vlgtWGiLBA9MIglZfqdh18MeSk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1731209993;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=MaCX6B/CORge3unzWgOa2Hua0agrAcQqPymO93Oxlp8=;
+	b=rLgM5TjeGifoS5a+YjEQXuCPuS8s0pWraQ9+Af9LQzNIbQ0n7EfkjWj/w4g8y5DL
+	SnHisHKWYeRcWmJI8oIOqX94+1WBjvqaCtJoVA3dmDr3mpM4WrWRC7Po7pWzOm2p0e1
+	LQ7/r8zbaIhpXEOI7OD0uKGA5EujQVWHKSBH5eDU=
+Content-Type: multipart/alternative;
+ boundary="===============5064154994290065021=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3AI_can_smell=3F_cheap_clothes_and_more=2E=2E=2E?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 10 Nov 2024 03:39:52 +0000
+Message-ID: <0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.10-23.251.230.209
+
+--===============5064154994290065021==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Imagine you’re eyeing two pairs of jeans — one priced at ₹150 and another at
+₹2,000. Which one would you go for if money wasn’t a factor? Which would you
+assume is more durable, sustainable or just plain better?
+
+Chances are, many of us would pick the pricier pair, thinking, “Higher price
+must mean higher quality, right?” But what if that’s just a myth?
+
+Turns out it might just be.1 That’s what a recent research by environmental
+charity Hubbub and international clothing brand Primark says.2
+
+The idea was to spread the word about being more sustainable by buying less and
+choosing clothes that last longer. Because recycling worn-out clothes isn’t so
+simple. Just imagine, the average adult already has 118 items in their wardrobe,
+and a quarter of them haven’t been worn in over a year!
+
+So, to get their point across, researchers tested about 60 items, from jeans to
+hoodies to T-shirts, covering everything from budget to high-end UK brands. They
+wanted to see how well these clothes held up against shrinkage, abrasion, colour
+runs, fading and overall durability.
+
+And what they found out will blow your mind. Their tests showed that some budget
+pieces outperformed their pricey counterparts.
+
+For example, they found women’s T-shirts under £10 were tougher than the ones at
+£40, and hoodies priced at £11-£20 held up better than the ones that cost three
+times more. Even jeans priced at £15 rivalled the durability of those over ten
+times the price!
+
+The same went for men’s wear. A T-shirt under £5 ranked second for durability
+out of 17 items tested, beating out options ten times as expensive. Only the
+pricier men’s hoodies consistently came out on top.
+
+So yeah, if you thought splurging meant getting something that lasts, well, it’s
+not always the case. Still, we’re a bit curious here. Maybe they should run a
+study in India too and see if the results are similar? What say you?
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Ocean [https://www.youtube.com/watch?v=Y2zc2IeVX_g] by Anuv Jain
+
+Thanks for the rec Megha Moda.
+
+What caught our eye this week 👀
+
+AI’s got smelling powers now!
+
+Did you ever think your phone could smell things? It sure sounds nuts but that
+day might not be too far!
+
+Because thanks to some mind-blowing advances in artificial intelligence (AI), it
+can now ‘smell’. Yup, AI now has its own version of a nose.
+
+Scientists have created systems that can analyse chemical compounds in the air
+and identify specific scents and it’s something called ‘digital olfaction’.
+
+But how does it work, you ask?
+
+Well, when we smell something, we’re actually sensing tiny molecules floating in
+the air. These molecules bind to receptors in our nose, which then send signals
+to our brain.
+
+And AI is doing something similar. However, instead of a nose and brain, it’s
+using sensors and machine learning algorithms. And recently some scientists
+managed to trap the scent molecules of a freshly cut plum, analyse their
+structure, and recreate the scent from scratch!3 This is something they’re
+calling ‘Scent Teleportation’.
+
+Imagine taking a super detailed photo, not of light, but of chemical signatures.
+That’s what they did. And the result? The replica version of this scent smelled
+just like a real plum, and that’s pretty amazing!
+
+But what could we do with this digital smelling power?
+
+A lot.
+
+Imagine AI sniffing out gas leaks before they become dangerous or spotting
+spoiled food before it hits the shelves. Hospitals could even use AI to diagnose
+illnesses — some diseases actually have unique odours, which means AI could help
+doctors identify them. And how about environmental monitoring? AI could sniff
+out pollutants and keep our cities cleaner.
+
+And think about saving the smell of your favourite moments like the bouquet from
+your wedding or the salty ocean breeze on a beach vacation. AI could personalise
+scents for your home or even create fragrances to match your mood. So yeah, the
+possibilities are endless.
+
+But, of course, let’s talk about the bigger picture too. If we let AI do all the
+smelling for us, will we become too dependent on machines? Well, just like
+social media, which has its ups and downs, relying on AI for our senses could
+have its pros and cons, and it all boils down to how much tech and AI we let
+into our daily lives.
+
+Maybe the key is to use this technology mindfully and enhance our experiences
+without losing what makes us human.
+
+Nevertheless, one thing’s for sure. AI is evolving faster than we ever imagined,
+and it’s going to keep changing the way we live. Whether it’s seeing, hearing or
+even smelling, it’s helping us experience the world in ways we never thought
+possible.
+
+And who knows, maybe one day you’ll even be able to share the scent of your
+morning coffee over a video call. So yeah, the future sure smells exciting.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+8th of November, 1895 - A German Scientist discovered X-rays
+
+On this day, Wilhelm Roentgen stumbled upon something extraordinary: X-rays.
+
+And it was purely by accident!
+
+Roentgen, a curious physics professor, was working with a special glass tube
+covered in black cardboard when he noticed something strange. Invisible rays
+were passing through the tube and leaving an impression on a nearby screen.
+Fascinated, he started experimenting, placing objects between the tube and the
+screen to see what would happen.4 These rays seemed to pass through everything,
+but with different levels of clarity.
+
+Curious, he asked his wife to place her hand in front of the tube. To his
+amazement, the result was an image of her bones and a ring on her finger. And it
+was a breakthrough!
+
+Roentgen realised that these “X-rays” could capture images of the body’s inner
+structures because dense materials, like bones, absorb more of the rays than
+skin.5 It was so groundbreaking that he was awarded the first-ever Nobel Prize
+in Physics in 1901.6 He didn’t even keep the prize to himself. Instead, he
+donated it all (worth over $1.2 million today!) to his university.
+
+And soon enough, his accidental discovery transformed medicine. Doctors could
+now see inside the human body without surgery, making X-rays a medical
+game-changer. In fact, X-rays helped save President Ronald Reagan’s life in 1981
+by quickly locating a bullet in his chest.
+
+X-rays opened doors beyond medicine, too.7 With powerful X-ray telescopes,
+scientists explored the sun’s outermost layer, the corona, which emitted huge
+amounts of X-rays, neutron stars, and even black holes. NASA’s Mars rover used
+an X-ray tool to detect elements in Martian rocks, revealing secrets of the
+planet’s surface.
+
+So, the next time you need an X-ray or read about space discoveries, remember
+Wilhelm Roentgen for accidentally shining a light on the invisible.
+
+Readers Recommend 🗒️
+
+This week our reader Sakshi Srivastava recommends reading Eat, Pray, Love
+[https://www.goodreads.com/book/show/19501.Eat_Pray_Love], a book by Elizabeth
+Gilbert.
+
+Sakshi describes this as a soul-searching memoir that follows the author’s
+year-long journey through Italy, India and Bali. It’s a heartfelt exploration of
+self-discovery, spirituality and love, inviting readers to embrace life’s varied
+and transformative experiences. This book is truly a delight to read, she says.
+
+Thanks for the rec, Sakshi!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winner of our previous weekly quiz. And the winner
+is…🥁
+
+Ojas Paliwal. Congratulations! Keep an eye on your inbox and we’ll get in touch
+with you soon to send over your Finshots merch. And for the rest of you, we’ve
+moved the quiz to our weekly wrapup. So make sure you answer all the questions
+correctly by 12 noon on November 16, 2024 (Saturday) and tune in here next week
+to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20AI's%20sniffing%20capabilities%2C%20durability%20of%20street%20wear%20and%20more.%20https%3A%2F%2Fditto.sh%2Fssmkx1]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/blf4ti] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/kftub0&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20AI's%20sniffing%20capabilities%2C%20durability%20of%20street%20wear%20and%20more.]
+.
+
+Sources: BBC [1 [https://www.bbc.com/news/articles/czxvkxnwpnno]], Hubbub [2
+[https://hubbub.org.uk/worn-out-new-research-on-clothing-durability-raises-big-questions]
+], Osmo [3 [https://www.osmo.ai/blog/update-scent-teleportation-we-did-it]],
+Indian Express [4
+[https://www.osmo.ai/blog/update-scent-teleportation-we-did-it]], NASA [5
+[https://science.nasa.gov/ems/11_xrays/]], The Conversation [6
+[https://theconversation.com/on-the-120th-anniversary-of-the-x-ray-a-look-at-how-it-changed-our-view-of-the-world-50154]
+], Arts and Culture [7
+[https://artsandculture.google.com/story/x-ray-%E2%80%93-a-fascinating-discovery-that-changed-the-world-deutsches-roentgen-museum/fQVBTDUiDoqWKw?hl=en]
+]
+
+📢About 30% medicines in India are fake. Yup! But how? Check out this special
+episode [https://www.youtube.com/watch?v=Ignjv4RjkvM] of FinshotsTV for all the
+answers.
+--===============5064154994290065021==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/r1le5XVWvrPBOz_gYxS6U=
+v9dkEc=3D399"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3AI can smell? cheap clothes and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/Image_20241=
+109_181026_921.jpeg" alt=3D"=F0=9F=8D=B3AI can smell? cheap clothes and mor=
+e... | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Imagine you=E2=80=99re eyeing two pairs of jea=
+ns =E2=80=94 one priced at =E2=82=B9150 and another at =E2=82=B92,000. Whic=
+h one would you go for if money wasn=E2=80=99t a factor? Which would you as=
+sume is more durable, sustainable or just plain better?</p><p>Chances are, =
+many of us would pick the pricier pair, thinking, =E2=80=9CHigher price mus=
+t mean higher quality, right?=E2=80=9D But what if that=E2=80=99s just a my=
+th?</p><p>Turns out it might just be.<sup>1</sup> That=E2=80=99s what a rec=
+ent research by environmental charity Hubbub and international clothing bra=
+nd Primark says.<sup>2</sup></p><p>The idea was to spread the word about be=
+ing more sustainable by buying less and choosing clothes that last longer. =
+Because recycling worn-out clothes isn=E2=80=99t so simple. Just imagine, t=
+he average adult already has 118 items in their wardrobe, and a quarter of =
+them haven=E2=80=99t been worn in over a year!</p><p>So, to get their point=
+ across, researchers tested about 60 items, from jeans to hoodies to T-shir=
+ts, covering everything from budget to high-end UK brands. They wanted to s=
+ee how well these clothes held up against shrinkage, abrasion, colour runs,=
+ fading and overall durability.</p><p>And what they found out will blow you=
+r mind. Their tests showed that some budget pieces outperformed their price=
+y counterparts.</p><p>For example, they found women=E2=80=99s T-shirts unde=
+r =C2=A310 were tougher than the ones at =C2=A340, and hoodies priced at =
+=C2=A311-=C2=A320 held up better than the ones that cost three times more. =
+Even jeans priced at =C2=A315 rivalled the durability of those over ten tim=
+es the price!</p><p>The same went for men=E2=80=99s wear. A T-shirt under =
+=C2=A35 ranked second for durability out of 17 items tested, beating out op=
+tions ten times as expensive. Only the pricier men=E2=80=99s hoodies consis=
+tently came out on top.</p><p>So yeah, if you thought splurging meant getti=
+ng something that lasts, well, it=E2=80=99s not always the case. Still, we=
+=E2=80=99re a bit curious here. Maybe they should run a study in India too =
+and see if the results are similar? What say you?</p><p><strong>Here=E2=80=
+=99s a soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.co=
+m%2Fwatch%3Fv=3DY2zc2IeVX_g/1/0100019314281b17-28e41617-022e-4a6a-b453-a008=
+69169eca-000000/iXh45l3iF427qC5IHCVgliP8LVU=3D399" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">Ocean<=
+/a> by Anuv Jain</p><p>Thanks for the rec Megha Moda.</p><p><strong>What ca=
+ught our eye this week =F0=9F=91=80</strong></p><p><em>AI=E2=80=99s got sme=
+lling powers now!</em></p><p>Did you ever think your phone could smell thin=
+gs? It sure sounds nuts but that day might not be too far!</p><p>Because th=
+anks to some mind-blowing advances in artificial intelligence (AI), it can =
+now =E2=80=98smell=E2=80=99. Yup, AI now has its own version of a nose.</p>=
+<p>Scientists have created systems that can analyse chemical compounds in t=
+he air and identify specific scents and it=E2=80=99s something called =E2=
+=80=98digital olfaction=E2=80=99.</p><p>But how does it work, you ask?</p><=
+p>Well, when we smell something, we=E2=80=99re actually sensing tiny molecu=
+les floating in the air. These molecules bind to receptors in our nose, whi=
+ch then send signals to our brain.</p><p>And AI is doing something similar.=
+ However, instead of a nose and brain, it=E2=80=99s using sensors and machi=
+ne learning algorithms. And recently some scientists managed to trap the sc=
+ent molecules of a freshly cut plum, analyse their structure, and recreate =
+the scent from scratch!<sup>3</sup> This is something they=E2=80=99re calli=
+ng =E2=80=98Scent Teleportation=E2=80=99.</p><p>Imagine taking a super deta=
+iled photo, not of light, but of chemical signatures. That=E2=80=99s what t=
+hey did. And the result? The replica version of this scent smelled just lik=
+e a real plum, and that=E2=80=99s pretty amazing!</p><p>But what could we d=
+o with this digital smelling power?</p><p>A lot.</p><p>Imagine AI sniffing =
+out gas leaks before they become dangerous or spotting spoiled food before =
+it hits the shelves. Hospitals could even use AI to diagnose illnesses =E2=
+=80=94 some diseases actually have unique odours, which means AI could help=
+ doctors identify them. And how about environmental monitoring? AI could sn=
+iff out pollutants and keep our cities cleaner.</p><p>And think about savin=
+g the smell of your favourite moments like the bouquet from your wedding or=
+ the salty ocean breeze on a beach vacation. AI could personalise scents fo=
+r your home or even create fragrances to match your mood. So yeah, the poss=
+ibilities are endless.</p><p>But, of course, let=E2=80=99s talk about the b=
+igger picture too. If we let AI do all the smelling for us, will we become =
+too dependent on machines? Well, just like social media, which has its ups =
+and downs, relying on AI for our senses could have its pros and cons, and i=
+t all boils down to how much tech and AI we let into our daily lives.</p><p=
+>Maybe the key is to use this technology mindfully and enhance our experien=
+ces without losing what makes us human.</p><p>Nevertheless, one thing=E2=80=
+=99s for sure. AI is evolving faster than we ever imagined, and it=E2=80=99=
+s going to keep changing the way we live. Whether it=E2=80=99s seeing, hear=
+ing or even smelling, it=E2=80=99s helping us experience the world in ways =
+we never thought possible.</p><p>And who knows, maybe one day you=E2=80=99l=
+l even be able to share the scent of your morning coffee over a video call.=
+ So yeah, the future sure smells exciting.</p><p><strong>Infographic =F0=9F=
+=93=8A</strong></p><!--kg-card-begin: image--><figure class=3D"kg-card kg-i=
+mage-card"><img src=3D"https://cdn.finshots.app/images/2024/11/IMG_1201.PNG=
+" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto=
+; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p><st=
+rong>This Day in Financial History =F0=9F=93=9C</strong></p><p><em>8th of N=
+ovember, 1895 - A German Scientist discovered X-rays</em></p><p>On this day=
+, Wilhelm Roentgen stumbled upon something extraordinary: X-rays.</p><p>And=
+ it was purely by accident!</p><p>Roentgen, a curious physics professor, wa=
+s working with a special glass tube covered in black cardboard when he noti=
+ced something strange. Invisible rays were passing through the tube and lea=
+ving an impression on a nearby screen. Fascinated, he started experimenting=
+, placing objects between the tube and the screen to see what would happen.=
+<sup>4</sup> These rays seemed to pass through everything, but with differe=
+nt levels of clarity.</p><p>Curious, he asked his wife to place her hand in=
+ front of the tube. To his amazement, the result was an image of her bones =
+and a ring on her finger. And it was a breakthrough!</p><p>Roentgen realise=
+d that these =E2=80=9CX-rays=E2=80=9D could capture images of the body=E2=
+=80=99s inner structures because dense materials, like bones, absorb more o=
+f the rays than skin.<sup>5</sup> It was so groundbreaking that he was awar=
+ded the first-ever Nobel Prize in Physics in 1901.<sup>6</sup> He didn=E2=
+=80=99t even keep the prize to himself. Instead, he donated it all (worth o=
+ver $1.2 million today!) to his university.</p><p>And soon enough, his acci=
+dental discovery transformed medicine. Doctors could now see inside the hum=
+an body without surgery, making X-rays a medical game-changer. In fact, X-r=
+ays helped save President Ronald Reagan=E2=80=99s life in 1981 by quickly l=
+ocating a bullet in his chest.</p><p>X-rays opened doors beyond medicine, t=
+oo.<sup>7</sup> With powerful X-ray telescopes, scientists explored the sun=
+=E2=80=99s outermost layer, the corona, which emitted huge amounts of X-ray=
+s, neutron stars, and even black holes. NASA=E2=80=99s Mars rover used an X=
+-ray tool to detect elements in Martian rocks, revealing secrets of the pla=
+net=E2=80=99s surface.</p><p>So, the next time you need an X-ray or read ab=
+out space discoveries, remember Wilhelm Roentgen for accidentally shining a=
+ light on the invisible.</p><p><strong>Readers Recommend =F0=9F=97=92=EF=B8=
+=8F</strong></p><p>This week our reader Sakshi Srivastava recommends readin=
+g <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.go=
+odreads.com%2Fbook%2Fshow%2F19501.Eat_Pray_Love/1/0100019314281b17-28e41617=
+-022e-4a6a-b453-a00869169eca-000000/KyIR2_01dWzl7oUo8H8dvnnqV1U=3D399" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">Eat, Pray, Love</a>, a book by Elizabeth Gilbert.</p><p>Saksh=
+i describes this as a soul-searching memoir that follows the author=E2=80=
+=99s year-long journey through Italy, India and Bali. It=E2=80=99s a heartf=
+elt exploration of self-discovery, spirituality and love, inviting readers =
+to embrace life=E2=80=99s varied and transformative experiences. This book =
+is truly a delight to read, she says.</p><p>Thanks for the rec, Sakshi!</p>=
+<h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:26px; font-weight:700; =
+margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</h3><p>It=E2=80=99s=
+ time to announce the winner of our previous weekly quiz. And the winner is=
+=E2=80=A6=F0=9F=A5=81</p><p><strong>Ojas Paliwal</strong>. Congratulations!=
+ Keep an eye on your inbox and we=E2=80=99ll get in touch with you soon to =
+send over your Finshots merch. And for the rest of you, we=E2=80=99ve moved=
+ the quiz to our weekly wrapup. So make sure you answer all the questions c=
+orrectly by 12 noon on November 16, 2024 (Saturday) and tune in here next w=
+eek to check if you got lucky.</p><p>Anyway, that=E2=80=99s it from us this=
+ week. We=E2=80=99ll see you next Sunday!</p><p>Until then, don=E2=80=99t f=
+orget to tell us what you thought of today=E2=80=99s newsletter. And send u=
+s your book, music, business movies, documentaries or podcast recommendatio=
+ns. We=E2=80=99ll feature them in the newsletter! Just hit reply to this em=
+ail (or if you=E2=80=99re reading this on the web, drop us a message: <a hr=
+ef=3D"mailto:morning@finshots.in" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">morning@finshots.in</a>=
+).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em>Don=E2=80=99t forget to share t=
+his edition on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edi=
+tion%2520where%2520we%2520talk%2520about%2520AI's%2520sniffing%2520capabili=
+ties%252C%2520durability%2520of%2520street%2520wear%2520and%2520more.%2520h=
+ttps%253A%252F%252Fditto.sh%252Fssmkx1/1/0100019314281b17-28e41617-022e-4a6=
+a-b453-a00869169eca-000000/7aFVGuUSv_me3hNixyHcnchvsdY=3D399" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%=
+2Fditto.sh%2Fblf4ti/1/0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca=
+-000000/IZfLphP2eMUcynlcT3AsMoFfU5s=3D399" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> a=
+nd <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fkftub0%26via=3Dfinsh=
+ots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520t=
+alk%2520about%2520AI's%2520sniffing%2520capabilities%252C%2520durability%25=
+20of%2520street%2520wear%2520and%2520more./1/0100019314281b17-28e41617-022e=
+-4a6a-b453-a00869169eca-000000/tdNh0bEGdAfgr_CPhozbjTSLM9I=3D399" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">X</a>.</em></p><p><em><em>Sources:</em> BBC [<a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Farticles=
+%2Fczxvkxnwpnno/1/0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000=
+000/a1yMdwH9YLXTGRU12U9DQIupEWA=3D399" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">1</a>], Hubbub [<a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fhubbub.org=
+.uk%2Fworn-out-new-research-on-clothing-durability-raises-big-questions/1/0=
+100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/bRgNsYKJbC7hGep=
+YOOIVNSymZ0k=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">2</a>], Osmo [<a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.osmo.ai%2Fblog%2Fupdate-sce=
+nt-teleportation-we-did-it/1/0100019314281b17-28e41617-022e-4a6a-b453-a0086=
+9169eca-000000/dyAL0ol-2cr_n415OPYSyetf2Uw=3D399" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>],=
+ Indian Express [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.osmo.ai%2Fblog%2Fupdate-scent-teleportation-we-did-it/2/010001=
+9314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/oVP-FZm-AQY1xqv5Hs7b=
+2Qy_LYM=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">4</a>], NASA [<a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fscience.nasa.gov%2Fems%2F11_xrays%2F=
+/1/0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/agzqOdGUaVK=
+mKHO3gwDhheHFFAg=3D399" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">5</a>], The Conversation [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftheconversation=
+.com%2Fon-the-120th-anniversary-of-the-x-ray-a-look-at-how-it-changed-our-v=
+iew-of-the-world-50154/1/0100019314281b17-28e41617-022e-4a6a-b453-a00869169=
+eca-000000/_YJm42KsYTqhijJlWUj3Dcc1LlI=3D399" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">6</a>], Art=
+s and Culture [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fartsandculture.google.com%2Fstory%2Fx-ray-%25E2%2580%2593-a-fascinat=
+ing-discovery-that-changed-the-world-deutsches-roentgen-museum%2FfQVBTDUiDo=
+qWKw%3Fhl=3Den/1/0100019314281b17-28e41617-022e-4a6a-b453-a00869169eca-0000=
+00/3SXfCIXQcM8hqrf9Io-F8Cl9wiM=3D399" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">7</a>]</em></p><p>=
+=F0=9F=93=A2About 30% medicines in India are fake. Yup! But how? Check out =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.yout=
+ube.com%2Fwatch%3Fv=3DIgnjv4RjkvM/1/0100019314281b17-28e41617-022e-4a6a-b45=
+3-a00869169eca-000000/6KJJGxNUz8aKm6oBqoERPGjVULA=3D399" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+this special episode</a> of FinshotsTV for all the answers.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019314281b17-28e41617-022e-4a6a-b4=
+53-a00869169eca-000000/GYN-Akm_jb1Hc22oXXo8pr46q9g=3D399" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019314281b17-28e41617-022e-4a6=
+a-b453-a00869169eca-000000/uK7dVWc4MCGHR0LMO7exYHrgTqE=3D399" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019314=
+281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/cnUgQ9L1xivXqRYC8O-7QkeP=
+w1Y=3D399" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F803a5700-d201-491a-a2d7-b4de471c024d%2F/1/010001=
+9314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/T7EiXrHGkPbp4tKbgb4Q=
+-Jd0rj8=3D399" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9314281b17-28e41617-022e-4a6a-b453-a00869169eca-000000/P1nxqJZvsHCtYFbbpIiE=
+JainEN8=3D399" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5064154994290065021==--

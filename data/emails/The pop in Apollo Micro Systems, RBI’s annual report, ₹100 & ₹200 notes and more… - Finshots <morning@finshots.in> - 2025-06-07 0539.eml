@@ -1,0 +1,439 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:734f:b0:218:386f:fb9d with SMTP id v15csp259756pzc;
+        Fri, 6 Jun 2025 20:39:01 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHlMyl7ru/1Phe/Z/wDn1xipk0lm5np6fdEm4cnQhWcbsV+RacuxfQDD+HdSbhUyiYcCko2
+X-Received: by 2002:a05:622a:22a5:b0:4a3:96b7:2a73 with SMTP id d75a77b69052e-4a5b9e220e9mr102543431cf.16.1749267541431;
+        Fri, 06 Jun 2025 20:39:01 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1749267541; cv=none;
+        d=google.com; s=arc-20240605;
+        b=S8ROuN9zVNSmk4Kgtvo7HkzsJ0jKmYW2CKKb9zvfeR9w8J1NvNQdPL8P7bZ5Bvcjiz
+         dT5iXvgKv9Mi0sQ9hmnDe63nPCUnf6DJxHnT2pcRTCHlKZiTroTv180BY/G1SFmJq8P/
+         aiIQlmRInBBUxUFmejV5ee9gTaOvjSwEB09sPdSqe9XiKbMapik8UB/QBQoQ1oiPdib0
+         3RiZ2nCaWb57m68D25TWdwMtSx/CE9FwAM67KoNoQbtz6Js8q2DB+rPhuHR7TxvfksZc
+         6xJlgOSYnUW11+fijPDE/ZLT8Cq0FDaO6BWZx3sS9NWe5QfzlUaykvi1KDiWtrxK/duy
+         f7gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=60Wk1NsHBxuzYA+n2hLB4iYmCyl6zdmXFX7Uht4tHec=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=PZvFAzjILEFZGBsT1//C7NHvpd313mI2EnlSudqLbIjPoMBQeIxG/0t/7zwPCdEFhp
+         21zU+y4Oo5vIFnmCIALo2yGcpPRHnEzCNF9fIl9m9MrcB/ybwSEjmAz9Gafa/NnOhnaX
+         YSEUCIT1guwUOeKw5G1nOyD6CHqZGNkKek611OzbIirWy6AxZIPgzOtRsGvkamdMpD7o
+         N+YhIEuZZDqmH8SKPGLKnAUEDFXgr5M4VCP+9MeGJBNHbqqmwqpQPUSbtGbRC4BJbiuQ
+         /b4XHNJ8x9kBWiEOnBIvIX+8JLeaD+W6CqBUe7Pwu5M/wkCXBnsHysvfVI9T21w+Owul
+         yjiQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hT43WR5+;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jInChkV4;
+       spf=pass (google.com: domain of 0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@mailer.finshots.in designates 54.240.10.44 as permitted sender) smtp.mailfrom=0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@mailer.finshots.in
+Return-Path: <0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@mailer.finshots.in>
+Received: from a10-44.smtp-out.amazonses.com (a10-44.smtp-out.amazonses.com. [54.240.10.44])
+        by mx.google.com with ESMTPS id d75a77b69052e-4a61989b1e1si29958811cf.394.2025.06.06.20.39.01
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 06 Jun 2025 20:39:01 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@mailer.finshots.in designates 54.240.10.44 as permitted sender) client-ip=54.240.10.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hT43WR5+;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jInChkV4;
+       spf=pass (google.com: domain of 0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@mailer.finshots.in designates 54.240.10.44 as permitted sender) smtp.mailfrom=0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1749267541;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=pAXP7FUHyJvWZeaxv/53stnCOvifClDkA5PFhkcfbiw=;
+	b=hT43WR5+xWGRQuMknrDhW9W5/HYxgYrOruy0MbKQ3iBTegITV0SPvhl+1e92UQlp
+	FyOhDqvscuT4L87BjmmycrR34dFX0X9qrHhHyTspDvsbEfJKltm3J+JdT7UaMwC2Smb
+	MY87/Z9JMcB0OaoHufx+xE1yiIGdJSJFVno71Ql8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1749267541;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=pAXP7FUHyJvWZeaxv/53stnCOvifClDkA5PFhkcfbiw=;
+	b=jInChkV4WnJcBocG/6XorKlZlFTcqhI8R1EQ0eFRUn+gOyBGHDx9sMfh9rh+Qe6O
+	0bDvdXxYVUbsWr91aUQLlrRkFXumH0atRM4qiJOj9KawSwFScrtvZWCAv3QvgvO1Hfd
+	7qtDbXIMZd9XVxaCvzvBR1bFDXd41QiddQ+NzabI=
+Content-Type: multipart/alternative;
+ boundary="===============0847511595410428249=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?The_pop_in_Apollo_Micro_Systems=2C_RBI=E2=80=99s_annual_report=2C_?=
+ =?utf-8?q?=E2=82=B9100_=26_=E2=82=B9200_notes_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 7 Jun 2025 03:39:00 +0000
+Message-ID: <0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.07-54.240.10.44
+
+--===============0847511595410428249==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrapup, we take a look at the RBI’s annual report, China’s rare earth mineral squeeze and its impact on India’s auto industry, SEBI’s new rules for the F&O market, the push for smaller denomination notes and India's plan to revamp its aviation sector.
+
+And for this week’s markets edition, we break down what's driving the rally at Apollo Micro Systems. Is it the growing defence narrative? Big export orders? Or is it all just hype? Click here to read the full markets story and find out.
+
+Meanwhile, here’s a recap of what we wrote over the week...
+
+
+The RBI Annual Report decoded
+
+The RBI just handed over a record ₹2.69 lakh crore surplus to the government — its biggest ever.
+
+But beyond the headline, we broke down what drove this, how rural India held up consumption, why gold loans are becoming a regulatory headache and why the digital rupee’s circulation is up 334% despite barely being used.
+
+Check out our Monday newsletter to know more.
+
+
+When rare earth magnets become auto industry’s weakest link
+
+Rare earth magnets are tiny. But without them, cars don’t move. They’re critical for making components like seat motors, power steering and electric drivetrains. And with China tightening its grip on these crucial materials, India’s auto sector is feeling the heat.
+
+The bad news? India has the world’s fifth-largest rare earth reserves but barely produces or processes them. And while the government is rolling out new policies and pilot projects, we’re still years away from building a reliable mine-to-magnet supply chain.
+
+Check out Tuesday’s story to know what’s next.
+
+
+A simple explainer on SEBI’s new F&O rules
+
+The SEBI recently issued a 21-page circular to clean up F&O trading. From delta-adjusted exposure to smarter ban rules, tighter position limits and new pre-open sessions — the changes could impact everyone from retail traders to algo desks.
+
+And while it may all sound technical, the message is clear: trade all you want, but do it with real risk awareness and actual liquidity.
+
+Check out our Wednesday story for the full breakdown. 
+
+
+India wants more lower denomination notes?
+
+No, ₹500 notes aren’t being withdrawn. But what is happening is a push to get more ₹100s and ₹200s into ATMs. 
+
+We broke down the reasons — from rising counterfeits to the push for digital payments — and explained what this shift means for the economy, your wallet and the RBI’s printing bill.
+
+Spoiler: Replacing big notes with smaller ones could cost thousands of crores. Check out Thursday's newsletter to find out why.
+
+
+Can India become an aviation superpower?
+
+India wants to be more than just a passenger aviation giant, it wants to be an MRO (Maintenance, Repair and Overhaul) hub too.
+
+Right now, we send most aircraft abroad for repairs. But with air travel booming, the government wants to localise aircraft maintenance and grab a slice of a $4 billion opportunity.
+
+That means fixing our messy tax regime, building hangars, training engineers and easing red tape. Can we pull it off? Find out in our Friday story.
+
+Finshots Weekly Quiz 🧩
+
+Here’s your chance to win some exclusive Finshots merch. All you have to do is click on 👉🏽this link, answer all the questions correctly by 12 noon on June 13 (Friday) and tune in to our Sunday newsletter aka Sunny Side Up next week to check if you got lucky.
+
+That’s it from us this week. Have a great weekend!
+
+Liked this wrapup? Don’t forget to share it on WhatsApp, LinkedIn and X.
+
+
+Break the Chain!
+
+Taking the step to buy term insurance is a powerful decision. By securing your future, you’re not only protecting yourself, but also setting an example for your family and friends.
+
+If you ever need guidance or support, Ditto’s IRDAI-certified advisors are here to listen and help. Click here to book a free call.
+--===============0847511595410428249==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/HID_tJsXWOA4K43VlS9DY=
+f2dbNw=3D429"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The pop in Apollo Micro Systems, RBI=E2=80=99s annual report, =E2=
+=82=B9100 &amp; =E2=82=B9200 notes and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/weekly-wrap=
+up1--3-.jpg" alt=3D"The pop in Apollo Micro Systems, RBI=E2=80=99s annual r=
+eport, =E2=82=B9100 &amp; =E2=82=B9200 notes and more=E2=80=A6 | Finshots D=
+aily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In this week=
+=E2=80=99s wrapup, we take a look at the RBI=E2=80=99s annual report, China=
+=E2=80=99s rare earth mineral squeeze and its impact on India=E2=80=99s aut=
+o industry, SEBI=E2=80=99s new rules for the F&amp;O market, the push for s=
+maller denomination notes and India's plan to revamp its aviation sector.</=
+em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">And for this we=
+ek=E2=80=99s markets edition, we break down what's driving the rally at Apo=
+llo Micro Systems. Is it the growing defence narrative? Big export orders? =
+Or is it all just hype? </em><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fwhats-the-buzz-around-apollo-m=
+icro-systems%2F/1/0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000=
+000/QVrwfeIoYYupdzckszzjaKxs1jU=3D429" rel=3D"noreferrer" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">Click here</em></a><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))"> to read the full markets stor=
+y and find out.</em></p><p>Meanwhile, here=E2=80=99s a recap of what we wro=
+te over the week...</p><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-rbi-annual-report-decod=
+ed" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong=
+ style=3D"color:color(var(--darkgrey) l(-5%))">The RBI Annual Report decode=
+d</strong></h3><p>The RBI just handed over a record =E2=82=B92.69 lakh cror=
+e surplus to the government =E2=80=94 its biggest ever.</p><p>But beyond th=
+e headline, we broke down what drove this, how rural India held up consumpt=
+ion, why gold loans are becoming a regulatory headache and why the digital =
+rupee=E2=80=99s circulation is up 334% despite barely being used.</p><p>Che=
+ck out our <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ffinshots.in%2Farchive%2Fthe-rbi-annual-report-decoded-2024-25-fy25%2F/1/=
+0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/sFaYAOrXdI9We3=
+w3O01YS37MjKY=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><u>Monday newsletter</u></a> to know=
+ more.</p><h3 id=3D"when-rare-earth-magnets-become-auto-industry%E2%80%99s-=
+weakest-link" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2e=
+m"><strong style=3D"color:color(var(--darkgrey) l(-5%))">When rare earth ma=
+gnets become auto industry=E2=80=99s weakest link</strong></h3><p>Rare eart=
+h magnets are tiny. But without them, cars don=E2=80=99t move. They=E2=80=
+=99re critical for making components like seat motors, power steering and e=
+lectric drivetrains. And with China tightening its grip on these crucial ma=
+terials, India=E2=80=99s auto sector is feeling the heat.</p><p>The bad new=
+s? India has the world=E2=80=99s fifth-largest rare earth reserves but bare=
+ly produces or processes them. And while the government is rolling out new =
+policies and pilot projects, we=E2=80=99re still years away from building a=
+ reliable mine-to-magnet supply chain.</p><p>Check out <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhen=
+-rare-earth-magnets-become-auto-industrys-weakest-link%2F/1/0100019748786b9=
+5-b8981442-1e81-4691-9a0c-58c2fe729324-000000/SdAyAX-0NRIkY9IRPHqoMjcIdjg=
+=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Tuesday=E2=80=99s story</u></a> to know what=
+=E2=80=99s next.</p><h3 id=3D"a-simple-explainer-on-sebi%E2%80%99s-new-fo-r=
+ules" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><stro=
+ng style=3D"color:color(var(--darkgrey) l(-5%))">A simple explainer on SEBI=
+=E2=80=99s new F&amp;O rules</strong></h3><p>The SEBI recently issued a 21-=
+page circular to clean up F&amp;O trading.=C2=A0From delta-adjusted exposur=
+e to smarter ban rules, tighter position limits and new pre-open sessions =
+=E2=80=94 the changes could impact everyone from retail traders to algo des=
+ks.</p><p>And while it may all sound technical, the message is clear: trade=
+ all you want, but do it with real risk awareness and actual liquidity.</p>=
+<p>Check out our <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Ffinshots.in%2Farchive%2Fa-simple-explainer-on-sebis-new-f-o-rules%=
+2F/1/0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/uXF7bgZKn=
+e94x9NqpOEWPAqO6hI=3D429" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>Wednesday story</u></a> for =
+the full breakdown.=C2=A0</p><h3 id=3D"india-wants-more-lower-denomination-=
+notes" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><str=
+ong style=3D"color:color(var(--darkgrey) l(-5%))">India wants more lower de=
+nomination notes?</strong></h3><p>No, =E2=82=B9500 notes aren=E2=80=99t bei=
+ng withdrawn. But what is happening is a push to get more =E2=82=B9100s and=
+ =E2=82=B9200s into ATMs.=C2=A0</p><p>We broke down the reasons =E2=80=94 f=
+rom rising counterfeits to the push for digital payments =E2=80=94 and expl=
+ained what this shift means for the economy, your wallet and the RBI=E2=80=
+=99s printing bill.</p><p>Spoiler: Replacing big notes with smaller ones co=
+uld cost thousands of crores. Check out <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findia-wants-more-lo=
+wer-denomination-notes%2F/1/0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe=
+729324-000000/SyQpmRE2DeGykNWAduqCwuQZ07Y=3D429" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Thurs=
+day's newsletter</u></a> to find out why.</p><h3 id=3D"can-india-become-an-=
+aviation-superpower" style=3D"font-size:26px; font-weight:700; margin:0.5em=
+ 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">Can India b=
+ecome an aviation superpower?</strong></h3><p>India wants to be more than j=
+ust a passenger aviation giant, it wants to be an MRO (Maintenance, Repair =
+and Overhaul) hub too.</p><p>Right now, we send most aircraft abroad for re=
+pairs. But with air travel booming, the government wants to localise aircra=
+ft maintenance and grab a slice of a $4 billion opportunity.</p><p>That mea=
+ns fixing our messy tax regime, building hangars, training engineers and ea=
+sing red tape.=C2=A0Can we pull it off? Find out in our <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fcan=
+-india-become-an-aviation-superpower%2F/1/0100019748786b95-b8981442-1e81-46=
+91-9a0c-58c2fe729324-000000/8qg1KU-ek3osaY-AhkEvvNwrE5I=3D429" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>Friday story</u></a>.</p><p><strong style=3D"color:color(var(--dar=
+kgrey) l(-5%))">Finshots Weekly Quiz =F0=9F=A7=A9</strong></p><p>Here=E2=80=
+=99s your chance to win some exclusive Finshots merch. All you have to do i=
+s click on <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fquiz.qshala.com%2Fqtest%2F19dbbeeb795f402980d123677d35b544/1/01000197487=
+86b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/TYlNcMLOmmA1ITPMk6yxpgr6r=
+Uk=3D429" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">=F0=9F=91=89=F0=9F=8F=BDthis=
+ link</a>, answer all the questions correctly by 12 noon on June 13 (Friday=
+) and tune in to our Sunday newsletter aka <em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">Sunny Side Up</em> next week to check if you got lucky.</=
+p><p>That=E2=80=99s it from us this week. Have a great weekend!</p><p><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">Liked this wrapup? Don=E2=80=
+=99t forget to share it on </em><a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DRare%2520earth%252=
+0minerals%2520squeeze%252C%2520new%2520F%2526O%2520rules%252C%2520the%2520p=
+ush%2520for%2520smaller%2520notes%2520and%2520more%2520in%2520our%2520weekl=
+y%2520wrapup.%2520https%253A%252F%252Fditto.sh%252Fjxlp2t/1/0100019748786b9=
+5-b8981442-1e81-4691-9a0c-58c2fe729324-000000/zL2Q008VLNi138gGXFtmakkmMe8=
+=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em>=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.link=
+edin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fxairyn=
+/1/0100019748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/arLkt7XaCE6=
+hj-C8M8SPxOeo_3A=3D429" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--da=
+rkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) =
+l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fmf5e=
+6h%26via=3Dfinshots%26text=3DRare%2520earth%2520minerals%2520squeeze%252C%2=
+520new%2520F%2526O%2520rules%252C%2520the%2520push%2520for%2520smaller%2520=
+notes%2520and%2520more%2520in%2520our%2520weekly%2520wrapup./1/010001974878=
+6b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/MmaU5Jtg7o-30Nz0U1eytjuNzE=
+o=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr=
+ style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px=
+; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wid=
+th=3D"100%"><h3 id=3D"break-the-chain" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">Break the Chain!</h3><figure class=3D"kg-card k=
+g-image-card"><img src=3D"https://cdn.finshots.app/images/2025/01/Testimoni=
+al--Shivani.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"2000=
+" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; m=
+ax-width:700px"></figure><p>Taking the step to buy term insurance is a powe=
+rful decision. By securing your future, you=E2=80=99re not only protecting =
+yourself, but also setting an example for your family and friends.</p><p>If=
+ you ever need guidance or support, Ditto=E2=80=99s IRDAI-certified advisor=
+s are here to listen and help.=C2=A0<a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fditto.sh%2F5qz5nj%3Fref=3Dfinshots.in/1/0100019=
+748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/FKkzYutgi4GrZ1NzH-_WB=
+GrvOLY=3D429" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">Click here to book a free =
+call</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019748786b95-b8981442-1e81-4691-9a=
+0c-58c2fe729324-000000/oaVWZ57tGsYRpqFnju7Pe8ooal0=3D429" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019748786b95-b8981442-1e81-469=
+1-9a0c-58c2fe729324-000000/NDwiqQDQ1DTRDFS8xtV0nuGE5fw=3D429" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019748=
+786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/NmdXjREANNmwoXsVW-qC_zrl=
+_ZA=3D429" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fb5d147b9-8e3b-4f1f-817c-68f6884167d3%2F/1/010001=
+9748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/G_-P9a8N0DbljFjVuYvp=
+c-9VRCQ=3D429" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9748786b95-b8981442-1e81-4691-9a0c-58c2fe729324-000000/TRh1M9uGNge6GXpm-0lv=
+NGgCL7w=3D429" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0847511595410428249==--

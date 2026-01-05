@@ -1,0 +1,545 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:2590:b0:345:6476:1a15 with SMTP id k16csp1239031pzd;
+        Sat, 22 Nov 2025 19:40:07 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEcZVItIgAVC2AIhnuabrMkoNsKeEas1N6wk12M5Eqyv8pgsxStvSOBZHKTR+Jcfzp5WHbJ
+X-Received: by 2002:ac8:594e:0:b0:4ed:65d9:162a with SMTP id d75a77b69052e-4ee58832d59mr107381041cf.34.1763869207472;
+        Sat, 22 Nov 2025 19:40:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1763869207; cv=none;
+        d=google.com; s=arc-20240605;
+        b=hGnQ3AWv0Zs0Ujd3eWchbNF8QQH8v1qxTtm1JI1vrOnJUi06J2z9dF+3GjEyWd+xB1
+         kgGHhrGniS5q3V4R0wxdfqDCqk5fiQKxP6PnKySzo5U0WPDlD3J+gdewTMRmYDflyD6S
+         RaZ2QouU9zj1oQkFhgNQiulzFwINvjSO2pQkYP4TJwOnVJjuHRXGzbB3IkvrUvFAi3Tb
+         rCtdq7sUNTCBOgqc9BN9Ai6gQt7pnOBwdRNWn+XUPnU+YC26K6NjqrpEmKzoEdcp2LrN
+         xQ9HKfd3ZQK1Yr5sSQt2zIDe7l/dBig+d8qq3IWV26pBbGzKKaAwL7AjAJdNf3+HeqhC
+         iMpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=4zdN2ZImPbTWG4GKMX9v/mgBSWGAVUkVLMTaUXyI5WM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=UV7A5Jk26jxL3OVsetZQOuyVIWyOMD7YKGRVhrOl5KSE6lUZ1vn3IPwbKyqHKukvDC
+         lVPrGL6SUm+dPQ1cK3AAMNu3yCK1s8IWQsq0tBsVkdu013qCnPo8W9Ahrgo0olcTnHrD
+         k4vOZkeRTZcAeg83ywTXlm8/2JffJkh6ut+57BcMcsvjBPSeOYfUXCY32AIXti+yY9xT
+         R5XrDFyMobJp3DblczdIP9fweRH25WNgc9hlEnhYy9FGJ9Z4xpMHkIWLOUcxHD9+T26o
+         dSeWpguZ2YMoLLkyHfF1WCJKqeM6/RZxorvfTkqLSUThBXiJ4g6YKms3VzJwX8g05pBp
+         OlNA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=l4+C02MA;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=PaxNWsZu;
+       spf=pass (google.com: domain of 0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@mailer.finshots.in designates 54.240.11.9 as permitted sender) smtp.mailfrom=0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@mailer.finshots.in
+Return-Path: <0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@mailer.finshots.in>
+Received: from a11-9.smtp-out.amazonses.com (a11-9.smtp-out.amazonses.com. [54.240.11.9])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8846e67bc3csi32542426d6.1630.2025.11.22.19.40.07
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 22 Nov 2025 19:40:07 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@mailer.finshots.in designates 54.240.11.9 as permitted sender) client-ip=54.240.11.9;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=l4+C02MA;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=PaxNWsZu;
+       spf=pass (google.com: domain of 0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@mailer.finshots.in designates 54.240.11.9 as permitted sender) smtp.mailfrom=0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1763869207;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=c7zbYL5aoRxJ+7alnq6oQlb9l1o8utKEqVKxU9t02zM=;
+	b=l4+C02MApAX472/VaCLiW0gvtjuGYCCcgNvyT9ZGsll8Myd53VCpx03DusKAJn9o
+	0RebFKS4YHn7nwAktGaxHJ0CxJNVBG/RiiSOWx7bFIPOEBt3PMXVdn2KZ4Q+R+4CWQT
+	Lrn8UleYyo8wr8akD59KsKM9u/1raKf5ZFoEwhlc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1763869207;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=c7zbYL5aoRxJ+7alnq6oQlb9l1o8utKEqVKxU9t02zM=;
+	b=PaxNWsZukDlSISgJNxA8qP91MK1JjcjTZiTkUdwaP8tUNygy0IZqW7nBR+1smCmy
+	bCJbM2uyheZh2tpyCdMqlAzHG1z+fy16gSS8+6R6+XKG+zs/6+a4PxSbjmdDn0lqggd
+	CCVeRImjOK+Az8vRnJBKLFAWk/NAcC/HjF2WnxXs=
+Content-Type: multipart/alternative;
+ boundary="===============7903685024210500901=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Neglected_heritage=2C_drinkable_seawater=2C_and_more?=
+ =?utf-8?q?=2E=2E=2E?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 23 Nov 2025 03:40:06 +0000
+Message-ID: <0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.11.23-54.240.11.9
+
+--===============7903685024210500901==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Earth might be known as the ‘blue planet’ because nearly 70% of its surface is water, but most of it isn’t fit for drinking. Oceans and seas make up 97% of all water — far too salty to drink, farm with, or use directly.
+
+Well… what if we could make all that seawater usable?
+
+That’s where desalination comes in: removing salt from seawater to get freshwater. In theory, it solves everything.
+
+But here’s the catch: it’s expensive.
+
+Think about your kitchen water purifier. It works beautifully when the input is river water or treated freshwater. But ask it to handle seawater and the energy costs would spike, the membranes would clog, and the filters would wear out within days.
+
+Now scale that up to an entire town, and desalination becomes a money pit — high-pressure pumps, RO membranes, electricity bills, and constant maintenance. Salt damages everything it touches. In regions with extremely high salinity, the equipment may not even work reliably.
+
+So yes, desalination works, but not without dehydrating your wallet first!
+
+And that’s where IIT-Bombay and Monash University’s research comes in.
+
+They’ve created a highly efficient, two-faced Janus film, officially called NCF@PH. So what does it do exactly?
+
+Traditional systems rely on reverse osmosis, forcing seawater through a membrane using high pressure. And as salinity increases, so do pressure and costs. Which is why the researchers wanted something that doesn’t use pressure at all.
+
+Their solution is a solar-powered system called SunSpring. This engineered material produces 18 litres of freshwater per square meter everyday, more than 2 times that of regular systems which make about 7 litres of water per square meter. It does this by having 2 faces — a sun facing side that captures sunlight efficiently, and a water facing side that lets the water vapour pass through it.
+
+There’s another clever detail. Traditional solar stills use the same glass surface to admit sunlight and condense vapour. Once droplets form, they block light and reduce heating.
+
+SunSpring avoids this by separating the jobs. Evaporation happens at the film; condensation happens on a Peltier cooler — a device that becomes cold when powered. This keeps the glass clear and the heating uninterrupted.
+
+Since this is still a prototype, Professor Subramaniam Chandramouli of IIT-Bombay says it costs three times as much as a regular RO system. But once production goes factory level, it should bring prices down. So for the time being, it’s being deployed where it’s needed most: at a school where the children can get 300 litres of pure water per day. And if all goes well, we might even see a pilot plant where it can shine best: Rann of Kutch, one of the most saline regions in India. Interesting, isn’t it?
+
+Here’s a soundtrack to put you in the mood 🎵
+
+i wrote you a song by Tanmay Arora
+
+You can thank our reader, Simran Verma, for this beautiful rec!
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Why does India neglect its lesser known heritage?
+
+What’s common between George Orwell and Bankim Chandra Chatterjee?
+
+You could say they were both celebrated writers. And you’d be absolutely right. But there’s something else too. They were born in the British Bengal Presidency. And the homes where they spent small but significant slices of their lives are falling apart today, despite supposedly being under government care as heritage sites.
+
+Let’s start with Orwell. Born Eric Arthur Blair in Motihari, in Bihar’s East Champaran district, he spent just about a year there before his mother took him and his sister back to England. His father, a British officer, worked in the Opium Department during colonial rule. And while the birthplace of the man who wrote Animal Farm and 1984 should ideally be something Bihar proudly preserves, the reality is sadly the opposite. The building’s roof has caved in. Birds, insects, and snakes, everyone seems to have claimed their own corner. Cows and pigs stroll in whenever they please, and the whole place looks eerily like, well, an actual animal farm. Irony just writes itself sometimes.
+
+Most people in Bihar barely know Orwell existed, let alone that he shaped modern English literature. And the state government, despite bearing responsibility for its upkeep, simply does not have the time, money, or attention to spare. It’s just another forgotten structure in a state grappling with poverty, unemployment, and a broken education system.
+
+The other house that recently made headlines is in West Bengal — Bankim Chandra Chatterjee’s ancestral home in Naihati, where he wrote Vande Mataram, a composition that went on to become the national song. It’s supposed to be preserved by the state government. Yet neglect shows up everywhere. Peeling paint, seepage-stained walls, dim lighting and no proper air conditioning to protect artifacts. Ironically again, India marked 150 years of Vande Mataram just a few weeks ago, celebrating the very legacy this house represents.
+
+Now, here’s the thing. Technically, the state government insists that the house isn’t in ruins, and there’s a political disagreement around this between the Centre and the State. But that’s not Finshots’ lane, so we’ll park that conversation aside.
+
+Instead, what’s really got us thinking is this. Why do heritage sites remain neglected even after being declared heritage sites, and even when they could draw tourism?
+
+One big reason is funding. Look, India’s heritage conservation is chronically under financed. The Archaeological Survey of India (ASI), which looks after 3,695 centrally protected monuments, got just ₹1,270 crore for FY26. That’s only about 0.08% of total government expenditure. Break it down and it’s roughly ₹34.5 lakh a year per monument. That isn’t nearly enough to restore, secure, maintain, and modernise thousands of old structures.
+
+Between 2010 and 2023, ASI’s budget barely moved in the ₹1,200-₹1,500 crore range, even as inflation rose and buildings aged. Meanwhile, the Culture Ministry budget is spread thin across dozens of museums, academies, libraries, and cultural institutions.
+
+So if centrally protected monuments are stretched this thin, imagine what happens to state-level heritage buildings. Their archaeology departments rely on fragmented funding, irregular grants, and political priorities. If a site doesn’t promise tourism potential, funding often dries up before it arrives.
+
+Then there’s the classic maze of bureaucracy. Multiple agencies, paperwork loops, and endless approvals drag processes out for years. A CAG report once found that 70% of ASI monuments were in “neglected condition” largely because of administrative delays. And the same slowdown plays out across states. Even Bankim Chatterjee’s house took years to simply get heritage status, because officials had to prove that the structure held “architectural value”, even though history itself was the real value.
+
+And of course, manpower. In Bihar, officials admit that Orwell’s house isn’t a priority right now because they have too many other projects underway and too few people to execute them. Naturally, sites generating more tourist footfall get faster attention because preservation also needs revenues to justify itself.
+
+Like Orwell wrote, “All animals are equal, but some animals are more equal than others.” Turns out, heritage sites follow the same rulebook.
+
+So yeah, while the political blame games rage on and budgets stretch thinner each year, these quiet old homes are left to weather time on their own. They wait silently, hoping someone will notice before it’s too late. Whether they’ll eventually get a second life is something we’ll just have to wait and see.
+
+Infographic 📊
+
+Readers Recommend 🗒️
+
+This week, our reader, Neeraj Talagani, recommends reading Build, Don’t Talk by Raj Shamani.
+
+The book dives into all the things we were never really taught in school like how to sell, build relationships, negotiate, manage our mental health, network effectively, and handle personal finance. In short, the real-world skills we need to succeed as we grow.
+
+Neeraj tells us the topics feel incredibly relatable too. Thanks for the recommendation, Neeraj!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message at morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============7903685024210500901==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/bNaPgMTUkA9-brs3y-s4T=
+IJ0oj8=3D453"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Neglected heritage, drinkable seawater, and more...</=
+h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/11/heritage-ho=
+mes.jpg" alt=3D"=F0=9F=8D=B3Neglected heritage, drinkable seawater, and mor=
+e... | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Earth might be known as the =E2=80=98blue plan=
+et=E2=80=99 because nearly 70% of its surface is water, but most of it isn=
+=E2=80=99t fit for drinking. Oceans and seas make up 97% of all water =E2=
+=80=94 far too salty to drink, farm with, or use directly.</p><p>Well=E2=80=
+=A6 what if we could make all that seawater usable?</p><p>That=E2=80=99s wh=
+ere desalination comes in: removing salt from seawater to get freshwater. I=
+n theory, it solves everything.</p><p>But here=E2=80=99s the catch: it=E2=
+=80=99s expensive.</p><p>Think about your kitchen water purifier. It works =
+beautifully when the input is river water or treated freshwater. But ask it=
+ to handle seawater and the energy costs would spike, the membranes would c=
+log, and the filters would wear out within days.</p><p>Now scale that up to=
+ an entire town, and desalination becomes a money pit =E2=80=94 high-pressu=
+re pumps, RO membranes, electricity bills, and constant maintenance. Salt d=
+amages everything it touches. In regions with extremely high salinity, the =
+equipment may not even work reliably.</p><p>So yes, desalination works, but=
+ not without dehydrating your wallet first!</p><p>And that=E2=80=99s where =
+IIT-Bombay and Monash University=E2=80=99s research comes in.</p><p>They=E2=
+=80=99ve created a highly efficient, two-faced Janus film, officially calle=
+d <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.th=
+ehindubusinessline.com%2Fbusiness-tech%2Fbreakthrough-in-desalination-techn=
+ology-using-carbon-flowers%2Farticle70288367.ece/1/0100019aaecc29cb-45d158d=
+6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/IsD9lqEy33b8CKkDTt8BprOliNc=3D453" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>NCF@PH</u></a>. So what does it do exactly?</p><p>Traditi=
+onal systems rely on reverse osmosis, forcing seawater through a membrane u=
+sing high pressure. And as salinity increases, so do pressure and costs. Wh=
+ich is why the researchers wanted something that doesn=E2=80=99t use pressu=
+re at all.</p><p>Their solution is a solar-powered system called SunSpring.=
+ This engineered material produces 18 litres of freshwater per square meter=
+ everyday, more than 2 times that of regular systems which make about 7 lit=
+res of water per square meter. It does this by having 2 faces =E2=80=94 a s=
+un facing side that captures sunlight efficiently, and a water facing side =
+that lets the water vapour pass through it.</p><p>There=E2=80=99s another c=
+lever detail. Traditional solar stills use the same glass surface to admit =
+sunlight and condense vapour. Once droplets form, they block light and redu=
+ce heating.</p><p>SunSpring avoids this by separating the jobs. Evaporation=
+ happens at the film; condensation happens on a Peltier cooler =E2=80=94 a =
+device that becomes cold when powered. This keeps the glass clear and the h=
+eating uninterrupted.</p><p>Since this is still a prototype, Professor Subr=
+amaniam Chandramouli of IIT-Bombay says it costs three times as much as a r=
+egular RO system. But once production goes factory level, it should bring p=
+rices down. So for the time being, it=E2=80=99s being deployed where it=E2=
+=80=99s needed most: at a school where the children can get 300 litres of p=
+ure water per day. And if all goes well, we might even see a pilot plant wh=
+ere it can shine best: Rann of Kutch, one of the most saline regions in Ind=
+ia. Interesting, isn=E2=80=99t it?</p><p><strong style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Here=E2=80=99s a soundtrack to put you in the mood =F0=
+=9F=8E=B5</strong></p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3Dn-bm9uaen-I%26t=3D2s/1/01000=
+19aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/31r5igZgDTN5RsAaVoV=
+OC_LRc50=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">i wrote you a song</a> by Tanmay Arora</p=
+><p>You can thank our reader, Simran Verma, for this beautiful rec!</p><p>R=
+eady to roll?</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">W=
+hat caught our eye this week =F0=9F=91=80</strong></p><p><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">Why does India neglect its lesser known her=
+itage?</em></p><p>What=E2=80=99s common between George Orwell and Bankim Ch=
+andra Chatterjee?</p><p>You could say they were both celebrated writers. An=
+d you=E2=80=99d be absolutely right. But there=E2=80=99s something else too=
+. They were born in the British Bengal Presidency. And the homes where they=
+ spent small but significant slices of their lives are falling apart today,=
+ despite supposedly being under government care as heritage sites.</p><p>Le=
+t=E2=80=99s start with Orwell. Born Eric Arthur Blair in Motihari, in Bihar=
+=E2=80=99s East Champaran district, he spent just about a year there before=
+ his mother took him and his sister back to England. His father, a British =
+officer, worked in the Opium Department during colonial rule. And while the=
+ birthplace of the man who wrote Animal Farm and 1984 should ideally be som=
+ething Bihar proudly preserves, <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Fpolitical-pulse%2Fwhe=
+re-bihar-2025-meets-1984-george-orwells-forgotten-home-in-motihari-10354264=
+%2F/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/rEOTgOgs=
+ZlLKiYnuQO8U6VfZb7M=3D453" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>the reality is sadly the op=
+posite</u></a>. The building=E2=80=99s roof has caved in. Birds, insects, a=
+nd snakes, everyone seems to have claimed their own corner. Cows and pigs s=
+troll in whenever they please, and the whole place looks eerily like, well,=
+ an actual animal farm. Irony just writes itself sometimes.</p><p>Most peop=
+le in Bihar <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.bbc.com%2Fnews%2Fmagazine-28739420/1/0100019aaecc29cb-45d158d6-fe6f=
+-4dcf-9237-7c5e4dbd6bb1-000000/-rhZoOQjTmr_VusyBdgZjNLFhF0=3D453" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>barely know Orwell existed</u></a>, let alone that he shaped mo=
+dern English literature. And the state government, despite bearing responsi=
+bility for its upkeep, simply does not have the time, money, or attention t=
+o spare. It=E2=80=99s just another forgotten structure in a state grappling=
+ with poverty, unemployment, and a broken education system.</p><p>The other=
+ house that recently made headlines is in West Bengal =E2=80=94 Bankim Chan=
+dra Chatterjee=E2=80=99s ancestral home in Naihati, where he wrote Vande Ma=
+taram, a composition that went on to become the national song. It=E2=80=99s=
+ supposed to be preserved by the state government. Yet <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%=
+2Flong-reads%2Finside-birthplace-of-vande-mataram-a-fight-for-survival-1037=
+6401%2F/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/Nx30=
+95h1VoblvQoQO8QFVvQhtPs=3D453" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>neglect shows up</u></a=
+> everywhere. Peeling paint, seepage-stained walls, dim lighting and no pro=
+per air conditioning to protect artifacts. Ironically again, India marked <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fstatic.pi=
+b.gov.in%2FWriteReadData%2Fspecificdocs%2Fdocuments%2F2025%2Fnov%2Fdoc20251=
+16686201.pdf/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000=
+/aPrhvYDIaIOdTrCFOQaBldinxuI=3D453" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>150 years of Vande=
+ Mataram</u></a> just a few weeks ago, celebrating the very legacy this hou=
+se represents.</p><p>Now, here=E2=80=99s the thing. Technically, the state =
+government insists that the house isn=E2=80=99t in ruins, and there=E2=80=
+=99s a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.millenniumpost.in%2Fkolkata%2Fmodis-claim-that-vande-mataram-house-in-sh=
+ambles-false-432638/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1=
+-000000/XrKbcFTIgYbj6iSIobaZYop13jE=3D453" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>political d=
+isagreement</u></a> around this between the Centre and the State. But that=
+=E2=80=99s not Finshots=E2=80=99 lane, so we=E2=80=99ll park that conversat=
+ion aside.</p><p>Instead, what=E2=80=99s really got us thinking is this. Wh=
+y do heritage sites remain neglected even after being declared heritage sit=
+es, and even when they could draw tourism?</p><p>One big reason is funding.=
+ Look, India=E2=80=99s heritage conservation is chronically under financed.=
+ The Archaeological Survey of India (ASI), which looks after <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nma.gov.in%2Fshowf=
+ile.php%3Flang=3D1%26level=3D1%26ls_id=3D965%26lid=3D1276%26nma_type=3D0/1/=
+0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/S9Bn3-uMgVQsw_=
+0YHu6_CZyV2wc=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><u>3,695</u></a> centrally protected=
+ monuments, got just <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.ndtv.com%2Fbusiness-news%2Fcentre-increases-culture-budget=
+-2025-to-rs-3-360-crore-to-promote-arts-heritage-7612241/1/0100019aaecc29cb=
+-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/oclgrqvYfbL-nurj7q-hGUz7woM=3D=
+453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>=E2=82=B91,270 crore</u></a> for FY26. That=E2=80=
+=99s only about 0.08% of total government expenditure. Break it down and it=
+=E2=80=99s roughly =E2=82=B934.5 lakh a year per monument. That isn=E2=80=
+=99t nearly enough to restore, secure, maintain, and modernise thousands of=
+ old structures.</p><p>Between 2010 and 2023, ASI=E2=80=99s budget barely m=
+oved in the =E2=82=B91,200-=E2=82=B91,500 crore range, even as inflation ro=
+se and buildings aged. Meanwhile, the Culture Ministry budget is spread thi=
+n across dozens of museums, academies, libraries, and cultural institutions=
+.</p><p>So if centrally protected monuments are stretched this thin, imagin=
+e what happens to state-level heritage buildings. Their archaeology departm=
+ents rely on fragmented funding, irregular grants, and political priorities=
+. If a site doesn=E2=80=99t promise tourism potential, funding often dries =
+up before it arrives.</p><p>Then there=E2=80=99s the classic maze of bureau=
+cracy. Multiple agencies, paperwork loops, and endless approvals drag proce=
+sses out for years. A CAG report once found that <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fforumias.com%2Fblog%2Fanswered-exa=
+mine-the-challenges-faced-by-public-funding-in-heritage-conservation-in-ind=
+ia-justify-the-necessity-of-public-private-partnerships-ppps-for-the-sustai=
+nable-preservation-of-national-as%2F/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-=
+9237-7c5e4dbd6bb1-000000/SDw9lyQP8ahoePzAawX43bemz1g=3D453" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>70%</u></a> of ASI monuments were in =E2=80=9Cneglected condition=E2=
+=80=9D largely because of administrative delays. And the same slowdown play=
+s out across states. Even Bankim Chatterjee=E2=80=99s house took years to s=
+imply <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fti=
+mesofindia.indiatimes.com%2Fcity%2Fkolkata%2Fbankim-house-heritage-tagging-=
+begins%2Farticleshow%2F48507368.cms/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9=
+237-7c5e4dbd6bb1-000000/kZ1xeYGit1LtEbfCutOHXM020lc=3D453" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+"><u>get heritage status</u></a>, because officials had to prove that the s=
+tructure held =E2=80=9Carchitectural value=E2=80=9D, even though history it=
+self was the real value.</p><p>And of course, manpower. In Bihar, officials=
+ admit that Orwell=E2=80=99s house isn=E2=80=99t a priority right now becau=
+se they have too many other projects underway and too few people to execute=
+ them. Naturally, sites generating more tourist footfall get faster attenti=
+on because preservation also needs revenues to justify itself.</p><p>Like <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.decca=
+nherald.com%2Findia%2Fbihar%2Fbihar-assembly-elections-2025-no-caretaker-no=
+-care-the-sorry-state-of-george-orwells-birthplace-3793811/1/0100019aaecc29=
+cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/cv3BHxZd8B_jKDjO5KIXVNUhYQE=
+=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Orwell wrote</u></a>, =E2=80=9CAll animals are=
+ equal, but some animals are more equal than others.=E2=80=9D Turns out, he=
+ritage sites follow the same rulebook.</p><p>So yeah, while the political b=
+lame games rage on and budgets stretch thinner each year, these quiet old h=
+omes are left to weather time on their own. They wait silently, hoping some=
+one will notice before it=E2=80=99s too late. Whether they=E2=80=99ll event=
+ually get a second life is something we=E2=80=99ll just have to wait and se=
+e.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Infographic =
+=F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-image-card"><img src=
+=3D"https://cdn.finshots.app/images/2025/11/Image_20251121_190444_750.jpeg"=
+ class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1280" height=3D"auto=
+" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px">=
+</figure><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Readers R=
+ecommend =F0=9F=97=92=EF=B8=8F</strong></p><p>This week, our reader, Neeraj=
+ Talagani, recommends reading <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.goodreads.com%2Fen%2Fbook%2Fshow%2F63912589-build=
+-don-t-talk/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/=
+JBHBuyHww0GT6QXoP5gvUmd3saE=3D453" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">Build, Don=E2=80=99t T=
+alk</a> by Raj Shamani.</p><p>The book dives into all the things we were ne=
+ver really taught in school like how to sell, build relationships, negotiat=
+e, manage our mental health, network effectively, and handle personal finan=
+ce. In short, the real-world skills we need to succeed as we grow.</p><p>Ne=
+eraj tells us the topics feel incredibly relatable too. Thanks for the reco=
+mmendation, Neeraj!</p><p>That=E2=80=99s it from us this week. We=E2=80=99l=
+l see you next Sunday!</p><p>Until then, send us your book, music, business=
+ movies, documentaries or podcast recommendations. We=E2=80=99ll feature th=
+em in the newsletter! Also, don=E2=80=99t forget to tell us what you though=
+t of today's edition. Just hit reply to this email (or if you=E2=80=99re re=
+ading this on the web, drop us a message at=C2=A0<a href=3D"mailto:morning@=
+finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><u>morning@finshots.in</u></a>).</p><p>=F0=
+=9F=96=96=F0=9F=8F=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">Don=E2=80=99t forget to share this edition on=C2=A0</em><a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%=
+3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%=
+2520about%2520why%2520heritage%2520homes%2520like%2520those%2520of%2520Geor=
+ge%2520Orwell%2520and%2520Bankim%2520Chandra%2520Chatterjee%2520remain%2520=
+neglected%252C%2520how%2520to%2520turn%2520seawater%2520drinkable%252C%2520=
+and%2520more.%2520https%253A%252F%252Fditto.sh%252Fpptl05/1/0100019aaecc29c=
+b-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/cE40oHmURcdpiNRwoP0c2qxtvSw=
+=3D453" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0=
+</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ff=
+wkf2v/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/GXPIcL=
+jyLUfAKcGtFtpxGkuuVIY=3D453" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2F=
+ditto.sh%2Fk6tmup%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%252=
+0edition%2520where%2520we%2520talk%2520about%2520why%2520heritage%2520homes=
+%2520like%2520those%2520of%2520George%2520Orwell%2520and%2520Bankim%2520Cha=
+ndra%2520Chatterjee%2520remain%2520neglected%252C%2520how%2520to%2520turn%2=
+520seawater%2520drinkable%252C%2520and%2520more./1/0100019aaecc29cb-45d158d=
+6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/eB42GZhJQRYoUTzCeVYNeYzxrN0=3D453" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a>=
+<em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019aaecc29cb-45d158d6-fe6f-4dcf-92=
+37-7c5e4dbd6bb1-000000/CRU4bnWawPiP237xjXotM6C0M20=3D453" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019aaecc29cb-45d158d6-fe6f-4dc=
+f-9237-7c5e4dbd6bb1-000000/WGYVZT2cwSMo5mXPOAjTSf8KwAw=3D453" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019aae=
+cc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/WcYHAUb7Ck-HtD_XeVytObGg=
+YFM=3D453" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F55a57d0e-340d-4d77-bb90-1e2158bc1531%2F/1/010001=
+9aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/TjmCsXfUVXXYp7WCzn1i=
+3WHghjw=3D453" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9aaecc29cb-45d158d6-fe6f-4dcf-9237-7c5e4dbd6bb1-000000/sodi7_u4hqFJGcmBn71G=
+YTbSgsw=3D453" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7903685024210500901==--

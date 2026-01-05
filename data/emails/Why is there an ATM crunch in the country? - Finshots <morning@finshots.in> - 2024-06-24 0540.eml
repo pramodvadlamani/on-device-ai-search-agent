@@ -1,0 +1,590 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:6443:0:b0:35f:cf9:1617 with SMTP id d3csp1229231wrw;
+        Sun, 23 Jun 2024 20:40:31 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHnpSGhx1Pr2VN1f3yYrWxG8frRyRCzAeNnjUOYIsKqApmsk3dMvttVuyyXHQtFa6gKS8no
+X-Received: by 2002:a05:620a:469f:b0:79b:eb0f:7777 with SMTP id af79cd13be357-79beb0f7f19mr368999185a.59.1719200431510;
+        Sun, 23 Jun 2024 20:40:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1719200431; cv=none;
+        d=google.com; s=arc-20160816;
+        b=xKHipdBiJXQAiwVFiRKK15cjhKj++L6hdoKBMLBWqJYJPQPMlfKcTPNmMjvK27rZIs
+         kHnfdTFFYfB5sEK/Yao6TCc5L/TN5lGhZfMTwHno7YNVTUG/oiE5nfiQlWXMBsDwfOkt
+         8QUBCZu1Z/NovdO8qUTseIFzF2UvFSqKboMOs0/j08EfPS89Q7zGE0aHFwF4aM+fizUi
+         yrcXFtPJEIW9Tksg2183BiOJOs+wFCWEqrZElmJa7VPZr39QyEVBFuELFL5nPsdOw2sl
+         ZLVWN3Sp5DJrqsimgIiAjSjeJdsmhs57bSLGAhQXTvmA4TOp9kI4jlIJZTHj3tA0WsDX
+         M0+Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=HklGZ3CcwmySdlyyebR5w43FNsi6056LJ5i4Px4CvNw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=SmfLDkpH5zHQ5Z2EPfUBP9MzzIzOFunsjc9zy+L/UoHuyC8QdsRG1w2OkmtiWmAN1m
+         bPsBJIgFwFT5K+W0hBVkHA1GQpyxwedO2YlQpfG2ZYxOcA6TZxZu28ad3GAxA9mU8Z9z
+         +iDmyE8yrVptqYBq7p9aumya4obiFIxIbQ4W7tSLNLuYZ4jlSfCP616e2mifogX1oXNL
+         kzF4mUvMGMYIUmy+2xu0qYefiZEylVJA6eKDSCmHaUB8W5cOOGfPW9YDRX6WoasKhwDk
+         MLUCJJbN6BKztfT7OYuBXzx3TfvmVaS3WRiZTInX5aLGqJnQ/UJA5bhyz7blcvY/EdEQ
+         ZFyQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=q5tfa3rzuhv6b3irbtb6426xhjjl3irx header.b=LUa+SZhR;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=jfiBvVrf;
+       spf=pass (google.com: domain of 010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@mailer.finshots.in
+Return-Path: <010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-79bce9158c8si759938185a.273.2024.06.23.20.40.31
+        for <pvadlamani@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 23 Jun 2024 20:40:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=q5tfa3rzuhv6b3irbtb6426xhjjl3irx header.b=LUa+SZhR;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=jfiBvVrf;
+       spf=pass (google.com: domain of 010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=q5tfa3rzuhv6b3irbtb6426xhjjl3irx; d=finshots.in; t=1719200430;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=i90S5fYBi4+jMKqa22kPREbv1T+k6YT0GXfIKr7/GaA=;
+	b=LUa+SZhRCRI0NhybyLQV9G9LUppbxGSxom1KD2qI040cnRA3pmhfllKp7vZ0/C+5
+	hoBY2ik2aOb6R+rrXMp4jxW7bsLh1Q9DNR4EfBAXpBjVOFQfsmI3LXG0skOFcptmpTb
+	sEfXpJwWh1tosVTNxEO0P1FZI/TO1zZ/bN6FmU2g=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1719200430;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=i90S5fYBi4+jMKqa22kPREbv1T+k6YT0GXfIKr7/GaA=;
+	b=jfiBvVrfW7UMWYdifErl+xXdtRYlJ6ff3MiG678aQr411uCSZg4hG8Tgie1giMoV
+	uDhVENPKPjcegzgzLzHJKWksyIbAp41y5WqmNQxpwmz2VKOnTK2/FsffIx4yE1vHZ5Q
+	CAwMRucjsrePmPwmSLOBXmEImKRmnQQlJ/qjAUlc=
+Content-Type: multipart/alternative;
+ boundary="===============8553538449347981500=="
+MIME-Version: 1.0
+Subject: Why is there an ATM crunch in the country?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 24 Jun 2024 03:40:30 +0000
+Message-ID: <010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.06.24-23.251.230.211
+
+--===============8553538449347981500==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots, we see why the government, RBI and the banks are in a
+deadlock when it comes to improving ATM access across the country. 
+
+
+--------------------------------------------------------------------------------
+
+The Story
+ATMs!
+
+Everybody knows they’re important. But it almost always seems like we are
+running short of them. For instance, data from the Reserve Bank of India shows
+that between 2016 and 2024, there’s been a mere 14% increase in ATMs.
+
+Granted, you could attribute some of this to a demand problem. The proliferation
+of digital payments has had some impact on ATM use. But in reality, there’s also
+a big supply bottleneck and you can trace it back to an RBI initiative and the
+government policy of “Make in India”
+
+Let us explain.
+
+See, RBI likes ATMs. But they like them better when they’re secure and
+theft-proof. But there is a big problem in the way ATMs are being run. This can
+be illustrated by observing bank staff replenish cash inside an ATM. First, they
+prepare bundles of currency notes in various denominations. Then, the
+cash-in-transit (CIT) personnel transport the prepared cash to the ATM
+locations. At the ATM site, the personnel opens the ATM, accesses the cassettes,
+and finally loads the money.
+
+This process requires manual counting and verification. During replenishment,
+CIT must take precautions to prevent plausible theft. They must also ensure that
+no customers are present during the process, which renders the machine unusable
+for that period of time.
+
+This is obviously labour-intensive, time-consuming and carries inherent security
+risks.
+
+Therefore, in 2018, the RBI issued a directive to banks urging them to start
+using lockable cash cassettes in all their ATMs. These lockable cassettes will
+have cash loaded in them already. All you need to do is swap out the old
+cassette for the new one and voila, you’re good to go. Needless to say, this
+mitigates some risks associated with open cash handling.
+
+But this was a challenging feat to achieve. Partly because the RBI mandated all
+commercial banks to install lockable cassette swaps in their ATMs by March 31,
+2021 [https://www.rbi.org.in/Scripts/BS_ViewCurrencyNotification.aspx?Id=12263].
+They also estimated the cassette swaps to cost Rs 160 crore which the banks felt
+was a gross underestimation. The banks believed it would cost them upwards of
+Rs
+3,000 crore
+[https://www.thehindubusinessline.com/money-and-banking/banks-urge-rbi-to-ease-up-on-cassette-swap-norm-in-atms/article24505464.ece]
+.
+
+In the end, the RBI did offer some concessions by pushing the deadline and it
+was finally set to March 31st 2024.
+
+But banks still haven’t been able to fully comply with this directive. This begs
+the question — Are they openly defying RBI’s orders to save money or is there
+something else at play?
+
+Well, there is a problem.
+
+Replacing the old cassette systems with lockable cassettes, commonly called
+retrofitting, involves modifying the cash handling components within the ATMs
+without needing to replace the entire machine. But banks can’t do this on their
+own. They need to work with ATM manufacturers
+[https://www.financialexpress.com/business/banking-finance/infra-issues-make-implementation-of-lockable-cassette-difficult/3223118/] 
+and service providers to upgrade their machines.
+
+This would lead you to believe that the manufacturers are at fault.
+
+But that’s not entirely true either. The manufacturers aren’t just selling
+retrofit kits. They’ve also been contracted to do a bunch of other things. For
+starters, they have to replace nearly 40,000 old ATMs because they’re getting
+old. In addition, banks are planning to install 10,000 more ATMs
+[https://www.thehindubusinessline.com/money-and-banking/banks-to-go-in-for-big-atm-push-in-the-next-12-18-months/article67765862.ece]
+to expand their ATM network, mainly in semi-urban and rural areas and
+manufacturers have to step up to the plate here as well. And finally, banks want
+to add cash recycling machines (CRM) to ATMs. Cash-recycling ATMs accept
+currency deposits and dispense cash. They operate from the same cassette to
+handle both functions seamlessly. By consolidating deposits and withdrawals,
+they minimise the need for frequent cash replenishment.
+
+So as it stands manufacturers have a lot to do.
+
+But they can’t quite go about it like others because there’s the “Make in India”
+initiative.
+
+When the government institutionalized the ‘Make in India’ campaign (2014), it
+wanted to beef up domestic production capabilities across several industries,
+including ATMs. And in 2020, the government further developed policy guidelines
+to establish ATM production facilities here in India.
+
+What does this mean?
+
+First, critical components, such as cash dispensers, card readers, and security
+modules, are often imported due to technological complexities or lack of local
+suppliers. However, the ‘Make in India’ guidelines require ATM manufacturing
+companies to source a certain percentage of components locally. For ATMs, this
+means that vendors must use Indian-made parts, which can limit their options.
+
+Also, ATMs must comply with various certifications and standards (such as EMV,
+PCI DSS, and ISO) to ensure security, interoperability, and functionality.
+Meeting these standards can be challenging for domestic manufacturers,
+especially if they lack experience or resources.
+
+This means the domestic manufacturing and supply chain will take time to mature
+and fulfil the banks’ many ATM requirements. And even if they could somehow fill
+the gap, there’s another matter we haven’t talked about yet — the GeM portal.
+All public sector banks (PSBs) must place their orders for new ATMs including
+lockable cassettes through the GeM portal.
+
+The Government e-Market (GeM) online portal was launched in 2016 to ease the
+procurement process for central government ministries and departments. They can
+order various products, from office stationery, computers, and office furniture
+to vehicles. The portal also lists services, including transportation,
+logistics, waste management, webcasting, and more.
+
+However, not all ATM vendors are currently registered on the GeM portal and this
+severely limits a bank’s options.
+
+So even though banks are trying to meet the RBI’s directive of swapping old
+parts, they’re struggling to do this because of supply chain issues. In a
+desperate bid, they are now trying to reach out to both the RBI and the
+Government of India to extend the deadline for achieving the lockable cassette
+swaps at ATMs and easing the guidelines under ‘Make in India’.
+
+Will the government and the RBI yield?
+
+We don’t know. But unless both parties meet midway there’s little chance we will
+be seeing upgraded ATMs sprout across the country.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20India%20is%20struggling%20to%20scale%20ATM%20access%20across%20the%20country%20https://finshots.in/archive/why-is-there-an-atm-crunch-in-the-country/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/why-is-there-an-atm-crunch-in-the-country/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/atm-crunch-across-the-country/&via=finshots&text=An%20explainer%20on%20why%20India%20is%20struggling%20to%20scale%20ATM%20access%20across%20the%20country]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+Why you MUST buy a term plan in your 20s 👇🏽
+‌The biggest mistake you could make in your 20s is not buying term insurance
+early. Here's why:
+
+1) Low premiums, forever
+
+The same 1Cr term insurance cover will cost you far less at 25 years than at 35
+years. And once these premiums are locked in, they remain the same throughout
+the term!
+
+So if you’re planning on building a robust financial plan, consider buying term
+insurance as early as you can.
+
+2) You might not realise that you still have dependents in your 20s
+
+Maybe your parents are about to retire in the next few years and funding your
+studies didn't allow them to grow their investments — making you their sole
+bread earner once they age.
+
+And although no amount of money can replace you, it sure can give that added
+financial support in your absence.
+
+3) Tax saver benefit
+
+Section 80C of the Income Tax Act helps you cut down your taxable income by the
+  premiums paid. And what's better than saving taxes from early on in your
+career?
+
+So maybe, it's time for you to buy yourself a term   plan. And if you need any
+help on that front, just talk to our IRDAI-certified advisors at Ditto.
+
+With Ditto, you get access to:
+
+ * Spam-free advice guarantee
+ * 100% free consultation from the industry's top insurance experts
+ * 24/7 assistance when filing a claim from our support team
+
+Speak to Ditto's advisors now, by clicking the link here
+[https://joinditto.in/ask-ditto/?utm_source=Finshots&utm_campaign=08-04-2024&utm_medium=Newsletter]
+.
+--===============8553538449347981500==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+04854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/WvbkKjdNNKECQUqbimG7o=
+iRTWOo=3D379"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why is there an ATM crunch in the country?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/06/Image_20240=
+622_111054_224-1.jpeg" alt=3D"Why is there an ATM crunch in the country? | =
+Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots, we see why the government, RBI and the=
+ banks are in a deadlock when it comes to improving ATM access across the c=
+ountry. </em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:=
+1px solid #e3e9ed; display:block; height:1px; padding:0; position:relative;=
+ width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr=
+--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.=
+5em 0 0.2em"><strong>The Story</strong></h3><p>ATMs!</p><p>Everybody knows =
+they=E2=80=99re important. But it almost always seems like we are running s=
+hort of them. For instance, data from the Reserve Bank of India shows that =
+between 2016 and 2024, there=E2=80=99s been a mere 14% increase in ATMs.</p=
+><p>Granted, you could attribute some of this to a demand problem. The prol=
+iferation of digital payments has had some impact on ATM use. But in realit=
+y, there=E2=80=99s also a big supply bottleneck and you can trace it back t=
+o an RBI initiative and the government policy of =E2=80=9CMake in India=E2=
+=80=9D</p><p>Let us explain.</p><p>See, RBI likes ATMs. But they like them =
+better when they=E2=80=99re secure and theft-proof. But there is a big prob=
+lem in the way ATMs are being run. This can be illustrated by observing ban=
+k staff replenish cash inside an ATM. First, they prepare bundles of curren=
+cy notes in various denominations. Then, the cash-in-transit (CIT) personne=
+l transport the prepared cash to the ATM locations. At the ATM site, the pe=
+rsonnel opens the ATM, accesses the cassettes, and finally loads the money.=
+</p><p>This process requires manual counting and verification. During reple=
+nishment, CIT must take precautions to prevent plausible theft. They must a=
+lso ensure that no customers are present during the process, which renders =
+the machine unusable for that period of time.</p><p>This is obviously labou=
+r-intensive, time-consuming and carries inherent security risks.</p><p>Ther=
+efore, in 2018, the RBI issued a directive to banks urging them to start us=
+ing lockable cash cassettes in all their ATMs. These lockable cassettes wil=
+l have cash loaded in them already. All you need to do is swap out the old =
+cassette for the new one and voila, you=E2=80=99re good to go. Needless to =
+say, this mitigates some risks associated with open cash handling.</p><p>Bu=
+t this was a challenging feat to achieve. Partly because the RBI mandated a=
+ll commercial banks to install <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.rbi.org.in%2FScripts%2FBS_ViewCurrencyNotificati=
+on.aspx%3FId=3D12263/1/010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab=
+1-000000/ZYGOec-HgnSNUoyxLMJRFwvoJP0=3D379" rel=3D"noopener" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">lockable cassette swaps in their ATMs by March 31, 2021</a>. They also =
+estimated the cassette swaps to cost Rs 160 crore which the banks felt was =
+a gross underestimation. The banks <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Fmoney-and-banking=
+%2Fbanks-urge-rbi-to-ease-up-on-cassette-swap-norm-in-atms%2Farticle2450546=
+4.ece/1/010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/DR1Vek=
+1GchznQggmgkGyKc_TMrU=3D379" rel=3D"noopener" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">believed it=
+ would cost them upwards of Rs 3,000 crore</a>.</p><p>In the end, the RBI d=
+id offer some concessions by pushing the deadline and it was finally set to=
+ March 31st 2024.</p><p>But banks still haven=E2=80=99t been able to fully =
+comply with this directive. This begs the question=E2=80=8A=E2=80=94=E2=80=
+=8AAre they openly defying RBI=E2=80=99s orders to save money or is there s=
+omething else at play?</p><p>Well, there is a problem.</p><p>Replacing the =
+old cassette systems with lockable cassettes, commonly called retrofitting,=
+ involves modifying the cash handling components within the ATMs without ne=
+eding to replace the entire machine. But banks can=E2=80=99t do this on the=
+ir own. They need to work with <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.financialexpress.com%2Fbusiness%2Fbanking-financ=
+e%2Finfra-issues-make-implementation-of-lockable-cassette-difficult%2F32231=
+18%2F/1/010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/NnLFtD=
+l2rR0EPlrgxuPra2JNL-Q=3D379" rel=3D"noopener" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">ATM manufac=
+turers</a> and service providers to upgrade their machines.</p><p>This woul=
+d lead you to believe that the manufacturers are at fault.</p><p>But that=
+=E2=80=99s not entirely true either. The manufacturers aren=E2=80=99t just =
+selling retrofit kits. They=E2=80=99ve also been contracted to do a bunch o=
+f other things. For starters, they have to replace nearly 40,000 old ATMs b=
+ecause they=E2=80=99re getting old. In addition, banks are planning to inst=
+all <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+thehindubusinessline.com%2Fmoney-and-banking%2Fbanks-to-go-in-for-big-atm-p=
+ush-in-the-next-12-18-months%2Farticle67765862.ece/1/010001904854b9f1-b0f86=
+068-2ae5-4a0e-bdc1-34beb782aab1-000000/Eymiwr9CcBuLZGQ__hppY9gj4i8=3D379" r=
+el=3D"noopener" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">10,000 more ATMs </a>to expand their ATM =
+network, mainly in semi-urban and rural areas and manufacturers have to ste=
+p up to the plate here as well. And finally, banks want to add cash recycli=
+ng machines (CRM) to ATMs. Cash-recycling ATMs accept currency deposits and=
+ dispense cash. They operate from the same cassette to handle both function=
+s seamlessly. By consolidating deposits and withdrawals, they minimise the =
+need for frequent cash replenishment.</p><p>So as it stands manufacturers h=
+ave a lot to do.</p><p>But they can=E2=80=99t quite go about it like others=
+ because there=E2=80=99s the =E2=80=9CMake in India=E2=80=9D initiative.</p=
+><p>When the government institutionalized the =E2=80=98Make in India=E2=80=
+=99 campaign (2014), it wanted to beef up domestic production capabilities =
+across several industries, including ATMs. And in 2020, the government furt=
+her developed policy guidelines to establish ATM production facilities here=
+ in India.</p><p>What does this mean?</p><p>First, critical components, suc=
+h as cash dispensers, card readers, and security modules, are often importe=
+d due to technological complexities or lack of local suppliers. However, th=
+e =E2=80=98Make in India=E2=80=99 guidelines require ATM manufacturing comp=
+anies to source a certain percentage of components locally. For ATMs, this =
+means that vendors must use Indian-made parts, which can limit their option=
+s.</p><p>Also, ATMs must comply with various certifications and standards (=
+such as EMV, PCI DSS, and ISO) to ensure security, interoperability, and fu=
+nctionality. Meeting these standards can be challenging for domestic manufa=
+cturers, especially if they lack experience or resources.</p><p>This means =
+the domestic manufacturing and supply chain will take time to mature and fu=
+lfil the banks=E2=80=99 many ATM requirements. And even if they could someh=
+ow fill the gap, there=E2=80=99s another matter we haven=E2=80=99t talked a=
+bout yet=E2=80=8A=E2=80=94=E2=80=8Athe GeM portal. All public sector banks =
+(PSBs) must place their orders for new ATMs including lockable cassettes th=
+rough the GeM portal.</p><p>The Government e-Market (GeM) online portal was=
+ launched in 2016 to ease the procurement process for central government mi=
+nistries and departments. They can order various products, from office stat=
+ionery, computers, and office furniture to vehicles. The portal also lists =
+services, including transportation, logistics, waste management, webcasting=
+, and more.</p><p>However, not all ATM vendors are currently registered on =
+the GeM portal and this severely limits a bank=E2=80=99s options.</p><p>So =
+even though banks are trying to meet the RBI=E2=80=99s directive of swappin=
+g old parts, they=E2=80=99re struggling to do this because of supply chain =
+issues. In a desperate bid, they are now trying to reach out to both the RB=
+I and the Government of India to extend the deadline for achieving the lock=
+able cassette swaps at ATMs and easing the guidelines under =E2=80=98Make i=
+n India=E2=80=99.</p><p>Will the government and the RBI yield?</p><p>We don=
+=E2=80=99t know. But unless both parties meet midway there=E2=80=99s little=
+ chance we will be seeing upgraded ATMs sprout across the country.</p><p>Un=
+til then=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2F=
+send%3Ftext=3DAn%2520explainer%2520on%2520why%2520India%2520is%2520struggli=
+ng%2520to%2520scale%2520ATM%2520access%2520across%2520the%2520country%2520h=
+ttps:%2F%2Ffinshots.in%2Farchive%2Fwhy-is-there-an-atm-crunch-in-the-countr=
+y%2F/1/010001904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/Zg3qHux=
+U9HL_jkC89urxgVEfxkM=3D379" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshar=
+eArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fwhy-is-t=
+here-an-atm-crunch-in-the-country%2F/1/010001904854b9f1-b0f86068-2ae5-4a0e-=
+bdc1-34beb782aab1-000000/nzQOawmYkwX9wVk9fqZ5emxhtWk=3D379" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2F=
+archive%2Fatm-crunch-across-the-country%2F%26via=3Dfinshots%26text=3DAn%252=
+0explainer%2520on%2520why%2520India%2520is%2520struggling%2520to%2520scale%=
+2520ATM%2520access%2520across%2520the%2520country/1/010001904854b9f1-b0f860=
+68-2ae5-4a0e-bdc1-34beb782aab1-000000/oILq9bzOkoW1lNZbDKkRe6xjZwk=3D379" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp =
+Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190485=
+4b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/Ooa8hNs9G3M5TjUmTr5zRscxI=
+Es=3D379" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">here</a> to follow us and get your daily financ=
+ial fix in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:0=
+; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posit=
+ion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg=
+-card-end: hr--><h3 id=3D"why-you-must-buy-a-term-plan-in-your-20s-" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Why you MUST buy=
+ a term plan in your 20s =F0=9F=91=87=F0=9F=8F=BD</h3><!--kg-card-begin: im=
+age--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finsh=
+ots.app/images/2024/03/Ditto-Term-Testimonial--March-24--4.png" class=3D"kg=
+-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:7=
+00px" height=3D"auto"></figure><!--kg-card-end: image--><p>=E2=80=8CThe big=
+gest mistake you could make in your 20s is not buying term insurance early.=
+ Here's why:</p><p><strong>1) Low premiums, forever</strong></p><p>The same=
+ 1Cr term insurance cover will cost you far less at 25 years than at 35 yea=
+rs. And once these premiums are locked in, they remain the same throughout =
+the term!</p><p>So if you=E2=80=99re planning on building a robust financia=
+l plan, consider buying term insurance as early as you can.</p><p><strong>2=
+) You might not realise that you still have dependents in your 20s</strong>=
+</p><p>Maybe your parents are about to retire in the next few years and fun=
+ding your studies didn't allow them to grow their investments =E2=80=94 mak=
+ing you their sole bread earner once they age.</p><p>And although no amount=
+ of money can replace you, it sure can give that added financial support in=
+ your absence.</p><p><strong>3) Tax saver benefit</strong></p><p>Section 80=
+C of the Income Tax Act helps you cut down your taxable income by the =C2=
+=A0 premiums paid. And what's better than saving taxes from early on in you=
+r career?</p><p>So maybe, it's time for you to buy yourself a term =C2=A0 p=
+lan. And if you need any help on that front, just talk to our IRDAI-certifi=
+ed advisors at Ditto.</p><p>With Ditto, you get access to:</p><ul><li style=
+=3D"margin-top:0">Spam-free advice guarantee</li><li>100% free consultation=
+ from the industry's top insurance experts</li><li>24/7 assistance when fil=
+ing a claim from our support team</li></ul><p>Speak to Ditto's advisors now=
+, by clicking the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fjoinditto.in%2Fask-ditto%2F%3Futm_source=3DFinshots%26utm_campaig=
+n=3D08-04-2024%26utm_medium=3DNewsletter/1/010001904854b9f1-b0f86068-2ae5-4=
+a0e-bdc1-34beb782aab1-000000/qRFz6smklvioIF28WhwCBk98-60=3D379" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">link here</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001904854b9f1-b0f86068-2ae5-4a0e-bd=
+c1-34beb782aab1-000000/Y2sUpbCKVMdxAFvsR6I3oJkj61I=3D379" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001904854b9f1-b0f86068-2ae5-4a0=
+e-bdc1-34beb782aab1-000000/cYokYu9zUERsD4bfWPVCuiO6U78=3D379" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019048=
+54b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/xmYFzWgzbvo6luJcjmCbH5rP=
+alU=3D379" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F47e51a54-2f26-4d17-bb48-dc3925548430%2F/1/010001=
+904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/GFg_I87AN2-TZnxCbQxd=
+f5jSLyI=3D379" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+904854b9f1-b0f86068-2ae5-4a0e-bdc1-34beb782aab1-000000/13UAsMYCI194WNmsR1Yi=
+IzauOPA=3D379" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8553538449347981500==--

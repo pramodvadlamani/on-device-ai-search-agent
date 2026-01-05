@@ -1,0 +1,564 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:dc:b0:1ce:d89e:f2a5 with SMTP id 28csp725847pzh;
+        Thu, 24 Oct 2024 20:39:50 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGBPQPUyPn7Y4L4CSAeJ4SRZfWNXMDQx1Ic5FiCobjl+ICSwwS3062o2KCeJTHXJzb9B1dF
+X-Received: by 2002:ac8:5fc2:0:b0:45d:9357:1cca with SMTP id d75a77b69052e-461258b1d84mr47995551cf.14.1729827590530;
+        Thu, 24 Oct 2024 20:39:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1729827590; cv=none;
+        d=google.com; s=arc-20240605;
+        b=js8soS/nbWuQ2gP8vstmXUMGh6eKHzDia4Ib9Q+vwPxbV9Ep5yMBDf1eggLHODHhvm
+         pR3Y4VSTbm6HDrg0lWeGncXoIxZr3fLkAps74zdv/h5CVGjctQDywBPRqRwQRaZgnLVZ
+         z9KF/bQcT6/sFIFpGvCPcRoCnVc7AvqBRjCl0w+b3FChO1mjs5gLM54AWpe09FmF6aWw
+         +pV9AFbhXs+kf0cEWjibQpitw0r8T3Uz5W/xOIz3seGbSblQY5GWpKyw6iJXFkc058Qk
+         YZtaCMJ4Wxr4kmsClCY2LaoMpMTjyTOpXXsJvwQcVANlclDnC0ChiFdgCJ+vx5XXRtxe
+         N2oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=Zukjk2rLovQTfrZ7KneXIuprfaXVAU3x9IlZKsAvGtY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=K/HUBonJto1kezhiyGIXMBqEcaL5IG9+NCLbN37h871CyvWwQgNzeKgHinR3Ckxmrj
+         yiL7xg2Ai8lk03qyWR4nc6TFEGa7VVTFMr8z8tsDh6aBUgJ3bnQmqFT0bN3XQb8tv/Qs
+         36XfVORcwtPbA9m3YUx6KuAn5znT1CA91K8FF5mWl/jfV6Gsu+Ck856dK6eqkh/YJOBH
+         xP2Jh/6sBXwY7C/QAraj8prG4oqM7Tq7t40BYKPkN4cfsDsAd/nicJw8IvS8aw+Yhqdz
+         OWhe+Vs4NFohvvwjHsmQqJnwF8YCOcy+iIt2OrwFdLyYUXErlJdYBUqkWtRntNSzQitC
+         1EMg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=DMXTgPer;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=PMAM5xwq;
+       spf=pass (google.com: domain of 01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@mailer.finshots.in
+Return-Path: <01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-46132396ccesi4252781cf.512.2024.10.24.20.39.49
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Oct 2024 20:39:50 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=DMXTgPer;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=PMAM5xwq;
+       spf=pass (google.com: domain of 01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1729827589;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=gJ5Ml67RuDWpuNpDN4UINwLSyQaycZSHGaUBfsNILvU=;
+	b=DMXTgPereDLmncoQl7FIVXKzGiTbGVWuwvGU4N4LqSegLmQUzv4hqWIMGL52VGid
+	HpSD57asV8cysv/w0LgukjwxfkUUqVbP9CoZlVJqLXbmX3k8VKTVdppo3ubcLU4ryN3
+	jUL1kKUx69hvFBMb8DWiuPtldULptr6Fh+d/3cqk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1729827589;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=gJ5Ml67RuDWpuNpDN4UINwLSyQaycZSHGaUBfsNILvU=;
+	b=PMAM5xwqxjgbw3GY9lzImzItxB2aLuR678BRV9/aE8loaEIQlSDz7zjK4ex3ciNE
+	QemtLmg37wE8rTUhx/PcxWKhUxohfIoA6oEZU8wYWTxjRk5Y5GFl1Q6V+SIYQnZhbSz
+	DKJNI+lFdcWP3sCBi0qXPg6yeFvejqTpRgvK1POk=
+Content-Type: multipart/alternative;
+ boundary="===============1443485180355171518=="
+MIME-Version: 1.0
+Subject: What happened to Netflix's gaming ambitions?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 25 Oct 2024 03:39:49 +0000
+Message-ID: <01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.25-23.251.230.210
+
+--===============1443485180355171518==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Netflix killed its AAA gaming studio.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+A few years ago, Netflix
+[https://finshots.in/archive/netflix-gambles-on-video-games/] decided to dip its
+toes into the gaming world. This was a completely uncharted territory for the
+streaming giant. But with streaming wars heating up and subscriber growth
+slowing, Netflix needed a fresh way to attract more users.
+
+So, it turned to gaming. Instead of offering just movies and shows, subscribers
+could now play games, without paying anything extra.
+
+And things moved quickly. Netflix rolled out a whole catalogue of games by
+setting up its own gaming studios across the globe. It even went on a bit of a
+shopping spree, acquiring companies like Finland’s Next Games, Texas-based Boss
+Fight Entertainment and Seattle’s Spry Fox.
+
+Then, Netflix didn’t just stop at games which were based on its hit shows like 
+Stranger Things. It also teamed up with big players like Rockstar Games — the
+folks behind Grand Theft Auto (GTA), and Hardlight Studios’ Sonic Dash series.
+
+Things seemed promising. In 2021, Netflix games had over 5 million downloads. By
+2022, that jumped to 28 million. And last year it hit a whopping 81 million
+downloads, which was a massive 180% year-over-year growth!1
+
+Riding high on this success, Netflix set its sights even higher. It wanted to
+create brand new, multiplatform games that could be enjoyed on consoles,
+computers and mobile devices. These games wouldn’t be based on any of its
+existing shows or concepts, but something fresh and original.
+
+But fast forward to today, and Netflix just pulled the plug on Team Blue, its
+AAA (Triple-A) gaming studio in Southern California, without ever releasing a
+single title.2 In simple terms, Netflix won’t be making any original blockbuster
+games anytime soon.
+
+So, if Netflix wanted to go big on gaming, why would it hit the brakes like
+this, you ask?
+
+Well, the truth is that Netflix’s gaming ambitions are still alive and kicking.
+
+In fact, shutting down Team Blue might have been a wise decision after all.
+
+You see, creating AAA games is no small feat. These are the big-budget titles
+produced or distributed by major publishers. And the term ‘AAA’ isn’t an
+acronym, it’s just a label for top-tier games. Developing them can get pricey.
+You need a standout game idea, a huge team of skilled developers and another
+army of people behind the scenes. Plus, there’s serious investments in graphics,
+visual effects and tech to make these games immersive and lifelike.
+
+But here’s the thing. There’s no guarantee that they’ll be a hit. For these
+games to truly succeed, they need to resonate with gamers and be embraced as
+favourites.
+
+Take GTA, for instance. It’s the poster child for AAA games or a blockbuster
+franchise that raked in over $9 billion from just its last two versions — GTA IV 
+and GTA V.3 That’s around 25 times what Rockstar Games, the developers, spent on
+producing it! And that’s also why the GTA franchise was a key factor in Netflix
+gaming’s early success, accounting for about 17% of the platform’s gaming
+downloads in 2023.
+
+But here’s the thing again. If Netflix’s AAA gaming experiment flopped, all that
+money spent on creating something fresh would go down the drain, especially
+considering the star-studded team it assembled. For context, it lured in
+heavyweights like Chacko Sonny, former executive producer of Overwatch, Joseph
+Staten from Microsoft’s Halo franchise and Rafael Grassetti, who was the art
+director at Santa Monica Studio, best known for God of War.
+
+However, with all these high-profile employees now having left the streaming
+giant, Netflix may have realised something important. Pouring more money into
+replacing these key people and expanding the team to develop expensive games
+just doesn’t fit with its current strategy.
+
+That’s because Netflix isn’t exactly going all out on producing new content
+right now.4 Sure, it has set aside about $17 billion for new projects in 2024,
+which is a solid one-third more than what it spent last year. But that’s still
+quite near or less than its peak spending of $17.5 billion back in 2021, during
+the pandemic’s heyday.
+
+A big reason for this is the Hollywood Writers’ Strike
+[https://finshots.in/archive/the-hollywood-tv-strike/]. Writers felt that
+studios were cashing in big time on shows by distributing them to OTT platforms
+and other distributors, while they weren’t getting a fair share of these
+profits. This dispute slowed down content production across the board, impacting
+major players like Amazon, Disney, Fox, Warner Bros. Discovery and yes, Netflix
+too. As a result, Netflix released around 130 fewer original programs in 2023
+compared to 2022 — a drop of about 16%.
+
+But by slowly and gradually increasing its content budget, Netflix is probably
+embracing the “less is more” philosophy. That way instead of pouring money into
+a flood of average shows, it could create high-quality content that really makes
+an impact.
+
+This approach also allows it to shift focus from simply adding subscribers to
+keeping viewers engaged.5 Think about it. When people find shows they love,
+they’ll stick around longer, recommend Netflix to their friends and see greater
+value in its service.
+
+That’s also why Netflix has decided to stop publicly reporting its subscriber
+growth starting in 2025, and instead focus on metrics that highlight engagement.
+It’s all about creating a lineup of exceptional content that keeps audiences
+coming back for more.
+
+And maybe Netflix wants to apply this same strategy to gaming as well. After
+all, it’s often cheaper to licence popular franchise games that gamers already
+adore than to gamble on developing original titles in-house. This way, Netflix
+can keep gamers engaged on its platform without a massive budget risk.
+
+And who knows? This could translate into more subscribers and increased revenue,
+especially since only about 1% of Netflix’s subscribers currently play games.6
+
+So no, Netflix isn’t throwing in the towel on its gaming ambitions. If anything,
+it’s taking a slow and steady approach to growth. And we’ll only have to wait
+and see how it all pans out.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20Netflix%20pulled%20the%20plug%20on%20its%20AAA%20gaming%20studio.%20https%3A%2F%2Fditto.sh%2Ffehrll]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/9guqo3] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/5oozd4&via=finshots&text=An%20explainer%20on%20why%20Netflix%20pulled%20the%20plug%20on%20its%20AAA%20gaming%20studio.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Tech Crunch [1
+[https://techcrunch.com/2024/01/10/netflix-games-gain-traction-with-installs-up-180-year-over-year-in-2023-thanks-to-gta-and-others/?guccounter=1&guce_referrer=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8&guce_referrer_sig=AQAAAIz4z2M4YdAUnqVT0PQDFGHK__F9l0D2QiZ-yAGtxe6Dg3HChEshZdUUn__x-Hk2k1sHmGk_aVOmRSYY_06hQUCk9Rtc87I79j7tbYXowYzsDpA8Tc84gq12ScBm4amRJerVrmfXo9LM3apw4i6hTu7xp3jHZyBRhSvwwEWQdIFa]
+], Game File [2 [https://www.gamefile.news/p/netflix-team-blue-socal-studio]],
+Visual Capitalist [3
+[https://www.visualcapitalist.com/charted-grand-theft-auto-revenue-and-costs/]],
+Sherwood [4 [https://sherwood.news/culture/netflix-spending-less-on-content/]],
+The Wrap [5
+[https://www.thewrap.com/netflix-stop-reporting-subscriber-numbers-2025-engagement/]
+], CNBC [6
+[https://www.cnbc.com/2023/11/29/grand-theft-auto-is-coming-to-netflix-games.html]
+]
+
+
+--------------------------------------------------------------------------------
+
+A whopping 2/3rd of Indians pay for medical expenses from their savings!
+Unfortunately, too many Indians have no health insurance or depend on their
+corporate plans which can often be inadequate.
+
+This is why Ditto Insurance always tells people to secure a personal
+comprehensive cover.
+
+If you’re young & healthy, a health insurance plan can be as affordable as
+₹10,000 to ₹15,000 a year. Click here to book a FREE call
+[https://ditto.sh/rc9ax6] with Ditto’s IRDAI-certified advisors and let them
+help you find the best plan for your needs!
+--===============1443485180355171518==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/L26MGLoAOCi1lxkXg2_vF=
+HbTCHs=3D397"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">What happened to Netflix's gaming ambitions?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/netflix.jpg=
+" alt=3D"What happened to Netflix's gaming ambitions? | Finshots Daily News=
+letter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why Netflix killed=
+ its AAA gaming studio.</em></p><!--kg-card-begin: hr--><hr style=3D"border=
+:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; pos=
+ition:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--=
+kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">The Story</h3><p>A few years ago, <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive=
+%2Fnetflix-gambles-on-video-games%2F/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-=
+8279-7f799086b102-000000/cY18QjpSOSE13nuU_gp11kkCEqc=3D397" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Netflix</a> decided to dip its toes into the gaming world. This was a co=
+mpletely uncharted territory for the streaming giant. But with streaming wa=
+rs heating up and subscriber growth slowing, Netflix needed a fresh way to =
+attract more users.</p><p>So, it turned to gaming. Instead of offering just=
+ movies and shows, subscribers could now play games, without paying anythin=
+g extra.</p><p>And things moved quickly. Netflix rolled out a whole catalog=
+ue of games by setting up its own gaming studios across the globe. It even =
+went on a bit of a shopping spree, acquiring companies like Finland=E2=80=
+=99s Next Games, Texas-based Boss Fight Entertainment and Seattle=E2=80=99s=
+ Spry Fox.</p><p>Then, Netflix didn=E2=80=99t just stop at games which were=
+ based on its hit shows like <em>Stranger Things</em>. It also teamed up wi=
+th big players like Rockstar Games =E2=80=94 the folks behind <em>Grand The=
+ft Auto (GTA)</em>, and Hardlight Studios=E2=80=99 <em>Sonic Dash</em> seri=
+es.</p><p>Things seemed promising. In 2021, Netflix games had over 5 millio=
+n downloads. By 2022, that jumped to 28 million. And last year it hit a who=
+pping 81 million downloads, which was a massive 180% year-over-year growth!=
+<sup>1</sup></p><p>Riding high on this success, Netflix set its sights even=
+ higher. It wanted to create brand new, multiplatform games that could be e=
+njoyed on consoles, computers and mobile devices. These games wouldn=E2=80=
+=99t be based on any of its existing shows or concepts, but something fresh=
+ and original.</p><p>But fast forward to today, and Netflix just pulled the=
+ plug on Team Blue, its AAA (Triple-A) gaming studio in Southern California=
+, without ever releasing a single title.<sup>2</sup> In simple terms, Netfl=
+ix won=E2=80=99t be making any original blockbuster games anytime soon.</p>=
+<p>So, if Netflix wanted to go big on gaming, why would it hit the brakes l=
+ike this, you ask?</p><p>Well, the truth is that Netflix=E2=80=99s gaming a=
+mbitions are still alive and kicking.</p><p>In fact, shutting down Team Blu=
+e might have been a wise decision after all.</p><p>You see, creating AAA ga=
+mes is no small feat. These are the big-budget titles produced or distribut=
+ed by major publishers. And the term =E2=80=98AAA=E2=80=99 isn=E2=80=99t an=
+ acronym, it=E2=80=99s just a label for top-tier games. Developing them can=
+ get pricey. You need a standout game idea, a huge team of skilled develope=
+rs and another army of people behind the scenes. Plus, there=E2=80=99s seri=
+ous investments in graphics, visual effects and tech to make these games im=
+mersive and lifelike.</p><p>But here=E2=80=99s the thing. There=E2=80=99s n=
+o guarantee that they=E2=80=99ll be a hit. For these games to truly succeed=
+, they need to resonate with gamers and be embraced as favourites.</p><p>Ta=
+ke <em>GTA</em>, for instance. It=E2=80=99s the poster child for AAA games =
+or a blockbuster franchise that raked in over $9 billion from just its last=
+ two versions =E2=80=94 <em>GTA IV</em> and <em>GTA V</em>.<sup>3</sup> Tha=
+t=E2=80=99s around 25 times what Rockstar Games, the developers, spent on p=
+roducing it! And that=E2=80=99s also why the <em>GTA</em> franchise was a k=
+ey factor in Netflix gaming=E2=80=99s early success, accounting for about 1=
+7% of the platform=E2=80=99s gaming downloads in 2023.</p><p>But here=E2=80=
+=99s the thing again. If Netflix=E2=80=99s AAA gaming experiment flopped, a=
+ll that money spent on creating something fresh would go down the drain, es=
+pecially considering the star-studded team it assembled. For context, it lu=
+red in heavyweights like Chacko Sonny, former executive producer of <em>Ove=
+rwatch</em>, Joseph Staten from Microsoft=E2=80=99s <em>Halo</em> franchise=
+ and Rafael Grassetti, who was the art director at Santa Monica Studio, bes=
+t known for <em>God of War</em>.</p><p>However, with all these high-profile=
+ employees now having left the streaming giant, Netflix may have realised s=
+omething important. Pouring more money into replacing these key people and =
+expanding the team to develop expensive games just doesn=E2=80=99t fit with=
+ its current strategy.</p><p>That=E2=80=99s because Netflix isn=E2=80=99t e=
+xactly going all out on producing new content right now.<sup>4</sup> Sure, =
+it has set aside about $17 billion for new projects in 2024, which is a sol=
+id one-third more than what it spent last year. But that=E2=80=99s still qu=
+ite near or less than its peak spending of $17.5 billion back in 2021, duri=
+ng the pandemic=E2=80=99s heyday.</p><p>A big reason for this is the <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F=
+archive%2Fthe-hollywood-tv-strike%2F/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-=
+8279-7f799086b102-000000/gvBfcbWMaF_3gZO-reBeGVxoowg=3D397" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Hollywood Writers=E2=80=99 Strike</a>. Writers felt that studios were ca=
+shing in big time on shows by distributing them to OTT platforms and other =
+distributors, while they weren=E2=80=99t getting a fair share of these prof=
+its. This dispute slowed down content production across the board, impactin=
+g major players like Amazon, Disney, Fox, Warner Bros. Discovery and yes, N=
+etflix too. As a result, Netflix released around 130 fewer original program=
+s in 2023 compared to 2022 =E2=80=94 a drop of about 16%.</p><p>But by slow=
+ly and gradually increasing its content budget, Netflix is probably embraci=
+ng the =E2=80=9Cless is more=E2=80=9D philosophy. That way instead of pouri=
+ng money into a flood of average shows, it could create high-quality conten=
+t that really makes an impact.</p><p>This approach also allows it to shift =
+focus from simply adding subscribers to keeping viewers engaged.<sup>5</sup=
+> Think about it. When people find shows they love, they=E2=80=99ll stick a=
+round longer, recommend Netflix to their friends and see greater value in i=
+ts service.</p><p>That=E2=80=99s also why Netflix has decided to stop publi=
+cly reporting its subscriber growth starting in 2025, and instead focus on =
+metrics that highlight engagement. It=E2=80=99s all about creating a lineup=
+ of exceptional content that keeps audiences coming back for more.</p><p>An=
+d maybe Netflix wants to apply this same strategy to gaming as well. After =
+all, it=E2=80=99s often cheaper to licence popular franchise games that gam=
+ers already adore than to gamble on developing original titles in-house. Th=
+is way, Netflix can keep gamers engaged on its platform without a massive b=
+udget risk.</p><p>And who knows? This could translate into more subscribers=
+ and increased revenue, especially since only about 1% of Netflix=E2=80=99s=
+ subscribers currently play games.<sup>6</sup></p><p>So no, Netflix isn=E2=
+=80=99t throwing in the towel on its gaming ambitions. If anything, it=E2=
+=80=99s taking a slow and steady approach to growth. And we=E2=80=99ll only=
+ have to wait and see how it all pans out.</p><p>Until then=E2=80=A6</p><p>=
+<em>Don=E2=80=99t forget to share this story on <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn=
+%2520explainer%2520on%2520why%2520Netflix%2520pulled%2520the%2520plug%2520o=
+n%2520its%2520AAA%2520gaming%2520studio.%2520https%253A%252F%252Fditto.sh%2=
+52Ffehrll/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/DE=
+GNM3_0RxalZWfR1QGW8KDx3Gw=3D397" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2=
+FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F9guqo3/1/0100019=
+2c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/7WuNigjFdqw2j5sG5AUE2=
+BUvM6M=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Fditto.sh%2F5oozd4%26via=3Dfinshots%26text=3DAn%2520explainer=
+%2520on%2520why%2520Netflix%2520pulled%2520the%2520plug%2520on%2520its%2520=
+AAA%2520gaming%2520studio./1/01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799=
+086b102-000000/SwHMXdvWutlJ8UDWh6599EVolxc=3D397" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.<=
+/em></p><p>=F0=9F=93=A2 Ready for even more simplified updates? Dive into F=
+inshots TV, our YouTube channel, where we break down the latest in business=
+ and finance into easy-to-understand videos =E2=80=94 just like our newslet=
+ter, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finsh=
+otstv/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/WZh9q4=
+kK_ROgbeGsUbAfGbFAeeY=3D397" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">here</a> to hit that subscri=
+be button and join the Finshots community today!</p><p><em>Story Sources: T=
+ech Crunch [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ftechcrunch.com%2F2024%2F01%2F10%2Fnetflix-games-gain-traction-with-inst=
+alls-up-180-year-over-year-in-2023-thanks-to-gta-and-others%2F%3Fguccounter=
+=3D1%26guce_referrer=3DaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8%26guce_referrer_sig=
+=3DAQAAAIz4z2M4YdAUnqVT0PQDFGHK__F9l0D2QiZ-yAGtxe6Dg3HChEshZdUUn__x-Hk2k1sH=
+mGk_aVOmRSYY_06hQUCk9Rtc87I79j7tbYXowYzsDpA8Tc84gq12ScBm4amRJerVrmfXo9LM3ap=
+w4i6hTu7xp3jHZyBRhSvwwEWQdIFa/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f=
+799086b102-000000/XX8THez9FDiD4gK4vxgeP_CsBfk=3D397" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">1</a=
+>], Game File [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.gamefile.news%2Fp%2Fnetflix-team-blue-socal-studio/1/01000192c1c=
+24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/35YuxkCQf03zhns_cJ8H68ev-=
+cw=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">2</a>], Visual Capitalist [<a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.visualcapitalist.com%2Fc=
+harted-grand-theft-auto-revenue-and-costs%2F/1/01000192c1c24dd8-eb9f1239-2a=
+be-4fcf-8279-7f799086b102-000000/TIkHQ82FmkYaKuVixSIVjFqfD0s=3D397" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">3</a>], Sherwood [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fsherwood.news%2Fculture%2Fnetflix-spending-less-on-c=
+ontent%2F/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/vQ=
+1sZxt4y7V3gnMp6Vs4KNiTBA8=3D397" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">4</a>], The Wrap [<a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thewrap.co=
+m%2Fnetflix-stop-reporting-subscriber-numbers-2025-engagement%2F/1/01000192=
+c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/cacyCagwTwLp-gqOj2S8VS=
+ZcHeE=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">5</a>], CNBC [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2F2023%2F11%2F29%2Fgrand-=
+theft-auto-is-coming-to-netflix-games.html/1/01000192c1c24dd8-eb9f1239-2abe=
+-4fcf-8279-7f799086b102-000000/Y5-5Q4V--cz9CWj8A_h_9_5nCSw=3D397" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">6</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; bord=
+er-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:re=
+lative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-=
+end: hr--><h3 id=3D"a-whopping-2-3rd-of-indians-pay-for-medical-expenses-fr=
+om-their-savings-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0=
+ 0.2em">A whopping 2/3rd of Indians pay for medical expenses from their sav=
+ings!</h3><p>Unfortunately, too many Indians have no health insurance or de=
+pend on their corporate plans which can often be inadequate.</p><p>This is =
+why Ditto Insurance always tells people to secure a personal comprehensive =
+cover.</p><p>If you=E2=80=99re young &amp; healthy, a health insurance plan=
+ can be as affordable as =E2=82=B910,000 to =E2=82=B915,000 a year. <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Frc9a=
+x6/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/4lOQy5cqN=
+vT0Odq-kC7KoXye1to=3D397" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">Click here to book a FREE call<=
+/a> with Ditto=E2=80=99s IRDAI-certified advisors and let them help you fin=
+d the best plan for your needs!<br></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192c1c24dd8-eb9f1239-2abe-4fcf-82=
+79-7f799086b102-000000/tPH-UW0Lz2wLrD9EWmZ_gbDFF7k=3D397" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192c1c24dd8-eb9f1239-2abe-4fc=
+f-8279-7f799086b102-000000/LgynY2n9STtot9g4tZD8-tr5yy4=3D397" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000192c1=
+c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/Jkv1kxakOTOjXUgfIPv6BEIA=
+ee4=3D397" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe97fd7a0-5d02-45e9-98f3-ccdf9d89e114%2F/1/010001=
+92c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/DlfB_jxj2GK-CVFBhjmt=
+ITzLz7o=3D397" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92c1c24dd8-eb9f1239-2abe-4fcf-8279-7f799086b102-000000/ba49gToT9Q-_MRhPHyLe=
+wnGw2Oc=3D397" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1443485180355171518==--

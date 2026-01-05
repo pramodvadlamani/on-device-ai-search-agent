@@ -1,0 +1,658 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a413:0:b0:35f:cf9:1617 with SMTP id d19csp15362wra;
+        Tue, 6 Aug 2024 20:40:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHdk6q2vWK9odcu3QX4J0gklGRGabFoFcQB2LCKfTd7yKkatyyMVvaGoSDyzyUf7m4yIrrS
+X-Received: by 2002:a05:6102:6cf:b0:48f:4a50:233e with SMTP id ada2fe7eead31-4945bed6b68mr21362801137.21.1723002016997;
+        Tue, 06 Aug 2024 20:40:16 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1723002016; cv=none;
+        d=google.com; s=arc-20160816;
+        b=qidTdsrD73RNAXle1/L0d5caeWr4c8v5shuZnWI98bkU+XuXVW7OVf0CnuX3DxlRGc
+         SjwOpd8AZO9N1AkkIMxa8+BgG6kpkBhWT64hM5jwSaKn9U6Ht1FjnC5ohWxL8t1r9op7
+         Dvj13TAFOJK73KVeyyaFSVNqSVjF9Oy+w9ZVDvIJXXk4b4GtlLjd0R8YrhLeqieGfh0P
+         vh/khehOQg9FU/fJERWYsfu87v+WyMmfoUIBas6pphVEYYPHI10GCe78V4QT3rw1TpYv
+         yxU1RgyLKCEHjrZTmnFhIgB4fWQcgQl2oAuknOGYI2y552CU+jo8Gv25/H+C4xL41/Oh
+         Ka9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=UCF19PGDPKYuqcROjpjlKVCy3nIMN0je9UjXC7wX/4I=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=lrMlYbwAazl+PZO02yml4AG7x8ZR4h9OBnLG9F6JxqvucHakPC9EnzyR5S9+JKznoU
+         9l77eim60rHMoqjtrOdWLgJmU9T9gqiWAkrQo8TGh5LTH/PvvXOnHMJTgbiJZroVCzBh
+         JnsYnIMxeYyd6FS35fzDAhpGi0gCWblqK+PBrEVi6TO7qRlNSeRoBMJdP3n9pgpp+uEW
+         olcanfBCa1O4kJ9WAygxGLLQHygwuLhH49O7BLXQ0oTVO/WoAK7ondWYboMuOZyzEeRm
+         JDksQG5j0Z8OEOJcBRFPyph1lD9A3kx4fGKxYZvKigkzxlCFZmk3atpFH9a9uYsG89WF
+         0nnw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=R78QUNb6;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SsbilyJK;
+       spf=pass (google.com: domain of 010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@mailer.finshots.in
+Return-Path: <010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6bbbb5fc869si8740966d6.59.2024.08.06.20.40.16
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 06 Aug 2024 20:40:16 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=R78QUNb6;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SsbilyJK;
+       spf=pass (google.com: domain of 010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1723002016;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=6GbTTl7WMShRe+ol3tz6s1o2aceex+9aa1GjNXr1oYk=;
+	b=R78QUNb6+M9TZ8U4dgiFb8cjvOoQyBBmHJHhg/jlSk0WfkvPEg4w5voNdjQoZ2ij
+	Cpyvo80hVc14bt1//YJ1v/eqS5ZCm5btTX1R0tcWGoCS3G5W9+w0YgY7IUHDrZ+doYE
+	Q1Zcyd0IERJTBsBrUf7RW0sdu79aDSHyFQJanHAw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1723002016;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=6GbTTl7WMShRe+ol3tz6s1o2aceex+9aa1GjNXr1oYk=;
+	b=SsbilyJKG5u22sSSH+t/5XvQ555MPXwdaHhU2BaL1+12ClsUJ2UFe1g1JjZ41NUA
+	KlDvciq9HCQGRiEvvNZ9RfqAF61uiXGzsl8RQHHkzmj+dtDw8ILdsQjRDNB6P+dMlnm
+	mW7LGY/t7/4S03SWoq0/NmZBsbAycF/Pv7QOZFAU=
+Content-Type: multipart/alternative;
+ boundary="===============0288375018425332114=="
+MIME-Version: 1.0
+Subject: Can brands survive a surrogate advertising ban?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 7 Aug 2024 03:40:16 +0000
+Message-ID: <010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.07-23.251.230.209
+
+--===============0288375018425332114==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about surrogate advertising and see if brands can
+thrive without it.
+
+But here’s a small announcement before we begin. We’re hiring for multiple
+marketing roles at Ditto Insurance - from SEO content managers to digital
+marketing executives. If you crave an exhilarating journey that challenges you,
+rewards your drive and gives you the platform to build exciting initiatives -
+check out our open roles by heading over to our careers page
+[https://joinditto.freshteam.com/jobs].
+
+Now, on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Ever stopped by one of those blue-coloured paan shops on the street and noticed
+the vendor selling Kamla Pasand Elaichi (cardamom)?
+
+Well, you’ll probably have a tough time finding this product on store shelves
+because it’s mostly created for advertising purposes and may not be widely or
+readily available for sale. In fact, some brands that market themselves under
+the garb of elaichi don’t even have actual elaichi products
+[https://www.livemint.com/industry/liquor-ads-passed-off-as-music-cds-not-for-much-longer-11710326819541.html] 
+available.
+
+But we know that as soon as you read Kamla Pasand, your brain probably went
+straight to pan masala or gutka (chewing tobacco). Just to clarify, that was an
+example, not an ad. Ads for tobacco and liquor products are a no-go under Indian
+law. These are considered sin goods
+[https://finshots.in/archive/how-to-advertise-sin-products/]. And this ban
+started way back in 1995 when the Cable Television Network Rules, 1995 (“CTNR”)
+were amended to stop both direct and indirect ads for cigarettes, tobacco
+products, liquor or other intoxicants.
+
+But despite the ban, brands selling these products have found clever workarounds
+through something called surrogate advertising. This sneaky strategy actually 
+started in Britain [https://www.theclueless.company/surrogate-advertising/] when
+domestic violence spiked as more men began drinking. Fed-up housewives protested
+liquor ads targeting their husbands, so companies got creative. They started
+promoting fruit juices and soda using the same brand names. This smart move
+helped them sidestep the ban and boost their sales.
+
+And that’s something that’s still happening to this day. Brands advertise other
+legal products or brand extensions under their same brand names. It isn’t
+illegal
+[https://www.campaignindia.in/article/blog-is-this-the-end-of-surrogate-advertising-finally/478513] 
+as long as the ads aren't offensive, the products are genuinely available in the
+market, have substantial sales and the ad spending is in line with the revenue
+from these products.
+
+But those non-existent products we talked about earlier? That’s a no-go. Yet it
+looks like brands have been openly breaking these rules simply because it's not
+very hard to.
+
+Just to give you an example, ASCI has a rule that lets brands legally advertise
+their extensions if they meet certain criteria. Basically, if a brand extension
+is available in stores at least 10% as much as the leading product in that
+category, or if its sales hit ₹5 crores annually or ₹1 crore in the state it's
+sold, then they're good to go.
+
+But if you look at stuff like pan masala, it mostly brings in cash sales and
+often doesn’t have bills. That makes it super easy for companies to fudge the
+numbers and look like they’re playing by the rules. And even if they aren't
+manipulating figures, they can still boost sales for these brand extensions by
+bundling them with their main tobacco products, along with things like
+silver-coated elaichi, mouth fresheners, and other non-tobacco items. It's a
+clever little loophole.
+
+Even alcohol companies are pulling clever stunts like organising music festivals
+(music CDs earlier, but who listens to CDs now?) and selling mineral water, all
+perfectly legally, but still under their own brand names.
+
+Brands have been exploiting loopholes in laws that have been tightened for years
+to make advertising tougher. And that’s why the authorities are cracking down
+finally.
+
+Despite having triple layers of protection
+[https://www.exchange4media.com/advertising-news/surrogate-ads-of-tobacco-liquor-not-only-illegal-but-unethical-too-say-experts-116264.html] 
+through the Cable Television Networks Regulation Act, the Cigarettes and Other
+Tobacco Products Act and the ASCI (Advertising Standards Council of India) Code,
+which all ban advertising tobacco and liquor products, these laws just don’t
+seem to be doing the trick.
+
+According to a 2018 WHO (World Health Organization) report, India’s alcohol
+consumption jumped to about 5.7 litres
+[https://www.moneycontrol.com/news/alcohol#:~:text=The%20per%20capita%20consumption%20of,world%20average%20of%2015.1%20litre.] 
+per person in 2016 — double of what it was 10 years earlier. And research shows
+this could climb to 7 litres per person annually by 2030.
+
+Pan masala, though not a tobacco product
+[https://theprint.in/feature/inside-story-of-how-billionaires-of-big-brand-pan-masala-industry-got-around-an-ad-ban/869807/] 
+and interestingly regulated as food by India’s food regulator, is still harmful
+to health due to the presence of areca nut and is often sold alongside its
+tobacco cousin, gutka. This industry is huge in India, with a market worth over 
+₹40,000 crores
+[https://theprint.in/feature/inside-story-of-how-billionaires-of-big-brand-pan-masala-industry-got-around-an-ad-ban/869807/]
+. To put that in perspective, that’s 80% of the cost of India’s COVID-19
+vaccination program. So, you can see just how massive these industries are
+becoming.
+
+That could mean the authorities might gear up for a complete ban
+[https://www.reuters.com/world/india/india-plans-tougher-ad-curbs-liquor-makers-such-carlsberg-diageo-pernod-2024-08-04/] 
+on surrogate advertising. They’re looking to countries like Norway, which bans
+ads for alcohol and related goods. And research shows this has helped reduce
+alcohol sales over time.
+
+Does that mean that companies could struggle to thrive if these rules kick in,
+you ask?
+
+Well, not really.
+
+Because here’s the thing.
+
+Brands tied to sin goods don’t rely solely on surrogate advertising for their
+income. Instead, they diversify into other businesses, which not only helps
+balance out their risks but also boosts their brand visibility. These are
+genuine brand extensions with solid revenue models.
+
+One great example is Kingfisher
+[https://www.livemint.com/opinion/online-views/surrogate-advertising-kingfisher-airlines-alcohol-manufacturing-ub-group-brand-synergy-ad-campaign-11722367025913.html]
+. Known as one of the top beer brands in the country, Kingfisher is produced by
+United Breweries, which was once owned by liquor baron Vijay Mallya and is now
+under Heineken. Even though Kingfisher faces stiff competition from new craft
+beers today, it’s memorable because of its clever surrogate advertising
+strategy. When advertising was restricted, Kingfisher diversified into aviation,
+creating a whole new experience and boosting brand visibility. Sure, the airline
+didn’t take off, but the brand recall did. Since this kind of diversification
+brings in real revenue and keeps the core product in the spotlight, authorities
+have a tough time cracking down on it.
+
+And if you think about it, even if Kingfisher Airlines were still around today,
+it would easily dance around ASCI's brand extension sales rule that its alcohol
+brand would have to follow.
+
+Tobacco companies use similar tricks too. They’re not just about selling tobacco
+products. For example, ITC is big in luxury hotels, consumer goods, paper,
+packaging and IT. Lesser-known tobacco-associated companies like K P Group,
+which makes Kamla Pasand, or Sanjay Ghodawat Group, makers of Star 555 Pan
+Masala, run wind and solar energy businesses
+[https://theprint.in/feature/inside-story-of-how-billionaires-of-big-brand-pan-masala-industry-got-around-an-ad-ban/869807/] 
+but don’t mention their pan masala brands on their websites. These companies
+have clever ways to build brand awareness. For instance, the Dharampal Satyapal
+Group, which makes Rajnigandha Pan Masala, has teamed up with brands like Costa
+Coffee, Bata, Archies, Central and Pizza Hut. Customers can get vouchers to
+redeem at these stores, boosting their online retail sales of pan masala.
+
+But you might be thinking, “Hey Finshots, what about new players trying to enter
+the market? Won’t a ban on surrogate advertising hurt their chances?”
+
+Sure, it might be tough, but it may not be an absolute death knell.
+
+Take Bira
+[https://www.forbesindia.com/blog/storyboard18/storyboard-we-dont-engage-in-surrogate-advertising-bira-91s-ankur-jain/]
+, for example. They positioned themselves as a lifestyle brand and diversified
+into selling merchandise online back in 2016. This move really boosted their
+sales and helped them stand out. So, even in a tough market, a fresh approach
+can make a big difference.
+
+So yeah, banning surrogate advertising might mainly impact advertising agencies
+that used to rake in big bucks creating campaigns for these companies. And
+cracking down on these ads might be the authorities’ way of showing they’re
+doing something, even if they can’t fully ban sin goods, which generate
+significant revenue, high taxes and employ millions.
+
+How these new rules will turn out is anyone’s guess. We’ll have to wait and see
+when they actually roll out.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20whether%20alcohol%20and%20tobacco%20companies%20can%20weather%20a%20ban%20on%20surrogate%20advertising.%20https%3A%2F%2Fditto.sh%2Fen2ku7]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/jhbfn0] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/7nx2rv&via=finshots&text=A%20story%20that%20dives%20into%20whether%20alcohol%20and%20tobacco%20companies%20can%20weather%20a%20ban%20on%20surrogate%20advertising.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============0288375018425332114==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+12aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/Dwaic1EHTVf5Q05HLt3Hf=
+hwNPK8=3D386"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can brands survive a surrogate advertising ban?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/Surrogate-A=
+dvertisingV6.jpg" alt=3D"Can brands survive a surrogate advertising ban? | =
+Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about surrogate advert=
+ising and see if brands can thrive without it.</em></p><p><em>But here=E2=
+=80=99s a small announcement before we begin. We=E2=80=99re hiring for mult=
+iple marketing roles at Ditto Insurance - from SEO content managers to digi=
+tal marketing executives. If you crave an exhilarating journey that challen=
+ges you, rewards your drive and gives you the platform to build exciting in=
+itiatives - check out our open roles by heading over to our <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com=
+%2Fjobs/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/G726=
+63pQUV8JoxYfIc6yb3mV0cg=3D386" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">careers page</a>.</em></p>=
+<p><em>Now, on to today=E2=80=99s story.</em></p><!--kg-card-begin: hr--><h=
+r style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1p=
+x; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wi=
+dth=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Ever stopped =
+by one of those blue-coloured paan shops on the street and noticed the vend=
+or selling Kamla Pasand Elaichi (cardamom)?</p><p>Well, you=E2=80=99ll prob=
+ably have a tough time finding this product on store shelves because it=E2=
+=80=99s mostly created for advertising purposes and may not be widely or re=
+adily available for sale. In fact, some brands that market themselves under=
+ the garb of elaichi <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.livemint.com%2Findustry%2Fliquor-ads-passed-off-as-music-c=
+ds-not-for-much-longer-11710326819541.html/1/010001912aec52a6-fa3733fe-b705=
+-42c6-aef0-29e8d92c9600-000000/r-7X4bZGHwSyHocTGmpw5SRdXPc=3D386" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">don=E2=80=99t even have actual elaichi products</a> available.</p>=
+<p>But we know that as soon as you read Kamla Pasand, your brain probably w=
+ent straight to pan masala or gutka (chewing tobacco). Just to clarify, tha=
+t was an example, not an ad. Ads for tobacco and liquor products are a no-g=
+o under Indian law. These are considered <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fhow-to-advertise-s=
+in-products%2F/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-0000=
+00/JL4vOZ5sdsuO6E6l5RTz26QXi24=3D386" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">sin goods</a>. And =
+this ban started way back in 1995 when the Cable Television Network Rules, =
+1995 (=E2=80=9CCTNR=E2=80=9D) were amended to stop both direct and indirect=
+ ads for cigarettes, tobacco products, liquor or other intoxicants.</p><p>B=
+ut despite the ban, brands selling these products have found clever workaro=
+unds through something called surrogate advertising. This sneaky strategy a=
+ctually <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.theclueless.company%2Fsurrogate-advertising%2F/1/010001912aec52a6-fa373=
+3fe-b705-42c6-aef0-29e8d92c9600-000000/XXdsU4KJR_jQCTVLkT9Ehx4qzeY=3D386" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">started in Britain</a> when domestic violence spiked as mo=
+re men began drinking. Fed-up housewives protested liquor ads targeting the=
+ir husbands, so companies got creative. They started promoting fruit juices=
+ and soda using the same brand names. This smart move helped them sidestep =
+the ban and boost their sales.</p><p>And that=E2=80=99s something that=E2=
+=80=99s still happening to this day. Brands advertise other legal products =
+or brand extensions under their same brand names. It <a href=3D"https://bn9=
+wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.campaignindia.in%2Farticle=
+%2Fblog-is-this-the-end-of-surrogate-advertising-finally%2F478513/1/0100019=
+12aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/ybGlkEq2mFkzJ4vNH2Ge_=
+KheZNM=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">isn=E2=80=99t illegal</a> as long as the ad=
+s aren't offensive, the products are genuinely available in the market, hav=
+e substantial sales and the ad spending is in line with the revenue from th=
+ese products.</p><p>But those non-existent products we talked about earlier=
+? That=E2=80=99s a no-go. Yet it looks like brands have been openly breakin=
+g these rules simply because it's not very hard to.</p><p>Just to give you =
+an example, ASCI has a rule that lets brands legally advertise their extens=
+ions if they meet certain criteria. Basically, if a brand extension is avai=
+lable in stores at least 10% as much as the leading product in that categor=
+y, or if its sales hit =E2=82=B95 crores annually or =E2=82=B91 crore in th=
+e state it's sold, then they're good to go.</p><p>But if you look at stuff =
+like pan masala, it mostly brings in cash sales and often doesn=E2=80=99t h=
+ave bills. That makes it super easy for companies to fudge the numbers and =
+look like they=E2=80=99re playing by the rules. And even if they aren't man=
+ipulating figures, they can still boost sales for these brand extensions by=
+ bundling them with their main tobacco products, along with things like sil=
+ver-coated elaichi, mouth fresheners, and other non-tobacco items. It's a c=
+lever little loophole.</p><p>Even alcohol companies are pulling clever stun=
+ts like organising music festivals (music CDs earlier, but who listens to C=
+Ds now?) and selling mineral water, all perfectly legally, but still under =
+their own brand names.</p><p>Brands have been exploiting loopholes in laws =
+that have been tightened for years to make advertising tougher. And that=E2=
+=80=99s why the authorities are cracking down finally.</p><p>Despite having=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.exc=
+hange4media.com%2Fadvertising-news%2Fsurrogate-ads-of-tobacco-liquor-not-on=
+ly-illegal-but-unethical-too-say-experts-116264.html/1/010001912aec52a6-fa3=
+733fe-b705-42c6-aef0-29e8d92c9600-000000/Nvy9hEt0ZQOhBensxNanZYMljro=3D386"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">triple layers of protection</a> through the Cable Televi=
+sion Networks Regulation Act, the Cigarettes and Other Tobacco Products Act=
+ and the ASCI (Advertising Standards Council of India) Code, which all ban =
+advertising tobacco and liquor products, these laws just don=E2=80=99t seem=
+ to be doing the trick.</p><p>According to a 2018 WHO (World Health Organiz=
+ation) report, India=E2=80=99s alcohol consumption jumped to about <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontro=
+l.com%2Fnews%2Falcohol%23:~:text=3DThe%2520per%2520capita%2520consumption%2=
+520of,world%2520average%2520of%252015.1%2520litre./1/010001912aec52a6-fa373=
+3fe-b705-42c6-aef0-29e8d92c9600-000000/edvzZ40ipRKM9mHMruf9VEr0Eyk=3D386" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">5.7 litres</a> per person in 2016 =E2=80=94 double of what=
+ it was 10 years earlier. And research shows this could climb to 7 litres p=
+er person annually by 2030.</p><p>Pan masala, though <a href=3D"https://bn9=
+wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftheprint.in%2Ffeature%2Finside=
+-story-of-how-billionaires-of-big-brand-pan-masala-industry-got-around-an-a=
+d-ban%2F869807%2F/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-0=
+00000/xgzUxqlqlTYRvVkie6OdZyUd3qs=3D386" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">not a tobacco pr=
+oduct</a> and interestingly regulated as food by India=E2=80=99s food regul=
+ator, is still harmful to health due to the presence of areca nut and is of=
+ten sold alongside its tobacco cousin, gutka. This industry is huge in Indi=
+a, with a market worth over <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ftheprint.in%2Ffeature%2Finside-story-of-how-billionaire=
+s-of-big-brand-pan-masala-industry-got-around-an-ad-ban%2F869807%2F/2/01000=
+1912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/zTet6y7unSAjNcCX2EB=
+5i-4dSEY=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">=E2=82=B940,000 crores</a>. To put that i=
+n perspective, that=E2=80=99s 80% of the cost of India=E2=80=99s COVID-19 v=
+accination program. So, you can see just how massive these industries are b=
+ecoming.</p><p>That could mean the authorities might gear up for a <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com=
+%2Fworld%2Findia%2Findia-plans-tougher-ad-curbs-liquor-makers-such-carlsber=
+g-diageo-pernod-2024-08-04%2F/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29=
+e8d92c9600-000000/NCMBb52OdY8IIKj-Y38d6WlRJ6g=3D386" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">comp=
+lete ban</a> on surrogate advertising. They=E2=80=99re looking to countries=
+ like Norway, which bans ads for alcohol and related goods. And research sh=
+ows this has helped reduce alcohol sales over time.</p><p>Does that mean th=
+at companies could struggle to thrive if these rules kick in, you ask?</p><=
+p>Well, not really.</p><p>Because here=E2=80=99s the thing.</p><p>Brands ti=
+ed to sin goods don=E2=80=99t rely solely on surrogate advertising for thei=
+r income. Instead, they diversify into other businesses, which not only hel=
+ps balance out their risks but also boosts their brand visibility. These ar=
+e genuine brand extensions with solid revenue models.</p><p>One great examp=
+le is <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.livemint.com%2Fopinion%2Fonline-views%2Fsurrogate-advertising-kingfisher-=
+airlines-alcohol-manufacturing-ub-group-brand-synergy-ad-campaign-117223670=
+25913.html/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/2=
+hOVqUO4dHw09Ok5cx6zIyzoOtk=3D386" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">Kingfisher</a>. Known a=
+s one of the top beer brands in the country, Kingfisher is produced by Unit=
+ed Breweries, which was once owned by liquor baron Vijay Mallya and is now =
+under Heineken. Even though Kingfisher faces stiff competition from new cra=
+ft beers today, it=E2=80=99s memorable because of its clever surrogate adve=
+rtising strategy. When advertising was restricted, Kingfisher diversified i=
+nto aviation, creating a whole new experience and boosting brand visibility=
+. Sure, the airline didn=E2=80=99t take off, but the brand recall did. Sinc=
+e this kind of diversification brings in real revenue and keeps the core pr=
+oduct in the spotlight, authorities have a tough time cracking down on it.<=
+/p><p>And if you think about it, even if Kingfisher Airlines were still aro=
+und today, it would easily dance around ASCI's brand extension sales rule t=
+hat its alcohol brand would have to follow.</p><p>Tobacco companies use sim=
+ilar tricks too. They=E2=80=99re not just about selling tobacco products. F=
+or example, ITC is big in luxury hotels, consumer goods, paper, packaging a=
+nd IT. Lesser-known tobacco-associated companies like K P Group, which make=
+s Kamla Pasand, or Sanjay Ghodawat Group, makers of Star 555 Pan Masala, <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftheprint.i=
+n%2Ffeature%2Finside-story-of-how-billionaires-of-big-brand-pan-masala-indu=
+stry-got-around-an-ad-ban%2F869807%2F/3/010001912aec52a6-fa3733fe-b705-42c6=
+-aef0-29e8d92c9600-000000/2Tm8kRv6QThAYoXHitRD69puqb4=3D386" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">run wind and solar energy businesses</a> but don=E2=80=99t mention thei=
+r pan masala brands on their websites. These companies have clever ways to =
+build brand awareness. For instance, the Dharampal Satyapal Group, which ma=
+kes Rajnigandha Pan Masala, has teamed up with brands like Costa Coffee, Ba=
+ta, Archies, Central and Pizza Hut. Customers can get vouchers to redeem at=
+ these stores, boosting their online retail sales of pan masala.</p><p>But =
+you might be thinking, =E2=80=9CHey Finshots, what about new players trying=
+ to enter the market? Won=E2=80=99t a ban on surrogate advertising hurt the=
+ir chances?=E2=80=9D</p><p>Sure, it might be tough, but it may not be an ab=
+solute death knell.</p><p>Take <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.forbesindia.com%2Fblog%2Fstoryboard18%2Fstoryboa=
+rd-we-dont-engage-in-surrogate-advertising-bira-91s-ankur-jain%2F/1/0100019=
+12aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/QaY4whyY9ZPgV2O7QUf87=
+z1j-60=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Bira</a>, for example. They positioned them=
+selves as a lifestyle brand and diversified into selling merchandise online=
+ back in 2016. This move really boosted their sales and helped them stand o=
+ut. So, even in a tough market, a fresh approach can make a big difference.=
+</p><p>So yeah, banning surrogate advertising might mainly impact advertisi=
+ng agencies that used to rake in big bucks creating campaigns for these com=
+panies. And cracking down on these ads might be the authorities=E2=80=99 wa=
+y of showing they=E2=80=99re doing something, even if they can=E2=80=99t fu=
+lly ban sin goods, which generate significant revenue, high taxes and emplo=
+y millions.</p><p>How these new rules will turn out is anyone=E2=80=99s gue=
+ss. We=E2=80=99ll have to wait and see when they actually roll out.</p><p>U=
+ntil then=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2=
+Fsend%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520whether%2520alco=
+hol%2520and%2520tobacco%2520companies%2520can%2520weather%2520a%2520ban%252=
+0on%2520surrogate%2520advertising.%2520https%253A%252F%252Fditto.sh%252Fen2=
+ku7/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/FOLpvXgh=
+spgIixOMyKKPcyI9Idw=3D386" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshare=
+Article%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fjhbfn0/1/010001912aec5=
+2a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/fsnfHbUYaFgUYVEQxqNSrH8N42A=
+=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2F7nx2rv%26via=3Dfinshots%26text=3DA%2520story%2520that%2=
+520dives%2520into%2520whether%2520alcohol%2520and%2520tobacco%2520companies=
+%2520can%2520weather%2520a%2520ban%2520on%2520surrogate%2520advertising./1/=
+010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/roYJMxX4MQ8kd3=
+LMkcTLNMrrAe8=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finsho=
+ts is also on WhatsApp Channels. Click <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRo=
+mBh4Uxs38/1/010001912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/3e=
+PCE2_MdiPigdf9GowCQfbLgQs=3D386" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">here</a> to follow us an=
+d get your daily financial fix in just 3 minutes.</p><!--kg-card-begin: hr-=
+-><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; heigh=
+t:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1=
+" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-price=
+s-are-about-to-increase-" style=3D"font-size:26px; font-weight:700; margin:=
+0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices are About to INCREASE=
+!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><i=
+mg src=3D"https://cdn.finshots.app/images/2024/07/WhatsApp-Image-2024-07-04=
+-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"display:block; height:auto=
+; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-=
+end: image--><p>A prominent insurer is set to raise their term insurance ra=
+tes in the next few weeks. This means if you don=E2=80=99t secure a term pl=
+an now, your premiums could significantly go up!</p><p>Here=E2=80=99s why t=
+his matters: When you purchase a term life insurance policy, you pay a prem=
+ium or a small fee each year to protect against financial risks. In the unf=
+ortunate event of your passing, the insurance company pays out a substantia=
+l sum to your family or loved ones.</p><p>The best part? By buying early, y=
+ou can lock in your premiums, ensuring they're not affected by any future r=
+ate hikes.</p><p>If you've been considering a term plan, now is the perfect=
+ time to act. To assist you in the process, our advisory team at Ditto is h=
+ere to help. Click on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/010001912aec52a6-fa3733fe-b705-42c6-a=
+ef0-29e8d92c9600-000000/wDSGy0GJ7WryaAhDyytI2H9SODw=3D386" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">link here</a> to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001912aec52a6-fa3733fe-b705-42c6-ae=
+f0-29e8d92c9600-000000/znbm3_GTunGD7PyE6lSXZcWUvEc=3D386" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001912aec52a6-fa3733fe-b705-42c=
+6-aef0-29e8d92c9600-000000/whOiujhap3N1KhfoDrgvQ46kDIg=3D386" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001912a=
+ec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/P5s8uVmX1aMmk7K4SpHs3ZzR=
+1uM=3D386" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0d4bdf4b-08e4-415f-b97a-b42a207f90f6%2F/1/010001=
+912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/O6Fb-Ib_BX6ZIN0KHgeL=
+WSSwB7c=3D386" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+912aec52a6-fa3733fe-b705-42c6-aef0-29e8d92c9600-000000/1tip-uEWdmgRKX1PAD71=
+tjmWeD0=3D386" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0288375018425332114==--

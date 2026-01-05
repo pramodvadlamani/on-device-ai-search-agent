@@ -1,0 +1,604 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:7208:7006:b0:8b:261e:9da6 with SMTP id n6csp754570rba;
+        Wed, 25 Sep 2024 20:40:44 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHk/xl1m13AUPr0DR2OYKcbGiMMt5tuU34YUISoki93CILkCOEPICO8aPnoJQhG7OCIYTyD
+X-Received: by 2002:ac8:7f4b:0:b0:446:54f5:3181 with SMTP id d75a77b69052e-45c949db1b5mr31611091cf.24.1727322043977;
+        Wed, 25 Sep 2024 20:40:43 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1727322043; cv=none;
+        d=google.com; s=arc-20240605;
+        b=FRy48n4k3wNltwaORHml9n0+oLJUZbpKJoFgCFA1cMiEho2r4J7Y1HD1lQflYMg8Xy
+         4zVAfrCfYI6KqK/aFyETSPykSqbSxzAlrDovOURp8YQElUOilzOBF0fnw8QMxuSeoDji
+         wxK+2qMHTQ4CXYhr3fGfUjW9xQPXaV2XwrxIUX0M0S4uYJpGTycMybR+/K5T2KCRXNJ9
+         uYhUAShU2jnYwj10T3OqVNxpKzBz3O5qzmEkwuomthSB3ZQOEk01qd0jMceSSeDb2QiS
+         54CSdpFNqxT++sY9Cm1hXiRHsTQCHfMJcTf7Jws93ti4iC0yfiE7LVATEg9szYsCH+/B
+         r2Qg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=kUcNSbcZgPccomOoQMScZxv1N3G00XgsKxVUBqxyfEc=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=hPsiY0KnNM1OEGtacMfFl7nLyrP5IffIJ/J589yXnp0xeXUDQ+x7Zx6GujCrlXaylv
+         CRzRYlUji8VM/eArXyuWtE+VeUVvVYh/Ayw7LNSUUx6Em5NeR5UbaysGsWV6ltkqyRML
+         MYtrTrMpKAyXqG4nJVYjKcmXR+BVUm32whzdqH/p+54HtMEODYOPgs64gMoKfRCrAasZ
+         WuzK1s7GKMtwPleF7M/HCROrgIjiZaKABmMi40Rmt5CKB9AXlbnosAmfvw/cchO119xH
+         QrI4lxIydCdPyUdNtHhnm+cWHCjaxWBhQizh0D4ims3uUj02Lr6vwpnR5k1uUomWyCf8
+         I7TA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=dxoKywOt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=qSI7mfpj;
+       spf=pass (google.com: domain of 010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@mailer.finshots.in
+Return-Path: <010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id d75a77b69052e-45b5256ccb2si56598981cf.102.2024.09.25.20.40.43
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 25 Sep 2024 20:40:43 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=dxoKywOt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=qSI7mfpj;
+       spf=pass (google.com: domain of 010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1727322043;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=LApu+byvpw8EzkXEJf2tO4jYxeT778ViFFW5yeZPOT0=;
+	b=dxoKywOtL1w30Fe2JeBdEx7PKhONZC4RDalBWRwFObU1UFlgRQKD9oyWYjS2DuYU
+	EXe5iu+xvbFggVaL2S3Rw+VMJUHpmGrpx/dx++0qGR3uw6nJwC4zLL9rKCn4uqFEnS+
+	a+4LrbP/SXXk8c8ilHjXNdbdj1LxA8hXtKoiZt5A=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1727322043;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=LApu+byvpw8EzkXEJf2tO4jYxeT778ViFFW5yeZPOT0=;
+	b=qSI7mfpjitCRJaT/OK4/+i51yMswLgEis0XMiVjkry6cty4sVmU7ya0ZiyJv1/rv
+	HiU2RdEWRZ78YYS53ttQ/dTK/rQUi+ILT8cP7R9wdAy5TaOFr62mI1heADdG6J+xVpI
+	UUgW4K1MFqIXtwGKNuH1CpzRIOeyh1lhi67o2p5E=
+Content-Type: multipart/alternative;
+ boundary="===============3389543961901919218=="
+MIME-Version: 1.0
+Subject: Why should the Oscars matter to 'Laapataa Ladies', anyway?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 26 Sep 2024 03:40:43 +0000
+Message-ID: <010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.26-23.251.230.211
+
+--===============3389543961901919218==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we discuss the economics of the Oscars and if it could
+change the game for ‘Laapataa Ladies’, India’s official entry for the 2025
+Awards.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Movie buffs have been caught up in a rather heated debate
+[https://www.independent.co.uk/arts-entertainment/films/news/oscars-2025-laapataa-ladies-all-we-imagine-as-light-b2618190.html] 
+over the last couple days about the 2025 Academy Awards, or as we all know them,
+the Oscars.
+
+Some are thrilled that the FFI (Film Federation of India) picked Aamir Khan’s
+production Laapataa Ladies as India’s official entry for Oscar nominations. But
+others? Not so much. They’re upset that All We Imagine as Light, a critically
+acclaimed film that wowed audiences at Cannes and TIFF (Toronto International
+Film Festival), was overlooked. In their eyes, Laapataa Ladies just doesn’t cut
+it.
+
+But we’re not here to argue which film is more deserving. Instead, we want to
+talk about why reaching the Oscars matters for Indian cinema, and what this
+could mean for Laapataa Ladies.
+
+And to do that, we’ll have to understand why the Oscars are such a big deal in
+the first place.
+
+You see, the Oscars weren’t always the monumental event they are today. When
+Louis Mayer, head of the media giant MGM, founded the Academy of Motion Picture
+Arts and Sciences (or just the Academy) in 1927, it was more about fixing
+Hollywood’s scandal-plagued image. And it wasn’t until 1953, when the awards
+were first televised that the Oscars became the glamorous, world-famous event we
+know now.
+
+It’s no wonder that films are more competitive than ever today when it comes to
+securing an Oscar nomination. Studios even time film releases around the Oscar
+season, hoping for that “recency bias
+[https://www.businessinsider.in/tech/news/a-box-office-analyst-explains-how-the-oscars-impact-a-movies-earnings-and-what-film-got-one-of-the-biggest-bumps-in-recent-memory/articleshow/73876731.cms]
+” bump, where movies released closer to the awards stay fresh in voters’ minds.
+It’s all part of the strategy to win the most prestigious award in the movie
+world.
+
+But why do filmmakers go through all these troubles, you ask?
+
+It’s simple really — because of the “Oscar Effect”.
+
+See, just getting nominated, let alone winning, can give a movie a huge economic
+boost. The collection revenues soar, actors’ paychecks could get bigger, and
+directors and musicians could get more work.
+
+On the flip side, these efforts and the Oscar spotlight can also backfire
+sometimes. Just ask Marisa Tomei
+[https://www.vox.com/culture/24094589/oscar-winners-nominees-careers-who-benefits-most]
+, whose surprise Best Supporting Actress Award in 1993 for My Cousin Vinny,
+sparked rumours that her win may have been a mistake, casting a shadow over her
+career for years. Or Anne Hathaway
+[https://www.indiatoday.in/movies/hollywood/story/anne-hathaway-didnt-get-roles-after-oscar-win-due-to-online-toxic-identity-2519420-2024-03-26]
+, who won the same award in 2013 for Les Misérables, only to face backlash for
+her acceptance speech that seemed “over-rehearsed”.
+
+Still, most filmmakers are willing to risk it for the rewards.
+
+Take American Beauty
+[https://www.businessinsider.in/tech/news/a-box-office-analyst-explains-how-the-oscars-impact-a-movies-earnings-and-what-film-got-one-of-the-biggest-bumps-in-recent-memory/articleshow/73876731.cms]
+, for instance. Released in 1999 on a $15 million budget, it made $75 million
+domestically before the Oscar nominations. In fact, just before the nominations,
+the movie had all but disappeared, playing in only 7 theatres. But once
+nominated, it surged back to the top 10, grossed another $5 million in a single
+weekend, and eventually made $130 million in North America alone. And about 43%
+of that revenue came after the nominations. So yeah, the Oscars can make a huge
+difference.
+
+But hey, that’s Hollywood. What about non-Hollywood films? Can they reap the
+same benefits too?
+
+Absolutely!
+
+Just look at Parasite
+[https://world.kbs.co.kr/service/contents_view.htm?lang=e&menu_cate=business&board_seq=379867]
+, the South Korean film that won four Oscars in 2020, including Best Picture.
+Before that, only a handful of North American theatres screened it. But when the
+movie started winning at film festivals, and especially after its Oscar victory,
+it went from being shown on 3 screens to 2,000 in North America, even expanding
+to European markets. And this “Oscar Bump” didn’t just boost box office
+revenues, it also put Korean cinema and culture on the global map.
+
+A similar story could shape up for Laapataa Ladies if luck is on its side.
+
+Just think back to RRR’s Naatu Naatu
+[https://www.thehindubusinessline.com/news/variety/a-prize-at-oscars-for-rrr-to-expand-markets-for-indian-films/article66613599.ece]
+, which won the Oscar for the Best Original Song in 2023. Even before its win,
+the song created a buzz worldwide, helping the movie break into European and
+American markets, and beyond the Indian diaspora. This also contributed to RRR 
+becoming the third-highest
+[https://www.cnbctv18.com/entertainment/1-year-since-rrr-release-check-total-box-office-collection-and-international-awards-it-has-won-16246651.htm]
+-grossing Indian film globally, with a total box office collection of nearly
+₹1,200 crores.
+
+And let’s not overlook Slumdog Millionaire. Though a British production, it had
+a distinctly Indian flavour — filmed in Mumbai with a predominantly Indian cast,
+crew and storyline. After its eight-Oscar sweep in 2009, profits soared
+[https://economictimes.indiatimes.com/industry/media/entertainment/slumdog-millionaires-rakes-in-millions-of-dollars/articleshow/4183613.cms?from=mdr] 
+nearly tenfold. And this success also piqued global interest in India,
+particularly in Mumbai’s slums, boosting tourism, even if it annoyed locals
+[https://abcnews.go.com/Travel/story?id=6921772&page=1] in places like Dharavi.
+
+The same potential exists for Laapataa Ladies as well. In fact, it doesn’t even
+have to win any awards. Just making it to the nominee list for the Best
+International Feature Film could work wonders for Indian cinema.
+
+And there’s proof to back this. A 2005 study
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:1500822e-abcb-47c8-8930-5ffe37923994] 
+published in the Journal of Cultural Economics found that just getting nominated
+can give a big boost to a film’s revenue. Winning isn’t even the biggest factor.
+The reason is simple. Nominations spark curiosity. So, if people haven’t seen
+the film yet, they might just grab a Netflix subscription to check it out. Not
+just that. A nomination raises the film’s visibility, both globally and locally,
+and can shine a spotlight on “Brand India”, whether it’s through cinema, tourism
+or cultural experiences.
+
+But, of course, getting that nomination won’t be easy.
+
+Laapataa Ladies and its team will have to invest a lot of time, effort and money
+to build the right campaign. Because the Oscars are as much about lobbying
+[https://m.rediff.com/movies/2002/mar/26man.htm] as they are about artistic
+merit. And to get noticed, the film’s producers will need to push hard. They’ll
+have to find global distributors, campaign heavily and most importantly, make
+sure that the jury or the Academy’s members actually watches the film. The goal
+is to leave a lasting impression, so when it’s time to vote, the majority
+remember it well enough for it to make the cut.
+
+So, will Laapataa Ladies be able to ride the wave to the Oscars and bring glory
+back to Indian cinema?
+
+We’ll just have to wait and see if it’s all worth it when the nominations roll
+out next year.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20the%20Oscarnomics%20behind%20Laapataa%20Ladies'%20official%20entry%20to%20the%202025%20Academy%20Awards.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fwhy-should-the-oscars-matter-to-laapataa-ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-imagine-as-light-jyoti-deshpande-yash-raj-films]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/why-should-the-oscars-matter-to-laapataa-ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-imagine-as-light-jyoti-deshpande-yash-raj-films] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/why-should-the-oscars-matter-to-laapataa-ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-imagine-as-light-jyoti-deshpande-yash-raj-films&via=finshots&text=A%20story%20that%20dives%20into%20the%20Oscarnomics%20behind%20Laapataa%20Ladies'%20official%20entry%20to%20the%202025%20Academy%20Awards.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨 Get a Term Plan Now OR Lose This Key Feature
+By 30th September, many prominent life insurers will significantly dilute or
+remove a key feature of term insurance plans — the Critical Illness (CI) Rider.
+
+With a CI rider, you and your family are given a lump sum if you're diagnosed
+with a critical illness — giving you enough financial strength to tide over the
+crisis.
+
+The good news is that if you lock in your plan now, most insurers are still
+offering the original benefits of this rider.
+
+Click here to speak to our team [https://ditto.sh/fchml2] at Ditto for
+spam-free, term insurance guidance.
+--===============3389543961901919218==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+22c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/Y30Ma2ozqSPXow8DEFXNq=
+p8kA_w=3D393"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why should the Oscars matter to 'Laapataa Ladies', anyway?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/LaaptaLadie=
+sOscarV2.jpg" alt=3D"Why should the Oscars matter to 'Laapataa Ladies', any=
+way? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we discuss the economics of th=
+e Oscars and if it could change the game for =E2=80=98Laapataa Ladies=E2=80=
+=99, India=E2=80=99s official entry for the 2025 Awards.</em></p><!--kg-car=
+d-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:=
+block; height:1px; padding:0; position:relative; width:100%; margin:20px 0"=
+ height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" sty=
+le=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3>=
+<p>Movie buffs have been caught up in a rather <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.independent.co.uk%2Farts-enterta=
+inment%2Ffilms%2Fnews%2Foscars-2025-laapataa-ladies-all-we-imagine-as-light=
+-b2618190.html/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-0000=
+00/7gyJQBBxp8KIKWcbcqdSGA4Z1nI=3D393" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">heated debate</a> o=
+ver the last couple days about the 2025 Academy Awards, or as we all know t=
+hem, the Oscars.</p><p>Some are thrilled that the FFI (Film Federation of I=
+ndia) picked Aamir Khan=E2=80=99s production <em>Laapataa Ladies</em> as In=
+dia=E2=80=99s official entry for Oscar nominations. But others? Not so much=
+. They=E2=80=99re upset that <em>All We Imagine as Light</em>, a critically=
+ acclaimed film that wowed audiences at Cannes and TIFF (Toronto Internatio=
+nal Film Festival), was overlooked. In their eyes, <em>Laapataa Ladies</em>=
+ just doesn=E2=80=99t cut it.</p><p>But we=E2=80=99re not here to argue whi=
+ch film is more deserving. Instead, we want to talk about why reaching the =
+Oscars matters for Indian cinema, and what this could mean for <em>Laapataa=
+ Ladies</em>.</p><p>And to do that, we=E2=80=99ll have to understand why th=
+e Oscars are such a big deal in the first place.</p><p>You see, the Oscars =
+weren=E2=80=99t always the monumental event they are today. When Louis Maye=
+r, head of the media giant MGM, founded the Academy of Motion Picture Arts =
+and Sciences (or just the Academy) in 1927, it was more about fixing Hollyw=
+ood=E2=80=99s scandal-plagued image. And it wasn=E2=80=99t until 1953, when=
+ the awards were first televised that the Oscars became the glamorous, worl=
+d-famous event we know now.</p><p>It=E2=80=99s no wonder that films are mor=
+e competitive than ever today when it comes to securing an Oscar nomination=
+. Studios even time film releases around the Oscar season, hoping for that =
+=E2=80=9C<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.businessinsider.in%2Ftech%2Fnews%2Fa-box-office-analyst-explains-how-t=
+he-oscars-impact-a-movies-earnings-and-what-film-got-one-of-the-biggest-bum=
+ps-in-recent-memory%2Farticleshow%2F73876731.cms/1/010001922c6ab3f1-66bd01f=
+9-3315-4275-95a7-16340775d811-000000/0RP2qFeK0xYqZaB81gCf1FMHs8Q=3D393" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">recency bias</a>=E2=80=9D bump, where movies released closer=
+ to the awards stay fresh in voters=E2=80=99 minds. It=E2=80=99s all part o=
+f the strategy to win the most prestigious award in the movie world.</p><p>=
+But why do filmmakers go through all these troubles, you ask?</p><p>It=E2=
+=80=99s simple really =E2=80=94 because of the =E2=80=9COscar Effect=E2=80=
+=9D.</p><p>See, just getting nominated, let alone winning, can give a movie=
+ a huge economic boost. The collection revenues soar, actors=E2=80=99 paych=
+ecks could get bigger, and directors and musicians could get more work.</p>=
+<p>On the flip side, these efforts and the Oscar spotlight can also backfir=
+e sometimes. Just ask <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.vox.com%2Fculture%2F24094589%2Foscar-winners-nominees-car=
+eers-who-benefits-most/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d=
+811-000000/Pm7D2MmI6pNYRBiBg__mnxZXEhU=3D393" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">Marisa Tome=
+i</a>, whose surprise Best Supporting Actress Award in 1993 for <em>My Cous=
+in Vinny</em>, sparked rumours that her win may have been a mistake, castin=
+g a shadow over her career for years. Or <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.indiatoday.in%2Fmovies%2Fhollywood%2Fs=
+tory%2Fanne-hathaway-didnt-get-roles-after-oscar-win-due-to-online-toxic-id=
+entity-2519420-2024-03-26/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-163407=
+75d811-000000/lOIFxqpmkgfR7aeAgShUQJpiJRc=3D393" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">Anne Hat=
+haway</a>, who won the same award in 2013 for <em>Les Mis=C3=A9rables</em>,=
+ only to face backlash for her acceptance speech that seemed =E2=80=9Cover-=
+rehearsed=E2=80=9D.</p><p>Still, most filmmakers are willing to risk it for=
+ the rewards.</p><p>Take <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.businessinsider.in%2Ftech%2Fnews%2Fa-box-office-analys=
+t-explains-how-the-oscars-impact-a-movies-earnings-and-what-film-got-one-of=
+-the-biggest-bumps-in-recent-memory%2Farticleshow%2F73876731.cms/2/01000192=
+2c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/thWC-a-Gznj3XcSDaNgKQn=
+dg1fQ=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><em>American Beauty</em></a>, for instance. =
+Released in 1999 on a $15 million budget, it made $75 million domestically =
+before the Oscar nominations. In fact, just before the nominations, the mov=
+ie had all but disappeared, playing in only 7 theatres. But once nominated,=
+ it surged back to the top 10, grossed another $5 million in a single weeke=
+nd, and eventually made $130 million in North America alone. And about 43% =
+of that revenue came after the nominations. So yeah, the Oscars can make a =
+huge difference.</p><p>But hey, that=E2=80=99s Hollywood. What about non-Ho=
+llywood films? Can they reap the same benefits too?</p><p>Absolutely!</p><p=
+>Just look at <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fworld.kbs.co.kr%2Fservice%2Fcontents_view.htm%3Flang=3De%26menu_cate=
+=3Dbusiness%26board_seq=3D379867/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7=
+-16340775d811-000000/3G0RBazNiWzY5_D1zCd9y8Y4gxc=3D393" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+em>Parasite</em></a>, the South Korean film that won four Oscars in 2020, i=
+ncluding Best Picture. Before that, only a handful of North American theatr=
+es screened it. But when the movie started winning at film festivals, and e=
+specially after its Oscar victory, it went from being shown on 3 screens to=
+ 2,000 in North America, even expanding to European markets. And this =E2=
+=80=9COscar Bump=E2=80=9D didn=E2=80=99t just boost box office revenues, it=
+ also put Korean cinema and culture on the global map.</p><p>A similar stor=
+y could shape up for <em>Laapataa Ladies</em> if luck is on its side.</p><p=
+>Just think back to <em>RRR=E2=80=99s </em><a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Fnews%2Fva=
+riety%2Fa-prize-at-oscars-for-rrr-to-expand-markets-for-indian-films%2Farti=
+cle66613599.ece/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000=
+000/jc2-svnNIaBVvxCYwtKutMpCo74=3D393" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><em>Naatu Naatu</e=
+m></a>, which won the Oscar for the Best Original Song in 2023. Even before=
+ its win, the song created a buzz worldwide, helping the movie break into E=
+uropean and American markets, and beyond the Indian diaspora. This also con=
+tributed to <em>RRR</em> becoming the <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2Fentertainment%2F1-year-sin=
+ce-rrr-release-check-total-box-office-collection-and-international-awards-i=
+t-has-won-16246651.htm/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d=
+811-000000/nasNcdfAmNAZkJBmMXLYfvJdZyk=3D393" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">third-highe=
+st</a>-grossing Indian film globally, with a total box office collection of=
+ nearly =E2=82=B91,200 crores.</p><p>And let=E2=80=99s not overlook <em>Slu=
+mdog Millionaire</em>. Though a British production, it had a distinctly Ind=
+ian flavour =E2=80=94 filmed in Mumbai with a predominantly Indian cast, cr=
+ew and storyline. After its eight-Oscar sweep in 2009, <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com=
+%2Findustry%2Fmedia%2Fentertainment%2Fslumdog-millionaires-rakes-in-million=
+s-of-dollars%2Farticleshow%2F4183613.cms%3Ffrom=3Dmdr/1/010001922c6ab3f1-66=
+bd01f9-3315-4275-95a7-16340775d811-000000/SUfvqkROvWabDhuFRVjNSA7sOt4=3D393=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">profits soared</a> nearly tenfold. And this success als=
+o piqued global interest in India, particularly in Mumbai=E2=80=99s slums, =
+boosting tourism, even if it <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fabcnews.go.com%2FTravel%2Fstory%3Fid=3D6921772%26page=
+=3D1/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/cPqSjh7=
+V-noKTgwz-eqSbuEHkUw=3D393" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">annoyed locals</a> in places =
+like Dharavi.</p><p>The same potential exists for <em>Laapataa Ladies</em> =
+as well. In fact, it doesn=E2=80=99t even have to win any awards. Just maki=
+ng it to the nominee list for the Best International Feature Film could wor=
+k wonders for Indian cinema.</p><p>And there=E2=80=99s proof to back this. =
+A <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Facroba=
+t.adobe.com%2Fid%2Furn:aaid:sc:AP:1500822e-abcb-47c8-8930-5ffe37923994/1/01=
+0001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/YHFz9QMSvtoU19MH=
+-Olc2IECX50=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">2005 study</a> published in the <em>Jo=
+urnal of Cultural Economics</em> found that just getting nominated can give=
+ a big boost to a film=E2=80=99s revenue. Winning isn=E2=80=99t even the bi=
+ggest factor. The reason is simple. Nominations spark curiosity. So, if peo=
+ple haven=E2=80=99t seen the film yet, they might just grab a Netflix subsc=
+ription to check it out. Not just that. A nomination raises the film=E2=80=
+=99s visibility, both globally and locally, and can shine a spotlight on =
+=E2=80=9CBrand India=E2=80=9D, whether it=E2=80=99s through cinema, tourism=
+ or cultural experiences.</p><p>But, of course, getting that nomination won=
+=E2=80=99t be easy.</p><p><em>Laapataa Ladies</em> and its team will have t=
+o invest a lot of time, effort and money to build the right campaign. Becau=
+se the Oscars are as much about <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fm.rediff.com%2Fmovies%2F2002%2Fmar%2F26man.htm/1/01=
+0001922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/WDXRWdIgif0p9hRm=
+8eUvn-PqFvc=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">lobbying</a> as they are about artisti=
+c merit. And to get noticed, the film=E2=80=99s producers will need to push=
+ hard. They=E2=80=99ll have to find global distributors, campaign heavily a=
+nd most importantly, make sure that the jury or the Academy=E2=80=99s membe=
+rs actually watches the film. The goal is to leave a lasting impression, so=
+ when it=E2=80=99s time to vote, the majority remember it well enough for i=
+t to make the cut.</p><p>So, will <em>Laapataa Ladies</em> be able to ride =
+the wave to the Oscars and bring glory back to Indian cinema?</p><p>We=E2=
+=80=99ll just have to wait and see if it=E2=80=99s all worth it when the no=
+minations roll out next year.</p><p>Until then=E2=80=A6</p><p><em>Don't for=
+get to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%25=
+20dives%2520into%2520the%2520Oscarnomics%2520behind%2520Laapataa%2520Ladies=
+'%2520official%2520entry%2520to%2520the%25202025%2520Academy%2520Awards.%25=
+20https%253A%252F%252Ffinshots.in%252Farchive%252Fwhy-should-the-oscars-mat=
+ter-to-laapataa-ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-im=
+agine-as-light-jyoti-deshpande-yash-raj-films/1/010001922c6ab3f1-66bd01f9-3=
+315-4275-95a7-16340775d811-000000/GaVe0AHAUaxNSoI6n8EHUy6z74A=3D393" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fwhy-should-the-oscars-matter-to-laapataa-=
+ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-imagine-as-light-j=
+yoti-deshpande-yash-raj-films/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-16=
+340775d811-000000/CdW7ltVKGG6iyf-S3rznYbSps50=3D393" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Link=
+edIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive=
+%2Fwhy-should-the-oscars-matter-to-laapataa-ladies-anyway-aamir-khan-kiran-=
+rao-academy-awards-all-we-imagine-as-light-jyoti-deshpande-yash-raj-films%2=
+6via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520into%2520the%25=
+20Oscarnomics%2520behind%2520Laapataa%2520Ladies'%2520official%2520entry%25=
+20to%2520the%25202025%2520Academy%2520Awards./1/010001922c6ab3f1-66bd01f9-3=
+315-4275-95a7-16340775d811-000000/xUn5M14gV5_w3mFQ0Qmmwr5xnfE=3D393" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified =
+updates? Dive into Finshots TV, our YouTube channel, where we break down th=
+e latest in business and finance into easy-to-understand videos =E2=80=94 j=
+ust like our newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Cl=
+ick <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+youtube.com%2F@finshotstv/1/010001922c6ab3f1-66bd01f9-3315-4275-95a7-163407=
+75d811-000000/jmukwXpASllXLlzO7RCorVRO-7Y=3D393" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">here</a>=
+ to hit that subscribe button and join the Finshots community today!</p><!-=
+-kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; d=
+isplay:block; height:1px; padding:0; position:relative; width:100%; margin:=
+20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-get-a-=
+term-plan-now-or-lose-this-key-feature" style=3D"font-size:26px; font-weigh=
+t:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8 Get a Term Plan Now OR Lose This =
+Key Feature</h3><p>By 30th September, many prominent life insurers will sig=
+nificantly dilute or remove a key feature of term insurance plans =E2=80=94=
+ the Critical Illness (CI) Rider.<br><br>With a CI rider, you and your fami=
+ly are given a lump sum if you're diagnosed with a critical illness =E2=80=
+=94 giving you enough financial strength to tide over the crisis.<br><br>Th=
+e good news is that if you lock in your plan now, most insurers are still o=
+ffering the original benefits of this rider.<br><br><a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Ffchml2/1/010001922c6=
+ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/WTFgxNuIwppPcMf_2QETAmOgM=
+Ko=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">Click here to speak to our team</a> at Ditto fo=
+r spam-free, term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001922c6ab3f1-66bd01f9-3315-4275-95=
+a7-16340775d811-000000/FHq_glrVkWhSY9KdrVqvjSFxxAM=3D393" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001922c6ab3f1-66bd01f9-3315-427=
+5-95a7-16340775d811-000000/ztth_BSJxBmYS5Z6_GweFa0YNtk=3D393" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001922c=
+6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/HSThGCbnQY2U6QbrAn87B4IP=
+G40=3D393" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe628b60d-ffa3-4f42-a9d2-2b55e07e085b%2F/1/010001=
+922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/75J138l1ZQk7xZqneOCb=
+1tKQXt4=3D393" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+922c6ab3f1-66bd01f9-3315-4275-95a7-16340775d811-000000/9_mjZYlFrypVEHW9BIUl=
+O_5GZp0=3D393" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3389543961901919218==--

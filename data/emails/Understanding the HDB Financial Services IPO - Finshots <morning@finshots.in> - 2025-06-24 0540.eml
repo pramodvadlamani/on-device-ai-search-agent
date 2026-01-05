@@ -1,0 +1,529 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6300:4c:b0:218:386f:fb9d with SMTP id cu12csp3045309pzc;
+        Mon, 23 Jun 2025 20:40:47 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHLh6q8Tnd5lZZz17zS0EohY7PXcfpxLyAb0WX6frpAnUKVeXvC5Y8zTDw3yWysdhBBqBm3
+X-Received: by 2002:a05:622a:1998:b0:4a7:817e:c345 with SMTP id d75a77b69052e-4a7ae97d92fmr29768301cf.24.1750736447304;
+        Mon, 23 Jun 2025 20:40:47 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1750736447; cv=none;
+        d=google.com; s=arc-20240605;
+        b=JukaxnsM7tIdFj/Dddrve2sm5x36PksytT0r7FoZ1WChf5FisUDEbmO6Qh9tt/5rWO
+         TleraVCvwWzrd5b1KeFTHNHOJ2/wvVYTrfmVUdNiQwsAVhEU1TvqwHLl59o/oXiGSzMB
+         xvIppNvijpWuKRPZ/oKs71jp7BisRuNr/gf9knWTMfDBwQx6aCaDNporvZPxkuX0+AAK
+         kV+Qe1l6+5XtdrM1hTusoYRFQPIn5MRs+ekilnVeUhHkOJgRnf/w7T8sQNMKSfHiyJ60
+         YuLvD6s7fjYPxRwpmjVzK2ECDQp35Yga9EztNgu99MWOj5n5VNfvmVVj7tCmRT7ZU8AV
+         08vA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=uGiPNF05h4X7CMLh5fGVvgkQmL5gUGsnMBrdcwJlOPk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=RNhIpB9oTz1MAZdi13G6dtM85UXubINRhhmI5/DjA5GRqChH2uUoFwgxQ+wE9ZR0sC
+         enDHVDRf1tBCZmXwKMbjn/4lzEXHzywvYAEDyie/79qXixpOXdPk2qilTp9Nudfy0QUp
+         Boc2OtwfTBOlmlg6+3LF6Mj3HyiI+8+shSQ45ii3GT7CBGI65W2Wf3twwm3QQYBgOvEn
+         wMESpgDx6apD0Qs78KKsWZHST5uEyS1KKqpJRAoomPEvk4O4v49O/imRwjItYMGCpUww
+         NSZqtckzeZ2lc0UZveY3Cxsl8shWlZqkM3R+ZA13gxSVuP0dmNpV0eoHM/BkyGLKR8c6
+         z6pg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SBXkrtA7;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=bZUDAG40;
+       spf=pass (google.com: domain of 01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@mailer.finshots.in designates 54.240.11.69 as permitted sender) smtp.mailfrom=01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@mailer.finshots.in
+Return-Path: <01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@mailer.finshots.in>
+Received: from a11-69.smtp-out.amazonses.com (a11-69.smtp-out.amazonses.com. [54.240.11.69])
+        by mx.google.com with ESMTPS id d75a77b69052e-4a77a0b69easi94022931cf.373.2025.06.23.20.40.47
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 23 Jun 2025 20:40:47 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@mailer.finshots.in designates 54.240.11.69 as permitted sender) client-ip=54.240.11.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SBXkrtA7;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=bZUDAG40;
+       spf=pass (google.com: domain of 01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@mailer.finshots.in designates 54.240.11.69 as permitted sender) smtp.mailfrom=01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1750736446;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=v7Yp3IrNpzPFka/f6gddKqibb3cMfFpBxmLi1XFI3tU=;
+	b=SBXkrtA7fck6SlNG4ooY+x43NzHWApW8bQJhlNbcZ8ZiojMEEUPGSgazbJbrWWpK
+	iiGyFhSQaS5h39ibuyKycAy28ZngNOJatvoUg0Oqm9iDAVb4mZvkoRUl223hddommjL
+	5o8v36xSXQ6fbN/D82EHurZgQIZUgTxyvtQni9sk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1750736446;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=v7Yp3IrNpzPFka/f6gddKqibb3cMfFpBxmLi1XFI3tU=;
+	b=bZUDAG405YsEMgzG8ldMvrZfiRQoOVE79gs6l/sbsRfWwIKhWdMdZtVK8vyW6qEz
+	isdQjHpFim0789Ad2mw8/CWQZPaFtvV5yxrqJ20QyExUwa8NjAUvKruolUVdwPF+zjk
+	noYalK8QT5dZEeo+/UgDzRW1mIiG73EnC6WH3O8Q=
+Content-Type: multipart/alternative;
+ boundary="===============3585807880829523505=="
+MIME-Version: 1.0
+Subject: Understanding the HDB Financial Services IPO
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 24 Jun 2025 03:40:46 +0000
+Message-ID: <01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.24-54.240.11.69
+
+--===============3585807880829523505==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down HDB Financial Services’ long-awaited initial public offer (IPO), which opens its offer on 25th June (Wednesday).
+
+
+The Story
+
+In 2007, just as India’s middle class was expanding and credit demand was booming, HDFC Bank quietly spun up a new engine — one that wouldn’t be weighed down by the regulatory limits of traditional banking. It was a non-banking financial company (NBFC) called HDB Financial Services.
+
+At the time, NBFCs were the wild west of Indian lending. They could cater to borrowers the banks ignored or folks with thin credit files, small business owners and those seeking quick cash for weddings or emergencies. HDFC Bank wanted in, but without muddying its clean, conservative books. So it built HDB as a separate horse. And for years, HDB delivered. It scaled to a loan book of over ₹90,000 crores, turned profitable early and became HDFC Bank’s shadow arm in consumer and small business lending.
+
+Now, that arm is heading to the public markets with a ₹12,500 crore IPO, priced between ₹700 and ₹740 per share. It’s set to be India’s biggest NBFC IPO yet. And naturally, that raises a question.
+
+Why is HDFC Bank listing its NBFC arm now?
+
+Well, it’s partly because the regulators are nudging them to. RBI regulations recently mandated that ‘upper layer’ or big NBFCs must be publicly listed by September 2025. Additionally, looming regulations may force banks to significantly cut stakes in lending subsidiaries. Today, HDFC Bank owns 94% of HDB, and post-IPO, its stake will shrink to around 74%. So this IPO becomes an essential step to comply as well as give HDB a chance to unlock its own value.
+
+Speaking of unlocking value, the math is simple: about ₹10,000 crores raised from the IPO is essentially a payday for HDFC Bank, which is selling part of its stake through an offer for sale (OFS). The remaining ₹2,500 crores from fresh issue will meet HDB’s capital requirements and fuel lending growth.
+
+Now, to understand HDB’s business, you need to look at its three main segments where it lends money.
+
+1. Enterprise Lending (40% of HDB’s loan book): Provides secured and unsecured loans to micro, small and medium enterprises (MSMEs).
+
+2. Asset Finance (37%): Secured loans for commercial vehicles, equipment and tractors.
+
+3. Consumer Finance (23%): Secured and unsecured loans for personal expenses, consumer goods and vehicles.
+
+But to really understand why investors might love (or question) this IPO, let’s get under the hood of HDB’s operations.
+
+You see, NBFCs, unlike banks, don’t accept customer deposits to lend money. Instead, they borrow from banks or markets and lend that money at higher rates, profiting from this margin. So the profitability hinges largely on two factors. How cheaply they raise capital. And how effectively they manage loan repayments.
+
+And that’s where HDB shines.
+
+Firstly, the parentage of HDFC Bank comes with perks, the biggest one being cheaper access to money. Banks trust the HDFC name, and by extension, trust HDB Financial, allowing it to borrow funds at relatively lower costs compared to rivals.
+
+Secondly, HDB has cracked a tough puzzle of going rural without compromising too much on quality. Over 80% of its 1,700+ branches are in semi-urban or rural towns. Typically, loans in these regions carry higher risks, but HDB's phygital approach, cautious underwriting and diversification have kept loan defaults manageable. Its bad loans (or Gross NPAs) stand at around 2.26%. That’s reasonably healthy, though slightly higher than some top peers.
+
+Thirdly, HDB Financial has mastered diversification. Unlike specialised NBFCs (think Muthoot Finance’s gold loans or Shriram Finance’s used-vehicle lending), HDB offers a broad credit portfolio—from personal loans to equipment financing. Think of HDB as a credit supermarket; when one product lending underperforms, another compensates, stabilising overall earnings.
+
+This diversified model leverages India’s vast untapped credit market where only about 12% of Indians could access formal credit (as of 2021). HDB’s hyperlocal strategy positions it uniquely in this underserved segment. That’s why its loan book has grown from ₹70,000 crore as of FY23 to over ₹1 lakh crore in FY25, reflecting a compounded annual growth rate (CAGR) of 23% with profits and strong asset quality.
+
+But this growth wasn’t all steady. When COVID struck, just like every other lender exposed to informal borrowers, HDB’s fortress began to crack. The loan book barely grew. Net profits took a hit and stayed stuck. And return on equity, a key measure of how well a company uses shareholders’ capital, dropped from 18% in FY23 to just 14% in FY25.
+
+And this slowdown wasn't accidental but strategic. You see, HDB turned cautious, pulling back from riskier segments, tightening underwriting norms, increasing loan-loss provisions, and downsizing its staff. It sacrificed aggressive growth for safer operations.
+
+Now, clear recovery signs are emerging. Net NPAs settled at a comfortable 1%, credit costs stayed around 2%. And its customer base has grown at a 25% CAGR in the last two years. Clearly, HDB is regaining its momentum.
+
+But the problem could be the IPO price.
+
+At the upper price band, the IPO values HDB at roughly ₹61,000 crores, translating to a price to book (P/BV) multiple of 3.5.
+
+That’s largely in line with the industry average of 3.6, but well below Bajaj Finance’s 5.9 times. Bajaj commands a premium for good reason. It delivers superior returns (20% ROE, 5% return on assets compared to HDB’s 3%), grows faster and carries a lower debt-to-equity ratio.
+
+Other NBFCs, like Shriram Finance, focus on riskier but higher margin loans, while Muthoot Finance thrives on the steady margin business of gold loans.
+
+Compared to these specialists, HDB Financial looks a bit vanilla. A balanced, diversified lender. It doesn't chase sky-high returns but doesn’t suffer from wild swings in asset quality either. It’s banking on steady, sustainable, and inclusive growth, which is a good thing.
+
+But does that mean that it deserves a premium valuation just because it’s owned by HDFC Bank?
+
+Maybe, maybe not. That’s for the market to decide.
+
+That said, there are a few risks as well. Even though asset quality has improved over time, bad loans have fluctuated between 1.9% and nearly 5% in recent years. They’ve inched up from about 1.9% to 2.2% in the last one year alone. Still low compared to many peers, but worth noting since 27% of HDB’s total loan book is unsecured. But HDB isn’t blind to this. It has been prudently keeping money set aside for potential bad loans, to cushion any impact. While this caution has slightly eaten into profits recently, it’s also a sign of responsible lending practices.
+
+The near-term risks are clear too. Any broader economic downturn could hurt growth and cash flows. Asset quality, or managing those bad loans, is crucial too. Margins are slightly under pressure as borrowing costs rise. And with competition heating up, HDB will need to prove it can grow (from its current 2.2% market share) and improve efficiencies.
+
+And that’s why this IPO isn’t about quick wins. It’s a long-term play on a balanced and diversified financial institution with a massive runway for growth, especially in India’s underserved credit markets. It has the size, the numbers and the story.
+
+So will you subscribe or sit this one out? Let us know!
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+🚨 ATTENTION: FINSHOTS FAMILY 🚨
+
+We are thrilled to announce an exclusive FREE two-part webinar series designed to comprehensively secure your family’s future!
+
+Registering will give you access to both Masterclasses:
+
+1️⃣ Life Insurance Masterclass for Family Financial Security
+
+📅 Date: Friday, 27th June ⏰ Time: 6:30 PM - 8:00 PM
+
+You'll learn:✔️ How to secure your family's financial future without overspending✔️ Why mixing insurance and investments can be costly✔️ Term, ULIP, or Endowment—which plan suits you best?✔️ How starting life insurance early helps you save significantly
+
+2️⃣ Health Insurance Masterclass for Family Wellness
+
+📅 Date: Saturday, 28th June ⏰ Time: 11:00 AM - 12:30 PM
+
+You'll discover:✔️ How to choose health insurance that fully protects your family✔️ Essential tips for managing medical expenses efficiently✔️ Mistakes to avoid when selecting health insurance✔️ Strategies to get the most value from your health insurance plan
+
+T﻿here's also live Q&A where you can get your questions answered by an expert in both webinars!
+
+LIMITED SLOTS AVAILABLE!
+
+Click here to register and reserve your spot now—only 300 seats for the series!
+--===============3585807880829523505==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+7a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/KHKphA-MP2Oy5w_YeT6Ev=
+-y96aM=3D431"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Understanding the HDB Financial Services IPO</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/HDFC-Bank-I=
+POV2.jpg" alt=3D"Understanding the HDB Financial Services IPO | Finshots Da=
+ily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down HDB Financial Services=E2=80=99 long-awaite=
+d initial public offer (IPO), which opens its offer on 25<sup>th</sup> June=
+ (Wednesday).</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; =
+display:block; height:1px; padding:0; position:relative; width:100%; margin=
+:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-siz=
+e:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color=
+(var(--darkgrey) l(-5%))">The Story</strong></h3><p>In 2007, just as India=
+=E2=80=99s middle class was expanding and credit demand was booming, HDFC B=
+ank quietly spun up a new engine =E2=80=94 one that wouldn=E2=80=99t be wei=
+ghed down by the regulatory limits of traditional banking. It was a non-ban=
+king financial company (NBFC) called HDB Financial Services.</p><p>At the t=
+ime, NBFCs were the wild west of Indian lending. They could cater to borrow=
+ers the banks ignored or folks with thin credit files, small business owner=
+s and those seeking quick cash for weddings or emergencies. HDFC Bank wante=
+d in, but without muddying its clean, conservative books. So it built HDB a=
+s a separate horse. And for years, HDB delivered. It scaled to a loan book =
+of over =E2=82=B990,000 crores, turned profitable early and became HDFC Ban=
+k=E2=80=99s shadow arm in consumer and small business lending.</p><p>Now, t=
+hat arm is heading to the public markets with a <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi.gov.in%2Ffilings%2Fpublic-=
+issues%2Fjun-2025%2Fhdb-financial-services-limited-rhp_94689.html/1/0100019=
+7a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/3RWW82xcwZhSxfFYg-Bw_=
+ztoqWg=3D431" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>=E2=82=B912,500 crore IPO</u></a>, price=
+d between =E2=82=B9700 and =E2=82=B9740 per share. It=E2=80=99s set to be I=
+ndia=E2=80=99s biggest NBFC IPO yet. And naturally, that raises a question.=
+</p><p>Why is HDFC Bank listing its NBFC arm now?</p><p>Well, it=E2=80=99s =
+partly because the regulators are nudging them to. RBI regulations recently=
+ mandated that =E2=80=98upper layer=E2=80=99 or big NBFCs must be publicly =
+listed by <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.icicidirect.com%2Fipo%2Fhdb-financial-services-ltd-ipo%23:~:text=3DGr=
+eater%2520regulation%2520has%2520pushed%2520%2522upper,list%2520publicly%25=
+20by%2520September%25202025.%26text=3DThis%2520IPO%2520will%2520be%2520the,=
+robust%2520demand%2520in%2520financial%2520services./1/01000197a0062551-c30=
+808cf-9645-4f33-bed9-0a08d10a83c9-000000/CNua92RqPWfpE2zR17maFlqSyEM=3D431"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>September 2025</u></a>. Additionally, looming regulat=
+ions may force banks to significantly cut stakes in lending subsidiaries. T=
+oday, HDFC Bank owns 94% of HDB, and post-IPO, its stake will shrink to aro=
+und <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fecon=
+omictimes.indiatimes.com%2Fmarkets%2Fipos%2Ffpos%2Fhdb-financials-rs-12500-=
+crore-ipo-10-insights-that-reveal-the-hdfc-bank-arms-bigger-ambitions%2Fhdf=
+c-bank-trims-stake%2Fslideshow%2F122003329.cms/1/01000197a0062551-c30808cf-=
+9645-4f33-bed9-0a08d10a83c9-000000/ccF2K0hRzBpQ5Oj2Pab80LaUEn8=3D431" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>74%</u></a>. So this IPO becomes an essential step to compl=
+y as well as give HDB a chance to unlock its own value.</p><p>Speaking of u=
+nlocking value, the math is simple: about =E2=82=B910,000 crores raised fro=
+m the IPO is essentially a payday for HDFC Bank, which is selling part of i=
+ts stake through an offer for sale (OFS). The remaining <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fzerodha.com%2Fipo%2F394907%=
+2Fhdb-financial-services%2F/1/01000197a0062551-c30808cf-9645-4f33-bed9-0a08=
+d10a83c9-000000/SYbgqJJjv9a2q-L4ug92XuJArU4=3D431" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=
+=82=B92,500 crores</u></a> from fresh issue will meet HDB=E2=80=99s capital=
+ requirements and fuel lending growth.</p><p>Now, to understand HDB=E2=80=
+=99s business, you need to look at its three main segments where it lends m=
+oney.</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">1.</em> <em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">Enterprise Lending (40% of HDB=
+=E2=80=99s loan book): Provides secured and unsecured loans to micro, small=
+ and medium enterprises (MSMEs).</em></p><p><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">2.</em> <em style=3D"color:color(var(--darkgrey) l(-5%))=
+">Asset Finance (37%): Secured loans for commercial vehicles, equipment and=
+ tractors.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">3. =
+Consumer Finance (23%): Secured and unsecured loans for personal expenses, =
+consumer goods and vehicles.</em></p><p>But to really understand why invest=
+ors might love (or question) this IPO, let=E2=80=99s get under the hood of =
+HDB=E2=80=99s operations.</p><p>You see, NBFCs, unlike banks, don=E2=80=99t=
+ accept customer deposits to lend money. Instead, they borrow from banks or=
+ markets and lend that money at higher rates, profiting from this margin. S=
+o the profitability hinges largely on two factors. How cheaply they raise c=
+apital. And how effectively they manage loan repayments.</p><p>And that=E2=
+=80=99s where HDB shines.</p><p>Firstly, the parentage of HDFC Bank comes w=
+ith perks, the biggest one being cheaper access to money. Banks trust the H=
+DFC name, and by extension, trust HDB Financial, allowing it to borrow fund=
+s at relatively lower costs compared to rivals.</p><p>Secondly, HDB has cra=
+cked a tough puzzle of going rural without compromising too much on quality=
+. Over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fh=
+dfcsky.com%2Fnews%2Fshould-you-subscribe-to-the-upcoming-hdb-financial-serv=
+ices-ipo/1/01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/WFf=
+MiBN-NWBDOlGTD9OU5-xS4mU=3D431" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>80%</u></a> of its 1,7=
+00+ branches are in semi-urban or rural towns. Typically, loans in these re=
+gions carry higher risks, but HDB's phygital approach, cautious underwritin=
+g and diversification have kept loan defaults manageable. Its bad loans (or=
+ Gross NPAs) stand at around 2.26%. That=E2=80=99s reasonably healthy, thou=
+gh slightly higher than some top peers.</p><p>Thirdly, HDB Financial has ma=
+stered diversification. Unlike specialised NBFCs (think Muthoot Finance=E2=
+=80=99s gold loans or Shriram Finance=E2=80=99s used-vehicle lending), HDB =
+offers a broad credit portfolio=E2=80=94from personal loans to equipment fi=
+nancing. Think of HDB as a credit supermarket; when one product lending und=
+erperforms, another compensates, stabilising overall earnings.</p><p>This d=
+iversified model leverages India=E2=80=99s vast untapped credit market wher=
+e only about 12% of Indians could access formal credit (as of 2021). HDB=E2=
+=80=99s hyperlocal strategy positions it uniquely in this underserved segme=
+nt. That=E2=80=99s why its loan book has grown from =E2=82=B970,000 crore a=
+s of FY23 to over =E2=82=B91 lakh crore in FY25, reflecting a compounded an=
+nual growth rate (CAGR) of 23% with profits and strong asset quality.</p><p=
+>But this growth wasn=E2=80=99t all steady. When COVID struck, just like ev=
+ery other lender exposed to informal borrowers, HDB=E2=80=99s fortress bega=
+n to crack. The loan book barely grew. Net profits took a hit and stayed st=
+uck. And return on equity, a key measure of how well a company uses shareho=
+lders=E2=80=99 capital, dropped from 18% in FY23 to just 14% in FY25.</p><p=
+>And this slowdown wasn't accidental but strategic. You see, HDB turned cau=
+tious, pulling back from riskier segments, tightening underwriting norms, i=
+ncreasing loan-loss provisions, and downsizing its staff. It sacrificed agg=
+ressive growth for safer operations.</p><p>Now, clear recovery signs are em=
+erging. Net NPAs settled at a comfortable 1%, credit costs stayed around 2%=
+. And its customer base has grown at a 25% CAGR in the last two years. Clea=
+rly, HDB is regaining its momentum.</p><p>But the problem could be the IPO =
+price.</p><p>At the upper price band, the IPO values HDB at roughly <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.valueresear=
+chonline.com%2Fstories%2F225155%2Fhdb-financial-ipo-gmp-6-11-per-cent-upsid=
+e-strong-debut%2F/1/01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-0=
+00000/jina8Jdl-ovLtbo4dvfAtuI2TJE=3D431" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B961,0=
+00 crores</u></a>, translating to a price to book (P/BV) multiple of 3.5.</=
+p><p>That=E2=80=99s largely in line with the industry average of 3.6, but w=
+ell below Bajaj Finance=E2=80=99s 5.9 times. Bajaj commands a premium for g=
+ood reason. It delivers superior returns (20% ROE, 5% return on assets comp=
+ared to HDB=E2=80=99s 3%), grows faster and carries a lower debt-to-equity =
+ratio.</p><p>Other NBFCs, like Shriram Finance, focus on riskier but higher=
+ margin loans, while Muthoot Finance thrives on the steady margin business =
+of gold loans.</p><p>Compared to these specialists, HDB Financial looks a b=
+it vanilla. A balanced, diversified lender. It doesn't chase sky-high retur=
+ns but doesn=E2=80=99t suffer from wild swings in asset quality either. It=
+=E2=80=99s banking on steady, sustainable, and inclusive growth, which is a=
+ good thing.</p><p>But does that mean that it deserves a premium valuation =
+just because it=E2=80=99s owned by HDFC Bank?</p><p>Maybe, maybe not. That=
+=E2=80=99s for the market to decide.</p><p>That said, there are a few risks=
+ as well. Even though asset quality has improved over time, bad loans have =
+fluctuated between 1.9% and nearly 5% in recent years. They=E2=80=99ve inch=
+ed up from about 1.9% to 2.2% in the last one year alone. Still low compare=
+d to many peers, but worth noting since 27% of HDB=E2=80=99s total loan boo=
+k is unsecured. But HDB isn=E2=80=99t blind to this. It has been prudently =
+keeping money set aside for potential bad loans, to cushion any impact. Whi=
+le this caution has slightly eaten into profits recently, it=E2=80=99s also=
+ a sign of responsible lending practices.</p><p>The near-term risks are cle=
+ar too. Any broader economic downturn could hurt growth and cash flows. Ass=
+et quality, or managing those bad loans, is crucial too. Margins are slight=
+ly under pressure as borrowing costs rise. And with competition heating up,=
+ HDB will need to prove it can grow (from its current 2.2% market share) an=
+d improve efficiencies.</p><p>And that=E2=80=99s why this IPO isn=E2=80=99t=
+ about quick wins. It=E2=80=99s a long-term play on a balanced and diversif=
+ied financial institution with a massive runway for growth, especially in I=
+ndia=E2=80=99s underserved credit markets. It has the size, the numbers and=
+ the story.</p><p>So will you subscribe or sit this one out? Let us know!</=
+p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">Don=E2=80=99t forget to share this story on </em><a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Fte=
+xt=3DA%2520story%2520that%2520dives%2520into%2520the%2520HDB%2520Financial%=
+2520Services%2520IPO.%2520https%253A%252F%252Fditto.sh%252Fjrbul4/1/0100019=
+7a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/aypdC9STHVIPd9Pg-0mdZ=
+qj23ec=3D431" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(=
+-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=
+ </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F=
+qhg3dx/1/01000197a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/7hwBf=
+S_5E3RDKNjb2Td_hz9hKG0=3D431" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(va=
+r(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--dark=
+grey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%=
+2F0bni4h%26via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520into%=
+2520the%2520HDB%2520Financial%2520Services%2520IPO./1/01000197a0062551-c308=
+08cf-9645-4f33-bed9-0a08d10a83c9-000000/w0YNe66jMTQaQqqSs0wXZhWXQx8=3D431" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em><=
+/a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D=
+"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding=
+:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100=
+%"><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">=F0=9F=9A=A8 AT=
+TENTION: FINSHOTS FAMILY =F0=9F=9A=A8</strong></p><figure class=3D"kg-card =
+kg-image-card"><img src=3D"https://cdn.finshots.app/images/2025/06/finshots=
+series--1-.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1200"=
+ height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; ma=
+x-width:700px"></figure><p>We are thrilled to announce an exclusive FREE tw=
+o-part webinar series designed to comprehensively secure your family=E2=80=
+=99s future!</p><p>Registering will give you access to both Masterclasses:<=
+/p><p><u>1=EF=B8=8F=E2=83=A3 <strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">Life Insurance Masterclass for Family Financial Security</strong> <=
+/u></p><p>=F0=9F=93=85 Date: <strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">Friday, 27th June</strong> =E2=8F=B0 Time: <strong style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">6:30 PM - 8:00 PM</strong></p><p>You'll learn=
+:=E2=9C=94=EF=B8=8F How to secure your family's financial future without ov=
+erspending=E2=9C=94=EF=B8=8F Why mixing insurance and investments can be co=
+stly=E2=9C=94=EF=B8=8F Term, ULIP, or Endowment=E2=80=94which plan suits yo=
+u best?=E2=9C=94=EF=B8=8F How starting life insurance early helps you save =
+significantly</p><p><u>2=EF=B8=8F=E2=83=A3 <strong style=3D"color:color(var=
+(--darkgrey) l(-5%))">Health Insurance Masterclass for Family Wellness</str=
+ong> </u></p><p>=F0=9F=93=85 Date: <strong style=3D"color:color(var(--darkg=
+rey) l(-5%))">Saturday, 28th June</strong> =E2=8F=B0 Time: <strong style=3D=
+"color:color(var(--darkgrey) l(-5%))">11:00 AM - 12:30 PM</strong></p><p>Yo=
+u'll discover:=E2=9C=94=EF=B8=8F How to choose health insurance that fully =
+protects your family=E2=9C=94=EF=B8=8F Essential tips for managing medical =
+expenses efficiently=E2=9C=94=EF=B8=8F Mistakes to avoid when selecting hea=
+lth insurance=E2=9C=94=EF=B8=8F Strategies to get the most value from your =
+health insurance plan</p><p>T=EF=BB=BFhere's also live Q&amp;A where you ca=
+n get your questions answered by an expert in both webinars!</p><p>LIMITED =
+SLOTS AVAILABLE! </p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fditto.webinarninja.com%2Fseries-webinars%2F6772%2Fregister%=
+3Fin_tok=3Dcaf93e8e-33c5-4793-ac64-789ea40d5270/1/01000197a0062551-c30808cf=
+-9645-4f33-bed9-0a08d10a83c9-000000/RILMNQjIJXsca-gM4brQcj-_u_g=3D431" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><strong style=3D"color:color(var(--darkgrey) l(-5%))">Click h=
+ere to register</strong></a> and reserve your spot now=E2=80=94only 300 sea=
+ts for the series!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000197a0062551-c30808cf-9645-4f33-be=
+d9-0a08d10a83c9-000000/q8tVSPjarVQ38lwYKixf9AE_u-g=3D431" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000197a0062551-c30808cf-9645-4f3=
+3-bed9-0a08d10a83c9-000000/PjqDAKoOdmQL3OTy3bGjyxZj77M=3D431" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000197a0=
+062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/5DtS6oKqhky3VJDbuHVxuwDG=
+WEI=3D431" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F64ecc731-3a73-4a3a-8f5e-3f9e6dfddb9a%2F/1/010001=
+97a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/oAvCA7vGsPF-kqs4rBgz=
+XC3cJSY=3D431" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+97a0062551-c30808cf-9645-4f33-bed9-0a08d10a83c9-000000/83aQ4OGx2Tthx7YvZCp1=
+487o4xU=3D431" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3585807880829523505==--

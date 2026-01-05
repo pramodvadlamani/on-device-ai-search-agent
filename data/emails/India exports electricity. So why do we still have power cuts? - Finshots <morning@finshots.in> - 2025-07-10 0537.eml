@@ -1,0 +1,572 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:338f:b0:218:386f:fb9d with SMTP id yy15csp8827295pzb;
+        Wed, 9 Jul 2025 20:37:16 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGyFhq5e3+igP8+uuosS40bKwBs12ibrbd6nqb47hVoMVIiIGmFWa3bSyYAVOUYlQbY+wRU
+X-Received: by 2002:a05:620a:3193:b0:7d5:e3d5:1e73 with SMTP id af79cd13be357-7dc925c4fc0mr279500585a.3.1752118636066;
+        Wed, 09 Jul 2025 20:37:16 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1752118636; cv=none;
+        d=google.com; s=arc-20240605;
+        b=M3jxbDC7MrfKNHIOaL1C6qLPXG2YyWZAhW4/97lC7XrD317K8DRVIUQQyDA5p1JWxu
+         /ubeSj3RcT7SEJlXt953j0qty/eb+v+sw0koRdXDVjj31ZombpthiS+RvFBigxgCH1Bi
+         KZ+Jco6eL9as6E+xzhqjnDL2hCLxCW7ZkPncnfpq/wHZRXH1xGQTtTeGxsl516Nqj/Lu
+         4+5AJTHMYtTWDeIl8lheNX3hgr8SsyAHrR6+SA3jX4+Tbdixcl4Rw3cN7KFewNaxwnDu
+         kHPVEos3VgTH9C/zpAJZo0OZAipOWHtSlLcXk4xSXiPpRmI0jXuawXU3HDNtQoOSFApb
+         xHiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=XEwmuhuNkGo1kInHBejzXNO9aYMqomw6TJ7F4k76uaE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=g/OYyify6p1wERT2BjQ8vKcLAPHsLNz8lqwLrW2JiaXAETpN7pwJi7ocqiFOhd1vub
+         UYnBAjwZreZCwDRXaRQm1tcNZXrTKh87lfaXDc69liNVpVeoemVlf712C2VIfs5gkQAJ
+         VaTjqqKJSKg4kYtf+mbgbsNJN1YceEM29bR7UBIMFaUkH6ypBFGo49ocu7wlZeeHGYsq
+         eyxGY9Z+i0L7D6+gCUMEw/ET7ET8deGNN4DoePVrFkPJCDR8oVeMcpOOVoex/jrnOm/M
+         2wBi6zv8v/PQyt+51gC46/ClmPnhxMC+Kw1k1lQArguhuSSnUg93O4Y0x9uMyklj7Lb8
+         TYyg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=kyBWykUe;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=KGkle4nm;
+       spf=pass (google.com: domain of 01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) smtp.mailfrom=01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@mailer.finshots.in
+Return-Path: <01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@mailer.finshots.in>
+Received: from a11-55.smtp-out.amazonses.com (a11-55.smtp-out.amazonses.com. [54.240.11.55])
+        by mx.google.com with ESMTPS id af79cd13be357-7dcdf98f904si57278785a.647.2025.07.09.20.37.15
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 09 Jul 2025 20:37:16 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) client-ip=54.240.11.55;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=kyBWykUe;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=KGkle4nm;
+       spf=pass (google.com: domain of 01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) smtp.mailfrom=01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1752118635;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=wNYjjR3cxGS1vHqjUtpmczL4I3Coczv2IcnOfQCkLAg=;
+	b=kyBWykUeQzfh1rPAkFa76QGu7NrhNPo/+iuO6yGaJ2/x9g7w5TbqkG0jnz8l7ZRM
+	NLcdt/iuToMHGgu6uiC7HX/2x5sLo13SMPD28ZHkSl4rpSR1IAODt/CZuWN6owA2D7s
+	CuIpfb/XdzGdf0Vj18kl7O63bXW9Xsmx6LlT5sx0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1752118635;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=wNYjjR3cxGS1vHqjUtpmczL4I3Coczv2IcnOfQCkLAg=;
+	b=KGkle4nmUnI2dkG6iluoagalh7g5gawQ3cBpnzlYuaErNcoM5ORnRiby23kxn72q
+	yOSSv3aMzyw2nQjWi6cagpwZ12b0VEwfX4B86SRfi5K4/bK6GwUi34NfciDa98UNPqr
+	9mkjYgvFa4r2gPLDTKkXPXnW9yrSeVvh5QtE8iJg=
+Content-Type: multipart/alternative;
+ boundary="===============9113990221529307501=="
+MIME-Version: 1.0
+Subject: India exports electricity. So why do we still have power cuts?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 10 Jul 2025 03:37:15 +0000
+Message-ID: <01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.07.10-54.240.11.55
+
+--===============9113990221529307501==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a look at India’s paradox of power: even as transmission lines carry electricity across borders, many Indian homes still face outages.
+
+
+The Story
+
+If you studied economics in school, you probably learned that countries export goods only when they have more than enough for themselves. And it makes sense, right? You wouldn’t sell your surplus wheat or steel abroad if you had a shortage at home. So, by that logic, one would expect India to export electricity only if all of us enjoyed 24x7, uninterrupted power. However, reality paints a different picture.
+
+You see, over the last few months, power cuts are becoming more frequent. And this number is only expected to grow until at least 2027.
+
+Yet, we’ve been exporting substantial electricity to our neighbors like Bangladesh, Nepal, and Myanmar for years. How does that make sense? Why would a net exporter still have power cuts for its own citizens?
+
+Well, to answer that question, we should first understand why power cuts happen. 
+
+At first thought, you might assume it’s because we don’t produce enough electricity. But that’s not the case. India has built up a sizeable electricity generation capacity over the past two decades. So much so that we now produce more power than we consume. In fact, by 2017, India had officially become a net exporter of electricity. And in recent years, we’ve even signed new cross-border power deals, including an ambitious one with Saudi Arabia to eventually export electricity across the Arabian Sea.
+
+So, if power supply isn’t the issue, what is?
+
+The short answer: power cuts today are less about generation and more about distribution.
+
+Let me explain.
+
+In India, electricity reaches your home through state-run power distribution companies or DISCOMs. They’re the middlemen buying power from generators and delivering it to consumers. However, most DISCOMs are struggling with debt. In fact, an RBI report estimated that these DISCOMs have accumulated losses of $75 billion until March 2023. To put this into perspective, this was about 2.4% of India’s GDP at the time.
+
+And that’s because DISCOMs are forced to sell electricity at a loss, especially to residential and agricultural users. They even suffer massive transmission losses, and struggle to collect payments (partly due to subsidies). Naturally, this puts them in a tight spot.
+
+This is why, even if power is available in the market, they can’t always afford to buy it, at least not in a timely manner. So, instead of going further into debt, they take the easier way out and ration the supply. That’s why you might get short spells of load shedding, especially during peak demand periods.
+
+But that's only part of the problem. There’s also the issue of how we contract electricity. 
+
+Power producers often sign long-term contracts, known as Power Purchase Agreements (PPAs), where they commit to selling a certain amount of power to a buyer, sometimes even to a foreign country. These contracts are rigid and often favour international buyers, who are usually more reliable with payments. So if, say, a country has a 25-year deal to buy 1,500 MW (megawatt) from a power plant in India, that electricity is locked in. It can’t just be rerouted to an Indian city during a local shortage. A perfect example is Adani Power’s plant in Godda, Jharkhand. It was built specifically to supply electricity to Bangladesh. For a long time, it wasn’t even connected to the Indian grid.
+
+Now, you might ask… Can’t we just just renegotiate PPAs during emergencies or if there’s a stall in payments?
+
+Well, not really. These are multi-billion-dollar deals that involve diplomatic ties and international credibility. Backing out could damage long-term trust and future trade prospects.
+
+And if that weren’t enough, there's a third layer to this issue, which is the power grid itself.
+
+You see, India has 5 regional grids. The North, East, West, South, and Northeast grids. Now, these grids are connected, but inter-regional power transfer is frequently constrained, especially from the East to the North and South regions. Think of it like a network of highways. Power surplus regions (like the Northeast or eastern coal belts) generate plenty of electricity. But the areas that actually need it, like cities in the South and West, can’t always access it because the roads connecting them are too narrow or congested. 
+
+Export grids, on the other hand, are often specially built and maintained to ensure smooth delivery to foreign partners. So, while we have enough electricity on paper, it just doesn’t always flow where it’s needed most.
+
+And the next logical question is, what can we do about it?
+
+To begin with, we need to clean up the financial mess within our DISCOMs. 
+
+Over the years, the government has launched multiple bailout schemes to reduce its debt burden. This included the UDAY scheme in 2015, which shifted 75% of the liability to state governments, and more recently, the Revamped Distribution Sector Scheme (RDSS) to reduce losses during transmission.
+
+But bailouts alone won’t fix the core issue. What DISCOMs need is a sustainable model that reduces losses, improves collections, and ensures they don’t sell electricity at a loss. 
+
+But this involves a few hard steps: 
+
+First, rationalising tariffs so that they reflect actual costs, and improving billing systems through smart meters. Unless DISCOMs are financially healthy, they won’t be able to procure enough power during peak demand. And no amount of surplus generation or infrastructure upgrades will matter if the utility at the last mile can’t afford to deliver electricity to your home.
+
+The second fix lies in reforming how we plan for power needs. Until now, demand estimation and procurement have been more art than science. But that’s changing.
+
+Earlier this year, the Central Electricity Authority launched a new tool called STELLAR, a software platform that helps states forecast electricity demand more accurately and plan procurement more effectively (We even wrote about this here). 
+
+And this dovetails nicely with the launch of electricity futures from today.
+
+Both MCX and NSE are now launching monthly electricity futures contracts, allowing power utilities to lock in prices in advance. So, in theory, a DISCOM could use STELLAR to estimate how much electricity it’ll need a few months from now, and then go on MCX to secure that supply at a fixed price, reducing the risk of spot market volatility. This adds a layer of predictability, not just in demand estimation, but also in procurement costs.
+
+But this, of course, would only be practical after DISCOMs clean up their books. Because no amount of forecasting or price hedging can help if they don’t have the funds actually to procure the power they’ve planned for. These tools assume utilities are solvent and creditworthy. Without that foundation, even the most sophisticated planning systems and financial instruments are reduced to wishful thinking.
+
+The third, and perhaps most overlooked step, is building more flexible power contracts. 
+
+Right now, many PPAs are rigid. If a state overestimates demand and locks into a PPA, it ends up with surplus electricity it can’t use. Ideally, we should be moving toward more dynamic contracts that allow for the sale of excess power on exchanges or to third parties. 
+
+Some international PPAs, like those used in the India-Bangladesh deal, follow a “take-or-pay” model, where payments are guaranteed even if the power isn’t consumed. But in India, this kind of predictability doesn’t exist between generators and DISCOMs, and the take-or-pay model is usually used in government-to-government contracts. But this doesn’t mean that we can’t introduce smarter contracts that provide flexibility, while still protecting producers’ revenues, which could help ensure power isn’t wasted or misallocated.
+
+And finally, we need to upgrade our grid infrastructure, especially the inter-regional transmission corridors that connect surplus regions to deficit ones. With the rise of renewable energy, this becomes even more important. After all, you can only generate solar power where the sun shines and wind power where the wind blows. Without a robust grid that can move power around the country efficiently, or enough storage capacity on site, we’ll keep running into artificial shortages.
+
+So, what’s the takeaway here?
+
+India’s electricity paradox isn’t about choosing between powering homes and exporting energy. It’s primarily about fixing the grid. If we strengthen our DISCOMs, modernise our contracts, and invest in infrastructure, we can do both. We can keep the lights on for every Indian home and still play the role of regional energy provider.
+
+Until then…
+
+Know someone who was recently annoyed by a long power cut? Share this explainer on WhatsApp, LinkedIn or X and help them know why in three minutes.
+
+
+🚨 ATTENTION: FINSHOTS FAMILY
+
+Missed our Insurance Masterclass Series last time? Here’s your chance to secure your family’s financial future! We’re bringing back our FREE two-part webinar series.
+
+Registering will give you access to both Masterclasses:
+
+1️⃣ Life Insurance Masterclass for Family Financial Security
+📅 Date: Saturday, 12th July ⏰ Time: 4:00 PM - 5:00 PM
+
+You'll learn:
+✔️ How to secure your family's financial future without overspending
+✔️ Why mixing insurance and investments can be costly
+✔️ Term, ULIP or Endowment — which plan suits you best?
+✔️ How starting life insurance early helps you save significantly
+
+2️⃣ Health Insurance Masterclass for Family Wellness
+📅 Date: Sunday, 13th July ⏰ Time: 11:00 AM - 12:00 PM
+
+You'll discover:
+✔️ How to choose health insurance that fully protects your family
+✔️ Essential tips for managing medical expenses efficiently
+✔️ Mistakes to avoid when selecting health insurance
+✔️ Strategies to get the most value from your health insurance plan﻿﻿Live Q&A - Get Your Questions Answered by an Expert in both webinars.
+
+LIMITED SLOTS AVAILABLE! Click here to reserve your spot now — only 300 seats for the series!
+--===============9113990221529307501==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+7f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/gWF8lCBQzkSbKUjEGKhRD=
+H13J9U=3D434"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India exports electricity. So why do we still have power cuts?</h=
+4>
+            <img src=3D"https://cdn.finshots.app/images/2025/07/India-Expor=
+ts-ElectricityV2.jpg" alt=3D"India exports electricity. So why do we still =
+have power cuts? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take a look at India=E2=80=99s paradox of power: even =
+as transmission lines carry electricity across borders, many Indian homes s=
+till face outages.</em></p><hr style=3D"border:0; border-top:1px solid #e3e=
+9ed; display:block; height:1px; padding:0; position:relative; width:100%; m=
+argin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"fon=
+t-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:=
+color(var(--darkgrey) l(-5%))">The Story</strong></h3><p>If you studied eco=
+nomics in school, you probably learned that countries export goods only whe=
+n they have more than enough for themselves. And it makes sense, right? You=
+ wouldn=E2=80=99t sell your surplus wheat or steel abroad if you had a shor=
+tage at home. So, by that logic, one would expect India to export electrici=
+ty only if all of us enjoyed 24x7, uninterrupted power. However, reality pa=
+ints a different picture.</p><p>You see, over the last few months, power cu=
+ts are becoming more frequent. And this number is only expected to grow unt=
+il at least <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.thehindu.com%2Fnews%2Fnational%2Fpower-cuts-in-india-to-rise-by-202=
+7-report%2Farticle68467851.ece%23:~:text=3DIndia's%2520electricity%2520dema=
+nd%2520grew%2520by%25207%2525%2520in,compared%2520to%2520the%2520global%252=
+0average%2520of%25202.2%2525.%26text=3DIndia's%2520rising%2520electricity%2=
+520needs%2520will%2520likely%2520be,and%2520Climate%2520Centre%252C%2520Uni=
+versity%2520of%2520California%2520(Berkley)./1/01000197f268ac10-0e8c7e86-19=
+6b-4bc1-a631-fc7b16e145ae-000000/dYWA1Im3JulK22CdKJt47ouzey4=3D434" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>2027</u></a>.</p><p>Yet, we=E2=80=99ve been exporting subst=
+antial electricity to our neighbors like Bangladesh, Nepal, and Myanmar for=
+ years. How does that make sense? Why would a net exporter still have power=
+ cuts for its own citizens?</p><p>Well, to answer that question, we should =
+first understand why power cuts happen.=C2=A0</p><p>At first thought, you m=
+ight assume it=E2=80=99s because we don=E2=80=99t produce enough electricit=
+y. But that=E2=80=99s not the case. India has built up a sizeable electrici=
+ty generation capacity over the past two decades. So much so that we now pr=
+oduce more power than we consume. In fact, by 2017, India had officially be=
+come a net exporter of electricity. And in recent years, we=E2=80=99ve even=
+ signed new cross-border power deals, including an ambitious one with Saudi=
+ Arabia to eventually export electricity across the Arabian Sea.</p><p>So, =
+if power supply isn=E2=80=99t the issue, what is?</p><p>The short answer: p=
+ower cuts today are less about generation and more about distribution.</p><=
+p>Let me explain.</p><p>In India, electricity reaches your home through sta=
+te-run power distribution companies or DISCOMs. They=E2=80=99re the middlem=
+en buying power from generators and delivering it to consumers. However, mo=
+st DISCOMs are struggling with debt. In fact, an RBI report estimated that =
+these DISCOMs have accumulated losses of <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fworld%2Findia%2Findia-co=
+nsidering-bailout-indebted-power-distribution-utilities-document-says-2025-=
+02-21%2F/1/01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/RyB=
+M328i5j0pDBDnOM9zCPteZaY=3D434" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>$75 billion</u></a> un=
+til March 2023. To put this into perspective, this was about 2.4% of India=
+=E2=80=99s GDP at the time.</p><p>And that=E2=80=99s because DISCOMs are fo=
+rced to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+powerdistribution.in%2Fstate-run-discoms-india-challenges%2F/1/01000197f268=
+ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/eq8MnrTS6Gez7rktksQGxsNMAn=
+M=3D434" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>sell electricity at a loss</u></a>, especiall=
+y to residential and agricultural users. They even suffer massive transmiss=
+ion losses, and struggle to collect payments (partly due to subsidies). Nat=
+urally, this puts them in a tight spot.</p><p>This is why, even if power is=
+ available in the market, they can=E2=80=99t always afford to buy it, at le=
+ast not in a timely manner. So, instead of going further into debt, they ta=
+ke the easier way out and ration the supply. That=E2=80=99s why you might g=
+et short spells of <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fdocuments1.worldbank.org%2Fcurated%2Fen%2F815021468042283537%2Fp=
+df%2FMore-power-to-India-the-challenge-of-electricity-distribution.pdf/1/01=
+000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/Ls2p2dPbphfYGa0N=
+_PXqjNqp3fc=3D434" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><u>load shedding</u></a>, especially d=
+uring peak demand periods.</p><p>But that's only part of the problem. There=
+=E2=80=99s also the issue of how we contract electricity.=C2=A0</p><p>Power=
+ producers often sign long-term contracts, known as Power Purchase Agreemen=
+ts (PPAs), where they commit to selling a certain amount of power to a buye=
+r, sometimes even to a foreign country. These contracts are rigid and often=
+ favour international buyers, who are usually more reliable with payments. =
+So if, say, a country has a 25-year deal to buy 1,500 MW (megawatt) from a =
+power plant in India, that electricity is locked in. It can=E2=80=99t just =
+be rerouted to an Indian city during a local shortage. A perfect example is=
+ Adani Power=E2=80=99s plant in Godda, Jharkhand. It was built specifically=
+ to supply electricity to Bangladesh. For a long time, it wasn=E2=80=99t ev=
+en connected to the Indian grid.</p><p>Now, you might ask=E2=80=A6 Can=E2=
+=80=99t we just just renegotiate PPAs during emergencies or if there=E2=80=
+=99s a stall in payments?</p><p>Well, not really. These are multi-billion-d=
+ollar deals that involve diplomatic ties and international credibility. Bac=
+king out could damage long-term trust and future trade prospects.</p><p>And=
+ if that weren=E2=80=99t enough, there's a third layer to this issue, which=
+ is the power grid itself.</p><p>You see, India has <a href=3D"https://rn61=
+9dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fiopscience.iop.org%2Farticle%2F=
+10.1088%2F2632-072X%2Facd611%2Fpdf/1/01000197f268ac10-0e8c7e86-196b-4bc1-a6=
+31-fc7b16e145ae-000000/FDRvKUBoRi2q3ZB_9dOvQQD89H0=3D434" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><u>5 regional grids</u></a>. The North, East, West, South, and Northeast g=
+rids. Now, these grids are connected, but inter-regional power transfer is =
+frequently constrained, especially from the East to the North and South reg=
+ions. Think of it like a network of highways. Power surplus regions (like t=
+he Northeast or eastern coal belts) generate plenty of electricity. But the=
+ areas that actually need it, like cities in the South and West, can=E2=80=
+=99t always access it because the roads connecting them are too narrow or c=
+ongested.=C2=A0</p><p>Export grids, on the other hand, are often specially =
+built and maintained to ensure smooth delivery to foreign partners. So, whi=
+le we have enough electricity on paper, it just doesn=E2=80=99t always flow=
+ where it=E2=80=99s needed most.</p><p>And the next logical question is, wh=
+at can we do about it?</p><p>To begin with, we need to clean up the financi=
+al mess within our DISCOMs.=C2=A0</p><p>Over the years, the government has =
+launched multiple bailout schemes to reduce its debt burden. This included =
+the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpowe=
+rmin.gov.in%2Fpdf%2FUday_Ujjawal_Scheme_for_Operational_and_financial_Turna=
+round_of_power_distribution_companies.pdf/1/01000197f268ac10-0e8c7e86-196b-=
+4bc1-a631-fc7b16e145ae-000000/9eYfg3UY-Vcx2DDKsBFnCVaJdow=3D434" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>UDAY scheme</u></a> in 2015, which shifted 75% of the liability =
+to state governments, and more recently, the <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.pib.gov.in%2FPressReleaseIframePag=
+e.aspx%3FPRID=3D1897764/1/01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e1=
+45ae-000000/r1m6YUcZlcqvBwZeZcuAuvvQnEM=3D434" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Revampe=
+d Distribution Sector Scheme (RDSS)</u></a> to reduce losses during transmi=
+ssion.</p><p>But bailouts alone won=E2=80=99t fix the core issue. What DISC=
+OMs need is a sustainable model that reduces losses, improves collections, =
+and ensures they don=E2=80=99t sell electricity at a loss.=C2=A0</p><p>But =
+this involves a few hard steps:=C2=A0</p><p>First, rationalising tariffs so=
+ that they reflect actual costs, and improving billing systems through smar=
+t meters. Unless DISCOMs are financially healthy, they won=E2=80=99t be abl=
+e to procure enough power during peak demand. And no amount of surplus gene=
+ration or infrastructure upgrades will matter if the utility at the last mi=
+le can=E2=80=99t afford to deliver electricity to your home.</p><p>The seco=
+nd fix lies in reforming how we plan for power needs. Until now, demand est=
+imation and procurement have been more art than science. But that=E2=80=99s=
+ changing.</p><p>Earlier this year, the Central Electricity Authority launc=
+hed a new tool called STELLAR, a software platform that helps states foreca=
+st electricity demand more accurately and plan procurement more effectively=
+ (We even wrote about this <a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findia-new-plan-to-stop-power-cut=
+s-load-shedding-forever-cea-ministry-of-power-stellar-tool%2F/1/01000197f26=
+8ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/ud6inZgsknp8eZ5B0pkx3DwIh=
+xQ=3D434" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><u>here</u></a>).=C2=A0</p><p>And this dovetail=
+s nicely with the launch of <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.ndtvprofit.com%2Fmarkets%2Fmcx-to-launch-electricit=
+y-futures-contract-one-day-before-nse-on-july-10/1/01000197f268ac10-0e8c7e8=
+6-196b-4bc1-a631-fc7b16e145ae-000000/ujOtERde34uXIzcHUm92NFiz5kI=3D434" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>electricity futures</u></a> from today.</p><p>Both MCX an=
+d NSE are now launching monthly electricity futures contracts, allowing pow=
+er utilities to lock in prices in advance. So, in theory, a DISCOM could us=
+e STELLAR to estimate how much electricity it=E2=80=99ll need a few months =
+from now, and then go on MCX to secure that supply at a fixed price, reduci=
+ng the risk of spot market volatility. This adds a layer of predictability,=
+ not just in demand estimation, but also in procurement costs.</p><p>But th=
+is, of course, would only be practical after DISCOMs clean up their books. =
+Because no amount of forecasting or price hedging can help if they don=E2=
+=80=99t have the funds actually to procure the power they=E2=80=99ve planne=
+d for. These tools assume utilities are solvent and creditworthy. Without t=
+hat foundation, even the most sophisticated planning systems and financial =
+instruments are reduced to wishful thinking.</p><p>The third, and perhaps m=
+ost overlooked step, is building more flexible power contracts.=C2=A0</p><p=
+>Right now, many PPAs are rigid. If a state overestimates demand and locks =
+into a PPA, it ends up with surplus electricity it can=E2=80=99t use. Ideal=
+ly, we should be moving toward more dynamic contracts that allow for the sa=
+le of excess power on exchanges or to third parties.=C2=A0</p><p>Some inter=
+national PPAs, like those used in the India-Bangladesh deal, follow a =E2=
+=80=9Ctake-or-pay=E2=80=9D model, where payments are guaranteed even if the=
+ power isn=E2=80=99t consumed. But in India, this kind of predictability do=
+esn=E2=80=99t exist between generators and DISCOMs, and the take-or-pay mod=
+el is usually used in government-to-government contracts. But this doesn=E2=
+=80=99t mean that we can=E2=80=99t introduce smarter contracts that provide=
+ flexibility, while still protecting producers=E2=80=99 revenues, which cou=
+ld help ensure power isn=E2=80=99t wasted or misallocated.</p><p>And finall=
+y, we need to upgrade our grid infrastructure, especially the inter-regiona=
+l transmission corridors that connect surplus regions to deficit ones. With=
+ the rise of renewable energy, this becomes even more important. After all,=
+ you can only generate solar power where the sun shines and wind power wher=
+e the wind blows. Without a robust grid that can move power around the coun=
+try efficiently, or enough storage capacity on site, we=E2=80=99ll keep run=
+ning into artificial shortages.</p><p>So, what=E2=80=99s the takeaway here?=
+</p><p>India=E2=80=99s electricity paradox isn=E2=80=99t about choosing bet=
+ween powering homes and exporting energy. It=E2=80=99s primarily about fixi=
+ng the grid. If we strengthen our DISCOMs, modernise our contracts, and inv=
+est in infrastructure, we can do both. We can keep the lights on for every =
+Indian home and still play the role of regional energy provider.</p><p>Unti=
+l then=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Kno=
+w someone who was recently annoyed by a long power cut? Share this explaine=
+r on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520unpacks%2520why=
+%2520India%2520sends%2520electricity%2520abroad%2520while%2520homes%2520bac=
+k%2520here%2520face%2520outages.%2520https%253A%252F%252Fditto.sh%252Fm3fcr=
+j/1/01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/zwKRGuFMnz=
+acn9HTAKG7yjHMpds=3D434" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2Fqb25o6/1/01000197f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-0=
+00000/8ysTlzxVLm-wlNKvN9IpJfIH5MY=3D434" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))"> or </em><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2=
+Fditto.sh%2Fvf5mx2%26via=3Dfinshots%26text=3DA%2520story%2520that%2520unpac=
+ks%2520why%2520India%2520sends%2520electricity%2520abroad%2520while%2520hom=
+es%2520back%2520here%2520face%2520outages./1/01000197f268ac10-0e8c7e86-196b=
+-4bc1-a631-fc7b16e145ae-000000/cM6ZUZSSf7XfiZFzDmwKUuOAdTE=3D434" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))"> and help them know why in thre=
+e minutes.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; dis=
+play:block; height:1px; padding:0; position:relative; width:100%; margin:20=
+px 0" height=3D"1" width=3D"100%"><h3 id=3D"%F0%9F%9A%A8-attention-finshots=
+-family" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=
+=F0=9F=9A=A8 ATTENTION: FINSHOTS FAMILY</h3><figure class=3D"kg-card kg-ima=
+ge-card"><img src=3D"https://cdn.finshots.app/images/2025/07/image.png" cla=
+ss=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1200" height=3D"auto" st=
+yle=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"></fi=
+gure><p>Missed our <strong style=3D"color:color(var(--darkgrey) l(-5%))">In=
+surance Masterclass Series</strong> last time? Here=E2=80=99s your chance t=
+o secure your family=E2=80=99s financial future! We=E2=80=99re bringing bac=
+k our FREE two-part webinar series.</p><p><strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">Registering will give you access to both Masterclasses=
+:</strong></p><p>1=EF=B8=8F=E2=83=A3 <strong style=3D"color:color(var(--dar=
+kgrey) l(-5%))">Life Insurance Masterclass for Family Financial Security</s=
+trong> <br>=F0=9F=93=85 Date: Saturday, 12th July =E2=8F=B0 Time: 4:00 PM -=
+ 5:00 PM</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">You'll=
+ learn:</strong><br>=E2=9C=94=EF=B8=8F How to secure your family's financia=
+l future without overspending<br>=E2=9C=94=EF=B8=8F Why mixing insurance an=
+d investments can be costly<br>=E2=9C=94=EF=B8=8F Term, ULIP or Endowment =
+=E2=80=94 which plan suits you best?<br>=E2=9C=94=EF=B8=8F How starting lif=
+e insurance early helps you save significantly</p><p>2=EF=B8=8F=E2=83=A3 <s=
+trong style=3D"color:color(var(--darkgrey) l(-5%))">Health Insurance Master=
+class for Family Wellness</strong> <br>=F0=9F=93=85 Date: Sunday, 13th July=
+ =E2=8F=B0 Time: 11:00 AM - 12:00 PM</p><p><strong style=3D"color:color(var=
+(--darkgrey) l(-5%))">You'll discover:</strong><br>=E2=9C=94=EF=B8=8F How t=
+o choose health insurance that fully protects your family<br>=E2=9C=94=EF=
+=B8=8F Essential tips for managing medical expenses efficiently<br>=E2=9C=
+=94=EF=B8=8F Mistakes to avoid when selecting health insurance<br>=E2=9C=94=
+=EF=B8=8F Strategies to get the most value from your health insurance plan=
+=EF=BB=BF=EF=BB=BFLive Q&amp;A - Get Your Questions Answered by an Expert i=
+n both webinars.</p><p>LIMITED SLOTS AVAILABLE! <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ftinyurl.com%2Fyny6hy9b/1/01000197f2=
+68ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/Nbb1UhHYHAwe95td2Z7jE9Lc=
+6vM=3D434" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">Click here to reserve your =
+spot now</a> =E2=80=94 only 300 seats for the series!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000197f268ac10-0e8c7e86-196b-4bc1-a6=
+31-fc7b16e145ae-000000/PCE6Ft62dgyz6vBcfvgs9I2oDqY=3D434" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000197f268ac10-0e8c7e86-196b-4bc=
+1-a631-fc7b16e145ae-000000/sUM2yxMW3E8sg5zQ2uKerIsbBBY=3D434" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000197f2=
+68ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/FdMnVZC-uFJjfEChLSMR7z0N=
+E18=3D434" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F3317e0d2-f610-4503-ba43-fec41babed3a%2F/1/010001=
+97f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/4W9QlPKp25smqMKo_g9d=
+M30zTGs=3D434" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+97f268ac10-0e8c7e86-196b-4bc1-a631-fc7b16e145ae-000000/3Og6RcOoXyWTPmXZTI6C=
+dkRCNdI=3D434" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============9113990221529307501==--

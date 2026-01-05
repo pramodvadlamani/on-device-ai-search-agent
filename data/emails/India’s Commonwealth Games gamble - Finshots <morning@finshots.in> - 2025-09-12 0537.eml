@@ -1,0 +1,559 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:a91:b0:240:9cd4:c078 with SMTP id jx17csp3653488pzc;
+        Thu, 11 Sep 2025 20:37:30 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IH9Fyn9VkyGSPb4GFc/VFpxD8mr00JrwIrrJ+FBC/xSJAQzlhkO9EK12nyzhhSkKEpxnlkV
+X-Received: by 2002:a05:622a:189f:b0:4b2:e13c:7fee with SMTP id d75a77b69052e-4b77cf98addmr18632691cf.17.1757648249902;
+        Thu, 11 Sep 2025 20:37:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1757648249; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ju2qIHyK1mxdiFqx6a0kOt/QV0bT2NOc6kY5Q2/2g2lWHpeat31EpHfipKP2ELgMQa
+         r8S9rF4ZrbcMlUwyJnsm3rFdxE17paKysaTNxUC6nMacfYRG9BNvgBglnn2fMz5JomMC
+         GCCdu4bOBetCBo9sYq/E0oMGHHRoyAkvncL1+Q8l8FUBRliwHHryREVuldxaw/+s3SJA
+         zikriU9kEfC5YOZHX6e8bZS49EL2sMM/CHght8hfSua5ov3pSL+XWAhdPGLMhlpbjxmk
+         UBBAzMlihtKbFLKwfDXITM9pAfNRoHox5Hoeas8mPwucBhc+i4XaU7nDzDr3JUReHqG9
+         t95g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=kDGFkal1/ImHzMr4txU2AFeJEFYo90CbADE1GKoYzJ8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=LgUbmPEbi1DDh3kSGo7x+Bn7Dw+h5Yzvbew6K6jBaVQnvVcPd/iuC7u4+nWFV8frIl
+         uQaBQegq6n2eyks8CrSmDw/o3HfVwcMVZ/yBpfquqVaTRMHYfWHm4q+eEACtmXY3X4Rk
+         6yB+h2uv1b2qvcuCsPzIaz3GWLgtLOUwEdM4tDDAk3eyxTnLOM5vcWbxhFahq5iIbLAs
+         ZYpGBPprxrJ8/vzUKeelSOx8nAZWF56fOSTMAgGFpxcVkOb/QtCUWIxZVCTJF/qDsZO4
+         Bbpus/KL7gvUks/A4riXnZfo4KiMMU/qOM9u+Jn1u7iTxuGLF5XJN7tH20XYhgrYGIPX
+         wgvA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=TbmQ5Xn4;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tmTuO1mR;
+       spf=pass (google.com: domain of 010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@mailer.finshots.in designates 54.240.8.27 as permitted sender) smtp.mailfrom=010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@mailer.finshots.in
+Return-Path: <010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@mailer.finshots.in>
+Received: from a8-27.smtp-out.amazonses.com (a8-27.smtp-out.amazonses.com. [54.240.8.27])
+        by mx.google.com with ESMTPS id d75a77b69052e-4b639e70a88si15398351cf.1330.2025.09.11.20.37.29
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 11 Sep 2025 20:37:29 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@mailer.finshots.in designates 54.240.8.27 as permitted sender) client-ip=54.240.8.27;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=TbmQ5Xn4;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tmTuO1mR;
+       spf=pass (google.com: domain of 010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@mailer.finshots.in designates 54.240.8.27 as permitted sender) smtp.mailfrom=010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1757648249;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=o/ejEjA10CZ2h8CRLL1ymTKb1sKAFChpOuCRRX0VaII=;
+	b=TbmQ5Xn4On9PZNXVZHEToFIoYW63e3DMkVoX1ZxaAoACib90VR6gAtnhF/K7mgSw
+	/wVMCsxxur0Hi9bBVFeet2ZNDkTnEcYfZmaoT0YiIo/VpSjG6wo2Mn6pCt9dQkwtXy4
+	lqTxA/dRTWyPq1kErQyRL6DtVhtwWn0HpVeyDNYk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1757648249;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=o/ejEjA10CZ2h8CRLL1ymTKb1sKAFChpOuCRRX0VaII=;
+	b=tmTuO1mR+6q96StS2/xjE9UTUxIjWDh9wewycKruMcT7MAaABbFmP7ufxv20TDgz
+	zn7ElREfugP4SZredhx9e4ELk/CTYl/6X6ceONx5gqVL4vi5xKQzEPUDYdUZNr9grEc
+	5bxWHGrPvqkGn9cewu8WS166yyu0XUg+A+HOJKIg=
+Content-Type: multipart/alternative;
+ boundary="===============0201958487210592167=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?India=E2=80=99s_Commonwealth_Games_gamble?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 12 Sep 2025 03:37:29 +0000
+Message-ID: <010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.09.12-54.240.8.27
+
+--===============0201958487210592167==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why India wants to host the Commonwealth Games yet again, even though the numbers say that hosting it doesn’t really pay off.
+
+But before we begin, here’s a quick side note. Don’t buy insurance just yet. From 22nd September, GST will no longer apply to insurance premiums. That means you can save money if you wait.
+
+In the meantime, why not get prepared? We’ve put together an exclusive 2-day masterclass series that breaks down the complexities of health and life insurance in simple terms. One registration gets you access to both sessions.
+
+👉🏽 Click here to grab your spot and be ready to act smart once GST is gone.
+
+⚡Hurry — limited seats available!
+
+Now, onto today’s story.
+
+
+The Story
+
+India has just thrown its hat in the ring to host the Commonwealth Games (CwG) in 2030, which will be a milestone year marking the 100th anniversary of the event.
+
+And its main or rather, the only competitor is Nigeria. Both countries have put in formal bids, with Ahmedabad named as India’s proposed host city.
+
+But the decision about who gets to do the honours will only come in November. That’s the big headline.
+
+But here’s the quieter part of the story. Until a few months ago, nearly five countries were in the race to host the 2030 Games. Today, it’s down to just two. The rest backed out, and the reason was the same as always: the costs just didn’t add up.
+
+Take Canada, for instance. It flirted with the idea of bidding but backed out when its provinces pushed back. Alberta’s government pegged the price tag at over CAD$2.68 billion ($1.9 billion) and declared it “not a good deal” for taxpayers.
+
+And their hesitation wasn’t without reason. They may have been influenced by Australia’s Victoria Province who walked away from the 2026 Games because their initial budget of A$2.6 billion ($1.77 billion) had ballooned to over A$7 billion ($4.77 billion).
+
+So if costs can more than double even before the opening ceremony, you can see why other countries are spooked. Sponsorships and broadcast rights don’t bring in enough to bridge the gap. In fact, more than 90% of the financial risk typically falls on the government, which really means taxpayers footing the bill.
+
+The proof is in the pudding. Business Standard crunched the numbers and found that commercial returns for host cities have been sliding for decades. To put things in perspective, back in 2002, Manchester managed to recover 46% of its operating costs through sponsorships and media deals. But by the time we got to Gold Coast 2018 and Birmingham 2022, that figure had fallen to under 20%.
+
+No wonder fewer countries want to host the Games. In fact, there’s even been chatter that if things don’t change, Glasgow 2026 could be the last-ever CwG.
+
+So, if hosting the CwG is such a money-losing proposition, why is India so eager to host it, you ask?
+
+Well, you might say, “Come on, Finshots, this one’s obvious. Big events leave behind shiny new infrastructure, create jobs, bring in tourists and give a boost to small businesses too. So even if the Games don’t rake in huge profits directly, the economy benefits in the long run.”
+
+Sounds fair. But here’s the catch. This argument isn’t always as solid as it seems. And a bunch of smart folks at The Conversation have explained why. See, most of the rosy economic studies are done before the Games, mainly to build a case for hosting them. Take Sydney 2000 for example. Ahead of the Olympics, KPMG told the New South Wales government that the Games would deliver over $7 billion in benefits.
+
+But once the Games are over, detailed follow-up studies are rare. So you don’t really know if those projections ever came true.
+
+Curious about this gap, their researchers decided to run the numbers on Sydney’s Olympics after the Games. And their findings weren’t exactly gold-medal worthy.
+
+They discovered that the 2000 Olympics actually reduced Australia’s real private and public consumption by about $3.7 billion (adjusted to 2023 prices) over the nine years the Games influenced the economy.
+
+So, what went wrong?
+
+Enter two basic economics lessons: the crowding-out effect and opportunity cost.
+
+The crowding-out effect is when government spending pushes private spending aside. In Sydney’s case, regular tourists stayed away because hotel and flight prices shot up, crowds clogged the city and everything got pricier. So instead of adding new economic activity, the Games displaced existing activity.
+
+Then comes opportunity cost — the idea that money spent on one thing could’ve been better used elsewhere. Sydney poured $5.2 billion into the Olympics. Strip out the revenues and the net direct cost (in today’s money) was about $4.5 billion. And remember, this wasn’t private money. It was taxpayer cash. Which meant funds that could’ve gone into other programmes like schools or hospitals — things that create lasting benefits, were redirected into Olympic venues. Resources like labour and materials were pulled away from more productive uses too.
+
+To make matters worse, governments often raise taxes, borrow more, or cut other spending to finance such events. And all of that eats into household disposable income, leaving people with less to spend.
+
+So yeah, hosting the Olympics or CwG might bring intangible perks like national pride and unity. But those perks come with a very real, and very heavy, price tag.
+
+So maybe India’s desire to host the CwG isn’t just about money. It’s a bit like buying a house. Sure, it’s a practical necessity. But since it’s a once-in-a-lifetime decision, people often end up splurging a few extra lakhs. Why? Because owning a home isn’t just about utility, it’s about status. It’s about being able to tell your friends and family, “This is mine.” It changes how people look at you because it’s a marker of success in society.
+
+India’s thinking is not too different. Hosting the centenary edition of the CwG is less about profits and more about prestige. It’s about stepping into the global spotlight and saying, “We’ve arrived.”
+
+After all, India is the world’s fifth-largest economy and has its eyes on climbing to second place by 2038, ahead of Japan, Germany and even the US. To get there, building soft power and global visibility matters just as much as GDP numbers.
+
+Then there’s the promise of transformation at home. The Games could spark fresh investment in world-class stadiums, transport and urban amenities, particularly in Ahmedabad and Gujarat. They could also act as a catalyst to get young Indians more engaged in sport, inspiring the next generation to embrace athletic excellence, fitness and healthier lifestyles.
+
+These things go beyond economics and the kind of intangible benefits you can’t always measure, but they matter just the same.
+
+But here’s the thing again. If India really wants to pull this off, there’s one crucial rule — avoid the scandals that could wreck our image and undo everything.
+
+And you probably know what we’re hinting at. The 2010 CwG in Delhi wasn’t exactly our proudest moment. The event was marred by shoddy organisation, delays and above all, financial scandals. Inflated contracts and wasteful spending meant costs spiralled out of control.
+
+To give you a sense of scale, when India bid for the 2010 Games back in 2003, the budget was pegged at around ₹1,200 crores. By the time the Games wrapped up, costs had exploded by more than 1,400%! That’s the sort of thing we can’t afford to repeat if we want to build soft power of the right kind.
+
+Instead, maybe the real benchmarks for India should be something like the 2014 Glasgow Games. Unlike many other big sporting events, Glasgow avoided White Elephant venues — those flashy, expensive stadiums that sit empty, cost a fortune to maintain, and sometimes even end up being demolished. Instead, the city focused on infrastructure that would serve people long after the Games were over. From day one, there was a legacy plan. The Athletes’ Village, for instance, was built to residential standards, and once the Games wrapped up, it was converted into about 1,400 homes — a mix of private and affordable housing — in the long-neglected district of Dalmarnock.
+
+Or take Birmingham 2022. They actually managed to finish the Games with a £70 million underspend. And instead of letting that money vanish into bureaucratic cracks, they decided to reinvest it back into the region.
+
+So, maybe if we take a leaf out of these CwG playbooks, we’ll be able to derive those intangible benefits that come from the world knowing India for the right reasons. Else, with public money wasted, our image will risk being tarnished too.
+
+Hopefully, things will pan out better this time. Fingers crossed. 🤞🏽
+
+Until then…
+
+If this story helped you understand the simple economics behind hosting the Commonwealth Games, go on, share it with your friends, family and even strangers on WhatsApp, LinkedIn and X.
+
+
+Message to All the Breadwinners
+
+You work hard, you provide, and make sacrifices so your family can live comfortably. But imagine when you're not around. Would your family be okay financially? That’s the peace of mind term insurance brings. If you want to learn more, book a FREE consultation with a Ditto advisor today.
+--===============0201958487210592167==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+93bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/jGx5VuVxq1OkiBR59RI_U=
+tLDMNY=3D443"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India=E2=80=99s Commonwealth Games gamble</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/09/commonwealt=
+h2.jpg" alt=3D"India=E2=80=99s Commonwealth Games gamble | Finshots Daily N=
+ewsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why India wants to host the Commonwealth Game=
+s yet again, even though the numbers say that hosting it doesn=E2=80=99t re=
+ally pay off.</em></p><p>But before we begin, here=E2=80=99s a quick side n=
+ote. Don=E2=80=99t buy insurance just yet. From 22nd September, GST will no=
+ longer apply to insurance premiums. That means you can save money if you w=
+ait.</p><p>In the meantime, why not get prepared? We=E2=80=99ve put togethe=
+r an exclusive 2-day masterclass series that breaks down the complexities o=
+f health and life insurance in simple terms. One registration gets you acce=
+ss to both sessions.</p><p>=F0=9F=91=89=F0=9F=8F=BD=C2=A0<a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.webinarninja.com%2Fs=
+eries-webinars%2F6913%2Fregister%3Fin_tok=3Dd1ea7662-d817-4d84-afab-3b48057=
+3349c%26ref=3Dfinshots.in/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2e=
+f496c2-000000/CjGaWnlFZ4RfaD1o6E7xWJIFTR0=3D443" rel=3D"noopener nofollow n=
+oreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">Click here to grab your spot</a>=C2=A0and be r=
+eady to act smart once GST is gone.</p><p>=E2=9A=A1Hurry =E2=80=94 limited =
+seats available!</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">No=
+w, onto today=E2=80=99s story.</em></p><hr style=3D"border:0; border-top:1p=
+x solid #e3e9ed; display:block; height:1px; padding:0; position:relative; w=
+idth:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</=
+h3><p>India has just thrown its hat in the ring <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fsport=
+s%2Fmore-sports%2Fothers%2Findia-nigeria-emerge-as-contenders-host-2030-com=
+monwealth-games%2Farticleshow%2F123649090.cms/1/010001993bffe2a3-81d745ce-f=
+d7b-4f07-859e-54ab2ef496c2-000000/60_8gn8HX9Qkcbod8_a_cuZYDvw=3D443" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>to host the Commonwealth Games</u></a> (CwG) in 2030, which=
+ will be a milestone year marking the 100th anniversary of the event.</p><p=
+>And its main or rather, the only competitor is Nigeria. Both countries hav=
+e put in formal bids, with Ahmedabad named as India=E2=80=99s proposed host=
+ city.</p><p>But the decision about who gets to do the honours will only co=
+me in November. That=E2=80=99s the big headline.</p><p>But here=E2=80=99s t=
+he quieter part of the story. Until a few months ago, <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fsport%2Farticle=
+s%2Fcyvq6pl4j33o/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-00=
+0000/R-bkV34UuIVATkWJuBQ_jBQYPLA=3D443" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>nearly five co=
+untries</u></a> were in the race to host the 2030 Games. Today, it=E2=80=99=
+s down to just two. The rest backed out, and the reason was the same as alw=
+ays: the costs just didn=E2=80=99t add up.</p><p>Take Canada, for instance.=
+ It flirted with the idea of bidding but backed out when its provinces push=
+ed back. Alberta=E2=80=99s government pegged the price tag at over <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Fsports%2Fcommonwealth-games%2Fcommonwealth-games-why-the-event=
+-is-struggling-to-find-a-host-country-123080400550_1.html/1/010001993bffe2a=
+3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/ayw8cfD4yhPohj9qSpXEcgKSWqQ=
+=3D443" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>CAD$2.68 billion</u></a> ($1.9 billion) and de=
+clared it =E2=80=9Cnot a good deal=E2=80=9D for taxpayers.</p><p>And their =
+hesitation wasn=E2=80=99t without reason. They may have been influenced by =
+Australia=E2=80=99s Victoria Province who walked away from the 2026 Games b=
+ecause their initial budget of A$2.6 billion ($1.77 billion) had ballooned =
+to over A$7 billion ($4.77 billion).</p><p>So if costs can more than double=
+ even before the opening ceremony, you can see why other countries are spoo=
+ked. Sponsorships and broadcast rights don=E2=80=99t bring in enough to bri=
+dge the gap. In fact, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Findianexpress.com%2Farticle%2Fsports%2Fsport-others%2Fafter-2=
+026-cwg-preferred-host-for-2030-games-withdraws-bid-8875727%2F/1/010001993b=
+ffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/34vYR_va4aF7Ic7W44reWadU=
+Ero=3D443" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>more than 90%</u></a> of the financial risk=
+ typically falls on the government, which really means taxpayers footing th=
+e bill.</p><p>The proof is in the pudding. Business Standard crunched the n=
+umbers and found that commercial returns for host cities have been sliding =
+for decades. To put things in perspective, back in 2002, Manchester managed=
+ to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+business-standard.com%2Fsports%2Fcommonwealth-games%2Fdatanomics-mind-the-w=
+ealth-in-hosting-commonwealth-games-125090800870_1.html/1/010001993bffe2a3-=
+81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/fxDW8252WBhaQBBH85mTKnPqwyU=3D4=
+43" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>recover 46%</u></a> of its operating costs through=
+ sponsorships and media deals. But by the time we got to Gold Coast 2018 an=
+d Birmingham 2022, that figure had fallen to under 20%.</p><p>No wonder few=
+er countries want to host the Games. In fact, there=E2=80=99s even been cha=
+tter that if things don=E2=80=99t change, Glasgow 2026 could be the last-ev=
+er CwG.</p><p>So, if hosting the CwG is such a money-losing proposition, wh=
+y is India so eager to host it, you ask?</p><p>Well, you might say, =E2=80=
+=9CCome on, Finshots, this one=E2=80=99s obvious. Big events leave behind s=
+hiny new infrastructure, create jobs, bring in tourists and give a boost to=
+ small businesses too. So even if the Games don=E2=80=99t rake in huge prof=
+its directly, the economy benefits in the long run.=E2=80=9D</p><p>Sounds f=
+air. But here=E2=80=99s the catch. This argument isn=E2=80=99t always as so=
+lid as it seems. And a bunch of smart folks at <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ftheconversation.com%2Fhow-can-you-te=
+ll-if-hosting-the-olympics-or-commonwealth-games-offers-value-for-money-her=
+e-are-our-expert-tips-210161/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54a=
+b2ef496c2-000000/KwLF5inGchGb2LpBL2CQUsAnsBM=3D443" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Th=
+e Conversation</u></a> have explained why. See, most of the rosy economic s=
+tudies are done before the Games, mainly to build a case for hosting them. =
+Take Sydney 2000 for example. Ahead of the Olympics, KPMG told the New Sout=
+h Wales government that the Games would deliver over $7 billion in benefits=
+.</p><p>But once the Games are over, detailed follow-up studies are rare. S=
+o you don=E2=80=99t really know if those projections ever came true.</p><p>=
+Curious about this gap, their researchers decided to run the numbers on Syd=
+ney=E2=80=99s Olympics after the Games. And their findings weren=E2=80=99t =
+exactly gold-medal worthy.</p><p>They discovered that the 2000 Olympics act=
+ually reduced Australia=E2=80=99s real private and public consumption by ab=
+out $3.7 billion (adjusted to 2023 prices) over the nine years the Games in=
+fluenced the economy.</p><p>So, what went wrong?</p><p>Enter two basic econ=
+omics lessons: the crowding-out effect and opportunity cost.</p><p>The crow=
+ding-out effect is when government spending pushes private spending aside. =
+In Sydney=E2=80=99s case, regular tourists stayed away because hotel and fl=
+ight prices shot up, crowds clogged the city and everything got pricier. So=
+ instead of adding new economic activity, the Games displaced existing acti=
+vity.</p><p>Then comes opportunity cost =E2=80=94 the idea that money spent=
+ on one thing could=E2=80=99ve been better used elsewhere. Sydney poured <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftravelweek=
+ly.com.au%2Fsydney-2000-named-7th-most-expensive-olympic-games-of-all-time-=
+but-who-took-the-top-spot%2F/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54a=
+b2ef496c2-000000/JAqXTkruzU5v8KkU4Wn00jg8qEU=3D443" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>$5=
+.2 billion</u></a> into the Olympics. Strip out the revenues and the net di=
+rect cost (in today=E2=80=99s money) was about $4.5 billion. And remember, =
+this wasn=E2=80=99t private money. It was taxpayer cash. Which meant funds =
+that could=E2=80=99ve gone into other programmes like schools or hospitals =
+=E2=80=94 things that create lasting benefits, were redirected into Olympic=
+ venues. Resources like labour and materials were pulled away from more pro=
+ductive uses too.</p><p>To make matters worse, governments often raise taxe=
+s, borrow more, or cut other spending to finance such events. And all of th=
+at eats into household disposable income, leaving people with less to spend=
+.</p><p>So yeah, hosting the Olympics or CwG might bring intangible perks l=
+ike national pride and unity. But those perks come with a very real, and ve=
+ry heavy, price tag.</p><p>So maybe India=E2=80=99s desire to host the CwG =
+isn=E2=80=99t just about money. It=E2=80=99s a bit like buying a house. Sur=
+e, it=E2=80=99s a practical necessity. But since it=E2=80=99s a once-in-a-l=
+ifetime decision, people often end up splurging a few extra lakhs. Why? Bec=
+ause owning a home isn=E2=80=99t just about utility, it=E2=80=99s about sta=
+tus. It=E2=80=99s about being able to tell your friends and family, =E2=80=
+=9CThis is mine.=E2=80=9D It changes how people look at you because it=E2=
+=80=99s a marker of success in society.</p><p>India=E2=80=99s thinking is n=
+ot too different. Hosting the centenary edition of the CwG is less about pr=
+ofits and more about prestige. It=E2=80=99s about stepping into the global =
+spotlight and saying, =E2=80=9CWe=E2=80=99ve arrived.=E2=80=9D</p><p>After =
+all, India is the world=E2=80=99s fifth-largest economy and has its eyes on=
+ climbing to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.ey.com%2Fen_in%2Fnewsroom%2F2025%2F08%2Findia-may-emerge-as-second=
+-largest-economy-by-2038-with-34-2-trillion-gdp/1/010001993bffe2a3-81d745ce=
+-fd7b-4f07-859e-54ab2ef496c2-000000/YtgMg-F9ylU8ifMMye13iANbh3o=3D443" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>second place</u></a> by 2038, ahead of Japan, Germany and =
+even the US. To get there, building soft power and global visibility matter=
+s just as much as GDP numbers.</p><p>Then there=E2=80=99s the promise of tr=
+ansformation at home. The Games could spark fresh investment in world-class=
+ stadiums, transport and urban amenities, particularly in Ahmedabad and Guj=
+arat. They could also act as a catalyst to get young Indians more engaged i=
+n sport, inspiring the next generation to embrace athletic excellence, fitn=
+ess and healthier lifestyles.</p><p>These things go beyond economics and th=
+e kind of intangible benefits you can=E2=80=99t always measure, but they ma=
+tter just the same.</p><p>But here=E2=80=99s the thing again. If India real=
+ly wants to pull this off, there=E2=80=99s one crucial rule =E2=80=94 avoid=
+ the scandals that could wreck our image and undo everything.</p><p>And you=
+ probably know what we=E2=80=99re hinting at. The 2010 CwG in Delhi wasn=E2=
+=80=99t exactly our proudest moment. The event was marred by <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthebastion.co.in%2Fpol=
+itics-and%2Fsports%2Fa-decade-on-what-can-the-2010-cwg-stadia-offer-new-del=
+hi-and-indian-sport%2F/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef49=
+6c2-000000/k60fCQypyH_UThA7nTsTJ0CoclQ=3D443" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>shoddy o=
+rganisation</u></a>, delays and above all, financial scandals. Inflated con=
+tracts and wasteful spending meant costs spiralled out of control.</p><p>To=
+ give you a sense of scale, when India bid for the 2010 Games back in 2003,=
+ the budget was pegged at around <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fcag.gov.in%2Fuploads%2Fdownload_audit_report%2F201=
+1%2FDelhi_CWG_2011.pdf/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef49=
+6c2-000000/VKIIuPgSCG5X0DoO1KONBr8KdZc=3D443" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=
+=B91,200 crores</u></a>. By the time the Games wrapped up, costs had explod=
+ed by more than 1,400%! That=E2=80=99s the sort of thing we can=E2=80=99t a=
+fford to repeat if we want to build soft power of the right kind.</p><p>Ins=
+tead, maybe the real benchmarks for India should be something like the 2014=
+ Glasgow Games. Unlike many other big sporting events, Glasgow avoided <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%=
+2Farchive%2Fparis-seine-river-clean-olympics-games-2024-triathlon-marathon-=
+france-climate-change%2F/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef=
+496c2-000000/qybzuUyQN58MDKV2bjyv2c8VoyU=3D443" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>White =
+Elephant venues</u></a> =E2=80=94 those flashy, expensive stadiums that sit=
+ empty, cost a fortune to maintain, and sometimes even end up being demolis=
+hed. Instead, the city focused on infrastructure that would serve people lo=
+ng after the Games were over. From day one, there was a legacy plan. The At=
+hletes=E2=80=99 Village, for instance, was built to residential standards, =
+and once the Games wrapped up, it was converted into about <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Furbanvoices.in%2Fahmedab=
+ad-to-host-the-2030-commonwealth-games-will-it-really-move-the-urban-needle=
+%2F/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/Xv7SwcOO=
+RhH43qS18UOE5Ah-Y9A=3D443" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>1,400 homes</u></a> =E2=80=
+=94 a mix of private and affordable housing =E2=80=94 in the long-neglected=
+ district of Dalmarnock.</p><p>Or take Birmingham 2022. They actually manag=
+ed to finish the Games with a <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.oecd.org%2Fen%2Fpublications%2Fproviding-local-ac=
+tors-with-case-studies-evidence-and-solutions-places_eb108047-en%2Fthe-2022=
+-birmingham-commonwealth-games-and-festival-co-creating-a-lasting-legacy_81=
+e7335e-en.html/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-0000=
+00/qytILmf72-QgojGxGIAKEWoN34Y=3D443" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>=C2=A370 million=
+ underspend</u></a>. And instead of letting that money vanish into bureaucr=
+atic cracks, they decided to reinvest it back into the region.</p><p>So, ma=
+ybe if we take a leaf out of these CwG playbooks, we=E2=80=99ll be able to =
+derive those intangible benefits that come from the world knowing India for=
+ the right reasons. Else, with public money wasted, our image will risk bei=
+ng tarnished too.</p><p>Hopefully, things will pan out better this time. Fi=
+ngers crossed. =F0=9F=A4=9E=F0=9F=8F=BD</p><p>Until then=E2=80=A6</p><p><em=
+ style=3D"color:color(var(--darkgrey) l(-5%))">If this story helped you und=
+erstand the simple economics behind hosting the Commonwealth Games, go on, =
+share it with your friends, family and even strangers on </em><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fse=
+nd%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520the%2520economics%2=
+520behind%2520hosting%2520the%2520Commonwealth%2520Games.%2520https%253A%25=
+2F%252Fditto.sh%252Fji5inr/1/010001993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2=
+ef496c2-000000/s1jJdnxEt1X7zTOrgxFgThYQXTY=3D443" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3D=
+true%26url=3Dhttps:%2F%2Fditto.sh%2Fa7x7fq/1/010001993bffe2a3-81d745ce-fd7b=
+-4f07-859e-54ab2ef496c2-000000/rdiEq3zKafH8IovldZbQoI06VT0=3D443" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a=
+><em style=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2=
+Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F5dvac1%26via=3Dfinshots%26text=3DA%25=
+20story%2520that%2520dives%2520into%2520the%2520economics%2520behind%2520ho=
+sting%2520the%2520Commonwealth%2520Games./1/010001993bffe2a3-81d745ce-fd7b-=
+4f07-859e-54ab2ef496c2-000000/mIzTE3tSbcLMT7zmlSmNgvPZgzw=3D443" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0;=
+ border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positi=
+on:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=
+=3D"message-to-all-the-breadwinners" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em">Message to All the Breadwinners</h3><p>You work h=
+ard, you provide, and make sacrifices so your family can live comfortably. =
+But imagine when you're not around. Would your family be okay financially? =
+That=E2=80=99s the peace of mind term insurance brings. If you want to lear=
+n more, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+ditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/010001993bffe2a3-81d745ce-fd7b-4f07=
+-859e-54ab2ef496c2-000000/OWY5anu2hM9ARct5fUzL_Bg9A8c=3D443" rel=3D"norefer=
+rer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">book a FREE consultation</a> with a Ditto advisor to=
+day.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001993bffe2a3-81d745ce-fd7b-4f07-85=
+9e-54ab2ef496c2-000000/SN-czCnBfS--Cm4LpjYkxUl9zRM=3D443" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001993bffe2a3-81d745ce-fd7b-4f0=
+7-859e-54ab2ef496c2-000000/VA-dgT55_KwJDU7fE2PJCuO7ZtA=3D443" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001993b=
+ffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/-GmRNTLhXA8YnnkEO0xuj_fk=
+-cU=3D443" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ff7e473bc-2848-49aa-812e-77e6e70f9a30%2F/1/010001=
+993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/_YxuST-jkyPpUJMAnQXM=
+p0gt3kA=3D443" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+993bffe2a3-81d745ce-fd7b-4f07-859e-54ab2ef496c2-000000/p-LYfQ4Tc82ZbpksD4UR=
+L5s8G8A=3D443" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0201958487210592167==--

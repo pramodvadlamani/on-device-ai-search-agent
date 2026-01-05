@@ -1,0 +1,475 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12ce:b0:1f3:3336:da71 with SMTP id v14csp2039271pzg;
+        Mon, 21 Apr 2025 20:40:51 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IE/ib8t8/rE7uM5UKSq4qih70n+T8LiRf266Ne01BIwxO3rYOEMB3JD86tB0vIqAKJd4wfo
+X-Received: by 2002:a05:622a:1ba4:b0:478:f76c:191d with SMTP id d75a77b69052e-47aec4dccb8mr206328521cf.52.1745293251259;
+        Mon, 21 Apr 2025 20:40:51 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1745293251; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kVWUloCXbcpS0XL8c5csyOY81jxe51sSlauP9NBiul4F46T/2U/PpO0g2LW65jI5I4
+         facWbt5pqNtBtYcXX5tfuX6qe/Ja7IjooQfOXW7TcyBUElPq8PleS5HYdbJPo2iCRDXz
+         d5VAx76gFvjGsYTJiaU7bzzGdNFcuH1R2BjnN9CmyqYMoMDnbb2YoPZ2XkUI7y+abhqd
+         mzVEmS4qC4HkiEkmnjYkurCaFcsgXoL84R7dNtJeJpUPNFRjyvKC5BKXd39Jdjx6Gtrv
+         2MnouwRkZN80P8pqYmb2k4Dtsbg9O7aUipxInxzMBhy7h9o87H5u07mj5YELWVTTWFgt
+         ub8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=RygrrxaogYFdDDYj8NRn00Sago0MfLEyeHUEw0VqrfE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=M+bQi6DsgaOl5Ghgv7atP8fRhhhz4XxPHyXu02xu35AWz+F+cqMhILi1856i8cU0wp
+         diw5gE4Kf16xvhoyW+rMxue20OT62fQy6f3IRM+lZYzhiJMx/pHDwz3PAvtWhOjwZd2f
+         fxyituM5JtoKELRnkaxuqdVByK03o6zq7/54IVfW4bmzW/UbilnhHRigNG/Ba4401YiW
+         ee+tlZK+63TUJp4eCFq/AdDK/Hd59y/gJMosLWfV0Kc4i7EigESVZwzzJ6Kiht8eS19C
+         jAAMm+84s3jF32YLK/PPI+6qHl/uxMmeafPj5oz2lOnUpEqmdgT/VaFZ2lz6of1asZSr
+         Z7zA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mwxJqarS;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="iBRYb/Pi";
+       spf=pass (google.com: domain of 010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@mailer.finshots.in designates 54.240.8.64 as permitted sender) smtp.mailfrom=010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@mailer.finshots.in
+Return-Path: <010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@mailer.finshots.in>
+Received: from a8-64.smtp-out.amazonses.com (a8-64.smtp-out.amazonses.com. [54.240.8.64])
+        by mx.google.com with ESMTPS id d75a77b69052e-47ae9ca37bdsi103097141cf.323.2025.04.21.20.40.50
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Apr 2025 20:40:51 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@mailer.finshots.in designates 54.240.8.64 as permitted sender) client-ip=54.240.8.64;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mwxJqarS;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="iBRYb/Pi";
+       spf=pass (google.com: domain of 010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@mailer.finshots.in designates 54.240.8.64 as permitted sender) smtp.mailfrom=010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1745293250;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=lhoCFLlIRSEABT0m4btWeMST+zOXS6gjfIvtaBz9Nwo=;
+	b=mwxJqarSpnXAKooTlXieMzuS0gL3aDq3GdXrSmGJXCyKphw7n7obUavta0CQsGwq
+	n5/hji8oBbnlyTVA6YTJJO0Qlmn9VsShBESZcevhcWNWzdVzGTYsOYAzI2ww/G3cqlk
+	TSceJ8VtaMf5yJ4X8uhJgXtuNINpbUtyZ7W/twQU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1745293250;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=lhoCFLlIRSEABT0m4btWeMST+zOXS6gjfIvtaBz9Nwo=;
+	b=iBRYb/PisduQpCPG5nrwQPcAMrHT/E63hwsdpIKg7wtS15Rh7cJhEs74exbTasYb
+	oVapkwDT1vNBWPIfwvtnp7rNfCvIBn7SAtHGRXWXuzg3KmS8efH83jxbe+SpUPEJNU1
+	6FQE0mTv0fP+3wsdXTACnYGRM4v+lNwkIXzxu3XQ=
+Content-Type: multipart/alternative;
+ boundary="===============1210612620861632535=="
+MIME-Version: 1.0
+Subject: Are investors really moving away from US assets?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 22 Apr 2025 03:40:50 +0000
+Message-ID: <010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.22-54.240.8.64
+
+--===============1210612620861632535==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a look at why some investors are pulling out of US assets and why ditching them isn’t as simple as it seems.
+
+
+The Story
+
+The US dollar is falling. And that’s a bit odd. Because this is happening at a time when US bond yields are rising and the country has imposed higher tariffs. Normally you’d see both these things lifting the dollar. Also, when the world gets risky, global investors usually rush to the US. They buy US government bonds, convert their currencies into dollars. The dollar gets stronger. That’s how it’s always worked.
+
+But that’s not what we’re seeing this time. Investors are swapping the dollar assets they hold for anything else — gold and even Japanese and European bonds. Basically, the dollar is losing its safe-haven status.
+
+So what has changed, you ask?
+
+Let’s start with the US bond market.
+
+US Treasuries — basically bonds issued by the US government — are the most traded and trusted bonds in the world. The market is worth over $28 trillion. It’s so massive that when it shakes, the whole world feels it.
+
+The reason it’s such a huge market is because export-heavy countries like China and Japan earn huge amounts of dollars from selling goods to the US. And with all those dollars, they need to invest somewhere. So they park them in US bonds (or US Treasuries) — because it’s been the safest, most liquid place for decades. That’s why China holds around $760 billion worth of US government bonds, making it the second-largest foreign holder after Japan.
+
+But now, even this fortress is showing cracks. There’s talk that investors are pulling money out of Treasuries. And that’s causing bond yields to jump.
+
+Sidebar: Bond prices and yields move in opposite directions. So if people are selling bonds, prices fall, and yields rise.
+
+And the reason investors are spooked is because the US is running massive deficits. Its debt is piling up. Its policies feel unpredictable. And in the past, it has used its financial system as a geopolitical weapon — freezing reserves or cutting countries off from payment networks. Or simply put, the dollar doesn’t feel as neutral or safe today as it once did.
+
+So yeah, investors might be looking to move their assets out of the US. But let’s take a step back and ask — does this really mean they’re abandoning US assets entirely?
+
+Well, there’s no data out yet showing that China or Japan are offloading US bonds in large numbers to push back against the tariffs. But even if they wanted to, they won’t be able to do it at scale.  Because it’s not just about selling. It’s also about finding a new place where all that money can go.
+
+Let’s say you’re China. You export billions of dollars’ worth of goods to the US every month. The payments come in — well, dollars. Now you’re sitting on a giant pile of cash. What do you do with it? You could buy US treasuries. Or US stocks. Or real estate. Or simply keep the dollars as part of your foreign exchange reserves.
+
+But unless the US suddenly becomes a net exporter or starts exporting more than it imports — which hasn’t happened in decades — dollars will keep flowing to countries like China. And those dollars need to go somewhere. That means foreign countries (especially the ones that export a lot to the US) can’t stop investing in US assets. Not unless they’re okay with sitting on mountains of idle cash.
+
+Plus, selling US assets comes with risks too. Let’s say if China dumps too many Treasuries too quickly. It will suddenly oversupply the market and push bond prices down. And this will also lower the value of the bonds it still holds. It loses money either way. 
+
+So even if countries want to reduce their dollar exposure, they can only do it slowly and selectively.
+
+And even then, there’s another challenge — scale. If you’re a country managing billions of dollars in reserves, where do you even move that kind of money? The US bond market can easily absorb that scale. $28 trillion in total market size and over $1 trillion traded daily. But for the gold market, it’s just $20 trillion in total and about $230 billion traded daily. European bonds? Smaller. Japanese bonds? Low returns. Chinese bonds? Not fully open or trusted yet.
+
+There aren’t enough alternatives that are big, safe, and liquid all at once. That’s why investors, even the ones unhappy with the US, can’t fully walk away.
+
+And even if everyone suddenly floods into euros or yen, those currencies get stronger. That makes exports from Europe or Japan more expensive — which hurts their economies. So they aren’t eager to take the dollar’s place either.
+
+So yes, foreign investors are trimming their US exposure. Central banks are loading up on gold. More countries want to trade in local currencies. But this isn’t the end of dollars or US assets. Because the dollar isn’t just a currency but part of a global system. And what we’re seeing isn’t a shift entirely from “America to elsewhere”. It’s from “everything in the US” to “let’s diversify a little.”
+
+And how might this shift affect India, you ask?
+
+Well, as you know, a weaker dollar usually works in our favour. It makes imports like oil cheaper. It could attract more foreign money into Indian stocks and bonds – especially if investors are fleeing US assets. Even the RBI has been preparing for this shift. It's been gradually diversifying its reserves, to derisk from the dollar volatility by steadily buying gold and tweaking its forex portfolio.
+
+But we aren’t completely insulated either. When US bond yields spike, the ripple effects reach us too. Foreign investors often pull money out of India… and that again puts pressure on the rupee. Plus, the US is our top export market. So if its economy slows, our exports do too.
+
+So yeah, India may benefit from a world that’s a little less dollar-centric. But we still have to balance the risks — manage currency swings, keep exports competitive and make sure our own markets remain attractive.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============1210612620861632535==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+65b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/T6AI6BaZ7rAavnmB_H8fn=
+VzGeao=3D422"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Are investors really moving away from US assets?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/US-Assets2.=
+jpg" alt=3D"Are investors really moving away from US assets? | Finshots Dai=
+ly Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take a look at why some investors are pulling out of U=
+S assets and why ditching them isn=E2=80=99t as simple as it seems.</em></p=
+><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height=
+:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1"=
+ width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em">The Story</h3><p>The US dollar is falling. And th=
+at=E2=80=99s a bit odd. Because this is happening at a time when US bond yi=
+elds are rising and the country has imposed higher tariffs. Normally you=E2=
+=80=99d see both these things lifting the dollar. Also, when the world gets=
+ risky, global investors usually rush to the US. They buy US government bon=
+ds, convert their currencies into dollars. The dollar gets stronger. That=
+=E2=80=99s how it=E2=80=99s always worked.</p><p>But that=E2=80=99s not wha=
+t we=E2=80=99re seeing this time. Investors are <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticles=
+%2F2025-04-18%2Fdeutsche-bank-sees-more-china-clients-moving-out-of-us-asse=
+ts/1/010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/3m1CbCUnX=
+9jqUPIaoSmJjjpkfaE=3D422" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>swapping the dollar assets</=
+u></a> they hold for anything else =E2=80=94 gold and even Japanese and Eur=
+opean bonds. Basically, the dollar is losing its safe-haven status.</p><p>S=
+o what has changed, you ask?</p><p>Let=E2=80=99s start with the US bond mar=
+ket.</p><p>US Treasuries =E2=80=94 basically bonds issued by the US governm=
+ent =E2=80=94 are the most traded and trusted bonds in the world. The marke=
+t is worth over<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.barrons.com%2Farticles%2Fbonds-markets-economy-81102fc0/1/010001=
+965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/buJcxkkyJuVE7Jm0qCd1=
+E2B5ZqE=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"> <u>$28 trillion</u></a>. It=E2=80=99s so =
+massive that when it shakes, the whole world feels it.</p><p>The reason it=
+=E2=80=99s such a huge market is because export-heavy countries like China =
+and Japan earn huge amounts of dollars from selling goods to the US. And wi=
+th all those dollars, they need to invest somewhere. So they park them in U=
+S bonds (or US Treasuries) =E2=80=94 because it=E2=80=99s been the safest, =
+most liquid place for decades. That=E2=80=99s why China holds around <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.globaltime=
+s.cn%2Fpage%2F202412%2F1325469.shtml/1/010001965b959083-71f5b189-1409-4173-=
+8bf8-59e8ac41a7ee-000000/oKdUZtPdPHunSGEscXQdUAOuimY=3D422" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>$760 billion</u></a> worth of US government bonds, making it the seco=
+nd-largest foreign holder after Japan.</p><p>But now, even this fortress is=
+ showing cracks. There=E2=80=99s talk that investors are pulling <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2F202=
+5%2F04%2F15%2Fus-treasurys-selloff-what-happened-and-why.html/1/010001965b9=
+59083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/zMu-S8K3i5iTqCAgkQoroPN92=
+yg=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><u>money out of Treasuries</u></a>. And that=E2=
+=80=99s causing bond yields to jump.</p><p><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">Sidebar: Bond prices and yields move in opposite directio=
+ns. So if people are selling bonds, prices fall, and yields rise.</em></p><=
+p>And the reason investors are spooked is because the US is running massive=
+ deficits. Its debt is piling up. Its policies feel unpredictable. And in t=
+he past, it has used its financial system as a geopolitical weapon =E2=80=
+=94 freezing reserves or cutting countries off from payment networks. Or si=
+mply put, the dollar doesn=E2=80=99t feel as neutral or safe today as it on=
+ce did.</p><p>So yeah, investors might be looking to move their assets out =
+of the US. But let=E2=80=99s take a step back and ask =E2=80=94 does this r=
+eally mean they=E2=80=99re abandoning US assets entirely?</p><p>Well, there=
+=E2=80=99s no data out yet showing that China or Japan are offloading US bo=
+nds in large numbers to push back against the tariffs. But even if they wan=
+ted to, they won=E2=80=99t be able to do it at scale.=C2=A0 Because it=E2=
+=80=99s not just about selling. It=E2=80=99s also about finding a new place=
+ where all that money can go.</p><p>Let=E2=80=99s say you=E2=80=99re China.=
+ You export billions of dollars=E2=80=99 worth of goods to the US every mon=
+th. The payments come in =E2=80=94 well, dollars. Now you=E2=80=99re sittin=
+g on a giant pile of cash. What do you do with it? You could buy US treasur=
+ies. Or US stocks. Or real estate. Or simply keep the dollars as part of yo=
+ur foreign exchange reserves.</p><p>But unless the US suddenly becomes a ne=
+t exporter or starts exporting more than it imports =E2=80=94 which <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.census.gov%=
+2Fforeign-trade%2Fbalance%2Fc0004.html/1/010001965b959083-71f5b189-1409-417=
+3-8bf8-59e8ac41a7ee-000000/RnWJ75iiDxYho3e7RpS8-LECvFo=3D422" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>hasn=E2=80=99t happened in decades</u></a> =E2=80=94 dollars will k=
+eep flowing to countries like China. And those dollars need to go somewhere=
+.=C2=A0That means foreign countries (especially the ones that export a lot =
+to the US) can=E2=80=99t stop investing in US assets. Not unless they=E2=80=
+=99re okay with sitting on mountains of idle cash.</p><p>Plus, selling US a=
+ssets comes with risks too. Let=E2=80=99s say if China dumps too many Treas=
+uries too quickly. It will suddenly oversupply the market and push bond pri=
+ces down. And this will also lower the value of the bonds it still holds. I=
+t loses money either way.=C2=A0</p><p>So even if countries want to reduce t=
+heir dollar exposure, they can only do it slowly and selectively.</p><p>And=
+ even then, there=E2=80=99s another challenge =E2=80=94 scale. If you=E2=80=
+=99re a country managing billions of dollars in reserves, where do you even=
+ move that kind of money? The US bond market can easily absorb that scale. =
+$28 trillion in total market size and over <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.brookings.edu%2Farticles%2Fwhats-goi=
+ng-on-in-the-us-treasury-market-and-why-does-it-matter%2F%23:~:text=3DIt%25=
+20averages%2520around%2520%2524900%2520billion,or%2520repo%25E2%2580%2594fi=
+nancing%2520each%2520day./1/010001965b959083-71f5b189-1409-4173-8bf8-59e8ac=
+41a7ee-000000/nUv0ukIG2B84t8aGxhwoYCfX9jI=3D422" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>$1 tr=
+illion</u></a> traded daily. But for the gold market, it=E2=80=99s just <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictim=
+es.indiatimes.com%2Fmarkets%2Fcommodities%2Fnews%2Fgold-hits-20-trillion-mi=
+lestone-for-the-first-time-are-you-late-to-the-party%2Farticleshow%2F119147=
+424.cms%3Ffrom=3Dmdr/1/010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7e=
+e-000000/4Z83TMNOd0GKLSh4ZBleTSq5Iro=3D422" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>$20 trilli=
+on</u></a> in total and about <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.deccanchronicle.com%2Fbusiness%2Favg-daily-tradin=
+g-volumes-of-gold-touched-227-billion-in-2024-1856396/1/010001965b959083-71=
+f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/BgN9TvGuiqnHhRezUhw4WvPGTig=3D422=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>$230 billion</u></a> traded daily. European bonds? <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.visua=
+lcapitalist.com%2Franked-the-largest-bond-markets-in-the-world%2F/1/0100019=
+65b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/TxvOFbARsL-Ddd-n51Ilu=
+4byaxU=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>Smaller</u></a>. Japanese bonds? Low ret=
+urns. Chinese bonds? Not fully open or trusted yet.</p><p>There aren=E2=80=
+=99t enough alternatives that are big, safe, and liquid all at once. That=
+=E2=80=99s why investors, even the ones unhappy with the US, can=E2=80=99t =
+fully walk away.</p><p>And even if everyone suddenly floods into euros or y=
+en, those currencies get stronger. That makes exports from Europe or Japan =
+more expensive =E2=80=94 which hurts their economies. So they aren=E2=80=99=
+t eager to take the dollar=E2=80=99s place either.</p><p>So yes, foreign in=
+vestors are trimming their US exposure. Central banks are loading up on gol=
+d. More countries want to trade in local currencies. But this isn=E2=80=99t=
+ the end of dollars or US assets. Because the dollar isn=E2=80=99t just a c=
+urrency but part of a global system. And what we=E2=80=99re seeing isn=E2=
+=80=99t a shift entirely from =E2=80=9CAmerica to elsewhere=E2=80=9D. It=E2=
+=80=99s from =E2=80=9Ceverything in the US=E2=80=9D to =E2=80=9Clet=E2=80=
+=99s diversify a little.=E2=80=9D</p><p>And how might <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Ffalli=
+ng-rupee-and-rising-dollar-whos-benefitting-and-whos-losing%2F/1/010001965b=
+959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/4puiIS9Maih8WnZl8x60vZ0p=
+kf8=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>this shift affect India</u></a>, you ask?</=
+p><p>Well, as you know, a weaker dollar usually works in our favour. It mak=
+es imports like oil cheaper. It could attract more foreign money into India=
+n stocks and bonds =E2=80=93 especially if investors are fleeing US assets.=
+ Even the RBI has been preparing for this shift. It's been gradually divers=
+ifying its reserves, to derisk from the dollar volatility by steadily buyin=
+g gold and tweaking its forex portfolio.</p><p>But we aren=E2=80=99t comple=
+tely insulated either. When US bond yields spike, the ripple effects reach =
+us too. Foreign investors often pull money out of India=E2=80=A6 and that a=
+gain puts pressure on the rupee. Plus, the US is our <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpib.gov.in%2FPressReleaseIfram=
+ePage.aspx%3FPRID=3D2098447%23:~:text=3DIn%25202023%252D24%252C%2520the%252=
+0top,%252C%2520and%2520Italy%2520(2.02%2525)./1/010001965b959083-71f5b189-1=
+409-4173-8bf8-59e8ac41a7ee-000000/-32QJ6HDJFGdWF5fGZgO9-EIpm4=3D422" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>top export</u></a> market. So if its economy slows, our exp=
+orts do too.</p><p>So yeah, India may benefit from a world that=E2=80=99s a=
+ little less dollar-centric. But we still have to balance the risks =E2=80=
+=94 manage currency swings, keep exports competitive and make sure our own =
+markets remain attractive.</p><p>Until then=E2=80=A6</p><p><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story =
+on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+api.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520ditchi=
+ng%2520US%2520assets%2520isn't%2520as%2520easy%2520as%2520it%2520sounds.%25=
+20%2520https%253A%252F%252Fditto.sh%252F6uk9z7/1/010001965b959083-71f5b189-=
+1409-4173-8bf8-59e8ac41a7ee-000000/QoEyC-JpfFt7cbtO6ImV2dTW0ok=3D422" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fsh=
+areArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F4bzi77/1/010001965b=
+959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/i34lrXY6xIxtIW9OTDd1HfAK=
+80o=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> and=
+ </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftw=
+itter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fjz3lt4%26via=3Dfi=
+nshots%26text=3DAn%2520explainer%2520on%2520why%2520ditching%2520US%2520ass=
+ets%2520isn't%2520as%2520easy%2520as%2520it%2520sounds.%2520/1/010001965b95=
+9083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/fpr24mYhnEKocWK0WiTVA4ZBE9=
+0=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr=
+ style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px=
+; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wid=
+th=3D"100%"><h3 id=3D"75-of-indians-are-not-covered-by-life-insurance" styl=
+e=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">75% of Indians =
+are NOT covered by Life Insurance!</h3><p>Don=E2=80=99t be a part of the he=
+rd =E2=80=94 take the first step and lead the way.</p><p>A term life insura=
+nce plan offers a crucial safety net for your loved ones, ensuring they=E2=
+=80=99ll be financially supported even in your absence.</p><p><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fr=
+ef=3Dfinshots.in/1/010001965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-00=
+0000/Wd_3UGx3x5omHcb4WLKsmr2nvwM=3D422" rel=3D"nofollow" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Book a FREE call with Ditto</a>=C2=A0to learn more about term life insuranc=
+e and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001965b959083-71f5b189-1409-4173-8b=
+f8-59e8ac41a7ee-000000/9H20mgEvzv045zjjymnlxXSzGL0=3D422" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001965b959083-71f5b189-1409-417=
+3-8bf8-59e8ac41a7ee-000000/m3KcKuuBC5baHBGlDdr402hI8kw=3D422" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001965b=
+959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/LCIt48glAJt6_9znWVMnq1qz=
+EDQ=3D422" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc3b09654-b3fc-4ba1-a5b5-dd4203a43e3f%2F/1/010001=
+965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/KsdBCwDYmSMm-fFh0Em1=
+Y5WvrxU=3D422" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+965b959083-71f5b189-1409-4173-8bf8-59e8ac41a7ee-000000/aLaeDM1QvQIt1nG2oydd=
+J631lIM=3D422" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1210612620861632535==--

@@ -1,0 +1,495 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3692:b0:1ce:d89e:f2a5 with SMTP id s18csp855296pze;
+        Fri, 1 Nov 2024 20:42:07 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFuCfTETT4tZBskTTkvgffBA3jPXjfzxphmWXG47QALQ1EEcaNu9ZQVhkYYX70moB3LdoXe
+X-Received: by 2002:a05:6214:449b:b0:6cc:2c76:d2e4 with SMTP id 6a1803df08f44-6d1858748bbmr332277836d6.53.1730518926878;
+        Fri, 01 Nov 2024 20:42:06 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1730518926; cv=none;
+        d=google.com; s=arc-20240605;
+        b=DTeGtZ5h0cM+sw9+6dFRN4L/V62f+EGxjegKffz2CrAauHJu1Ne8b5gulGUxT0uVO6
+         VfYb73cOE5AJfrXnLlAAI/cETAkuL9cZzB2b5atFGAEMbOu2Sw/8sL5Rk8lIZuljMH0c
+         fdzLS+6ih89mcKD6f/iYs4tWkUR4JoExbGOef/pwZG2iWv5nj0I8o6UOqqKHM/qOVlq5
+         PnIk5uC4VZX5zlNvYm9QdY2kxOHGR73HWwrGPiJS9v7l0TshRjZilAoASKPCEkjNCIPn
+         T8Ld7uANyF3e3xUUXhtdRam7pxL5uo2EYQdULEH4XrcSTJaeHVNwaPWkpjiKB0dKOHYW
+         uYtQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=ho9HdWqMMq4CDI5hY2gaiFL2Jt2SZJWSRBviM2AukQY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=cn1MlzwAl+49wWhcXzgNEDPAxd94XyIOLMj3hLAvRR3SFvxPbtKTphTzTAeC15tbQC
+         QPpT93VIvHMxwXX3IFx+CngYu43SZVOey3wHcrf1HOf6adz2m/EUFYgV0Q5aI3flsZD5
+         aUldHnwfTFji7UL/GdpOEyGD/0sOpYqhQc7UlM9GTsd8qTTczNfJChs6r07ODK/WQylm
+         6G9KhOffOwXWC7fzrCdd/7jVmA8kynYyFOf9c9FUMFJCf/pEPdtcK4jqNYxgI9FMFlKG
+         7q+94V6Mki8XyQ1iLJbtFeQVm/gfs26bhsh015mN80jG/2l6APtzb6N0lol56b9cGoML
+         YSlQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=MyCLukhy;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=rLimQdt4;
+       spf=pass (google.com: domain of 01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@mailer.finshots.in
+Return-Path: <01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6d35416b81csi58324826d6.266.2024.11.01.20.42.06
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Nov 2024 20:42:06 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=MyCLukhy;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=rLimQdt4;
+       spf=pass (google.com: domain of 01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1730518926;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=lBlCUkpBucSQmEcjudOHsFT87A/txQc7ejBmgAOeoVY=;
+	b=MyCLukhyt4zEP6EIUw2+GrI2j2gXPXSFcDYsJ7PifP3yE5CkJEMg7ET/AuDs/Uvf
+	6UNFhaUZHTpUvyX/vQhwjGtORh/9ewynlwTwiDV8j6beLkJYlMVcWgTOOEtzhFx0EV2
+	r16UDQ4jyKVT4fsu4FYMfWLZUwbyvhGTpHRWnh3I=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1730518926;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=lBlCUkpBucSQmEcjudOHsFT87A/txQc7ejBmgAOeoVY=;
+	b=rLimQdt4yX9CzPdFbCCAMCv/KLRy1Bfon5YkLjZ+LdS9WqGIjtt+4qOYQAUV5uRP
+	DkeC0hFCBRiYfDra4bb5dnN1yioKqGh71NQjjd7lKXgmDcA+raTGuYvjjus4bpk+TgY
+	4NgDFQJ+CaPxlOM+LDjoBHas+VBnCDAq1jMtAkPE=
+Content-Type: multipart/alternative;
+ boundary="===============8365126139935769767=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Eclid_Investments=E2=80=99_sudden_rise=2C_BRICS=E2=80=99_power_shi?=
+ =?utf-8?q?ft=2C_super_shoes_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 2 Nov 2024 03:42:06 +0000
+Message-ID: <01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.02-23.251.230.209
+
+--===============8365126139935769767==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrapup, we look at the southern states’ plunging birth rate,
+BRICS shifting the global economy’s power dynamics, diamonds cooling the earth
+and whether it is the end of super shoes.
+
+And for this week’s markets edition, we wrote about Elcid Investments, a stock
+that has taken the market by storm. Just a few months ago, it was sitting at a
+mere ₹3 per share. Fast forward today and this penny stock has skyrocketed to
+over ₹2.36 lakhs per share!
+
+What’s behind this meteoric rise? That’s what we explored in this week’s
+edition, and whether it’s really worth it. You can read it here
+[https://finshots.in/markets/is-elcid-investments-india-most-expensive-stock-worth-the-price-mrf-multibagger/]
+.
+
+Meanwhile, here’s a recap of what we wrote over the week.
+
+
+--------------------------------------------------------------------------------
+
+Are the southern states running out of babies?
+On Monday, we made the case about our southern states grappling with a declining
+birth rate and rising ageing population.
+
+And naturally this has left state governments feeling the pressure. Fewer people
+mean less representation in parliament, and that’s a big deal! 
+
+But the challenge around the falling birth rate extends well beyond the
+political arena. It can have significant economic repercussions.
+
+And simply offering incentives to people to have more kids just won’t cut it!
+There’s a much bigger puzzle to solve here.
+
+Click here
+[https://finshots.in/archive/southern-states-running-out-of-babies-ageing-birth-rates-tfr/] 
+to know what can be done to counter it sustainably. 
+
+Could BRICS change the world order?
+Heard the buzz about BRICS nations potentially reshaping the global economy?
+
+Well, it seems we’re witnessing the beginnings of the power shift! 
+
+If you’ve pieced it together by now, you’re on the right track. It’s all about
+de-dollarisation! 
+
+But that’s not all; these BRICS nations even want to try their hands at the
+age-old barter system!
+
+Curious?
+
+Dive into our Tuesday story
+[https://finshots.in/archive/could-brics-brazil-russia-india-china-south-africa-change-the-world-order/] 
+to get a full grasp of their ambitions.
+
+Can diamonds cool the earth?
+In our Wednesday story, we discussed a novel idea — harnessing diamonds as a
+cooling agent for our planet!
+
+You see, with the ongoing rate of global warming, not only should we strive for
+net zero greenhouse gas emissions but also consistently keep the earth cool.
+
+Why?
+
+Because we want to avoid tipping points that could trigger catastrophic climate
+change! And that’s where diamonds enter the picture.
+
+To find out how, check out the complete story here
+[https://finshots.in/archive/can-diamonds-cool-the-earth-global-warming-tipping-points-aerosol/]
+.
+
+Is this the end of super shoes?
+You’ve probably heard of athletes facing hefty fines or even lifetime bans for
+doping. 
+
+But what if we told you that there are shoes out there that can enhance
+performance in ways similar to doping? 
+
+That’s right. Top sports brands were in an all-out race to keep coming up with
+innovations in these super shoes, each aiming to gain a competitive edge. 
+
+But the catch is only a select few athletes can get their hands on these
+game-changing kicks, leaving many others in the dust. 
+
+Curious to know more? 
+
+Check our Friday story
+[https://finshots.in/archive/is-this-the-end-of-super-shoes-battle-nike-adidas-puma-on-asics-new-balance/]
+, where we dive into the fascinating world of super shoes, battle of the brands
+and explore how World Athletics is working to level the playing field. 
+
+Finshots Weekly Quiz 🧩
+Here’s your chance to win some exclusive Finshots merch. All you have to do is
+click on this 👉🏽 link
+[https://quiz.qshala.com/qtest/9c5dd0f2a9174029864824d23f4ffbbe], answer all the
+questions correctly by 12 noon on November 9, 2024 (Saturday) and tune in to our
+Sunday newsletter aka Sunny Side Up next week to check if you got lucky.
+
+Also, we won’t be publishing the Sunny Side Up tomorrow. So here’s the winner of
+our previous weekly quiz. And the winner is…🥁
+
+Justina. Congratulations! Keep an eye on your inbox and we’ll get in touch with
+you soon to send over your Finshots merch.
+
+That’s it from us this week. Have a great weekend!
+
+Liked this wrapup? Don’t forget to share it on WhatsApp
+[https://api.whatsapp.com/send?text=Southern%20states%E2%80%99%20plunging%20birth%20rate%2C%20BRICS'%20shifting%20global%20power%20dynamics%2C%20diamonds%20cooling%20the%20planet%20and%20more%20in%20this%20week's%20wrapup.%20https%3A%2F%2Fditto.sh%2F365xva]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/jw5rcj] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/5v4qmn&via=finshots&text=Southern%20states%E2%80%99%20plunging%20birth%20rate%2C%20BRICS'%20shifting%20global%20power%20dynamics%2C%20diamonds%20cooling%20the%20planet%20and%20more%20in%20this%20week's%20wrapup.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today!
+
+Click here to book a FREE call [https://ditto.sh/lv04th] with our
+IRDAI-certified advisors to understand the importance of Term Insurance.
+--===============8365126139935769767==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/_T6Wji4_gK7zCmgFs0Nr4=
+e8znK4=3D398"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Eclid Investments=E2=80=99 sudden rise, BRICS=E2=80=99 power shif=
+t, super shoes and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/weekly-wrap=
+up1.png" alt=3D"Eclid Investments=E2=80=99 sudden rise, BRICS=E2=80=99 powe=
+r shift, super shoes and more=E2=80=A6 | Finshots Daily Newsletter" style=
+=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In this week=E2=80=99s wrapup, we look at the southern stat=
+es=E2=80=99 plunging birth rate, BRICS shifting the global economy=E2=80=99=
+s power dynamics, diamonds cooling the earth and whether it is the end of s=
+uper shoes.</em></p><p><em>And for this week=E2=80=99s markets edition, we =
+wrote about Elcid Investments, a stock that has taken the market by storm. =
+Just a few months ago, it was sitting at a mere =E2=82=B93 per share. Fast =
+forward today and this penny stock has skyrocketed to over =E2=82=B92.36 la=
+khs per share!</em></p><p><em>What=E2=80=99s behind this meteoric rise? Tha=
+t=E2=80=99s what we explored in this week=E2=80=99s edition, and whether it=
+=E2=80=99s really worth it. You can read it <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fis-elcid-invest=
+ments-india-most-expensive-stock-worth-the-price-mrf-multibagger%2F/1/01000=
+192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/SesgLy_Sk27602TcAqY=
+rs-FOvHQ=3D398" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">here</a>.</em></p><p><em>Meanwhile, here=
+=E2=80=99s a recap of what we wrote over the week.</em></p><!--kg-card-begi=
+n: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block;=
+ height:1px; padding:0; position:relative; width:100%; margin:20px 0" heigh=
+t=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"are-the-southern-sta=
+tes-running-out-of-babies" style=3D"font-size:26px; font-weight:700; margin=
+:0.5em 0 0.2em">Are the southern states running out of babies?</h3><p>On Mo=
+nday, we made the case about our southern states grappling with a declining=
+ birth rate and rising ageing population.</p><p>And naturally this has left=
+ state governments feeling the pressure. Fewer people mean less representat=
+ion in parliament, and that=E2=80=99s a big deal! </p><p>But the challenge =
+around the falling birth rate extends well beyond the political arena. It c=
+an have significant economic repercussions.</p><p>And simply offering incen=
+tives to people to have more kids just won=E2=80=99t cut it! There=E2=80=99=
+s a much bigger puzzle to solve here.</p><p>Click <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fsouthern-=
+states-running-out-of-babies-ageing-birth-rates-tfr%2F/1/01000192eaf74479-6=
+4d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/pvlIe1VXkZD7Xw4WGQfZNAo2avM=3D39=
+8" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">here</a> to know what can be done to counter it sustai=
+nably. </p><h3 id=3D"could-brics-change-the-world-order" style=3D"font-size=
+:26px; font-weight:700; margin:0.5em 0 0.2em">Could BRICS change the world =
+order?</h3><p>Heard the buzz about BRICS nations potentially reshaping the =
+global economy?</p><p>Well, it seems we=E2=80=99re witnessing the beginning=
+s of the power shift! </p><p>If you=E2=80=99ve pieced it together by now, y=
+ou=E2=80=99re on the right track. It=E2=80=99s all about de-dollarisation! =
+</p><p>But that=E2=80=99s not all; these BRICS nations even want to try the=
+ir hands at the age-old barter system!</p><p>Curious?</p><p>Dive into our <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.=
+in%2Farchive%2Fcould-brics-brazil-russia-india-china-south-africa-change-th=
+e-world-order%2F/1/01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-00=
+0000/_SyCUBS9IocdsfAQebu22HAK62k=3D398" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">Tuesday story</a>=
+ to get a full grasp of their ambitions.</p><h3 id=3D"can-diamonds-cool-the=
+-earth" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Can=
+ diamonds cool the earth?</h3><p>In our Wednesday story, we discussed a nov=
+el idea =E2=80=94 harnessing diamonds as a cooling agent for our planet!</p=
+><p>You see, with the ongoing rate of global warming, not only should we st=
+rive for net zero greenhouse gas emissions but also consistently keep the e=
+arth cool.</p><p>Why?</p><p>Because we want to avoid tipping points that co=
+uld trigger catastrophic climate change! And that=E2=80=99s where diamonds =
+enter the picture.</p><p>To find out how, check out the complete story <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%=
+2Farchive%2Fcan-diamonds-cool-the-earth-global-warming-tipping-points-aeros=
+ol%2F/1/01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/_M4QnS=
+EXraGQscLfm5zrzfhsXpg=3D398" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">here</a>.</p><h3 id=3D"is-th=
+is-the-end-of-super-shoes" style=3D"font-size:26px; font-weight:700; margin=
+:0.5em 0 0.2em">Is this the end of super shoes?</h3><p>You=E2=80=99ve proba=
+bly heard of athletes facing hefty fines or even lifetime bans for doping. =
+</p><p>But what if we told you that there are shoes out there that can enha=
+nce performance in ways similar to doping? </p><p>That=E2=80=99s right. Top=
+ sports brands were in an all-out race to keep coming up with innovations i=
+n these super shoes, each aiming to gain a competitive edge. </p><p>But the=
+ catch is only a select few athletes can get their hands on these game-chan=
+ging kicks, leaving many others in the dust. </p><p>Curious to know more? <=
+/p><p>Check our <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Ffinshots.in%2Farchive%2Fis-this-the-end-of-super-shoes-battle-nike-=
+adidas-puma-on-asics-new-balance%2F/1/01000192eaf74479-64d8d2aa-eca5-48a8-9=
+c8e-580a5f2187b3-000000/oXoe4uAXv6nxyhj6SrmnV0AsIAI=3D398" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">Friday story</a>, where we dive into the fascinating world of super shoes=
+, battle of the brands and explore how World Athletics is working to level =
+the playing field. </p><h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=
+=A9</h3><p>Here=E2=80=99s your chance to win some exclusive Finshots merch.=
+ All you have to do is click on this =F0=9F=91=89=F0=9F=8F=BD <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fquiz.qshala.com%2Fqte=
+st%2F9c5dd0f2a9174029864824d23f4ffbbe/1/01000192eaf74479-64d8d2aa-eca5-48a8=
+-9c8e-580a5f2187b3-000000/42fgZTUYnFbkcfSZHv7S7HRFNIs=3D398" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">link</a>, answer all the questions correctly by 12 noon on November 9, =
+2024 (Saturday) and tune in to our Sunday newsletter aka Sunny Side Up next=
+ week to check if you got lucky.</p><p>Also, we won=E2=80=99t be publishing=
+ the Sunny Side Up tomorrow. So here=E2=80=99s the winner of our previous w=
+eekly quiz. And the winner is=E2=80=A6=F0=9F=A5=81</p><p><strong>Justina</s=
+trong>. Congratulations! Keep an eye on your inbox and we=E2=80=99ll get in=
+ touch with you soon to send over your Finshots merch.</p><p>That=E2=80=99s=
+ it from us this week. Have a great weekend!</p><p><em>Liked this wrapup? D=
+on=E2=80=99t forget to share it on <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DSouthern%2520st=
+ates%25E2%2580%2599%2520plunging%2520birth%2520rate%252C%2520BRICS'%2520shi=
+fting%2520global%2520power%2520dynamics%252C%2520diamonds%2520cooling%2520t=
+he%2520planet%2520and%2520more%2520in%2520this%2520week's%2520wrapup.%2520h=
+ttps%253A%252F%252Fditto.sh%252F365xva/1/01000192eaf74479-64d8d2aa-eca5-48a=
+8-9c8e-580a5f2187b3-000000/fmfTFeKKHowL4rWnERp7KiFYggE=3D398" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%=
+2Fditto.sh%2Fjw5rcj/1/01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3=
+-000000/whyBqvJu9OdnJ2PGXJNtQvGuVYc=3D398" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> a=
+nd <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F5v4qmn%26via=3Dfinsh=
+ots%26text=3DSouthern%2520states%25E2%2580%2599%2520plunging%2520birth%2520=
+rate%252C%2520BRICS'%2520shifting%2520global%2520power%2520dynamics%252C%25=
+20diamonds%2520cooling%2520the%2520planet%2520and%2520more%2520in%2520this%=
+2520week's%2520wrapup./1/01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f218=
+7b3-000000/VDzRHZL3J2DiPcXUWqQSsx_M3Zg=3D398" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em>=
+</p><p>=F0=9F=93=A2 Ready for even more simplified updates? Dive into Finsh=
+ots TV, our YouTube channel, where we break down the latest in business and=
+ finance into easy-to-understand videos =E2=80=94 just like our newsletter,=
+ but with visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotst=
+v/1/01000192eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/mDYcQgRVaq=
+CFkCx_n4YOATzT-9w=3D398" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">here</a> to hit that subscribe b=
+utton and join the Finshots community today!</p><!--kg-card-begin: hr--><hr=
+ style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px=
+; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wid=
+th=3D"100%"><!--kg-card-end: hr--><h3 id=3D"your-ultimate-term-insurance-ch=
+ecklist-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Y=
+our ultimate Term Insurance checklist!</h3><!--kg-card-begin: image--><figu=
+re class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/ima=
+ges/2024/11/HOW-TO-SELECT-A-TERM-INSURANCE-PLAN-V2-Spet-2024-1.png" class=
+=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-w=
+idth:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Secure the=
+ future of your family today!</p><p><a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fditto.sh%2Flv04th/1/01000192eaf74479-64d8d2aa-e=
+ca5-48a8-9c8e-580a5f2187b3-000000/PVhx8tCbahwRlevo2iCrqyXKAjA=3D398" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">Click here to book a FREE call</a> with our IRDAI-certified ad=
+visors to understand the importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192eaf74479-64d8d2aa-eca5-48a8-9c=
+8e-580a5f2187b3-000000/7KU5lOrRdVnBLWVeuRf3m2HF4n0=3D398" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192eaf74479-64d8d2aa-eca5-48a=
+8-9c8e-580a5f2187b3-000000/LYLlezC1Qvpn_16BhjfTT3-aE2g=3D398" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000192ea=
+f74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/Bv_h6CrRlmu74sjFvpA-AbzX=
+cAg=3D398" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F6409ee66-f4ff-4ae4-8c0e-1e21f5c09177%2F/1/010001=
+92eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/ElxquYUrcGWnQRbCxl9X=
+YiXHINQ=3D398" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92eaf74479-64d8d2aa-eca5-48a8-9c8e-580a5f2187b3-000000/HxYcPD1goWFnobYjr3SA=
+ZSJZY2Q=3D398" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8365126139935769767==--

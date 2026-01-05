@@ -1,0 +1,660 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:3a81:b0:1ce:d89e:f2a5 with SMTP id zv1csp684957pzb;
+        Wed, 27 Nov 2024 19:38:13 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IECBuZ1NXSS5WJczKQn8BmyPsSz0pMethxQGV2Mj/CWXz8lmDHnpOUghSM7eR2r8ENrh2ru
+X-Received: by 2002:a05:620a:394f:b0:7b1:1180:a455 with SMTP id af79cd13be357-7b67c27e20dmr756039785a.22.1732765093264;
+        Wed, 27 Nov 2024 19:38:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732765093; cv=none;
+        d=google.com; s=arc-20240605;
+        b=TeyApdCLBJGHexgdZdXfGse2vUIeRYWxtzSgMa94tLdIU5XhuxwRYJeSJWitN2cSi8
+         PugKuvMg3ePwgUKg8G4ROgXv+ClVG7mnR7CPBkF2fJr0PFjGJWT/VrR+ypSbKL3AsYBB
+         pUqttlLgpwTHrpIwzqdZloTBKp5LjseR2d9fzkMvkDS5P20mQDm6c8ak6kQVUwFi2V1C
+         mOYZamM9zeiGt9Ii8JmO4mC8n+z95US+ldoqmERT8gLWjr8bLxs/PziBlT07wzqLVxHe
+         vqEJrV+iQOvv7cRBYlJ8g7F1MPBF3eEDUr+4ZOwxJrQ0twLwBuCDw+BETIZmckjru2ca
+         1inQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=DO/SmlpTdiIrFN5CnN3crLsul9x0oFdTZ4WJRRMBGKo=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=DlL+pf4MPdg1MnxiAl8nbCIzG+IcV8Q3hha1rR/QmkfXA1Wrc8aBSqfKfVh6Pr/ePk
+         mV+bfgKWy/f7QZUCWLwLTEjlT8AABv8gq+BEH+lEp7IpSQ6E/Sr4G/0671O+O/DqbsGa
+         ZE6GVkZqR6IwOyVDZvcc33q0aMeSV0LdqkuTxPhx81jWAoKIHpHqgm50h/zHVZfDyhMd
+         JlWLnmNA422tyfcBPF8ZVKeXhexi/EXSw8otQzSL4zAeGfgrpMFrX93hxmxzYin2hrxM
+         GxrDPPBxaUPBgj8ZlsCKwc92zR6ZM0fSXxSTmZBKKDqDqlyTeVvOYV8eH+KMQZ7b8gqP
+         b2ag==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=KgvQkzK+;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="Tvfkbzr/";
+       spf=pass (google.com: domain of 0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@mailer.finshots.in
+Return-Path: <0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7b6849e70a2si72042385a.574.2024.11.27.19.38.12
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 27 Nov 2024 19:38:13 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=KgvQkzK+;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="Tvfkbzr/";
+       spf=pass (google.com: domain of 0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732765092;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=DOfD1aTU+oHSgb/xSGFk01c44jgxPAbk6paLeiC6wdo=;
+	b=KgvQkzK+kVS9SxLk1tvNdKpsNeQw+tqCQ7fDVqbxISGSOexiAU7w4YDA02248nwz
+	tnmui5Qnvl6782BytvUXTbZmtBtxcpeGnbYP8TOyMomU3OZ0uNcgY4q0DcNmwhIVZKi
+	onLZxQ0zEkIRnSsObBm9pODiR1xmgg0sn8QWV6JI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732765092;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=DOfD1aTU+oHSgb/xSGFk01c44jgxPAbk6paLeiC6wdo=;
+	b=Tvfkbzr/UwHjV2wVDKZgziME5wvhuD1RVHVsAg0gK5sWxjh/hNqqx0JuJ2qRba9+
+	37x5Vw4Tuigjgr0pjE29pnfdp7MShmprgSD+SrNdLDlMU2plSRHpps5v+b07EH3SvxZ
+	icW/IRCz6d6+V6F+rElhpAPsN13TXXRtLThh6GP0=
+Content-Type: multipart/alternative;
+ boundary="===============0729233904699093242=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?The_battle_for_the_6GHz_band_and_what=E2=80=99s_at_stake_for_India?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 28 Nov 2024 03:38:12 +0000
+Message-ID: <0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.28-23.251.230.211
+
+--===============0729233904699093242==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you what 6 GHz is and why India’s facing a bit of a
+dilemma over it.
+
+But before we begin, we’d like to know if you’ve read ‘The Little Book of Indian
+Business’ by Finshots yet.
+
+If so, we’d love to have a chat!
+
+Just like with everything we do, we want to get your thoughts, feedback and
+suggestions about our debut book. Fill out this quick form
+[https://docs.google.com/forms/d/e/1FAIpQLSdLwIhwFoqNaj63m8wxOwrMm_ybnJITdqCEujUms4pegJUaYw/viewform] 
+and we’ll get in touch with you soon. Thanks in advance :)
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Imagine you’re at a crowded concert auditorium, trying to leave, but everyone is
+blocking the way. Suddenly, a secret door opens just for you, and you can walk
+out without any pushing or shoving. That’s what the 6 Gigahertz or 6GHz band is
+for the internet. A new, open path that makes everything faster and less
+congested, even when lots of people are online.
+
+Now, the 6GHz band is a new frequency range. Networks need something to run on,
+and that’s where frequency bands come in. For instance, 5G runs on the 3.5GHz
+frequency band, which acts as a highway that carries data for 5G connections.
+The 6GHz band, however, is a wider highway that can handle more traffic. Its
+higher frequencies help improve internet speed and reliability.
+
+Because it’s such a valuable piece of property, everyone from telecom companies
+to tech giants, wants a share of it. And that has sparked a big debate in India
+right now.
+
+Source: LinkedIn
+[https://www.linkedin.com/pulse/6g-spectrum-why-what-how-vinay-shrivastava/]You
+see, the 6GHz band needs to be allocated, and it’s up to the government and
+national authorities to decide how it’ll be used.1 There are two ways this can
+go — licensed or unlicensed use. If it’s licensed, companies have to pay for
+exclusive rights to use the band, which gives them full control over it. But if
+it’s unlicensed, anyone can use it without shelling out money. That makes it
+more accessible, but it could also get messy with interference since everyone’s
+sharing the same space.
+
+Right now, the 6GHz band in India is mostly with the Indian Space Research
+Organization (ISRO) for satellite use.2 But a big chunk of it is still
+unallocated. And the debate is whether some of it should go unlicensed or if the
+whole thing should stay licensed, just like the bands that came before it.
+
+First up, we have telecom companies who want exclusive rights to the 6GHz band.
+They say it’s needed to boost 5G and prepare for 6G
+[https://finshots.in/archive/is-india-6g-ready/#:~:text=We've%20still%20got%20about,that%20in%20reality%20in%202030.]
+. More spectrum also means more revenue for telcos and the government. For
+example, the government made a whopping ₹1.5 lakh crores
+[https://finshots.in/archive/muted-telecom-spectrum-auction-india-jio-airtel-vodafone-idea/] 
+from spectrum auctions in 2022. Auctioning the 6GHz band could bring in even
+more money.
+
+Now, this might seem like a win-win, but it’s not that simple.
+
+Because on the other side of this debate we have tech companies like Google,
+Meta and Amazon, represented by the Broadband India Forum (BIF) who want a part
+of the 6GHz band to be de-licensed.2
+
+Their case?
+
+Unlicensed access will boost innovation and make internet access more
+affordable, especially in rural areas. Imagine a school in a remote village
+getting fast internet because of Wi-Fi using the 6GHz band. This could be a game
+changer for education. And estimates from a DSA (Dynamic Spectrum Alliance)
+study are proof of the pudding. They suggest that fully de-licensing the band
+could add $4 trillion to India’s economy by 2034, driving not just internet
+speed and innovation but also GDP growth.3
+
+And then we have chipmakers who are also rooting for unlicensed use, because it
+opens up more business opportunities like adding Wi-Fi to devices and expanding
+Wi-Fi networks. ISRO too is worried about interference with its satellite
+operations if the band is used for mobile networks.1 Which begs the question —
+Why not split the difference?
+
+Part of the band could be licensed for telecoms, while the rest could be left
+unlicensed for public use.
+
+Well, it’s not as straightforward as it seems, because the 6GHz spectrum is
+limited. And if too much is de-licensed, it could hurt 5G growth. Telcos would
+struggle
+[https://finshots.in/archive/telecom-companies-reliance-jio-airtel-vi-vodafone-idea-quality-of-service-rules-trai-unhappy/] 
+without enough spectrum and would need to add more small cells or infrastructure
+used to improve mobile networks). That’s expensive and difficult in crowded
+cities. On the flip side, if most of the band goes to telcos, it could hurt
+competition and slow down innovation.
+
+Plus, more crowding can lead to higher carbon emissions. For context, Mumbai’s
+energy use could triple if there’s too much pressure on the spectrum.
+
+Source: GSMA
+[https://www.gsma.com/connectivity-for-good/spectrum/wp-content/uploads/2024/05/India-Market-Insight-6-GHz-Band.pdf]
+The other option of de-licensing the entire band isn’t without its risks either.
+It could cause interference, where too many users sharing the same frequency
+lead to network congestion and slower service.
+
+So what’s the way out, you ask?
+
+Well, different countries have taken different routes. The US for instance, has
+fully de-licensed the 6GHz band, allowing widespread use of Wi-Fi 6E (Wi-Fi that
+allows devices to operate on the 6GHz band). This move has also caught the
+attention of other countries, like Brazil and Saudi Arabia. China has fully
+licensed its 6GHz band for mobile services, focusing on 5G and 6G.
+
+And now, India’s decision could be crucial. Because the 6GHz band is important
+for industries like manufacturing, communication and technology. Studies even
+suggest that if properly used, the 6GHz band could add $285 billion to the Asia
+Pacific region’s GDP by 2030, with 85% of that benefit in the South Asian market
+coming to India.4
+
+So, maybe a balanced approach could be the best way forward — delicense part of
+the band to boost Wi-Fi and support digital inclusion, while reserving some for
+telecoms to use for 5G and 6G in the future?
+
+A GSMA study on 6GHz for India though, does not agree.4 It says that without the
+6GHz band, Indian mobile operators could find it hard to expand their services.
+5G networks will be slower, consumers will end up paying more and industries
+that rely on 5G tech will struggle to stay competitive. The tax revenue that the
+Indian government will rake in from 5G will be lower too.
+
+Not just that. It also points out that fully licensing the 6GHz band would bring
+the most benefits, especially with India’s current broadband setup. And warns
+that de-licensing it could cause a lot of problems, like higher costs for
+strengthening networks, higher energy use and a big increase in carbon
+emissions, thanks to nearly 3 times more power consumption.
+
+Source: GSMA
+[https://www.gsma.com/connectivity-for-good/spectrum/wp-content/uploads/2024/05/India-Market-Insight-6-GHz-Band.pdf]
+So yeah, this whole back and forth over costs and benefits is probably why the
+government hasn’t made its final call yet. Last year, the Telecom Regulatory
+Authority of India (TRAI) put out a white paper, suggesting three options
+―licensing, de-licensing or a mix of both.1
+
+But whatever they decide, it must happen soon. If they keep dragging their feet,
+India could miss out while other countries race ahead. Because, let’s be real,
+whether you're streaming your favorite show, hopping on a video call or working
+on the next big thing, faster and more reliable internet is something we can all
+agree on, right?
+
+Until next time...
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20what%206GHz%20is%20and%20why%20India's%20facing%20a%20bit%20of%20a%20dilemma%20over%20it.%20https%3A%2F%2Fditto.sh%2F10f78k]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/9u27sb] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/dlc9qv&via=finshots&text=An%20explainer%20on%20what%206GHz%20is%20and%20why%20India's%20facing%20a%20bit%20of%20a%20dilemma%20over%20it.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+If you want the sharpest analysis of all financial news without the jargon,
+Finshots is the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+Story Sources: TRAI [1
+[https://www.trai.gov.in/sites/default/files/White_Paper_25092023.pdf]],
+Economic Times [2
+[https://economictimes.indiatimes.com/industry/telecom/telecom-news/chipmakers-telcos-clash-over-6ghz-band-for-wi-fi-7-rollout/articleshow/115342399.cms?from=mdr]
+], The Fast Mode [3
+[https://www.thefastmode.com/technology-solutions/38110-full-6-ghz-allocation-to-wi-fi-could-unlock-4-trillion-for-india-s-economy]
+], GSMA [4
+[https://www.gsma.com/connectivity-for-good/spectrum/wp-content/uploads/2024/05/India-Market-Insight-6-GHz-Band.pdf]
+]
+
+
+--------------------------------------------------------------------------------
+
+A message from one of our customers
+Nearly 83% of Indian millennials don’t have term life insurance!!!
+
+The reason?
+
+Well, some think it’s too expensive. Others haven’t even heard of it. And the
+rest fear spam calls and the misselling of insurance products.
+
+But a term policy is crucial for nearly every Indian household. When you buy a
+term insurance product, you pay a small fee every year to protect your downside.
+
+And in the event of your passing, the insurance company pays out a large sum of
+money to your family or your loved ones. In fact, if you’re young, you can get a
+policy with 1 Cr+ cover at a nominal premium of just 10k a year.
+
+But who can you trust with buying a term plan?
+
+Well, Shamsher - the gentleman who left the above review - spoke to Ditto.
+
+Ditto offered him:
+
+ 1. Spam-free advice
+ 2. 100% Free consultation
+ 3. Direct WhatsApp support for any urgent requirements
+
+You too can talk to Ditto’s advisors now, by clicking the link here
+[https://joinditto.in/?utm_source=Finshots&utm_medium=Newsletter&utm_campaign=30-11-2022&utm_term=CA_T&utm_content=Insights]
+.
+--===============0729233904699093242==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/5OgETJvlhK_4CxbFqphrB=
+w9QMOY=3D402"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The battle for the 6GHz band and what=E2=80=99s at stake for Indi=
+a</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/6GhzSpectru=
+mV2.jpg" alt=3D"The battle for the 6GHz band and what=E2=80=99s at stake fo=
+r India | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you what 6 GHz is and =
+why India=E2=80=99s facing a bit of a dilemma over it.</em></p><p><em>But b=
+efore we begin, we=E2=80=99d like to know if you=E2=80=99ve read =E2=80=98<=
+strong><strong><strong><strong>The Little Book of Indian Business</strong><=
+/strong></strong></strong>=E2=80=99 by Finshots yet.</em></p><p><em>If so, =
+we=E2=80=99d love to have a chat!</em></p><p><em>Just like with everything =
+we do, we want to get your thoughts, feedback and suggestions about our deb=
+ut book. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSdLwIhwFoqNaj63m8wxOwrMm_ybnJITdq=
+CEujUms4pegJUaYw%2Fviewform/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084e=
+aea42b80-000000/Me5sc0VYqZBrSbc_0mLydIS9cls=3D402" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">Fill o=
+ut this quick form</a> and we=E2=80=99ll get in touch with you soon. Thanks=
+ in advance :)</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; borde=
+r-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rel=
+ative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-e=
+nd: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; mar=
+gin:0.5em 0 0.2em">The Story</h3><p>Imagine you=E2=80=99re at a crowded con=
+cert auditorium, trying to leave, but everyone is blocking the way. Suddenl=
+y, a secret door opens just for you, and you can walk out without any pushi=
+ng or shoving. That=E2=80=99s what the 6 Gigahertz or 6GHz band is for the =
+internet. A new, open path that makes everything faster and less congested,=
+ even when lots of people are online.</p><p>Now, the 6GHz band is a new fre=
+quency range. Networks need something to run on, and that=E2=80=99s where f=
+requency bands come in. For instance, 5G runs on the 3.5GHz frequency band,=
+ which acts as a highway that carries data for 5G connections. The 6GHz ban=
+d, however, is a wider highway that can handle more traffic. Its higher fre=
+quencies help improve internet speed and reliability.</p><p>Because it=E2=
+=80=99s such a valuable piece of property, everyone from telecom companies =
+to tech giants, wants a share of it. And that has sparked a big debate in I=
+ndia right now.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg-i=
+mage-card kg-card-hascaption"><img src=3D"https://lh7-rt.googleusercontent.=
+com/docsz/AD_4nXfNp-ovIiFHqBrZX2hQ4VIml7X85DMgwXs0xzLeT8FFaczqwvR0smpZZNRfv=
+-2s40Qur9lP697VtJDZM6MUk6INMNhGVz-0hkZmzKOuUMQvrjfMPaifLtelgGSJy-A4On4Okg2h=
+sQ?key=3DpL0HRbfmu1ErA_RaS8UYpCcS" class=3D"kg-image" style=3D"display:bloc=
+k; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"><figcap=
+tion style=3D"font-size:0.8em">Source: <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fpulse%2F6g-spectrum-why-w=
+hat-how-vinay-shrivastava%2F/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084=
+eaea42b80-000000/i17UiPaGOSafzUc4b7PkNGDVULc=3D402">LinkedIn</a></figcaptio=
+n></figure><!--kg-card-end: image--><p>You see, the 6GHz band needs to be a=
+llocated, and it=E2=80=99s up to the government and national authorities to=
+ decide how it=E2=80=99ll be used.<sup>1</sup> There are two ways this can =
+go =E2=80=94 licensed or unlicensed use. If it=E2=80=99s licensed, companie=
+s have to pay for exclusive rights to use the band, which gives them full c=
+ontrol over it. But if it=E2=80=99s unlicensed, anyone can use it without s=
+helling out money. That makes it more accessible, but it could also get mes=
+sy with interference since everyone=E2=80=99s sharing the same space.</p><p=
+>Right now, the 6GHz band in India is mostly with the Indian Space Research=
+ Organization (ISRO) for satellite use.<sup>2</sup> But a big chunk of it i=
+s still unallocated. And the debate is whether some of it should go unlicen=
+sed or if the whole thing should stay licensed, just like the bands that ca=
+me before it.</p><p>First up, we have telecom companies who want exclusive =
+rights to the 6GHz band. They say it=E2=80=99s needed to boost 5G and <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2=
+Farchive%2Fis-india-6g-ready%2F%23:~:text=3DWe've%2520still%2520got%2520abo=
+ut,that%2520in%2520reality%2520in%25202030./1/0100019370d90a7c-b974c2e9-ea1=
+5-4d0e-ab57-084eaea42b80-000000/XLapl7RgBBq53mkxYbMPsFCp2Ao=3D402" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">prepare for 6G</a>. More spectrum also means more revenue for tel=
+cos and the government. For example, the government made a whopping <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fa=
+rchive%2Fmuted-telecom-spectrum-auction-india-jio-airtel-vodafone-idea%2F/1=
+/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/92-_DKaKcVpQm=
+8wpJtY6Z3eUppY=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">=E2=82=B91.5 lakh crores</a> from s=
+pectrum auctions in 2022. Auctioning the 6GHz band could bring in even more=
+ money.</p><p>Now, this might seem like a win-win, but it=E2=80=99s not tha=
+t simple.</p><p>Because on the other side of this debate we have tech compa=
+nies like Google, Meta and Amazon, represented by the Broadband India Forum=
+ (BIF) who want a part of the 6GHz band to be de-licensed.<sup>2</sup></p><=
+p>Their case?</p><p>Unlicensed access will boost innovation and make intern=
+et access more affordable, especially in rural areas. Imagine a school in a=
+ remote village getting fast internet because of Wi-Fi using the 6GHz band.=
+ This could be a game changer for education. And estimates from a DSA (Dyna=
+mic Spectrum Alliance) study are proof of the pudding. They suggest that fu=
+lly de-licensing the band could add $4 trillion to India=E2=80=99s economy =
+by 2034, driving not just internet speed and innovation but also GDP growth=
+.<sup>3</sup></p><p>And then we have chipmakers who are also rooting for un=
+licensed use, because it opens up more business opportunities like adding W=
+i-Fi to devices and expanding Wi-Fi networks. ISRO too is worried about int=
+erference with its satellite operations if the band is used for mobile netw=
+orks.<sup>1</sup> Which begs the question =E2=80=94 Why not split the diffe=
+rence?</p><p>Part of the band could be licensed for telecoms, while the res=
+t could be left unlicensed for public use.</p><p>Well, it=E2=80=99s not as =
+straightforward as it seems, because the 6GHz spectrum is limited. And if t=
+oo much is de-licensed, it could hurt 5G growth. <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Ftelecom-co=
+mpanies-reliance-jio-airtel-vi-vodafone-idea-quality-of-service-rules-trai-=
+unhappy%2F/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/9=
+_SdQ8zv3clQe2kSquuGp-NcaxQ=3D402" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">Telcos would struggle</=
+a> without enough spectrum and would need to add more small cells or infras=
+tructure used to improve mobile networks). That=E2=80=99s expensive and dif=
+ficult in crowded cities. On the flip side, if most of the band goes to tel=
+cos, it could hurt competition and slow down innovation.</p><p>Plus, more c=
+rowding can lead to higher carbon emissions. For context, Mumbai=E2=80=99s =
+energy use could triple if there=E2=80=99s too much pressure on the spectru=
+m.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card kg-=
+card-hascaption"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_=
+4nXdfYuXWVRY9egHgX2ZRx4MYvJU5yEHePHr7cC9aCa4KqCgC_1b22uRZZGjsDoRsd7cR8PgXxl=
+k6zZzaRtLtq7lr5KbwetTaLLcicF4UJChMg8rqrLTbnqhOjdnaqjij4xE9Zuay3g?key=3DpL0H=
+Rbfmu1ErA_RaS8UYpCcS" class=3D"kg-image" style=3D"display:block; height:aut=
+o; margin:1.5em auto; max-width:700px" height=3D"auto"><figcaption style=3D=
+"font-size:0.8em">Source: <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.gsma.com%2Fconnectivity-for-good%2Fspectrum%2Fwp-cont=
+ent%2Fuploads%2F2024%2F05%2FIndia-Market-Insight-6-GHz-Band.pdf/1/010001937=
+0d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/WZlNuEEqIVkHhua2hxZkH6D=
+i7nQ=3D402">GSMA</a></figcaption></figure><!--kg-card-end: image--><p>The o=
+ther option of de-licensing the entire band isn=E2=80=99t without its risks=
+ either. It could cause interference, where too many users sharing the same=
+ frequency lead to network congestion and slower service.</p><p>So what=E2=
+=80=99s the way out, you ask?</p><p>Well, different countries have taken di=
+fferent routes. The US for instance, has fully de-licensed the 6GHz band, a=
+llowing widespread use of Wi-Fi 6E (Wi-Fi that allows devices to operate on=
+ the 6GHz band). This move has also caught the attention of other countries=
+, like Brazil and Saudi Arabia. China has fully licensed its 6GHz band for =
+mobile services, focusing on 5G and 6G.</p><p>And now, India=E2=80=99s deci=
+sion could be crucial. Because the 6GHz band is important for industries li=
+ke manufacturing, communication and technology. Studies even suggest that i=
+f properly used, the 6GHz band could add $285 billion to the Asia Pacific r=
+egion=E2=80=99s GDP by 2030, with 85% of that benefit in the South Asian ma=
+rket coming to India.<sup>4</sup></p><p>So, maybe a balanced approach could=
+ be the best way forward =E2=80=94 delicense part of the band to boost Wi-F=
+i and support digital inclusion, while reserving some for telecoms to use f=
+or 5G and 6G in the future?</p><p>A GSMA study on 6GHz for India though, do=
+es not agree.<sup>4</sup> It says that without the 6GHz band, Indian mobile=
+ operators could find it hard to expand their services. 5G networks will be=
+ slower, consumers will end up paying more and industries that rely on 5G t=
+ech will struggle to stay competitive. The tax revenue that the Indian gove=
+rnment will rake in from 5G will be lower too.</p><p>Not just that. It also=
+ points out that fully licensing the 6GHz band would bring the most benefit=
+s, especially with India=E2=80=99s current broadband setup. And warns that =
+de-licensing it could cause a lot of problems, like higher costs for streng=
+thening networks, higher energy use and a big increase in carbon emissions,=
+ thanks to nearly 3 times more power consumption.</p><!--kg-card-begin: ima=
+ge--><figure class=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D=
+"https://lh7-rt.googleusercontent.com/docsz/AD_4nXfxeaWWWb-AaNC5z0Y4w3nhpJG=
+zl4UKTwbDoi1LsfXwnK72bMprxN1y7hZU3PVkrtRu4OLfrounriF5vrU1fUZlx19b7yWVn4PLBN=
+qWXyhZrv5cohxBB8xbDAXZBP_39JkNidM2?key=3DpL0HRbfmu1ErA_RaS8UYpCcS" class=3D=
+"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-widt=
+h:700px" height=3D"auto"><figcaption style=3D"font-size:0.8em">Source: <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.gsma.com=
+%2Fconnectivity-for-good%2Fspectrum%2Fwp-content%2Fuploads%2F2024%2F05%2FIn=
+dia-Market-Insight-6-GHz-Band.pdf/2/0100019370d90a7c-b974c2e9-ea15-4d0e-ab5=
+7-084eaea42b80-000000/6Rs64taFB09RaHIR1xl5uV2B_Gk=3D402">GSMA</a></figcapti=
+on></figure><!--kg-card-end: image--><p>So yeah, this whole back and forth =
+over costs and benefits is probably why the government hasn=E2=80=99t made =
+its final call yet. Last year, the Telecom Regulatory Authority of India (T=
+RAI) put out a white paper, suggesting three options =E2=80=95licensing, de=
+-licensing or a mix of both.<sup>1</sup></p><p>But whatever they decide, it=
+ must happen soon. If they keep dragging their feet, India could miss out w=
+hile other countries race ahead. Because, let=E2=80=99s be real, whether yo=
+u're streaming your favorite show, hopping on a video call or working on th=
+e next big thing, faster and more reliable internet is something we can all=
+ agree on, right?</p><p>Until next time...</p><p><em>Don=E2=80=99t forget t=
+o share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520=
+what%25206GHz%2520is%2520and%2520why%2520India's%2520facing%2520a%2520bit%2=
+520of%2520a%2520dilemma%2520over%2520it.%2520https%253A%252F%252Fditto.sh%2=
+52F10f78k/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/TW=
+DM611VDB49oUACsw__4Hby8LI=3D402" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2=
+FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F9u27sb/1/0100019=
+370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/HGZx6vKTA7f6CMCClt3OG=
+toY99g=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Fditto.sh%2Fdlc9qv%26via=3Dfinshots%26text=3DAn%2520explainer=
+%2520on%2520what%25206GHz%2520is%2520and%2520why%2520India's%2520facing%252=
+0a%2520bit%2520of%2520a%2520dilemma%2520over%2520it./1/0100019370d90a7c-b97=
+4c2e9-ea15-4d0e-ab57-084eaea42b80-000000/TWXpSRFvzVuFnPEXZ_oSpCDwkCs=3D402"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots has a new WhatsAp=
+p Channel!<br><br>If you want the sharpest analysis of all financial news w=
+ithout the jargon, Finshots is the place to be! <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%2F0029Vat1Bl=
+n7NoZwd12jJJ0p/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-0000=
+00/o2enhymzUPJW6mcwliAUyXFTBr8=3D402" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">Click here to join<=
+/a>.</p><p><em>Story Sources: TRAI [<a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.trai.gov.in%2Fsites%2Fdefault%2Ffiles%2FWhi=
+te_Paper_25092023.pdf/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b=
+80-000000/eNobuIgeUI_IoCQaQCxeACAMynw=3D402" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">1</a>], Econ=
+omic Times [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Feconomictimes.indiatimes.com%2Findustry%2Ftelecom%2Ftelecom-news%2Fchip=
+makers-telcos-clash-over-6ghz-band-for-wi-fi-7-rollout%2Farticleshow%2F1153=
+42399.cms%3Ffrom=3Dmdr/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42=
+b80-000000/RLPoXu5JKmKA4HfSzJkadamuA58=3D402" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">2</a>], The=
+ Fast Mode [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.thefastmode.com%2Ftechnology-solutions%2F38110-full-6-ghz-allocatio=
+n-to-wi-fi-could-unlock-4-trillion-for-india-s-economy/1/0100019370d90a7c-b=
+974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/Ux5Y9jA_bd0EmokYVvxiQ4SZ7s0=3D40=
+2" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">3</a>], GSMA [<a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.gsma.com%2Fconnectivity-for-good%2Fspectrum%=
+2Fwp-content%2Fuploads%2F2024%2F05%2FIndia-Market-Insight-6-GHz-Band.pdf/3/=
+0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/JAPJKUSx91FBJ9=
+9NyoI25peY9Eo=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">4</a>]</em></p><!--kg-card-begin: hr=
+--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; heig=
+ht:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"=
+1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"a-message-from-one-of-our=
+-customers" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"=
+>A message from one of our customers</h3><!--kg-card-begin: image--><figure=
+ class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/image=
+s/2024/10/WhatsApp-Image-2023-04-27-at-1.04.25-PM-1.jpeg" class=3D"kg-image=
+" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" =
+height=3D"auto"></figure><!--kg-card-end: image--><p>Nearly 83% of Indian m=
+illennials don=E2=80=99t have term life insurance!!!</p><p>The reason?</p><=
+p>Well, some think it=E2=80=99s too expensive. Others haven=E2=80=99t even =
+heard of it. And the rest fear spam calls and the misselling of insurance p=
+roducts.</p><p>But a term policy is crucial for nearly every Indian househo=
+ld. When you buy a term insurance product, you pay a small fee every year t=
+o protect your downside.</p><p>And in the event of your passing, the insura=
+nce company pays out a large sum of money to your family or your loved ones=
+. In fact, if you=E2=80=99re young, you can get a policy with 1 Cr+ cover a=
+t a nominal premium of just 10k a year.</p><p>But who can you trust with bu=
+ying a term plan?</p><p>Well, Shamsher - the gentleman who left the above r=
+eview - spoke to Ditto.</p><p>Ditto offered him:</p><ol><li style=3D"margin=
+-top:0">Spam-free advice</li><li>100% Free consultation</li><li>Direct What=
+sApp support for any urgent requirements</li></ol><p>You too can talk to Di=
+tto=E2=80=99s advisors now, by clicking the <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.in%2F%3Futm_source=3DFinshots=
+%26utm_medium=3DNewsletter%26utm_campaign=3D30-11-2022%26utm_term=3DCA_T%26=
+utm_content=3DInsights/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42=
+b80-000000/1myZzE1YbIJzuZZbSZiKW88k0Nk=3D402" rel=3D"noopener" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><em>link here</em></a><em>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019370d90a7c-b974c2e9-ea15-4d0e-ab=
+57-084eaea42b80-000000/QgWqsCxgb-Uvv--eKmSFbA-0gWU=3D402" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019370d90a7c-b974c2e9-ea15-4d0=
+e-ab57-084eaea42b80-000000/64MtDzUY8PYTWD9QfmMtk7bzZjg=3D402" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019370=
+d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/xNH5Vf4L5rsU7_3u8s7FRLXM=
+blw=3D402" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0f26dbaa-75f3-4ec8-a509-8d5fcbc3c52d%2F/1/010001=
+9370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/En3sPhwjuz2nDmFkJxlF=
+ot7jv-s=3D402" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9370d90a7c-b974c2e9-ea15-4d0e-ab57-084eaea42b80-000000/uaFQ_70qEe-91Dg1U67O=
+djBjQ2w=3D402" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0729233904699093242==--

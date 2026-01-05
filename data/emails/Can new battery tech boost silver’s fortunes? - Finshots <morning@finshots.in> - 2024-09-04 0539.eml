@@ -1,0 +1,650 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a30a:0:b0:374:b720:f0c6 with SMTP id c10csp40927wrb;
+        Tue, 3 Sep 2024 20:39:38 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFT3CkME+EtOBEJsR7YDNYThTr1bqRqGd5eLHOdDpwW+JNZsDRjFBTfWdzNg/IAt+Lah4SX
+X-Received: by 2002:a05:620a:458e:b0:79f:89c:6c8 with SMTP id af79cd13be357-7a902e873a3mr1401475685a.39.1725421177837;
+        Tue, 03 Sep 2024 20:39:37 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725421177; cv=none;
+        d=google.com; s=arc-20160816;
+        b=yvF6LKCrEXJEb21HZTxkHCS7m6n/ZmNeXPtF3GTBUwQ0XJLVsHOwXLmFp3clTyuW2Y
+         nC7ETBGNnOlP75lfkHCrm6w6TfPc9UiASlQLCRKf+kb4N157zSfW8qO1nAo3wCLggG3X
+         ChW+5I0EGOAJNNl238mGvyNaoAMpOt30WGRt9v9JbOmlVZjIzynNwB/62S13rsZ9JI9W
+         vRoenAwj69EiWVjL2JGHCFa6dT6khuTxN/GzDQz9TlBho6aylxm5jKkXhYYuDmStOcFs
+         dE4a6p29drpEqSJ8cGpc6LOVenBX+E01iICLHPadXstWRlepJ8ah30edikSKr7rS3s17
+         36AQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=X5pLuK4UrFYjwu/L2YAmZ9/Kx9fncpRYqtOj3MoucRE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=NGMXAAepkKdGNQN0km4Rc8wcssemGMAHWzIMFp1ePC6+F5bjPDPFqmiK6h8EblYDzj
+         y0YK6lGOMi7TcuR0wpw6bJJQe9Zs+ol00J33JAHyNnXdqfz592H8WTti24qY/NPsExvL
+         usm4c8SACXd4pTZq8ItedBuFBnpIEY+MB0vKtLRzweq6Vh54suugdp+b6o3+q8beHUik
+         BRSnEkesUth53hTV/TxLRw8ts8xcBpY/EO1kcPFxG6MOvsN1aMztOTzCl1tiu6dZQrIV
+         MfcH3uUc0Qb8JKAGlPFk6x8rRNFQQajXub42jc0e2ceYE0fNsAmtmGArE6io7wpIcvww
+         E+Bw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SBOfoubk;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=g6Ruhv11;
+       spf=pass (google.com: domain of 01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@mailer.finshots.in
+Return-Path: <01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7a806c167d2si1405223485a.51.2024.09.03.20.39.37
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 03 Sep 2024 20:39:37 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SBOfoubk;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=g6Ruhv11;
+       spf=pass (google.com: domain of 01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725421177;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=l2+PzvY8OLnl0ugzLtFB8kyV6FJnjPcqS896hUeJLT4=;
+	b=SBOfoubkjiIzRZiwGka+tnInzcApdrHcIU+GW7gMqXMLq4wSLjSzDiZjRiCWYsnf
+	Ztti1Hl4CVkhhjpdAhHvzsWIUeBWSnb0LJ5wTzKb5+Lac1VzVWgRY1dIlURiRoS6lDc
+	WO0Q4qaS9bz+x0mVfclVGQQ6rWt4lnVOMHggMSu4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725421177;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=l2+PzvY8OLnl0ugzLtFB8kyV6FJnjPcqS896hUeJLT4=;
+	b=g6Ruhv11MzhLmIztHNUvz7szcGHRl9DI5nfU/Y1ANQ0Gh45r2VzdpAC25sgGMyUs
+	vROM4d3cYe5dFulBNWXbLCTLTiB8ZOlgsVG93fAIQTvFV4IIZihEXM4Xo6OOqCpO7VN
+	FOMqr5LPivsoWijRyCIAWtgNA18p51NgxfizSgps=
+Content-Type: multipart/alternative;
+ boundary="===============5379879617754344472=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Can_new_battery_tech_boost_silver=E2=80=99s_fortunes=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 4 Sep 2024 03:39:37 +0000
+Message-ID: <01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.04-23.251.230.211
+
+--===============5379879617754344472==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into how a cutting-edge EV battery could ramp up
+demand for silver, and what that might mean for its future.
+
+But here’s a quick sidenote before we begin. We’re on the lookout for
+enthusiastic Insurance Advisors to join our team at Ditto Insurance! No finance
+or insurance background? No worries. We’ll train you from the ground up. Click 
+here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+to apply.
+
+With that out of the way, let’s get on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The race to dominate the electric vehicle (EV) market has been nothing short of
+thrilling. Just a few years ago, charging an EV meant twiddling your thumbs at a
+station for what felt like forever. But today, you can top up your battery in
+about 30 minutes and hit the road again.
+
+But what if that time could be slashed to just 9 minutes?
+
+Well, we didn’t pull that number out of a magic hat. It’s what Samsung’s latest
+battery
+[https://timesofindia.indiatimes.com/auto/cars/up-to-965-km-range-in-just-nine-minutes-samsungs-solid-state-ev-battery-explained-details/articleshow/112513573.cms] 
+promises. And that might seem like a big win for anyone tired of range anxiety
+and long charging times.
+
+But here’s the twist. One of the key ingredients in this tech drop is silver!
+Yup, the same shiny metal we’ve all seen in jewellery. And investors holding
+silver are already buzzing with excitement.
+
+That made us wonder ― Will this EV battery adoption send silver prices soaring?
+
+Let’s take it from the top.
+
+You see, silver isn’t just shiny and valuable like gold, it’s a true tech
+superstar. Not only does it boast the best electrical and thermal conductivity
+of any metal, but it’s also incredibly durable. This makes it perfect for
+everything from your phone and laptop to medical devices and solar panels. It’s
+a real multitasking marvel!
+
+And now, silver is about to shine in the world of 9-minute battery tech! These
+new “solid-state” batteries ditch the liquid or gel electrolytes found in
+today’s lithium-ion batteries for a solid material. This makes them safer, more
+efficient and packs more energy.
+
+Here’s the logic behind it. Inside a battery the anode acts as an energy
+reservoir. During charging, it stores energy, which then powers your car when
+you’re on the move. In traditional batteries, a gel helps transfer this energy.
+However, solid-state batteries use a solid material instead of the usual gel,
+making them both safer and more efficient.
+
+And Samsung has taken things up a notch by adding a silver-carbon (Ag-C)
+composite to the anode. That’s because it’s a great conductor of electricity and
+super stable. Besides, having silver in the mix means that the battery is not
+only more efficient but also more durable. This clever combo is what powers the
+9-minute charge and a 20-year lifespan, marking a major leap from today’s
+batteries!
+
+But here’s where things get interesting. If suddenly, everyone needed a lot more
+silver — like, say, for millions of new EV batteries. The demand for silver
+could shoot up and prices might rise, right?
+
+Now, Samsung hasn’t spilled the beans on the exact amount of silver in their
+solid-state EV batteries just yet. But we could dive into some numbers that
+analysts have crunched
+[https://www.marketwatch.com/story/new-samsung-ev-battery-technology-has-captivated-silver-bulls-heres-the-argument-a7db1a66?mod=mw_rss_topstories] 
+to get a sense of what’s coming.
+
+Look, there are 80 million electric cars produced each year. And if just 20% of
+those cars start using the new solid-state batteries, that’s around 16 million
+cars.
+
+Estimates suggest these batteries could require as much as 5 grams of silver per
+cell in Samsung’s solid-state batteries. And a typical EV battery pack that has
+around 200 cells for a 100 kWh capacity will require about 1 kg of silver per
+vehicle.
+
+If you do the math (16 million cars x 1 kg of silver per car), that comes to 16
+million kg or 16,000 metric tonnes of silver just for these cars.
+
+To put that in perspective, the entire world currently produces about 25,000
+metric tonnes of silver a year. So, these new batteries could end up using
+around 60% of all the silver that’s mined annually.
+
+That’s massive! Silver’s already in high demand for solar panels, electronics
+and jewellery. And with limited mining supply, we’re not exactly swimming in
+extra silver. So when analysts say that these batteries will change the game for
+silver, they really mean it.
+
+But hold on. These numbers are just estimates. So things might not turn out
+exactly as predicted. But hey, even if just 10% of EVs used these new batteries
+instead of 20%, it could still mean around 8,000 metric tonnes of silver or a
+third of the world’s annual production, which is still a big deal.
+
+So, where does all of this leave us, you ask?
+
+Well, we’ve seen silver’s starring role in big stories before. Remember the
+early 2000s when solar panels started taking off
+[https://www.forbes.com/sites/greatspeculations/2014/10/21/trends-in-silver-demand-by-the-solar-photovoltaic-industry/]
+? Silver was a key player in solar photovoltaic (PV) panels, helping convert
+sunlight into electricity. As demand for solar energy grew, silver usage soared,
+pushing prices from around $5 an ounce (1 ounce = about 28 grams) in 2001 to
+nearly $50 by 2011. That’s a massive leap!
+
+But here’s the thing. Despite today’s strong demand for silver in solar panels,
+prices are hovering around $28 per ounce — just $10 higher than a decade ago.
+So, why didn’t prices skyrocket?
+
+Actually, they did. When silver started being used in solar panels, prices
+surged. Research shows
+[https://www.kent.ac.uk/news/society/22011/solar-panel-demand-causing-spike-in-worldwide-silver-prices] 
+that silver prices climbed alongside the demand for solar panels, especially
+after the 2008 global recession. And in 2011, when oil prices spiked, the shift
+to renewable energy pushed silver prices even higher.
+
+But as the solar industry evolved, it got smarter about using silver more
+efficiently and even began exploring alternatives. This cooled the rally and
+prices eventually levelled out.
+
+Also, you have to understand that silver prices are driven by a whole mix of
+factors like monetary policies, inflation, industrial demand, mining costs and
+more. Take the silver boom
+[https://www.silverinstitute.org/wp-content/uploads/2011/07/futuresilverindustrialdemand.pdf] 
+of 2010, for instance. Industrial demand skyrocketed, and silver prices shot up
+from $20 to $50 per ounce in less than a year. Clearly, the supply-demand
+relationship isn’t always as simple as it seems.
+
+Fast forward to today, and analysts warn that the solar industry could put a
+serious strain on global silver supplies. In fact, the solar PV sector could
+deplete over 85%
+[https://www.mining.com/web/the-worlds-appetite-for-solar-panels-is-squeezing-silver-supply/] 
+of the world’s silver reserves by 2050. Even India, the largest consumer of
+silver, is making record purchases
+[https://www.business-standard.com/markets/commodities/silver-imports-in-4-months-surpass-all-of-2023-due-to-solar-panel-demand-124052901384_1.html] 
+for solar panels, keeping prices near their highest level in over a decade.
+
+So yeah, it’s crucial to watch how silver reacts when demand surges, along with
+everything else influencing the market.
+
+That said, solid-state EV battery tech could be a real game-changer in the long
+run and might even spark a new wave of demand and send silver prices soaring.
+
+But here’s what all this tells us. Silver has a knack for making big moves when
+it’s part of a hot story. And with primary silver mines only producing less
+than
+a third
+[https://payneinstitute.mines.edu/solar-surge-puts-pressure-on-silver-supply/] 
+of the metal (the rest comes from mining lead, zinc, copper and gold), and no
+major new mines on the horizon, the excitement is real.
+
+This could undoubtedly be the next chapter in silver’s journey. But let’s not
+forget that Samsung plans to mass-produce these batteries by 2027
+[https://evtechinsider.com/samsung-sdi-to-start-mass-producing-solid-state-batteries-in-2027/]
+. By then, we’ll have to see if the demand for solid-state batteries truly takes
+off. Also, there’s always a chance that newer, better technologies could pop up
+and reduce the demand for silver.
+
+So, if you’ve got your money invested in silver, it’s worth keeping an eye on
+these exciting developments.
+
+The only thing we don’t have answers to is, how long will it take for
+solid-state battery tech to really catch on? Could it be 10 years? 20 years? And
+more importantly, will silver still be a star player by then, or will something
+new steal the spotlight?
+
+Only time will tell and we’ll just have to wait and see. Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20a%20new%20EV%20battery%20could%20ramp%20up%20silver%20demand%2C%20and%20what%20that%20might%20mean%20for%20its%20future.%20https%3A%2F%2Fditto.sh%2Fbsn3fi]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/lwo5oe] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/7jz474&via=finshots&text=An%20explainer%20on%20how%20a%20new%20EV%20battery%20could%20ramp%20up%20silver%20demand%2C%20and%20what%20that%20might%20mean%20for%20its%20future.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they’re
+not affected by any future rate hikes.
+
+If you’ve been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============5379879617754344472==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/TT_qOjNAbf6klfhTm7w42=
+NAhXhE=3D390"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can new battery tech boost silver=E2=80=99s fortunes?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/SilveerDema=
+nd.jpg" alt=3D"Can new battery tech boost silver=E2=80=99s fortunes? | Fins=
+hots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into how a cutting-edg=
+e EV battery could ramp up demand for silver, and what that might mean for =
+its future.</em></p><p><em>But here=E2=80=99s a quick sidenote before we be=
+gin. We=E2=80=99re on the lookout for enthusiastic Insurance Advisors to jo=
+in our team at Ditto Insurance! No finance or insurance background? No worr=
+ies. We=E2=80=99ll train you from the ground up. Click <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjo=
+bs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft_source=3DFinshots%2520Ne=
+wsletter_5000790830%26ft_medium=3DFinshots%2520Newsletter_5000706447/1/0100=
+0191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/dYWm__ZEqd6c8wFx9U=
+IG7Uf805I=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">here</a> to apply.</em></p><p><em>With t=
+hat out of the way, let=E2=80=99s get on to today=E2=80=99s story.</em></p>=
+<!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed=
+; display:block; height:1px; padding:0; position:relative; width:100%; marg=
+in:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-=
+story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The =
+Story</h3><p>The race to dominate the electric vehicle (EV) market has been=
+ nothing short of thrilling. Just a few years ago, charging an EV meant twi=
+ddling your thumbs at a station for what felt like forever. But today, you =
+can top up your battery in about 30 minutes and hit the road again.</p><p>B=
+ut what if that time could be slashed to just 9 minutes?</p><p>Well, we did=
+n=E2=80=99t pull that number out of a magic hat. It=E2=80=99s what <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.in=
+diatimes.com%2Fauto%2Fcars%2Fup-to-965-km-range-in-just-nine-minutes-samsun=
+gs-solid-state-ev-battery-explained-details%2Farticleshow%2F112513573.cms/1=
+/01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/yaoOd64k15SfX=
+DR1Vgfi-0rCpXg=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">Samsung=E2=80=99s latest battery</a=
+> promises. And that might seem like a big win for anyone tired of range an=
+xiety and long charging times.</p><p>But here=E2=80=99s the twist. One of t=
+he key ingredients in this tech drop is silver! Yup, the same shiny metal w=
+e=E2=80=99ve all seen in jewellery. And investors holding silver are alread=
+y buzzing with excitement.</p><p>That made us wonder =E2=80=95 Will this EV=
+ battery adoption send silver prices soaring?</p><p>Let=E2=80=99s take it f=
+rom the top.</p><p>You see, silver isn=E2=80=99t just shiny and valuable li=
+ke gold, it=E2=80=99s a true tech superstar. Not only does it boast the bes=
+t electrical and thermal conductivity of any metal, but it=E2=80=99s also i=
+ncredibly durable. This makes it perfect for everything from your phone and=
+ laptop to medical devices and solar panels. It=E2=80=99s a real multitaski=
+ng marvel!</p><p>And now, silver is about to shine in the world of 9-minute=
+ battery tech! These new =E2=80=9Csolid-state=E2=80=9D batteries ditch the =
+liquid or gel electrolytes found in today=E2=80=99s lithium-ion batteries f=
+or a solid material. This makes them safer, more efficient and packs more e=
+nergy.</p><p>Here=E2=80=99s the logic behind it. Inside a battery the anode=
+ acts as an energy reservoir. During charging, it stores energy, which then=
+ powers your car when you=E2=80=99re on the move. In traditional batteries,=
+ a gel helps transfer this energy. However, solid-state batteries use a sol=
+id material instead of the usual gel, making them both safer and more effic=
+ient.</p><p>And Samsung has taken things up a notch by adding a silver-carb=
+on (Ag-C) composite to the anode. That=E2=80=99s because it=E2=80=99s a gre=
+at conductor of electricity and super stable. Besides, having silver in the=
+ mix means that the battery is not only more efficient but also more durabl=
+e. This clever combo is what powers the 9-minute charge and a 20-year lifes=
+pan, marking a major leap from today=E2=80=99s batteries!</p><p>But here=E2=
+=80=99s where things get interesting. If suddenly, everyone needed a lot mo=
+re silver =E2=80=94 like, say, for millions of new EV batteries. The demand=
+ for silver could shoot up and prices might rise, right?</p><p>Now, Samsung=
+ hasn=E2=80=99t spilled the beans on the exact amount of silver in their so=
+lid-state EV batteries just yet. But we could dive into <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.marketwatch.com%2Fstory=
+%2Fnew-samsung-ev-battery-technology-has-captivated-silver-bulls-heres-the-=
+argument-a7db1a66%3Fmod=3Dmw_rss_topstories/1/01000191bb1dc983-74319476-084=
+0-48b7-ae2f-5bc7cfc1af84-000000/wVbMEehNAIi6nsdXmKojezHKf2M=3D390" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">some numbers that analysts have crunched</a> to get a sense of wh=
+at=E2=80=99s coming.</p><p>Look, there are 80 million electric cars produce=
+d each year. And if just 20% of those cars start using the new solid-state =
+batteries, that=E2=80=99s around 16 million cars.</p><p>Estimates suggest t=
+hese batteries could require as much as 5 grams of silver per cell in Samsu=
+ng=E2=80=99s solid-state batteries. And a typical EV battery pack that has =
+around 200 cells for a 100 kWh capacity will require about 1 kg of silver p=
+er vehicle.</p><p>If you do the math (16 million cars x 1 kg of silver per =
+car), that comes to 16 million kg or 16,000 metric tonnes of silver just fo=
+r these cars.</p><p>To put that in perspective, the entire world currently =
+produces about 25,000 metric tonnes of silver a year. So, these new batteri=
+es could end up using around 60% of all the silver that=E2=80=99s mined ann=
+ually.</p><p>That=E2=80=99s massive! Silver=E2=80=99s already in high deman=
+d for solar panels, electronics and jewellery. And with limited mining supp=
+ly, we=E2=80=99re not exactly swimming in extra silver. So when analysts sa=
+y that these batteries will change the game for silver, they really mean it=
+.</p><p>But hold on. These numbers are just estimates. So things might not =
+turn out exactly as predicted. But hey, even if just 10% of EVs used these =
+new batteries instead of 20%, it could still mean around 8,000 metric tonne=
+s of silver or a third of the world=E2=80=99s annual production, which is s=
+till a big deal.</p><p>So, where does all of this leave us, you ask?</p><p>=
+Well, we=E2=80=99ve seen silver=E2=80=99s starring role in big stories befo=
+re. Remember the early 2000s when <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.forbes.com%2Fsites%2Fgreatspeculations%2F2014=
+%2F10%2F21%2Ftrends-in-silver-demand-by-the-solar-photovoltaic-industry%2F/=
+1/01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/M1wCeN3cE8S8=
+xqsBIXFAbFM4amw=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">solar panels started taking off</a=
+>? Silver was a key player in solar photovoltaic (PV) panels, helping conve=
+rt sunlight into electricity. As demand for solar energy grew, silver usage=
+ soared, pushing prices from around $5 an ounce (1 ounce =3D about 28 grams=
+) in 2001 to nearly $50 by 2011. That=E2=80=99s a massive leap!</p><p>But h=
+ere=E2=80=99s the thing. Despite today=E2=80=99s strong demand for silver i=
+n solar panels, prices are hovering around $28 per ounce =E2=80=94 just $10=
+ higher than a decade ago. So, why didn=E2=80=99t prices skyrocket?</p><p>A=
+ctually, they did. When silver started being used in solar panels, prices s=
+urged. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.kent.ac.uk%2Fnews%2Fsociety%2F22011%2Fsolar-panel-demand-causing-spike-i=
+n-worldwide-silver-prices/1/01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cf=
+c1af84-000000/FHzrPqNgX0LSV4vzQqJ-E5B3BYA=3D390" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">Research=
+ shows</a> that silver prices climbed alongside the demand for solar panels=
+, especially after the 2008 global recession. And in 2011, when oil prices =
+spiked, the shift to renewable energy pushed silver prices even higher.</p>=
+<p>But as the solar industry evolved, it got smarter about using silver mor=
+e efficiently and even began exploring alternatives. This cooled the rally =
+and prices eventually levelled out.</p><p>Also, you have to understand that=
+ silver prices are driven by a whole mix of factors like monetary policies,=
+ inflation, industrial demand, mining costs and more. Take <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.silverinstitute.org%=
+2Fwp-content%2Fuploads%2F2011%2F07%2Ffuturesilverindustrialdemand.pdf/1/010=
+00191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/ZAgUgN4DCpgEvUB-O=
+NbjcThhdO8=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">the silver boom</a> of 2010, for instan=
+ce. Industrial demand skyrocketed, and silver prices shot up from $20 to $5=
+0 per ounce in less than a year. Clearly, the supply-demand relationship is=
+n=E2=80=99t always as simple as it seems.</p><p>Fast forward to today, and =
+analysts warn that the solar industry could put a serious strain on global =
+silver supplies. In fact, the solar PV sector could deplete <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mining.com%2Fweb%2F=
+the-worlds-appetite-for-solar-panels-is-squeezing-silver-supply%2F/1/010001=
+91bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/_s1iDEouZSw1nrprQOU-=
+GjtU1cc=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">over 85%</a> of the world=E2=80=99s silver=
+ reserves by 2050. Even India, the largest consumer of silver, is <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Fmarkets%2Fcommodities%2Fsilver-imports-in-4-months-surpass-all=
+-of-2023-due-to-solar-panel-demand-124052901384_1.html/1/01000191bb1dc983-7=
+4319476-0840-48b7-ae2f-5bc7cfc1af84-000000/oq3Jt5O_hmT5x-CGsGZxoycmeeA=3D39=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">making record purchases</a> for solar panels, keeping =
+prices near their highest level in over a decade.</p><p>So yeah, it=E2=80=
+=99s crucial to watch how silver reacts when demand surges, along with ever=
+ything else influencing the market.</p><p>That said, solid-state EV battery=
+ tech could be a real game-changer in the long run and might even spark a n=
+ew wave of demand and send silver prices soaring.</p><p>But here=E2=80=99s =
+what all this tells us. Silver has a knack for making big moves when it=E2=
+=80=99s part of a hot story. And with primary silver mines only <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fpayneinstitute.mine=
+s.edu%2Fsolar-surge-puts-pressure-on-silver-supply%2F/1/01000191bb1dc983-74=
+319476-0840-48b7-ae2f-5bc7cfc1af84-000000/Aij2rtSyxvVIo_2-D3jTgMyWfdM=3D390=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">producing less than a third</a> of the metal (the rest =
+comes from mining lead, zinc, copper and gold), and no major new mines on t=
+he horizon, the excitement is real.</p><p>This could undoubtedly be the nex=
+t chapter in silver=E2=80=99s journey. But let=E2=80=99s not forget that Sa=
+msung plans to mass-produce these batteries <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fevtechinsider.com%2Fsamsung-sdi-to-star=
+t-mass-producing-solid-state-batteries-in-2027%2F/1/01000191bb1dc983-743194=
+76-0840-48b7-ae2f-5bc7cfc1af84-000000/Hj_IE3tzVnKzRmEDscl86oFJVhA=3D390" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">by 2027</a>. By then, we=E2=80=99ll have to see if the dema=
+nd for solid-state batteries truly takes off. Also, there=E2=80=99s always =
+a chance that newer, better technologies could pop up and reduce the demand=
+ for silver.</p><p>So, if you=E2=80=99ve got your money invested in silver,=
+ it=E2=80=99s worth keeping an eye on these exciting developments.</p><p>Th=
+e only thing we don=E2=80=99t have answers to is, how long will it take for=
+ solid-state battery tech to really catch on? Could it be 10 years? 20 year=
+s? And more importantly, will silver still be a star player by then, or wil=
+l something new steal the spotlight?</p><p>Only time will tell and we=E2=80=
+=99ll just have to wait and see. Until then=E2=80=A6</p><p><em>Don't forget=
+ to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%25=
+20how%2520a%2520new%2520EV%2520battery%2520could%2520ramp%2520up%2520silver=
+%2520demand%252C%2520and%2520what%2520that%2520might%2520mean%2520for%2520i=
+ts%2520future.%2520https%253A%252F%252Fditto.sh%252Fbsn3fi/1/01000191bb1dc9=
+83-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/U35Q0rbl23IB0DVfwUHqRw0EO28=
+=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtr=
+ue%26url=3Dhttps:%2F%2Fditto.sh%2Flwo5oe/1/01000191bb1dc983-74319476-0840-4=
+8b7-ae2f-5bc7cfc1af84-000000/DbZfVyjwZpxF-kMB9ccG1L4PumQ=3D390" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2=
+F7jz474%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520how%2520a%252=
+0new%2520EV%2520battery%2520could%2520ramp%2520up%2520silver%2520demand%252=
+C%2520and%2520what%2520that%2520might%2520mean%2520for%2520its%2520future./=
+1/01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/YSKhQxFj8myb=
+HNh4Xp20rCfxtHU=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Rea=
+dy for even more simplified updates? Dive into Finshots TV, our YouTube cha=
+nnel, where we break down the latest in business and finance into easy-to-u=
+nderstand videos =E2=80=94 just like our newsletter, but with visuals!</p><=
+p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191bb1dc983-74=
+319476-0840-48b7-ae2f-5bc7cfc1af84-000000/nW9uNcX4CoNpvQM9Bfp3nBTFITk=3D390=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">here</a> to hit that subscribe button and join the Fins=
+hots community today!</p><!--kg-card-begin: hr--><hr style=3D"border:0; bor=
+der-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:r=
+elative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card=
+-end: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to-increase-" st=
+yle=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8T=
+erm Life Insurance Prices are About to INCREASE!</h3><!--kg-card-begin: ima=
+ge--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finsho=
+ts.app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=
+=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-w=
+idth:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>A prominen=
+t insurer is set to raise their term insurance rates in the next few weeks.=
+ This means if you don=E2=80=99t secure a term plan now, your premiums coul=
+d significantly go up!</p><p>Here=E2=80=99s why this matters: When you purc=
+hase a term life insurance policy, you pay a premium or a small fee each ye=
+ar to protect against financial risks. In the unfortunate event of your pas=
+sing, the insurance company pays out a substantial sum to your family or lo=
+ved ones.</p><p>The best part? By buying early, you can lock in your premiu=
+ms, ensuring they=E2=80=99re not affected by any future rate hikes.</p><p>I=
+f you=E2=80=99ve been considering a term plan, now is the perfect time to a=
+ct. To assist you in the process, our advisory team at Ditto is here to hel=
+p. Click on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fditto.sh%2F6zcpdu/1/01000191bb1dc983-74319476-0840-48b7-ae2f-5bc7cf=
+c1af84-000000/AiRDDZm7q0xVGwaUZX7oanLEwEE=3D390" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">link her=
+e</a> to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191bb1dc983-74319476-0840-48b7-ae=
+2f-5bc7cfc1af84-000000/aU0IfQSTNl1kmxkCNf2aSLxHJz8=3D390" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191bb1dc983-74319476-0840-48b=
+7-ae2f-5bc7cfc1af84-000000/AE5RHLq8xU1SyOb-BYP5FRZs1NY=3D390" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191bb=
+1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/P1O9enpcigF7XIRbrS4kypQ9=
+OWw=3D390" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ff9a48233-7cd1-43b8-a890-3d4532f44494%2F/1/010001=
+91bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/jRuUt1T63-YSRyIUhO81=
+j4Bk4PA=3D390" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91bb1dc983-74319476-0840-48b7-ae2f-5bc7cfc1af84-000000/-zM9RGQuaJET2VG6MZmJ=
+I9hMxto=3D390" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5379879617754344472==--

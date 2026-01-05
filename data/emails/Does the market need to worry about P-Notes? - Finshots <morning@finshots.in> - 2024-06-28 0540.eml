@@ -1,0 +1,621 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:5601:0:b0:35f:cf9:1617 with SMTP id l1csp565864wrv;
+        Thu, 27 Jun 2024 20:40:22 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHSsDM8XLVL6uZtiWUINfiiGUVzWCDqFARLlRINaWbrd+QdS2OAETv6jSaw/oSWcZqLC+OD
+X-Received: by 2002:a05:620a:46a6:b0:79d:6905:5abc with SMTP id af79cd13be357-79d69056cfdmr136194185a.27.1719546022552;
+        Thu, 27 Jun 2024 20:40:22 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1719546022; cv=none;
+        d=google.com; s=arc-20160816;
+        b=i3lI/DRz0Vkk9BciIWkjGRNUpfLoG6bF8Lp5vBWpS5+s39tsqv8a9LVl0Pbc8gdWZX
+         TZx7oyCsJNTMASa4c2ulorLKra+T+6S5vzZmy79salX73QNUKxqh5kbxG5UuM9SoqkT8
+         55TUQPxjLS3BUYsEUW0P7Ac9V3RJ58oFBpYVhAcAgovS+pR86rvT/SsX/AcLNuwd1UEa
+         kezY2QQZfSJ6bZhKURAMGdkB826x5IUHIPG1xiKbco7GoGlzH/HHDZFXzmkSluJmlO1J
+         KwZJYzB/QKw0XhLs9L0HEQb7gNXE0mEyv52NkiLh6gBr5OCi8HPPydraT/3bd8U7Jy40
+         FkHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=QYVflM+DNpRPJxsreYhRUnvJiLK3wt7gbiSgwPGZVZI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=NVVSAfRVExUqfwL0HRPuc32N91tdp2lT/nEho5THLwpYczwbUEv5pmYYFF/EbzOznw
+         6DZ7lFDOp3S8U5nOCNUwf6dvRnuJN8tcSQdUEvJ+x/X8YgVHFt8woRdQxGag/pgPgCjm
+         aGnaX6amR6jVjAt0TPd6YH/zmJZ4UMBySma6NduMO5l1vSCbphprIzPxIiKZiKY4GdWM
+         mZoE8pIf7Apde4GA3qngoOvpHCUzifNltrIxLj+SwcjcfDKKNKGcuqQrsbyCM/1fojHb
+         ULTPZBMLiWjaiPB5hF3A1xGAFizGkuyQ7DxBd+BeRntgOFkdHpI9FQI72nQGYRv68Ttd
+         XQQA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=B9mqteA0;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=MoSQ5k6A;
+       spf=pass (google.com: domain of 010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@mailer.finshots.in
+Return-Path: <010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-79d693091b3si93271385a.470.2024.06.27.20.40.22
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 27 Jun 2024 20:40:22 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=B9mqteA0;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=MoSQ5k6A;
+       spf=pass (google.com: domain of 010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1719546022;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=FivB/Eu4kq3ClAGdOArvKesYjjOOtdfeYcNWJe45Agk=;
+	b=B9mqteA0q95qw6zFuED9yzuQepvTmjMY8coIFOZDo/DqyjaGfCdDmyi3mBkqcEsP
+	kgOsPrGlrryDItxKyQ46RFmLko5TOcOAxf/dSY6zqB6xHLNkHkqjSmCMHfGMyyPjFrA
+	cO8wr9s14mpc4HXX/OkOyBc4l4w8tA/x9ZJzcKME=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1719546022;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=FivB/Eu4kq3ClAGdOArvKesYjjOOtdfeYcNWJe45Agk=;
+	b=MoSQ5k6ALLrsH6XXBrTvl9TYWBMe09nn/gTqdkZo003RUmDpTycQA8GCZ4CENTcp
+	d3+C0wp/NQIVl9hQ4vG3r39MYD77t0JRK+Dx4jEss9RAbrVH19/GIGk80340wqLKRxJ
+	SMlCrCNTOB1O1tP3z8EpyMhqk8uO0pg30j4pQwjM=
+Content-Type: multipart/alternative;
+ boundary="===============4606191495933747119=="
+MIME-Version: 1.0
+Subject: Does the market need to worry about P-Notes?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 28 Jun 2024 03:40:21 +0000
+Message-ID: <010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.06.28-23.251.230.211
+
+--===============4606191495933747119==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about the rising value of participatory notes and
+if these financial instruments should be a cause of worry for Indian markets.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+In 2001, a massive financial scam rocked the Indian stock market. Ketan Parekh,
+a smart Chartered Accountant, swindled a whopping ₹40,000 crores
+[https://www.hindustantimes.com/india/ketan-parekh-scam-may-touch-rs-40-000-cr/story-oJmJMXEV7993vsVEBiUEXP.html] 
+by artificially inflating stock prices and then selling them at their peak.
+
+One of his tricks was using Participatory Notes or P-Notes. Think of P-Notes as
+a way for foreign investors to anonymously invest in the Indian stock market.
+
+Here's the deal. If you want to invest in stocks, you just sign up with a
+broker, set up a demat account to hold your investments, and start trading.
+Easy, no?
+
+But for foreign investors, it’s a hassle. They need to register with SEBI
+(Securities and Exchange Board of India), which can be a complicated process.
+
+P-Notes on the other hand make it simple. Foreign investors can go to a
+registered entity or bank and say, “Hey, invest in some Indian stocks for me.
+Here’s the money.” The entity issues them a P-Note (as proof of their
+participation) and invests in the Indian market on their behalf. The investment
+is under the entity’s name, keeping the real investor anonymous.
+
+This anonymity worked perfectly for Parekh. He set up accounts with registered
+foreign investors and funneled money into select stocks via P-Notes. This drove
+up stock prices, attracting more Indian investors.
+
+Since P-Notes are tied to these stocks, Parekh could use his highly valued
+P-Notes as collateral to borrow money from foreign banks. He’d then secretly
+reinvest this borrowed money into the market, driving prices even higher and
+sparking off a vicious stock market rally.
+
+But this rally came to a screeching halt when the US dot com bubble burst. Stock
+prices of massively overvalued technology companies nosedived when they failed
+to deliver profits. When this resulted in a domino effect on global markets,
+India was no exception. Parekh’s investments began to plummet too, translating
+into massive debt defaults.
+
+Now you’re probably wondering “Why is Finshots talking about a scam that
+happened over two decades ago?”
+
+Well, the reason is simple. The value of P-Notes or the nefarious instruments
+behind the Ketan Parekh scam, have been rising of late
+[https://economictimes.indiatimes.com/markets/bonds/participatory-note-investment-surges-to-rs-1-49-lakh-cr-in-mar-on-strong-macroeconomic-outlook/articleshow/111292623.cms?from=mdr]
+. In fact, these investments have now reached a staggering ₹1.49 lakh crores
+[https://www.sebi.gov.in/statistics/fpi-investment/odis-&-pns/odis-&-pns.html]!
+And the last time Indian markets saw P-Note investments like that, was way back
+in 2017.
+
+Yeah, that may sound a bit worrisome. But here’s the thing.
+
+P-Notes aren’t pure villains. They were actually devised as a tool to encourage
+foreign investments way back in FY92
+[https://www.deccanherald.com/business/the-rise-fall-of-participatory-notes-860360.html]
+. At the time, India was low on foreign exchange reserves
+[https://www.cnbctv18.com/economy/backstory-the-forex-crisis-of-1991-and-the-pledging-of-indian-gold-12574152.htm] 
+barely sufficient to meet 3 weeks worth of imports. Thanks to excessive
+agricultural subsidies and the global oil crisis. And ever since, P-Notes have
+made India an attractive destination for foreign capital.
+
+But over the years, these instruments also gave foreign as well as Indian
+investors a back door entry
+[https://indianexpress.com/article/explained/the-problem-with-p-notes-why-tackling-them-has-proved-tricky/] 
+into the Indian markets. Investors enjoyed the anonymity and ease with which
+P-Notes could be transferred. And this translated into illegal practices.
+
+For instance, wealthy Indians with a lot of unaccounted income found clever ways
+to send their money to tax havens like Cayman Islands and Mauritius. They’d then
+round trip that money into the Indian markets via P-Notes, and make more money
+off of it. That wouldn’t attract any tax either, simply because these profits
+would be taxed in a foreign jurisdiction. And if that country had a zero tax
+policy for profits on investments like these, these disguised Indians investors
+would get away without paying taxes too.
+
+Not just that, P-Notes easily became a way for terrorists and money launderers
+to park their money in India. And that’s exactly what gave P-Notes their bad
+reputation.
+
+The problem worsened in 2007, when P-Notes made up for over half of the total
+foreign investments
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:8fd5064d-4285-4d01-92bb-133799ea145d] 
+India received. And this miffed regulators like the SEBI and RBI (Reserve Bank
+of India) who advocated banning P-Notes altogether.
+
+These attempts only backfired as stock markets crashed whenever new rules to
+tame P-Notes came about. On the 17th of October, 2007
+[https://www.rediff.com/money/2007/oct/17mkt2.htm], for instance, the
+government’s intention to ban P-Notes dragged down Indian markets by close to
+10%, even prompting stock exchanges to suspend trading for a while.
+
+That’s when regulators realised that P-Notes were not just a sensitive
+investment but a conundrum for them too. Nevertheless, they took up the
+challenge and began tweaking the rules
+[https://www.deccanherald.com/business/the-rise-fall-of-participatory-notes-860360.html]
+. Slowly but steadily, they tightened KYC
+[https://economictimes.indiatimes.com/markets/stocks/news/fpis-breaching-exposure-levels-to-reveal-odi-holder-details/articleshow/106970573.cms?from=mdr] 
+(Know Your Customer) norms, stopped P-Note issuances to investors in countries
+not compliant with Anti Money Laundering regulations and even got P-Note issuing
+entities to frequently disclose any unusually high investments that came in.
+
+And you could say that this worked. For context, the share of P-Notes in India’s
+foreign investments has drastically dropped
+[https://docs.google.com/spreadsheets/d/1bFR5yQL0dAS-FX3Z33zUIinkMn5jxm_B/edit?usp=sharing&ouid=103371583681651760465&rtpof=true&sd=true] 
+from over 50% in 2007, to about 10% in 2015 and just about 2% now.
+
+And the rise that P-Notes investments are witnessing at the moment is well
+within that 2% threshold. If you try to reason it out, they could be largely
+driven by weaker global markets and western investors who are looking to reduce
+their exposure to China's industrial stocks. India’s economic growth and booming
+stock markets are probably their best bet right now.
+
+So yeah, rising P-Note investments shouldn’t be too much of a problem.
+
+But before you think it’s over, here’s a little secret. When Hindenburg Research
+[https://hindenburgresearch.com/adani/] released its controversial report about
+the Adani Group’s business last year, it said something about P-notes too. It
+alleged that the Adani Group used P-Notes to invest anonymously in its own
+stocks and artificially inflate its businesses’ stock prices.
+
+Although unproven, this could mean that a small but good chunk of astute
+investors are still camouflaging their way into the Indian stock market.
+
+And unless that loophole is plugged, you can't really give P-Notes a clean chit.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20the%20rise%20of%20Participatory%20Notes.%20https://finshots.in/archive/does-the-market-need-to-worry-about-participatory-notes/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/does-the-market-need-to-worry-about-participatory-notes/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/does-the-market-need-to-worry-about-participatory-notes/&via=finshots&text=An%20explainer%20on%20the%20rise%20of%20Participatory%20Notes.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+Why you MUST buy a term plan in your 20s 👇🏽
+‌The biggest mistake you could make in your 20s is not buying term insurance
+early. Here's why:
+
+1) Low premiums, forever
+
+The same 1Cr term insurance cover will cost you far less at 25 years than at 35
+years. And once these premiums are locked in, they remain the same throughout
+the term!
+
+So if you’re planning on building a robust financial plan, consider buying term
+insurance as early as you can.
+
+2) You might not realise that you still have dependents in your 20s
+
+Maybe your parents are about to retire in the next few years and funding your
+studies didn't allow them to grow their investments — making you their sole
+bread earner once they age.
+
+And although no amount of money can replace you, it sure can give that added
+financial support in your absence.
+
+3) Tax saver benefit
+
+Section 80C of the Income Tax Act helps you cut down your taxable income by the
+  premiums paid. And what's better than saving taxes from early on in your
+career?
+
+So maybe, it's time for you to buy yourself a term   plan. And if you need any
+help on that front, just talk to our IRDAI-certified advisors at Ditto.
+
+With Ditto, you get access to:
+
+ * Spam-free advice guarantee
+ * 100% free consultation from the industry's top insurance experts
+ * 24/7 assistance when filing a claim from our support team
+
+Speak to Ditto's advisors now, by clicking the link here
+[https://joinditto.in/ask-ditto/?utm_source=Finshots&utm_campaign=08-04-2024&utm_medium=Newsletter]
+.
+--===============4606191495933747119==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+05cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/-wY0SroiHqWw0uVN-5V4D=
+L2k2Cg=3D380"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Does the market need to worry about P-Notes?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/06/participato=
+ry-notes.jpg" alt=3D"Does the market need to worry about P-Notes? | Finshot=
+s Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about the rising value=
+ of participatory notes and if these financial instruments should be a caus=
+e of worry for Indian markets.</em></p><!--kg-card-begin: hr--><hr style=3D=
+"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding=
+:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100=
+%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font=
+-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>In 2001, a massive fina=
+ncial scam rocked the Indian stock market. Ketan Parekh, a smart Chartered =
+Accountant, swindled a whopping <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.hindustantimes.com%2Findia%2Fketan-parekh-scam-=
+may-touch-rs-40-000-cr%2Fstory-oJmJMXEV7993vsVEBiUEXP.html/1/010001905cee08=
+25-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/5XtUwY5jH8XmecjwYoVMSzEUr4Q=
+=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">=E2=82=B940,000 crores</a> by artificially inflat=
+ing stock prices and then selling them at their peak.</p><p>One of his tric=
+ks was using Participatory Notes or P-Notes. Think of P-Notes as a way for =
+foreign investors to anonymously invest in the Indian stock market.</p><p>H=
+ere's the deal. If you want to invest in stocks, you just sign up with a br=
+oker, set up a demat account to hold your investments, and start trading. E=
+asy, no?</p><p>But for foreign investors, it=E2=80=99s a hassle. They need =
+to register with SEBI (Securities and Exchange Board of India), which can b=
+e a complicated process.</p><p>P-Notes on the other hand make it simple. Fo=
+reign investors can go to a registered entity or bank and say, =E2=80=9CHey=
+, invest in some Indian stocks for me. Here=E2=80=99s the money.=E2=80=9D T=
+he entity issues them a P-Note (as proof of their participation) and invest=
+s in the Indian market on their behalf. The investment is under the entity=
+=E2=80=99s name, keeping the real investor anonymous.</p><p>This anonymity =
+worked perfectly for Parekh. He set up accounts with registered foreign inv=
+estors and funneled money into select stocks via P-Notes. This drove up sto=
+ck prices, attracting more Indian investors.</p><p>Since P-Notes are tied t=
+o these stocks, Parekh could use his highly valued P-Notes as collateral to=
+ borrow money from foreign banks. He=E2=80=99d then secretly reinvest this =
+borrowed money into the market, driving prices even higher and sparking off=
+ a vicious stock market rally.</p><p>But this rally came to a screeching ha=
+lt when the US dot com bubble burst. Stock prices of massively overvalued t=
+echnology companies nosedived when they failed to deliver profits. When thi=
+s resulted in a domino effect on global markets, India was no exception. Pa=
+rekh=E2=80=99s investments began to plummet too, translating into massive d=
+ebt defaults.</p><p>Now you=E2=80=99re probably wondering =E2=80=9CWhy is F=
+inshots talking about a scam that happened over two decades ago?=E2=80=9D</=
+p><p>Well, the reason is simple. The value of P-Notes or the nefarious inst=
+ruments behind the Ketan Parekh scam, have been <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fmark=
+ets%2Fbonds%2Fparticipatory-note-investment-surges-to-rs-1-49-lakh-cr-in-ma=
+r-on-strong-macroeconomic-outlook%2Farticleshow%2F111292623.cms%3Ffrom=3Dmd=
+r/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/Sg9aoMY2Os=
+4mFREq22k1U5WBwIA=3D380" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">rising of late</a>. In fact, the=
+se investments have now reached a staggering <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi.gov.in%2Fstatistics%2Ffpi-inv=
+estment%2Fodis-%26-pns%2Fodis-%26-pns.html/1/010001905cee0825-6b1ed137-4dd7=
+-4b00-b7de-62f5808183b1-000000/cyc5-57r1cUfD6TB3ZkolR-M32U=3D380" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">=E2=82=B91.49 lakh crores</a>! And the last time Indian markets sa=
+w P-Note investments like that, was way back in 2017.</p><p>Yeah, that may =
+sound a bit worrisome. But here=E2=80=99s the thing.</p><p>P-Notes aren=E2=
+=80=99t pure villains. They were actually devised as a tool to encourage fo=
+reign investments way back in <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.deccanherald.com%2Fbusiness%2Fthe-rise-fall-of-pa=
+rticipatory-notes-860360.html/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62=
+f5808183b1-000000/FFj6zxc7ojyKTNt2_AQRqYIH1Fk=3D380" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">FY92=
+</a>. At the time, India was <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.cnbctv18.com%2Feconomy%2Fbackstory-the-forex-crisi=
+s-of-1991-and-the-pledging-of-indian-gold-12574152.htm/1/010001905cee0825-6=
+b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/kafif2LdF0AtoIT7y8Jwk8gm6HI=3D38=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">low on foreign exchange reserves</a> barely sufficient=
+ to meet 3 weeks worth of imports. Thanks to excessive agricultural subsidi=
+es and the global oil crisis. And ever since, P-Notes have made India an at=
+tractive destination for foreign capital.</p><p>But over the years, these i=
+nstruments also gave foreign as well as Indian investors <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticl=
+e%2Fexplained%2Fthe-problem-with-p-notes-why-tackling-them-has-proved-trick=
+y%2F/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/0eEUEZD=
+-H7pWVe0Nsjn6gVqKE5s=3D380" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">a back door entry</a> into th=
+e Indian markets. Investors enjoyed the anonymity and ease with which P-Not=
+es could be transferred. And this translated into illegal practices.</p><p>=
+For instance, wealthy Indians with a lot of unaccounted income found clever=
+ ways to send their money to tax havens like Cayman Islands and Mauritius. =
+They=E2=80=99d then round trip that money into the Indian markets via P-Not=
+es, and make more money off of it. That wouldn=E2=80=99t attract any tax ei=
+ther, simply because these profits would be taxed in a foreign jurisdiction=
+. And if that country had a zero tax policy for profits on investments like=
+ these, these disguised Indians investors would get away without paying tax=
+es too.</p><p>Not just that, P-Notes easily became a way for terrorists and=
+ money launderers to park their money in India. And that=E2=80=99s exactly =
+what gave P-Notes their bad reputation.</p><p>The problem worsened in 2007,=
+ when P-Notes made up for <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:AP:8fd5064d-4285-4d0=
+1-92bb-133799ea145d/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1=
+-000000/FsEn2_-vJClWKiRL7OQzUOSffZg=3D380" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">over half of t=
+he total foreign investments</a> India received. And this miffed regulators=
+ like the SEBI and RBI (Reserve Bank of India) who advocated banning P-Note=
+s altogether.</p><p>These attempts only backfired as stock markets crashed =
+whenever new rules to tame P-Notes came about. On the <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.rediff.com%2Fmoney%2F2007=
+%2Foct%2F17mkt2.htm/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1=
+-000000/ImAPy8f5cacHi5oMp5aYhy2j6CE=3D380" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">17th of Octobe=
+r, 2007</a>, for instance, the government=E2=80=99s intention to ban P-Note=
+s dragged down Indian markets by close to 10%, even prompting stock exchang=
+es to suspend trading for a while.</p><p>That=E2=80=99s when regulators rea=
+lised that P-Notes were not just a sensitive investment but a conundrum for=
+ them too. Nevertheless, they took up the challenge and <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.deccanherald.com%2Fbusi=
+ness%2Fthe-rise-fall-of-participatory-notes-860360.html/2/010001905cee0825-=
+6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/dTYJvbXrYnm-3oKacsj-Ei0bVrY=3D3=
+80" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">began tweaking the rules</a>. Slowly but steadily, th=
+ey tightened <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Feconomictimes.indiatimes.com%2Fmarkets%2Fstocks%2Fnews%2Ffpis-breachin=
+g-exposure-levels-to-reveal-odi-holder-details%2Farticleshow%2F106970573.cm=
+s%3Ffrom=3Dmdr/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-0000=
+00/49b8KuS2WGW8nh0ih1xi6hL8otQ=3D380" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">KYC</a> (Know Your =
+Customer) norms, stopped P-Note issuances to investors in countries not com=
+pliant with Anti Money Laundering regulations and even got P-Note issuing e=
+ntities to frequently disclose any unusually high investments that came in.=
+</p><p>And you could say that this worked. For context, the share of P-Note=
+s in India=E2=80=99s foreign investments has <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fdocs.google.com%2Fspreadsheets%2Fd%2F1=
+bFR5yQL0dAS-FX3Z33zUIinkMn5jxm_B%2Fedit%3Fusp=3Dsharing%26ouid=3D1033715836=
+81651760465%26rtpof=3Dtrue%26sd=3Dtrue/1/010001905cee0825-6b1ed137-4dd7-4b0=
+0-b7de-62f5808183b1-000000/jgIDXqyGuWfvLQIv0cVxnnJr_vw=3D380" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">drastically dropped</a> from over 50% in 2007, to about 10% in 2015 an=
+d just about 2% now.</p><p>And the rise that P-Notes investments are witnes=
+sing at the moment is well within that 2% threshold. If you try to reason i=
+t out, they could be largely driven by weaker global markets and western in=
+vestors who are looking to reduce their exposure to China's industrial stoc=
+ks. India=E2=80=99s economic growth and booming stock markets are probably =
+their best bet right now.</p><p>So yeah, rising P-Note investments shouldn=
+=E2=80=99t be too much of a problem.</p><p>But before you think it=E2=80=99=
+s over, here=E2=80=99s a little secret. When <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fhindenburgresearch.com%2Fadani%2F/1/01=
+0001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/_UaaH4fIiW1FxkGg=
+Yzk7hjh1SS0=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">Hindenburg Research</a> released its c=
+ontroversial report about the Adani Group=E2=80=99s business last year, it =
+said something about P-notes too. It alleged that the Adani Group used P-No=
+tes to invest anonymously in its own stocks and artificially inflate its bu=
+sinesses=E2=80=99 stock prices.</p><p>Although unproven, this could mean th=
+at a small but good chunk of astute investors are still camouflaging their =
+way into the Indian stock market.</p><p>And unless that loophole is plugged=
+, you can't really give P-Notes a clean chit.</p><p>Until then=E2=80=A6</p>=
+<p><em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520=
+explainer%2520on%2520the%2520rise%2520of%2520Participatory%2520Notes.%2520h=
+ttps:%2F%2Ffinshots.in%2Farchive%2Fdoes-the-market-need-to-worry-about-part=
+icipatory-notes%2F/1/010001905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-=
+000000/d4eK4kG5OhPljZEjYGiySkYwhIs=3D380" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linke=
+din.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots.in%2Farch=
+ive%2Fdoes-the-market-need-to-worry-about-participatory-notes%2F/1/01000190=
+5cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/IpA1ZjoC-t8sxdrrWs9Ssq=
+JYs7Y=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fdoes-the-market-need-to-worry-about-=
+participatory-notes%2F%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%25=
+20the%2520rise%2520of%2520Participatory%2520Notes./1/010001905cee0825-6b1ed=
+137-4dd7-4b00-b7de-62f5808183b1-000000/cZLjyyp3iofxDRH2rOYzrfUXReM=3D380" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp=
+ Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/010001905c=
+ee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/cDG9nt8dCr11qH6B332EaZlJ=
+7yo=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">here</a> to follow us and get your daily finan=
+cial fix in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:=
+0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posi=
+tion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--k=
+g-card-end: hr--><h3 id=3D"why-you-must-buy-a-term-plan-in-your-20s-" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Why you MUST buy=
+ a term plan in your 20s =F0=9F=91=87=F0=9F=8F=BD</h3><!--kg-card-begin: im=
+age--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finsh=
+ots.app/images/2024/03/Ditto-Term-Testimonial--March-24--4.png" class=3D"kg=
+-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:7=
+00px" height=3D"auto"></figure><!--kg-card-end: image--><p>=E2=80=8CThe big=
+gest mistake you could make in your 20s is not buying term insurance early.=
+ Here's why:</p><p><strong>1) Low premiums, forever</strong></p><p>The same=
+ 1Cr term insurance cover will cost you far less at 25 years than at 35 yea=
+rs. And once these premiums are locked in, they remain the same throughout =
+the term!</p><p>So if you=E2=80=99re planning on building a robust financia=
+l plan, consider buying term insurance as early as you can.</p><p><strong>2=
+) You might not realise that you still have dependents in your 20s</strong>=
+</p><p>Maybe your parents are about to retire in the next few years and fun=
+ding your studies didn't allow them to grow their investments =E2=80=94 mak=
+ing you their sole bread earner once they age.</p><p>And although no amount=
+ of money can replace you, it sure can give that added financial support in=
+ your absence.</p><p><strong>3) Tax saver benefit</strong></p><p>Section 80=
+C of the Income Tax Act helps you cut down your taxable income by the =C2=
+=A0 premiums paid. And what's better than saving taxes from early on in you=
+r career?</p><p>So maybe, it's time for you to buy yourself a term =C2=A0 p=
+lan. And if you need any help on that front, just talk to our IRDAI-certifi=
+ed advisors at Ditto.</p><p>With Ditto, you get access to:</p><ul><li style=
+=3D"margin-top:0">Spam-free advice guarantee</li><li>100% free consultation=
+ from the industry's top insurance experts</li><li>24/7 assistance when fil=
+ing a claim from our support team</li></ul><p>Speak to Ditto's advisors now=
+, by clicking the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fjoinditto.in%2Fask-ditto%2F%3Futm_source=3DFinshots%26utm_campaig=
+n=3D08-04-2024%26utm_medium=3DNewsletter/1/010001905cee0825-6b1ed137-4dd7-4=
+b00-b7de-62f5808183b1-000000/QyZqzv1jfwb7ZKsEKaFqBD-7A_Y=3D380" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">link here</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001905cee0825-6b1ed137-4dd7-4b00-b7=
+de-62f5808183b1-000000/IwcY-0oZ5mdtisViSq-bsSJmpVo=3D380" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001905cee0825-6b1ed137-4dd7-4b0=
+0-b7de-62f5808183b1-000000/WCVCMPDNsyh6rCTCPIKAAP4dmVc=3D380" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001905c=
+ee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/8tz_HrUvRYKqqqgtBnt8RWwg=
+s2Q=3D380" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F628c8119-f61d-4609-b4c4-8da5e4a5d656%2F/1/010001=
+905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/ARoJ1k8ZW95eeYUUnkMW=
+FpzgKUw=3D380" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+905cee0825-6b1ed137-4dd7-4b00-b7de-62f5808183b1-000000/A9J50z1JZtrdz-LoEa5E=
+y1t0F2Q=3D380" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4606191495933747119==--

@@ -1,0 +1,645 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:4cd1:0:b0:35f:cf9:1617 with SMTP id c17csp617905wrt;
+        Wed, 31 Jul 2024 20:40:48 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFIYUTHtDNSbQJ6CE6y9iPxU2A/SUhWHUTMaSOr+9ZkWzojSE9MSKMYBxRhMpiu8JhoGRtP
+X-Received: by 2002:a05:622a:1a93:b0:446:5c35:d9d6 with SMTP id d75a77b69052e-451567a3948mr14149081cf.23.1722483648671;
+        Wed, 31 Jul 2024 20:40:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1722483648; cv=none;
+        d=google.com; s=arc-20160816;
+        b=z94f922qpts2VeLFnV4NsQa9/1NTZj5krjlJJGT4qHQDSQ4HOGpdNhYerIrkw6aPVf
+         QlMgPN9sW8Vp6oa1tA/MCVYjyIdo1yGWtHSx4EVw1QdZlrDrd5Hon34a13nC07EfUhQO
+         lEC3vtyH1ZkJ3uuB2i2rWHF25kOio+pHJE3DqyqbR4+vH95aFOt/Op5m+fb+xRNQ4z0m
+         rFas6H/OsFknJ1rSVTT/ko58QR/3PRrpj04XUnUkQwGcRxcGOQ5S1qyTjsvg/FWT1790
+         cBFYrP4ciIdpKSUENHG9KTeJJnw9XWbjzL40EY2QMaQBHSJaVqhoZHhLyVENbyKB1kmM
+         FH9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=migD0LEkMUbNJdDY7nRs/fqA0dFlYxRZ9UTiIw4QQxU=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=jCQtUtpAcF0CBdsOfTMXId2aJwtPMHjZnjkXwCpHTqanmTFjjQzGrwAI9id+pAnESO
+         wHQBtne5a5Cdssk94U6Ap176LSmzzEeRWjB54Cey/X+UlbOA0jv4iDtS5x5OeTuWoBOf
+         DR3qXbUs0RPZe8/PgMIich1DR1Ns+3gHL3sgjQBAO6L6L31FQEjqF042SN/Pn2gjvSic
+         0hzzdgKoFsaDYMbc37oPWJTU1SMwPfOs2oPMwIw5j/u4750zn9NbVHQwKXIZMpH9aEbE
+         8iApkl4KTWghZ6fMLHrRT32F5Rs3BSA5nXMdjWKqXHl0mthzm1WvumTDGqTYLSqs6TZ8
+         i2xQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=e3uQoifM;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Svdwe8UA;
+       spf=pass (google.com: domain of 010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@mailer.finshots.in
+Return-Path: <010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-44fe815ad7esi171797621cf.194.2024.07.31.20.40.48
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 31 Jul 2024 20:40:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=e3uQoifM;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Svdwe8UA;
+       spf=pass (google.com: domain of 010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1722483648;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=G2EkkpEbzM1l/YmpPW2TW553WiWuMafQsW5tbopSrGA=;
+	b=e3uQoifMzSFY3BXBQp1wo/LszFj5qjmBrX0xOON3zN6bRYNlqt1EXNFPN8FFjs97
+	tuCHaMrG1nk2RXfGvh8SvbPij2WMA9EaQ4CyMNzsekCeKniRw/YavpfNS99k7K+2tpa
+	Cq8b7eJZKwagiJZOND10M1bq0qDXHOErcuc9dtVo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1722483648;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=G2EkkpEbzM1l/YmpPW2TW553WiWuMafQsW5tbopSrGA=;
+	b=Svdwe8UAlWEoexklZzDt1UbUcoMrxv7NY/b4gsE7wm88hka9gZsRFixkT9zi20ia
+	LotsAUF6mYujdiRn1HOJkkj+70VLUCQsFCH2FTUUmvTWpzu2aK2eXS6lJ4BGuh+lGfd
+	2dSwlCYKsM41Qb8AN3SmMolwbxr1tHXMZ9dAR754=
+Content-Type: multipart/alternative;
+ boundary="===============4499942112986942272=="
+MIME-Version: 1.0
+Subject: Can India avoid the middle-income trap?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 1 Aug 2024 03:40:48 +0000
+Message-ID: <010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.01-23.251.230.209
+
+--===============4499942112986942272==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into the middle-income trap and explore whether
+India can steer clear of it.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+India is a middle-income country
+[https://blogs.worldbank.org/en/opendata/world-bank-country-classifications-by-income-level-for-2024-2025]
+. But don’t just take our word for it, the World Bank agrees.
+
+You see, back in 2006
+[https://www.business-standard.com/economy/news/india-could-be-in-upper-middle-income-category-over-fy33-fy36-ind-ra-124031100727_1.html]
+, India was in the low-income bracket. But thanks to some solid economic growth, 
+averaging 6-7%
+[https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=IN] annually,
+the country’s per capita income (average income per person) started climbing.
+This prompted the World Bank to upgrade India to the lower-middle-income club in
+2007. And we’ve been cruising in that lane ever since.
+
+But India’s government doesn’t want to settle for just cruising along. It’s now
+keen to break out of this status quo. And it has set a rather ambitious target
+for itself. It wants to turn India into a fully developed nation by 2047, the
+100th year of independence. That’s right, it’s dreaming big.
+
+And to make this a reality, NITI (National Institution for Transforming India)
+Aayog
+[https://economictimes.indiatimes.com/news/economy/policy/india-needs-to-strive-to-be-30-tn-economy-with-per-capita-income-of-18000-niti-document/articleshow/112082897.cms?from=mdr] 
+recently rolled out a paper titled ‘Vision for Viksit Bharat @ 2047’. It’s a
+roadmap for transforming India into a tech-savvy, economically robust and
+inclusive society.
+
+The goal is to boost India’s GDP (Gross Domestic Product) or the value of all
+the goods and services the country produces from the current $3 trillion to a
+whopping nine times that. And raise the per capita income per annum from about
+$2,400 today to $19,000.
+
+But the real kicker in the document isn’t just these ambitious targets. The big
+highlight is that India must dodge the dreaded ‘middle-income trap’ to hit these
+growth goals.
+
+How do we do that, you ask?
+
+To figure that out, we first need to understand what the ‘middle-income trap
+[https://www.business-standard.com/podcast/economy-policy/what-is-a-middle-income-trap-122072800084_1.html]
+’ is all about. You could think of it as a situation where a country hits a
+certain level of GDP per capita, but then gets stuck there. Growth slows down,
+and the country struggles to make a leap to the high-income status.
+
+Sidebar: As of 2023, the World Bank classifies a country as high-income if its
+annual per capita income tops around $14,000.
+
+But hold on Finshots. Hasn’t India's GDP
+[https://www.thehindu.com/business/Economy/economist-underlines-snail-paced-growth-of-indias-per-capita-gdp/article68003230.ece] 
+been on a roll? I mean, we’ve climbed up to the 5th largest economy globally
+from the 17th spot in the early 1990s. So, doesn’t that mean our GDP per capita
+should be skyrocketing too? How can you say that it’s been stagnant?
+
+Let’s explain.
+
+The culprit here is income inequality. For context, as per an Oxfam India report
+[https://www.bbc.com/news/world-asia-india-64286673], between 2012 and 2021,
+over 40% of the wealth generated in India ended up in the pockets of just 1% of
+the population. Meanwhile, only 3% of that wealth trickled down to the bottom
+50%.
+
+And this uneven distribution has actually been a dampener for GDP per capita
+growth, even though India’s overall GDP has been steadily climbing.
+
+To get a grip on this, let’s dive into Thomas Piketty’s ideas
+[https://www.business-standard.com/article/opinion/piketty-and-the-middle-income-trap-118080901855_1.html] 
+from his book Capital in the 21st Century.
+
+Piketty talks about two key variables — the rate of return on capital (r) and
+the rate of economic growth (g). Basically, r is what you earn from investments.
+Think stuff like stocks, real estate and savings. And g is how fast the overall
+economy is growing, usually tracked by GDP.
+
+And here’s the crux of his idea. When r > g, the rich get richer faster than the
+economy grows.
+
+Why?
+
+Because the returns on their investments are growing quicker than most people’s
+wages.
+
+In developed countries like the US, where the economy is stable and resources
+are fully used, wealthy folks see their investments soar while wages lag behind,
+widening the wealth gap.
+
+In contrast, developing economies often face r < g. Here, the economy might grow
+faster than the returns on investments due to issues like underemployment and
+skill mismatches. And you’d think that this would help reduce inequality since
+work income grows faster than investment returns.
+
+But despite this potential advantage, income inequality still rises. And this
+situation culminates into a ‘middle-income trap’.
+
+Sounds a bit like India’s growth story, no?
+
+And this might mean that India could find it hard to escape the middle-income
+trap. But it’s not like India is the first country to be staring at this
+predicament.
+
+Take Brazil
+[https://www.economist.com/finance-and-economics/2023/03/30/which-countries-have-escaped-the-middle-income-trap]
+, for instance. Back in the early 2000s, Brazil seemed poised for greatness.
+Booming commodity prices and successful social programs lifted millions out of
+poverty. It looked like Brazil might swiftly transition from middle-income to
+high-income status.
+
+Fast forward to 2024, and Brazil, despite a solid per capita income of around
+$10,000, still can’t shake off the middle-income trap. Income inequality remains
+a major issue. To put things into perspective, the top 10% hold over half the
+country’s wealth, while the rest see minimal gains. Add to that structural
+problems like corruption and the susceptibility to global commodity price
+swings, and it’s clear why Brazil’s growth stalled.
+
+Now, we don’t want to get stuck like Brazil in this middle-income trap. So, how
+do we break free from it?
+
+Dr. Rathin Roy
+[https://www.ndtv.com/video/india-headed-for-middle-income-trap-pm-s-economic-advisory-council-member-514697]
+, a former economic advisor to the Finance Commission, has a solution or rather
+some practical recommendations to prevent India from a situation like that.
+
+And here’s pretty much a gist of what he said.
+
+Even if India seems to be growing right now, this growth might be more illusion
+than reality. That’s because India’s current growth isn’t based on what all
+Indians consume. It’s more about what a few million or the small wealthy segment
+of Indians want to buy. Just think about it. While some Indians splurge on air
+conditioners, cars and fancy gadgets, the essentials for most are nutritious
+food, decent housing, clothing, healthcare and education.
+
+So Dr. Roy suggests that India needs to focus on making these essentials
+affordable without relying heavily on subsidies. Subsidies are essentially a way
+of shifting money from the rich to the poor. Instead, India could look to
+produce these goods more cost-effectively over time, possibly reducing subsidies
+gradually.
+
+You could take textiles as an example. India is less competitive compared to
+countries like Bangladesh and Vietnam in this segment because of higher wages.
+And that’s a product of shirts being made in west Gujarat or Tirupur, but with
+labour from UP, Bihar and West Bengal. So it’s obviously going to be expensive
+because wages here are higher. But why not produce these textiles in states like
+Bihar, UP, West Bengal, Chhattisgarh and Orissa or places from where people
+often migrate to the south or west for jobs?
+
+The idea is to give a boost to people who already know how to make these goods,
+so they can head back to their home states and start production there. These
+states have the potential to do this with just a little bit of upgrading.
+Essentially, it’s about tapping into local skills and resources to get things
+rolling right where they are.
+
+And this shift could tackle two big issues. First, it could help with
+unemployment since this type of manufacturing requires lots of hands-on work.
+Second, it could address regional inequalities by spreading economic
+opportunities more evenly.
+
+Right now, India’s growth is more about what a few wealthy people consume rather
+than what everyone needs. While exports are starting to play a bigger role, our
+economy is still largely driven by consumption. And if we don’t start producing
+the essentials that the majority of Indians need, we might just end up stuck in
+the middle-income trap.
+
+So yeah, inclusive growth is the secret sauce for moving forward and making the
+leap to a high-income country while sidestepping that pesky middle-income trap.
+And with India making strides through things like PLI (Production Linked
+Incentives) schemes and a push for local manufacturing and jobs, here’s hoping
+we can pull it off! Godspeed.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20whether%20India%20can%20avert%20the%20middle-income%20trap.%20https%3A%2F%2Fditto.sh%2Fzf0bqq]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/bkfr9w] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/7rikha&via=finshots&text=An%20explainer%20on%20whether%20India%20can%20avert%20the%20middle-income%20trap.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============4499942112986942272==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+10c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/ZkBuV-rbRm1E5kYk-4hBe=
+LfEOqA=3D385"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can India avoid the middle-income trap?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/India2047_F=
+inshotsV3.jpg" alt=3D"Can India avoid the middle-income trap? | Finshots Da=
+ily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into the middle-income=
+ trap and explore whether India can steer clear of it.</em></p><!--kg-card-=
+begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:bl=
+ock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" h=
+eight=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p=
+>India is a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fblogs.worldbank.org%2Fen%2Fopendata%2Fworld-bank-country-classification=
+s-by-income-level-for-2024-2025/1/010001910c06a613-d018e248-96b2-49bb-b9b8-=
+566be5aecc07-000000/6T7wCan2SQJQaVgXg7VH1lh6gwc=3D385" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">mi=
+ddle-income country</a>. But don=E2=80=99t just take our word for it, the W=
+orld Bank agrees.</p><p>You see, back in <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Feconomy%2Fnews=
+%2Findia-could-be-in-upper-middle-income-category-over-fy33-fy36-ind-ra-124=
+031100727_1.html/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-00=
+0000/KAyGT1GcyvedY-hHm_9fycYQdzE=3D385" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">2006</a>, India w=
+as in the low-income bracket. But thanks to some solid economic growth, <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fdata.worldb=
+ank.org%2Findicator%2FNY.GDP.MKTP.KD.ZG%3Flocations=3DIN/1/010001910c06a613=
+-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/xevCgYZnbnKKtHcusLMLmEidCZ4=3D=
+385" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">averaging 6-7%</a> annually, the country=E2=80=99s p=
+er capita income (average income per person) started climbing. This prompte=
+d the World Bank to upgrade India to the lower-middle-income club in 2007. =
+And we=E2=80=99ve been cruising in that lane ever since.</p><p>But India=E2=
+=80=99s government doesn=E2=80=99t want to settle for just cruising along. =
+It=E2=80=99s now keen to break out of this status quo. And it has set a rat=
+her ambitious target for itself. It wants to turn India into a fully develo=
+ped nation by 2047, the 100th year of independence. That=E2=80=99s right, i=
+t=E2=80=99s dreaming big.</p><p>And to make this a reality, <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatime=
+s.com%2Fnews%2Feconomy%2Fpolicy%2Findia-needs-to-strive-to-be-30-tn-economy=
+-with-per-capita-income-of-18000-niti-document%2Farticleshow%2F112082897.cm=
+s%3Ffrom=3Dmdr/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-0000=
+00/7x1m1iDP9wdWmPX32NBNgHo2HGQ=3D385" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">NITI (National Inst=
+itution for Transforming India) Aayog</a> recently rolled out a paper title=
+d =E2=80=98Vision for Viksit Bharat @ 2047=E2=80=99. It=E2=80=99s a roadmap=
+ for transforming India into a tech-savvy, economically robust and inclusiv=
+e society.</p><p>The goal is to boost India=E2=80=99s GDP (Gross Domestic P=
+roduct) or the value of all the goods and services the country produces fro=
+m the current $3 trillion to a whopping nine times that. And raise the per =
+capita income per annum from about $2,400 today to $19,000.</p><p>But the r=
+eal kicker in the document isn=E2=80=99t just these ambitious targets. The =
+big highlight is that India must dodge the dreaded =E2=80=98middle-income t=
+rap=E2=80=99 to hit these growth goals.</p><p>How do we do that, you ask?</=
+p><p>To figure that out, we first need to understand what the =E2=80=98<a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business=
+-standard.com%2Fpodcast%2Feconomy-policy%2Fwhat-is-a-middle-income-trap-122=
+072800084_1.html/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-00=
+0000/fH6az1lBHQy6yt_B-qWc99jk9ZM=3D385" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">middle-income tra=
+p</a>=E2=80=99 is all about. You could think of it as a situation where a c=
+ountry hits a certain level of GDP per capita, but then gets stuck there. G=
+rowth slows down, and the country struggles to make a leap to the high-inco=
+me status.</p><p><em>Sidebar: As of 2023, the World Bank classifies a count=
+ry as high-income if its annual per capita income tops around $14,000.</em>=
+</p><p>But hold on Finshots. Hasn=E2=80=99t <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fbusiness%2FEconomy%2=
+Feconomist-underlines-snail-paced-growth-of-indias-per-capita-gdp%2Farticle=
+68003230.ece/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000=
+/c4oppChNS5Z83QqQYdv1ETWNmJ4=3D385" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">India's GDP</a> been =
+on a roll? I mean, we=E2=80=99ve climbed up to the 5th largest economy glob=
+ally from the 17th spot in the early 1990s. So, doesn=E2=80=99t that mean o=
+ur GDP per capita should be skyrocketing too? How can you say that it=E2=80=
+=99s been stagnant?</p><p>Let=E2=80=99s explain.</p><p>The culprit here is =
+income inequality. For context, as per an <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Fworld-asia-india-642=
+86673/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/Ah1IEB=
+eGMrMVYV7mcjUptsbrOJo=3D385" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">Oxfam India report</a>, betw=
+een 2012 and 2021, over 40% of the wealth generated in India ended up in th=
+e pockets of just 1% of the population. Meanwhile, only 3% of that wealth t=
+rickled down to the bottom 50%.</p><p>And this uneven distribution has actu=
+ally been a dampener for GDP per capita growth, even though India=E2=80=99s=
+ overall GDP has been steadily climbing.</p><p>To get a grip on this, let=
+=E2=80=99s dive into <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.business-standard.com%2Farticle%2Fopinion%2Fpiketty-and-th=
+e-middle-income-trap-118080901855_1.html/1/010001910c06a613-d018e248-96b2-4=
+9bb-b9b8-566be5aecc07-000000/1z_vdg_wUGoEyR4KD_wKeZtKlG4=3D385" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">Thomas Piketty=E2=80=99s ideas</a> from his book <em>Capital in the =
+21st Century</em>.</p><p>Piketty talks about two key variables =E2=80=94 th=
+e rate of return on capital (r) and the rate of economic growth (g). Basica=
+lly, r is what you earn from investments. Think stuff like stocks, real est=
+ate and savings. And g is how fast the overall economy is growing, usually =
+tracked by GDP.</p><p>And here=E2=80=99s the crux of his idea. When r &gt; =
+g, the rich get richer faster than the economy grows.</p><p>Why?</p><p>Beca=
+use the returns on their investments are growing quicker than most people=
+=E2=80=99s wages.</p><p>In developed countries like the US, where the econo=
+my is stable and resources are fully used, wealthy folks see their investme=
+nts soar while wages lag behind, widening the wealth gap.</p><p>In contrast=
+, developing economies often face r &lt; g. Here, the economy might grow fa=
+ster than the returns on investments due to issues like underemployment and=
+ skill mismatches. And you=E2=80=99d think that this would help reduce ineq=
+uality since work income grows faster than investment returns.</p><p>But de=
+spite this potential advantage, income inequality still rises. And this sit=
+uation culminates into a =E2=80=98middle-income trap=E2=80=99.</p><p>Sounds=
+ a bit like India=E2=80=99s growth story, no?</p><p>And this might mean tha=
+t India could find it hard to escape the middle-income trap. But it=E2=80=
+=99s not like India is the first country to be staring at this predicament.=
+</p><p>Take <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.economist.com%2Ffinance-and-economics%2F2023%2F03%2F30%2Fwhich-coun=
+tries-have-escaped-the-middle-income-trap/1/010001910c06a613-d018e248-96b2-=
+49bb-b9b8-566be5aecc07-000000/Z_aJTeHJc2Xx0lFUAciUI6RFYTw=3D385" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Brazil</a>, for instance. Back in the early 2000s, Brazil seemed po=
+ised for greatness. Booming commodity prices and successful social programs=
+ lifted millions out of poverty. It looked like Brazil might swiftly transi=
+tion from middle-income to high-income status.</p><p>Fast forward to 2024, =
+and Brazil, despite a solid per capita income of around $10,000, still can=
+=E2=80=99t shake off the middle-income trap. Income inequality remains a ma=
+jor issue. To put things into perspective, the top 10% hold over half the c=
+ountry=E2=80=99s wealth, while the rest see minimal gains. Add to that stru=
+ctural problems like corruption and the susceptibility to global commodity =
+price swings, and it=E2=80=99s clear why Brazil=E2=80=99s growth stalled.</=
+p><p>Now, we don=E2=80=99t want to get stuck like Brazil in this middle-inc=
+ome trap. So, how do we break free from it?</p><p><a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ndtv.com%2Fvideo%2Findia-head=
+ed-for-middle-income-trap-pm-s-economic-advisory-council-member-514697/1/01=
+0001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/XaRwzAX8dvUWRX3C=
+VE3ug5MRySw=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">Dr. Rathin Roy</a>, a former economic =
+advisor to the Finance Commission, has a solution or rather some practical =
+recommendations to prevent India from a situation like that.</p><p>And here=
+=E2=80=99s pretty much a gist of what he said.</p><p>Even if India seems to=
+ be growing right now, this growth might be more illusion than reality. Tha=
+t=E2=80=99s because India=E2=80=99s current growth isn=E2=80=99t based on w=
+hat all Indians consume. It=E2=80=99s more about what a few million or the =
+small wealthy segment of Indians want to buy. Just think about it. While so=
+me Indians splurge on air conditioners, cars and fancy gadgets, the essenti=
+als for most are nutritious food, decent housing, clothing, healthcare and =
+education.</p><p>So Dr. Roy suggests that India needs to focus on making th=
+ese essentials affordable without relying heavily on subsidies. Subsidies a=
+re essentially a way of shifting money from the rich to the poor. Instead, =
+India could look to produce these goods more cost-effectively over time, po=
+ssibly reducing subsidies gradually.</p><p>You could take textiles as an ex=
+ample. India is less competitive compared to countries like Bangladesh and =
+Vietnam in this segment because of higher wages. And that=E2=80=99s a produ=
+ct of shirts being made in west Gujarat or Tirupur, but with labour from UP=
+, Bihar and West Bengal. So it=E2=80=99s obviously going to be expensive be=
+cause wages here are higher. But why not produce these textiles in states l=
+ike Bihar, UP, West Bengal, Chhattisgarh and Orissa or places from where pe=
+ople often migrate to the south or west for jobs?</p><p>The idea is to give=
+ a boost to people who already know how to make these goods, so they can he=
+ad back to their home states and start production there. These states have =
+the potential to do this with just a little bit of upgrading. Essentially, =
+it=E2=80=99s about tapping into local skills and resources to get things ro=
+lling right where they are.</p><p>And this shift could tackle two big issue=
+s. First, it could help with unemployment since this type of manufacturing =
+requires lots of hands-on work. Second, it could address regional inequalit=
+ies by spreading economic opportunities more evenly.</p><p>Right now, India=
+=E2=80=99s growth is more about what a few wealthy people consume rather th=
+an what everyone needs. While exports are starting to play a bigger role, o=
+ur economy is still largely driven by consumption. And if we don=E2=80=99t =
+start producing the essentials that the majority of Indians need, we might =
+just end up stuck in the middle-income trap.</p><p>So yeah, inclusive growt=
+h is the secret sauce for moving forward and making the leap to a high-inco=
+me country while sidestepping that pesky middle-income trap. And with India=
+ making strides through things like PLI (Production Linked Incentives) sche=
+mes and a push for local manufacturing and jobs, here=E2=80=99s hoping we c=
+an pull it off! Godspeed.</p><p>Until then=E2=80=A6</p><p><em>Don't forget =
+to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%252=
+0whether%2520India%2520can%2520avert%2520the%2520middle-income%2520trap.%25=
+20https%253A%252F%252Fditto.sh%252Fzf0bqq/1/010001910c06a613-d018e248-96b2-=
+49bb-b9b8-566be5aecc07-000000/cIk_HKHoYCktW4TtMyvr0_HWuKY=3D385" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%=
+2F%2Fditto.sh%2Fbkfr9w/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aec=
+c07-000000/NJbZwSYE10sixa91dpTHRMGRSmE=3D385" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a=
+> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftw=
+itter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F7rikha%26via=3Dfi=
+nshots%26text=3DAn%2520explainer%2520on%2520whether%2520India%2520can%2520a=
+vert%2520the%2520middle-income%2520trap./1/010001910c06a613-d018e248-96b2-4=
+9bb-b9b8-566be5aecc07-000000/dJHOQm0SkGlPhe3vqCsIwXCex00=3D385" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels.=
+ Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/010001910c06a613-d01=
+8e248-96b2-49bb-b9b8-566be5aecc07-000000/tp7WYipScw0p5ZtDCFzAf-ZkzTE=3D385"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">here</a> to follow us and get your daily financial fix i=
+n just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-=
+top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relat=
+ive; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end=
+: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to-increase-" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term=
+ Life Insurance Prices are About to INCREASE!</h3><!--kg-card-begin: image-=
+-><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.=
+app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"k=
+g-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:=
+700px" height=3D"auto"></figure><!--kg-card-end: image--><p>A prominent ins=
+urer is set to raise their term insurance rates in the next few weeks. This=
+ means if you don=E2=80=99t secure a term plan now, your premiums could sig=
+nificantly go up!</p><p>Here=E2=80=99s why this matters: When you purchase =
+a term life insurance policy, you pay a premium or a small fee each year to=
+ protect against financial risks. In the unfortunate event of your passing,=
+ the insurance company pays out a substantial sum to your family or loved o=
+nes.</p><p>The best part? By buying early, you can lock in your premiums, e=
+nsuring they're not affected by any future rate hikes.</p><p>If you've been=
+ considering a term plan, now is the perfect time to act. To assist you in =
+the process, our advisory team at Ditto is here to help. Click on the <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6z=
+cpdu/1/010001910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/LlvN3ky=
+N82A0g-Zd2_oNjtZYetI=3D385" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">link here</a> to book a FREE =
+call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001910c06a613-d018e248-96b2-49bb-b9=
+b8-566be5aecc07-000000/cZ3guEDSpDrhy2B0b6HKcBrrfYE=3D385" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001910c06a613-d018e248-96b2-49b=
+b-b9b8-566be5aecc07-000000/dUmap0N33sGslKmtgICLDJsVQK8=3D385" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001910c=
+06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/XOK2jFhd_pPEv1bvEskSx2XT=
+Pak=3D385" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7d00013b-84d4-4bf4-beec-bbe4c7ccc725%2F/1/010001=
+910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/fSs0MEHvT7Kk0hMQuwLu=
+IDJUmjA=3D385" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+910c06a613-d018e248-96b2-49bb-b9b8-566be5aecc07-000000/MOhQlQyBM2V75z82n8z7=
+VBI4URY=3D385" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4499942112986942272==--

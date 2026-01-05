@@ -1,0 +1,448 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6b11:b0:2da:a698:72cc with SMTP id xl17csp7061157pzb;
+        Mon, 6 Oct 2025 20:39:33 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHtvU3xdndPRFtDtZ7KED+7xnA42VUmCrVD2Ra4i7bG3P3FMbuvykdhlBmdN7ukXVRsYwyw
+X-Received: by 2002:a05:6214:1c07:b0:80f:e547:f03c with SMTP id 6a1803df08f44-879dc83ee4cmr220254696d6.34.1759808373258;
+        Mon, 06 Oct 2025 20:39:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1759808373; cv=none;
+        d=google.com; s=arc-20240605;
+        b=QKTI3Ye3iKLeELw1fYgGq8OeFfxbnNCfSNRzrKIyqIiizVqGhK12eMrG4/bHmgJog1
+         V7MHRI2QHDhQF2uIIyv+0lO7/LHJedGArQ8Bj+oVT/VCX37Y09FXHQdHQGYqofBpmB7S
+         arL0LWWSOdP7EBFzY2oYp8CUZuoeeqrbPhQd7ZaoDjiGB4Cdn7elzkI0RSlt1WBl89qG
+         zf/G7CVv3cmBfPI+A9hiM7bo6VwoUZxSun0iS0SWM601YU1ogc810/YGacALQMnEhFCD
+         1bZxPWBwSp3zjG0yhajlnJYwrnzhHrRIhs8xUPDM7Mi8GpdaunCcI/jx+PZPXL4wQKNs
+         tL1Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=DxI3tep5LduKNGjWpl/3k02UMJQqLbpaD4nSupsb1eM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=UjE2DV+LqPC2j7F61tPnxOZruWzkBzJXlADLFyhW4YPUqiZ3lBPaTAs9xx1/Auhss8
+         /YdyOgZfO+MdnsA+qt5keOOIbyp65PQQEwGckLrnEn7mO58ZvivBXybqHoaurtMECVe5
+         1VOD7EGIdG2Ja9+wPsLfYBtS10hqd5EmcDMB7aLPp6Yeam9aYOiD/EBdsTsXZXPdKHJv
+         3dV7wuetcSPNdCdXy+RV8dwXT9GWF/vv6RN1Hpf+7rDYearxo+DmeNnO8WSp8yaeRQfm
+         HOzwpntvCwBj0abBBa5GWNlxfQipO42PYWeODEv9rDt0riK3PMNuQ3D2/W4JhHeAHkkx
+         6pGA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=j4qUFxta;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jg877DQV;
+       spf=pass (google.com: domain of 01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@mailer.finshots.in designates 54.240.11.169 as permitted sender) smtp.mailfrom=01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@mailer.finshots.in
+Return-Path: <01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@mailer.finshots.in>
+Received: from a11-169.smtp-out.amazonses.com (a11-169.smtp-out.amazonses.com. [54.240.11.169])
+        by mx.google.com with ESMTPS id 6a1803df08f44-878bad6a3a9si57827926d6.192.2025.10.06.20.39.32
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 06 Oct 2025 20:39:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@mailer.finshots.in designates 54.240.11.169 as permitted sender) client-ip=54.240.11.169;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=j4qUFxta;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jg877DQV;
+       spf=pass (google.com: domain of 01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@mailer.finshots.in designates 54.240.11.169 as permitted sender) smtp.mailfrom=01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1759808372;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=+b5tsfGD7VbG0eb86U/9QDaNZTSNih/mVnR3LULBlWA=;
+	b=j4qUFxta0ciURyDjPcJvnEQx+HqkyUdzoQ6x2XtQKv7axSBzLOd9J1AIxRKwKK0Y
+	C0TEfUS+SA6wiYikoSLZ0EHi467FkpcdU8e8UgW8txfe+yJzeQh/diKfUkHT8vXJGcX
+	rFGvPcIcZWabC7uD3/BhDSmCf+CtkTdhGGj5MhYc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1759808372;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=+b5tsfGD7VbG0eb86U/9QDaNZTSNih/mVnR3LULBlWA=;
+	b=jg877DQVTm2cWwrlUC+PLbdP0H4gO//YOqJ6Jpkuib/CXfOrZ1a50iytMTCr55Ba
+	AfTNjQLiMKWpyG2iDAwH3EGUBoe2ommURBFazJHgJS2N9SlNuUy2TVIVByBNzqN8yoE
+	2MDN0CBUK0Qv/1SnGGB631MXjCiCWNaErXhNsvKU=
+Content-Type: multipart/alternative;
+ boundary="===============0245045134938760920=="
+MIME-Version: 1.0
+Subject: The LG Electronics India IPO
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 7 Oct 2025 03:39:32 +0000
+Message-ID: <01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.10.07-54.240.11.169
+
+--===============0245045134938760920==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down the LG Electronics India IPO, which opens for subscription today and closes on October 9th.
+
+
+The Story
+
+You’re probably thinking, “Another IPO? Haven’t we had enough already?” Fair point. But this one’s not your regular market debut. It’s the biggest listing of the year after Tata Capital, and it comes from a company that’s probably sitting right in your living room.
+
+Because if you grew up in an Indian home in the 2000s, you already know LG. The maroon logo with a smiley on your fridge, or your TV, or the washing machine humming in the corner. It wasn’t just another brand but a part of many Indians’ daily life. And now, that same company wants to sit not just in your living room but in your portfolio.
+
+LG Electronics, the Korean parent, is taking its Indian arm public. The offer size is ₹11,607 crores, and not a rupee of it will go to the company. It’s a pure offer-for-sale (OFS) where the parent is simply cashing out a slice of its stake after nearly three decades in India.
+
+Which begs the question – why list something that doesn’t need the money? Well, because LG India has quietly grown into a heavyweight that deserves its own valuation tag. And India’s electronics market is a good example of why.
+
+Air conditioners have more than doubled in size, from ₹1.55 lakh crore in 2019 to ₹3.2 lakh crore in 2024. Home entertainment systems have expanded 2.5x in the same period, from ₹37,000 crore to ₹89,500 crore. But despite this boom, India still lags far behind other nations. Refrigerators reach only 35% of Indian homes, compared to 99% in China and 80% in the US. Washing machines? Just 22%. And microwaves? Barely 4%, versus 80% in the US and 20% in China. And come to think of it, that’s more of a potential runway for growth than a problem. And that’s the bet LG wants to own.
+
+The growth potential it is looking for is the untouched markets. The metros are saturated. The next frontier is Tier-2 and Tier-3 India, where rising incomes are meeting rising aspirations, and where appliances are still status symbols. So for LG India, that’s the new battleground. And with decades of trust and a massive presence, it could start with an upper hand.
+
+Its business today is split across two pillars: home applications and air solutions, and home entertainment. The first covers washing machines, refrigerators, and air-conditioners; the second includes TVs and audio systems. Together, they’ve built India’s largest consumer electronics distribution network with over 35,000 retail (B2C) touchpoints spanning metros and small towns alike. And it doesn’t stop there. LG also runs the country’s biggest after-sales service network with 1,000+ service centres and over 13,000 service engineers.
+
+On the manufacturing side, its two plants — in Pune and Noida — can churn out 14.5 million products a year. That makes LG the largest in-house manufacturer of appliances in India. More importantly, the plants are designed for flexibility: a single assembly line can handle multiple products. And over half of LG’s raw materials (about 54%) now come from Indian suppliers, thanks to local vendor tie-ups. That means faster production, lower import bills, and stronger “Make in India” credentials.
+
+This scale and integration have made LG a market leader across four key categories — washing machines, refrigerators, TVs, and inverter ACs.
+
+In FY25, its home appliances and air solutions division brought in ₹18,267 crores, or 75% of total revenue. Home entertainment added the remaining 25% with ₹5,672 crores. And that took the overall revenue to ₹24,366 crores, a steady rise from ₹21,352 crores a year earlier.
+
+Profits follow a similar pattern. LG India’s profit after tax (PAT), or the money left after paying all expenses and taxes, has risen steadily from ₹1,348 crores in FY23 to ₹1,511 crores in FY24, and ₹2,203 crores in FY25. Its return on equity (ROE), which measures how much profit a company generates for every rupee of shareholder money, improved from 27% in FY23 to 45% in FY25, while return on capital employed (ROCE) rose from 39% to 47% during the same period, showing just how efficiently LG uses its assets.
+
+So yeah, those are strong numbers for a 28-year old business. Which also answers our first question as to why the IPO isn’t about fundraising but signalling. That LG India is now big, profitable, and mature enough to stand on its own. The parent company is trying to unlock shareholder value, and prices LG’s India operations based on its individual performance.
+
+And it’s not an empty claim. Revenues have grown at 10.7% compounded annual growth rate (CAGR) between FY23 and FY25. The company also plans to deepen localisation further and may even set up a third plant in Andhra Pradesh. So even though the IPO proceeds won’t flow into India operations, listing visibility itself could strengthen partnerships and supplier confidence.
+
+All of which brings us to valuations of the IPO.
+
+The IPO price band is set at ₹1,080–₹1,140, implying a price to earnings (P/E) multiple of roughly 33–35x and a market cap of ₹77,000 crores. That’s lower than the industry average of 43x and puts LG India just below Havells (₹93,000 crore) in market valuations. Sure, there are other domestic peers like Voltas, Whirlpool, Blue Star, but they are smaller and less diversified. And since global rivals like Samsung, Sony, and Haier aren’t listed here, LG’s IPO stands out as India’s first true consumer-electronics giant on Dalal Street.
+
+But every legacy also has its cracks and you could see some for LG Electronics India too.
+
+Nearly 75% of LG India’s revenue in FY25 went into raw material costs, and 46% of those materials are imported from China, Korea, and Singapore. That leaves it vulnerable to currency swings and supply disruptions. It’s why the company has been actively working to localise more of its supply network and reduce import dependence.
+
+Competition in urban markets also remains brutal. So the next phase of growth depends on expanding deeper into India’s hinterland, where affordability and service reliability could decide who wins.
+
+Then there’s the dependency risk. LG India operates under a licensing agreement with the Korean parent, paying royalties of 2.3–2.4% (depending on the product) of sales for using its brand and technology. That’s fine when relations are steady. But if the parent tweaks terms or withdraws access, the Indian arm could lose the very identity that built its success. The parent company also owns another Indian subsidiary, Hi-M Solutek, which handles maintenance for LG’s air-conditioners. For now, it works exclusively with LG India — but the contract isn’t binding. Any shift there could disrupt its massive service backbone.
+
+And there’s also a ₹4,717 crore tax dispute hanging over the company, which is nearly 73% of its current net worth. If the verdict doesn’t go its way, it could dent future profits.
+
+Still, despite those risks, this isn’t a company selling a dream. It’s selling a record. It’s not asking for money to build something new; it’s inviting investors to value what’s already built.
+
+And only time will tell whether that ‘Lucky Goldstar’ turns out to be lucky for investors too.
+
+Until then…
+
+If this story gave you a quick breakdown of the LG Electronics India IPO, do us a favour and tell your friends, family, or even strangers about us on WhatsApp, LinkedIn, and X.
+
+
+Our Co-founder Asked People Why They Avoid Term Insurance. The Top Reason? Right Here. 👇
+
+31% said their biggest fear is being mis-sold. Many worry that agents may push costly plans or add confusing extras without full transparency.
+
+That's a valid concern. After all, how can you trust something you don’t completely understand?
+
+That’s why Ditto, a product of Finshots, has pioneered India’s #1 Spam-Free insurance platform. Our IRDAI-Certified advisors offer honest advice and help you find the right plan. Book a FREE consultation today.
+--===============0245045134938760920==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+9bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/IjQ9Jf7bQxqB4IDnQ2Ix5=
+R45V3c=3D446"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The LG Electronics India IPO</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/10/LG-IPO.jpg"=
+ alt=3D"The LG Electronics India IPO | Finshots Daily Newsletter" style=3D"=
+width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down the LG Electronics India IPO, which opens f=
+or subscription today and closes on October 9<sup>th</sup>.</em></p><hr sty=
+le=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pa=
+dding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; ma=
+rgin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">T=
+he Story</strong></h3><p>You=E2=80=99re probably thinking, <em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">=E2=80=9CAnother IPO? Haven=E2=80=99t we =
+had enough already?=E2=80=9D</em> Fair point. But this one=E2=80=99s not yo=
+ur regular market debut. It=E2=80=99s the biggest listing of the year after=
+ Tata Capital, and it comes from a company that=E2=80=99s probably sitting =
+right in your living room.</p><p>Because if you grew up in an Indian home i=
+n the 2000s, you already know LG. The maroon logo with a smiley on your fri=
+dge, or your TV, or the washing machine humming in the corner. It wasn=E2=
+=80=99t just another brand but a part of many Indians=E2=80=99 daily life. =
+And now, that same company wants to sit not just in your living room but in=
+ your portfolio.</p><p>LG Electronics, the Korean parent, is taking its Ind=
+ian arm public. The <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.axiscapital.co.in%2Fcontents%2FLG%2520Electronics%2520India=
+%2520Limited-RHP-1759225443.pdf/1/01000199bcc0bfdd-dbf24873-75ca-4337-8473-=
+b64950dcffc6-000000/VCFTAm9JIPh_rcbP7z6rKkBpaTQ=3D446" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>offer size is =E2=82=B911,607 crores</u></a>, and not a rupee of it will g=
+o to the company. It=E2=80=99s a pure offer-for-sale (OFS) where the parent=
+ is simply cashing out a slice of its stake after nearly three decades in I=
+ndia.</p><p>Which begs the question =E2=80=93 why list something that doesn=
+=E2=80=99t need the money? Well, because LG India has quietly grown into a =
+heavyweight that deserves its own valuation tag. And India=E2=80=99s electr=
+onics market is a good example of why.</p><p>Air conditioners have more tha=
+n doubled in size, from =E2=82=B91.55 lakh crore in 2019 to =E2=82=B93.2 la=
+kh crore in 2024. Home entertainment systems have expanded 2.5x in the same=
+ period, from =E2=82=B937,000 crore to =E2=82=B989,500 crore. But despite t=
+his boom, India still lags far behind other nations. Refrigerators reach on=
+ly 35% of Indian homes, compared to 99% in China and 80% in the US. Washing=
+ machines? Just 22%. And microwaves? Barely 4%, versus 80% in the US and 20=
+% in China. And come to think of it, that=E2=80=99s more of a potential run=
+way for growth than a problem. And that=E2=80=99s the bet LG wants to own.<=
+/p><p>The growth potential it is looking for is the untouched markets. The =
+metros are saturated. The next frontier is Tier-2 and Tier-3 India, where r=
+ising incomes are meeting rising aspirations, and where appliances are stil=
+l status symbols. So for LG India, that=E2=80=99s the new battleground. And=
+ with decades of trust and a massive presence, it could start with an upper=
+ hand.</p><p>Its business today is split across two pillars: home applicati=
+ons and air solutions, and home entertainment. The first covers washing mac=
+hines, refrigerators, and air-conditioners; the second includes TVs and aud=
+io systems. Together, they=E2=80=99ve built India=E2=80=99s largest consume=
+r electronics distribution network with over 35,000 retail (B2C) touchpoint=
+s spanning metros and small towns alike. And it doesn=E2=80=99t stop there.=
+ LG also runs the country=E2=80=99s biggest after-sales service network wit=
+h 1,000+ service centres and over 13,000 service engineers.</p><p>On the ma=
+nufacturing side, its two plants =E2=80=94 in Pune and Noida =E2=80=94 can =
+churn out 14.5 million products a year. That makes LG the largest in-house =
+manufacturer of appliances in India. More importantly, the plants are desig=
+ned for flexibility: a single assembly line can handle multiple products. A=
+nd over half of LG=E2=80=99s raw materials (about 54%) now come from Indian=
+ suppliers, thanks to local vendor tie-ups. That means faster production, l=
+ower import bills, and stronger =E2=80=9CMake in India=E2=80=9D credentials=
+.</p><p>This scale and integration have made LG a market leader across four=
+ key categories =E2=80=94 washing machines, refrigerators, TVs, and inverte=
+r ACs.</p><p>In FY25, its home appliances and air solutions division brough=
+t in =E2=82=B918,267 crores, or 75% of total revenue. Home entertainment ad=
+ded the remaining 25% with =E2=82=B95,672 crores. And that took the overall=
+ revenue to =E2=82=B924,366 crores, a steady rise from =E2=82=B921,352 cror=
+es a year earlier.</p><p>Profits follow a similar pattern. LG India=E2=80=
+=99s profit after tax (PAT), or the money left after paying all expenses an=
+d taxes, has risen steadily from =E2=82=B91,348 crores in FY23 to =E2=82=B9=
+1,511 crores in FY24, and =E2=82=B92,203 crores in FY25. Its return on equi=
+ty (ROE), which measures how much profit a company generates for every rupe=
+e of shareholder money, improved from 27% in FY23 to 45% in FY25, while ret=
+urn on capital employed (ROCE) rose from 39% to 47% during the same period,=
+ showing just how efficiently LG uses its assets.</p><p>So yeah, those are =
+strong numbers for a 28-year old business. Which also answers our first que=
+stion as to why the IPO isn=E2=80=99t about fundraising but signalling. Tha=
+t LG India is now big, profitable, and mature enough to stand on its own. T=
+he parent company is trying to unlock shareholder value, and prices LG=E2=
+=80=99s India operations based on its individual performance.</p><p>And it=
+=E2=80=99s not an empty claim. Revenues have grown at 10.7% compounded annu=
+al growth rate (CAGR) between FY23 and FY25. The company also plans to deep=
+en localisation further and may even set up a third plant in Andhra Pradesh=
+. So even though the IPO proceeds won=E2=80=99t flow into India operations,=
+ listing visibility itself could strengthen partnerships and supplier confi=
+dence.</p><p>All of which brings us to valuations of the IPO.</p><p>The IPO=
+ price band is set at =E2=82=B91,080=E2=80=93=E2=82=B91,140, implying a pri=
+ce to earnings (P/E) multiple of roughly 33=E2=80=9335x and a market cap of=
+ =E2=82=B977,000 crores. That=E2=80=99s lower than the industry average of =
+43x and puts LG India just below Havells (=E2=82=B993,000 crore) in market =
+valuations. Sure, there are other domestic peers like Voltas, Whirlpool, Bl=
+ue Star, but they are smaller and less diversified. And since global rivals=
+ like Samsung, Sony, and Haier aren=E2=80=99t listed here, LG=E2=80=99s IPO=
+ stands out as India=E2=80=99s first true consumer-electronics giant on Dal=
+al Street.</p><p>But every legacy also has its cracks and you could see som=
+e for LG Electronics India too.</p><p>Nearly 75% of LG India=E2=80=99s reve=
+nue in FY25 went into raw material costs, and 46% of those materials are im=
+ported from China, Korea, and Singapore. That leaves it vulnerable to curre=
+ncy swings and supply disruptions. It=E2=80=99s why the company has been ac=
+tively working to localise more of its supply network and reduce import dep=
+endence.</p><p>Competition in urban markets also remains brutal. So the nex=
+t phase of growth depends on expanding deeper into India=E2=80=99s hinterla=
+nd, where affordability and service reliability could decide who wins.</p><=
+p>Then there=E2=80=99s the dependency risk. LG India operates under a licen=
+sing agreement with the Korean parent, paying royalties of 2.3=E2=80=932.4%=
+ (depending on the product) of sales for using its brand and technology. Th=
+at=E2=80=99s fine when relations are steady. But if the parent tweaks terms=
+ or withdraws access, the Indian arm could lose the very identity that buil=
+t its success. The parent company also owns another Indian subsidiary, Hi-M=
+ Solutek, which handles maintenance for LG=E2=80=99s air-conditioners. For =
+now, it works exclusively with LG India =E2=80=94 but the contract isn=E2=
+=80=99t binding. Any shift there could disrupt its massive service backbone=
+.</p><p>And there=E2=80=99s also a =E2=82=B94,717 crore tax dispute hanging=
+ over the company, which is nearly 73% of its current net worth. If the ver=
+dict doesn=E2=80=99t go its way, it could dent future profits.</p><p>Still,=
+ despite those risks, this isn=E2=80=99t a company selling a dream. It=E2=
+=80=99s selling a record. It=E2=80=99s not asking for money to build someth=
+ing new; it=E2=80=99s inviting investors to value what=E2=80=99s already bu=
+ilt.</p><p>And only time will tell whether that =E2=80=98Lucky Goldstar=E2=
+=80=99 turns out to be lucky for investors too.</p><p>Until then=E2=80=A6</=
+p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">If this story gave y=
+ou a quick breakdown of the LG Electronics India IPO, do us a favour and te=
+ll your friends, family, or even strangers about us on </em><a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend=
+%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520the%2520LG%2520Electr=
+onics%2520India%2520IPO.%2520https%253A%252F%252Fditto.sh%252Fhjlhp6/1/0100=
+0199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/gnaMbjWhZStn3_pN8a=
+IwHmSMAZM=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh=
+%2Fac9jy8/1/01000199bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/9C=
+UBTroPZbQ1CWIUsn0xA-HKWuI=3D446" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">, and </em><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto=
+.sh%2Fjzkh50%26via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520i=
+nto%2520the%2520LG%2520Electronics%2520India%2520IPO./1/01000199bcc0bfdd-db=
+f24873-75ca-4337-8473-b64950dcffc6-000000/Ro2ORaNSWHKHR-k4BHAHXRm6CTQ=3D446=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><h3 id=3D"our-co-founder-asked-people-why-they-avoid-term-insurance-t=
+he-top-reason-right-here-%F0%9F%91%87" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">Our Co-founder Asked People Why They Avoid Term=
+ Insurance. The Top Reason? Right Here. =F0=9F=91=87</h3><figure class=3D"k=
+g-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2025/08/B=
+hanu-s-Poll.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"703"=
+ height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; ma=
+x-width:700px"></figure><p>31% said their biggest fear is being mis-sold. M=
+any worry that agents may push costly plans or add confusing extras without=
+ full transparency.</p><p>That's a valid concern. After all, how can you tr=
+ust something you don=E2=80=99t completely understand?</p><p>That=E2=80=99s=
+ why Ditto, a product of Finshots, has pioneered India=E2=80=99s #1 Spam-Fr=
+ee insurance platform. Our IRDAI-Certified advisors offer honest advice and=
+ help you find the right plan.=C2=A0<a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/0100019=
+9bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/hQuBTGjxB9FoverFUrQUD=
+x9qahs=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Book a FREE consultation today</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000199bcc0bfdd-dbf24873-75ca-4337-84=
+73-b64950dcffc6-000000/gSeocn3fJ7skINnuKEVTAHsWIkE=3D446" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000199bcc0bfdd-dbf24873-75ca-433=
+7-8473-b64950dcffc6-000000/fNQkPK7rquOS8C2NX4NWExgCLl8=3D446" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000199bc=
+c0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/6-ll4RqPOuefDVGMPLsjhbjC=
+iI8=3D446" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe4cadf61-ca8f-443c-851d-f479e96d7d03%2F/1/010001=
+99bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/Ax1OmSKYD0slgNjRmIUr=
+N2sFFdg=3D446" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+99bcc0bfdd-dbf24873-75ca-4337-8473-b64950dcffc6-000000/nd93HbgCeTSA9-n6rTsg=
+qmv1tms=3D446" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0245045134938760920==--

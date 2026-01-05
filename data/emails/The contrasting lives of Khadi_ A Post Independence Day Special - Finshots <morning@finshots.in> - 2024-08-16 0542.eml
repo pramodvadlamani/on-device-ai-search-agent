@@ -1,0 +1,659 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a38c:0:b0:35f:cf9:1617 with SMTP id l12csp1312282wrb;
+        Thu, 15 Aug 2024 20:42:52 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG349Y3Nkb5LRmRLipDGao2uzjhtKdkf1CoKw3rvuJaHfy6MPO4BXkF7rPXpizBgmFiClHC
+X-Received: by 2002:a05:622a:1191:b0:447:f292:e4b5 with SMTP id d75a77b69052e-4536784fa79mr100059011cf.9.1723779772325;
+        Thu, 15 Aug 2024 20:42:52 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1723779772; cv=none;
+        d=google.com; s=arc-20160816;
+        b=HCoZLZME0QMi3i/q83luyxKsMfMbgMs61Lrt+LKSqmu1xg6DnPa1jXU33Q8JsuRG1W
+         MRzx4bHz0XI4ffi+kH3YF1T6mWzXasdgWXOAc4mHop2ps2HBis4tdJauaQDYP4OC+Pf3
+         uth7slrvpnQOVmxugwbGuE29Zw4gvyKxRSZsZP/B1fGaut8K/e11ll8nQ73GyuchIJe1
+         6M6E3fZum3EkxVXvvi00l2Rp3NorzlhDY+5ZgpD3w7MsG2Jc+ekpK1QUVIUiVzTqbtBq
+         SjhpR1deV0lTWvM1TMPNDH5gSgC02UYyzwNT+0YJkU1wk/gEs8W9TpIbaYfPjdcnyuuE
+         N/7Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=iYgv/tjJ7Xqm8FqtrENyjxryRA22AeTDIjNvO81HbQE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=X6JDi0nbZ2l06RCaRMgsvCBjoAaB9TkmHtGETIWlN6BlAgKAb8sIY0P6QmON80VhT8
+         QU9vNGX9a2R6PgLIRonXIpzACds8YPS8k0c0M0QKRY/bUcfv4FtifSnkZiH777yjCfqi
+         p2odeysOFHZKNck1ZEgY849KIlipK0KFdh86f9Ms+MPcU1cqotbQiVuKhKESQka1LGLw
+         tPlOkZTcUdx+MaAhQpwWwM1q10xOY0Ql48iHLRK6Wxx+lhTYmKlUI/pWgoTqfEMTzvl1
+         SEtrr072xMGXbrfCsUdyoBTSZlD+8s58ftIeMAuCxLyAISyurp3jo/Ajl+LVydniXw3a
+         7mhg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=E7kqk2r4;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Lo8dwjEk;
+       spf=pass (google.com: domain of 010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@mailer.finshots.in
+Return-Path: <010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-4536a0e76ecsi33933381cf.686.2024.08.15.20.42.52
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 15 Aug 2024 20:42:52 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=E7kqk2r4;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Lo8dwjEk;
+       spf=pass (google.com: domain of 010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1723779772;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=oIdM5U5tikj+vWV0ej4XfS4G6tscwbJkRGhlfEgFyFs=;
+	b=E7kqk2r4lk5zRwaXkvATs6h3mtQKNPedshsrS9DFazKEokv3QZCbbT3o0lUJYcF3
+	ttr3Epm1u1f5qqZ5b9FfMqJo+3jAwF0BPR8BbLqGWa0H64NPXIo1Y8RznjHdIjyEBWc
+	hgD6AKJJEXDnFc4rmlniK6bhS8U2zpmZqTGrpKqA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1723779772;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=oIdM5U5tikj+vWV0ej4XfS4G6tscwbJkRGhlfEgFyFs=;
+	b=Lo8dwjEkc3RP5BWLTRYRdJoldCftYLCZby3JmcqU/fp7r9FJv9ugDKeC4igfYU+0
+	sWY9BMul7rbNfl3KVvHESU8oMPd0WnrivlhLXE3dv2sGOoa5lQGqPrJgb6Nv6ixS0X6
+	7Bd1Iu34wT+X30ZyyegN1QLm5I0IzqeXzvcOn9lo=
+Content-Type: multipart/alternative;
+ boundary="===============2931718114264129723=="
+MIME-Version: 1.0
+Subject: The contrasting lives of Khadi: A Post Independence Day Special
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 16 Aug 2024 03:42:51 +0000
+Message-ID: <010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.16-23.251.230.209
+
+--===============2931718114264129723==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you the story of the Khadi, the freedom fabric
+
+But here’s a small announcement before we begin. We’re hiring for multiple
+marketing roles at Ditto Insurance - from SEO content managers to digital
+marketing executives. If you crave an exhilarating journey that challenges you,
+rewards your drive and gives you the platform to build exciting initiatives -
+check out our open roles by heading over to our careers page
+[https://joinditto.freshteam.com/jobs].
+
+Now, on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+In FY24
+[https://www.thehindubusinessline.com/economy/khadi-products-break-records-with-over-15-lakh-crore-sales-turnover-in-2023-24/article68385600.ece]
+, Khadi achieved a remarkable milestone. ₹1.5 lakh crores worth of Khadi
+products were sold across the world. That’s a jaw-dropping 400% increase
+compared to a decade ago. But it’s not just sales that have skyrocketed.
+Production has surged by 300%, hitting ₹1 lakh crores. And employment in the
+industry has jumped by an impressive 80%, creating 10 lakh new jobs.
+
+This is precisely what ‘Make in India’ stands for ― producing more within the
+country, creating jobs and becoming self-sufficient. It’s the kind of progress
+that Mahatma Gandhi would likely be proud of if he were alive today.
+
+And to do it with Khadi, well, that's extra special.
+
+Because Khadi isn’t just a fabric that helped us fight for freedom; it has
+evolved over the years, modernising and becoming a fashion icon.
+
+Khadi has even graced the runways at Lakme Fashion Week. Designers like
+Sabyasachi Mukherjee and Abu Jani-Sandeep Khosla are creating magic with it for
+the celebrity elite.
+
+But it’s not just celebrities. Young folks
+[https://indianexpress.com/article/lifestyle/fashion/know-your-fabric-why-quintessential-freedom-fabric-khadi-is-becoming-a-millennial-pick-6044019/] 
+are embracing Khadi too. It’s a fabric that’s stood the test of time, keeping
+you cool in summer and warm in winter. And now, new-age companies are tapping
+into their creative side to make Khadi even more appealing to the younger
+generation. The industry’s turnover is so impressive that it can rival big
+players like FMCG giants or PSU banks
+[https://www.fortuneindia.com/long-reads/rise-of-the-1-lakh-crore-club/114962].
+For context, banks like Bank of Baroda and Canara Bank only crossed the ₹1 lakh
+crore income mark last year. So, Khadi’s achievement is nothing short of
+extraordinary.
+
+That might make you think that the Khadi revolution is bettering lives of the
+artisans and weavers. After all, job creation and increased sales should mean
+higher incomes and greater self-sufficiency, right? It sounds a lot like 
+Gandhian economics [https://www.mkgandhi.org/articles/economics-of-khadi.php] 
+coming to life — minimising wants, fostering self-reliance and promoting a
+homemade culture.
+
+But the reality is a bit more complicated.
+
+While Khadi’s popularity is on the rise, the benefits of this growth aren’t
+trickling down to the people who actually make Khadi. Despite the support
+artisans and weavers receive, there are still challenges that hinder their
+progress.
+
+Let’s break it down.
+
+Khadi became a symbol of self-sufficiency and a weapon in the fight for freedom
+during colonial rule as we already noted. Before the British arrived, India
+produced 25%
+[https://fabriclore.com/blogs/journal/history-of-indian-textile?srsltid=AfmBOoqfU1K5J0gAVaiYHR9EmF1EDOXhzxmS6RzZq-Zvp74h350_uFM0] 
+of the world’s textiles. This is one of the reasons why Europeans were so
+interested to trade with India.
+
+But trade was just a pretext. They saw India’s hardworking hands and cheap
+labour and made colonisation their primary goal. This was at a time when Europe
+was industrialising, and machine-made textiles (with Indian prints like Calico)
+began showing up on the market. Britain saw an opportunity here and began
+shipping raw cotton from India. They used to cotton to make finished goods and
+exported them back to India with relaxed duties. Meanwhile, they imposed
+draconian taxes on Indian clothing exports, essentially decimating our textiles
+industry. All this allowed British-made goods to dominate
+[https://scroll.in/article/1030276/india-at-75-khadi-was-an-integral-part-of-the-freedom-struggle-where-is-handspun-fabric-today] 
+the market.
+
+This exploitation sparked Gandhian economics. Gandhi spun his own dhoti on the
+charkha and inspired Indians to spin their own clothes, adopt Indian-made
+textiles and become self-sufficient. These efforts, along with other non-violent
+and non-cooperation measures, eventually led to India’s independence.
+
+However, by the time India was free, its share in global textile exports had
+plummeted to just 2%.
+
+Post-independence, India was economically drained. To revive the nation,
+industrialisation and mechanisation had to be prioritised, with the government
+promoting powerloom-made cloth to boost Indian textiles.
+
+Sure, the Khadi and Village Industries Commission (KVIC) was established in 1956
+to promote Khadi and other village industries. But it took a long while for
+Khadi to gain prominence and even though it's witnessing a resurgence of sorts,
+there is a duality here that hasn't gone unnoticed. 
+
+The growth and glamour we see in the headlines don’t reflect the reality
+[https://economictimes.indiatimes.com/industry/cons-products/garments-/-textiles/inefficiency-spins-mahatmas-khadi-dream-into-a-nightmare/articleshow/57213971.cms?from=mdr] 
+for many Khadi weavers. Despite the increased sales and job creation, their
+lives haven’t improved much.
+
+For instance, spinners make up about 78% of the artisans
+[https://www.hindustantimes.com/ht-insight/economy/khadi-artisans-struggle-for-economic-emancipation-101656173634507.html] 
+in the Khadi sector, but their wages are barely enough to survive. And Khadi, by
+definition, is handwoven, labour-intensive textile, leading to slow production.
+Now, traditional charkhas produce only 2 hanks (a unit of measurement for yarn
+length) of cloth per day. And the New Model Charkha (NMC) increases productivity
+to 20 hanks per day. While the KVIC’s minimum wage rate of ₹7.5 per hank
+translates to a meagre ₹150 per day for NMC users, traditional spinners,
+however, earn just ₹15 a day! To make a sustainable income, these artisans often
+take their work home, putting in long hours beyond the average eight-hour
+workday. Given the financial strain, many are forced to seek better-paying jobs
+in agriculture or construction.
+
+Their situation could improve if they could work directly with private companies
+that are revitalising Khadi. But artisans face hurdles here too. To sell their
+products directly to customers, they need a Khadi mark certificate from the
+KVIC. This requirement discourages entrepreneurship, as it could potentially
+reduce the KVIC’s influence over the Khadi industry.
+
+Moreover, there’s a significant disconnect between the industry’s growth and the
+reality faced by the Departmental Trading Units (DTUs)
+[https://www.livemint.com/news/india/low-functionality-of-kvic-trading-units-highlighted-by-cag-lack-of-analysis-on-reasons-for-closure-raises-concerns-11692031550260.html] 
+established by KVIC to manage production and sales. A recent audit by the
+Comptroller and Auditor General (CAG)
+[https://cag.gov.in/webroot/uploads/download_audit_report/2023/English-Report-No.9-of-2023-(KVIC)-064d3a96514c757.35212882.pdf] 
+revealed that of the 92 DTUs created over the years, only 18 were operational as
+of 2021, with 74 becoming defunct. And KVIC doesn’t seem to have a clear
+understanding of why this happened.
+
+Marketing is another area where KVIC could improve. About a decade ago, KVIC
+took Fab India
+[https://indianexpress.com/article/explained/cloth-idea-brand-what-is-khadi-to-whom-does-it-belong-5070625/] 
+to court for using the Khadi tag on its clothes without the proper
+certification. Fab India was allegedly passing off mill-made textiles as Khadi.
+Instead of dragging this dispute to court, KVIC could have explored a
+partnership with Fab India, leveraging its potential to elevate Khadi further.
+Connecting KVIC’s artisans with companies like FabIndia could transform the
+landscape for Khadi weavers.
+
+The challenges don’t end there. The Khadi industry also faces a new battle with
+the National Flag Code. To support the ‘Har Ghar Tiranga
+[https://www.newindianexpress.com/states/karnataka/2022/Aug/01/khadithe-icon-of-india-dying-aslow-death-due-to-poor-policy-making-2482808.html]
+’ campaign in 2021, the government amended the Flag Code of India to allow the
+national flag to be made from machine-made cotton, polyester, wool, silk,
+handspun, handwoven or Khadi bunting flags.
+
+This amendment suggests that despite promoting Khadi, the government isn’t fully
+helping support hand-spun cloth. Imagine the boost to the Khadi industry if the
+government had planned ahead and pre-ordered Khadi flags for the campaign. This
+could have revitalised the industry without amending the Flag Code and given
+Gandhian economics the respect it deserves.
+
+Now, we aren’t saying that we should abandon mechanised industries entirely. But
+we have to remember that a significant portion of India’s workforce still relies
+on age-old Gandhian principles. Neglecting them means denying Khadi the true
+recognition it deserves, even as models strut down runways wearing this fabric
+of freedom.
+
+Until next time…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20on%20how%20far%20Khadi%20has%20come%20and%20how%20much%20further%20it%20still%20needs%20to%20go.%20https%3A%2F%2Fditto.sh%2Fye8no3]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/rabppj] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/58oo1v&via=finshots&text=A%20story%20on%20how%20far%20Khadi%20has%20come%20and%20how%20much%20further%20it%20still%20needs%20to%20go.]
+.
+
+📢 Ready to simplify business and finance even further? Dive into Finshots TV,
+our YouTube channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals! Don’t
+miss out. Click 👉🏽 here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============2931718114264129723==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+15947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/N5L14Dd9N-x2159eu-nSr=
+ddcBPE=3D387"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The contrasting lives of Khadi: A Post Independence Day Special</=
+h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/khadiIDV2.j=
+pg" alt=3D"The contrasting lives of Khadi: A Post Independence Day Special =
+| Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you the story of the K=
+hadi, the freedom fabric</em></p><p><em>But here=E2=80=99s a small announce=
+ment before we begin. We=E2=80=99re hiring for multiple marketing roles at =
+Ditto Insurance - from SEO content managers to digital marketing executives=
+. If you crave an exhilarating journey that challenges you, rewards your dr=
+ive and gives you the platform to build exciting initiatives - check out ou=
+r open roles by heading over to our <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs/1/010001915947ed=
+7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/C7-qx0RtWB6A2A9-LUwHsUI3CNU=
+=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">careers page</a>.</em></p><p><em>Now, on to today=
+=E2=80=99s story.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; bo=
+rder-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:=
+relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-car=
+d-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; =
+margin:0.5em 0 0.2em">The Story</h3><p>In <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Feconomy%2F=
+khadi-products-break-records-with-over-15-lakh-crore-sales-turnover-in-2023=
+-24%2Farticle68385600.ece/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-005030=
+2b85c5-000000/ODj-zV2ka9jcNbp_mbQbhojSbgs=3D387" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">FY24</a>=
+, Khadi achieved a remarkable milestone. =E2=82=B91.5 lakh crores worth of =
+Khadi products were sold across the world. That=E2=80=99s a jaw-dropping 40=
+0% increase compared to a decade ago. But it=E2=80=99s not just sales that =
+have skyrocketed. Production has surged by 300%, hitting =E2=82=B91 lakh cr=
+ores. And employment in the industry has jumped by an impressive 80%, creat=
+ing 10 lakh new jobs.</p><p>This is precisely what =E2=80=98Make in India=
+=E2=80=99 stands for =E2=80=95 producing more within the country, creating =
+jobs and becoming self-sufficient. It=E2=80=99s the kind of progress that M=
+ahatma Gandhi would likely be proud of if he were alive today.</p><p>And to=
+ do it with Khadi, well, that's extra special.</p><p>Because Khadi isn=E2=
+=80=99t just a fabric that helped us fight for freedom; it has evolved over=
+ the years, modernising and becoming a fashion icon.</p><p>Khadi has even g=
+raced the runways at Lakme Fashion Week. Designers like Sabyasachi Mukherje=
+e and Abu Jani-Sandeep Khosla are creating magic with it for the celebrity =
+elite.</p><p>But it=E2=80=99s not just celebrities. <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Fl=
+ifestyle%2Ffashion%2Fknow-your-fabric-why-quintessential-freedom-fabric-kha=
+di-is-becoming-a-millennial-pick-6044019%2F/1/010001915947ed7f-9de1c99b-0ed=
+d-4ed5-87f1-0050302b85c5-000000/Ni91B_AJENKAYCM_QIdTFMIzFx8=3D387" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">Young folks</a> are embracing Khadi too. It=E2=80=99s a fabric th=
+at=E2=80=99s stood the test of time, keeping you cool in summer and warm in=
+ winter. And now, new-age companies are tapping into their creative side to=
+ make Khadi even more appealing to the younger generation. The industry=E2=
+=80=99s turnover is so impressive that it can rival big players like FMCG g=
+iants or <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.fortuneindia.com%2Flong-reads%2Frise-of-the-1-lakh-crore-club%2F114962=
+/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/0mLEBm9dJHR=
+ekE973fzc2B-mP8Y=3D387" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">PSU banks</a>. For context, banks=
+ like Bank of Baroda and Canara Bank only crossed the =E2=82=B91 lakh crore=
+ income mark last year. So, Khadi=E2=80=99s achievement is nothing short of=
+ extraordinary.</p><p>That might make you think that the Khadi revolution i=
+s bettering lives of the artisans and weavers. After all, job creation and =
+increased sales should mean higher incomes and greater self-sufficiency, ri=
+ght? It sounds a lot like <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.mkgandhi.org%2Farticles%2Feconomics-of-khadi.php/1/01=
+0001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/d0Wu3FJz7vNba3Bx=
+5XufFKeOJAE=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">Gandhian economics</a> coming to life =
+=E2=80=94 minimising wants, fostering self-reliance and promoting a homemad=
+e culture.</p><p>But the reality is a bit more complicated.</p><p>While Kha=
+di=E2=80=99s popularity is on the rise, the benefits of this growth aren=E2=
+=80=99t trickling down to the people who actually make Khadi. Despite the s=
+upport artisans and weavers receive, there are still challenges that hinder=
+ their progress.</p><p>Let=E2=80=99s break it down.</p><p>Khadi became a sy=
+mbol of self-sufficiency and a weapon in the fight for freedom during colon=
+ial rule as we already noted. Before the British arrived, India produced <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffabriclore=
+.com%2Fblogs%2Fjournal%2Fhistory-of-indian-textile%3Fsrsltid=3DAfmBOoqfU1K5=
+J0gAVaiYHR9EmF1EDOXhzxmS6RzZq-Zvp74h350_uFM0/1/010001915947ed7f-9de1c99b-0e=
+dd-4ed5-87f1-0050302b85c5-000000/ZFSqwAdAkS9swUin_gK7mnSxdSI=3D387" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">25%</a> of the world=E2=80=99s textiles. This is one of the re=
+asons why Europeans were so interested to trade with India.</p><p>But trade=
+ was just a pretext. They saw India=E2=80=99s hardworking hands and cheap l=
+abour and made colonisation their primary goal. This was at a time when Eur=
+ope was industrialising, and machine-made textiles (with Indian prints like=
+ Calico) began showing up on the market. Britain saw an opportunity here an=
+d began shipping raw cotton from India. They used to cotton to make finishe=
+d goods and exported them back to India with relaxed duties. Meanwhile, the=
+y imposed draconian taxes on Indian clothing exports, essentially decimatin=
+g our textiles industry. All this allowed <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fscroll.in%2Farticle%2F1030276%2Findia-at-=
+75-khadi-was-an-integral-part-of-the-freedom-struggle-where-is-handspun-fab=
+ric-today/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/8K=
+BOtxSDoCnZOlzBeCYgQLxt548=3D387" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">British-made goods to do=
+minate</a> the market.</p><p>This exploitation sparked Gandhian economics. =
+Gandhi spun his own dhoti on the charkha and inspired Indians to spin their=
+ own clothes, adopt Indian-made textiles and become self-sufficient. These =
+efforts, along with other non-violent and non-cooperation measures, eventua=
+lly led to India=E2=80=99s independence.</p><p>However, by the time India w=
+as free, its share in global textile exports had plummeted to just 2%.</p><=
+p>Post-independence, India was economically drained. To revive the nation, =
+industrialisation and mechanisation had to be prioritised, with the governm=
+ent promoting powerloom-made cloth to boost Indian textiles.</p><p>Sure, th=
+e Khadi and Village Industries Commission (KVIC) was established in 1956 to=
+ promote Khadi and other village industries. But it took a long while for K=
+hadi to gain prominence and even though it's witnessing a resurgence of sor=
+ts, there is a duality here that hasn't gone unnoticed. </p><p>The growth a=
+nd glamour we see in the headlines <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fcons-p=
+roducts%2Fgarments-%2F-textiles%2Finefficiency-spins-mahatmas-khadi-dream-i=
+nto-a-nightmare%2Farticleshow%2F57213971.cms%3Ffrom=3Dmdr/1/010001915947ed7=
+f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/4qg5xyv4Et3XaFoccj_uCgHsNOo=
+=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">don=E2=80=99t reflect the reality</a> for many Kh=
+adi weavers. Despite the increased sales and job creation, their lives have=
+n=E2=80=99t improved much.</p><p>For instance, spinners make up about <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustan=
+times.com%2Fht-insight%2Feconomy%2Fkhadi-artisans-struggle-for-economic-ema=
+ncipation-101656173634507.html/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0=
+050302b85c5-000000/hymgSHwmulVwAijvRIzg8bhNmgg=3D387" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">78%=
+ of the artisans</a> in the Khadi sector, but their wages are barely enough=
+ to survive. And Khadi, by definition, is handwoven, labour-intensive texti=
+le, leading to slow production. Now, traditional charkhas produce only 2 ha=
+nks (a unit of measurement for yarn length) of cloth per day. And the New M=
+odel Charkha (NMC) increases productivity to 20 hanks per day. While the KV=
+IC=E2=80=99s minimum wage rate of =E2=82=B97.5 per hank translates to a mea=
+gre =E2=82=B9150 per day for NMC users, traditional spinners, however, earn=
+ just =E2=82=B915 a day! To make a sustainable income, these artisans often=
+ take their work home, putting in long hours beyond the average eight-hour =
+workday. Given the financial strain, many are forced to seek better-paying =
+jobs in agriculture or construction.</p><p>Their situation could improve if=
+ they could work directly with private companies that are revitalising Khad=
+i. But artisans face hurdles here too. To sell their products directly to c=
+ustomers, they need a Khadi mark certificate from the KVIC. This requiremen=
+t discourages entrepreneurship, as it could potentially reduce the KVIC=E2=
+=80=99s influence over the Khadi industry.</p><p>Moreover, there=E2=80=99s =
+a significant disconnect between the industry=E2=80=99s growth and the real=
+ity faced by the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.livemint.com%2Fnews%2Findia%2Flow-functionality-of-kvic-tradin=
+g-units-highlighted-by-cag-lack-of-analysis-on-reasons-for-closure-raises-c=
+oncerns-11692031550260.html/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050=
+302b85c5-000000/3y7RZpsVd-fGjNRSAzpy0oR5dvg=3D387" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">Depart=
+mental Trading Units (DTUs)</a> established by KVIC to manage production an=
+d sales. A recent <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fcag.gov.in%2Fwebroot%2Fuploads%2Fdownload_audit_report%2F2023%2FE=
+nglish-Report-No.9-of-2023-(KVIC)-064d3a96514c757.35212882.pdf/1/0100019159=
+47ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/vq6Ye3b3T2qpqr6Lyar5E3TS=
+gM8=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">audit by the Comptroller and Auditor General (=
+CAG)</a> revealed that of the 92 DTUs created over the years, only 18 were =
+operational as of 2021, with 74 becoming defunct. And KVIC doesn=E2=80=99t =
+seem to have a clear understanding of why this happened.</p><p>Marketing is=
+ another area where KVIC could improve. About a decade ago, KVIC took <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress=
+.com%2Farticle%2Fexplained%2Fcloth-idea-brand-what-is-khadi-to-whom-does-it=
+-belong-5070625%2F/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-=
+000000/aXq2Hdbnp0Au_ktFglUGXo0cwTE=3D387" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">Fab India</a> t=
+o court for using the Khadi tag on its clothes without the proper certifica=
+tion. Fab India was allegedly passing off mill-made textiles as Khadi. Inst=
+ead of dragging this dispute to court, KVIC could have explored a partnersh=
+ip with Fab India, leveraging its potential to elevate Khadi further. Conne=
+cting KVIC=E2=80=99s artisans with companies like FabIndia could transform =
+the landscape for Khadi weavers.</p><p>The challenges don=E2=80=99t end the=
+re. The Khadi industry also faces a new battle with the National Flag Code.=
+ To support the =E2=80=98<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.newindianexpress.com%2Fstates%2Fkarnataka%2F2022%2FAug=
+%2F01%2Fkhadithe-icon-of-india-dying-aslow-death-due-to-poor-policy-making-=
+2482808.html/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000=
+/lpzbhsLP_td-Gd1xvIy6tLX6ZjE=3D387" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">Har Ghar Tiranga</a>=
+=E2=80=99 campaign in 2021, the government amended the Flag Code of India t=
+o allow the national flag to be made from machine-made cotton, polyester, w=
+ool, silk, handspun, handwoven or Khadi bunting flags.</p><p>This amendment=
+ suggests that despite promoting Khadi, the government isn=E2=80=99t fully =
+helping support hand-spun cloth. Imagine the boost to the Khadi industry if=
+ the government had planned ahead and pre-ordered Khadi flags for the campa=
+ign. This could have revitalised the industry without amending the Flag Cod=
+e and given Gandhian economics the respect it deserves.</p><p>Now, we aren=
+=E2=80=99t saying that we should abandon mechanised industries entirely. Bu=
+t we have to remember that a significant portion of India=E2=80=99s workfor=
+ce still relies on age-old Gandhian principles. Neglecting them means denyi=
+ng Khadi the true recognition it deserves, even as models strut down runway=
+s wearing this fabric of freedom.</p><p>Until next time=E2=80=A6</p><p><em>=
+Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%25=
+20on%2520how%2520far%2520Khadi%2520has%2520come%2520and%2520how%2520much%25=
+20further%2520it%2520still%2520needs%2520to%2520go.%2520https%253A%252F%252=
+Fditto.sh%252Fye8no3/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c=
+5-000000/lQkvLx7gPjsLQR9-IZFp-slTefE=3D387" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>,=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.lin=
+kedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Frabpp=
+j/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/6Z5OTBmiel=
+l_DEjZyhvjGOQkEVY=3D387" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2F=
+tweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F58oo1v%26via=3Dfinshots%26text=3DA%252=
+0story%2520on%2520how%2520far%2520Khadi%2520has%2520come%2520and%2520how%25=
+20much%2520further%2520it%2520still%2520needs%2520to%2520go./1/010001915947=
+ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/5FMyHkdo3WB5wkfRRwioUQ3fk7=
+8=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready to simplify=
+ business and finance even further? Dive into Finshots TV, our YouTube chan=
+nel, where we break down the latest in business and finance into easy-to-un=
+derstand videos =E2=80=94 just like our newsletter, but with visuals! Don=
+=E2=80=99t miss out. Click <strong><strong><strong><strong>=F0=9F=91=89=F0=
+=9F=8F=BD</strong></strong></strong></strong> <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000=
+1915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/c9nadCKEqruJit6JRUG=
+ScwvCBko=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">here</a> to hit that subscribe button and=
+ join the Finshots community today!</p><!--kg-card-begin: hr--><hr style=3D=
+"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding=
+:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100=
+%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to=
+-increase-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"=
+>=F0=9F=9A=A8Term Life Insurance Prices are About to INCREASE!</h3><!--kg-c=
+ard-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"http=
+s://cdn.finshots.app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM=
+.jpeg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em=
+ auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><=
+p>A prominent insurer is set to raise their term insurance rates in the nex=
+t few weeks. This means if you don=E2=80=99t secure a term plan now, your p=
+remiums could significantly go up!</p><p>Here=E2=80=99s why this matters: W=
+hen you purchase a term life insurance policy, you pay a premium or a small=
+ fee each year to protect against financial risks. In the unfortunate event=
+ of your passing, the insurance company pays out a substantial sum to your =
+family or loved ones.</p><p>The best part? By buying early, you can lock in=
+ your premiums, ensuring they're not affected by any future rate hikes.</p>=
+<p>If you've been considering a term plan, now is the perfect time to act. =
+To assist you in the process, our advisory team at Ditto is here to help. C=
+lick on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fditto.sh%2F6zcpdu/1/010001915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85=
+c5-000000/F2H8QHYOfpZij5FKSIoFMNi8OZU=3D387" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">link here</a=
+> to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001915947ed7f-9de1c99b-0edd-4ed5-87=
+f1-0050302b85c5-000000/wUqwVHXkxuKZHpJqo1NlQXzR4oM=3D387" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001915947ed7f-9de1c99b-0edd-4ed=
+5-87f1-0050302b85c5-000000/OXaDxXG1v0pMgWjhaxNVaB2Lus4=3D387" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019159=
+47ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/e0Sdn79QVsVUQ7Fi1uB_ZT8m=
+6iw=3D387" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F2ee29d73-81f1-42d6-b88a-ceb3369ec962%2F/1/010001=
+915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/O5K12LWlXQgAoyTskhaC=
+WWvcj9g=3D387" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+915947ed7f-9de1c99b-0edd-4ed5-87f1-0050302b85c5-000000/w-vXMge3cn41IywJkqCz=
+kX3-wSs=3D387" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2931718114264129723==--

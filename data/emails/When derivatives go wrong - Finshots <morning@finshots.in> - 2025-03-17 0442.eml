@@ -1,0 +1,517 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6e8a:b0:1f3:3336:da71 with SMTP id xx10csp2027855pzb;
+        Sun, 16 Mar 2025 20:42:10 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGQfnuWbtCHov54xLq0Rd7o78i/V/x48uHYj4WQWvwSi26nGPVuDnrewaFH9T9QvRbGpRjH
+X-Received: by 2002:a05:6214:f6b:b0:6e6:591b:fa62 with SMTP id 6a1803df08f44-6eaea9f0300mr141891206d6.5.1742182930025;
+        Sun, 16 Mar 2025 20:42:10 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1742182930; cv=none;
+        d=google.com; s=arc-20240605;
+        b=jklZxwzZZKbGtIt30WJqR/CH3Sfdkjm3Ufe8r74z8+SNBN/METyXvavUtGCPE8+ohM
+         f538hPLP0EU+We9lTS6VstDmwEl/9sCBJNl/L+oJAFLGhK4EoVQFIAGvkqMt6ecM5tWS
+         RZrpcKrqXS0YBwP+RMK56PkfngyQM4FeJrX0at3SL5GSUXaog1eVOw26n+2WBI8DJcLP
+         MjZ+JIQRu5tXZH+duueXEpYY9Z7Fgy764uGlqoosvjLJg2Xsmw2ckAtnPUnPXR2x5x6s
+         Bp/mTF9SjrJcKhZKFgA3+XpPbDGWaONKUs21TH79boQGljjI50Q/1eBHxBwci8/niCyD
+         BHxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=TWymdbTlc78K7tmNxGAusvGHrq6b0g+stsFA3rfZZvg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=jQPLsaFj0KF9D1/JYsAvBbORAddm4bCeACrnQxnvmQqnC+OfPzcT16Z1PcIVhn0AK/
+         RfJF906eGPpYYz5Fh+0X9ntaeG6YuEFemGPWpTVbLOmYMOTOyCwjtN9gQxM7cJeBuwp8
+         W8R56a0qCc/brQC9vr1GwJ6jQI5BTYJUjFynNQyfWzL85YNu3jHDRgP7oV2SFgZgKD9/
+         U4ZBjcI1YhHc74ZxLFOTuRA9pqaMQnTojSzaS+9VIvs9OXvkkKvSmpqfxPBT47fPNuMT
+         0YplHsr2343rVxNQnfV+XXEukeMXsUQW9WIPQKdsaTSRo7Mwbu7yUpRCDRCvD0A4yQKH
+         GAzw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="JqcN/J8n";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="a/hC2E8Y";
+       spf=pass (google.com: domain of 01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@mailer.finshots.in designates 54.240.11.69 as permitted sender) smtp.mailfrom=01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@mailer.finshots.in
+Return-Path: <01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@mailer.finshots.in>
+Received: from a11-69.smtp-out.amazonses.com (a11-69.smtp-out.amazonses.com. [54.240.11.69])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6eade20ededsi90619546d6.120.2025.03.16.20.42.09
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 16 Mar 2025 20:42:10 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@mailer.finshots.in designates 54.240.11.69 as permitted sender) client-ip=54.240.11.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="JqcN/J8n";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="a/hC2E8Y";
+       spf=pass (google.com: domain of 01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@mailer.finshots.in designates 54.240.11.69 as permitted sender) smtp.mailfrom=01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1742182929;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=S09rU9pw6O/PFeK1LudqMJHlFk04tpo6sFBb4EJFlZE=;
+	b=JqcN/J8n40lD6jZD7++1TRH0f4oElKl7TTTSKw4L5O1wyghi2WUG1Dv9S8YEnYql
+	0isUF3aKAoUkpq5CETrTi/5P52Qr6kS170Pb1W3M6RJl9FuzplqS7pVabcKqqyoWBJ1
+	e287FK0ZbRtqyO2Bc/q64RokO4q7m7S52rp/GbJk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1742182929;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=S09rU9pw6O/PFeK1LudqMJHlFk04tpo6sFBb4EJFlZE=;
+	b=a/hC2E8YBOpQ3dxmPTLjyxHUeXUm2B84Vz97fV1NXR/DOM/H4E/jzUkrW+NT3v8m
+	g04DIBwO8yjWX2Tbup6hPwRwZEwmtStihjADpcwncdR7C4IWORfsnHO2pKJQ82I48Ue
+	pEGflbk/GBJIdIJVI1YaJHrfE8a99sVY7EpPfy/k=
+Content-Type: multipart/alternative;
+ boundary="===============5999053738171437422=="
+MIME-Version: 1.0
+Subject: When derivatives go wrong
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 17 Mar 2025 03:42:09 +0000
+Message-ID: <01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.17-54.240.11.69
+
+--===============5999053738171437422==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down how derivatives mismanagement can have massive negative repercussions, as we saw with IndusInd Bank, and why the RBI is investigating other banks for their forex derivatives exposure.
+
+Meanwhile, here’s how Reliance Power, Tata Power, Adani Power are minting FREE Money!
+
+Did you know power companies get paid to keep power plants idle? But why? Find out here.
+
+
+The Story
+
+Barings, the UK’s oldest merchant bank, appointed Nick Leeson as a derivatives trader for its Singapore office.
+
+Leeson’s job was to make low-risk profits through arbitrage. Now it’s a fancy way of saying buy low in one market, sell high in another simultaneously, and pocket the difference. Specifically, Leeson’s job was to profit from minor price differences in Nikkei 225 futures contracts between the Osaka Securities Exchange in Japan and the Singapore International Monetary Exchange (SIMEX).
+
+For the uninitiated, futures contracts are a type of derivative or simply financial contracts that derive their value from the underlying assets (here, the Nikkei 225).
+
+Pretty straightforward, right? 
+
+However, Leeson didn’t just stick to arbitrage. Instead, he retained the futures contracts for longer periods, hoping to make much larger profits by betting on the rise of the Nikkei 225 Index. And his crafty strategy bore fruit, too. He made massive sums for the London bank, sometimes to the tune of 10% of the bank’s overall profit. 
+
+However, his speculative trades were unhedged, meaning he was betting only on the rising index without any protection if it fell. Thus, he had no safety net. Soon enough, his bets started going downhill with the decline of the Nikkei Index, and his losses began accumulating.
+
+What he did next was even more glaring, to say the least.
+
+Rather than reporting the losses, Leeson hid them in a secret account, initially meant for tracking trading errors. 
+
+But that wasn’t his only trick.
+
+Since he was trading futures contracts, which settle at a later date, he didn’t immediately have to book losses. Further, instead of closing bad trades and accounting for losses, he doubled down, placing even bigger bets in hopes of recovering what he had lost. 
+
+Essentially, he was gambling on the market bouncing back in his favour. This allowed him to push losses into the future, never booking them in the present. Meanwhile, he recorded any small profits that he made immediately. Thus, this accounting mismatch created a financial illusion that Barings Bank was making money when, in reality, it was drowning in losses, ballooning to twice the bank’s capital. And when the truth finally surfaced, Barings Bank collapsed overnight in 1995!
+
+But why are we talking about it today?
+
+Because just a few days ago, IndusInd Bank disclosed lapses in its derivatives accounting.
+
+Now, we’re not drawing exact parallels because the Barings case was an outright fraud by a single trader that went rogue. Rather, we are emphasising the accounting mismatches in the banks’ derivatives exposure. The news sent IndusInd’s stock nosediving over 27%, wiping out ₹19,000 crores in market value. While there’s no rogue trader here, unlike the infamous Barings Bank collapse, it still raises concerns about how banks handle complex financial instruments.
+
+For more context, let’s unwrap what exactly happened at IndusInd Bank.
+
+IndusInd had a large forex derivatives exposure. The problem was that it didn’t account for losses properly. While other banks followed RBI’s instructions and accounted for mark-to-market (MTM) losses on their forex derivative books, IndusInd didn’t. Worse, it didn’t hedge its forex positions either.
+
+Now, MTM simply means valuing assets at their current market price, not the price at which they were initially bought. So if a bank holds forex derivatives and their value drops, it must immediately record the loss in its books. IndusInd, however, chose not to do this.
+
+Then there’s hedging. When a bank takes on foreign currency exposure, it’s exposed to fluctuations in exchange rates. To avoid surprises, it can hedge the risk, where the bank pays a small fee upfront to lock in exchange rates and shield itself from future losses. And when these forex trades are settled, the bank either books a gain or a loss.
+
+But IndusInd had massive unhedged forex positions, and when things went south, it racked up huge losses. Worse, instead of booking them outright, the bank disguised them as “receivables” and even classified them as intangible assets on its balance sheet. 
+
+Now, they would have accounted for these losses gradually, but the RBI’s 2023 rule came their way. Now they had to classify their derivatives portfolio and disclose this information in their financial statements. It was then that Indusind’s major gaps in managing its risks got exposed.
+
+But why do banks even deal with derivatives, in the first place?
+
+Look, banks are constantly trading. Currencies, bonds, stocks, interest rates, commodities, you name it. But they don’t just buy and sell these assets outright. They often use derivatives to hedge risks, speculate, or enhance returns. 
+
+For instance, say a bank lends money in dollars but collects payments in rupees. If the rupee weakens, it loses money. To avoid this, it can lock in exchange rates using a forex swap or forward contract, shielding itself from currency swings. 
+
+Second, managing interest rate risks. Banks borrow and lend at different interest rates. If rates suddenly spike, their cost of borrowing rises, squeezing margins. To protect themselves, they use interest rate swaps, where they agree to exchange fixed-rate payments for floating-rate ones or vice versa to balance risks.
+
+Last but not least, derivatives are speculation for profit. Not all derivative trades are for risk management. Banks also actively bet on movements in interest rates, commodities, or currencies to make quick gains. But if these bets go wrong, the losses can quickly spiral out of control.
+
+That’s where mismanagement comes in.
+
+Look, derivatives can be potent tools, no doubt. However, they can be double-edged swords, too. If a bank doesn’t track its derivative positions correctly due to accounting lapses, poor risk controls, or aggressive bets, the losses can quietly snowball.
+
+That’s why the RBI is now cracking down harder on how banks manage their derivative books. It has asked other banks with significant forex derivative exposures to disclose their risk positions to ensure a bigger problem isn’t lurking beneath the surface.
+
+While IndusInd’s case isn’t a scandal, it reminds us of the importance of confidence in the banking system. Folks like you and me place our trust in banks. And if their internal systems aren’t in place or their accounting isn’t done correctly, they might incur losses, eroding our trust.
+
+That’s exactly what happened to IndusInd, which lost a whopping market value in a matter of a few hours.
+
+Needless to say, banks can’t afford to be careless with their risk management. One slip-up, and public trust goes out of the window and winning it back is an arduous climb back.
+
+Until next time...
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============5999053738171437422==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/yoeRLl_JG9XW0DQgQNQ7S=
+f9yc6o=3D417"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">When derivatives go wrong</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/derivative-=
+-1-.jpg" alt=3D"When derivatives go wrong | Finshots Daily Newsletter" styl=
+e=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down how derivatives mismanagement can have mass=
+ive negative repercussions, as we saw with IndusInd Bank, and why the RBI i=
+s investigating other banks for their forex derivatives exposure.</em></p><=
+p>Meanwhile, here=E2=80=99s how Reliance Power, Tata Power, Adani Power are=
+ minting FREE Money!<br><br>Did you know power companies get paid to keep p=
+ower plants idle? But why? Find out <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fyoutu.be%2FbkesE-MW4W4/1/01000195a231d465-c19c8=
+77f-0583-4278-beb5-5fec952f32c3-000000/vzi8BlIk9MyOrTRI7sAfypoe1Uk=3D417" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">here</a>.</p><hr style=3D"border:0; border-top:1px solid #=
+e3e9ed; display:block; height:1px; padding:0; position:relative; width:100%=
+; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"=
+font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Bar=
+ings, the UK=E2=80=99s oldest merchant bank, appointed Nick Leeson as a der=
+ivatives trader for its Singapore office.</p><p>Leeson=E2=80=99s job was to=
+ make low-risk profits through arbitrage. Now it=E2=80=99s a fancy way of s=
+aying buy low in one market, sell high in another simultaneously, and pocke=
+t the difference. Specifically, Leeson=E2=80=99s job was to profit from min=
+or price differences in Nikkei 225 futures contracts between the <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.investopedia.c=
+om%2Fterms%2Fb%2Fbaringsbank.asp/1/01000195a231d465-c19c877f-0583-4278-beb5=
+-5fec952f32c3-000000/WkKY6Yp_JQ4EgGv9syoGA7K2NUo=3D417" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>Osaka Securities Exchange in Japan and the Singapore International Moneta=
+ry Exchange (SIMEX)</u></a>.</p><p>For the uninitiated, futures contracts a=
+re a type of derivative or simply financial contracts that derive their val=
+ue from the underlying assets (here, the Nikkei 225).</p><p>Pretty straight=
+forward, right?=C2=A0</p><p>However, Leeson didn=E2=80=99t just stick to ar=
+bitrage. Instead, he retained the futures contracts for longer periods, hop=
+ing to make much larger profits by betting on the rise of the Nikkei 225 In=
+dex. And his crafty strategy bore fruit, too. He made massive sums for the =
+London bank, sometimes to the tune of <a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2F2020%2F02%2F26%2Fbarings-colla=
+pse-25-years-on-what-the-industry-learned-after-one-man-broke-a-bank.html/1=
+/01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/EJWB6KIncA3X0=
+pC_KTBiKoODA_I=3D417" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>10% of the bank=E2=80=99s overal=
+l profit</u></a>.=C2=A0</p><p>However, his speculative trades were unhedged=
+, meaning he was betting only on the rising index without any protection if=
+ it fell. Thus, he had no safety net. Soon enough, his bets started going d=
+ownhill with the decline of the Nikkei Index, and his losses began accumula=
+ting.</p><p>What he did next was even more glaring, to say the least.</p><p=
+>Rather than reporting the losses, Leeson hid them in a secret account, ini=
+tially meant for tracking trading errors.=C2=A0</p><p>But that wasn=E2=80=
+=99t his only trick.</p><p>Since he was trading futures contracts, which se=
+ttle at a later date, he didn=E2=80=99t immediately have to book losses. Fu=
+rther, instead of closing bad trades and accounting for losses, he doubled =
+down, placing even bigger bets in hopes of recovering what he had lost.=C2=
+=A0</p><p>Essentially, he was gambling on the market bouncing back in his f=
+avour. This allowed him to push losses into the future, never booking them =
+in the present. Meanwhile, he recorded any small profits that he made immed=
+iately. Thus, this accounting mismatch created a financial illusion that Ba=
+rings Bank was making money when, in reality, it was drowning in losses, ba=
+llooning to twice the bank=E2=80=99s capital. And when the truth finally su=
+rfaced, Barings Bank collapsed overnight in 1995!=09</p><p>But why are we t=
+alking about it today?</p><p>Because just a few days ago, IndusInd Bank dis=
+closed lapses in its derivatives accounting.</p><p>Now, we=E2=80=99re not d=
+rawing exact parallels because the Barings case was an outright fraud by a =
+single trader that went rogue. Rather, we are emphasising the accounting mi=
+smatches in the banks=E2=80=99 derivatives exposure. The news sent IndusInd=
+=E2=80=99s stock nosediving over <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.newindianexpress.com%2Fbusiness%2F2025%2FMar%2=
+F12%2Frbi-asks-for-forex-derivative-exposure-details-from-banks/1/01000195a=
+231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/8C45oJfrmgfHKMD-IWkn8_y=
+mSe8=3D417" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>27%, wiping out =E2=82=B919,000 crores in =
+market value</u></a>. While there=E2=80=99s no rogue trader here, unlike th=
+e infamous Barings Bank collapse, it still raises concerns about how banks =
+handle complex financial instruments.</p><p>For more context, let=E2=80=99s=
+ <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.new=
+indianexpress.com%2Fbusiness%2F2025%2FMar%2F12%2Frbi-asks-for-forex-derivat=
+ive-exposure-details-from-banks/2/01000195a231d465-c19c877f-0583-4278-beb5-=
+5fec952f32c3-000000/2W2kgbzPFtCIQn8Hxm6-lHrzRho=3D417" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>unwrap</u></a> what exactly happened at IndusInd Bank.</p><p>IndusInd had =
+a large forex derivatives exposure. The problem was that it didn=E2=80=99t =
+account for losses properly. While other banks followed RBI=E2=80=99s instr=
+uctions and accounted for mark-to-market (MTM) losses on their forex deriva=
+tive books, IndusInd didn=E2=80=99t. Worse, it didn=E2=80=99t hedge its for=
+ex positions either.</p><p>Now, MTM simply means valuing assets at their cu=
+rrent market price, not the price at which they were initially bought. So i=
+f a bank holds forex derivatives and their value drops, it must immediately=
+ record the loss in its books. IndusInd, however, chose not to do this.</p>=
+<p>Then there=E2=80=99s hedging. When a bank takes on foreign currency expo=
+sure, it=E2=80=99s exposed to fluctuations in exchange rates. To avoid surp=
+rises, it can hedge the risk, where the bank pays a small fee upfront to lo=
+ck in exchange rates and shield itself from future losses. And when these f=
+orex trades are settled, the bank either books a gain or a loss.</p><p>But =
+IndusInd had massive <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.newindianexpress.com%2Fbusiness%2F2025%2FMar%2F12%2Frbi-as=
+ks-for-forex-derivative-exposure-details-from-banks/3/01000195a231d465-c19c=
+877f-0583-4278-beb5-5fec952f32c3-000000/BNhrL0XaNoVr5QhOiVo4-dqbPhc=3D417" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>unhedged forex positions</u></a>, and when things went=
+ south, it racked up huge losses. Worse, instead of booking them outright, =
+the bank disguised them as =E2=80=9Creceivables=E2=80=9D and even classifie=
+d them as intangible assets on its balance sheet.=C2=A0</p><p>Now, they wou=
+ld have accounted for these losses gradually, but the RBI=E2=80=99s 2023 ru=
+le came their way. Now they had to classify their derivatives portfolio and=
+ disclose this information in their financial statements. It was then that =
+Indusind=E2=80=99s major gaps in managing its risks got exposed.</p><p>But =
+why do banks even deal with derivatives, in the first place?</p><p>Look, ba=
+nks are constantly trading. Currencies, bonds, stocks, interest rates, comm=
+odities, you name it. But they don=E2=80=99t just buy and sell these assets=
+ outright. They often use derivatives to hedge risks, speculate, or enhance=
+ returns.=C2=A0</p><p>For instance, say a bank lends money in dollars but c=
+ollects payments in rupees. If the rupee weakens, it loses money. To avoid =
+this, it can lock in exchange rates using a forex swap or forward contract,=
+ shielding itself from <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.futurelearn.com%2Finfo%2Fcourses%2Frisk-management%2F0%2=
+Fsteps%2F39291/1/01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-0000=
+00/q8ZOkLX2dKF05IRfmz-Vw20LvUw=3D417" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>currency swings<=
+/u></a>.=C2=A0</p><p>Second, managing interest rate risks. Banks borrow and=
+ lend at different interest rates. If rates suddenly spike, their cost of b=
+orrowing rises, squeezing margins. To protect themselves, they use interest=
+ rate swaps, where they agree to exchange fixed-rate payments for floating-=
+rate ones or vice versa to balance risks.</p><p>Last but not least, derivat=
+ives are speculation for profit. Not all derivative trades are for risk man=
+agement. Banks also actively bet on movements in interest rates, commoditie=
+s, or currencies to make quick gains. But if these bets go wrong, the losse=
+s can quickly spiral out of control.</p><p>That=E2=80=99s where mismanageme=
+nt comes in.</p><p>Look, derivatives can be potent tools, no doubt. However=
+, they can be double-edged swords, too. If a bank doesn=E2=80=99t track its=
+ derivative positions correctly due to accounting lapses, poor risk control=
+s, or aggressive bets, the losses can quietly snowball.</p><p>That=E2=80=99=
+s why the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.moneycontrol.com%2Fnews%2Fbusiness%2Frbi-starts-industry-wide-review-=
+of-derivative-positions-after-indusind-bank-fiasco-12962797.html/1/01000195=
+a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/xnYK9oylgpLHh2-bdM732s=
+agmwM=3D417" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><u>RBI is now cracking down </u></a>harder o=
+n how banks manage their derivative books. It has asked other banks with si=
+gnificant forex derivative exposures to disclose their risk positions to en=
+sure a bigger problem isn=E2=80=99t lurking beneath the surface.</p><p>Whil=
+e IndusInd=E2=80=99s case isn=E2=80=99t a scandal, it reminds us of the imp=
+ortance of confidence in the banking system. Folks like you and me place ou=
+r trust in banks. And if their internal systems aren=E2=80=99t in place or =
+their accounting isn=E2=80=99t done correctly, they might incur losses, ero=
+ding our trust.</p><p>That=E2=80=99s exactly what happened to IndusInd, whi=
+ch lost a whopping market value in a matter of a few hours.</p><p>Needless =
+to say, banks can=E2=80=99t afford to be careless with their risk managemen=
+t. One slip-up, and public trust goes out of the window and winning it back=
+ is an arduous climb back.</p><p>Until next time...</p><p><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story o=
+n=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explanation%2520of%2520how%2520=
+derivatives%2520mismanagement%2520can%2520have%2520massive%2520negative%252=
+0repercussions%252C%2520as%2520we%2520saw%2520with%2520IndusInd%2520Bank.%2=
+520https%253A%252F%252Fditto.sh%252Fx95s5a/1/01000195a231d465-c19c877f-0583=
+-4278-beb5-5fec952f32c3-000000/Vy8JbkDPzcT1bDe1QN6OXwA8Et4=3D417" rel=3D"no=
+referrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=
+=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%=
+2F8u5kr6/1/01000195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/Nzj=
+56FXog_not4BpjqoQS88Zhn0=3D417" rel=3D"noreferrer" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftwee=
+t%3Furl=3Dhttps:%2F%2Fditto.sh%2Fjd6tie%26via=3Dfinshots%26text=3DAn%2520ex=
+planation%2520of%2520how%2520derivatives%2520mismanagement%2520can%2520have=
+%2520massive%2520negative%2520repercussions%252C%2520as%2520we%2520saw%2520=
+with%2520IndusInd%2520Bank./1/01000195a231d465-c19c877f-0583-4278-beb5-5fec=
+952f32c3-000000/oax817abkqWVi3Tc3gwG4OkNgvM=3D417" rel=3D"noreferrer" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><e=
+m style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"bord=
+er:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; p=
+osition:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h=
+3 id=3D"only-17-of-millennials-have-a-term-plan%E2%9D%97" style=3D"font-siz=
+e:26px; font-weight:700; margin:0.5em 0 0.2em">Only 17% of millennials have=
+ a term plan=E2=9D=97</h3><p>Here=E2=80=99s why getting a term plan early c=
+an do wonders for you &amp; your family:</p><p>=E2=9C=85<strong style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">Protection</strong>: Simply put, term in=
+surance is where you pay a small amount of money in exchange for a large am=
+ount of protection. This protection usually kicks in in the event the polic=
+yholder passes away.</p><p>But not just that, if you ever develop a critica=
+l illness (eg. cancer) and have to quit your job, a term plan can give you =
+a lump sum amount to make up for the lost income.</p><p>=E2=9C=85<strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">Secure Your Parents</strong>: A=
+s your parents near retirement, they may start to rely on your income. And =
+so, a term plan will give you peace knowing that they'll be financially sup=
+ported even in your absence.</p><p>=E2=9C=85<strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))">Low Premiums Forever</strong>: A term plan of =E2=82=
+=B91 crore will cost you much lower premiums at 25 years than at 35. You ca=
+n even get a =E2=82=B91 crore cover for as little as =E2=82=B910,000 a year=
+ if you are young and healthy. Plus, once these premiums are locked in, the=
+y remain the same throughout the term!</p><p>So don=E2=80=99t delay it! As =
+they say, =E2=80=9CThe best time to buy term insurance was yesterday; the n=
+ext best time is today.=E2=80=9D</p><p><a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F06jff6%3Fref=3Dfinshots.in/1/0100=
+0195a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/jRLr4RFeXCyObt1UTC=
+M4bl6llQs=3D417" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">Click here to book a FR=
+EE call</a>=C2=A0with Ditto Insurance=E2=80=99s certified advisors and get =
+your personalised term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195a231d465-c19c877f-0583-4278-be=
+b5-5fec952f32c3-000000/txn4IMTbH4qOHRrzi4oNkFgUrF8=3D417" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195a231d465-c19c877f-0583-427=
+8-beb5-5fec952f32c3-000000/O0buG4m8Xn7thFToMvdo-pdT1BA=3D417" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000195a2=
+31d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/H5bCetavJPYYUCnzA5ZL_GMQ=
+2GQ=3D417" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc057a572-79a6-4c6a-9ac0-8de8850a2d10%2F/1/010001=
+95a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/7hpwIOVWAt7E5CVx_tOp=
+TAfbU9Q=3D417" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95a231d465-c19c877f-0583-4278-beb5-5fec952f32c3-000000/2Ix_lokA7ilIw6PzpmPq=
+BAOncwo=3D417" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5999053738171437422==--

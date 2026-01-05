@@ -1,0 +1,608 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a301:0:b0:374:b720:f0c6 with SMTP id c1csp1549714wrb;
+        Tue, 3 Sep 2024 00:14:58 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGgSW7leruAi4iQytiRzcNkwl5n8oeLF0egBCQsuGP7Z6r8AuTbsnznynkR0juo/dhJqQpL
+X-Received: by 2002:a05:6214:2d41:b0:6c3:6556:70a8 with SMTP id 6a1803df08f44-6c510a085femr10218136d6.6.1725347698146;
+        Tue, 03 Sep 2024 00:14:58 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725347698; cv=none;
+        d=google.com; s=arc-20160816;
+        b=woGAevwVTAyWUS6vLdJvf/5lhaxgil7vWiEfYjBi7ciNYPepLp+NDQlnm1QmRsjqxZ
+         WrRmxr4HiLl7tojVEQehEzxmFIA2CeptqcqG5gI2loDDNghkHMBggNDka7qevT16NSwv
+         Yr09d4yOwFKrgyvH1O/MZ14/ScRMryLyY9BHHODRNs8RVTTdLkOrhFlfJA6MLY9P7+Vk
+         CT+aeRTN9r86mg8x/g9iymECYKq7WXSfksIgEGvRnOL2qHZeMNRYPGUEmR0GAx7npAza
+         AMIltmNPBVDfJ1z/zLn+PCnTdzAPi07Mnjk5+KfzonTDpRLmsDbHx5CsGNEhD6vREWeR
+         CpSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=jgshq1mJmVQ4RLX3Gl4tXi7z00PDLyLi76kpFJ6Qd9E=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=kYtboA242Y838r8HJJJxOKVMfKtE0iwwrcQg3uzkvIlXruLcADET1+Xi5UOyWxQQHP
+         0RUgm3k3+cuckNBhaecbyvBF/mga7y8mWNuAOegqmQasZTou79MGqpJmWd6MOjUilbbz
+         fyfStts4ehoJvR1hx5XTvcqVkpaaeUuSt9LAbjRnbpmmiqXF3UbR+IWoVOu/OYeIOxSX
+         pCQp7W7bQ60wn3RgclNVOT/rdpf88izARU83Hg6XNC8k9nRXqqAQVaiAaKRuJdTImqnS
+         Uc8uhyM4q2hcIpbt+TYCxGnardocJVV3PcLZX+BZXwuZbMZNuAmyod6S5VNVT4vQ3OGa
+         hLug==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PrO6sxLR;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=pH5Od0Oy;
+       spf=pass (google.com: domain of 01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@mailer.finshots.in
+Return-Path: <01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6c340c90cdasi123865566d6.198.2024.09.03.00.14.57
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 03 Sep 2024 00:14:58 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PrO6sxLR;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=pH5Od0Oy;
+       spf=pass (google.com: domain of 01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725347697;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=rff82FNjx41hXKOxsvw2S75oU0NfFm+NoU8GgfJm5y4=;
+	b=PrO6sxLRd5VXCaxzDG+h4V8BIW3oD08lEAsc2SlyQF7CYAgbsJSlk6DbYO3yWpli
+	rsA+qiEOZOjoizKTRDaxKMnNoQuRgQY3pCfmjVBB1IZ+V0q1cbzVEzTc0ZHlX5syTZ6
+	BgFzKfg1PxEAB0GTNKHk6cr4INqrtriT4vjnXijM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725347697;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=rff82FNjx41hXKOxsvw2S75oU0NfFm+NoU8GgfJm5y4=;
+	b=pH5Od0OyUst971ntB2OWp6WLxEsmri1ISgWZBgViozNeX5PKcLrLsMlhd/GqMOGu
+	Bd4VAxdNma67p6H64Ae3Q64qxKq9bSnsm/tFYhAo3rWNR8t/g7AI/g5Od2269DJFceB
+	VpC4SK1g8VLW4pDmYZB6gjK9CSprr3Xy8LHVmZ8g=
+Content-Type: multipart/alternative;
+ boundary="===============8521103478891426044=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Can_the_Care_Economy_boost_women=E2=80=99s_workforce_participation?=
+ =?utf-8?q?=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 3 Sep 2024 07:14:57 +0000
+Message-ID: <01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.03-23.251.230.210
+
+--===============8521103478891426044==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we’re breaking down how India’s care economy could be the
+game-changer for getting more women into the workforce.
+
+But here’s a quick sidenote before we begin. We’re on the lookout for
+enthusiastic Insurance Advisors to join our team at Ditto Insurance! No finance
+or insurance background? No worries. We’ll train you from the ground up. Click 
+here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+to apply.
+
+With that out of the way, let’s get on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+You’ve seen it – nurses tending to the elderly, nannies watching over toddlers,
+and domestic helpers managing the daily grind of household chores. These roles,
+which are paid and recognized, form the visible side of what’s known as the “
+care economy”.
+
+But there’s another side to this economy that often flies under the radar:
+unpaid care work. This includes everything from cooking and cleaning to care of
+family members— crucial labour that keeps families and communities functioning
+but doesn’t show up in the formal economy.
+
+So, why are we talking about this today? Because a recent report
+[https://www.thehindu.com/opinion/op-ed/india-needs-to-develop-a-care-ecosystem/article68572717.ece] 
+highlights how investing in and formalizing India’s care economy could do
+wonders for women’s participation in the workforce.
+
+But how exactly would that work? And to answer that, it’s important to first
+understand why women’s involvement in the economic workforce is critical.
+
+The World Economic Forum (WEF) states that closing the gender gap in the
+workforce could boost a country’s gross domestic product (GDP) by up to 35%
+[https://www.weforum.org/agenda/2018/12/economic-gains-from-gender-inclusion-even-greater-than-you-thought/]
+. And for a country like India, where the female labour force participation rate
+(FLFPR) is far below the global average, this is a huge deal. In simple terms,
+FLFPR is the percentage of women aged 15-59 who earn wages by working outside
+their households. And right now, only about a third
+[https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2034928] of Indian women
+are part of the workforce—compared to the global average of 47.8%.
+
+For a country with India’s demographic and economic ambitions, that’s a gap
+worth closing, no? So how do we bridge this gap?
+
+This is where the care economy comes into play. It could be the key to closing
+the gender gap and increasing the FLFPR. In economic terms, "care economy" might
+sound niche, but it covers both paid and unpaid care work— from professional
+caregiving to the household tasks and the help in local businesses that keep
+things running.
+
+But all of that work doesn’t get accounted for. Because although the FLFPR in
+India has increased from 23.3% in 2017-18 to 37% in 2022-23, a whopping 37.5%
+[https://www.thehindu.com/opinion/op-ed/india-needs-to-develop-a-care-ecosystem/article68572717.ece] 
+of this total share is “unpaid help in household enterprises” - which is simply
+the rate of women who are not paid for the work they do. And that doesn’t even
+include the domestic work. 
+
+On average, Indian women spend 5.6 hours
+[https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/mar/doc202435319501.pdf] 
+a day on unpaid care work, while men chip in just 30 minutes. This ‘time
+poverty’ leaves many women with little energy or opportunity to pursue paid
+employment. And that explains the low labour force participation rate for women
+in India.
+
+If we put a monetary value on this unpaid care work, it would account for about 
+15% to 17%
+[https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/mar/doc202435319501.pdf] 
+of India’s GDP. But since it happens outside the formal economy, it often goes
+unnoticed and unmeasured.
+
+But here’s where things get interesting. Looking ahead, by 2050, nearly 350
+million people in India will be over the age of 60, and millions of children
+will still need care. This demographic shift will shoot up the demand for
+childcare, eldercare, and other care services. And that’s where the care economy
+could make a massive impact.
+
+According to the International Labour Organisation (ILO), with the right public
+investment, India’s care economy is a treasure trove waiting to be unlocked, and
+the nation could create 11 million new jobs by 2030.
+[https://www.ilo.org/sites/default/files/wcmsp5/groups/public/@dgreports/@dcomm/@publ/documents/publication/wcms_633135.pdf] 
+And nearly 70% of these jobs could likely go to women! And this isn’t just a
+pipe dream. Scandinavian countries have already shown us what’s possible when
+you invest in the care economy.
+
+Take Finland, for example. Most women there do paid work, but the government
+understands the challenge of balancing a job and family. So, families with
+preschool children have the option to receive financial support for raising
+their kids at home, and there’s also paid paternity leave to encourage dads to
+take on caregiving duties. And Finland doesn’t stop at kids - they also support
+people who care for their elderly or disabled relatives with a monthly stipend.
+Other Scandinavian countries offer similar programs, proving everyone wins when
+you formalise and invest in care.
+
+Now, we get it—replicating this kind of support in India is no small feat, given
+our vast population, wealth imbalances, and other factors at play. But let’s
+take a closer look at what’s already happening in India’s care industry.
+
+India’s public spending on the care economy is currently less than 1%
+[https://www.livemint.com/economy/call-for-overhauling-care-economy-to-generate-women-employment-11711534101277.html] 
+of its GDP. Increasing this could bridge gender gaps and unlock a new economic
+sector, creating more jobs in care services.
+
+The Federation of Indian Chambers of Commerce and Industry Ladies Organisation (
+FICCI FLO
+[https://www.cnbctv18.com/economy/ficci-womens-wing-proposes-reforms-to-propel-indias-care-economy-19374931.htm]
+) is already pushing for this. They’ve got a plan covering everything from
+better leave policies to subsidies for caregivers. They’re talking about
+market-based financing for parental leave, gender-neutral leave options,
+flexible work setups, and more investment in care infrastructure, like
+Public-Private Partnerships (PPPs).
+
+But it’s not just about money. India also needs to invest in the people doing
+the work. Formalizing care jobs and providing skill training could lift millions
+of women out of low-paying, informal work and improve the quality of care
+services across the board.
+
+And it’s not just the government that needs to step up - businesses can play a
+role, too. In Vietnam, for example, a footwear company reduced employee turnover
+and saved $537,000 annually by setting up an onsite kindergarten.
+
+And we’ve got success stories in India too. The Self-Employed Women’s
+Association (SEWA)
+[https://www3.weforum.org/docs/WEF_The_Future_of_the_Care_Economy_2024.pdf] has
+been running childcare services for 2.1 million informal workers across 18
+states. Parents cover just 10-15% of the costs, with the rest coming from
+private donors, SEWA ventures, and government funding. It’s a shining example of
+how community-driven support can make a huge difference for working mothers.
+
+So, can the care economy boost workforce participation in India? Well, on the
+face of it, yes. With the right investments and policies, India could create
+millions of jobs, close gender gaps, and boost economic growth.
+
+The question is, are we ready to seize this opportunity?
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20India%E2%80%99s%20care%20economy%20could%20bring%20more%20women%20into%20the%20workforce.%20https%3A%2F%2Fditto.sh%2Fwhthrb]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/3o1qcz] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/o0ke2q&via=finshots&text=An%20explainer%20on%20how%20India%E2%80%99s%20care%20economy%20could%20bring%20more%20women%20into%20the%20workforce.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they’re
+not affected by any future rate hikes.
+
+If you’ve been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============8521103478891426044==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/tWZ5fP-CKIwtE9PvelRXm=
+uCrgjg=3D389"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can the Care Economy boost women=E2=80=99s workforce participatio=
+n?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/CareEconomy=
+.jpg" alt=3D"Can the Care Economy boost women=E2=80=99s workforce participa=
+tion? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we=E2=80=99re breaking down ho=
+w India=E2=80=99s care economy could be the game-changer for getting more w=
+omen into the workforce.</em></p><p><em>But here=E2=80=99s a quick sidenote=
+ before we begin. We=E2=80=99re on the lookout for enthusiastic Insurance A=
+dvisors to join our team at Ditto Insurance! No finance or insurance backgr=
+ound? No worries. We=E2=80=99ll train you from the ground up. Click <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.fresh=
+team.com%2Fjobs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft_source=3DFi=
+nshots%2520Newsletter_5000790830%26ft_medium=3DFinshots%2520Newsletter_5000=
+706447/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/Khc6e=
+8u3IFZ-swZNloYb0HfjOL4=3D389" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">here</a> to apply.</em></p>=
+<p><em>With that out of the way, let=E2=80=99s get on to today=E2=80=99s st=
+ory.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px =
+solid #e3e9ed; display:block; height:1px; padding:0; position:relative; wid=
+th:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><=
+h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em =
+0 0.2em">The Story</h3><p>You=E2=80=99ve seen it =E2=80=93 nurses tending t=
+o the elderly, nannies watching over toddlers, and domestic helpers managin=
+g the daily grind of household chores. These roles, which are paid and reco=
+gnized, form the visible side of what=E2=80=99s known as the =E2=80=9C<stro=
+ng>care economy</strong>=E2=80=9D.</p><p>But there=E2=80=99s another side t=
+o this economy that often flies under the radar: unpaid care work. This inc=
+ludes everything from cooking and cleaning to care of family members=E2=80=
+=94 crucial labour that keeps families and communities functioning but does=
+n=E2=80=99t show up in the formal economy.</p><p>So, why are we talking abo=
+ut this today? Because a<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.thehindu.com%2Fopinion%2Fop-ed%2Findia-needs-to-develop=
+-a-care-ecosystem%2Farticle68572717.ece/1/01000191b6bc92cb-372d4865-97dc-43=
+58-8c91-883ec8d1a1ad-000000/SXhOdLXawCFEJ0PyVbebXN6_Ypw=3D389" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"> recent report</a> highlights how investing in and formalizing India=
+=E2=80=99s care economy could do wonders for women=E2=80=99s participation =
+in the workforce.</p><p>But how exactly would that work? And to answer that=
+, it=E2=80=99s important to first understand why women=E2=80=99s involvemen=
+t in the economic workforce is critical.</p><p>The World Economic Forum (WE=
+F) states that closing the gender gap in the workforce could boost a countr=
+y=E2=80=99s gross domestic product (GDP) by up to<a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.weforum.org%2Fagenda%2F2018%2F=
+12%2Feconomic-gains-from-gender-inclusion-even-greater-than-you-thought%2F/=
+1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/9C0g2LwDHeY-=
+M3vwPweALKaCiDw=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"> 35%</a>. And for a country like I=
+ndia, where the <strong>female labour force participation rate (FLFPR)</str=
+ong> is far below the global average, this is a huge deal. In simple terms,=
+ FLFPR is the percentage of women aged 15-59 who earn wages by working outs=
+ide their households. And right now, only about <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fpib.gov.in%2FPressReleaseIframePage=
+.aspx%3FPRID=3D2034928/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a=
+1ad-000000/oUm6tzg3HR4BOzE7jEvCvB2GL74=3D389" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">a third</a>=
+ of Indian women are part of the workforce=E2=80=94compared to the global a=
+verage of 47.8%.</p><p>For a country with India=E2=80=99s demographic and e=
+conomic ambitions, that=E2=80=99s a gap worth closing, no? So how do we bri=
+dge this gap?</p><p>This is where the care economy comes into play. It coul=
+d be the key to closing the gender gap and increasing the FLFPR. In economi=
+c terms, "care economy" might sound niche, but it covers both paid and unpa=
+id care work=E2=80=94 from professional caregiving to the household tasks a=
+nd the help in local businesses that keep things running.</p><p>But all of =
+that work doesn=E2=80=99t get accounted for. Because although the FLFPR in =
+India has increased from 23.3% in 2017-18 to 37% in 2022-23, a whopping <st=
+rong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.thehindu.com%2Fopinion%2Fop-ed%2Findia-needs-to-develop-a-care-ecosystem%2=
+Farticle68572717.ece/2/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1a=
+d-000000/QOutF2mqBVegkL-wiKopweRCUOU=3D389" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">37.5%</a></st=
+rong> of this total share is =E2=80=9C<strong>unpaid help in household ente=
+rprises</strong>=E2=80=9D - which is simply the rate of women who are not p=
+aid for the work they do. And that doesn=E2=80=99t even include the domesti=
+c work. </p><p>On average, Indian women spend <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fstatic.pib.gov.in%2FWriteReadData%2Fs=
+pecificdocs%2Fdocuments%2F2024%2Fmar%2Fdoc202435319501.pdf/1/01000191b6bc92=
+cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/dPW9FhUQKaZOmPCXY5ND-Qx2z3Q=
+=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">5.6 hours</a> a day on unpaid care work, while me=
+n chip in just 30 minutes. This =E2=80=98time poverty=E2=80=99 leaves many =
+women with little energy or opportunity to pursue paid employment. And that=
+ explains the low labour force participation rate for women in India.</p><p=
+>If we put a monetary value on this unpaid care work, it would account for =
+about<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsta=
+tic.pib.gov.in%2FWriteReadData%2Fspecificdocs%2Fdocuments%2F2024%2Fmar%2Fdo=
+c202435319501.pdf/2/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-0=
+00000/rWNw3O5p8a9f5ARoQrp2iSOqE-E=3D389" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"> 15% to 17%</a> =
+of India=E2=80=99s GDP. But since it happens outside the formal economy, it=
+ often goes unnoticed and unmeasured.</p><p>But here=E2=80=99s where things=
+ get interesting. Looking ahead, by 2050, nearly 350 million people in Indi=
+a will be over the age of 60, and millions of children will still need care=
+. This demographic shift will shoot up the demand for childcare, eldercare,=
+ and other care services. And that=E2=80=99s where the care economy could m=
+ake a massive impact.</p><p>According to the International Labour Organisat=
+ion (ILO), with the right public investment, India=E2=80=99s care economy i=
+s a treasure trove waiting to be unlocked, and the nation could create<a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ilo.org%2=
+Fsites%2Fdefault%2Ffiles%2Fwcmsp5%2Fgroups%2Fpublic%2F@dgreports%2F@dcomm%2=
+F@publ%2Fdocuments%2Fpublication%2Fwcms_633135.pdf/1/01000191b6bc92cb-372d4=
+865-97dc-4358-8c91-883ec8d1a1ad-000000/E5uCPGTtZmCP7236r2zm3zMlRsM=3D389" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"> 11 million new jobs by 2030.</a> And nearly 70% of these =
+jobs could likely go to women! And this isn=E2=80=99t just a pipe dream. Sc=
+andinavian countries have already shown us what=E2=80=99s possible when you=
+ invest in the care economy.</p><p>Take Finland, for example. Most women th=
+ere do paid work, but the government understands the challenge of balancing=
+ a job and family. So, families with preschool children have the option to =
+receive financial support for raising their kids at home, and there=E2=80=
+=99s also paid paternity leave to encourage dads to take on caregiving duti=
+es. And Finland doesn=E2=80=99t stop at kids - they also support people who=
+ care for their elderly or disabled relatives with a monthly stipend. Other=
+ Scandinavian countries offer similar programs, proving everyone wins when =
+you formalise and invest in care.</p><p>Now, we get it=E2=80=94replicating =
+this kind of support in India is no small feat, given our vast population, =
+wealth imbalances, and other factors at play. But let=E2=80=99s take a clos=
+er look at what=E2=80=99s already happening in India=E2=80=99s care industr=
+y.</p><p>India=E2=80=99s public spending on the care economy is currently <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livem=
+int.com%2Feconomy%2Fcall-for-overhauling-care-economy-to-generate-women-emp=
+loyment-11711534101277.html/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883e=
+c8d1a1ad-000000/C6XHm0jYGnfhnGJ5o8P-bml8VVw=3D389" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">less t=
+han 1%</a> of its GDP. Increasing this could bridge gender gaps and unlock =
+a new economic sector, creating more jobs in care services.</p><p>The Feder=
+ation of Indian Chambers of Commerce and Industry Ladies Organisation (<a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18=
+.com%2Feconomy%2Fficci-womens-wing-proposes-reforms-to-propel-indias-care-e=
+conomy-19374931.htm/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad=
+-000000/QOG4lBVejS7fm1zA_KoNlJI72Qc=3D389" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">FICCI FLO</a>)=
+ is already pushing for this. They=E2=80=99ve got a plan covering everythin=
+g from better leave policies to subsidies for caregivers. They=E2=80=99re t=
+alking about market-based financing for parental leave, gender-neutral leav=
+e options, flexible work setups, and more investment in care infrastructure=
+, like Public-Private Partnerships (PPPs).</p><p>But it=E2=80=99s not just =
+about money. India also needs to invest in the people doing the work. Forma=
+lizing care jobs and providing skill training could lift millions of women =
+out of low-paying, informal work and improve the quality of care services a=
+cross the board.</p><p>And it=E2=80=99s not just the government that needs =
+to step up - businesses can play a role, too. In Vietnam, for example, a fo=
+otwear company reduced employee turnover and saved $537,000 annually by set=
+ting up an onsite kindergarten.</p><p>And we=E2=80=99ve got success stories=
+ in India too. The<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww3.weforum.org%2Fdocs%2FWEF_The_Future_of_the_Care_Economy_2024=
+.pdf/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/CyuL5F4=
+iKSzxGZ9nq5Or6rne7yA=3D389" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"> Self-Employed Women=E2=80=99=
+s Association (SEWA)</a> has been running childcare services for 2.1 millio=
+n informal workers across 18 states. Parents cover just 10-15% of the costs=
+, with the rest coming from private donors, SEWA ventures, and government f=
+unding. It=E2=80=99s a shining example of how community-driven support can =
+make a huge difference for working mothers.</p><p>So, can the care economy =
+boost workforce participation in India? Well, on the face of it, yes. With =
+the right investments and policies, India could create millions of jobs, cl=
+ose gender gaps, and boost economic growth.</p><p>The question is, are we r=
+eady to seize this opportunity?</p><p>Until then=E2=80=A6</p><p><em>Don't f=
+orget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520=
+on%2520how%2520India%25E2%2580%2599s%2520care%2520economy%2520could%2520bri=
+ng%2520more%2520women%2520into%2520the%2520workforce.%2520https%253A%252F%2=
+52Fditto.sh%252Fwhthrb/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a=
+1ad-000000/Q9eURyzbb6iFb6qcPJQf6oiO2qI=3D389" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a=
+>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.l=
+inkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F3o1=
+qcz/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/UHvw1JyU=
+_5ZEjkMdp4wDKxDJONY=3D389" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%=
+2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fo0ke2q%26via=3Dfinshots%26text=3DAn%=
+2520explainer%2520on%2520how%2520India%25E2%2580%2599s%2520care%2520economy=
+%2520could%2520bring%2520more%2520women%2520into%2520the%2520workforce./1/0=
+1000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/m2xE_jsCJBTFj3M=
+oxRJKo8yuW2U=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready =
+for even more simplified updates? Dive into Finshots TV, our YouTube channe=
+l, where we break down the latest in business and finance into easy-to-unde=
+rstand videos =E2=80=94 just like our newsletter, but with visuals!</p><p>D=
+on=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191b6bc92cb-372d4=
+865-97dc-4358-8c91-883ec8d1a1ad-000000/4mhZcsuOP_CuIONf7SJmQPjmlr8=3D389" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">here</a> to hit that subscribe button and join the Finshot=
+s community today!</p><!--kg-card-begin: hr--><hr style=3D"border:0; border=
+-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rela=
+tive; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-en=
+d: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to-increase-" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term=
+ Life Insurance Prices are About to INCREASE!</h3><!--kg-card-begin: image-=
+-><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.=
+app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"k=
+g-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:=
+700px" height=3D"auto"></figure><!--kg-card-end: image--><p>A prominent ins=
+urer is set to raise their term insurance rates in the next few weeks. This=
+ means if you don=E2=80=99t secure a term plan now, your premiums could sig=
+nificantly go up!</p><p>Here=E2=80=99s why this matters: When you purchase =
+a term life insurance policy, you pay a premium or a small fee each year to=
+ protect against financial risks. In the unfortunate event of your passing,=
+ the insurance company pays out a substantial sum to your family or loved o=
+nes.</p><p>The best part? By buying early, you can lock in your premiums, e=
+nsuring they=E2=80=99re not affected by any future rate hikes.</p><p>If you=
+=E2=80=99ve been considering a term plan, now is the perfect time to act. T=
+o assist you in the process, our advisory team at Ditto is here to help. Cl=
+ick on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fditto.sh%2F6zcpdu/1/01000191b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1a=
+d-000000/pjMZKjTjw0u8AXI900LKtBON32o=3D389" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">link here</a>=
+ to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191b6bc92cb-372d4865-97dc-4358-8c=
+91-883ec8d1a1ad-000000/0TdO5vEI9APoXAkWDdfQ9K1xcAE=3D389" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191b6bc92cb-372d4865-97dc-435=
+8-8c91-883ec8d1a1ad-000000/6MBZeD8wcoA9yeNVL8a8zRnn0jo=3D389" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191b6=
+bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/J1zBcVmtaCwA-R84Hrfgh7jS=
+f-U=3D389" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F46ef5d10-59b9-43d4-8ada-b8011ede0d53%2F/1/010001=
+91b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/a6kIXwiQFHLQ6IouOdOC=
+9VYMznU=3D389" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91b6bc92cb-372d4865-97dc-4358-8c91-883ec8d1a1ad-000000/rXY4QSa-RLjuG-yeFjZ1=
+bSrlLCE=3D389" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8521103478891426044==--

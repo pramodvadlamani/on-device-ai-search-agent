@@ -1,0 +1,682 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp6187586pzb;
+        Fri, 22 Nov 2024 19:38:10 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFFEjlYkQvfakYheTuQvfy4EKgDtS5FVzSaH+n9TBnot3SxiOPGb5azRKPDbiJVoPjRvqlI
+X-Received: by 2002:a05:620a:4549:b0:7b1:447f:d6f0 with SMTP id af79cd13be357-7b514520d37mr563314985a.23.1732333090411;
+        Fri, 22 Nov 2024 19:38:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732333090; cv=none;
+        d=google.com; s=arc-20240605;
+        b=i5Wc5R5QFy1R7cH3xYs9cSRQcflnXM3A7NuGRAlL7T2LYeIDVdxLYnvWNzL+Nhny1G
+         LkzPUGF/T2fCVZGOHtFrKjcxhvSrfwC+QPI86zCznYGl+gleWqFgNDm+UF9ja1Nv3x2n
+         p3cwnTHaii85voCwmwobib207QMlJCLQ4xlWNLmyib+BvOwkCan0CWCkO+g4G6PS/pAO
+         9HOj8RmJ22mfsyT9xjZ5KLs/oq/W/lx4O/G8NQMQUAyqlGMgqHeWrl4XsWXucp+xriGn
+         uUW+frT6wM97S0ZNPW/PuinqvUWsvQ51oUGYk3qpyrOYslbDvbhOruVcPXrykJJ/799G
+         LVxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=sg6Q/IJJBeq06LDVV8zTPY5eWkf/R/+rxXy3om6wlTc=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=J8iQk5uFiVIXAkcv2JU+PQsBXDRwyA7FbfN2rP1+xLEo1PWkms59VwgG/lBaw/gNqa
+         IuBoZyH5qFYr6HtaxTR5qf7JhTFA52w/ppPFaSnEVNDJ7WXmfbRe7opEaOF5bQDLHNKI
+         h4kx+xp0jP7WFWKGNhoVtOL0VlbKrdp+c1FTTWRB7dAyYG//404PQdSqEAoMmOJ2RGGX
+         xCxo3X2eFTtW+Mvtqn9Sj4SgdOYB1RRmenPvtFFnqybJRjWdnAelsfPFaSldtzxd671Z
+         IzZAMkl3wK2qyXa6XB2/YRfbV+BAnivg2XbZphHsg3HUe92X5wOHuvVOrKN4G+CfeykL
+         XFyg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=XWtrMfEN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=otflWPzW;
+       spf=pass (google.com: domain of 010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@mailer.finshots.in
+Return-Path: <010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-7b65759751bsi176822485a.618.2024.11.22.19.38.10
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 22 Nov 2024 19:38:10 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=XWtrMfEN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=otflWPzW;
+       spf=pass (google.com: domain of 010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732333090;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=AQDCSVm61fEmer3+/0udumsBYaM4W+qEfKM5BB/MbKM=;
+	b=XWtrMfENoBScJOETD07MVRQlZGF70aZPnGGkkrlv1YMFCB4p9KSX9NavXL+Q0dds
+	t+CCnvVY6CFK0tyU9OaKTldx4n3pqc2n/CiaHD/PbyO0I8NYmDYG8rj8KJlD7L5Ry8r
+	X3UuSm9324OEJGrnibXgnm/Zn903ecEV6uBY7N3w=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732333090;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=AQDCSVm61fEmer3+/0udumsBYaM4W+qEfKM5BB/MbKM=;
+	b=otflWPzWa57gJejcagJVFbFeeLVPsRluQskcuPEJxnblX3BoZsCV2Zx4sEV93JgF
+	MitFOYkpUpPOlEsQi/13VhKdT7hgMf49hInwn8Cku1TJ6qfXmAeVWSCaB8zzDFk+zj+
+	0MLNDX1CQGGeOZZ8Ifu0aUH417n7xYeJfcv8GGmw=
+Content-Type: multipart/alternative;
+ boundary="===============1490604119154995651=="
+MIME-Version: 1.0
+Subject: Who's fueling India's EV ambitions?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 23 Nov 2024 03:38:09 +0000
+Message-ID: <010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.23-23.251.230.210
+
+--===============1490604119154995651==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we look at what’s brewing in India’s electric vehicle
+market and how Tata Motors is striving to lead the revolution amid rising
+competition.
+
+But before we begin, we have a simple video explainer on the recent U.S. charges
+on Adani. The U.S. SEC and Department of Justice have accused Gautam Adani and
+his associates of bribery and fraud, leading to a wipeout of nearly ₹3 lakh
+crore in investor wealth as Adani Group stocks tumbled over 20% in a day. But
+what are the accusations, and why are U.S. agencies after Adani? Find out by 
+clicking here [https://youtu.be/-zT85EaRHhg].
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Picture this: you’re in a bustling Indian city, surrounded by the hum of
+electric scooters, the silent glide of electric cars, and people charging up at
+power stations.
+
+This isn’t some distant vision — it’s happening right now. The EV revolution in
+India is in full swing, fueled by government incentives, private sector
+enthusiasm and a rising demand for cleaner, affordable transportation. They’ve
+been on a mission to get us hooked on EVs for years now.
+
+It all began nearly a decade ago with the FAME scheme, rolled out in phases to
+make EVs more affordable and accessible. Then came FAME II
+[https://finshots.in/archive/whats-wrong-with-ev-subsidies/], which wrapped up
+in early 2024. But it didn’t stop there. New initiatives like the Electric
+Mobility Promotion Scheme (EMPS) and the shiny PM E-Drive scheme have stepped
+in, offering subsidies for electric two- and three-wheelers (e2Ws and e3Ws) to
+keep the EV buzz going strong.
+
+Have these subsidies helped India adopt EVs?
+
+Absolutely!
+
+Over 6 lakh e2Ws and e3Ws have been sold under the PM E-Drive scheme this year
+alone. And thanks to these subsidies, India is now the world’s 2nd largest
+market for e2Ws and the largest market for e3Ws. Electric car sales from
+domestic carmakers is also on the rise.
+
+Source: IEA
+[https://www.iea.org/data-and-statistics/charts/electric-car-sales-in-selected-countries-by-origin-of-carmaker-2021-2023]
+EV penetration is also rising steadily. Its share in India’s auto sales grew
+from 1.7% in 2021 to over 6% in 2023.1 And for 2-wheelers, it jumped from 0.4%
+to over 5%, driven by subsidies and new e2W launches.2 Not bad, right?
+
+That brings us to one company leading India’s EV dreams — Tata Motors.
+
+This company isn’t just dabbling in the EV game, it’s owning it, with a whopping
+67% market share in the electric four-wheeler (e4W) segment. Its models, like
+the Nexon EV and Tigor EV, seem to have cracked the code with the perfect mix of
+affordability, range and reliability.
+
+But Tata’s not hitting the brakes anytime soon. It’s gearing up to roll out ten
+new EV models by 2025, covering both passenger and commercial vehicles. And the
+best part? Tata isn’t just building electric cars. It’s aiming to control the
+whole EV ecosystem. That’s a big move and gives it a serious advantage over
+rivals still piecing together their EV strategy.
+
+So, how’s Tata doing this, you ask?
+
+For starters, let’s talk about batteries. They’re the beating heart of any
+electric vehicle, and Tata gets it. That’s why Agratas, Tata’s battery
+manufacturing arm, is setting up a lithium-ion giga-factory in Gujarat.3 The
+goal is to cut down on imports and secure a steady, cost-effective supply of
+batteries to meet the growing demand. With an initial capacity of 20 GWh
+(Gigawatt-hour), Agratas is central to Tata’s mission of making EVs affordable
+and accessible.
+
+But Tata isn’t stopping there. It’s also looking at battery materials. Enter
+Tata Chemicals, which is not only supplying lithium-ion components but also
+exploring sodium-ion batteries as a potential alternative. Why? Because they’re
+less dependent on scarce resources like lithium and could be cheaper for
+specific uses. It’s also a smart hedge against market swings in raw material
+availability and costs.
+
+And what’s an EV revolution without charging infrastructure, one of the biggest
+hurdles to adoption? Tata Power is on it, with over 5,600 public charging
+stations across India — and plans to add 25,000 more in the next five years.
+This isn’t just about making EVs practical for daily use, it’s also a clever way
+to secure a steady revenue stream. Plus, their home charging solutions are a hit
+among urban buyers who love the convenience of overnight charging.
+
+Then there’s tech. Electric vehicles aren’t just about motors, they’re computers
+on wheels. That’s where Tata Elxsi and TCS (Tata Consultancy Services) step in.
+Elxsi handles engineering and design, while TCS delivers IT solutions for
+connected and autonomous features. Together, they’re giving Tata’s EVs the
+brains to match their brawn.
+
+And let’s not forget materials. Lighter EVs mean better range and performance,
+so Tata Steel is developing lightweight, high-strength materials to give Tata’s
+vehicles an edge. The less weight an EV carries, the longer its range and the
+better its performance. It’s a win-win.
+
+So yeah, the Tata Group has some pretty big ambitions for EVs, and they’re going
+all-in with a full-on supply chain integration strategy. But is it actually
+working?
+
+To answer that, we’ll have to take a closer look at the company’s performance
+and a few macro factors. 
+
+To begin with, competition is definitely heating up. To put things in
+perspective, Tata Motors saw its market share dip in FY24, with rivals like MG
+Motors and Mahindra pushing hard to expand their electric vehicle lineups. And
+if you look at the latest numbers, Tata’s EV retail market share dropped from
+74% in October 2023 to 58% in October 2024.4 So, it’s clear others are catching
+up fast.
+
+Source: Hyundai Motor India Limited RHP
+[https://www.hyundai.com/content/dam/hyundai/in/en/data/investor-relations/material-documents/RHP.pdf]
+Another significant challenge is China’s dominance in the lithium and battery
+supply chain. China controls nearly 58% of the world’s lithium refining, and
+disruptions in supply could pose a risk to Tata’s plans.5 Sure, Tata is working
+hard to localize production. But the global supply chain for batteries remains a
+vulnerability which they will have to navigate carefully.
+
+Besides, there are a few consumer concerns that Tata still has to overcome. For
+many potential buyers, range anxiety is a real problem. Now while Tata Power is
+trying to address this by quickly ramping up its charging network, it’s not
+quite on par with traditional fuel stations just yet.
+
+On top of that, even with subsidies, the high upfront cost of EVs remains a
+tough pill to swallow, especially for mass-market consumers. It’s one thing to
+build an EV that performs well, but it’s another to make it affordable for the
+average Indian. In fact, recent data shows that nearly half of EV owners are
+considering switching back to their old internal combustion engine (ICE)
+vehicles.6
+
+But here’s the thing. Despite these challenges, Tata’s vision for the EV
+ecosystem is setting it up for long-term success. Its latest quarterly results
+are proof of the pudding.
+
+Tata’s luxury brand, JLR, which brings in about 70% of the company’s earnings,
+is diving headfirst into their new “Reimagine” strategy. They’re all set to
+invest £500 million to transition to electric vehicles, and by 2030, they plan
+to go fully electric.7 Their Halewood plant will play a big role in this shift.
+
+And it’s not just cars. Tata is making waves in the electric commercial vehicle
+space too, particularly with buses. There are now over 3,300 Tata electric buses
+on Indian roads, covering more than 21 crore kilometers.8
+
+Tata also leads the passenger vehicle (PV) EV market with around 65% share.9 
+Their new model, the Curvv, is already seeing positive demand, with 20% of car
+bookings going for the EV variant, despite the slowdown in overall EV sales.
+
+And that’s exactly how, by owning a big chunk of the value chain — from battery
+manufacturing to charging infrastructure — Tata has built a strong foundation
+that few competitors can match.
+
+Sure, the road ahead might have its bumps, but Tata’s clearly got its foot on
+the pedal.
+
+And with India still in the early stages of its EV journey, how things unfold
+with government policies, competition and supply chain hiccups is something to
+keep an eye on.
+
+Sources: IEA
+[https://www.iea.org/data-and-statistics/charts/electric-car-sales-2012-2024], 
+The Daily Brief
+[https://thedailybrief.zerodha.com/p/people-are-swiping-right-on-electric?utm_source=publication-search]
+Until next time…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20what's%20brewing%20in%20India%E2%80%99s%20EV%20market%20and%20how%20Tata%20Motors%20is%20striving%20to%20lead%20the%20revolution.%20https%3A%2F%2Fditto.sh%2Fqol23r]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/jjg580] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/8rkyec&via=finshots&text=An%20explainer%20on%20what's%20brewing%20in%20India%E2%80%99s%20EV%20market%20and%20how%20Tata%20Motors%20is%20striving%20to%20lead%20the%20revolution.]
+.
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Economic Times [1
+[https://energy.economictimes.indiatimes.com/news/power/indias-ev-sales-surge-to-1-5-million-in-2023-up-50-report/106971357#:~:text=The%20overall%20share%20of%20EVs,over%20a%20two%2Dyear%20period.]
+], [2
+[https://economictimes.indiatimes.com/industry/renewables/electric-two-wheeler-adoption-in-india-rising-13-share-expected-by-2026-27-jefferies/articleshow/113362848.cms?from=mdr]
+], Value Research [3
+[https://www.valueresearchonline.com/stories/222353/tata-group-s-ev-strategy-a-complete-value-chain-analysis/]
+], ACKO Drive [4
+[https://ackodrive.com/news/tata-motors-ev-market-share-drops-to-58-as-mg-windsor-captures-30-of-october-sales/]
+], Visual Capitalist [5
+[https://elements.visualcapitalist.com/visualizing-chinas-dominance-in-clean-energy-metals/]
+] , Times of India [6
+[https://timesofindia.indiatimes.com/city/delhi/many-ev-owners-not-satisfied-with-their-electric-vehicles-survey/articleshow/112071808.cms]
+], CNBC TV18 [7
+[https://www.cnbctv18.com/market/tata-motors-unit-jlr-plans-to-spend-500-million-pounds-to-retool-uk-plant-for-electric-suvs-19482712.htm]
+], TATA [8
+[https://www.tata.com/newsroom/business/tata-motors-electric-mass-mobility]],
+Mobility Outlook [9
+[https://www.mobilityoutlook.com/features/tata-motors-pv-bets-on-new-launches-for-h2fy25-momentum-shailesh-chandra/]
+]
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We’re hosting a FREE webinar on one of the most important financial topics —
+HEALTH INSURANCE!
+
+What will it cover?
+
+ * How to plan health insurance for all age groups
+ * Corporate health plans vs. personal health plans: Which works best?
+ * Why it’s smarter to start health insurance early
+ * Getting married or having kids? Discover why health coverage matters!
+
+LIMITED SLOTS AVAILABLE! Click here to Register Now [https://bit.ly/4hU4DrH].
+--===============1490604119154995651==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <style type=3D"text/css">@media (min-width: 850px) {
+    .container {
+        width: 850px;
+        padding: 0
+        }
+    .articleText {
+        border-radius: 10px
+        }
+    }
+a:hover {text-decoration:underline}
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    .articleText h3 {
+        font-size: 24px
+        }
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }
+@media (min-width: 700px) {
+    .finshots-card {
+        margin: 20px
+        }
+    }
+@media (max-width: 450px) {
+    .finshots-logo {
+        width: 150px
+        }
+    .zerodha-logo {
+        width: 100px
+        }
+    }</style>
+    </head>
+    <body style=3D"background:#f0f1f3; box-sizing:border-box; font-family:H=
+elvetica, Arial, sans-serif; margin:0">
+        <div>
+            <div class=3D"container" style=3D"margin:auto; max-width:760px;=
+ padding:5px 0">
+               =20
+                <table style=3D"width:100%">
+                    <tr>
+                        <td width=3D"50%" align=3D"left">
+                            <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dz=
+erodhaMarkets/1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-00000=
+0/JP3Pkj19WBr3K5GRle06k1_XZdg=3D401" style=3D"margin-left:10px;"><img class=
+=3D"finshots-logo" src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/fins=
+hots_markets.png" alt=3D"Finshots" style=3D"margin-bottom:20px; margin-top:=
+20px; max-width:200px"></a>
+                        </td>
+                      =20
+                    </tr>
+                </table>
+               =20
+                <div class=3D"articleText" style=3D"font-size:16px; line-he=
+ight:1.5; margin-bottom:15px; padding-bottom:20px; width:100%; background:#=
+fff; padding-top:10px" width=3D"100%">
+                    <div style=3D"margin:auto;max-width:90%;">
+                   =20
+                        <p><strong></strong></p>
+                        <p><em>In today=E2=80=99s Finshots, we look at what=
+=E2=80=99s brewing in India=E2=80=99s electric vehicle market and how Tata =
+Motors is striving to lead the revolution amid rising competition.</em></p>=
+<p><em>But before we begin, we have a simple video explainer on the recent =
+U.S. charges on Adani. The U.S. SEC and Department of Justice have accused =
+Gautam Adani and his associates of bribery and fraud, leading to a wipeout =
+of nearly </em>=E2=82=B9<em>3 lakh crore in investor wealth as Adani Group =
+stocks tumbled over 20% in a day. But what are the accusations, and why are=
+ U.S. agencies after Adani? Find out by <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fyoutu.be%2F-zT85EaRHhg/1/010001935719344e-7=
+c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/MgIkO8O9kKR32rUQAYnNL2xUtlc=3D40=
+1" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">clicking here</a>.</em></p><!--kg-card-begin: hr--><hr=
+ style=3D"align:center; border:0; border-top:1px solid #e3e9ed; display:blo=
+ck; height:1px; padding:0; position:relative; width:50%; margin:30px auto" =
+height=3D"1" width=3D"50%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p=
+>Picture this: you=E2=80=99re in a bustling Indian city, surrounded by the =
+hum of electric scooters, the silent glide of electric cars, and people cha=
+rging up at power stations.</p><p>This isn=E2=80=99t some distant vision =
+=E2=80=94 it=E2=80=99s happening right now. The EV revolution in India is i=
+n full swing, fueled by government incentives, private sector enthusiasm an=
+d a rising demand for cleaner, affordable transportation. They=E2=80=99ve b=
+een on a mission to get us hooked on EVs for years now.</p><p>It all began =
+nearly a decade ago with the FAME scheme, rolled out in phases to make EVs =
+more affordable and accessible. Then came <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhats-wrong-with-=
+ev-subsidies%2F/1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000=
+000/DoaxINH7R0zcK6Y_4DiqDczscZQ=3D401" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">FAME II</a>, which=
+ wrapped up in early 2024. But it didn=E2=80=99t stop there. New initiative=
+s like the Electric Mobility Promotion Scheme (EMPS) and the shiny PM E-Dri=
+ve scheme have stepped in, offering subsidies for electric two- and three-w=
+heelers (e2Ws and e3Ws) to keep the EV buzz going strong.</p><p>Have these =
+subsidies helped India adopt EVs?</p><p>Absolutely!</p><p>Over 6 lakh e2Ws =
+and e3Ws have been sold under the PM E-Drive scheme this year alone. And th=
+anks to these subsidies, India is now the world=E2=80=99s 2nd largest marke=
+t for e2Ws and the largest market for e3Ws. Electric car sales from domesti=
+c carmakers is also on the rise.</p><!--kg-card-begin: image--><figure clas=
+s=3D"kg-card kg-image-card kg-card-hascaption" style=3D"margin:0.5em 0 0.3e=
+m"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXeRpQGMrW13K=
+sj4F1fjK36x0VmETM9nKHYXR3gW0_exH1G3XCLLL3Gnj6ujnumiJRCfEIR4nAU2q65iNlOpIpL_=
+l3smq3sDKtTvB0KwtJNkDYt7xZ0u_7L9CeHgUnOy4o9rFmtZ?key=3DZw6iVmUWLMhF7Fhit4KM=
+3L1Q" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em =
+auto; max-width:700px" height=3D"auto"><figcaption>Source: <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.iea.org%2Fdata-and-s=
+tatistics%2Fcharts%2Felectric-car-sales-in-selected-countries-by-origin-of-=
+carmaker-2021-2023/1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-=
+000000/cs8EhUl43Zab6Bo_vChxcOHT5xc=3D401">IEA</a></figcaption></figure><!--=
+kg-card-end: image--><p>EV penetration is also rising steadily. Its share i=
+n India=E2=80=99s auto sales grew from 1.7% in 2021 to over 6% in 2023.<sup=
+>1</sup> And for 2-wheelers, it jumped from 0.4% to over 5%, driven by subs=
+idies and new e2W launches.<sup>2</sup> Not bad, right?</p><p>That brings u=
+s to one company leading India=E2=80=99s EV dreams =E2=80=94 Tata Motors.</=
+p><p>This company isn=E2=80=99t just dabbling in the EV game, it=E2=80=99s =
+owning it, with a whopping 67% market share in the electric four-wheeler (e=
+4W) segment. Its models, like the Nexon EV and Tigor EV, seem to have crack=
+ed the code with the perfect mix of affordability, range and reliability.</=
+p><p>But Tata=E2=80=99s not hitting the brakes anytime soon. It=E2=80=99s g=
+earing up to roll out ten new EV models by 2025, covering both passenger an=
+d commercial vehicles. And the best part? Tata isn=E2=80=99t just building =
+electric cars. It=E2=80=99s aiming to control the whole EV ecosystem. That=
+=E2=80=99s a big move and gives it a serious advantage over rivals still pi=
+ecing together their EV strategy.</p><p>So, how=E2=80=99s Tata doing this, =
+you ask?</p><p>For starters, let=E2=80=99s talk about batteries. They=E2=80=
+=99re the beating heart of any electric vehicle, and Tata gets it. That=E2=
+=80=99s why Agratas, Tata=E2=80=99s battery manufacturing arm, is setting u=
+p a lithium-ion giga-factory in Gujarat.<sup>3</sup> The goal is to cut dow=
+n on imports and secure a steady, cost-effective supply of batteries to mee=
+t the growing demand. With an initial capacity of 20 GWh (Gigawatt-hour), A=
+gratas is central to Tata=E2=80=99s mission of making EVs affordable and ac=
+cessible.</p><p>But Tata isn=E2=80=99t stopping there. It=E2=80=99s also lo=
+oking at battery materials. Enter Tata Chemicals, which is not only supplyi=
+ng lithium-ion components but also exploring sodium-ion batteries as a pote=
+ntial alternative. Why? Because they=E2=80=99re less dependent on scarce re=
+sources like lithium and could be cheaper for specific uses. It=E2=80=99s a=
+lso a smart hedge against market swings in raw material availability and co=
+sts.</p><p>And what=E2=80=99s an EV revolution without charging infrastruct=
+ure, one of the biggest hurdles to adoption? Tata Power is on it, with over=
+ 5,600 public charging stations across India =E2=80=94 and plans to add 25,=
+000 more in the next five years. This isn=E2=80=99t just about making EVs p=
+ractical for daily use, it=E2=80=99s also a clever way to secure a steady r=
+evenue stream. Plus, their home charging solutions are a hit among urban bu=
+yers who love the convenience of overnight charging.</p><p>Then there=E2=80=
+=99s tech. Electric vehicles aren=E2=80=99t just about motors, they=E2=80=
+=99re computers on wheels. That=E2=80=99s where Tata Elxsi and TCS (Tata Co=
+nsultancy Services) step in. Elxsi handles engineering and design, while TC=
+S delivers IT solutions for connected and autonomous features. Together, th=
+ey=E2=80=99re giving Tata=E2=80=99s EVs the brains to match their brawn.</p=
+><p>And let=E2=80=99s not forget materials. Lighter EVs mean better range a=
+nd performance, so Tata Steel is developing lightweight, high-strength mate=
+rials to give Tata=E2=80=99s vehicles an edge. The less weight an EV carrie=
+s, the longer its range and the better its performance. It=E2=80=99s a win-=
+win.</p><p>So yeah, the Tata Group has some pretty big ambitions for EVs, a=
+nd they=E2=80=99re going all-in with a full-on supply chain integration str=
+ategy. But is it actually working?</p><p>To answer that, we=E2=80=99ll have=
+ to take a closer look at the company=E2=80=99s performance and a few macro=
+ factors. </p><p>To begin with, competition is definitely heating up. To pu=
+t things in perspective, Tata Motors saw its market share dip in FY24, with=
+ rivals like MG Motors and Mahindra pushing hard to expand their electric v=
+ehicle lineups. And if you look at the latest numbers, Tata=E2=80=99s EV re=
+tail market share dropped from 74% in October 2023 to 58% in October 2024.<=
+sup>4</sup> So, it=E2=80=99s clear others are catching up fast.</p><!--kg-c=
+ard-begin: image--><figure class=3D"kg-card kg-image-card kg-card-hascaptio=
+n" style=3D"margin:0.5em 0 0.3em"><img src=3D"https://lh7-rt.googleusercont=
+ent.com/docsz/AD_4nXdOi5clJ0VRUY18xvn5l7zNSqBKBnGu91aNTvybqRwETOTsXp7s2nlNz=
+hjwN9ZDZXlSYZKp6iV9AWF0IZfvfErzqerabbpCrdzD61l9v5qx6-el6OzXiDXjd3CJ3jkfLcpw=
+frN59Q?key=3DZw6iVmUWLMhF7Fhit4KM3L1Q" class=3D"kg-image" style=3D"display:=
+block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"><fi=
+gcaption>Source: <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.hyundai.com%2Fcontent%2Fdam%2Fhyundai%2Fin%2Fen%2Fdata%2Finves=
+tor-relations%2Fmaterial-documents%2FRHP.pdf/1/010001935719344e-7c3c1bd0-25=
+2e-4d51-bbe2-d1e0e4ef0765-000000/xSyaOxr-NIN8Fg2ZDBT_79U4XF0=3D401">Hyundai=
+ Motor India Limited RHP</a></figcaption></figure><!--kg-card-end: image-->=
+<p>Another significant challenge is China=E2=80=99s dominance in the lithiu=
+m and battery supply chain. China controls nearly 58% of the world=E2=80=99=
+s lithium refining, and disruptions in supply could pose a risk to Tata=E2=
+=80=99s plans.<sup>5</sup> Sure, Tata is working hard to localize productio=
+n. But the global supply chain for batteries remains a vulnerability which =
+they will have to navigate carefully.</p><p>Besides, there are a few consum=
+er concerns that Tata still has to overcome. For many potential buyers, ran=
+ge anxiety is a real problem. Now while Tata Power is trying to address thi=
+s by quickly ramping up its charging network, it=E2=80=99s not quite on par=
+ with traditional fuel stations just yet.</p><p>On top of that, even with s=
+ubsidies, the high upfront cost of EVs remains a tough pill to swallow, esp=
+ecially for mass-market consumers. It=E2=80=99s one thing to build an EV th=
+at performs well, but it=E2=80=99s another to make it affordable for the av=
+erage Indian. In fact, recent data shows that nearly half of EV owners are =
+considering switching back to their old internal combustion engine (ICE) ve=
+hicles.<sup>6</sup></p><p>But here=E2=80=99s the thing. Despite these chall=
+enges, Tata=E2=80=99s vision for the EV ecosystem is setting it up for long=
+-term success. Its latest quarterly results are proof of the pudding.</p><p=
+>Tata=E2=80=99s luxury brand, JLR, which brings in about 70% of the company=
+=E2=80=99s earnings, is diving headfirst into their new =E2=80=9CReimagine=
+=E2=80=9D strategy. They=E2=80=99re all set to invest =C2=A3500 million to =
+transition to electric vehicles, and by 2030, they plan to go fully electri=
+c.<sup>7</sup> Their Halewood plant will play a big role in this shift.</p>=
+<p>And it=E2=80=99s not just cars. Tata is making waves in the electric com=
+mercial vehicle space too, particularly with buses. There are now over 3,30=
+0 Tata electric buses on Indian roads, covering more than 21 crore kilomete=
+rs.<sup>8</sup></p><p>Tata also leads the passenger vehicle (PV) EV market =
+with around 65% share.<sup>9</sup> Their new model, the Curvv, is already s=
+eeing positive demand, with 20% of car bookings going for the EV variant, d=
+espite the slowdown in overall EV sales.</p><p>And that=E2=80=99s exactly h=
+ow, by owning a big chunk of the value chain =E2=80=94 from battery manufac=
+turing to charging infrastructure =E2=80=94 Tata has built a strong foundat=
+ion that few competitors can match.</p><p>Sure, the road ahead might have i=
+ts bumps, but Tata=E2=80=99s clearly got its foot on the pedal.</p><p>And w=
+ith India still in the early stages of its EV journey, how things unfold wi=
+th government policies, competition and supply chain hiccups is something t=
+o keep an eye on.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg=
+-image-card kg-card-hascaption" style=3D"margin:0.5em 0 0.3em"><img src=3D"=
+https://lh7-rt.googleusercontent.com/docsz/AD_4nXf-ocVF4hwPFqHHznqz9Vnv-6py=
+ORvGgMmEldFGlkRGvHBkjxA64TizCjXPJR8NPrWwlocgLSRqAsWSyC3cQTb_TfkvpxKGGXc4Lb6=
+YNbfPCGnfoVoUziDkGHOyemIhe1qtc9pVHw?key=3DZw6iVmUWLMhF7Fhit4KM3L1Q" class=
+=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-w=
+idth:700px" height=3D"auto"><figcaption>Sources: <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.iea.org%2Fdata-and-statistics%=
+2Fcharts%2Felectric-car-sales-2012-2024/1/010001935719344e-7c3c1bd0-252e-4d=
+51-bbe2-d1e0e4ef0765-000000/llISy0Am8O-8DC0HOCCHJ9kuNO0=3D401">IEA</a>, <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthedailybri=
+ef.zerodha.com%2Fp%2Fpeople-are-swiping-right-on-electric%3Futm_source=3Dpu=
+blication-search/1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-00=
+0000/HvdvGwD7SjzXXxOpaPQg39hIqUQ=3D401">The Daily Brief</a></figcaption></f=
+igure><!--kg-card-end: image--><p>Until next time=E2=80=A6</p><p><em>Don=E2=
+=80=99t forget to share this story on <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520expla=
+iner%2520on%2520what's%2520brewing%2520in%2520India%25E2%2580%2599s%2520EV%=
+2520market%2520and%2520how%2520Tata%2520Motors%2520is%2520striving%2520to%2=
+520lead%2520the%2520revolution.%2520https%253A%252F%252Fditto.sh%252Fqol23r=
+/1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/FfisqwVABMO=
+eUPJdBUqhPpUyiro=3D401" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArt=
+icle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fjjg580/1/010001935719344e=
+-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/qUfhx7I2jw6bbHju_uY7uPiSzD4=3D=
+401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:=
+%2F%2Fditto.sh%2F8rkyec%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2=
+520what's%2520brewing%2520in%2520India%25E2%2580%2599s%2520EV%2520market%25=
+20and%2520how%2520Tata%2520Motors%2520is%2520striving%2520to%2520lead%2520t=
+he%2520revolution./1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-=
+000000/P2Bv3R_anZkoAo52DIVTdApzHpw=3D401" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p>=
+<p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001935719344e-7=
+c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/Be1dhx5IE3tvFQJIMrKpdlgvc2g=3D40=
+1" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">here</a> to hit that subscribe button and join the Fin=
+shots community today!</p><p><em>Story Sources: Economic Times [<a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fenergy.economictime=
+s.indiatimes.com%2Fnews%2Fpower%2Findias-ev-sales-surge-to-1-5-million-in-2=
+023-up-50-report%2F106971357%23:~:text=3DThe%2520overall%2520share%2520of%2=
+520EVs,over%2520a%2520two%252Dyear%2520period./1/010001935719344e-7c3c1bd0-=
+252e-4d51-bbe2-d1e0e4ef0765-000000/4HT0I_v6A-fFlpYFmkS7moeTTMs=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">1</a>], [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Frenewables%2Felectr=
+ic-two-wheeler-adoption-in-india-rising-13-share-expected-by-2026-27-jeffer=
+ies%2Farticleshow%2F113362848.cms%3Ffrom=3Dmdr/1/010001935719344e-7c3c1bd0-=
+252e-4d51-bbe2-d1e0e4ef0765-000000/qtkg1E1Mmijo8kzcnFUii1ua78M=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">2</a>], Value Research [<a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.valueresearchonline.com%2Fstories%2F222353=
+%2Ftata-group-s-ev-strategy-a-complete-value-chain-analysis%2F/1/0100019357=
+19344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/SfBkClj0YDZ38r-RlMTTZXU8=
+9f8=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">3</a>], ACKO Drive [<a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fackodrive.com%2Fnews%2Ftata-motors=
+-ev-market-share-drops-to-58-as-mg-windsor-captures-30-of-october-sales%2F/=
+1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/cjSca2BJ-9ez=
+BMsy_NK8aO0jh90=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">4</a>], Visual Capitalist [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Felements.visual=
+capitalist.com%2Fvisualizing-chinas-dominance-in-clean-energy-metals%2F/1/0=
+10001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/mMZJYrJ0-THMpJn=
+tDdDpKPfxgSo=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">5</a>] , Times of India [<a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiati=
+mes.com%2Fcity%2Fdelhi%2Fmany-ev-owners-not-satisfied-with-their-electric-v=
+ehicles-survey%2Farticleshow%2F112071808.cms/1/010001935719344e-7c3c1bd0-25=
+2e-4d51-bbe2-d1e0e4ef0765-000000/OWbXYRGEt2KK__2cCbiTA7HV0Z0=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">6</a>], CNBC TV18 [<a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.cnbctv18.com%2Fmarket%2Ftata-motors-unit-jlr-pl=
+ans-to-spend-500-million-pounds-to-retool-uk-plant-for-electric-suvs-194827=
+12.htm/1/010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/ULidv=
+E4EbHaWA6QalEaQtt62_c8=3D401" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">7</a>], TATA [<a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.tata.com%2Fnewsro=
+om%2Fbusiness%2Ftata-motors-electric-mass-mobility/1/010001935719344e-7c3c1=
+bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/HI07FMhXExKciP9gsULvNFnyfVQ=3D401" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">8</a>], Mobility Outlook [<a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.mobilityoutlook.com%2Ffeatures%2Ftat=
+a-motors-pv-bets-on-new-launches-for-h2fy25-momentum-shailesh-chandra%2F/1/=
+010001935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/0MD3Nlk72FSfVG=
+RNCYdZVQgS9NQ=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">9</a>]</em></p><!--kg-card-begin: hr=
+--><hr style=3D"align:center; border:0; border-top:1px solid #e3e9ed; displ=
+ay:block; height:1px; padding:0; position:relative; width:50%; margin:30px =
+auto" height=3D"1" width=3D"50%"><!--kg-card-end: hr--><h3 id=3D"-attention=
+-finshots-family" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 =
+0.2em">=F0=9F=9A=A8ATTENTION: FINSHOTS FAMILY</h3><!--kg-card-begin: image-=
+-><figure class=3D"kg-card kg-image-card" style=3D"margin:0.5em 0 0.3em"><i=
+mg src=3D"https://cdn.finshots.app/images/2024/11/Finshots-Banner---23rd-No=
+v.jpg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em=
+ auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><=
+p>We=E2=80=99re hosting a FREE webinar on one of the most important financi=
+al topics =E2=80=94 HEALTH INSURANCE!</p><p>What will it cover?</p><ul><li =
+style=3D"margin-top:0">How to plan health insurance for all age groups</li>=
+<li>Corporate health plans vs. personal health plans: Which works best?</li=
+><li>Why it=E2=80=99s smarter to start health insurance early</li><li>Getti=
+ng married or having kids? Discover why health coverage matters!</li></ul><=
+p>LIMITED SLOTS AVAILABLE! <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fbit.ly%2F4hU4DrH/1/010001935719344e-7c3c1bd0-252e-4d51-b=
+be2-d1e0e4ef0765-000000/3NMkRi8ub09ysUmAG5M3PhBDbqA=3D401" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">Click here to Register Now</a>.</p>
+                       =20
+                        <br>
+                    </div>
+         =20
+                </div>     =20
+            </div>
+
+            <footer>
+                <div class=3D"container" style=3D"margin:auto; max-width:76=
+0px; padding:5px 0; color:#283444; font-family:Helvetica, Arial, sans-serif=
+; font-size:13px; line-height:1; text-align:left" align=3D"left">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day, </p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Crafted with =E2=9D=A4=EF=B8=8F by <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%3Futm_source=3DemailHead=
+er%26utm_medium=3DzerodhaMarkets/2/010001935719344e-7c3c1bd0-252e-4d51-bbe2=
+-d1e0e4ef0765-000000/lb-4I6lpaD0ZJA_nV2PgJhxd12I=3D401" style=3D"color: #29=
+9FF2; text-decoration:none;"><strong>Finshots</strong></a>.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Want more? Follow us on <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Ffinshots/1/01000193571934=
+4e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/2CYmQOzOV2-P8ELTS6yUqeDT54k=
+=3D401" style=3D"text-decoration: underline; color: #299FF2;">Twitter</a></=
+strong></p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Not interested in these updates? You can <a style=3D"color:#299=
+FF2;" href=3D"" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">All content provided in this email is for informational and edu=
+cational purposes only and is not meant to represent trade or investment re=
+commendations.</p>
+                    </div>
+                </div>
+            </footer>
+
+            </div>
+       =20
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+935719344e-7c3c1bd0-252e-4d51-bbe2-d1e0e4ef0765-000000/gQTIALmV7AhTM-HNK69G=
+dJQNzdg=3D401" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1490604119154995651==--

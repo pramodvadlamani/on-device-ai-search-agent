@@ -1,0 +1,638 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp99951pzb;
+        Wed, 13 Nov 2024 19:38:30 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGfKpt8SPl2xiwSFA8I7l1KEWxP8zF+9kSSrzccUUNdn7OhYU7/rolVtWUBZBBJLFk53ngY
+X-Received: by 2002:a05:620a:28cf:b0:7b1:4b2e:3c0 with SMTP id af79cd13be357-7b3528c9422mr696031285a.14.1731555510604;
+        Wed, 13 Nov 2024 19:38:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1731555510; cv=none;
+        d=google.com; s=arc-20240605;
+        b=l0dtF4gYY20wMpQxSINvGjyWx+P3GAQBVwruCBS3eOYLUuErWq499sBL/cLL3gybxg
+         BfjyJ95a2uK/D0wwfzn5oUhvrshFuSLXPf4mJD9DvunvhwsV2anudeLALO9fK0UbhqAP
+         zYGysEljsJx9FPzfQI8/o2mz0sb8D1uianmyrmi465woDrTHMHOjnSp+rSUYXsVT5ftc
+         /GDYRXWHbkqq2pHwK8A6eOpxXjQktUkxp+WLkhJhwylb5Y11yJGBugiLz3sWUFaxO1S/
+         l5e/1RVQcCD/UfuYpyHCYaBm6iSNnuVReVDmwW1yj7PE/cnvv+ou4e/PpVfQXnH/mz+E
+         A8EA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=e27eHh2ULF+E57YaTuUo/6iGWd+3JQDY2Di0/UzlfQY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=fN3Uuvu78+J57nuSr4X8IaPUotgoVfB7Itq0Ty3AvAlrubR0E2ZvBMbhsukDnWsDmL
+         9CbusIoMvisTQlCILalbxIcleHbD6/K42uow92OKvknu3rljdaKuz/t2qjeK5ARghBML
+         mAx5MxHuE7dPpAZiiAR25dUhkdiscFD0LwYrBFPZWF4h9dCIzl87Vnol6hsQfdKcRAeE
+         KrbdKSoJciPAwGenkFGtgG5s4ZObYPGLpMOd3VEwtwT2JRqJDqUdr770/c7YjCRWcRPc
+         ZI3RJjdG9di60X1YBu8Mvjgr4vkY7tMCfuNI/OF2kKIK20GwfVQmdPlIZ7J2JwVyrqsZ
+         eh+w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mNWsCL2j;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=WUKk58cj;
+       spf=pass (google.com: domain of 0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@mailer.finshots.in
+Return-Path: <0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7b35cac6788si23991585a.543.2024.11.13.19.38.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 13 Nov 2024 19:38:30 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mNWsCL2j;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=WUKk58cj;
+       spf=pass (google.com: domain of 0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1731555510;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=0wxTi5rGhroNTjYsPMsZvfSY7wmGzFG2xA0Y9vQCGNs=;
+	b=mNWsCL2jHwiu4zcIUy5D596rXd6A3fzGXh5HB1i9vETTJG7EoODRosyN4NX3t+0H
+	EywgV165uSCOL+IcvunC+WZCnaIPw8GFBN8WwOxLz7NnQ+PY73ypPHWDWY+qKxT0FJ5
+	SwzssKvv+9l1NOnMr5MSB3ykcqB4shUAHLB1gW58=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1731555510;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=0wxTi5rGhroNTjYsPMsZvfSY7wmGzFG2xA0Y9vQCGNs=;
+	b=WUKk58cjrdRx0U0E8aaWc3ltjLorY/jPTgTZGIi3J2MNbPOr0rwrkRE0S5n/v6SZ
+	ZyhVMwJr2Ji6DWNJCrUUOV/5/bmaqSpLiRwIttfEBfXQBz7S1eFLBnfpdRpLKa9ufzg
+	RnAu8xriuDdJeBefTFyvN6GkO/O3yJ+OEzph+zYk=
+Content-Type: multipart/alternative;
+ boundary="===============7076795515305519240=="
+MIME-Version: 1.0
+Subject: Why are Indian lakes drying up?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 14 Nov 2024 03:38:30 +0000
+Message-ID: <0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.14-23.251.230.211
+
+--===============7076795515305519240==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about why India’s lakes are drying up and what we
+can do to save them.
+
+But here’s a quick sidenote before we begin. We’re on the lookout for a
+Marketing Intern to join us at Ditto Insurance! If you have a knack for content
+strategy, love building outreach and want to learn from an enthusiastic team
+while you grow, apply on our careers page here
+[https://joinditto.freshteam.com/jobs/kh878J0zVnx_/marketing-intern] or share
+this with a friend who’d be a great fit.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Lakes. We don’t often think about them, right? But they’re a big deal.
+
+They cover just 3% of the Earth’s land area, but hold 90% of our planet’s liquid
+freshwater (which is different from ocean or saltwater).1 So yeah, freshwater
+lakes aren’t just pretty but they’re lifelines, quietly working to provide
+drinking water, support agriculture, regulate climate and even prevent floods.
+
+But something’s going wrong with the world’s lakes, including those right here
+in India. Over 50% of the world’s largest lakes are shrinking. And that’s
+affecting about 200 crore people who rely on these water bodies.2
+
+% of the global population residing in basins experiencing lake water loss
+
+Source: science.org [https://www.science.org/doi/10.1126/science.abo2812]To put
+things in perspective, lakes are losing around 22 lakh crore litres of water
+every year.3 That’s enough water to fill 88 lakh Olympic-sized swimming pools!
+
+So what’s behind this crisis, you ask?
+
+You see, lakes aren’t just passive reservoirs of water. They play an active role
+in our planet’s carbon cycle, which helps regulate the climate. When lakes lose
+water, this delicate balance is disturbed, and the carbon trapped in lake
+sediments gets released back into the atmosphere which fuels global warming.
+It’s a vicious cycle ― just a slight rise in temperature, changes in rainfall,
+or even a shift in runoff patterns can start drying them out. 
+
+Lakes also support over 1,40,000 species that rely on freshwater habitats,
+absorb floodwater, provide food, support livelihoods and hold recreational
+value. In India, with around 15,000 lakes, many communities depend on them for
+drinking water, farming and flood control.4
+
+However, frequent droughts and over-extraction of water for agriculture and
+industry are making these lakes dry faster than ever.
+
+Between 1992 and 2020, more than 30 major Indian lakes have recorded a drying
+trend.5 Sixteen of these are in southern India — including well-known reservoirs
+like Mettur, Krishnarajasagar and Nagarjuna Sagar.
+
+All those red dots you see on the map below? They’re lakes disappearing before
+our eyes!
+
+Source: science.org [https://www.science.org/doi/10.1126/science.abo2812]And
+it’s not just about shrinking. Pollution is turning these lakes toxic.
+
+Sedimentation, agricultural runoff and industrial waste are reducing their
+ability to support life, both human and animal. Bangalore’s Bellandur Lake is a
+classic example. Dumping untreated sewage and city runoff has turned it into a
+toxic, foamy mess — kind of like what you might’ve seen recently with the Yamuna
+River.6
+
+So why isn’t India doing more to save its lakes?
+
+The answer is a weak legal framework. There aren’t enough laws specifically
+focused on lake conservation, and those that do exist aren’t enforced
+consistently. Add to that rapid urbanisation, encroachment and unauthorised
+construction, and it’s a recipe for disaster.
+
+But not all hope is lost as local heroes are stepping in with lake restoration.
+
+Take Anand Malligavad, aka the “Lake Man of India”. He’s made it his mission to
+restore Bangalore’s dying lakes using simple, sustainable methods inspired by
+ancient Chola practices. No high-tech machinery or expensive structures — just
+soil, plants, and water canals.
+
+All he does is drain any leftover water from nearly dried-up lakes, strengthens
+the lake’s dams and restores nearby canals to prevent water from leaking out.
+Then, he creates small lagoons within the lake as safe spaces for aquatic life
+to thrive. Finally, he replants the area with native trees and aquatic plants to
+attract wildlife and balance the ecosystem. After that, he steps back and lets
+nature do its thing. Rain refills the lake and the ecosystem rebuilds itself.
+And thanks to him, dozens of lakes have already been revived at a fraction of
+the cost of building artificial dams.
+
+Across India, NGOs, local communities, private companies and state governments
+are stepping up too. In Telangana, for instance, lake rejuvenation has become a
+key priority. Municipal officials, experts and innovators are coming together in
+workshops to develop strategies for restoring urban lakes. The goal is to revive
+50 water bodies in and around Hyderabad.
+
+Karnataka’s also stepping up its lake restoration game. In places like
+Channapatna, they’re using Nano-Bubble Technology to increase oxygen levels in
+polluted water and automate systems that monitor water quality in real time.
+
+They’re even doing something similar to coral farming — reintroducing native
+plants and animals to revive ecosystems. This has helped Bengaluru’s
+Kaikondrahalli Lake breathe again.
+
+And thanks to Anand’s efforts, several lakes in Bengaluru that were once thought
+dead are now thriving. Water levels are up, groundwater is recharging and local
+temperatures around these water bodies are a bit more comfortable. These lakes
+now provide a natural buffer against the worst effects of climate change.
+
+But here’s the thing. There’s more at stake than just a few lakes.
+
+The real issue is climate change and unsustainable consumption and that’s
+something we can’t keep tossing around. If we continue losing lakes, we’ll lose
+their natural protection too. Floods will worsen, droughts will lengthen, and
+millions could be left without reliable water sources.
+
+The bottom line?
+
+Saving our lakes is about survival. But we need coordinated efforts.
+Governments, communities, civil society groups, and innovators must come
+together to scale up these initiatives. Raising awareness is critical too.
+
+So the next time you pass by a lake, don’t just admire the view — think about
+what it represents.
+
+Because, as Balaji Rajagopalan, an author of the global study on shrinking
+lakes, put it: “If a good chunk of freshwater lakes are drying, then you're
+going to see the impact come to you one way or the other, if not now, in the
+not-too-distant future.” 7
+
+And fingers crossed we or future generations won’t have to see that day.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20Indian%20lakes%20are%20drying%20up%20and%20what%20can%20be%20done%20to%20save%20them.%20https%3A%2F%2Fditto.sh%2Fswibhn]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/bd0lf0] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/bb88xq&via=finshots&text=An%20explainer%20on%20why%20Indian%20lakes%20are%20drying%20up%20and%20what%20can%20be%20done%20to%20save%20them.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Sources: UN Environment Programme [1
+[https://www.linkedin.com/posts/unep_why-lakes-matter-activity-7079805657364754432-Hgb_/?utm_source=share&utm_medium=member_ios]
+], Science.org [2 [https://www.science.org/doi/10.1126/science.abo2812]],
+Hindustan Times [3
+[https://www.hindustantimes.com/environment/over-half-the-worlds-largest-lakes-and-reservoirs-drying-up-study-101684450613496-amp.html]
+], [7
+[https://www.hindustantimes.com/environment/over-half-the-worlds-largest-lakes-and-reservoirs-drying-up-study-101684450613496-amp.html]
+], WASH Innovation Hub [4
+[https://www.linkedin.com/posts/srinivas-chary-vedala-60b30b6_wash-post-june-2024-innovations-for-lake-activity-7212518666855202817-IyQi/?utm_source=share&utm_medium=member_ios]
+], Down To Earth [5
+[https://www.downtoearth.org.in/water/drying-trends-recorded-in-more-than-30-indian-lakes-study-89441]
+], IISC [6
+[https://iisc.ac.in/events/factors-fomenting-bellandur-lakes-infamous-foam/]]
+
+
+--------------------------------------------------------------------------------
+
+A message from one of our customers
+Nearly 83% of Indian millennials don’t have term life insurance!!!
+
+The reason?
+
+Well, some think it’s too expensive. Others haven’t even heard of it. And the
+rest fear spam calls and the misselling of insurance products.
+
+But a term policy is crucial for nearly every Indian household. When you buy a
+term insurance product, you pay a small fee every year to protect your downside.
+
+And in the event of your passing, the insurance company pays out a large sum of
+money to your family or your loved ones. In fact, if you’re young, you can get a
+policy with 1 Cr+ cover at a nominal premium of just 10k a year.
+
+But who can you trust with buying a term plan?
+
+Well, Shamsher - the gentleman who left the above review - spoke to Ditto.
+
+Ditto offered him:
+
+ 1. Spam-free advice
+ 2. 100% Free consultation
+ 3. Direct WhatsApp support for any urgent requirements
+
+You too can talk to Ditto’s advisors now, by clicking the link here
+[https://joinditto.in/?utm_source=Finshots&utm_medium=Newsletter&utm_campaign=30-11-2022&utm_term=CA_T&utm_content=Insights]
+.
+--===============7076795515305519240==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/F1oDWZ69etTGYlBeRcG1l=
+8ExEw4=3D400"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why are Indian lakes drying up?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/India-s-lak=
+es_Finshots.jpg" alt=3D"Why are Indian lakes drying up? | Finshots Daily Ne=
+wsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about why India=E2=80=
+=99s lakes are drying up and what we can do to save them.</em></p><p>But he=
+re=E2=80=99s a quick sidenote before we begin. We=E2=80=99re on the lookout=
+ for a Marketing Intern to join us at Ditto Insurance! If you have a knack =
+for content strategy, love building outreach and want to learn from an enth=
+usiastic team while you grow, apply on our <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs%2Fkh878J0=
+zVnx_%2Fmarketing-intern/1/0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba=
+9da01-000000/xZY6SvlvMdDUSkiGSdOviupVwFE=3D400" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">careers p=
+age here</a> or share this with a friend who=E2=80=99d be a great fit.</p><=
+!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-s=
+tory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The S=
+tory</h3><p>Lakes. We don=E2=80=99t often think about them, right? But they=
+=E2=80=99re a big deal.</p><p>They cover just 3% of the Earth=E2=80=99s lan=
+d area, but hold 90% of our planet=E2=80=99s liquid freshwater (which is di=
+fferent from ocean or saltwater).<sup>1</sup> So yeah, freshwater lakes are=
+n=E2=80=99t just pretty but they=E2=80=99re lifelines, quietly working to p=
+rovide drinking water, support agriculture, regulate climate and even preve=
+nt floods.</p><p>But something=E2=80=99s going wrong with the world=E2=80=
+=99s lakes, including those right here in India. Over 50% of the world=E2=
+=80=99s largest lakes are shrinking. And that=E2=80=99s affecting about 200=
+ crore people who rely on these water bodies.<sup>2</sup></p><p><strong>% o=
+f the global population residing in basins experiencing lake water loss</st=
+rong></p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card =
+kg-card-hascaption"><img src=3D"https://cdn.finshots.app/images/2024/11/sci=
+ence.abo2812-f5.jpg" class=3D"kg-image" style=3D"display:block; height:auto=
+; margin:1.5em auto; max-width:700px" height=3D"auto"><figcaption style=3D"=
+font-size:0.8em">Source: <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.science.org%2Fdoi%2F10.1126%2Fscience.abo2812/1/010001=
+9328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/uXJol-cYFsukSRE7ZJHA=
+ZjY9btg=3D400">science.org</a></figcaption></figure><!--kg-card-end: image-=
+-><p>To put things in perspective, lakes are losing around 22 lakh crore li=
+tres of water every year.<sup>3</sup> That=E2=80=99s enough water to fill 8=
+8 lakh Olympic-sized swimming pools!</p><p>So what=E2=80=99s behind this cr=
+isis, you ask?</p><p>You see, lakes aren=E2=80=99t just passive reservoirs =
+of water. They play an active role in our planet=E2=80=99s carbon cycle, wh=
+ich helps regulate the climate. When lakes lose water, this delicate balanc=
+e is disturbed, and the carbon trapped in lake sediments gets released back=
+ into the atmosphere which fuels global warming. It=E2=80=99s a vicious cyc=
+le =E2=80=95 just a slight rise in temperature, changes in rainfall, or eve=
+n a shift in runoff patterns can start drying them out. </p><p>Lakes also s=
+upport over 1,40,000 species that rely on freshwater habitats, absorb flood=
+water, provide food, support livelihoods and hold recreational value. In In=
+dia, with around 15,000 lakes, many communities depend on them for drinking=
+ water, farming and flood control.<sup>4</sup></p><!--kg-card-begin: image-=
+-><figure class=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.google=
+usercontent.com/docsz/AD_4nXdOCFBIKqt5YbLxa5m8kw6mdCbg8RV7fxrykK4RJz1-KDnyj=
+xONyO6wNR80gta0pDmQyHwcNEaQO7rMAdy-cNYww_sPE0HTobCRfnPGIGGvasb3iK4wSVLjIe0Y=
+GwXQwOXgP6eufw?key=3De4OZSmPpaIaamveFGDIA0Q" class=3D"kg-image" style=3D"di=
+splay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"aut=
+o"></figure><!--kg-card-end: image--><p>However, frequent droughts and over=
+-extraction of water for agriculture and industry are making these lakes dr=
+y faster than ever.</p><p>Between 1992 and 2020, more than 30 major Indian =
+lakes have recorded a drying trend.<sup>5</sup> Sixteen of these are in sou=
+thern India =E2=80=94 including well-known reservoirs like Mettur, Krishnar=
+ajasagar and Nagarjuna Sagar.</p><p>All those red dots you see on the map b=
+elow? They=E2=80=99re lakes disappearing before our eyes!</p><!--kg-card-be=
+gin: image--><figure class=3D"kg-card kg-image-card kg-card-hascaption"><im=
+g src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXeFzLtJy_Eq1_EsFGE=
+o1ujEaNX-Qz54NyB5uX1g04G8URo7FjL1_OyJvYtWKjpo3NVMJ_nhGU1XOKJ5Kc0IqmbYJ9x8k3=
+C34SFXHc0pJ3dXFZlSTJummc6MLWPicdI2ZAaTCh3fr-lhSoVoAcutMYwSjHVk?key=3De4OZSm=
+PpaIaamveFGDIA0Q" class=3D"kg-image" style=3D"display:block; height:auto; m=
+argin:1.5em auto; max-width:700px" height=3D"auto"><figcaption style=3D"fon=
+t-size:0.8em">Source: <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.science.org%2Fdoi%2F10.1126%2Fscience.abo2812/2/010001932=
+8c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/2hW56Pfp_hk5PBQovSZNP79=
+DLxw=3D400">science.org</a></figcaption></figure><!--kg-card-end: image--><=
+p>And it=E2=80=99s not just about shrinking. Pollution is turning these lak=
+es toxic.</p><p>Sedimentation, agricultural runoff and industrial waste are=
+ reducing their ability to support life, both human and animal. Bangalore=
+=E2=80=99s Bellandur Lake is a classic example. Dumping untreated sewage an=
+d city runoff has turned it into a toxic, foamy mess =E2=80=94 kind of like=
+ what you might=E2=80=99ve seen recently with the Yamuna River.<sup>6</sup>=
+</p><p>So why isn=E2=80=99t India doing more to save its lakes?</p><p>The a=
+nswer is a weak legal framework. There aren=E2=80=99t enough laws specifica=
+lly focused on lake conservation, and those that do exist aren=E2=80=99t en=
+forced consistently. Add to that rapid urbanisation, encroachment and unaut=
+horised construction, and it=E2=80=99s a recipe for disaster.</p><p>But not=
+ all hope is lost as local heroes are stepping in with lake restoration.</p=
+><p>Take Anand Malligavad, aka the =E2=80=9CLake Man of India=E2=80=9D. He=
+=E2=80=99s made it his mission to restore Bangalore=E2=80=99s dying lakes u=
+sing simple, sustainable methods inspired by ancient Chola practices. No hi=
+gh-tech machinery or expensive structures =E2=80=94 just soil, plants, and =
+water canals.</p><p>All he does is drain any leftover water from nearly dri=
+ed-up lakes, strengthens the lake=E2=80=99s dams and restores nearby canals=
+ to prevent water from leaking out. Then, he creates small lagoons within t=
+he lake as safe spaces for aquatic life to thrive. Finally, he replants the=
+ area with native trees and aquatic plants to attract wildlife and balance =
+the ecosystem. After that, he steps back and lets nature do its thing. Rain=
+ refills the lake and the ecosystem rebuilds itself. And thanks to him, doz=
+ens of lakes have already been revived at a fraction of the cost of buildin=
+g artificial dams.</p><p>Across India, NGOs, local communities, private com=
+panies and state governments are stepping up too. In Telangana, for instanc=
+e, lake rejuvenation has become a key priority. Municipal officials, expert=
+s and innovators are coming together in workshops to develop strategies for=
+ restoring urban lakes. The goal is to revive 50 water bodies in and around=
+ Hyderabad.</p><p>Karnataka=E2=80=99s also stepping up its lake restoration=
+ game. In places like Channapatna, they=E2=80=99re using Nano-Bubble Techno=
+logy to increase oxygen levels in polluted water and automate systems that =
+monitor water quality in real time.</p><p>They=E2=80=99re even doing someth=
+ing similar to coral farming =E2=80=94 reintroducing native plants and anim=
+als to revive ecosystems. This has helped Bengaluru=E2=80=99s Kaikondrahall=
+i Lake breathe again.</p><p>And thanks to Anand=E2=80=99s efforts, several =
+lakes in Bengaluru that were once thought dead are now thriving. Water leve=
+ls are up, groundwater is recharging and local temperatures around these wa=
+ter bodies are a bit more comfortable. These lakes now provide a natural bu=
+ffer against the worst effects of climate change.</p><p>But here=E2=80=99s =
+the thing. There=E2=80=99s more at stake than just a few lakes.</p><p>The r=
+eal issue is climate change and unsustainable consumption and that=E2=80=99=
+s something we can=E2=80=99t keep tossing around. If we continue losing lak=
+es, we=E2=80=99ll lose their natural protection too. Floods will worsen, dr=
+oughts will lengthen, and millions could be left without reliable water sou=
+rces.</p><p>The bottom line?</p><p>Saving our lakes is about survival. But =
+we need coordinated efforts. Governments, communities, civil society groups=
+, and innovators must come together to scale up these initiatives. Raising =
+awareness is critical too.</p><p>So the next time you pass by a lake, don=
+=E2=80=99t just admire the view =E2=80=94 think about what it represents.</=
+p><p>Because, as Balaji Rajagopalan, an author of the global study on shrin=
+king lakes, put it: =E2=80=9CIf a good chunk of freshwater lakes are drying=
+, then you're going to see the impact come to you one way or the other, if =
+not now, in the not-too-distant future.=E2=80=9D <sup>7</sup></p><p>And fin=
+gers crossed we or future generations won=E2=80=99t have to see that day.</=
+p><p>Until then=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story=
+ on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.=
+whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520Indian%252=
+0lakes%2520are%2520drying%2520up%2520and%2520what%2520can%2520be%2520done%2=
+520to%2520save%2520them.%2520https%253A%252F%252Fditto.sh%252Fswibhn/1/0100=
+019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/dvYQXEkE9ouvSafst1=
+N3Ih1vxo8=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3F=
+mini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fbd0lf0/1/0100019328c047da-837c61=
+fd-a4c9-4c75-a950-8b25aba9da01-000000/Z3EEQ1qGfK5cJstDKC3CLNOz-Mg=3D400" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fd=
+itto.sh%2Fbb88xq%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%=
+2520Indian%2520lakes%2520are%2520drying%2520up%2520and%2520what%2520can%252=
+0be%2520done%2520to%2520save%2520them./1/0100019328c047da-837c61fd-a4c9-4c7=
+5-a950-8b25aba9da01-000000/Gbp8aSR-IhIASd_zE_wtWMeM1og=3D400" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified updates?=
+ Dive into Finshots TV, our YouTube channel, where we break down the latest=
+ in business and finance into easy-to-understand videos =E2=80=94 just like=
+ our newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.=
+com%2F@finshotstv/1/0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-0=
+00000/9Tq3yBRLUeVrlbEpwJnYohluQ-k=3D400" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">here</a> to hit =
+that subscribe button and join the Finshots community today!</p><p><em>Sour=
+ces: UN Environment Programme [</em><a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fposts%2Funep_why-lakes-matte=
+r-activity-7079805657364754432-Hgb_%2F%3Futm_source=3Dshare%26utm_medium=3D=
+member_ios/1/0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/D=
+64dU-NryrJzKCIySTuMdj33YPI=3D400" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em>1</em></a><em>], Sc=
+ience.org [</em><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.science.org%2Fdoi%2F10.1126%2Fscience.abo2812/3/0100019328c047d=
+a-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/BzMrgpOqoBlGMyU3tpCNPljQ4mI=
+=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em>2</em></a><em>], Hindustan Times [</em><a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustant=
+imes.com%2Fenvironment%2Fover-half-the-worlds-largest-lakes-and-reservoirs-=
+drying-up-study-101684450613496-amp.html/1/0100019328c047da-837c61fd-a4c9-4=
+c75-a950-8b25aba9da01-000000/OmVZCkPUAy9zGtWx0teuNuV6Txw=3D400" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em>3</em></a><em>], [</em><a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.hindustantimes.com%2Fenvironment%2Fover-half-=
+the-worlds-largest-lakes-and-reservoirs-drying-up-study-101684450613496-amp=
+.html/2/0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/FHKZhq=
+VkOnktyFw-g-Oo_O6YRN8=3D400" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><em>7</em></a><em>], WASH In=
+novation Hub [</em><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.linkedin.com%2Fposts%2Fsrinivas-chary-vedala-60b30b6_wash-po=
+st-june-2024-innovations-for-lake-activity-7212518666855202817-IyQi%2F%3Fut=
+m_source=3Dshare%26utm_medium=3Dmember_ios/1/0100019328c047da-837c61fd-a4c9=
+-4c75-a950-8b25aba9da01-000000/ypKVAVdZlZbL8BxgEc6afTvBGzs=3D400" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><em>4</em></a><em>], Down To Earth [</em><a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.downtoearth.org.in%2Fwater%2F=
+drying-trends-recorded-in-more-than-30-indian-lakes-study-89441/1/010001932=
+8c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/PSlhS8LTyu4sZIFXISYqjz9=
+walA=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><em>5</em></a><em>], IISC [</em><a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fiisc.ac.in%2Fevents%2=
+Ffactors-fomenting-bellandur-lakes-infamous-foam%2F/1/0100019328c047da-837c=
+61fd-a4c9-4c75-a950-8b25aba9da01-000000/iYELg1U_6GBfboemzoBf5JT-TTE=3D400" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><em>6</em></a><em>]</em></p><!--kg-card-begin: hr--><hr s=
+tyle=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; =
+padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><!--kg-card-end: hr--><h3 id=3D"a-message-from-one-of-our-custome=
+rs" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">A messa=
+ge from one of our customers</h3><!--kg-card-begin: image--><figure class=
+=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024=
+/10/WhatsApp-Image-2023-04-27-at-1.04.25-PM-1.jpeg" class=3D"kg-image" styl=
+e=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" height=
+=3D"auto"></figure><!--kg-card-end: image--><p>Nearly 83% of Indian millenn=
+ials don=E2=80=99t have term life insurance!!!</p><p>The reason?</p><p>Well=
+, some think it=E2=80=99s too expensive. Others haven=E2=80=99t even heard =
+of it. And the rest fear spam calls and the misselling of insurance product=
+s.</p><p>But a term policy is crucial for nearly every Indian household. Wh=
+en you buy a term insurance product, you pay a small fee every year to prot=
+ect your downside.</p><p>And in the event of your passing, the insurance co=
+mpany pays out a large sum of money to your family or your loved ones. In f=
+act, if you=E2=80=99re young, you can get a policy with 1 Cr+ cover at a no=
+minal premium of just 10k a year.</p><p>But who can you trust with buying a=
+ term plan?</p><p>Well, Shamsher - the gentleman who left the above review =
+- spoke to Ditto.</p><p>Ditto offered him:</p><ol><li style=3D"margin-top:0=
+">Spam-free advice</li><li>100% Free consultation</li><li>Direct WhatsApp s=
+upport for any urgent requirements</li></ol><p>You too can talk to Ditto=E2=
+=80=99s advisors now, by clicking the <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fjoinditto.in%2F%3Futm_source=3DFinshots%26utm=
+_medium=3DNewsletter%26utm_campaign=3D30-11-2022%26utm_term=3DCA_T%26utm_co=
+ntent=3DInsights/1/0100019328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-00=
+0000/aO-HNx3Joedh9TjLkN8PE0a8LWM=3D400" rel=3D"noopener" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<em>link here</em></a><em>.</em><br></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019328c047da-837c61fd-a4c9-4c75-a9=
+50-8b25aba9da01-000000/5KwgozKg6cm5_Y99AmoHZOaq72o=3D400" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019328c047da-837c61fd-a4c9-4c7=
+5-a950-8b25aba9da01-000000/62ZxFnxSllr5uxkFNHyqnORZTGs=3D400" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019328=
+c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/p-knl-93Ri1MmBj7mIMFN5A1=
+RTs=3D400" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F46a23c5b-5534-48ce-a23c-7250e9a43ab3%2F/1/010001=
+9328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/q4CxLzgq6sedpeZdrF1R=
+Jt7qfWQ=3D400" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9328c047da-837c61fd-a4c9-4c75-a950-8b25aba9da01-000000/zIxpga1D8IKViNuH7Wvy=
+K11kBZU=3D400" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7076795515305519240==--

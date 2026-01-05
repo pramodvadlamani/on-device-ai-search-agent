@@ -1,0 +1,582 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3692:b0:1ce:d89e:f2a5 with SMTP id s18csp3998467pze;
+        Wed, 6 Nov 2024 19:39:09 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFpAhjp1iCh+2/IQwAwvjB52kUICaSYeH/98ShWkffwBSaxySEHv4id1+k/7aTj+n87gu64
+X-Received: by 2002:a05:6214:3bc7:b0:6d3:710c:bc16 with SMTP id 6a1803df08f44-6d3710cbcd9mr205973986d6.15.1730950749208;
+        Wed, 06 Nov 2024 19:39:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1730950749; cv=none;
+        d=google.com; s=arc-20240605;
+        b=CWOMV+q2e6+fQcVdRBN45u8d0Xh/5fn1wwzszeYXKX6xT6CSvIHcJKWNTksus+TlFi
+         B+VWIcGPk2w/dtaoksVxx45krdU+TlN87E3rDoNZpnpXZ0QNDtx7+CsnJScKMYoWBXvp
+         BZJZuw2xwpDAVouZ5VxNSc7BOQYlNukR9IV7+zIbcuinPneQjUrXoFW1NDCWAmw7BXXW
+         EkoaRPWZJTAG/VFlmIadR8Vs62EmuFeSl66STBvyE2Wf3Xmj7G0ZD7iZqwFBUBBmSAWn
+         R2ytsC16n3ft1BlU2qUdKOJWsyVxbQ7jx21uHQqmSM21ITXFiXs6KspKD5TRZWOl53S8
+         Kmdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=wzWFq/+s4PV4rHAK762rIj3cyfq3yc+szT+VeARilIA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=PrBLJ7eKUOgaMKqSORML0PGTyqs/ol2IRUwPJr9vnH8CWmo3hM5GN/voqg1LJ3ril1
+         ahiiZJnp3ILS/Hx12jz/dVjvtC8wR7BgW8ZogiW8RtYMYSs+RTnPRCGEicSU8hBho2lR
+         akKLbZGT/nyo1sEuyH2LtQpGm1akHUH96MQHZG95f1o5wvgMX3M52litmcJriZJ2Z8J1
+         OXqNJtlQ2otPCYvE14AN6Nv9WZWvc4qsXgOlc5BBLBX6Nco3YTiFq7CoCbuEqpEu2/Zt
+         amgbjJWcqHs6o2vzigZdPwx31qQTJxNhF0rQ063BFdlS+cXVghVJf85z6jYKlCJeFKKp
+         z2FQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=iHcBlYXg;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Uekil9Q4;
+       spf=pass (google.com: domain of 0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@mailer.finshots.in
+Return-Path: <0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6d39622a356si5660036d6.137.2024.11.06.19.39.08
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 06 Nov 2024 19:39:09 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=iHcBlYXg;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Uekil9Q4;
+       spf=pass (google.com: domain of 0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1730950748;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=6TnmVy8oydjpd5L/gCg2KEo8vQqqzq+w5GWeXiVsMNc=;
+	b=iHcBlYXgDiv6Q3AtOLctDH4kd1lcqiJFft8ntcDy55EvzRPwMZi/j0kYVYfsE9CG
+	aoJvHiUUf7j+ZytVs5WK//jLGSmxte7EvdON2CxwiX5nYgyrZQZeqSVhuxXqM9dKwgF
+	1mtPxqDNq9SWNDGmB32me118G4zs30yMiwFZmKsg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1730950748;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=6TnmVy8oydjpd5L/gCg2KEo8vQqqzq+w5GWeXiVsMNc=;
+	b=Uekil9Q4ibK6A0dr3dBqlt9YFs8r5xuCr3Ys2kfd3i0YAJP2frx9K/anOcoZPAtP
+	tpzrtI1UKuTYgsDKLZZ/GvHJ9VRPqffaKWSwiJHyob6iGcysxkwevZd48uJmDF0AdHy
+	MseBvzKuxp7NH8X60LSjuDsoJ91G6nYaUiiNFwJ0=
+Content-Type: multipart/alternative;
+ boundary="===============1209053612753916462=="
+MIME-Version: 1.0
+Subject: Who benefits from farm loan waivers?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 7 Nov 2024 03:39:08 +0000
+Message-ID: <0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.07-23.251.230.210
+
+--===============1209053612753916462==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explain how farm loan waivers work and their impact on
+the economy.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+A few days ago, the Puducherry government made a partial payment of around ₹2
+crores to Agriculture Co-operative Credit Societies.1 This was just the first
+instalment of the ₹12 crores in farm loans it had waived off between 2016 and
+2022.
+
+And farm loan waivers in India are hardly new. They actually go way back to the
+14th century. Back then, Muhammad Bin Tughluq, the Sultan of Delhi, was one of
+the first to lend a helping hand to farmers with loans during tough times.2 
+Later, his successor, Firoz Shah Tughluq, forgave these loans altogether when
+famine and unrest shook the land.
+
+Just like that in modern-day India too, farm loan waivers have become almost
+routine. The first major one came in 1990 under the Agricultural and Rural Debt
+Relief (ARDR) program, which waived loans up to ₹10,000 per farmer, distributing
+nearly ₹7,800 crores in relief.3
+
+Although the ARDR is long gone, loan waivers have remained a go-to move for
+politicians. They pop up in election manifestos almost all the time. And while
+the central government has only waived farm loans twice since independence,
+state governments often resort to them just before or during elections. If they
+win, they keep their word by forgiving part or all of the debt or interest that
+farmers owe.
+
+But here’s something you need to know. This loan waiver is not always a blanket
+benefit for every farmer. Political parties often pick which groups of farmers
+qualify — may be small and marginal farmers, or those who’ve taken loans from
+credit cooperatives. They then create a formula to decide which loans and how
+much of them can be waived off. And if they come into power, they set aside part
+of the budget to gradually reimburse banks, credit cooperatives or any other
+financial institutions for the losses they face because of these waivers.
+
+The goal is to offer farmers relief from rising input costs, poor crop yields,
+bad weather and similar issues. And of course, it’s also a way for politicians
+to win farmers’ votes.
+
+But do these waivers actually benefit farmers, you ask?
+
+Well, not really.
+
+A SBI research report from 2022 shows that farm loan waivers aren’t exactly the
+magic fix for boosting crop productivity, agricultural investments or even
+wages.4
+
+The reason is simple. Over 80% of farm loan waivers in some states went to
+“standard” loan accounts — basically, loans that were being repaid on time and
+weren’t overdue. Or as the banks classify them, they weren’t turned into
+non-performing assets (NPAs) or loans that are overdue for 90 days or more. And
+despite state governments waiving nearly ₹3 lakh crores in farm loans over the
+past decade (about 1% of India’s current GDP), only about half of the eligible
+farmers have actually received these waivers, while the rest are waiting.
+
+Now, you might think that this could just be a one-off finding.
+
+But if you look at the past audits, like the one done by the Comptroller and
+Auditor General (CAG) on the FY09 farm loan waivers, you’ll see that about 9% of
+waivers went to ineligible recipients, while 14% of eligible farmers missed out
+the benefit altogether.5
+
+And that sort of tells us that farm loan waivers don’t always reach the farmers
+who genuinely need them the most. Instead, these waivers might be doing more
+harm than good for the credit culture. When farmers see repeated waivers, they
+might think, “Why bother repaying if another waiver might come along?” Over
+time, even farmers who can repay might stop doing so, banking on the chance of
+more waivers in the future.
+
+This indirectly kicks off a chain reaction for banks and financial institutions
+too. Because you see, when the government announces a loan waiver, many farmers
+simply stop repaying and those loans then turn into NPAs. And unless the
+government steps in with compensation, these loans remain NPAs and that ties the
+banks’ hands. They’re stuck with unpaid loans and can’t extend fresh credit to
+these farmers.
+
+The end result? Rising NPAs hurt credit growth. In fact, over the past decade,
+farm loan waivers across 18 states have driven up agricultural bank NPAs by
+30–85%.6 And recently, in election-bound states, public sector banks like Union
+Bank, Central Bank of India and SBI reported agricultural NPAs close to 25%,
+compared to just about 4% for private banks.
+
+This also makes banks hesitant to lend to farmers who genuinely need credit. And
+that obviously isn’t a good look for the economy, which not only struggles under
+the weight of NPAs but also gets heated up by inflation.
+
+If you’re wondering how, think about it this way. When banks are weighed down by
+NPAs, and the government steps in to cover those unpaid farm loans, it’s tax
+revenue that’s footing the bill. Money that could’ve gone towards things like
+infrastructure, healthcare or education ends up going to loan waivers instead.
+This strains the governments’ budgets, pushing them into a deficit — meaning
+they spend more money than they bring in.
+
+To cover that gap, governments borrow more, which does two things. One, it adds
+more money into the system without real growth backing it, fueling inflation.
+And two, as the government competes with the private sector for funds, it makes
+credit access harder for private businesses. Interest rates go up, making
+borrowing expensive and slow economic growth.
+
+That’s also exactly why economists and even the RBI (Reserve Bank of India)
+aren’t fans of farm loan waivers. They can mess with the RBI’s ability to manage
+the economy properly. Take this interesting example from a column by Tamal
+Bandopadhyay. He mentions how the RBI stepped in when a senior minister from an
+unnamed Indian state tried to push bankers into giving loans to farmers. The
+catch? The minister wanted the loans to be approved without checking the
+farmers’ credit scores. And this was after a political party had stopped loan
+recovery agents from collecting payments from farmers who had defaulted.
+
+So who really benefits from farm loan waivers? Not farmers. Not the economy. But
+political ambitions of parties trying to win votes.
+
+But does that mean there’s no better way for political parties to help farmers?
+
+Actually, there is.
+
+If politicians genuinely care, they could invest more in agricultural research
+and development (R&D), which was just a measly 0.4% of India’s GDP in FY23.7 
+That number’s been dropping over the years, and it could be holding back real
+agricultural progress. To give you a sense of scale, countries like Brazil
+invest about 1.8% of their GDP in agriculture R&D, while China invests 0.6%.
+
+So yeah, if political parties promised to ramp up this investment and provide
+direct income support to farmers until these efforts start paying off, it would
+probably lead to real, long-term benefits — not just for them or the farmers,
+but for the entire economy.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20farm%20loan%20waivers%20and%20how%20they%20affect%20the%20economy.%20https%3A%2F%2Fditto.sh%2F2njtkc]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/w81qn4] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/ix525q&via=finshots&text=An%20explainer%20on%20farm%20loan%20waivers%20and%20how%20they%20affect%20the%20economy.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Sources: The Hindu [1
+[https://www.thehindu.com/news/cities/puducherry/govt-provides-2-crore-to-credit-societies-to-compensate-for-farm-loan-waiver/article68810281.ece]
+], Business Standard [2
+[https://www.business-standard.com/opinion/columns/how-election-promises-of-farm-loan-waivers-hurt-india-s-banking-sector-124110300364_1.html]
+] [7
+[https://www.business-standard.com/opinion/editorial/climate-adaptation-124073001592_1.html]
+], The Economic Times [3
+[https://economictimes.indiatimes.com/news/economy/agriculture/after-telanganas-rs-31000-cr-farm-loan-waiver-punjab-farmers-reiterate-similar-demand/articleshow/111226230.cms?from=mdr]
+], State Bank of India [4
+[https://sbi.co.in/documents/13958/25272736/180722-Special+Report+on+Agriculture.pdf/999a3a8d-661d-f760-0649-0005e1310713?t=1658142496603]
+], CNBC TV18 [5
+[https://www.cnbctv18.com/economy/farm-loan-waivers-political-gain-vs-economic-strain-19436320.htm]
+], Livemint [6
+[https://www.livemint.com/market/stock-market-news/with-6-states-going-into-elections-farm-loan-waivers-pose-increased-risk-to-psu-banks-and-mfis-report-11721284073952.html]
+]
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Health Insurance checklist!
+Having the right health insurance is so important. Whether you’re looking for a
+new plan or want to review your current one, Ditto’s IRDAI-certified advisors
+are here to help. Click here to book a FREE call [https://ditto.sh/svdz96] 
+today!
+--===============1209053612753916462==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/FNUDQcH5ITGPmbY60VFUv=
+4jHOAw=3D399"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Who benefits from farm loan waivers?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/Farm-Loan-W=
+aivers_Finshots.jpg" alt=3D"Who benefits from farm loan waivers? | Finshots=
+ Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we explain how farm loan waive=
+rs work and their impact on the economy.</em></p><!--kg-card-begin: hr--><h=
+r style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1p=
+x; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wi=
+dth=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>A few days ag=
+o, the Puducherry government made a partial payment of around =E2=82=B92 cr=
+ores to Agriculture Co-operative Credit Societies.<sup>1</sup> This was jus=
+t the first instalment of the =E2=82=B912 crores in farm loans it had waive=
+d off between 2016 and 2022.</p><p>And farm loan waivers in India are hardl=
+y new. They actually go way back to the 14th century. Back then, Muhammad B=
+in Tughluq, the Sultan of Delhi, was one of the first to lend a helping han=
+d to farmers with loans during tough times.<sup>2</sup> Later, his successo=
+r, Firoz Shah Tughluq, forgave these loans altogether when famine and unres=
+t shook the land.</p><p>Just like that in modern-day India too, farm loan w=
+aivers have become almost routine. The first major one came in 1990 under t=
+he Agricultural and Rural Debt Relief (ARDR) program, which waived loans up=
+ to =E2=82=B910,000 per farmer, distributing nearly =E2=82=B97,800 crores i=
+n relief.<sup>3</sup></p><p>Although the ARDR is long gone, loan waivers ha=
+ve remained a go-to move for politicians. They pop up in election manifesto=
+s almost all the time. And while the central government has only waived far=
+m loans twice since independence, state governments often resort to them ju=
+st before or during elections. If they win, they keep their word by forgivi=
+ng part or all of the debt or interest that farmers owe.</p><p>But here=E2=
+=80=99s something you need to know. This loan waiver is not always a blanke=
+t benefit for every farmer. Political parties often pick which groups of fa=
+rmers qualify =E2=80=94 may be small and marginal farmers, or those who=E2=
+=80=99ve taken loans from credit cooperatives. They then create a formula t=
+o decide which loans and how much of them can be waived off. And if they co=
+me into power, they set aside part of the budget to gradually reimburse ban=
+ks, credit cooperatives or any other financial institutions for the losses =
+they face because of these waivers.</p><p>The goal is to offer farmers reli=
+ef from rising input costs, poor crop yields, bad weather and similar issue=
+s. And of course, it=E2=80=99s also a way for politicians to win farmers=E2=
+=80=99 votes.</p><p>But do these waivers actually benefit farmers, you ask?=
+</p><p>Well, not really.</p><p>A SBI research report from 2022 shows that f=
+arm loan waivers aren=E2=80=99t exactly the magic fix for boosting crop pro=
+ductivity, agricultural investments or even wages.<sup>4</sup></p><p>The re=
+ason is simple. Over 80% of farm loan waivers in some states went to =E2=80=
+=9Cstandard=E2=80=9D loan accounts =E2=80=94 basically, loans that were bei=
+ng repaid on time and weren=E2=80=99t overdue. Or as the banks classify the=
+m, they weren=E2=80=99t turned into non-performing assets (NPAs) or loans t=
+hat are overdue for 90 days or more. And despite state governments waiving =
+nearly =E2=82=B93 lakh crores in farm loans over the past decade (about 1% =
+of India=E2=80=99s current GDP), only about half of the eligible farmers ha=
+ve actually received these waivers, while the rest are waiting.</p><p>Now, =
+you might think that this could just be a one-off finding.</p><p>But if you=
+ look at the past audits, like the one done by the Comptroller and Auditor =
+General (CAG) on the FY09 farm loan waivers, you=E2=80=99ll see that about =
+9% of waivers went to ineligible recipients, while 14% of eligible farmers =
+missed out the benefit altogether.<sup>5</sup></p><p>And that sort of tells=
+ us that farm loan waivers don=E2=80=99t always reach the farmers who genui=
+nely need them the most. Instead, these waivers might be doing more harm th=
+an good for the credit culture. When farmers see repeated waivers, they mig=
+ht think, =E2=80=9CWhy bother repaying if another waiver might come along?=
+=E2=80=9D Over time, even farmers who can repay might stop doing so, bankin=
+g on the chance of more waivers in the future.</p><p>This indirectly kicks =
+off a chain reaction for banks and financial institutions too. Because you =
+see, when the government announces a loan waiver, many farmers simply stop =
+repaying and those loans then turn into NPAs. And unless the government ste=
+ps in with compensation, these loans remain NPAs and that ties the banks=E2=
+=80=99 hands. They=E2=80=99re stuck with unpaid loans and can=E2=80=99t ext=
+end fresh credit to these farmers.</p><p>The end result? Rising NPAs hurt c=
+redit growth. In fact, over the past decade, farm loan waivers across 18 st=
+ates have driven up agricultural bank NPAs by 30=E2=80=9385%.<sup>6</sup> A=
+nd recently, in election-bound states, public sector banks like Union Bank,=
+ Central Bank of India and SBI reported agricultural NPAs close to 25%, com=
+pared to just about 4% for private banks.</p><p>This also makes banks hesit=
+ant to lend to farmers who genuinely need credit. And that obviously isn=E2=
+=80=99t a good look for the economy, which not only struggles under the wei=
+ght of NPAs but also gets heated up by inflation.</p><p>If you=E2=80=99re w=
+ondering how, think about it this way. When banks are weighed down by NPAs,=
+ and the government steps in to cover those unpaid farm loans, it=E2=80=99s=
+ tax revenue that=E2=80=99s footing the bill. Money that could=E2=80=99ve g=
+one towards things like infrastructure, healthcare or education ends up goi=
+ng to loan waivers instead. This strains the governments=E2=80=99 budgets, =
+pushing them into a deficit =E2=80=94 meaning they spend more money than th=
+ey bring in.</p><p>To cover that gap, governments borrow more, which does t=
+wo things. One, it adds more money into the system without real growth back=
+ing it, fueling inflation. And two, as the government competes with the pri=
+vate sector for funds, it makes credit access harder for private businesses=
+. Interest rates go up, making borrowing expensive and slow economic growth=
+.</p><p>That=E2=80=99s also exactly why economists and even the RBI (Reserv=
+e Bank of India) aren=E2=80=99t fans of farm loan waivers. They can mess wi=
+th the RBI=E2=80=99s ability to manage the economy properly. Take this inte=
+resting example from a column by Tamal Bandopadhyay. He mentions how the RB=
+I stepped in when a senior minister from an unnamed Indian state tried to p=
+ush bankers into giving loans to farmers. The catch? The minister wanted th=
+e loans to be approved without checking the farmers=E2=80=99 credit scores.=
+ And this was after a political party had stopped loan recovery agents from=
+ collecting payments from farmers who had defaulted.</p><p>So who really be=
+nefits from farm loan waivers? Not farmers. Not the economy. But political =
+ambitions of parties trying to win votes.</p><p>But does that mean there=E2=
+=80=99s no better way for political parties to help farmers?</p><p>Actually=
+, there is.</p><p>If politicians genuinely care, they could invest more in =
+agricultural research and development (R&amp;D), which was just a measly 0.=
+4% of India=E2=80=99s GDP in FY23.<sup>7</sup> That number=E2=80=99s been d=
+ropping over the years, and it could be holding back real agricultural prog=
+ress. To give you a sense of scale, countries like Brazil invest about 1.8%=
+ of their GDP in agriculture R&amp;D, while China invests 0.6%.</p><p>So ye=
+ah, if political parties promised to ramp up this investment and provide di=
+rect income support to farmers until these efforts start paying off, it wou=
+ld probably lead to real, long-term benefits =E2=80=94 not just for them or=
+ the farmers, but for the entire economy.</p><p>Until then=E2=80=A6</p><p><=
+em>Don=E2=80=99t forget to share this story on <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%=
+2520explainer%2520on%2520farm%2520loan%2520waivers%2520and%2520how%2520they=
+%2520affect%2520the%2520economy.%2520https%253A%252F%252Fditto.sh%252F2njtk=
+c/1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/iaamXe-TD5=
+xFKXHudnQOuO1puW8=3D399" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareAr=
+ticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fw81qn4/1/0100019304b4582=
+d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/TQsPEHYVdXAKn0IeJpPqJdN1pyA=
+=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2Fix525q%26via=3Dfinshots%26text=3DAn%2520explainer%2520o=
+n%2520farm%2520loan%2520waivers%2520and%2520how%2520they%2520affect%2520the=
+%2520economy./1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-00000=
+0/K0szbujH8qEVMH37hj4bQG8i7YI=3D399" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=
+=F0=9F=93=A2 Ready for even more simplified updates? Dive into Finshots TV,=
+ our YouTube channel, where we break down the latest in business and financ=
+e into easy-to-understand videos =E2=80=94 just like our newsletter, but wi=
+th visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010=
+0019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/U5v8j9gZsxTWMk7Bn=
+h2iAmr1EAg=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">here</a> to hit that subscribe button a=
+nd join the Finshots community today!</p><p><em>Sources: The Hindu [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.co=
+m%2Fnews%2Fcities%2Fpuducherry%2Fgovt-provides-2-crore-to-credit-societies-=
+to-compensate-for-farm-loan-waiver%2Farticle68810281.ece/1/0100019304b4582d=
+-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/Opj2LazNh17XYB70JcYBuZNvytI=3D=
+399" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">1</a>], Business Standard [<a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Fopini=
+on%2Fcolumns%2Fhow-election-promises-of-farm-loan-waivers-hurt-india-s-bank=
+ing-sector-124110300364_1.html/1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4=
+a8d61eb872b-000000/e4_Y2q0g9vz1bmC79G99GPnfaq8=3D399" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">2</=
+a>] [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.business-standard.com%2Fopinion%2Feditorial%2Fclimate-adaptation-124073001=
+592_1.html/1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/K=
+B9pIWbmbHbn4v6u5JARkI-rg4I=3D399" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">7</a>], The Economic Ti=
+mes [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feco=
+nomictimes.indiatimes.com%2Fnews%2Feconomy%2Fagriculture%2Fafter-telanganas=
+-rs-31000-cr-farm-loan-waiver-punjab-farmers-reiterate-similar-demand%2Fart=
+icleshow%2F111226230.cms%3Ffrom=3Dmdr/1/0100019304b4582d-40bb86c3-0f25-4a60=
+-a9d2-4a8d61eb872b-000000/UnXFSsp6xwrK2A9W2pWWi_q1_VU=3D399" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">3</a>], State Bank of India [<a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fsbi.co.in%2Fdocuments%2F13958%2F25272736%2F180722-=
+Special%2BReport%2Bon%2BAgriculture.pdf%2F999a3a8d-661d-f760-0649-0005e1310=
+713%3Ft=3D1658142496603/1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb=
+872b-000000/YCUH5CkvrnLea8cw-04mv4-_NJ4=3D399" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">4</a>], CN=
+BC TV18 [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.cnbctv18.com%2Feconomy%2Ffarm-loan-waivers-political-gain-vs-economic-=
+strain-19436320.htm/1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b=
+-000000/m-MXdFRKVZ9PtpqUEcGKqC4qgi0=3D399" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">5</a>], Livemi=
+nt [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+livemint.com%2Fmarket%2Fstock-market-news%2Fwith-6-states-going-into-electi=
+ons-farm-loan-waivers-pose-increased-risk-to-psu-banks-and-mfis-report-1172=
+1284073952.html/1/0100019304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000=
+000/xsbAJkDVjcZxARU-na5ti-c3h0k=3D399" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">6</a>]</em></p><!-=
+-kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; d=
+isplay:block; height:1px; padding:0; position:relative; width:100%; margin:=
+20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"your-ul=
+timate-health-insurance-checklist-" style=3D"font-size:26px; font-weight:70=
+0; margin:0.5em 0 0.2em">Your ultimate Health Insurance checklist!</h3><!--=
+kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"=
+https://cdn.finshots.app/images/2024/11/Health-Insurance-Plan.jpg" class=3D=
+"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-widt=
+h:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Having the ri=
+ght health insurance is so important. Whether you=E2=80=99re looking for a =
+new plan or want to review your current one, Ditto=E2=80=99s IRDAI-certifie=
+d advisors are here to help. <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fditto.sh%2Fsvdz96/1/0100019304b4582d-40bb86c3-0f25-4a6=
+0-a9d2-4a8d61eb872b-000000/TWn8WxW5Fz3l4NIWWWRaC3UaerI=3D399" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">Click here to book a FREE call</a> today!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019304b4582d-40bb86c3-0f25-4a60-a9=
+d2-4a8d61eb872b-000000/Oj9S6zaUmRzFznaA99AIvEPt464=3D399" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019304b4582d-40bb86c3-0f25-4a6=
+0-a9d2-4a8d61eb872b-000000/IlvF2FsB5NUjKYn49Gid90KNkYY=3D399" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019304=
+b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/XlvqPURL8DcLAGqRvOWFJGOg=
+XPI=3D399" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fec132847-8894-416d-a13d-0bd232e9f466%2F/1/010001=
+9304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/xdnQ_MqKmdfHL8wokbo_=
+vFLUZr4=3D399" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9304b4582d-40bb86c3-0f25-4a60-a9d2-4a8d61eb872b-000000/n2CJnAW8_HoyDOX8bulC=
+d1kjqZg=3D399" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1209053612753916462==--

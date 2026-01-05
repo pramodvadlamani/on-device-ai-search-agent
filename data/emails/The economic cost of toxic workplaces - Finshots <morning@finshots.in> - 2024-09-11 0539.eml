@@ -1,0 +1,650 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a2d5:0:b0:374:b720:f0c6 with SMTP id t21csp66978wra;
+        Tue, 10 Sep 2024 20:39:40 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHO1l1s7g0+6XpXTiP4AqhVSPXdxOLsINwAcla95gWml6I3+n8c1J9NRTAQxY86G+x/mGLh
+X-Received: by 2002:a05:620a:4011:b0:7a4:c98f:a589 with SMTP id af79cd13be357-7a9a386ec71mr2157467285a.3.1726025980033;
+        Tue, 10 Sep 2024 20:39:40 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1726025980; cv=none;
+        d=google.com; s=arc-20240605;
+        b=XjFV5wygEq4ufRuySJymLzOB62pLiq6o74nHII7zz2SQGfMRQ52sZMKzTatV2/HjNZ
+         IzQEdFAPDoYVnldarBbnHR1XdMpPWbYXNVoQ7h39oO7H2Maw+01Ljyabx1zhmaveKsbV
+         wTAv454dEbpTy2lFfWIYUIwM5uHHNe+C879qz6FZeuvGLD4ikEjVWbs70d3dHw7zgtLN
+         ik1Gc+HKtznvNMzlsxZjTAsHtwJktsuC2zXMYJt0VxHeyeO9KM4uou8VLFZQ3V5ofBbJ
+         0kbhUUrBp5ASHujvuSOcnfeNU9RHUuyLTZyQq7SVFMM4/Ep/d2CAib401k4IYlyHZZYh
+         PUqg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=9i4Y1A1kgXD0GcrIv/BYSrssUy00VvpKGBs7N1C817c=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=R+PUeEscVEJhZMj5O+hLhVAQHq/rK9XDeIdtMUNjCBS8eaWEhDGtAlkP1uIfnHDE78
+         mKrAhCd1gEV0+0vm/iZhYGLHwfQOLyJaOYsvQAnWEtJLnmMzqG6YodfC5EDYK7dw12zc
+         sR5xMnDF2tXlO9BLmSZK5+43G4XyrmoaILItMG4QejLvLZluEV63lME1QYc4z3u+05t9
+         iE52ADoafIfZC4TqNzlYCDRee0LR2oi/gMtEKKHpGoTMln5AfPCrOsXT49Vo4CHnwc6l
+         mBhq1WeYHKflJF/nSpKF9D6eki1Iz+MTM27LqUZqU891fMiXw1akucTcZwyNHTcJf5wF
+         TQrA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=OuPeXgng;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=XK3rYM5b;
+       spf=pass (google.com: domain of 01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@mailer.finshots.in
+Return-Path: <01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7a9a7a7cdd6si970023385a.731.2024.09.10.20.39.39
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 10 Sep 2024 20:39:40 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=OuPeXgng;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=XK3rYM5b;
+       spf=pass (google.com: domain of 01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1726025979;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=9gkGbO3P+PJpcnaT2xeK1bDYcEGJlDwKgkBNSjkKvII=;
+	b=OuPeXgngznicqlBeJ8BEnMvyuUkjgykXzWYW+0W3iZb8aHcKotoMRVibEy+6GXBX
+	F5jkA/On97DLpYEh7qLV2PwXLmyH89M3czuKYnIXqhtbaSgGUb7ZOPIrGt74/sgrD5F
+	1b4vVOQT7xDL2xuOlrJ0+MttEIagjBqSENde6GTY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1726025979;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=9gkGbO3P+PJpcnaT2xeK1bDYcEGJlDwKgkBNSjkKvII=;
+	b=XK3rYM5bJhNE/s/2QDCqcKNl3Tk5boMZxw2+y5VCHfUdIPw2VqxGe0iC7lx/arXQ
+	LRZuVx6Oe2X1T9zfnvmynpIJ8XqDQY5LEZmtJXeqVQ0xwQIAHgtZ8dOkGuS47fenDkG
+	Tvp3eh9pcPEWc8otN7vfmkzHHMyFLkdvgPkn5CCs=
+Content-Type: multipart/alternative;
+ boundary="===============4226535137189751733=="
+MIME-Version: 1.0
+Subject: The economic cost of toxic workplaces
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 11 Sep 2024 03:39:39 +0000
+Message-ID: <01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.11-23.251.230.211
+
+--===============4226535137189751733==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you what toxic workplaces cost the economy and why
+employers don’t want to fix them.
+
+But before we dive in, we’ve got some exciting news that we spilled in our
+Sunday newsletter. It’s something we wanted to share exclusively with you before
+we told the world. Check it out here
+[https://finshots.in/archive/announcement-weve-been-working-on-something-special-exciting-news/] 
+if you missed it!
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Last week, employees at SEBI, India’s capital markets watchdog, raised the alarm
+about a “toxic work culture”.
+
+Things seem so dire that they’ve actually written to the government. And it’s
+not just a small complaint. There’s a laundry list of grievances
+[https://www.hindustantimes.com/trending/5-key-complaints-from-sebi-employees-on-toxic-work-culture-public-humiliation-work-stress-and-more-101725503763759.html]
+, and here’s what’s got everyone talking.
+
+To begin with, there’s the unrealistic KRAs (Key Result Areas). Employees say
+the bar is set so high, it’s like trying to hit a moving target. And it’s nearly
+impossible to meet these expectations.
+
+Then there’s the immense work pressure. And if that wasn’t bad enough, some
+employees have faced public humiliation at work, which has completely shattered
+morale.
+
+Oh, and let’s not forget the strange case of the swing barriers. SEBI introduced
+a system that tracks employees’ entry and exit times, adding a layer of
+micromanagement. No one likes to feel like they’re being watched every minute,
+and it only adds to the pressure.
+
+It’s no wonder that they’re finally speaking out.
+
+But here’s the kicker. All of this has reportedly led to severe mental health
+issues. Employees who rarely ever saw a counsellor before are now flocking to
+them in droves. SEBI’s HR team had to expand mental health services and offer
+unlimited appointments just to cope with the influx.
+
+And while SEBI is just an example, it’s far from the only one. This toxic
+workplace culture is more common than you’d think and it’s quietly wreaking
+havoc on the broader economy. How’s that, you ask?
+
+For starters, it hits employees right where it hurts — their well-being. To put
+things in perspective, only 14% of working Indians
+[https://economictimes.indiatimes.com/jobs/mid-career/nearly-90-indian-employees-say-they-are-suffering-over-40-are-sad-gallup-workplace-report/articleshow/110931144.cms?from=mdr] 
+feel like they’re thriving, while the rest are either struggling or outright
+suffering.
+
+This stress doesn’t just stay at work, it seeps into their mental health as
+well. Poor workplace culture is linked to severe mental health issues and costly
+problems like high attrition, absenteeism, low engagement and decreased
+productivity.
+
+For instance, in Australia, the cost of mental-health-related absenteeism
+[https://www.mckinsey.com/featured-insights/future-of-asia/employee-mental-health-and-burnout-in-asia-a-time-to-act] 
+for businesses is around $13.6 billion per year. In Japan, compensation claims
+for mental health conditions reached record highs in 2021. And back in India, 
+nearly 40% of private-sector employees
+[https://economictimes.indiatimes.com/magazines/panache/world-mental-health-day-nearly-half-of-india-inc-employees-suffer-from-depression/articleshow/66119215.cms?from=mdr] 
+face anxiety or depression, a much higher rate compared to those in government
+jobs. The main culprits? Longer working hours and lower pay.
+
+And here’s something that may or may not surprise you. A 2023 report by the
+International Labor Organisation (ILO) suggests that India has the highest
+weekly working hours
+[https://indianexpress.com/article/lifestyle/workplace/work-culture-evolution-2023-gen-z-9071753/] 
+in South Asia, but the lowest per-capita GDP. It’s a combination that leads to a
+deeper issue — workplace dissatisfaction.
+
+There are numbers to back this up. A survey revealed that over 90% of employees
+[https://economictimes.indiatimes.com/jobs/mid-career/nearly-90-indian-employees-say-they-are-suffering-over-40-are-sad-gallup-workplace-report/articleshow/110931144.cms?from=mdr] 
+who’ve considered quitting their jobs, think so because of poor workplace
+culture. In fact, a company’s culture is 10 times more likely to drive
+[https://www.youtube.com/watch?v=lax-cwEWDf4] someone to quit than their salary.
+
+But here’s the thing. Even with all this toxicity, most people in India don’t
+have the luxury of quitting their jobs. Family responsibilities, lifestyle costs
+and a cooling job market mean that people stay put, even when they’re burning
+out and their mental health is at stake.
+
+So, they do the next best thing. They “quiet quit”. For the uninitiated, quiet
+quitting is when employees do just the bare minimum to get by. No extra effort.
+No engagement. And the end result is that productivity takes a nosedive.
+
+Sure, people might still show up to work, but they’re just going through the
+motions. Innovation dries up. Employees stop coming up with fresh ideas or
+solving problems creatively. Even absenteeism starts rising, with more sick days
+and no-shows.
+
+If you really think about it, promoting a toxic work environment costs a company
+far more than simply motivating employees to hustle harder. It’s like trying to
+avoid the immediate costs, but eventually, still facing high recruitment costs
+[https://www.indiatoday.in/education-today/latest-studies/story/indias-corporate-attrition-doubles-post-pandemic-amid-mental-health-crisis-report-2596317-2024-09-09] 
+when they may have to fire a disengaged employee. They have to spend more time,
+money and resources on hiring and training a replacement. Advertising the
+position, conducting interviews and training a new hire all take significant
+effort and funds. Plus, until the new person is fully onboard, the company
+operates with a leaner staff. And that’s not even the worst part.
+
+On a larger scale, quiet quitting is actually a massive economic drain. It costs
+businesses over $500 billion every year
+[https://www.mckinsey.com/uk/our-insights/the-mckinsey-uk-blog/the-hidden-costs-of-quiet-quitting-quantified] 
+in the US alone. And globally, this low engagement costs the economy a whopping 
+$8.9 trillion
+[https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx] —
+or 9% of global GDP.
+
+So then, why don’t companies just fix their toxic workplace
+[https://hbr.org/2018/03/the-economics-of-why-companies-dont-fix-their-toxic-cultures] 
+cultures? You’d think it would be a no-brainer, right?
+
+Well, the truth is that many companies see addressing workplace issues as more
+costly than beneficial. Take, for example, a manager who turns a blind eye to
+workplace harassment because it seems like too much hassle to deal with. Even
+though it’s clearly hurting employee morale and productivity in the long run,
+the immediate time investment to fix the issue feels too high, so it gets
+ignored.
+
+Another problem is that the impact of a toxic culture isn’t always obvious.
+Imagine a high-level executive focused solely on hitting quarterly profit
+targets. They might miss the damage an unhappy workforce is causing because
+they’re fixated on the final numbers. They’re so wrapped up in the end result
+that they overlook the messy process behind getting there.
+
+To put it differently, employee dissatisfaction is more like a slow leak than a
+burst pipe. It goes unnoticed until things really start breaking down. And this
+leads to bigger problems down the road.
+
+Sometimes, toxic cultures even attract the wrong kind of people. If a company’s
+reputation is bad, it tends to draw employees who either don’t mind the toxic
+environment or, even worse, contribute to it. It’s like a restaurant with
+terrible service — the longer it gets away with it, the more it becomes the
+norm. New hires start to expect it, and the cycle just keeps going.
+
+But here’s the silver lining.
+
+Upwards of 60% of Indian workers
+[https://hr.economictimes.indiatimes.com/news/trends/majority-of-indian-workers-likely-to-stay-if-given-good-organisational-culture-report/105910858] 
+are more likely to stick with a company if it has a positive culture. That’s
+significantly higher than the global average of 37%. And despite economic
+upheavals and rising inflation, Indian workers generally view workplace culture
+positively.
+
+That’s good news. It means that there’s hope, and not everyone feels stuck in a
+toxic environment.
+
+In fact, a study by the UKG Workforce Institute
+[https://economictimes.indiatimes.com/jobs/hr-policies-trends/nearly-78-employees-in-india-experience-job-burnout-says-ukg-study/articleshow/108826598.cms?from=mdr] 
+adds more optimism to the picture. It says that in India, more than
+three-fourths of employees feel motivated by their managers to go the extra
+mile. They also receive actionable feedback and clear performance goals, with
+many confirming that their workplaces provide ample learning and development
+opportunities. So yeah, some workplaces are doing things right.
+
+Time for SEBI and others to take notes, eh?
+
+Well, SEBI is actually denying
+[https://timesofindia.indiatimes.com/business/india-business/sebi-blames-outsiders-for-staff-complaint-on-toxic-work-culture-to-finance-ministry/articleshow/113074052.cms] 
+any toxicity in its workplace. So, it looks like there’s still a lot of change
+needed before tackling the issue of a toxic work environment.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20the%20economic%20cost%20of%20toxic%20workplaces%20and%20why%20employers%20don't%20want%20to%20fix%20them.%20https%3A%2F%2Fditto.sh%2F4m0qql]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/n3ilyj] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/a3idvz&via=finshots&text=An%20explainer%20on%20the%20economic%20cost%20of%20toxic%20workplaces%20and%20why%20employers%20don't%20want%20to%20fix%20them.]
+.
+
+Before you go, we’re looking for a Content Writer to join our team at Finshots.
+If you’ve got a way with words and can turn complex business and finance topics
+into engaging content, we want to hear from you. Ready to create something
+awesome? Click here to apply
+[https://joinditto.freshteam.com/jobs/44WTD99rl2p6/finshots-content-writer]!
+
+
+--------------------------------------------------------------------------------
+
+Don't let medical bills break the bank!
+Most Indian families are just one major medical bill away from bankruptcy.
+That’s why having the right health insurance is so important. Whether you’re
+looking for a new plan or want to review your current one, Ditto’s
+IRDAI-certified advisors are here to help. Click here [https://ditto.sh/6zcpdu] 
+to book a FREE call today!
+--===============4226535137189751733==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/p1u1RqYmKHNTGE22O4DWC=
+JEQasY=3D391"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The economic cost of toxic workplaces</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/ToxicWorkCu=
+ltureV3.jpg" alt=3D"The economic cost of toxic workplaces | Finshots Daily =
+Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you what toxic workpla=
+ces cost the economy and why employers don=E2=80=99t want to fix them.</em>=
+</p><p><em>But before we dive in, we=E2=80=99ve got some exciting news that=
+ we spilled in our Sunday newsletter. It=E2=80=99s something we wanted to s=
+hare exclusively with you before we told the world. <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fannounc=
+ement-weve-been-working-on-something-special-exciting-news%2F/1/01000191df2=
+a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/ppBWYdIPKnr9YFtJV7Q_9M0lA=
+7c=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">Check it out here</a> if you missed it!</em></p=
+><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9e=
+d; display:block; height:1px; padding:0; position:relative; width:100%; mar=
+gin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the=
+-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The=
+ Story</h3><p>Last week, employees at SEBI, India=E2=80=99s capital markets=
+ watchdog, raised the alarm about a =E2=80=9Ctoxic work culture=E2=80=9D.</=
+p><p>Things seem so dire that they=E2=80=99ve actually written to the gover=
+nment. And it=E2=80=99s not just a small complaint. There=E2=80=99s <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustanti=
+mes.com%2Ftrending%2F5-key-complaints-from-sebi-employees-on-toxic-work-cul=
+ture-public-humiliation-work-stress-and-more-101725503763759.html/1/0100019=
+1df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/2p5znGiJ9MMWaI1awjBFN=
+ao7Ru8=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">a laundry list of grievances</a>, and here=
+=E2=80=99s what=E2=80=99s got everyone talking.</p><p>To begin with, there=
+=E2=80=99s the unrealistic KRAs (Key Result Areas). Employees say the bar i=
+s set so high, it=E2=80=99s like trying to hit a moving target. And it=E2=
+=80=99s nearly impossible to meet these expectations.</p><p>Then there=E2=
+=80=99s the immense work pressure. And if that wasn=E2=80=99t bad enough, s=
+ome employees have faced public humiliation at work, which has completely s=
+hattered morale.</p><p>Oh, and let=E2=80=99s not forget the strange case of=
+ the swing barriers. SEBI introduced a system that tracks employees=E2=80=
+=99 entry and exit times, adding a layer of micromanagement. No one likes t=
+o feel like they=E2=80=99re being watched every minute, and it only adds to=
+ the pressure.</p><p>It=E2=80=99s no wonder that they=E2=80=99re finally sp=
+eaking out.</p><p>But here=E2=80=99s the kicker. All of this has reportedly=
+ led to severe mental health issues. Employees who rarely ever saw a counse=
+llor before are now flocking to them in droves. SEBI=E2=80=99s HR team had =
+to expand mental health services and offer unlimited appointments just to c=
+ope with the influx.</p><p>And while SEBI is just an example, it=E2=80=99s =
+far from the only one. This toxic workplace culture is more common than you=
+=E2=80=99d think and it=E2=80=99s quietly wreaking havoc on the broader eco=
+nomy. How=E2=80=99s that, you ask?</p><p>For starters, it hits employees ri=
+ght where it hurts =E2=80=94 their well-being. To put things in perspective=
+, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconom=
+ictimes.indiatimes.com%2Fjobs%2Fmid-career%2Fnearly-90-indian-employees-say=
+-they-are-suffering-over-40-are-sad-gallup-workplace-report%2Farticleshow%2=
+F110931144.cms%3Ffrom=3Dmdr/1/01000191df2a5655-568ce20d-174d-45e0-9523-80d9=
+cfc66bf9-000000/7Q6okq0fn1cAbBwYEkCbO-2iqiY=3D391" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">only 1=
+4% of working Indians</a> feel like they=E2=80=99re thriving, while the res=
+t are either struggling or outright suffering.</p><p>This stress doesn=E2=
+=80=99t just stay at work, it seeps into their mental health as well. Poor =
+workplace culture is linked to severe mental health issues and costly probl=
+ems like high attrition, absenteeism, low engagement and decreased producti=
+vity.</p><p>For instance, in Australia, the cost of <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mckinsey.com%2Ffeatured-ins=
+ights%2Ffuture-of-asia%2Femployee-mental-health-and-burnout-in-asia-a-time-=
+to-act/1/01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/ZnLbQ=
+1uqxeL9vUsu3Gyzyj_Cl1s=3D391" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">mental-health-related absen=
+teeism</a> for businesses is around $13.6 billion per year. In Japan, compe=
+nsation claims for mental health conditions reached record highs in 2021. A=
+nd back in India, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Feconomictimes.indiatimes.com%2Fmagazines%2Fpanache%2Fworld-mental=
+-health-day-nearly-half-of-india-inc-employees-suffer-from-depression%2Fart=
+icleshow%2F66119215.cms%3Ffrom=3Dmdr/1/01000191df2a5655-568ce20d-174d-45e0-=
+9523-80d9cfc66bf9-000000/hAA1DJKrzxBqlXTIj7I4mDDFcjQ=3D391" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">nearly 40% of private-sector employees</a> face anxiety or depression, a=
+ much higher rate compared to those in government jobs. The main culprits? =
+Longer working hours and lower pay.</p><p>And here=E2=80=99s something that=
+ may or may not surprise you. A 2023 report by the International Labor Orga=
+nisation (ILO) suggests that <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Flifestyle%2Fworkplace%2F=
+work-culture-evolution-2023-gen-z-9071753%2F/1/01000191df2a5655-568ce20d-17=
+4d-45e0-9523-80d9cfc66bf9-000000/0uQMFJ9rDjHj9qXj5_9BkVOsMns=3D391" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">India has the highest weekly working hours</a> in South Asia, =
+but the lowest per-capita GDP. It=E2=80=99s a combination that leads to a d=
+eeper issue =E2=80=94 workplace dissatisfaction.</p><p>There are numbers to=
+ back this up. A survey revealed that <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjobs%2Fmid-car=
+eer%2Fnearly-90-indian-employees-say-they-are-suffering-over-40-are-sad-gal=
+lup-workplace-report%2Farticleshow%2F110931144.cms%3Ffrom=3Dmdr/2/01000191d=
+f2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/rxbrLxvcHHGRuYwDKJN1HFm=
+Gy8E=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">over 90% of employees</a> who=E2=80=99ve cons=
+idered quitting their jobs, think so because of poor workplace culture. In =
+fact, a company=E2=80=99s culture is <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3Dlax-cwEWDf4/1/01=
+000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/VI28vjreIQ_mq21-=
+wqgCzyV0nWA=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">10 times more likely to drive</a> some=
+one to quit than their salary.</p><p>But here=E2=80=99s the thing. Even wit=
+h all this toxicity, most people in India don=E2=80=99t have the luxury of =
+quitting their jobs. Family responsibilities, lifestyle costs and a cooling=
+ job market mean that people stay put, even when they=E2=80=99re burning ou=
+t and their mental health is at stake.</p><p>So, they do the next best thin=
+g. They =E2=80=9Cquiet quit=E2=80=9D. For the uninitiated, quiet quitting i=
+s when employees do just the bare minimum to get by. No extra effort. No en=
+gagement. And the end result is that productivity takes a nosedive.</p><p>S=
+ure, people might still show up to work, but they=E2=80=99re just going thr=
+ough the motions. Innovation dries up. Employees stop coming up with fresh =
+ideas or solving problems creatively. Even absenteeism starts rising, with =
+more sick days and no-shows.</p><p>If you really think about it, promoting =
+a toxic work environment costs a company far more than simply motivating em=
+ployees to hustle harder. It=E2=80=99s like trying to avoid the immediate c=
+osts, but eventually, still <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.indiatoday.in%2Feducation-today%2Flatest-studies%2F=
+story%2Findias-corporate-attrition-doubles-post-pandemic-amid-mental-health=
+-crisis-report-2596317-2024-09-09/1/01000191df2a5655-568ce20d-174d-45e0-952=
+3-80d9cfc66bf9-000000/YDQDICOjMwEY6fkwjageIG6OXes=3D391" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+facing high recruitment costs</a> when they may have to fire a disengaged e=
+mployee. They have to spend more time, money and resources on hiring and tr=
+aining a replacement. Advertising the position, conducting interviews and t=
+raining a new hire all take significant effort and funds. Plus, until the n=
+ew person is fully onboard, the company operates with a leaner staff. And t=
+hat=E2=80=99s not even the worst part.</p><p>On a larger scale, quiet quitt=
+ing is actually a massive economic drain. It costs businesses over <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mckinsey.co=
+m%2Fuk%2Four-insights%2Fthe-mckinsey-uk-blog%2Fthe-hidden-costs-of-quiet-qu=
+itting-quantified/1/01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-0=
+00000/EobMpvNZhOhcIeMMvwNPHSuV7wI=3D391" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">$500 billion eve=
+ry year</a> in the US alone. And globally, this low engagement costs the ec=
+onomy a whopping <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.gallup.com%2Fworkplace%2F349484%2Fstate-of-the-global-workplac=
+e.aspx/1/01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/IIhlm=
+0p8zmz4UppLjJmBbhuyd3Q=3D391" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">$8.9 trillion</a> =E2=80=94=
+ or 9% of global GDP.</p><p>So then, why don=E2=80=99t companies <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fhbr.org%2F2018%2F0=
+3%2Fthe-economics-of-why-companies-dont-fix-their-toxic-cultures/1/01000191=
+df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/_tmfcUx22En6ZeXTkOfoK0=
+PRQaM=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">just fix their toxic workplace</a> cultures?=
+ You=E2=80=99d think it would be a no-brainer, right?</p><p>Well, the truth=
+ is that many companies see addressing workplace issues as more costly than=
+ beneficial. Take, for example, a manager who turns a blind eye to workplac=
+e harassment because it seems like too much hassle to deal with. Even thoug=
+h it=E2=80=99s clearly hurting employee morale and productivity in the long=
+ run, the immediate time investment to fix the issue feels too high, so it =
+gets ignored.</p><p>Another problem is that the impact of a toxic culture i=
+sn=E2=80=99t always obvious. Imagine a high-level executive focused solely =
+on hitting quarterly profit targets. They might miss the damage an unhappy =
+workforce is causing because they=E2=80=99re fixated on the final numbers. =
+They=E2=80=99re so wrapped up in the end result that they overlook the mess=
+y process behind getting there.</p><p>To put it differently, employee dissa=
+tisfaction is more like a slow leak than a burst pipe. It goes unnoticed un=
+til things really start breaking down. And this leads to bigger problems do=
+wn the road.</p><p>Sometimes, toxic cultures even attract the wrong kind of=
+ people. If a company=E2=80=99s reputation is bad, it tends to draw employe=
+es who either don=E2=80=99t mind the toxic environment or, even worse, cont=
+ribute to it. It=E2=80=99s like a restaurant with terrible service =E2=80=
+=94 the longer it gets away with it, the more it becomes the norm. New hire=
+s start to expect it, and the cycle just keeps going.</p><p>But here=E2=80=
+=99s the silver lining.</p><p>Upwards of <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fhr.economictimes.indiatimes.com%2Fnews%2Ft=
+rends%2Fmajority-of-indian-workers-likely-to-stay-if-given-good-organisatio=
+nal-culture-report%2F105910858/1/01000191df2a5655-568ce20d-174d-45e0-9523-8=
+0d9cfc66bf9-000000/8-7zpAw39lc0ragVGfzaBDBLN80=3D391" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">60%=
+ of Indian workers</a> are more likely to stick with a company if it has a =
+positive culture. That=E2=80=99s significantly higher than the global avera=
+ge of 37%. And despite economic upheavals and rising inflation, Indian work=
+ers generally view workplace culture positively.</p><p>That=E2=80=99s good =
+news. It means that there=E2=80=99s hope, and not everyone feels stuck in a=
+ toxic environment.</p><p>In fact, a study by the <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjo=
+bs%2Fhr-policies-trends%2Fnearly-78-employees-in-india-experience-job-burno=
+ut-says-ukg-study%2Farticleshow%2F108826598.cms%3Ffrom=3Dmdr/1/01000191df2a=
+5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/nUkhxXRSr89LYi7BGwBupQyYir=
+M=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">UKG Workforce Institute</a> adds more optimism t=
+o the picture. It says that in India, more than three-fourths of employees =
+feel motivated by their managers to go the extra mile. They also receive ac=
+tionable feedback and clear performance goals, with many confirming that th=
+eir workplaces provide ample learning and development opportunities. So yea=
+h, some workplaces are doing things right.</p><p>Time for SEBI and others t=
+o take notes, eh?</p><p>Well, <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusiness%2Findia-busine=
+ss%2Fsebi-blames-outsiders-for-staff-complaint-on-toxic-work-culture-to-fin=
+ance-ministry%2Farticleshow%2F113074052.cms/1/01000191df2a5655-568ce20d-174=
+d-45e0-9523-80d9cfc66bf9-000000/FeJYi9s9jNvlmABP40NhyOH0U_Q=3D391" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">SEBI is actually denying</a> any toxicity in its workplace. So, i=
+t looks like there=E2=80=99s still a lot of change needed before tackling t=
+he issue of a toxic work environment.</p><p>Until then=E2=80=A6</p><p><em>D=
+on't forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explaine=
+r%2520on%2520the%2520economic%2520cost%2520of%2520toxic%2520workplaces%2520=
+and%2520why%2520employers%2520don't%2520want%2520to%2520fix%2520them.%2520h=
+ttps%253A%252F%252Fditto.sh%252F4m0qql/1/01000191df2a5655-568ce20d-174d-45e=
+0-9523-80d9cfc66bf9-000000/CaqruNPApVaJJJPgWUHuhXI7nz0=3D391" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%=
+2Fditto.sh%2Fn3ilyj/1/01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9=
+-000000/eFzW2I7gjllJLlzLocAyIN_K_HE=3D391" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> a=
+nd <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fa3idvz%26via=3Dfinsh=
+ots%26text=3DAn%2520explainer%2520on%2520the%2520economic%2520cost%2520of%2=
+520toxic%2520workplaces%2520and%2520why%2520employers%2520don't%2520want%25=
+20to%2520fix%2520them./1/01000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66=
+bf9-000000/2B94UMEWshbw8ZhrN8o_ztgJd8s=3D391" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em>=
+</p><p>Before you go, we=E2=80=99re looking for a Content Writer to join ou=
+r team at Finshots. If you=E2=80=99ve got a way with words and can turn com=
+plex business and finance topics into engaging content, we want to hear fro=
+m you. Ready to create something awesome? <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs%2F44WTD99r=
+l2p6%2Ffinshots-content-writer/1/01000191df2a5655-568ce20d-174d-45e0-9523-8=
+0d9cfc66bf9-000000/HD-CwJofSUafoksHsDKjVAjCuMk=3D391" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Cli=
+ck here to apply</a>!</p><!--kg-card-begin: hr--><hr style=3D"border:0; bor=
+der-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:r=
+elative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card=
+-end: hr--><h3 id=3D"don-t-let-medical-bills-break-the-bank-" style=3D"font=
+-size:26px; font-weight:700; margin:0.5em 0 0.2em">Don't let medical bills =
+break the bank!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-=
+image-card"><img src=3D"https://cdn.finshots.app/images/2024/09/Ditto-infog=
+.jpg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em =
+auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p=
+>Most Indian families are just one major medical bill away from bankruptcy.=
+ That=E2=80=99s why having the right health insurance is so important. Whet=
+her you=E2=80=99re looking for a new plan or want to review your current on=
+e, Ditto=E2=80=99s IRDAI-certified advisors are here to help. <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/0=
+1000191df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/UU_kWAulGafV_fs=
+iZvNWLTOhqEg=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">Click here</a> to book a FREE call to=
+day!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191df2a5655-568ce20d-174d-45e0-95=
+23-80d9cfc66bf9-000000/3VFAJnxzsrxb6Ead-ERSVd4m2OQ=3D391" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191df2a5655-568ce20d-174d-45e=
+0-9523-80d9cfc66bf9-000000/StknzvpTuz254tBL7qq3OJSXf6E=3D391" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191df=
+2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/4oWt8_RdEe92OsFFjzY8RPN6=
+STI=3D391" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F81b30e82-e3bd-4bc4-9b37-06625029b691%2F/1/010001=
+91df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/22oySY3zDhVJkmpHjcuP=
+Mp3Ibr0=3D391" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91df2a5655-568ce20d-174d-45e0-9523-80d9cfc66bf9-000000/vjeV2c5kOCx4U5ZrMfOe=
+lEhXpEg=3D391" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4226535137189751733==--

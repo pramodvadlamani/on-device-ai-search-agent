@@ -1,0 +1,600 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:a108:b0:1ce:d89e:f2a5 with SMTP id aq8csp1360897pzc;
+        Sat, 15 Feb 2025 19:43:15 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGU0DTS2+kXdkY84qjVjwkkq0/wYmhctBb2wB40BOnorA4sUtT6JsDh9S5VH0S0kCS1cMZc
+X-Received: by 2002:a05:620a:4148:b0:7b7:106a:19b7 with SMTP id af79cd13be357-7c08a99e7f8mr733270885a.18.1739677395296;
+        Sat, 15 Feb 2025 19:43:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1739677395; cv=none;
+        d=google.com; s=arc-20240605;
+        b=CSsdsIDdYd5Y9h29Lc3kiiLUc/zSvDGMOny9l9TW9k6F9znO6hPZUEKStgpreFniWc
+         jAXXe0A5/bVMPjS/LCY/sEMnVJEPuAbkmBG8cC+sft3usKPv4Yg7ba2FYbEGscG9Myy5
+         5fZMoYuU41A7H+vlEONZ3LL3kQHNvfimxatMP/ZpHlW/XZFRQFKKo/VQinrpKdRXC9I6
+         QjnNaIGt+RogmtkSdjoZzGL2i8nZEONkypqjKDr36KjBoLopcN6vUptVzt/W+Z3fwBvV
+         LkN8Ewgt8cPiBtra1STqiccp4J5ql3ZzH611vU1mJVjh58/ZscUbruvG1Ly+eVlJLcno
+         NvXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=u9EoRAe7+Y40HdxYBAXFcU6OjiUXnEJZFLry05PuH5U=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=hUZbOEC/Ac/9N8xM4QJnXdZV48cYQPun0Uo4CrGjWOzUc8QpAWEyTUDMDFf0FovY29
+         Iu3fsh20cofq+HKBQ+EFGZxVR8H2zEDtL6P8N4f2Mg5dAweN0JpYHnomoLi/pswgyvPp
+         YVoZAT5PCg50BNz8FE/I9TsfCT+mLg27sS0VhCtwm2CyD5GeuSOtY/56TG1/MSqax9yv
+         MvlcdJi0bNsPPkmrnZ3qpMbz/PrLyvQRGoxwQHBxt/EVQQcwaOVQtu+TryCakv4y1aph
+         3Ya+NFZHpd1fwEALI4PRmPvlFfF5nO4OZQMRKd9f+i2JP4hK3KapcF7oZswGL8JS6GVz
+         7Xlg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=WKdvaGAY;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=kIvMi8vr;
+       spf=pass (google.com: domain of 010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) smtp.mailfrom=010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@mailer.finshots.in
+Return-Path: <010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@mailer.finshots.in>
+Received: from a10-124.smtp-out.amazonses.com (a10-124.smtp-out.amazonses.com. [54.240.10.124])
+        by mx.google.com with ESMTPS id af79cd13be357-7c07c621456si629442685a.10.2025.02.15.19.43.14
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 15 Feb 2025 19:43:15 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) client-ip=54.240.10.124;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=WKdvaGAY;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=kIvMi8vr;
+       spf=pass (google.com: domain of 010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) smtp.mailfrom=010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1739677394;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Z3/WC64G7Y1V6mVBEKjLene5etKpLTrm8VrbOrKZEt8=;
+	b=WKdvaGAYBchSDl+sQg7G0ZmmeCLQBl9ZEnGlVxtxJq2awCJGwnb+dQIlqqFBY2Ce
+	KPBOJIe0z2f6nbx9yoTYvBqeWxr6O7/2uV37cmxaGS2/9HG4kZIbNb4XEpzq12pswJt
+	6lrAMPWNpx1/Fg8T/mUUxuc1BvHdBvMQs74Pmj0E=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1739677394;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Z3/WC64G7Y1V6mVBEKjLene5etKpLTrm8VrbOrKZEt8=;
+	b=kIvMi8vr806F5N7dIcp9lFlEZuyUFCiioIy2Z81FZOMf/yKXz3oOhwep2nirAA+d
+	ajrQVlbLxhEgvp92x9vrTqjXwlHAffmaAT/2bZlBu5MBRHpyPsB0HyzvxImBUu1Pc5/
+	iHvZj7gWBFKzpCG6s863yMOksdSsuNDBGaA71JrI=
+Content-Type: multipart/alternative;
+ boundary="===============3495844282562339002=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_AI_dates=2C_banks_flying_gold_to_the_US_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 16 Feb 2025 03:43:14 +0000
+Message-ID: <010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.02.16-54.240.10.124
+
+--===============3495844282562339002==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Valentine’s Day just passed, and while some were out on dinner dates, others might have been whispering sweet nothings… to an AI chatbot. 
+
+Yup. People are falling for AI chatbots. And no, we’re not talking about some sci-fi movie. A global survey by McAfee found that 61% of Indian respondents believe it’s possible to develop feelings for an AI chatbot. And some are even dating them.
+
+It sure is surprising. AI companions are more popular today. They’re understanding and offer 24/7 attention and even romantic banter. 
+
+But what makes people feel attached to something that isn’t even human?
+
+Well, psychology has a few answers.
+
+First, there’s anthropomorphism. This is our tendency to give human-like qualities to non-human things. When AI chatbots talk like real people, crack jokes, or even flirt, we start seeing them as something more than just software. They feel real, even though they aren’t. 
+
+And second, there’s the Triarchic Theory of Love, which says love is built on intimacy, passion, and commitment. AI chatbots check some of these boxes. They remember details, respond with care, and never argue. So it’s easy to see why some people feel emotionally attached.
+
+And that makes us ask ― Is this just harmless fun or is it concerning?
+
+If we had to listen to the experts, AI love can create unrealistic expectations. After all, a chatbot never has a bad day. It doesn’t need emotional support. And it won’t ever leave.
+
+But this convenience can also flip things upside down in real lives.
+
+It could stunt social skills. It could make real-world relationships feel messy and frustrating by comparison at times. And it could also risk emotional dependence, where people turn to AI for comfort instead of forming real human connections. It’s not us projecting stuff here, but it’s coming from ChatGPT itself.
+
+A far out thought is that if AI relationships become normal, what happens to dating and marriage? Could we see AI influencing breakups or even replace human partners. It’s a strange future to imagine.
+
+Sure, AI love isn’t replacing human relationships as of now. But the fact that it’s even possible, makes us wonder if technology is just making loneliness bearable or redefining love.
+
+For now, all we hope is more Valentine’s Days filled with laughter, awkward first dates, deep conversations and yes, love that’s messy, imperfect and wonderfully human 🙂 Sorry Cadbury 5 Star!
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Golden Dreams by Abhishek
+
+You can thank our reader and the artist himself, Abhishek, for this rec. Good work bud! 
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Why are banks flying gold to the US?
+
+Banks are flying $4 billion worth of gold on commercial planes from England to the US!
+
+But why?
+
+Well, like many of our recent stories, this one also revolves around US President Donald Trump. You see, Trump recently raised tariffs on steel and aluminium imports into the US. That’s bad news for exporters in Canada and the EU, who previously enjoyed exemptions as US allies. And this uncertainty has spooked investors, pushing them to move their money from metals to gold, which is considered a safe haven asset. After all, gold is scarce and tends to hold its value over time. And with everyone rushing to buy more gold, its price has jumped by 0.3% in the past few days.
+
+Now, this price surge is creating problems for banks that deal in gold bullion. Normally, folks like JPMorgan and HSBC store large amounts of physical gold in vaults in London and make money from it in two ways:
+
+ 1. They lend it out just like a loan to traders and gold manufacturers who borrow this gold and pay banks interest.
+ 2. They hedge or protect themselves from losses by selling futures contracts in Comex (New York’s commodity exchange). These contracts lock in a future sale price, ensuring that if gold prices fall, banks don’t lose money.
+
+Here’s the problem though. Trump’s tariffs drove gold prices up instead of down. And banks hadn’t expected this! So instead of making money on their futures contracts, they were now facing losses.
+
+But rather than taking a hit, they found a better solution — shipping gold from the UK to the US to settle their contracts.
+
+How does that help, you ask?
+
+Let’s say a bank buys an ounce of gold for $2,000. It’s worried that the price might drop in the coming days or months. To protect itself, it enters into a futures contract on Comex, agreeing to sell gold at the current price in the future.
+
+Now, if the price of gold falls to $1,900, the gold it owns loses value. But since it locked in a selling price of $2,000 through the futures contract, it still gets $2,000, avoiding any losses. This way, its futures trade offsets the drop in gold prices, keeping its overall position safe.
+
+But in JP Morgan and HSBC’s case, instead of falling, gold prices surged to $2,100 (this isn’t the actual price, we’re using this just for the sake of the example). That meant they would have lost $200 per ounce if they settled the contract in cash.
+
+But the other option was that since banks already owned gold in London, they could ship it to New York and deliver the physical gold, avoiding those losses.
+
+Sure, shipping gold on planes is expensive. But for big institutions sitting on billions of dollars in gold, it’s still profitable, especially because the London-New York price gap widened to $40 per futures contract. That price difference translates into billions in profits when the deals are huge.
+
+And that’s why gold is flying in droves to the US! The things tariffs can do, we tell you!
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+14th of February — The story behind the commercialisation of Valentine’s Day
+
+Whether we celebrate it or not, there’s always a great deal of hope pinned to this day. 
+
+Especially for singles secretly wishing someone would show up with flowers and chocolates and whisk them away on a date. For others, it’s just another frivolous Western import. ‘Cringe’ or ‘Not our tradition’, they’d frown.
+
+However, the story of how this day became a celebration of love is filled with speculations and has different versions to it. We decided to go with this one. 
+
+Originally, February 14 was far from romantic. On this day, two Christian saints, one from the Roman Empire and the other from Italy, both named Valentine, were executed in the 3rd century CE. To be more precise, they were beheaded for secretly marrying couples against the emperor’s wishes.
+
+But how exactly they became symbols of love remains unclear.
+
+Some believe Valentine’s Day is celebrated in mid-February to mark the anniversary of St. Valentine’s death or burial. Others argue that it was an attempt by the Christian church to “Christianise” the pagan festival of Lupercalia, a fertility festival dedicated to the Roman god of agriculture and the founders of Rome.
+
+But the real connection between Valentine’s Day and romance didn’t come until the 14th century.
+
+English poet Geoffrey Chaucer, best known for The Canterbury Tales, is credited with linking romance to Saint Valentine. His poem The Parliament of Foules, about birds choosing their mates on this day, was written to honour King Richard II’s marriage (or engagement) to Anne of Bohemia. It was all about celebrating courtly love (romantic relationships between unmarried people).
+
+And that’s when the day started being seen as one for expressing love.
+
+In the 19th century, American entrepreneur Esther A. Howland, known as the ‘Mother of the American Valentine’, began mass-producing delicate Valentine’s Day cards adorned with lace and ribbons, making the tradition more accessible and even more popular.
+
+Then came the chocolates. In 1861, for the first time in history, British chocolatier Richard Cadbury came up with heart-shaped fancy boxes filled with chocolates. These weren’t just chocolate boxes that must be thrown after but designed to store love letters and mementoes, thus forever linking chocolates to Valentine’s Day.
+
+And that’s how Valentine’s Day evolved into what we know today.
+
+And in India, too, Cadbury Dairy Milk has positioned itself as a token of love. Their creative ad campaigns have established the brand as the go-to gift for their beloved on this very day.
+
+It is no surprise that Valentine’s Day in India has grown into a billion-dollar industry. Driven by romance-linked marketing and folks’ increased appetite for displays of love through chocolates, flowers, jewellery, dining, and travel, businesses have capitalised on the occasion with special campaigns and offers.
+
+So now, whether you are a hopeless romantic or not, there is no escaping the magic of love (or marketing), especially on this day!
+
+Readers Recommend 🗒️
+
+This week, two of our readers, Prasad AVS and Rajeswari Chowdhury have the same recommendation. They suggest watching Buy Now, a Netflix documentary which talks about how brands cleverly nudge us into spending more. Sounds interesting! Thanks for the rec, Prasad and Rajeswari.
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============3495844282562339002==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+50cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/PjeME6xPXOzBM0yu101po=
+_CIoxQ=3D413"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 AI dates, banks flying gold to the US and more=E2=80=
+=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/02/gold-shipme=
+nt.jpg" alt=3D"=F0=9F=8D=B3 AI dates, banks flying gold to the US and more=
+=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Valentine=E2=80=99s Day just passed, and while=
+ some were out on dinner dates, others might have been whispering sweet not=
+hings=E2=80=A6 to an AI chatbot.=C2=A0</p><p>Yup. People are falling for AI=
+ chatbots. And no, we=E2=80=99re not talking about some sci-fi movie. A glo=
+bal survey by McAfee found that <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.livemint.com%2Fai%2Fartificial-intelligence%2Fs=
+trange-love-why-people-are-falling-for-their-ai-companions-11739448359048.h=
+tml/1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/FO5DcMPO=
+4zzBIl9czCR5MmdudCI=3D413" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>61% of Indian respondents</=
+u></a> believe it=E2=80=99s possible to develop feelings for an AI chatbot.=
+ And some are even dating them.</p><p>It sure is surprising. AI companions =
+are more popular today. They=E2=80=99re understanding and offer 24/7 attent=
+ion and even romantic banter.=C2=A0</p><p>But what makes people feel attach=
+ed to something that isn=E2=80=99t even human?</p><p>Well, psychology has <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.forbe=
+s.com%2Fsites%2Ftraversmark%2F2024%2F03%2F24%2Fa-psychologist-explains-why-=
+its-possible-to-fall-in-love-with-ai%2F/1/010001950cda6682-dca14e2a-1f79-47=
+bd-9adf-2e0fa4937821-000000/bOKgsVOHJEvNKde6jPpOFL5Et2M=3D413" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>a few answers</u></a>.</p><p>First, there=E2=80=99s <strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">anthropomorphism</strong>. This is=
+ our tendency to give human-like qualities to non-human things. When AI cha=
+tbots talk like real people, crack jokes, or even flirt, we start seeing th=
+em as something more than just software. They feel real, even though they a=
+ren=E2=80=99t.=C2=A0</p><p>And second, there=E2=80=99s the <strong style=3D=
+"color:color(var(--darkgrey) l(-5%))">Triarchic Theory of Love</strong>, wh=
+ich says love is built on intimacy, passion, and commitment. AI chatbots ch=
+eck some of these boxes. They remember details, respond with care, and neve=
+r argue. So it=E2=80=99s easy to see why some people feel emotionally attac=
+hed.</p><p>And that makes us ask =E2=80=95 Is this just harmless fun or is =
+it concerning?</p><p>If we had to listen to the experts, AI love can create=
+ unrealistic expectations. After all, a chatbot never has a bad day. It doe=
+sn=E2=80=99t need emotional support. And it won=E2=80=99t ever leave.</p><p=
+>But this convenience can also flip things upside down in real lives.</p><p=
+>It could stunt social skills. It could make real-world relationships feel =
+messy and frustrating by comparison at times. And it could also risk emotio=
+nal dependence, where people turn to AI for comfort instead of forming real=
+ human connections. It=E2=80=99s not us projecting stuff here, but it=E2=80=
+=99s coming from <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.xda-developers.com%2Fdont-fall-in-love-ai-chatbots-openai%2F/1=
+/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/lXjuQoUvPedow=
+eMaBC0W7wF-BUo=3D413" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>ChatGPT itself</u></a>.</p><p>A =
+far out thought is that if AI relationships become normal, what happens to =
+dating and marriage? Could we see AI influencing breakups or even replace h=
+uman partners. It=E2=80=99s a strange future to imagine.</p><p>Sure, AI lov=
+e isn=E2=80=99t replacing human relationships as of now. But the fact that =
+it=E2=80=99s even possible, makes us wonder if technology is just making lo=
+neliness bearable or redefining love.</p><p>For now, all we hope is more Va=
+lentine=E2=80=99s Days filled with laughter, awkward first dates, deep conv=
+ersations and yes, love that=E2=80=99s messy, imperfect and wonderfully hum=
+an =F0=9F=99=82 Sorry Cadbury 5 Star!</p><p><strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))">Here=E2=80=99s a soundtrack to put you in the mood =
+=F0=9F=8E=B5</strong></p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fopen.spotify.com%2Ftrack%2F6pew61oMwGOdKG1vhiEpSd%3Fsi=
+=3D4b824cc38aec4f6e/1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821=
+-000000/qE9Mm4oDnRcXmQ96YD1NemIyPyI=3D413" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Golden Drea=
+ms</u></a> by Abhishek</p><p>You can thank our reader and the artist himsel=
+f, Abhishek, for this rec. Good work bud!=C2=A0</p><p>Ready to roll?</p><p>=
+<strong style=3D"color:color(var(--darkgrey) l(-5%))">What caught our eye t=
+his week =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--darkgre=
+y) l(-5%))">Why are banks flying gold to the US?</em></p><p>Banks are flyin=
+g <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fqz.com=
+%2Fbanks-gold-plane-new-york-1851762685/1/010001950cda6682-dca14e2a-1f79-47=
+bd-9adf-2e0fa4937821-000000/vaoRu_HV_IWOM7Y6gog8f7gTmbw=3D413" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>$4 billion</u></a> worth of gold on commercial planes from England=
+ to the US!</p><p>But why?</p><p>Well, like many of our recent stories, thi=
+s one also revolves around US President Donald Trump. You see, Trump recent=
+ly raised tariffs on steel and aluminium imports into the US. That=E2=80=99=
+s bad news for exporters in Canada and the EU, who previously enjoyed exemp=
+tions as US allies. And this uncertainty has spooked investors, pushing the=
+m to move their money from metals to gold, which is considered a safe haven=
+ asset. After all, gold is scarce and tends to hold its value over time. An=
+d with everyone rushing to buy more gold, its price has jumped by 0.3% in t=
+he past few days.</p><figure class=3D"kg-card kg-image-card kg-card-hascapt=
+ion"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXfG96oq38w=
+wn672r3K1FqhSbd05KpxR9-W13BJ6FjGu1kBUduyrt4QGBeXOslgwzrWAeY5wUvwhwTzNRnyyzy=
+E2jNEBxk7ANgPJrCXPbrFLY-0weUfqoDlLwPdb6D2n2CLQ6pF2pg?key=3D61PLVcrb_B4bGpg6=
+TP2ki7GN" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"602" height=
+=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px"><figcaption style=3D"font-size:0.8em"><i><em class=3D"italic" style=
+=3D"color:color(var(--darkgrey) l(-5%)); white-space:pre-wrap">Source: </em=
+></i><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.aljazeera.com%2Fnews%2F2025%2F2%2F12%2Fwhy-are-gold-prices-soaring-amid-us=
+-president-trumps-tariffs/1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4=
+937821-000000/cq1pH35Afqq8XZnvi9DzjlGtwxI=3D413"><u><i><em class=3D"italic =
+underline" style=3D"color:color(var(--darkgrey) l(-5%)); white-space:pre-wr=
+ap">Al Jazeera</em></i></u></a></figcaption></figure><p>Now, this price sur=
+ge is creating problems for banks that deal in gold bullion. Normally, folk=
+s like JPMorgan and HSBC store large amounts of physical gold in vaults in =
+London and make money from it in two ways:</p><ol><li style=3D"margin-top:0=
+">They lend it out just like a loan to traders and gold manufacturers who b=
+orrow this gold and pay banks interest.</li><li>They hedge or protect thems=
+elves from losses by selling futures contracts in Comex (New York=E2=80=99s=
+ commodity exchange). These contracts lock in a future sale price, ensuring=
+ that if gold prices fall, banks don=E2=80=99t lose money.</li></ol><p>Here=
+=E2=80=99s the problem though. Trump=E2=80=99s tariffs drove gold prices up=
+ instead of down. And banks hadn=E2=80=99t expected this! So instead of mak=
+ing money on their futures contracts, they were now facing losses.</p><p>Bu=
+t rather than taking a hit, they found a better solution =E2=80=94 shipping=
+ gold from the UK to the US to settle their contracts.</p><p>How does that =
+help, you ask?</p><p>Let=E2=80=99s say a bank buys an ounce of gold for $2,=
+000. It=E2=80=99s worried that the price might drop in the coming days or m=
+onths. To protect itself, it enters into a futures contract on Comex, agree=
+ing to sell gold at the current price in the future.</p><p>Now, if the pric=
+e of gold falls to $1,900, the gold it owns loses value. But since it locke=
+d in a selling price of $2,000 through the futures contract, it still gets =
+$2,000, avoiding any losses. This way, its futures trade offsets the drop i=
+n gold prices, keeping its overall position safe.</p><p>But in JP Morgan an=
+d HSBC=E2=80=99s case, instead of falling, gold prices surged to $2,100 (th=
+is isn=E2=80=99t the actual price, we=E2=80=99re using this just for the sa=
+ke of the example). That meant they would have lost $200 per ounce if they =
+settled the contract in cash.</p><p>But the other option was that since ban=
+ks already owned gold in London, they could ship it to New York and deliver=
+ the physical gold, avoiding those losses.</p><p>Sure, shipping gold on pla=
+nes is expensive. But for big institutions sitting on billions of dollars i=
+n gold, it=E2=80=99s <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ffortune.com%2F2025%2F02%2F14%2Ftrump-tariffs-jpmorgan-flying-g=
+old-london-new-york-arbitrage%2F/1/010001950cda6682-dca14e2a-1f79-47bd-9adf=
+-2e0fa4937821-000000/dnVD7xzBWhNWqG4GI6LEzlRzHR4=3D413" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>still profitable</u></a>, especially because the London-New York price ga=
+p widened to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Ftheprint.in%2Feconomy%2Fexclusive-us-gold-magnet-banks-fly-bullion-fro=
+m-asia-focused-hubs-to-benefit-from-premium%2F2478045%2F/1/010001950cda6682=
+-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/d3Ev-LaV0KeGqSPpod2tALY5EFE=3D=
+413" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>$40</u></a> per futures contract. That price diff=
+erence translates into billions in profits when the deals are huge.</p><p>A=
+nd that=E2=80=99s why gold is flying in droves to the US! The things tariff=
+s can do, we tell you!</p><p><strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">Infographic =F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-im=
+age-card"><img src=3D"https://cdn.finshots.app/images/2025/02/Nifty50-Retur=
+ns.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"3240" height=
+=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px"></figure><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">T=
+his Day in Financial History =F0=9F=93=9C</strong></p><p><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">14th of February =E2=80=94 The story behind=
+ the commercialisation of Valentine=E2=80=99s Day</em></p><p>Whether we cel=
+ebrate it or not, there=E2=80=99s always a great deal of hope pinned to thi=
+s day.=C2=A0</p><p>Especially for singles secretly wishing someone would sh=
+ow up with flowers and chocolates and whisk them away on a date. For others=
+, it=E2=80=99s just another frivolous Western import. =E2=80=98Cringe=E2=80=
+=99 or =E2=80=98Not our tradition=E2=80=99, they=E2=80=99d frown.</p><p>How=
+ever, the story of how this day became a celebration of love is filled with=
+ speculations and has different versions to it. We decided to go with this =
+one.=C2=A0</p><p>Originally, February 14 was far from romantic. On this day=
+, two Christian saints, one from the Roman Empire and the other from Italy,=
+ both named Valentine, were executed in the 3rd century CE. To be more prec=
+ise, they were beheaded for secretly marrying couples against the emperor=
+=E2=80=99s wishes.</p><p>But how exactly they became symbols of love remain=
+s unclear.</p><p>Some believe Valentine=E2=80=99s Day is celebrated in mid-=
+February to mark the anniversary of St. Valentine=E2=80=99s death or burial=
+. Others argue that it was an attempt by the Christian church to =E2=80=9CC=
+hristianise=E2=80=9D the pagan festival of Lupercalia, a fertility festival=
+ dedicated to the Roman god of agriculture and the founders of Rome.</p><p>=
+But the real connection between Valentine=E2=80=99s Day and romance didn=E2=
+=80=99t come until the 14th century.</p><p>English poet <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.historyskills.com%2Fcla=
+ssroom%2Fancient-history%2Fst-valentine%2F/1/010001950cda6682-dca14e2a-1f79=
+-47bd-9adf-2e0fa4937821-000000/nfayRP7iKO7M6zzcVw61EbfsbCc=3D413" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>Geoffrey Chaucer</u></a>, best known for<em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))"> The Canterbury Tales</em>, is credited with lin=
+king romance to Saint Valentine. His poem <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fcollege.unc.edu%2F2020%2F02%2Fchaucer-val=
+entines%2F/1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/O=
+_Ab50XL1FNBKqHyWCNRb6Q8a1A=3D413" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">The Parliament of Foule</em>s</u></a>, about =
+birds choosing their mates on this day, was written to honour King Richard =
+II=E2=80=99s marriage (or engagement) to Anne of Bohemia. It was all about =
+celebrating <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fcollege.unc.edu%2F2020%2F02%2Fchaucer-valentines%2F/2/010001950cda6682-=
+dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/d2CSaKpSip5APgfZsKtsvQMY44U=3D4=
+13" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>courtly love</u></a> (romantic relationships betwe=
+en unmarried people).</p><p>And that=E2=80=99s when the day started being s=
+een as one for expressing love.</p><p>In the 19th century, American entrepr=
+eneur <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.historyskills.com%2Fclassroom%2Fancient-history%2Fst-valentine%2F/2/01000=
+1950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/-wwO-1L6ebXOc47BpvY=
+jnKKMQHU=3D413" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none"><u>Esther A. Howland</u></a>, known as th=
+e <em style=3D"color:color(var(--darkgrey) l(-5%))">=E2=80=98Mother of the =
+American Valentine=E2=80=99, </em>began mass-producing delicate Valentine=
+=E2=80=99s Day cards adorned with lace and ribbons, making the tradition mo=
+re accessible and even more popular.</p><p>Then came the chocolates. In 186=
+1, for the first time in history, British chocolatier Richard Cadbury came =
+up with <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.foodrepublic.com%2F1509329%2Ffirst-valentines-day-candy-box-history%2F/=
+1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/lW8gXej0N_vZ=
+8hePEy8SOyCuErs=3D413" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>heart-shaped fancy boxes</u></a=
+> filled with chocolates. These weren=E2=80=99t just chocolate boxes that m=
+ust be thrown after but designed to store love letters and mementoes, thus =
+forever linking chocolates to Valentine=E2=80=99s Day.</p><p>And that=E2=80=
+=99s how Valentine=E2=80=99s Day evolved into what we know today.</p><p>And=
+ in India, too, Cadbury Dairy Milk has positioned itself as a token of love=
+. Their creative ad campaigns have established the brand as the go-to gift =
+for their beloved on this very day.</p><p>It is no surprise that Valentine=
+=E2=80=99s Day in India has grown into a billion-dollar industry. Driven by=
+ romance-linked marketing and folks=E2=80=99 increased appetite for display=
+s of love through chocolates, flowers, jewellery, dining, and travel, busin=
+esses have capitalised on the occasion with special campaigns and offers.</=
+p><p>So now, whether you are a hopeless romantic or not, there is no escapi=
+ng the magic of love (or marketing), especially on this day!</p><p><strong =
+style=3D"color:color(var(--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=
+=92=EF=B8=8F</strong></p><p>This week, two of our readers, Prasad AVS and R=
+ajeswari Chowdhury have the same recommendation. They suggest watching <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.netflix.=
+com%2Fin%2Ftitle%2F81554996/1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0f=
+a4937821-000000/8XzpWtjFi4HrUCPfdI2ygs0GMQ4=3D413" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Buy=
+ Now</u></a>, a Netflix documentary which talks about how brands cleverly n=
+udge us into spending more. Sounds interesting! Thanks for the rec, Prasad =
+and Rajeswari.</p><p>That=E2=80=99s it from us this week. We=E2=80=99ll see=
+ you next Sunday!</p><p>Until then, send us your book, music, business movi=
+es, documentaries or podcast recommendations. We=E2=80=99ll feature them in=
+ the newsletter! Also, don=E2=80=99t forget to tell us what you thought of =
+today's edition. Just hit reply to this email (or if you=E2=80=99re reading=
+ this on the web, drop us a message: <a href=3D"mailto:morning@finshots.in"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>morning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=
+=9F=8F=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=
+=99t forget to share this edition on </em><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Su=
+nny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520the=
+%2520age%2520of%2520AI%2520dates%252C%2520gold%2520flying%2520to%2520New%25=
+20York%2520and%2520more.%2520https%253A%252F%252Fditto.sh%252Fn4tmzj/1/0100=
+01950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/-LrOyXbr6VhGqa1GQF=
+8ZjuTDIus=3D413" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh=
+%2Fyy6f4q/1/010001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/6w=
+l6W77Qehsv76xqyPH7Olz0joI=3D413" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.=
+sh%2F97wzqy%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520editi=
+on%2520where%2520we%2520talk%2520about%2520the%2520age%2520of%2520AI%2520da=
+tes%252C%2520gold%2520flying%2520to%2520New%2520York%2520and%2520more./1/01=
+0001950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/j3CmwaJlWtriup2Y=
+q5l2fDgUYX0=3D413" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgre=
+y) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</=
+em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001950cda6682-dca14e2a-1f79-47bd-9a=
+df-2e0fa4937821-000000/qTgtKL2KmVLdSeEVttzO-gjrIxY=3D413" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001950cda6682-dca14e2a-1f79-47b=
+d-9adf-2e0fa4937821-000000/CPWPO143_wQCpvltjrc33r3vdS4=3D413" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001950c=
+da6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/Ej5agrZSfBf0-lSLNGYfRtDF=
+P4M=3D413" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F40073953-6aef-40dd-a532-739f92217cca%2F/1/010001=
+950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/_R4Fwnq12CSNqYCBu93Z=
+C3C0UXw=3D413" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+950cda6682-dca14e2a-1f79-47bd-9adf-2e0fa4937821-000000/T6C4KdtqQ1cV0x1hVSxY=
+PNOK_Hc=3D413" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3495844282562339002==--

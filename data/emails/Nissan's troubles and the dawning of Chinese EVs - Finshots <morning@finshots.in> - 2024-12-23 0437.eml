@@ -1,0 +1,675 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6d89:b0:1ce:d89e:f2a5 with SMTP id wl9csp3743792pzb;
+        Sun, 22 Dec 2024 19:38:00 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGWBdxE5X7qrF6BDVaXOBycur7UveMHLc/yO+dixh8PdqgDPkvIvD1hiKOmU79tAUpRJJuL
+X-Received: by 2002:a05:620a:31aa:b0:7b6:eab3:cdd2 with SMTP id af79cd13be357-7b9ba881fc0mr1739014885a.56.1734925079713;
+        Sun, 22 Dec 2024 19:37:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1734925079; cv=none;
+        d=google.com; s=arc-20240605;
+        b=WtHdJmzvUBAqyOIGImg4k0eq8V5AiDPbwg+VH9VNMtAoMBGYHGsqLT+RWEWRxZ/+mn
+         B1mIW+Ytn5FK57zmLmPpPDRhKysJUU2hfqqzZqdm2WsmBEAVOhVppXmJglPdw5CbFyfp
+         AqKzANRp/tEn7FtLZYdQv3gKD1/p+WvEf2fkBf74dFHVfIUzd2dnGFYr2P675mz/05T3
+         WFCudpV32K98nyNfw9x5X2XQZuiXcrqfSkbNDOcebd6DL44S+S17ehWp+iS7zgl9iEmZ
+         MT4opglPCoLe4U/7gS1fTqV2/NCqce1bTm473I1BRmFR4ufVAM7Q7WJUbQYj9RIVnoqb
+         vSKw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=5nCOdw8r+7DMpgRJXxj4oEkC/7NApk0DEnXi/6/cUEo=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ShlvmyC25XP5a1OfLQ8lQrCLmi6d090zBiUeVwiXPpyhL7XS77pvYCxDzMiOcPM8SO
+         iurSZWt1pCxXN2+/MtWZpz6mntAhanrTfJzDgc9OV+gCSxVdi/LIFYhajZ+tR3BITQPs
+         F49iR/F9x62/nvdWdKzCHKebruE/XS4GAEiJjEEe+0o4xM7mGEyICBpWfFoxceuj2uyd
+         ySfbhVLRMBiVqp9tNyODnOEa1i/kFbLjbv7Wbd1mkDZzMZdEGqJlpbz2nEB5XC3y5d7I
+         nR0p3j2rVXDCcqweSkiiaw6iKdQf3XLVuGS4uGmqRDMtNGhOTq4jlRBfGRTU1DVEYTX5
+         d52Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="YXw/61Gu";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=pn2B2ycj;
+       spf=pass (google.com: domain of 01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@mailer.finshots.in designates 54.240.11.58 as permitted sender) smtp.mailfrom=01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@mailer.finshots.in
+Return-Path: <01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@mailer.finshots.in>
+Received: from a11-58.smtp-out.amazonses.com (a11-58.smtp-out.amazonses.com. [54.240.11.58])
+        by mx.google.com with ESMTPS id af79cd13be357-7b9ac478b10si1169549585a.246.2024.12.22.19.37.59
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 22 Dec 2024 19:37:59 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@mailer.finshots.in designates 54.240.11.58 as permitted sender) client-ip=54.240.11.58;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="YXw/61Gu";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=pn2B2ycj;
+       spf=pass (google.com: domain of 01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@mailer.finshots.in designates 54.240.11.58 as permitted sender) smtp.mailfrom=01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1734925079;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=TjYkDwMP3KQ/ZofUWOL/IVaJVk9nCePdPBJABs+c+Lw=;
+	b=YXw/61GutE2UnukIdQYet5k65ALcRe91i7UUhhF9IQMFR82SBLHyS9P1FB0rNxAE
+	X9J4bPMwizqprfRaTJcpMN0mjnVXLXuU/iEgFafVUYBx3OWSVXCc42cthSnTfv1tlXc
+	Mjw2felB0bMf1y4osXxchDf67ZeD9afpedwIW640=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1734925079;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=TjYkDwMP3KQ/ZofUWOL/IVaJVk9nCePdPBJABs+c+Lw=;
+	b=pn2B2ycj4icf2aaLChFnJTQJRdnRbawyBDU2sXc+VRS8UBvr74xYsLQRTQISP1+L
+	4/Lw78vs7fCuZN4g2Th4wGF8F/nPweoD6qxTBcGzUnnc7tBpziRgpWvPjb2Cd834V//
+	E7KIqU69Mr5MECa2IF9AG4NP3t+85F/Jol9nKO5k=
+Content-Type: multipart/alternative;
+ boundary="===============6364539595259895716=="
+MIME-Version: 1.0
+Subject: Nissan's troubles and the dawning of Chinese EVs
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 23 Dec 2024 03:37:59 +0000
+Message-ID: <01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.23-54.240.11.58
+
+--===============6364539595259895716==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we discuss what’s ailing the Japanese carmaker Nissan and
+the burgeoning EV industry in China.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Japanese carmakers are struggling. 
+
+In fact, reports suggest that Nissan is on the brink of bankruptcy
+[https://www.forbes.com/sites/peterlyon/2024/12/18/it-was-inevitable-honda-and-nissan-start-merger-talks/]
+. Its sales have declined, its profits are at an all-time low, and it has to cut
+costs tremendously. That’s also why it’s closing operations in a few places in
+its two major markets, China and the US. Each of these markets contributes
+nearly 25% to its sales
+[https://www.reuters.com/markets/deals/how-nissan-honda-stack-up-against-each-other-2024-12-18/#:~:text=Nissan's%20biggest%20market%20is%20also,%25%20and%20Europe%20at%2010%25.]
+. And to top it all off, it is scaling back in other regions, such as South Asia
+too.
+
+So, what went wrong with Nissan, you ask? 
+
+Let’s take it from the top.
+
+Nissan’s Datsun model
+[https://www.nissanusa.com/about/heritage.html#:~:text=Though%20the%20first%20Nissan%20%E2%80%93%20actually,every%20corner%20of%20the%20Globe.] 
+captured the American car market in the late 1950s with its reliable and
+affordable cars. It was smooth sailing for more than six decades. However, as
+the automotive world evolved, hybrid gasoline-electric vehicles
+[https://www.bloomberg.com/news/newsletters/2024-09-30/nissan-struggling-with-no-hybrids-in-the-us-competition-in-china] 
+started gaining popularity worldwide. Failing to launch competitive models,
+Nissan began losing its sheen. 
+
+Meanwhile, China’s electric vehicle (EV) market took off. Domestic
+manufacturers, mostly electric ones
+[https://www.bloomberg.com/news/newsletters/2024-09-30/nissan-struggling-with-no-hybrids-in-the-us-competition-in-china]
+, flooded showrooms with cutting-edge EVs at affordable prices. And Nissan
+simply couldn’t match the momentum.
+
+Ironically, Nissan was ahead of the curve in the EV space when it launched the 
+LEAF, a fully electric car, in 2010
+[https://www.bloomberg.com/news/articles/2024-07-25/nissan-global-production-cuts-imperil-ceo-s-recovery-plan]
+. However, LEAF had one major flaw. Its battery could only assist in travelling
+700 kilometres [https://insideevs.com/news/740026/nissan-leaf-bricked-buyback/] 
+before needing expensive repair work. Now, even though Nissan had other better
+EVs in its portfolio, like the Ariya SUV
+[https://www.bloomberg.com/news/newsletters/2024-09-30/nissan-struggling-with-no-hybrids-in-the-us-competition-in-china]
+, which found immense success in the US, these couldn’t increase its EV market
+share meaningfully, especially in China and other emerging markets.
+
+Not only Nissan but also other Japanese legacy players like Mazda, Mitsubishi,
+Honda, Suzuki and Isuzu
+[https://www.nytimes.com/2024/07/30/business/japan-thailand-cars.html] have been
+facing similar setbacks in declining sales, partly due to their limited
+offerings of plug-in hybrid or fully electric models.
+
+Now, despite these setbacks, Nissan refuses to give up. It is considering a
+merger
+[https://www.forbes.com/sites/peterlyon/2024/12/18/it-was-inevitable-honda-and-nissan-start-merger-talks/] 
+with another Japanese giant, Honda Motors, to navigate the challenging auto
+market. Both companies hope to notch up their game by pooling resources to
+develop essential EV technologies in-house. 
+
+Also, Nissan plans to introduce new hybrids and EVs in the US by 2028
+[https://www.bloomberg.com/news/newsletters/2024-09-30/nissan-struggling-with-no-hybrids-in-the-us-competition-in-china]
+, while Honda is targeting a complete shift to battery and fuel-cell EVs by 2040
+[https://www.bloomberg.com/news/articles/2024-07-09/honda-to-consolidate-thai-car-plants-amid-electrification-push]
+. So, considering these targets, the merger seems the right move right now.
+
+But that begs the question. Can they actually compete with the Chinese EVs that
+have taken the world by storm?
+
+To understand that we’ll have to take a closer look at the numbers. In 2023,
+Chinese car manufacturers sold an eye-popping 8 million EVs
+[https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-cars] in
+their domestic markets, making up nearly 60% of global EV sales
+[https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-cars].
+That’s not all. In 2023, China clinched the title of the world’s largest auto
+exporter from Japan
+[https://www.barrons.com/articles/china-overtook-japan-as-world-s-top-vehicle-exporter-in-2023-f1ae31de]
+, shipping over 1.2 million EVs out of 4 million cars worldwide. And these EVs
+are making waves in every corner of the world. 
+
+Take Europe, for example. Chinese brands like BYD, NIO and SAIC’s MG are gaining
+ground with affordable, chic and feature-packed EVs like the MG4. You can spot
+numerous MG models in India, too.
+
+In Southeast Asia, the story is quite similar. Thailand has seen EV
+registrations quadruple
+[https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-cars],
+with Chinese companies dominating the market. BYD even set up a production plant
+there in 2023. Similarly, newer Chinese players like Chery and NETA outpaced
+traditional Japanese brands like Honda and Nissan in Malaysia. Meanwhile,
+Indonesia’s bestseller is Wuling’s Air EV, which is Chinese again. 
+
+Chinese automakers also made inroads into Latin America, Africa, and the Middle
+East
+[https://www.iea.org/reports/global-ev-outlook-2024/trends-in-electric-cars]. In
+Brazil, Chinese BYD and Great Wall are leading a surge in EV registrations, with
+BYD even setting up its first plant in Brazil to produce EVs locally. In
+Uzbekistan, electric car sales rose after BYD partnered with UzAuto Motors to
+produce 50,000 EVs annually. In Jordan, EV sales already represent over 45% of
+the market, thanks to its much lower import duties on EVs than on ICE vehicles.
+
+Even Tesla was replaced by Chinese rival BYD
+[https://www.theguardian.com/environment/2024/jan/02/chinas-byd-overtakes-tesla-as-top-selling-electric-car-seller]
+, which became the world’s top-selling electric carmaker at the beginning of
+2024.
+
+So, what’s driving China’s EV success, you ask?
+
+For starters, affordability. 
+
+China is the undisputed king that controls much of the global battery supply
+chain. While it makes its own batteries, the rest of the world depends on China
+for them. Over 60% of EVs sold in China
+[https://iea.blob.core.windows.net/assets/a9e3544b-0b12-4e15-b407-65f5c8ce1b5f/GlobalEVOutlook2024.pdf] 
+last year were cheaper than gasoline cars, thanks to China’s battery-production
+ecosystem, which makes batteries cost-effective and sustainable.
+
+In addition, it’s been busy securing a stable supply of critical raw materials
+(CRM), like lithium, nickel, cobalt, etc., needed for battery production. In
+African countries, for instance, Chinese companies have invested heavily
+[https://www.spglobal.com/en/research-insights/special-reports/china-s-global-reach-grows-behind-critical-minerals] 
+in mining operations with tremendous reserves of these rare metals. In Latin
+America, China has also grabbed stakes in lithium mines in Argentina and Chile.
+And as you probably know, lithium is the lifeblood of EV batteries. 
+
+China’s foresightedness for battery production technologies and raw materials
+has paid it quite well!
+
+But it doesn’t stop there. China is also gearing up to own the battery recycling
+market. By 2030, it might handle upwards of 70% of global battery recycling
+[https://iea.blob.core.windows.net/assets/a9e3544b-0b12-4e15-b407-65f5c8ce1b5f/GlobalEVOutlook2024.pdf]
+. Now, that’s a big deal. This means that China can create a circular economy,
+reuse materials and reduce the need for fresh raw resources for battery
+production.
+
+Plus, you can’t ignore the Chinese government pumping massive subsidies for
+electric car manufacturers, making their journeys a whole lot smoother. To put
+things in perspective, China’s electric vehicle industry received upwards of 
+$200 billion in government subsidies
+[https://economictimes.indiatimes.com/industry/renewables/the-secret-behind-the-chinese-ev-industrys-rise-231-billion-in-15-years/articleshow/111162804.cms?from=mdr] 
+and aid from 2009 till the end of 2023. 
+
+Not just this, Chinese EVs are packed with state-of-the-art features, from
+extended ranges to smart tech integration. These vehicles naturally appeal to
+younger, tech-savvy consumers who value features like advanced infotainment
+systems and autonomous driving capabilities.
+
+So yeah, this was the long and short of it. 
+
+While Nissan and Honda’s merger might give them a fighting chance, the EV game
+isn’t just about cars anymore—it’s about building an ecosystem. China is miles
+ahead with localised production, advanced battery tech and recycling initiatives
+that lower costs.
+
+In such a scenario, the question remains. Will Nissan, Honda and other global
+car manufacturers rise to the challenge, or will China leave them in the dust?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20about%20the%20troubles%20facing%20the%20Japanese%20carmaker%20Nissan%20and%20the%20burgeoning%20EV%20industry%20in%20China.%20https%3A%2F%2Fditto.sh%2Faulezf]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/ouh4n9] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/vl5u9c&via=finshots&text=A%20story%20about%20the%20troubles%20facing%20the%20Japanese%20carmaker%20Nissan%20and%20the%20burgeoning%20EV%20industry%20in%20China.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+If you want the sharpest analysis of all financial news without the jargon,
+Finshots is the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+
+--------------------------------------------------------------------------------
+
+📢WE’RE HIRING!
+Ever wondered how content can change lives?
+
+At Ditto, we’re not just talking about “content that ranks.”
+
+We’re talking about content that helps someone choose the right health
+insurance, secures their family’s future, and empowers them to make informed
+decisions.
+
+This is the kind of impact you’ll have as our Organic Growth Head and Senior
+Editor.
+
+With 10,000+ glowing Google reviews and backing from Zerodha, we’re on a mission
+to make insurance simple, helpful, and even a bit fun. And we want YOU to be
+part of this movement.
+
+Think you’ve got what it takes? Check out the roles here
+[https://joinditto.freshteam.com/jobs].
+--===============6364539595259895716==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/4uf6vSl4j_o9cxkoLx2z6=
+fYVQCo=3D405"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Nissan's troubles and the dawning of Chinese EVs</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/chinese-ev.=
+jpg" alt=3D"Nissan's troubles and the dawning of Chinese EVs | Finshots Dai=
+ly Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we discuss what=E2=80=99s aili=
+ng the Japanese carmaker Nissan and the burgeoning EV industry in China.</e=
+m></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #=
+e3e9ed; display:block; height:1px; padding:0; position:relative; width:100%=
+; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">The Story</h3><p>Japanese carmakers are struggling. </p><p>In fact, rep=
+orts suggest that Nissan is on the<a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.forbes.com%2Fsites%2Fpeterlyon%2F2024%2F12%2F=
+18%2Fit-was-inevitable-honda-and-nissan-start-merger-talks%2F/1/01000193f19=
+7d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/Ul4to8QSQIh0TuWW3-hfbhB_0=
+4o=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"> brink of bankruptcy</a>. Its sales have declin=
+ed, its profits are at an all-time low, and it has to cut costs tremendousl=
+y. That=E2=80=99s also why it=E2=80=99s closing operations in a few places =
+in its two major markets, China and the US. Each of these markets contribut=
+es nearly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.reuters.com%2Fmarkets%2Fdeals%2Fhow-nissan-honda-stack-up-against-eac=
+h-other-2024-12-18%2F%23:~:text=3DNissan's%2520biggest%2520market%2520is%25=
+20also,%2525%2520and%2520Europe%2520at%252010%2525./1/01000193f197d2d3-ff86=
+3b56-1197-4a99-9633-4fd45e9925f7-000000/kDAkTRs25rZepFt2Zu6VgX34Vt4=3D405" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">25% to its sales</a>. And to top it all off, it is scalin=
+g back in other regions, such as South Asia too.</p><p>So, what went wrong =
+with Nissan, you ask? </p><p>Let=E2=80=99s take it from the top.</p><p><a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nissanus=
+a.com%2Fabout%2Fheritage.html%23:~:text=3DThough%2520the%2520first%2520Niss=
+an%2520%25E2%2580%2593%2520actually,every%2520corner%2520of%2520the%2520Glo=
+be./1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/o-dS9Pco=
+tGCF7D2q0lQgLPAmvms=3D405" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">Nissan=E2=80=99s Datsun model<=
+/a> captured the American car market in the late 1950s with its reliable an=
+d affordable cars. It was smooth sailing for more than six decades. However=
+, as the automotive world evolved, <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Fnewsletters%2F2024-09=
+-30%2Fnissan-struggling-with-no-hybrids-in-the-us-competition-in-china/1/01=
+000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/nrlN5u_nsyV6kXZ5=
+jAZ0tlZT19o=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">hybrid gasoline-electric vehicles</a> =
+started gaining popularity worldwide. Failing to launch competitive models,=
+ Nissan began losing its sheen. </p><p>Meanwhile, China=E2=80=99s electric =
+vehicle (EV) market took off. <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Fnewsletters%2F2024-09-30%2=
+Fnissan-struggling-with-no-hybrids-in-the-us-competition-in-china/2/0100019=
+3f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/871YMdWbzBymQbhg2KHOC=
+dljXMM=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Domestic manufacturers, mostly electric one=
+s</a>, flooded showrooms with cutting-edge EVs at affordable prices. And Ni=
+ssan simply couldn=E2=80=99t match the momentum.</p><p>Ironically, Nissan w=
+as ahead of the curve in the EV space when it launched the <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews=
+%2Farticles%2F2024-07-25%2Fnissan-global-production-cuts-imperil-ceo-s-reco=
+very-plan/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/TM=
+4AtCFdRMabHz-BeGVEgPg2MhU=3D405" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">LEAF, a fully electric c=
+ar, in 2010</a>. However, LEAF had one major flaw. Its battery could only a=
+ssist in <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Finsideevs.com%2Fnews%2F740026%2Fnissan-leaf-bricked-buyback%2F/1/01000193f=
+197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/XoYIu-eLeL9lBvy359OTMDQ=
+o-js=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">travelling 700 kilometres</a> before needing =
+expensive repair work. Now, even though Nissan had other better EVs in its =
+portfolio, like the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.bloomberg.com%2Fnews%2Fnewsletters%2F2024-09-30%2Fnissan-st=
+ruggling-with-no-hybrids-in-the-us-competition-in-china/3/01000193f197d2d3-=
+ff863b56-1197-4a99-9633-4fd45e9925f7-000000/yGtG1iGxeP8JYUO_HqiYhnMApok=3D4=
+05" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">Ariya SUV</a>, which found immense success in the US,=
+ these couldn=E2=80=99t increase its EV market share meaningfully, especial=
+ly in China and other emerging markets.</p><p>Not only Nissan but also othe=
+r Japanese legacy players like <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.nytimes.com%2F2024%2F07%2F30%2Fbusiness%2Fjapan-=
+thailand-cars.html/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-=
+000000/z1qKY_gERJJXUhEf7sNPSeoa5Eo=3D405" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">Mazda, Mitsubis=
+hi, Honda, Suzuki and Isuzu</a> have been facing similar setbacks in declin=
+ing sales, partly due to their limited offerings of plug-in hybrid or fully=
+ electric models.</p><p>Now, despite these setbacks, Nissan refuses to give=
+ up. It is <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.forbes.com%2Fsites%2Fpeterlyon%2F2024%2F12%2F18%2Fit-was-inevitable-=
+honda-and-nissan-start-merger-talks%2F/2/01000193f197d2d3-ff863b56-1197-4a9=
+9-9633-4fd45e9925f7-000000/1GRTbB7p0dt1oBBZYodyfveTxNI=3D405" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">considering a merger</a> with another Japanese giant, Honda Motors, to=
+ navigate the challenging auto market. Both companies hope to notch up thei=
+r game by pooling resources to develop essential EV technologies in-house. =
+</p><p>Also, Nissan plans to introduce <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Fnewsletters%2F202=
+4-09-30%2Fnissan-struggling-with-no-hybrids-in-the-us-competition-in-china/=
+4/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/GW68pPW5_Bbo=
+EPp1PSiguNdzzko=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">new hybrids and EVs in the US by 2=
+028</a>, while Honda is targeting a complete <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F=
+2024-07-09%2Fhonda-to-consolidate-thai-car-plants-amid-electrification-push=
+/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/-ul74svkbT-=
+Reug8gFlwZuvKer0=3D405" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">shift to battery and fuel-cell EV=
+s by 2040</a>. So, considering these targets, the merger seems the right mo=
+ve right now.</p><p>But that begs the question. Can they actually compete w=
+ith the Chinese EVs that have taken the world by storm?</p><p>To understand=
+ that we=E2=80=99ll have to take a closer look at the numbers. In 2023, Chi=
+nese car manufacturers sold an eye-popping <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.iea.org%2Freports%2Fglobal-ev-outloo=
+k-2024%2Ftrends-in-electric-cars/1/01000193f197d2d3-ff863b56-1197-4a99-9633=
+-4fd45e9925f7-000000/C5k0HE2Ck8lGOj_9UPuJVm4w8og=3D405" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">8=
+ million EVs</a> in their domestic markets, making up nearly<a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.iea.org%2Freports%2=
+Fglobal-ev-outlook-2024%2Ftrends-in-electric-cars/2/01000193f197d2d3-ff863b=
+56-1197-4a99-9633-4fd45e9925f7-000000/lVzTKCda_OvuAJxo_A_oacpWZFI=3D405" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"> 60% of global EV sales</a>. That=E2=80=99s not all. In 202=
+3, China clinched the title of the <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.barrons.com%2Farticles%2Fchina-overtook-japa=
+n-as-world-s-top-vehicle-exporter-in-2023-f1ae31de/1/01000193f197d2d3-ff863=
+b56-1197-4a99-9633-4fd45e9925f7-000000/BgU9y3L4EgEHnRSrKz6Rxz_No_Y=3D405" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">world=E2=80=99s largest auto exporter from Japan</a>, ship=
+ping over 1.2 million EVs out of 4 million cars worldwide. And these EVs ar=
+e making waves in every corner of the world. </p><p>Take Europe, for exampl=
+e. Chinese brands like BYD, NIO and SAIC=E2=80=99s MG are gaining ground wi=
+th affordable, chic and feature-packed EVs like the MG4. You can spot numer=
+ous MG models in India, too.</p><p>In Southeast Asia, the story is quite si=
+milar. Thailand has seen <a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.iea.org%2Freports%2Fglobal-ev-outlook-2024%2Ftrends-in=
+-electric-cars/3/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-0000=
+00/giJgvSDACQos05RfGbJKq0xas2s=3D405" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">EV registrations qu=
+adruple</a>, with Chinese companies dominating the market. BYD even set up =
+a production plant there in 2023. Similarly, newer Chinese players like Che=
+ry and NETA outpaced traditional Japanese brands like Honda and Nissan in M=
+alaysia. Meanwhile, Indonesia=E2=80=99s bestseller is Wuling=E2=80=99s Air =
+EV, which is Chinese again. </p><p>Chinese automakers also made inroads int=
+o <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ie=
+a.org%2Freports%2Fglobal-ev-outlook-2024%2Ftrends-in-electric-cars/4/010001=
+93f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/ggn-q2RpK3PTUXZz7WYa=
+OtrZxMQ=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">Latin America, Africa, and the Middle East=
+</a>. In Brazil, Chinese BYD and Great Wall are leading a surge in EV regis=
+trations, with BYD even setting up its first plant in Brazil to produce EVs=
+ locally. In Uzbekistan, electric car sales rose after BYD partnered with U=
+zAuto Motors to produce 50,000 EVs annually. In Jordan, EV sales already re=
+present over 45% of the market, thanks to its much lower import duties on E=
+Vs than on ICE vehicles.</p><p>Even <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.theguardian.com%2Fenvironment%2F2024%2Fjan%=
+2F02%2Fchinas-byd-overtakes-tesla-as-top-selling-electric-car-seller/1/0100=
+0193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/DLC2VGO_YLYwk6YmQe=
+y-HB-KqGQ=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">Tesla was replaced by Chinese rival BYD<=
+/a>, which became the world=E2=80=99s top-selling electric carmaker at the =
+beginning of 2024.</p><p>So, what=E2=80=99s driving China=E2=80=99s EV succ=
+ess, you ask?</p><p>For starters, affordability. </p><p>China is the undisp=
+uted king that controls much of the global battery supply chain. While it m=
+akes its own batteries, the rest of the world depends on China for them. Ov=
+er <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fiea.b=
+lob.core.windows.net%2Fassets%2Fa9e3544b-0b12-4e15-b407-65f5c8ce1b5f%2FGlob=
+alEVOutlook2024.pdf/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7=
+-000000/mA3H0Gee07HzZZnnXUJDzjGyI0s=3D405" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">60% of EVs sol=
+d in China</a> last year were cheaper than gasoline cars, thanks to China=
+=E2=80=99s battery-production ecosystem, which makes batteries cost-effecti=
+ve and sustainable. =C2=A0</p><p>In addition, it=E2=80=99s been busy securi=
+ng a stable supply of critical raw materials (CRM), like lithium, nickel, c=
+obalt, etc., needed for battery production. In African countries, for insta=
+nce, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.spglobal.com%2Fen%2Fresearch-insights%2Fspecial-reports%2Fchina-s-global-r=
+each-grows-behind-critical-minerals/1/01000193f197d2d3-ff863b56-1197-4a99-9=
+633-4fd45e9925f7-000000/RtWbFwtkp0ZwqzbhGfZsp_eKqas=3D405" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">Chinese companies have invested heavily</a> in mining operations with tre=
+mendous reserves of these rare metals. In Latin America, China has also gra=
+bbed stakes in lithium mines in Argentina and Chile. And as you probably kn=
+ow, lithium is the lifeblood of EV batteries. </p><p>China=E2=80=99s foresi=
+ghtedness for battery production technologies and raw materials has paid it=
+ quite well!</p><p>But it doesn=E2=80=99t stop there. China is also gearing=
+ up to own the battery recycling market. By 2030, it might handle upwards o=
+f <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fiea.bl=
+ob.core.windows.net%2Fassets%2Fa9e3544b-0b12-4e15-b407-65f5c8ce1b5f%2FGloba=
+lEVOutlook2024.pdf/2/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-=
+000000/9xA4eMUT4O1AaMzaJYVoAoTnGp8=3D405" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">70% of global b=
+attery recycling</a>. Now, that=E2=80=99s a big deal. This means that China=
+ can create a circular economy, reuse materials and reduce the need for fre=
+sh raw resources for battery production.</p><p>Plus, you can=E2=80=99t igno=
+re the Chinese government pumping massive subsidies for electric car manufa=
+cturers, making their journeys a whole lot smoother. To put things in persp=
+ective, China=E2=80=99s electric vehicle industry received upwards of <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes=
+.indiatimes.com%2Findustry%2Frenewables%2Fthe-secret-behind-the-chinese-ev-=
+industrys-rise-231-billion-in-15-years%2Farticleshow%2F111162804.cms%3Ffrom=
+=3Dmdr/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/QDIB8=
+ukA37r1YZ0nrfRWMQxbATQ=3D405" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">$200 billion in government =
+subsidies</a> and aid from 2009 till the end of 2023. </p><p>Not just this,=
+ Chinese EVs are packed with state-of-the-art features, from extended range=
+s to smart tech integration. These vehicles naturally appeal to younger, te=
+ch-savvy consumers who value features like advanced infotainment systems an=
+d autonomous driving capabilities.</p><p>So yeah, this was the long and sho=
+rt of it. </p><p>While Nissan and Honda=E2=80=99s merger might give them a =
+fighting chance, the EV game isn=E2=80=99t just about cars anymore=E2=80=94=
+it=E2=80=99s about building an ecosystem. China is miles ahead with localis=
+ed production, advanced battery tech and recycling initiatives that lower c=
+osts.</p><p>In such a scenario, the question remains. Will Nissan, Honda an=
+d other global car manufacturers rise to the challenge, or will China leave=
+ them in the dust?</p><p>Until then=E2=80=A6</p><p><em><em>Don=E2=80=99t fo=
+rget to share this story on <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520about%=
+2520the%2520troubles%2520facing%2520the%2520Japanese%2520carmaker%2520Nissa=
+n%2520and%2520the%2520burgeoning%2520EV%2520industry%2520in%2520China.%2520=
+https%253A%252F%252Fditto.sh%252Faulezf/1/01000193f197d2d3-ff863b56-1197-4a=
+99-9633-4fd45e9925f7-000000/B9RqkOEh7b64Sq62PLevvzJhAP0=3D405" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">WhatsApp</a>, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F=
+%2Fditto.sh%2Fouh4n9/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f=
+7-000000/wss7tLEB2M2AP-lWnA0Dj0Uo2o0=3D405" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> =
+and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fvl5u9c%26via=
+=3Dfinshots%26text=3DA%2520story%2520about%2520the%2520troubles%2520facing%=
+2520the%2520Japanese%2520carmaker%2520Nissan%2520and%2520the%2520burgeoning=
+%2520EV%2520industry%2520in%2520China./1/01000193f197d2d3-ff863b56-1197-4a9=
+9-9633-4fd45e9925f7-000000/3DfgeXjTYwPbhY9Eb_MGBqCYMEE=3D405" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">X</a><em>.</em></em></p><p>=F0=9F=93=A2Finshots has a new WhatsApp Cha=
+nnel!</p><p>If you want the sharpest analysis of all financial news without=
+ the jargon, Finshots is the place to be! <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%2F0029Vat1Bln7NoZw=
+d12jJJ0p/1/01000193f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/Ak-=
+aOyCLaa_vWio7g2Lm5aJxux8=3D405" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">Click here to join</a>.</=
+p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9=
+ed; display:block; height:1px; padding:0; position:relative; width:100%; ma=
+rgin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-w=
+e-re-hiring-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2e=
+m">=F0=9F=93=A2WE=E2=80=99RE HIRING!</h3><p><em><em>Ever wondered how conte=
+nt can change lives?</em></em></p><p>At Ditto, we=E2=80=99re not just talki=
+ng about <em><em><em><em>=E2=80=9Ccontent that ranks.=E2=80=9D</em></em></e=
+m></em></p><p>We=E2=80=99re talking about content that helps someone choose=
+ the right health insurance, secures their family=E2=80=99s future, and emp=
+owers them to make informed decisions.</p><p>This is the kind of impact you=
+=E2=80=99ll have as our <strong><strong><strong><strong>Organic Growth Head=
+</strong></strong></strong></strong> and <strong><strong><strong><strong>Se=
+nior Editor</strong></strong></strong></strong>.</p><p>With 10,000+ glowing=
+ Google reviews and backing from Zerodha, we=E2=80=99re on a mission to mak=
+e insurance simple, helpful, and even a bit fun. And we want YOU to be part=
+ of this movement.</p><p>Think you=E2=80=99ve got what it takes? Check out =
+the roles <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fjoinditto.freshteam.com%2Fjobs/1/01000193f197d2d3-ff863b56-1197-4a99-9633=
+-4fd45e9925f7-000000/rdXfyrjtXYjDJpaUUTQH3C8HLZA=3D405" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">h=
+ere</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193f197d2d3-ff863b56-1197-4a99-96=
+33-4fd45e9925f7-000000/liPMVJgevPKzeJPG3NBu8vXNOxE=3D405" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193f197d2d3-ff863b56-1197-4a9=
+9-9633-4fd45e9925f7-000000/xTaBkPdDDK0Thb4X6KOd0U2rbng=3D405" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193f1=
+97d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/K3AFTNEDZk84Yr_wX_r5ImJ-=
+GYs=3D405" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0d336409-27cc-4bc0-ab2b-e44b1b49d2b6%2F/1/010001=
+93f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/T-qEGtN11DLHMNPEVPe0=
+JWvr_i8=3D405" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+93f197d2d3-ff863b56-1197-4a99-9633-4fd45e9925f7-000000/roEqry-yTGNsExPsN9yd=
+ztAv1Ss=3D405" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6364539595259895716==--

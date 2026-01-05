@@ -1,0 +1,655 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:c2a6:b0:1ce:d89e:f2a5 with SMTP id bs38csp545156pzb;
+        Tue, 8 Oct 2024 20:38:58 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGsofPI8F7ttEOwgt42298PKB1LrHWagW+q0MSL7quZmVBkSgxb6fagGRVoIc45nsOih7Ag
+X-Received: by 2002:a05:6214:3111:b0:6cb:460c:61dc with SMTP id 6a1803df08f44-6cbc92e5d5emr14617456d6.11.1728445138629;
+        Tue, 08 Oct 2024 20:38:58 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728445138; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ciEZm89gxk+plFiFNwHOe98S7No4jrNZ2KYnmvAw7mgXNM/6LBXXgi4v1zoKJg7x83
+         vqpzjLDtXNtCLXQ/halSvFbuIJEetaFyZN1IOhld1cO/FtxBKU8fuPHoC4swkjQzMNIo
+         YVEVM9cxkiLsIDSDYOFU7tQrmTm9tQaukbwD22L/k4WIqK+V+R+3YtcQ4KHlF31Kemif
+         w6vHls5R9VyzcpTlBeUMM9k5EwU8LsqYOCQixD2ZvCbs4I3YGjDrujv+vah4DF9U2jjm
+         gFSFAYuuL7F0NgHunoMdQFj08E0gPyx1fDC6XoT3NWwkZzwiOM05yuegBLxEGtG88CSE
+         mrrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=la55n2dP2t2AShITpIdA3jvQQw6WH5XKWYQka0HoZ0w=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Qyge2UmcTtfQyrbvJijoDwqQIhh1tPbwmOv5Uw+A5CS+o4X3KLlLxOKl/N2aHWq5un
+         sjmGUZeGuy81PFEARFn76zrj4oEkB7wKI66jFxmQm6/grwuhkZ5BVuJDkMix+8CJePl/
+         GOz4sxPaLiDecD1G4fnuqBQV+8qW10VBIGwBssFmb0Ionzah16c1WTDYi72BDvHyzFmM
+         fdTzCrXXdWRIgn/wV2uWVJleXR17bnFFk+F4GEagjrNfHyX0xPQ/j3bH7gDSQNh1AsZq
+         V6CrLPCdomeH8pm8Ny/vF2rKeK7gyr9CeAnZAA7GmofbKWmicX7ddfCiLXkpy4TswSiA
+         GdAw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Ei0bBiwO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=d+d2lZ6w;
+       spf=pass (google.com: domain of 010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@mailer.finshots.in
+Return-Path: <010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6cba46d70e8si104073306d6.15.2024.10.08.20.38.58
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 08 Oct 2024 20:38:58 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Ei0bBiwO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=d+d2lZ6w;
+       spf=pass (google.com: domain of 010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728445138;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=OZRMlJ5iE7wUUCCwFXeT8ByMHdFQqhWBlDNIrqphb2Y=;
+	b=Ei0bBiwOgTqz9K8Ss7SSmjenLQpXE4ossGFfKdUxZKJufk3MqLgeo5q/LdAMuKw0
+	kIuSUlKtjFIBmWK+oRkALvUz0Fdzq0pYsKXKjXBEogmhDYPgaDcb47EreMoqHqi4m0A
+	rFKCScoipXjSA794g4u331W6Nc2MWFFmkdjyJBGc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728445138;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=OZRMlJ5iE7wUUCCwFXeT8ByMHdFQqhWBlDNIrqphb2Y=;
+	b=d+d2lZ6w86JVhuIWP411PQlgtHGZ5gw6RWnSyYOJaG1cljGo2jSjnicU7mfw1HEj
+	mmCjvkEPa0F6d1FITST8jJyaBAu1iEpn/D2f3Or6/kppp6ZqYLvfK4RIpGtQrEwqy8I
+	uShFAMAzFhsybX77e6ZFfaxdpf1/6zBGUMHACWc4=
+Content-Type: multipart/alternative;
+ boundary="===============7036015726712387061=="
+MIME-Version: 1.0
+Subject: France is in a debt dilemma
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 9 Oct 2024 03:38:58 +0000
+Message-ID: <010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.09-23.251.230.211
+
+--===============7036015726712387061==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you how France spiralled into extreme debt and why
+its proposed solution might just be another problem in disguise.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+There are plenty of ways to measure a country’s economic health. One of them is
+the debt-to-GDP ratio. Simply put, this ratio compares a nation’s public debt to
+its gross domestic product (GDP) or the total value of all the goods and
+services it produces. Think of it as a measure of how well a country can manage
+and repay its debt. The higher the ratio, the harder it becomes for a country to
+manage its debt because it signals a greater risk of defaulting on that debt,
+which can lead to financial panic at home and abroad. And this is exactly the
+kind of situation unfolding in France.
+
+France’s debt-to-GDP ratio recently soared to about 110%.1 This means that the
+country owes roughly €3.2 trillion (around $3.5 trillion) to banks and
+investors. And that’s quite a problem because the World Population Review
+suggests that a debt-to-GDP ratio of over 77% for long periods isn’t great for
+economic growth.2 Every percentage point of debt above this level could stifle
+economic growth by about 1.7%.
+
+Now, not every country is in the same boat. Take Japan, for instance. Its
+debt-to-GDP ratio is over 250%. But Japan’s risk of default is low because it
+owes most of its debt to its own citizens.
+
+France, however, is dealing with a different beast as nearly half of its debt is
+owed to foreign investors.3 And given its sluggish economic growth, confidence
+in France’s ability to repay its debt is waning. That’s a pretty precarious
+situation, and it’s clear that France needs a plan.
+
+But before we jump into how France aims to tackle its debt problem, let’s rewind
+a bit and see how it got here.
+
+The story begins with the global financial crisis of 2008, which popped the
+overly hyped property market bubble.4 During the boom, everyone was building
+homes left and right, fuelled by cheap debt. People and construction companies
+borrowed money, even when their credit histories were shaky or they couldn’t
+really afford it. But when the bubble burst, property values tanked, and
+countries around the world, including France, felt the impact. As revenue from
+real estate dried up, the French government had to step in and inject funds to
+support the struggling economy.
+
+Fast forward about a decade, and the pandemic hit. Just like many other nations,
+France pumped money into its economy for social protection. In 2022, the French
+government spent more than 58% of its GDP on rescue packages, which was 9% more
+than the European Union’s (EU) average.5 And that included reducing taxes too.
+Naturally, revenues declined and debt increased.
+
+Then, there was the Russia-Ukraine war, which drove energy prices through the
+roof, particularly in Europe. Before the invasion, Russia was the world’s
+largest exporter of natural gas, with Europe as its biggest customer. But when
+the EU imposed sanctions on Russia to discourage war, its countries scrambled to
+find alternatives. This left many, including France, struggling to reduce their
+dependence on Russian oil and gas. Energy prices skyrocketed and household
+electricity costs jumped by at least 60% since 2021.6 To ease the burden on
+consumers, the French government partly delayed price hikes and reduced
+electricity taxes. This kind of subsidised electricity left another hole in
+revenues.
+
+Season this with some of the tax cuts implemented by Emmanuel Macron’s
+government to win votes since he became president in 2017, and you’ve got the
+perfect recipe for disaster resulting in a €15 billion loss in revenue.7
+
+The end result was that France’s budget deficit — the gap between what the
+government spends and what it earns — ballooned to nearly 6% of its GDP, way
+above the EU’s 3% target. This has raised red flags for investors, who are now
+demanding higher premiums to lend money to France due to the increased risk. At
+the same time, France’s sovereign credit rating, essentially the trust that
+credit rating agencies have in the country’s ability to repay its debt, is
+slipping. All of this means higher interest costs for France, putting immense
+pressure on the government to restore its finances and aim for that 3% target by
+2027.
+
+That’s a tricky situation because it leaves France with just two tough choices.
+
+One, it could significantly reduce public spending by about €50 billion.8 But
+since massive spending cuts seem nearly impossible, the government’s focus has
+also turned to increasing taxes.
+
+And that’s what France’s new Prime Minister Michel Barnier seems to be going
+with for now. He sort of has a new budget plan to save €40 billion and possibly
+raise €20 billion more in revenues through new temporary taxes.9 These taxes
+would include a tax on superprofits of companies with a turnover of more than €1
+billion and increase taxes on wealthy individuals. And with this he thinks that
+France could get back on track by 2029.
+
+But there’s a problem with this solution. At 45%, France already has one of the
+highest combined tax rates in the world, including income taxes and mandatory
+contributions towards social security schemes. While the global average hovers
+around 40%. It’s almost like French citizens cannot afford to pay any more
+taxes.
+
+And if the government decides to shift more of this burden onto wealthy
+individuals and high-earning companies, it could backfire. That’s because over
+the years, there has been a noticeable uptick in people wanting to move to
+countries like Spain and Switzerland.10 And if France raises taxes too much, we
+could see more folks packing their bags for greener pastures.
+
+But that’s not all. As part of its plan to tax the wealthy, France is
+considering raising taxes on air passengers.11 This could make travelling to and
+within France more expensive, potentially dampening tourism. Plus, higher taxes
+on flights could hit the aviation industry hard, which is already working to
+shift from fossil fuels to sustainable aviation fuels.
+
+So, while France is scrambling for solutions, the proposed fixes come with their
+own set of challenges.
+
+Does that leave France with really no way to tackle this dilemma, you ask?
+
+Actually, there might be a solution. Instead of hiking taxes, France could
+broaden its tax base by closing loopholes in its tax system. Take short-term
+rentals like Airbnb, for example. They currently benefit from a tax loophole
+that allows them to pay lower taxes, treating them like bed-and-breakfast
+services. This means that they save nearly 70% of the taxes they pay on their
+rental income — something hotels can’t do.12 Plus, this situation is
+contributing to a housing shortage in France, which has drawn a lot of
+criticism.
+
+Reducing those tax savings from 70% to just 30% for short-term rentals and
+addressing other similar tax loopholes could create a fairer tax system and
+boost France’s revenue.
+
+So yeah, France is walking a tightrope. And we’ll have to wait until the
+country’s final 2025 budget, scheduled for tomorrow, to see if it can really
+balance its shaky debt.
+
+Until then, it looks like France has its work cut out.
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20France's%20debt%20troubles%20and%20why%20its%20proposed%20solution%20might%20just%20be%20another%20problem%20in%20disguise.%20https%3A%2F%2Fditto.sh%2F81nc6a]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/mpc32h] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/h7wzfx&via=finshots&text=An%20explainer%20on%20France's%20debt%20troubles%20and%20why%20its%20proposed%20solution%20might%20just%20be%20another%20problem%20in%20disguise.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: DW [1
+[https://www.dw.com/en/can-france-cut-spending-without-stoking-recession/a-70388582]
+], World Population Review [2
+[https://worldpopulationreview.com/country-rankings/debt-to-gdp-ratio-by-country]
+], Reuters [3
+[https://www.reuters.com/business/finance/who-owns-frances-debt-why-it-matters-2024-06-26/#:~:text=Foreign%20investors%20own%20around%2050,known%20to%20be%20quite%20volatile.]
+], World Economic Forum [4
+[https://www.weforum.org/agenda/2015/12/how-did-the-financial-crisis-change-europe/]
+] [6 [https://www.weforum.org/agenda/2023/02/russia-ukraine-war-energy-costs/]],
+Financial Times [5
+[https://www.ft.com/content/09c127f9-f635-45ea-a308-a9b6ef84449d]], The New York
+Times [7 [https://www.nytimes.com/2024/09/25/business/france-taxes-macron.html]
+], Le Monde [8
+[https://www.lemonde.fr/en/opinion/article/2024/03/27/france-s-public-deficit-moving-beyond-sterile-debates_6658952_23.html]
+], Tax Foundation [9 [https://taxfoundation.org/blog/french-budget-taxes/]], The
+Economic Times [10
+[https://economictimes.indiatimes.com/news/international/uk/france-runs-risk-of-economic-meltdown-after-high-earners-looking-at-fleeing-country-over-wealth-taxes/articleshow/111642092.cms?from=mdr]
+], Bloomberg [11
+[https://www.bloomberg.com/news/articles/2024-10-02/french-plans-to-raise-taxes-disastrous-for-aviation-iata-says]
+], Euro News [12
+[https://www.euronews.com/business/2024/05/24/french-politicians-approve-law-to-tighten-up-airbnb-rental-rules-and-stop-tax-loophole]
+]
+
+
+--------------------------------------------------------------------------------
+
+A message from one of our customers
+Nearly 83% of Indian millennials don’t have term life insurance!!!
+
+The reason?
+
+Well, some think it’s too expensive. Others haven’t even heard of it. And the
+rest fear spam calls and the misselling of insurance products.
+
+But a term policy is crucial for nearly every Indian household. When you buy a
+term insurance product, you pay a small fee every year to protect your downside.
+
+And in the event of your passing, the insurance company pays out a large sum of
+money to your family or your loved ones. In fact, if you’re young, you can get a
+policy with 1 Cr+ cover at a nominal premium of just 10k a year.
+
+But who can you trust with buying a term plan?
+
+Well, Shamsher - the gentleman who left the above review - spoke to Ditto.
+
+Ditto offered him:
+
+ 1. Spam-free advice
+ 2. 100% Free consultation
+ 3. Direct WhatsApp support for any urgent requirements
+
+You too can talk to Ditto’s advisors now, by clicking the link here
+[https://joinditto.in/?utm_source=Finshots&utm_medium=Newsletter&utm_campaign=30-11-2022&utm_term=CA_T&utm_content=Insights]
+--===============7036015726712387061==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+26f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/sEa79tI0fk1XG9R138EQd=
+8_y1ig=3D395"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">France is in a debt dilemma</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/Francedebt_=
+FinshotsV2.jpg" alt=3D"France is in a debt dilemma | Finshots Daily Newslet=
+ter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you how France spirall=
+ed into extreme debt and why its proposed solution might just be another pr=
+oblem in disguise.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; b=
+order-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position=
+:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-ca=
+rd-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700;=
+ margin:0.5em 0 0.2em">The Story</h3><p>There are plenty of ways to measure=
+ a country=E2=80=99s economic health. One of them is the debt-to-GDP ratio.=
+ Simply put, this ratio compares a nation=E2=80=99s public debt to its gros=
+s domestic product (GDP) or the total value of all the goods and services i=
+t produces. Think of it as a measure of how well a country can manage and r=
+epay its debt. The higher the ratio, the harder it becomes for a country to=
+ manage its debt because it signals a greater risk of defaulting on that de=
+bt, which can lead to financial panic at home and abroad. And this is exact=
+ly the kind of situation unfolding in France.</p><p>France=E2=80=99s debt-t=
+o-GDP ratio recently soared to about 110%.<sup>1</sup> This means that the =
+country owes roughly =E2=82=AC3.2 trillion (around $3.5 trillion) to banks =
+and investors. And that=E2=80=99s quite a problem because the World Populat=
+ion Review suggests that a debt-to-GDP ratio of over 77% for long periods i=
+sn=E2=80=99t great for economic growth.<sup>2</sup> Every percentage point =
+of debt above this level could stifle economic growth by about 1.7%.</p><p>=
+Now, not every country is in the same boat. Take Japan, for instance. Its d=
+ebt-to-GDP ratio is over 250%. But Japan=E2=80=99s risk of default is low b=
+ecause it owes most of its debt to its own citizens.</p><p>France, however,=
+ is dealing with a different beast as nearly half of its debt is owed to fo=
+reign investors.<sup>3</sup> And given its sluggish economic growth, confid=
+ence in France=E2=80=99s ability to repay its debt is waning. That=E2=80=99=
+s a pretty precarious situation, and it=E2=80=99s clear that France needs a=
+ plan.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card=
+"><img src=3D"https://cdn.finshots.app/images/2024/10/FrancedebtInfigraphic=
+.jpg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em =
+auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p=
+>But before we jump into how France aims to tackle its debt problem, let=E2=
+=80=99s rewind a bit and see how it got here.</p><p>The story begins with t=
+he global financial crisis of 2008, which popped the overly hyped property =
+market bubble.<sup>4</sup> During the boom, everyone was building homes lef=
+t and right, fuelled by cheap debt. People and construction companies borro=
+wed money, even when their credit histories were shaky or they couldn=E2=80=
+=99t really afford it. But when the bubble burst, property values tanked, a=
+nd countries around the world, including France, felt the impact. As revenu=
+e from real estate dried up, the French government had to step in and injec=
+t funds to support the struggling economy.</p><p>Fast forward about a decad=
+e, and the pandemic hit. Just like many other nations, France pumped money =
+into its economy for social protection. In 2022, the French government spen=
+t more than 58% of its GDP on rescue packages, which was 9% more than the E=
+uropean Union=E2=80=99s (EU) average.<sup>5</sup> And that included reducin=
+g taxes too. Naturally, revenues declined and debt increased.</p><p>Then, t=
+here was the Russia-Ukraine war, which drove energy prices through the roof=
+, particularly in Europe. Before the invasion, Russia was the world=E2=80=
+=99s largest exporter of natural gas, with Europe as its biggest customer. =
+But when the EU imposed sanctions on Russia to discourage war, its countrie=
+s scrambled to find alternatives. This left many, including France, struggl=
+ing to reduce their dependence on Russian oil and gas. Energy prices skyroc=
+keted and household electricity costs jumped by at least 60% since 2021.<su=
+p>6</sup> To ease the burden on consumers, the French government partly del=
+ayed price hikes and reduced electricity taxes. This kind of subsidised ele=
+ctricity left another hole in revenues.</p><p>Season this with some of the =
+tax cuts implemented by Emmanuel Macron=E2=80=99s government to win votes s=
+ince he became president in 2017, and you=E2=80=99ve got the perfect recipe=
+ for disaster resulting in a =E2=82=AC15 billion loss in revenue.<sup>7</su=
+p></p><p>The end result was that France=E2=80=99s budget deficit =E2=80=94 =
+the gap between what the government spends and what it earns =E2=80=94 ball=
+ooned to nearly 6% of its GDP, way above the EU=E2=80=99s 3% target. This h=
+as raised red flags for investors, who are now demanding higher premiums to=
+ lend money to France due to the increased risk. At the same time, France=
+=E2=80=99s sovereign credit rating, essentially the trust that credit ratin=
+g agencies have in the country=E2=80=99s ability to repay its debt, is slip=
+ping. All of this means higher interest costs for France, putting immense p=
+ressure on the government to restore its finances and aim for that 3% targe=
+t by 2027.</p><p>That=E2=80=99s a tricky situation because it leaves France=
+ with just two tough choices.</p><p>One, it could significantly reduce publ=
+ic spending by about =E2=82=AC50 billion.<sup>8</sup> But since massive spe=
+nding cuts seem nearly impossible, the government=E2=80=99s focus has also =
+turned to increasing taxes.</p><p>And that=E2=80=99s what France=E2=80=99s =
+new Prime Minister Michel Barnier seems to be going with for now. He sort o=
+f has a new budget plan to save =E2=82=AC40 billion and possibly raise =E2=
+=82=AC20 billion more in revenues through new temporary taxes.<sup>9</sup> =
+These taxes would include a tax on superprofits of companies with a turnove=
+r of more than =E2=82=AC1 billion and increase taxes on wealthy individuals=
+. And with this he thinks that France could get back on track by 2029.</p><=
+p>But there=E2=80=99s a problem with this solution. At 45%, France already =
+has one of the highest combined tax rates in the world, including income ta=
+xes and mandatory contributions towards social security schemes. While the =
+global average hovers around 40%. It=E2=80=99s almost like French citizens =
+cannot afford to pay any more taxes.</p><p>And if the government decides to=
+ shift more of this burden onto wealthy individuals and high-earning compan=
+ies, it could backfire. That=E2=80=99s because over the years, there has be=
+en a noticeable uptick in people wanting to move to countries like Spain an=
+d Switzerland.<sup>10</sup> And if France raises taxes too much, we could s=
+ee more folks packing their bags for greener pastures.</p><p>But that=E2=80=
+=99s not all. As part of its plan to tax the wealthy, France is considering=
+ raising taxes on air passengers.<sup>11</sup> This could make travelling t=
+o and within France more expensive, potentially dampening tourism. Plus, hi=
+gher taxes on flights could hit the aviation industry hard, which is alread=
+y working to shift from fossil fuels to sustainable aviation fuels.</p><p>S=
+o, while France is scrambling for solutions, the proposed fixes come with t=
+heir own set of challenges.</p><p>Does that leave France with really no way=
+ to tackle this dilemma, you ask?</p><p>Actually, there might be a solution=
+. Instead of hiking taxes, France could broaden its tax base by closing loo=
+pholes in its tax system. Take short-term rentals like Airbnb, for example.=
+ They currently benefit from a tax loophole that allows them to pay lower t=
+axes, treating them like bed-and-breakfast services. This means that they s=
+ave nearly 70% of the taxes they pay on their rental income =E2=80=94 somet=
+hing hotels can=E2=80=99t do.<sup>12</sup> Plus, this situation is contribu=
+ting to a housing shortage in France, which has drawn a lot of criticism.</=
+p><p>Reducing those tax savings from 70% to just 30% for short-term rentals=
+ and addressing other similar tax loopholes could create a fairer tax syste=
+m and boost France=E2=80=99s revenue.</p><p>So yeah, France is walking a ti=
+ghtrope. And we=E2=80=99ll have to wait until the country=E2=80=99s final 2=
+025 budget, scheduled for tomorrow, to see if it can really balance its sha=
+ky debt.</p><p>Until then, it looks like France has its work cut out.</p><p=
+><em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520ex=
+plainer%2520on%2520France's%2520debt%2520troubles%2520and%2520why%2520its%2=
+520proposed%2520solution%2520might%2520just%2520be%2520another%2520problem%=
+2520in%2520disguise.%2520https%253A%252F%252Fditto.sh%252F81nc6a/1/01000192=
+6f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/jgoZVNaAQWHoLmoCV5QUS0=
+GVObE=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=
+=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fmpc32h/1/010001926f5bc4c5-4c47804c-3=
+2d5-419b-9fc1-696e36c9d7a5-000000/utgrzQekB_PL8s_VsQfnhgSZNQo=3D395" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditt=
+o.sh%2Fh7wzfx%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520France'=
+s%2520debt%2520troubles%2520and%2520why%2520its%2520proposed%2520solution%2=
+520might%2520just%2520be%2520another%2520problem%2520in%2520disguise./1/010=
+001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/zrPJXk5H3G0Ljmm-f=
+WyUBMICgLI=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready fo=
+r even more simplified updates? Dive into Finshots TV, our YouTube channel,=
+ where we break down the latest in business and finance into easy-to-unders=
+tand videos =E2=80=94 just like our newsletter, but with visuals!</p><p>Don=
+=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001926f5bc4c5-4c47804=
+c-32d5-419b-9fc1-696e36c9d7a5-000000/DbhQEQTvpnlAt5D-l9XHyoVdeY4=3D395" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">here</a> to hit that subscribe button and join the Finshots =
+community today!</p><p><em>Story Sources: DW [<a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.dw.com%2Fen%2Fcan-france-cut-spen=
+ding-without-stoking-recession%2Fa-70388582/1/010001926f5bc4c5-4c47804c-32d=
+5-419b-9fc1-696e36c9d7a5-000000/IroITfL6URuH7WLkyl7IgDun4Ag=3D395" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">1</a>], World Population Review [<a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fworldpopulationreview.com%2Fcountry-rank=
+ings%2Fdebt-to-gdp-ratio-by-country/1/010001926f5bc4c5-4c47804c-32d5-419b-9=
+fc1-696e36c9d7a5-000000/gpHwESypduLXLlmNA2w5xaDB8wY=3D395" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">2</a>], Reuters [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.reuters.com%2Fbusiness%2Ffinance%2Fwho-owns-frances-debt-why=
+-it-matters-2024-06-26%2F%23:~:text=3DForeign%2520investors%2520own%2520aro=
+und%252050,known%2520to%2520be%2520quite%2520volatile./1/010001926f5bc4c5-4=
+c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/-waE-GFLqnqY4_H4qx27oqFngzw=3D39=
+5" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">3</a>], World Economic Forum [<a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.weforum.org%2Fagenda%2F2015%=
+2F12%2Fhow-did-the-financial-crisis-change-europe%2F/1/010001926f5bc4c5-4c4=
+7804c-32d5-419b-9fc1-696e36c9d7a5-000000/5OW48Nr8ZMIizC13OfSCef0y9Xs=3D395"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">4</a>] [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.weforum.org%2Fagenda%2F2023%2F02%2Frussia-ukraine-wa=
+r-energy-costs%2F/1/010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-0=
+00000/CiZfwwZ9DN53B7tLDxi5QZ9XkRM=3D395" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">6</a>], Financia=
+l Times [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.ft.com%2Fcontent%2F09c127f9-f635-45ea-a308-a9b6ef84449d/1/010001926f5b=
+c4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/iGwArXUiY855wBUYU0d_bp9lWB=
+8=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">5</a>], The New York Times [<a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nytimes.com%2F2024%2F09%=
+2F25%2Fbusiness%2Ffrance-taxes-macron.html/1/010001926f5bc4c5-4c47804c-32d5=
+-419b-9fc1-696e36c9d7a5-000000/6nuNe7cz__gjmShR-zkIlO6S2eU=3D395" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">7</a>], Le Monde [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.lemonde.fr%2Fen%2Fopinion%2Farticle%2F2024%2F03%2F27=
+%2Ffrance-s-public-deficit-moving-beyond-sterile-debates_6658952_23.html/1/=
+010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/i_Xb4JUUeZfaho=
+Q0LOWwVXvyjPI=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">8</a>], Tax Foundation [<a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftaxfoundation.org%2F=
+blog%2Ffrench-budget-taxes%2F/1/010001926f5bc4c5-4c47804c-32d5-419b-9fc1-69=
+6e36c9d7a5-000000/TK5wJpSvn2XTzqx69VUkqz4uin8=3D395" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">9</a=
+>], The Economic Times [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Finternational%2Fuk%2F=
+france-runs-risk-of-economic-meltdown-after-high-earners-looking-at-fleeing=
+-country-over-wealth-taxes%2Farticleshow%2F111642092.cms%3Ffrom=3Dmdr/1/010=
+001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/KxFbgxTMCej1VlpR_=
+Pf_NIYKxyI=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">10</a>], Bloomberg [<a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2F=
+articles%2F2024-10-02%2Ffrench-plans-to-raise-taxes-disastrous-for-aviation=
+-iata-says/1/010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/M=
+aZM_dq--1idTrhkHl-jwnFkTN4=3D395" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">11</a>], Euro News [<a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.euronew=
+s.com%2Fbusiness%2F2024%2F05%2F24%2Ffrench-politicians-approve-law-to-tight=
+en-up-airbnb-rental-rules-and-stop-tax-loophole/1/010001926f5bc4c5-4c47804c=
+-32d5-419b-9fc1-696e36c9d7a5-000000/1CRPYO0UJ7W4P5Joc-g7P4fqJ2Q=3D395" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">12</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0=
+; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posit=
+ion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg=
+-card-end: hr--><h3 id=3D"a-message-from-one-of-our-customers" style=3D"fon=
+t-size:26px; font-weight:700; margin:0.5em 0 0.2em">A message from one of o=
+ur customers</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-ima=
+ge-card"><img src=3D"https://cdn.finshots.app/images/2023/04/WhatsApp-Image=
+-2023-04-27-at-1.04.25-PM.jpeg" class=3D"kg-image" style=3D"display:block; =
+height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><=
+!--kg-card-end: image--><p>Nearly 83% of Indian millennials don=E2=80=99t h=
+ave term life insurance!!!</p><p>The reason?</p><p>Well, some think it=E2=
+=80=99s too expensive. Others haven=E2=80=99t even heard of it. And the res=
+t fear spam calls and the misselling of insurance products.</p><p>But a ter=
+m policy is crucial for nearly every Indian household. When you buy a term =
+insurance product, you pay a small fee every year to protect your downside.=
+</p><p>And in the event of your passing, the insurance company pays out a l=
+arge sum of money to your family or your loved ones. In fact, if you=E2=80=
+=99re young, you can get a policy with 1 Cr+ cover at a nominal premium of =
+just 10k a year.</p><p>But who can you trust with buying a term plan?</p><p=
+>Well, Shamsher - the gentleman who left the above review - spoke to Ditto.=
+</p><p>Ditto offered him:</p><ol><li style=3D"margin-top:0">Spam-free advic=
+e</li><li>100% Free consultation</li><li>Direct WhatsApp support for any ur=
+gent requirements</li></ol><p>You too can talk to Ditto=E2=80=99s advisors =
+now, by clicking the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fjoinditto.in%2F%3Futm_source=3DFinshots%26utm_medium=3DNewslet=
+ter%26utm_campaign=3D30-11-2022%26utm_term=3DCA_T%26utm_content=3DInsights/=
+1/010001926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/vo18FxD_tXaL=
+O_RrzRPDhnOYtCQ=3D395" rel=3D"noopener" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><em><em>link here=
+</em></em></a></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001926f5bc4c5-4c47804c-32d5-419b-9f=
+c1-696e36c9d7a5-000000/BUo5-i-MJs83YIKzSEmow2HKygc=3D395" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001926f5bc4c5-4c47804c-32d5-419=
+b-9fc1-696e36c9d7a5-000000/WgCIAqPnt05oJtITVDdX0kpdRAw=3D395" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001926f=
+5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/JHOMKno7ce-1-hUbwQB7tct6=
+CNQ=3D395" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F5b37fdfb-1ef9-430b-9227-e2996ee551b6%2F/1/010001=
+926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/nSuUpUVw5JEbQDMO4A3J=
+z7p5dGI=3D395" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+926f5bc4c5-4c47804c-32d5-419b-9fc1-696e36c9d7a5-000000/pjN31eydoWrXL3JAp1dI=
+OyqbAKU=3D395" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7036015726712387061==--

@@ -1,0 +1,616 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:3086:b0:1ce:d89e:f2a5 with SMTP id ye6csp954579pzb;
+        Sun, 24 Nov 2024 19:40:42 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGlR6c0YmgMkdmCuSWEYLI8bld0LcMO0IxleK8qE/OTC2cbJPPuVu806Kuy2Eu0OcjRQBYf
+X-Received: by 2002:a05:620a:1a86:b0:7b6:6f81:a526 with SMTP id af79cd13be357-7b66f81a797mr59658685a.27.1732506042113;
+        Sun, 24 Nov 2024 19:40:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732506042; cv=none;
+        d=google.com; s=arc-20240605;
+        b=PQcyCKQzQM1EGMRMxOna/6QeIuQydxIPwv46pNXts5+MEFgN6ekIlZjpfkEsDRjWHq
+         nXRdTqj9UKOG38670NKjN8E2CfJrGncDAA0tWLTZ62pCSFNJi3exUX7DXIR6iREPZaYX
+         Yspm907F40VjK1wLS5I/pjmN5uLr295W4WUxt3PqSQHlZecbAoog/FDkzLuQ80lfTBvV
+         7yrG41cCJcK8AOkoNRYoOWfRRHpTPpe+hLIj3k1jFU77hmBqwzV360O3ZO5TCmDXntG6
+         Zru5RbwJHIUte1sJt5nIgO328AF2iMAlCCziv67pCXxXYLRCqwTyn6YiQ6kDJMNJHefM
+         eoXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=vQNU6MSoj56us4g8q5S9jhiLjhShLmMpZbHxJRpmKBs=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=GzTNqgQs7oZiBQk9FmRQD3D1IMhDXC6kAG6izchPqIhVBV5YT38pVmOZyrEfWburuk
+         iAhBwoxeCgLbeJDCn/MHCu4Kn5aC0sa4Ef8Eb16J/PL3B515+U1eg5JQGwTysv7gPNmD
+         UF2cYaZbpVN2EOLFgT1+dUVjlBlbwtAUoMieSPqE3AuSs6T7FzUY4yHZUuky9oOB8YvE
+         o5lRuaVp6adYoKT2NEz3Hm/eOKkZqyMLKyaYOBY7ngYY252mlrl1jhPG2j9hRpZDScC3
+         uRy9Y3wdNNe8PaKHu/hh4SJB+T5Ohg497zIm96Yqu1c+f12k2bS33aTGzYie498tnhYL
+         Ji6A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=IiLbLvy3;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=OXBCYafX;
+       spf=pass (google.com: domain of 0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@mailer.finshots.in
+Return-Path: <0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-7b6575979c0si642100385a.613.2024.11.24.19.40.41
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 24 Nov 2024 19:40:42 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=IiLbLvy3;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=OXBCYafX;
+       spf=pass (google.com: domain of 0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732506041;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=G+22HEttLOoEzQ72hDqW8HDAnTefRz8Q3FsYC+COmI4=;
+	b=IiLbLvy3K4OgosirbO+fsEcCb6/7jxRZw5gAQMwecCrD8HaovsYM40+rAubWeUdX
+	DWfHNZK61sJOVTHS7f37uz5piRiJJJdo38oI3gv+2+/Xuo3CpkHc41qSfOpxZe0+T95
+	GqOHaDtRFMfGg3XziJ04FAmHWm0b1S5gu76mnLNQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732506041;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=G+22HEttLOoEzQ72hDqW8HDAnTefRz8Q3FsYC+COmI4=;
+	b=OXBCYafX6DCSg8e+9U2f7wZLa8lJRoRYLm7AepEkqI814K26bt8BtE7FORFAEKzQ
+	1KBvr2kGMibZkZFNClmLuCDoWXG5nl+zCoq6fdwnanaT1chtXB6sI26lQHTQfnAPtIV
+	g4rMVUCvM/ns36i5iwHhwcuKjhK8QFERrpTnSzjA=
+Content-Type: multipart/alternative;
+ boundary="===============0123196703175522849=="
+MIME-Version: 1.0
+Subject: A $6 million banana?!
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 25 Nov 2024 03:40:41 +0000
+Message-ID: <0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.25-23.251.230.210
+
+--===============0123196703175522849==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why art fetches millions or even billions of
+dollars. And spoiler alert: it’s not as straightforward as it seems.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The Mona Lisa is worth close to a billion dollars. But who decides the value of
+art, anyway?
+
+Is it the artist’s fame? The rarity of the work? The materials used? Or maybe
+it’s the story behind it — like a piece once owned by a celebrity could make it
+irresistible to collectors willing to splurge millions.
+
+But none of this logic applies to ‘Comedian’, or as you probably know it, the
+‘duct-taped banana’.1 This cheeky creation by Italian artist Maurizio Cattelan
+isn’t exactly what you’d call classic art. It’s literally a banana stuck to a
+wall with silver duct tape. And yet, it just sold for a staggering $6.2 million
+at Sotheby’s auction house. Yup, you read that right.
+
+Think about it. The banana itself probably cost 35 cents at a fruit stall
+outside Sotheby’s on the day of the auction. If you do the math, its value shot
+up by an absurd 18 million percent!
+
+So, how on earth did this happen, you ask?
+
+Well, if you look at it from the lens of Justin Sun, the buyer of the $6 million
+“duct-taped banana” and founder of the cryptocurrency Tron, this wasn’t just
+art. It was an idea. For him the banana apparently represented the connection
+between art, meme culture and the crypto community. It’s what’s called
+conceptual art, meant to challenge how we think about value.
+
+The banana might show how value isn’t fixed but shaped by culture. And since
+memes highlight the absurdities of modern life, linking them with art makes it
+relatable to younger, tech-savvy folks. For the crypto crowd, it’s a way to show
+how something unusual and intangible, like Bitcoin or even Tron, can hold
+incredible value.
+
+Sounds bizarre?
+
+Sure. But here’s the thing. Sun didn’t just buy a banana, he bought attention.
+Tron’s popularity skyrocketed after the purchase, with its value jumping 10% and
+hitting an all-time high since its 2018 debut.2 Its market capitalisation (total
+value of Tron coins in the market) reached a staggering $18 billion.3 That’s
+over $1 billion added in just a couple of days!
+
+But hey, that’s just how it looks from the outside. What no one’s talking about
+is how artworks can double or even triple in value, fetching millions or even
+billions through the murky world of art laundering.
+
+The truth is, the skyrocketing prices of artwork often have little to do with
+subjective value, abstract concepts or prestige. Instead, the art market
+provides a convenient loophole for wealthy individuals to launder money or hide
+the origins of illicit funds. And it works like a charm.
+
+For starters, there’s no universal method to price art. It’s all subjective,
+which means you can buy or sell art at any price you like. This lack of
+standardisation creates the perfect cover for moving questionable money around.
+
+But that’s not the only advantage of the art world. It’s also shockingly
+underregulated, which means you can buy an artwork with a suitcase of cash, and
+do it all anonymously.
+
+Why? Because collecting art is like owning treasure. If people know you own it,
+the chances of theft shoot up. So, to protect identities, the art world offers
+complete anonymity.4 Auction houses and galleries won’t reveal the buyer or
+seller’s name unless they get explicit permission, or even enough money to keep
+their identity tightly locked up.
+
+And here’s where things get even shadier. Imagine a money launderer uses $10
+million in black money to buy a painting — anonymously, of course. They don’t
+need to hang it in their living room to make it legit. Instead, they can send it
+to a ‘freeport’.5 For the uninitiated, these are storage facilities near
+airports for goods in transit or items shipped by a seller but not yet received
+by the buyer.
+
+But in the art world, they’ve become loopholes. Since these spaces don’t fall
+under any specific country’s jurisdiction, they’re essentially tax-free zones.
+So the money launderer parks the painting there and waits. Eventually, another
+buyer — real or not — purchases the piece for an inflated price. Ownership
+changes hands, but the artwork doesn’t move an inch.
+
+Suddenly, that $10 million has turned into ‘clean’ money, and no one’s asking
+questions. This game can repeat endlessly, with the price of the art
+skyrocketing each time.
+
+And that, folks, is how art magically gains its so-called ‘subjective’ value.
+
+That’s exactly why countries are scrambling to put anti-money laundering laws in
+place, keeping a close eye on suspicious activity in the art world.6
+
+Take Mexico, for example.7 Back in the early 2010s, the government passed a law
+requiring more transparency about buyers and limits on how much cash could be
+spent on a single artwork. The result? The art market plummeted. Sales dropped
+by 70% in less than a year mostly because Mexican cartels were some of the
+biggest buyers in the market.
+
+More recently, the US introduced the Anti-Money Laundering Act of 2020 (AMLA
+2020), which forces antiquities businesses to identify the true owners of art,
+maintain transaction records and regularly audit their compliance.
+
+The European Union’s 2020 Anti-Money Laundering (AML) Directives also require
+art dealers to perform due diligence on customers and report any transactions
+over €10,000. If they’re trading or storing artwork valued at over that amount,
+they need to follow strict rules.
+
+So yeah, hopefully, with laws like these, the days of money laundering in the
+art world will be numbered.
+
+But that being said, we know what you’re thinking. Could this duct-taped banana
+be part of some clever, shady deal, too?
+
+Well, we can’t tell for sure, especially considering that Cattelan made three
+editions of Comedian.
+
+Sidebar: Conceptual art is all about ideas, not just physical pieces. So in
+Comedian’s case, what the artist sells isn’t a duct taped banana, but a
+certificate of authenticity and a set of instructions for the owner on how to
+maintain or even recreate the artwork — like how to tape the banana, where to
+place it, how high off the ground it should hang, and, of course, how often to
+the banana must be replaced, since, you know, it’s a real fruit that’ll
+eventually rot.
+
+And here’s where it gets interesting. If you look closely enough, the version
+that Justin Sun bought for $6 million had quite the ownership journey.8 It was
+originally sold in 2019 by New York’s Galerie Perrotin to an anonymous buyer,
+then passed on to White Cube gallery, and eventually made its way to Sun via
+Sotheby’s, who gets a commission for making the sale happen.
+
+Now, we’re not saying that this version of Comedian is caught up in some art
+money-laundering scheme.
+
+But let’s be honest. When ownership trails involve an element of mystery, they
+have a knack for driving up prices, no matter how bizarre or downright wacky the
+artwork might be.
+
+Until next time...
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20the%20dark%20world%20of%20art%20money%20laundering.%20https%3A%2F%2Fditto.sh%2Fty0ebh]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/12ain0] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/5nnwlr&via=finshots&text=A%20story%20that%20dives%20into%20the%20dark%20world%20of%20art%20money%20laundering.]
+.
+
+📢Read ‘The Little Book of Indian Business’ by Finshots yet? We’d love to have a
+chat!
+
+Just like with everything we do, we want to get your thoughts, feedback and
+suggestions about our debut book. Fill out this quick form
+[https://docs.google.com/forms/d/e/1FAIpQLSdLwIhwFoqNaj63m8wxOwrMm_ybnJITdqCEujUms4pegJUaYw/viewform] 
+and we’ll get in touch with you soon. Thanks in advance :)
+
+Story Sources: The New York Times [1
+[https://www.nytimes.com/2024/11/21/arts/design/banana-auction-explainer-cattelan.html]
+], U Today [2
+[https://u.today/tron-trx-at-20-justin-sun-invites-community-to-do-simple-math]
+], Forbes [3
+[https://www.forbes.com/digital-assets/categories/tron-blockchain/?sh=6e58c7cb3dd3]
+], The New Indian Express [4
+[https://www.newindianexpress.com/magazine/2022/Jul/02/the-art-of-keeping-anonymous-identity-2471526.html]
+], The Economist [5
+[https://www.economist.com/briefing/2013/11/23/uber-warehouses-for-the-ultra-rich]
+], Comply Advantage [6
+[https://complyadvantage.com/insights/art-money-laundering/]], Art & Object [7
+[https://www.artandobject.com/news/how-money-laundering-works-art-world]],
+Sotheby’s [8
+[https://www.sothebys.com/en/buy/auction/2024/contemporary-evening-auction-2/comedian?locale=en]
+]
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they’re
+not affected by any future rate hikes.
+
+If you’ve been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============0123196703175522849==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/JolxSrOgoElarlEnxCkek=
+3RVWvQ=3D401"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">A $6 million banana?!</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/Banana.png"=
+ alt=3D"A $6 million banana?! | Finshots Daily Newsletter" style=3D"width:9=
+0%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why art fetches mi=
+llions or even billions of dollars. And spoiler alert: it=E2=80=99s not as =
+straightforward as it seems.</em></p><!--kg-card-begin: hr--><hr style=3D"b=
+order:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0=
+; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"=
+><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-w=
+eight:700; margin:0.5em 0 0.2em">The Story</h3><p>The Mona Lisa is worth cl=
+ose to a billion dollars. But who decides the value of art, anyway?</p><p>I=
+s it the artist=E2=80=99s fame? The rarity of the work? The materials used?=
+ Or maybe it=E2=80=99s the story behind it =E2=80=94 like a piece once owne=
+d by a celebrity could make it irresistible to collectors willing to splurg=
+e millions.</p><p>But none of this logic applies to =E2=80=98Comedian=E2=80=
+=99, or as you probably know it, the =E2=80=98duct-taped banana=E2=80=99.<s=
+up>1</sup> This cheeky creation by Italian artist Maurizio Cattelan isn=E2=
+=80=99t exactly what you=E2=80=99d call classic art. It=E2=80=99s literally=
+ a banana stuck to a wall with silver duct tape. And yet, it just sold for =
+a staggering $6.2 million at Sotheby=E2=80=99s auction house. Yup, you read=
+ that right.</p><p>Think about it. The banana itself probably cost 35 cents=
+ at a fruit stall outside Sotheby=E2=80=99s on the day of the auction. If y=
+ou do the math, its value shot up by an absurd 18 million percent!</p><p>So=
+, how on earth did this happen, you ask?</p><p>Well, if you look at it from=
+ the lens of Justin Sun, the buyer of the $6 million =E2=80=9Cduct-taped ba=
+nana=E2=80=9D and founder of the cryptocurrency Tron, this wasn=E2=80=99t j=
+ust art. It was an idea. For him the banana apparently represented the conn=
+ection between art, meme culture and the crypto community. It=E2=80=99s wha=
+t=E2=80=99s called conceptual art, meant to challenge how we think about va=
+lue.</p><p>The banana might show how value isn=E2=80=99t fixed but shaped b=
+y culture. And since memes highlight the absurdities of modern life, linkin=
+g them with art makes it relatable to younger, tech-savvy folks. For the cr=
+ypto crowd, it=E2=80=99s a way to show how something unusual and intangible=
+, like Bitcoin or even Tron, can hold incredible value.</p><p>Sounds bizarr=
+e?</p><p>Sure. But here=E2=80=99s the thing. Sun didn=E2=80=99t just buy a =
+banana, he bought attention. Tron=E2=80=99s popularity skyrocketed after th=
+e purchase, with its value jumping 10% and hitting an all-time high since i=
+ts 2018 debut.<sup>2</sup> Its market capitalisation (total value of Tron c=
+oins in the market) reached a staggering $18 billion.<sup>3</sup> That=E2=
+=80=99s over $1 billion added in just a couple of days!</p><p>But hey, that=
+=E2=80=99s just how it looks from the outside. What no one=E2=80=99s talkin=
+g about is how artworks can double or even triple in value, fetching millio=
+ns or even billions through the murky world of art laundering.</p><p>The tr=
+uth is, the skyrocketing prices of artwork often have little to do with sub=
+jective value, abstract concepts or prestige. Instead, the art market provi=
+des a convenient loophole for wealthy individuals to launder money or hide =
+the origins of illicit funds. And it works like a charm.</p><p>For starters=
+, there=E2=80=99s no universal method to price art. It=E2=80=99s all subjec=
+tive, which means you can buy or sell art at any price you like. This lack =
+of standardisation creates the perfect cover for moving questionable money =
+around.</p><p>But that=E2=80=99s not the only advantage of the art world. I=
+t=E2=80=99s also shockingly underregulated, which means you can buy an artw=
+ork with a suitcase of cash, and do it all anonymously.</p><p>Why? Because =
+collecting art is like owning treasure. If people know you own it, the chan=
+ces of theft shoot up. So, to protect identities, the art world offers comp=
+lete anonymity.<sup>4</sup> Auction houses and galleries won=E2=80=99t reve=
+al the buyer or seller=E2=80=99s name unless they get explicit permission, =
+or even enough money to keep their identity tightly locked up.</p><p>And he=
+re=E2=80=99s where things get even shadier. Imagine a money launderer uses =
+$10 million in black money to buy a painting =E2=80=94 anonymously, of cour=
+se. They don=E2=80=99t need to hang it in their living room to make it legi=
+t. Instead, they can send it to a =E2=80=98freeport=E2=80=99.<sup>5</sup> F=
+or the uninitiated, these are storage facilities near airports for goods in=
+ transit or items shipped by a seller but not yet received by the buyer.</p=
+><p>But in the art world, they=E2=80=99ve become loopholes. Since these spa=
+ces don=E2=80=99t fall under any specific country=E2=80=99s jurisdiction, t=
+hey=E2=80=99re essentially tax-free zones. So the money launderer parks the=
+ painting there and waits. Eventually, another buyer =E2=80=94 real or not =
+=E2=80=94 purchases the piece for an inflated price. Ownership changes hand=
+s, but the artwork doesn=E2=80=99t move an inch.</p><p>Suddenly, that $10 m=
+illion has turned into =E2=80=98clean=E2=80=99 money, and no one=E2=80=99s =
+asking questions. This game can repeat endlessly, with the price of the art=
+ skyrocketing each time.</p><p>And that, folks, is how art magically gains =
+its so-called =E2=80=98subjective=E2=80=99 value.</p><p>That=E2=80=99s exac=
+tly why countries are scrambling to put anti-money laundering laws in place=
+, keeping a close eye on suspicious activity in the art world.<sup>6</sup><=
+/p><p>Take Mexico, for example.<sup>7</sup> Back in the early 2010s, the go=
+vernment passed a law requiring more transparency about buyers and limits o=
+n how much cash could be spent on a single artwork. The result? The art mar=
+ket plummeted. Sales dropped by 70% in less than a year mostly because Mexi=
+can cartels were some of the biggest buyers in the market.</p><p>More recen=
+tly, the US introduced the Anti-Money Laundering Act of 2020 (AMLA 2020), w=
+hich forces antiquities businesses to identify the true owners of art, main=
+tain transaction records and regularly audit their compliance.</p><p>The Eu=
+ropean Union=E2=80=99s 2020 Anti-Money Laundering (AML) Directives also req=
+uire art dealers to perform due diligence on customers and report any trans=
+actions over =E2=82=AC10,000. If they=E2=80=99re trading or storing artwork=
+ valued at over that amount, they need to follow strict rules.</p><p>So yea=
+h, hopefully, with laws like these, the days of money laundering in the art=
+ world will be numbered.</p><p>But that being said, we know what you=E2=80=
+=99re thinking. Could this duct-taped banana be part of some clever, shady =
+deal, too?</p><p>Well, we can=E2=80=99t tell for sure, especially consideri=
+ng that Cattelan made three editions of Comedian.</p><p><em>Sidebar: Concep=
+tual art is all about ideas, not just physical pieces. So in Comedian=E2=80=
+=99s case, what the artist sells isn=E2=80=99t a duct taped banana, but a c=
+ertificate of authenticity and a set of instructions for the owner on how t=
+o maintain or even recreate the artwork =E2=80=94 like how to tape the bana=
+na, where to place it, how high off the ground it should hang, and, of cour=
+se, how often to the banana must be replaced, since, you know, it=E2=80=99s=
+ a real fruit that=E2=80=99ll eventually rot.</em></p><p>And here=E2=80=99s=
+ where it gets interesting. If you look closely enough, the version that Ju=
+stin Sun bought for $6 million had quite the ownership journey.<sup>8</sup>=
+ It was originally sold in 2019 by New York=E2=80=99s Galerie Perrotin to a=
+n anonymous buyer, then passed on to White Cube gallery, and eventually mad=
+e its way to Sun via Sotheby=E2=80=99s, who gets a commission for making th=
+e sale happen.</p><p>Now, we=E2=80=99re not saying that this version of Com=
+edian is caught up in some art money-laundering scheme.</p><p>But let=E2=80=
+=99s be honest. When ownership trails involve an element of mystery, they h=
+ave a knack for driving up prices, no matter how bizarre or downright wacky=
+ the artwork might be.</p><p>Until next time...</p><p><em>Don=E2=80=99t for=
+get to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%25=
+20dives%2520into%2520the%2520dark%2520world%2520of%2520art%2520money%2520la=
+undering.%2520https%253A%252F%252Fditto.sh%252Fty0ebh/1/0100019361683d0d-68=
+71ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/T_RCGwg_-IXsr2lxC8umomUQb24=3D401=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26u=
+rl=3Dhttps:%2F%2Fditto.sh%2F12ain0/1/0100019361683d0d-6871ed45-810f-4b6e-9c=
+d3-a8e84ab6d89f-000000/UrxSDRT9bUTyyVCmSjcyKG7rYlE=3D401" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F5nnwl=
+r%26via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520into%2520the=
+%2520dark%2520world%2520of%2520art%2520money%2520laundering./1/010001936168=
+3d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/cuL5G9U8j_w56roBmpviSGZ6qi=
+w=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Read =E2=80=98<str=
+ong><strong>The Little Book of Indian Business</strong></strong>=E2=80=99 b=
+y Finshots yet? We=E2=80=99d love to have a chat!</p><p>Just like with ever=
+ything we do, we want to get your thoughts, feedback and suggestions about =
+our debut book. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSdLwIhwFoqNaj63m8wxOwrMm_y=
+bnJITdqCEujUms4pegJUaYw%2Fviewform/1/0100019361683d0d-6871ed45-810f-4b6e-9c=
+d3-a8e84ab6d89f-000000/ijlBP4HE2szGBgLMHmwuUIFSHsQ=3D401" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>Fill out this quick form</a> and we=E2=80=99ll get in touch with you soon.=
+ Thanks in advance :)</p><p><em>Story Sources: The New York Times [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nytimes.com=
+%2F2024%2F11%2F21%2Farts%2Fdesign%2Fbanana-auction-explainer-cattelan.html/=
+1/0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/-zVk_M6S3nqi=
+vkAneeyI72bFWUs=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">1</a>], U Today [<a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fu.today%2Ftron-trx-at-20-=
+justin-sun-invites-community-to-do-simple-math/1/0100019361683d0d-6871ed45-=
+810f-4b6e-9cd3-a8e84ab6d89f-000000/TSu0NAgYUMdHSI5WTZIkj0KK2ss=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">2</a>], Forbes [<a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.forbes.com%2Fdigital-assets%2Fcategories%2Ftron-bl=
+ockchain%2F%3Fsh=3D6e58c7cb3dd3/1/0100019361683d0d-6871ed45-810f-4b6e-9cd3-=
+a8e84ab6d89f-000000/qqwYFdS0t-r8fvI3_OeofLAG1JE=3D401" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">3<=
+/a>], The New Indian Express [<a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.newindianexpress.com%2Fmagazine%2F2022%2FJul%2F02=
+%2Fthe-art-of-keeping-anonymous-identity-2471526.html/1/0100019361683d0d-68=
+71ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/FZXMb0--9Px7Hrq9pFK5lSpbHcU=3D401=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">4</a>], The Economist [<a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.economist.com%2Fbriefing%2F2013%2F11=
+%2F23%2Fuber-warehouses-for-the-ultra-rich/1/0100019361683d0d-6871ed45-810f=
+-4b6e-9cd3-a8e84ab6d89f-000000/JBtygHxyVgiOLU4V3mZSClLOh1E=3D401" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">5</a>], Comply Advantage [<a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fcomplyadvantage.com%2Finsights%2Fart-money-laund=
+ering%2F/1/0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/ihC=
+XW5K2SfJSgNPot4CJu_sCgZ8=3D401" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">6</a>], Art &amp; Object =
+[<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.art=
+andobject.com%2Fnews%2Fhow-money-laundering-works-art-world/1/0100019361683=
+d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/7Znsh1x3ZvP3Mh0ElHjXchQy8KA=
+=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">7</a>], Sotheby=E2=80=99s [<a href=3D"https://bn9=
+wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sothebys.com%2Fen%2Fbuy%2F=
+auction%2F2024%2Fcontemporary-evening-auction-2%2Fcomedian%3Flocale=3Den/1/=
+0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/mFjwhMNvqFE_gK=
+3Gw8tk4B394aM=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">8</a>]</em></p><!--kg-card-begin: hr=
+--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; heig=
+ht:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"=
+1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-pric=
+es-are-about-to-increase-" style=3D"font-size:26px; font-weight:700; margin=
+:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices are About to INCREAS=
+E!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><=
+img src=3D"https://cdn.finshots.app/images/2024/11/unnamed.jpg" class=3D"kg=
+-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:7=
+00px" height=3D"auto"></figure><!--kg-card-end: image--><p>A prominent insu=
+rer is set to raise their term insurance rates in the next few weeks. This =
+means if you don=E2=80=99t secure a term plan now, your premiums could sign=
+ificantly go up!</p><p>Here=E2=80=99s why this matters: When you purchase a=
+ term life insurance policy, you pay a premium or a small fee each year to =
+protect against financial risks. In the unfortunate event of your passing, =
+the insurance company pays out a substantial sum to your family or loved on=
+es.</p><p>The best part? By buying early, you can lock in your premiums, en=
+suring they=E2=80=99re not affected by any future rate hikes.</p><p>If you=
+=E2=80=99ve been considering a term plan, now is the perfect time to act. T=
+o assist you in the process, our advisory team at Ditto is here to help. Cl=
+ick on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fditto.sh%2F6zcpdu/1/0100019361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89=
+f-000000/TLGj63GHjgzwAng7WT11KsgeUnw=3D401" rel=3D"noopener nofollow norefe=
+rrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500=
+; text-decoration:none">link here</a> to book a FREE call with our IRDAI-ce=
+rtified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019361683d0d-6871ed45-810f-4b6e-9c=
+d3-a8e84ab6d89f-000000/B4myFrj2rDhuKGSW9SmWPYq4ouQ=3D401" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019361683d0d-6871ed45-810f-4b6=
+e-9cd3-a8e84ab6d89f-000000/hU1nG3jA0VpR365-vIqAxULedbc=3D401" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019361=
+683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/cj7L4vED9GL1TL2UDNjdF2vt=
+6A4=3D401" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fdfc7505a-cb3d-4f37-a2bd-5a7abededd60%2F/1/010001=
+9361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/UFXZ2N1-um7cjZDqItLY=
+_KN3TQc=3D401" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9361683d0d-6871ed45-810f-4b6e-9cd3-a8e84ab6d89f-000000/rdtU91-Vx2gFVsLQv9E3=
+Zl7b93M=3D401" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0123196703175522849==--

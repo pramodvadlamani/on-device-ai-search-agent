@@ -1,0 +1,711 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f285:0:b0:35f:cf9:1617 with SMTP id k5csp960597wro;
+        Sat, 20 Jul 2024 20:39:37 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFfK6G3dMIvQRX8IBaeHkUxGNNSRgAO8CvVpUZWUsh5+RhmnKn5vjmAMivwyLG8vtJhwPJl
+X-Received: by 2002:a05:6808:1591:b0:3d9:3649:9087 with SMTP id 5614622812f47-3dae6074349mr5911891b6e.41.1721533177404;
+        Sat, 20 Jul 2024 20:39:37 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1721533177; cv=none;
+        d=google.com; s=arc-20160816;
+        b=TAuQU81o9SPbc7Bh0/sQzkxnG+iFaPYgqOR4O+c0vYUC+k4Movrt4BK2Olv/RkD8Fi
+         Q12Xx3RceQKSEXZEXPP2Np7U5nAUyHcVH/nNCp5TpYF6Ks/HoGIslkwUMD0aRcwcFWR0
+         YDl7yL7eB2xPkPN3lJZjVvdZsnQwT0clht+CQiyXgMIiKxZNzPMAbQhLXcmgUa6VwR34
+         ldicymV5qt1O5/i8DUXnERcO5FPYEexcZs99HVDLBr0Y5O5TW0ZAK6MX2KIVVeNfzZ6H
+         Xguds5/KRGoVE2JnytxAp/ZYn20xfSEx88ktdhrohd2ZQm33Zjec41hYYv2Y8tQYDmYa
+         YyEA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=gd0CpMsauye1gNnpqAMbo9ZYZr4w++VIv2mmBw8CO4E=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=nwlE/izEVaos9SE+ZMujJGQNe1jkt48vRmPalxKMUiVMaPYiJ1F46XbLspp1mFmlnJ
+         RhnQ3iWLMN9EJBiRYdiIYv61GDsYedQbPJY4hulprixC2/FdaE+zShROtxKMSxFW2o/l
+         Iq4cEbeNH1/2igTLBHZX5owrw1sbufufjGKjnTUFykPo5cPM3XGt0V8ZjR3hJKZ/n+nO
+         F0jmb55n3073TiN0ZQkWYXqU+W92TA03rmLprqnONKnjLmpwrWy4a1WNPkagoK0oHsng
+         ODp25EQKuG8mnFDdb7T8RZ20IGPEcV2talIuaH0hS21KNFc4o+AbfybDLQ/AEBgnCPqI
+         3Slg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="ra/M9dBE";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=lw5mrPXc;
+       spf=pass (google.com: domain of 01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@mailer.finshots.in
+Return-Path: <01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-44f9cf1654esi49339271cf.753.2024.07.20.20.39.37
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 20 Jul 2024 20:39:37 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="ra/M9dBE";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=lw5mrPXc;
+       spf=pass (google.com: domain of 01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1721533177;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=IIWOXUhwgM2Ysd589MBS7VpisuZ+fHsNWKl3TC9pUbI=;
+	b=ra/M9dBEtfu9GV3IGBn13qkr0WTpGF8n5DnctnacEbQoCwcPzMqd6JhFsMVc/ADc
+	p3YNRGyPZkleb5J4Tr74dTXHxETrHTl0eyj3GPWtxAQCv9nBWwVk/N5ivNwHUZfKwKS
+	GXdFofBHIO3e4cCXjtekKEfaehDrFtYsZOmr9THo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1721533177;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=IIWOXUhwgM2Ysd589MBS7VpisuZ+fHsNWKl3TC9pUbI=;
+	b=lw5mrPXcl71ZmAW9yCnbaOXg731Osbw1GCpsnToc83CGwyajaVvS6kudXlDww9NM
+	jj+LRNP91Ygg6szI5fHWO8lrTZ+2O76cS9TlOOB7SUVsHLDEUZVbhLKIOfGZhg8+xQA
+	zuO/Sz5Dz3FO6nO+0feLBUkPQDU33MohEX4m1qlA=
+Content-Type: multipart/alternative;
+ boundary="===============2252688670032320935=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Who_stole_WazirX=27s_crypto=2C_economy_versus_Olympic?=
+ =?utf-8?q?s_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 21 Jul 2024 03:39:36 +0000
+Message-ID: <01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.21-23.251.230.210
+
+--===============2252688670032320935==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Ever had one of those days where everything seems to go haywire? Imagine that,
+but on a global scale!
+
+On Friday, the digital world experienced what can only be described as a tech
+catastrophe of epic proportions. Computers were getting stuck with the dreaded “
+blue screen of death
+[https://techcrunch.com/2024/07/19/what-we-know-about-crowdstrikes-update-fail-thats-causing-global-outages-and-travel-chaos/]
+” — that bright blue error screen that pops up when Windows crashes or can't
+load.
+
+The culprit?
+
+A seemingly innocent yet faulty update from CrowdStrike, a cybersecurity firm
+that's usually busy warding off malicious cyberattacks.
+
+The outage was the result of a defect in a software update for its security
+product, Falcon Sensor. And while your home computer was probably fine, this
+outage really hit businesses hard.
+
+It caused any Windows computers with Falcon installed to crash without fully
+loading, sending everything from flights to TV broadcasts into a tailspin. 
+Airports [https://www.bbc.com/news/articles/cp4wnrxqlewo] were jam-packed with
+stranded travellers, banks and hospitals were feeling the heat and our favourite
+streaming services were suddenly out of service. All thanks to a glitchy update
+that played havoc with Microsoft's Windows.
+
+Now, CrowdStrike has identified the problem and deployed a fix. And hopefully,
+we'll have fewer global tech blunders like this in the future. But these
+incidents really make you think about how scarily dependent we've become on
+digital systems, no?
+
+Does this mean it's time to have a backup plan that doesn't rely on tech for
+when things go awry next time? It's kind of funny how tech problems are making
+us think about going old school!
+
+Here's a soundtrack to put you in the mood 🎵
+
+Snooze [https://www.youtube.com/watch?v=WBRiu6vawsc&t=4s] by Tushar Mathur
+
+You can thank our talented reader Tushar himself for this rec.
+
+Now, let's get cracking!
+
+A couple of things caught our eye this week 👀
+
+Who stole WazirX's crypto?
+
+WazirX just lost over a whopping $230 million
+[https://indianexpress.com/article/explained/explained-economics/crypto-wazirx-security-breach-cyberattack-9463004/] 
+(at least ₹1,900 crores) worth of crypto assets or nearly half of its reserves
+to a hack attack! The hackers are already offloading these assets for illegal
+activities, and some analysts think they know who's behind it.
+
+But how did WazirX lose all that crypto, you ask?
+
+It all started with a special type of wallet called a multisignature or multisig
+wallet, where crypto assets are kept extra secure. This wallet needs multiple
+keys or passwords to open. For WazirX, it required three keys from their end
+plus a final approval from Liminal, a company that specialises in storage and
+wallet services for virtual assets.
+
+Now, here's where the hackers got sneaky. They tampered with the "payload" which
+is the data sent for approval during a transaction. This move, known as a
+"transaction manipulation attack" involves changing the transaction details,
+like the amount being transferred or the recipient's account. By manipulating
+this data, the hackers managed to redirect control or funds to themselves.
+
+And reports from Elliptic
+[https://www.elliptic.co/blog/235-million-lost-by-wazirx-in-north-korea-linked-breach]
+, a blockchain analytics firm, and other cybersecurity researchers believe that
+the infamous North Korean criminal organisation Lazarus is behind the attack.
+They've tracked the stolen assets being sold off, and all signs point to
+Lazarus.
+
+For the uninitiated, Lazarus
+[https://crypto.news/wazirx-publishes-230m-hack-post-mortem/] is a North Korean
+state-sponsored group known for pulling off some of the biggest crypto heists
+ever. They're the ones behind the massive $600 million theft from the Ronin
+Network, which is a blockchain platform designed for games like Axie Infinity.
+
+And linking Lazarus to this heist may actually make sense because North Korea
+has turned to crypto theft as a way to sustain its economy. With severe
+sanctions
+[https://www.cfr.org/backgrounder/north-korea-sanctions-un-nuclear-weapons] or
+restrictions imposed by the United Nations, the US and other countries to curb
+its nuclear weapons program since 2006, North Korea has increasingly relied on
+these illicit activities. These sanctions have banned the trade of weapons,
+luxury goods and more. And that has hit North Korea's economy hard.
+
+Despite this, the country continues to push forward with its nuclear and missile
+technology, feeling threatened by major powers like the US and its allies. And
+to support its economy and nuclear ambitions, North Korea uses crypto heists, as
+cryptocurrencies can be laundered more easily and aren't affected by trade
+sanctions.
+
+In fact, a UN report
+[https://timesofindia.indiatimes.com/world/rest-of-world/how-crypto-heists-help-north-korea-fund-its-nuclear-program/articleshow/109581412.cms] 
+reveals that North Korea's malicious cyber activities generate around half of
+its foreign currency income, possibly earning about $3 billion between 2017 and
+2023, and covering 40% of the cost of weapons for its mass destruction programs.
+
+Now, even with Lazarus suspected of being behind the heist, WazirX is still
+determined to recover its stolen assets. But since recovering funds from such
+high-profile cases is notoriously tough, we'll only have to wait and see how
+this mystery unfolds.
+
+***
+
+Can India’s economy determine its performance at the Paris Olympics?
+
+The Paris Olympics is kicking off this week, and India is all set with a stellar
+lineup of 117 athletes competing in 16 sports!
+
+But what are India’s chances of topping its 7-medal haul from Tokyo 2020?
+
+Well, there’s a theory
+[https://www.thehindu.com/data/data-does-economy-determine-a-countrys-performance-at-olympics/article61430189.ece] 
+that ties a country’s economic muscle to its Olympic success. Between 1992 and
+2021, 65% of high-income and upper-middle-income countries snagged at least 1
+Olympic medal. At the Tokyo Olympics, the top 10 countries (8 of them
+high-income) scooped up 54% of all the medals.
+
+And India’s prospects look promising! Until 2004, India averaged 1 or 2 Olympic
+medals [https://olympics.com/en/news/india-olympics-medals] per Olympic Game.
+But things changed, culminating into a record 7 medals in 2020. India has since
+ramped up its Olympic investments, spending over ₹470 crores
+[https://www.cnbctv18.com/photos/sports/paris-olympics-2024-sport-wise-split-of-rs-470-crore-worth-of-funding-on-16-disciplines-in-which-india-will-be-participating-in-19446149-8.htm] 
+this time, with a whopping 1,600% increase
+[https://www.business-standard.com/sports/olympics/paris-olympics-neeraj-chopra-s-gold-boosts-athletic-budget-by-over-1600-124071500733_1.html] 
+in funding for athletics alone!
+
+Our economy has also soared, growing 5x
+[https://www.firstpost.com/opinion/indias-lost-decade-falling-behind-bric-economies-between-2004-and-2014-and-the-subsequent-recovery-13073382.html] 
+over the last two decades to $3.9 trillion
+[https://www.forbesindia.com/article/explainers/top-10-largest-economies-in-the-world/86159/1]
+, and this economic boost seems to be fuelling our Olympic dreams.
+
+But it’s not just about the money. Top athletes are now receiving immense
+support, training abroad and working with the best support staff. But, as 
+Abhinav Bindra
+[https://www.hindustantimes.com/sports/others/india-need-more-people-to-take-up-sports-for-bigger-olympic-success-abhinav-bindra-101701350507086.html]
+, India’s first individual Olympic gold medalist, points out ― focusing solely
+on elite athletes won’t make India a sporting superpower. To hit double-digit
+medal tallies, we need more people in sports. You could look at the US, which
+holds the record for the most Olympic medals in history, for instance. It’s
+sending over 590 athletes
+[https://www.usopc.org/news/2024/july/10/u-s-olympic-paralympic-committee-names-592-member-2024-u-s-olympic-team] 
+to Paris this year!
+
+Anyway, that’s something for the government to think about for future
+strategies. But right now, we’re here cheering for our athletes and wishing them
+all the best!
+
+Jargon of the day ✏️
+
+This Day in Financial History 📜
+
+16th of July, 1935 ― The world's first parking metre is installed in Oklahoma
+City
+
+On this day, US' Oklahoma City made a splash in history with the installation of
+the world's very first parking metre, thanks to the ingenious Carl Magee.
+
+Back in the 1930s, the streets outside retail stores in the city's main business
+area were jam-packed with cars, mostly from people working there or retail
+staff. This left shoppers and visitors struggling to find parking, often forcing
+them to park far away or even turn around and go home. Sometimes, cars didn't
+move for weeks, which really hurt local businesses.
+
+Enter Magee, a lawyer and journalist with a turbulent past dealing with
+political scandals, who decided to start fresh in Oklahoma City by launching a
+newspaper, the Oklahoma News. With his knack for solving tricky problems, Magee
+was appointed Chair of the Traffic Committee and tasked with tackling the city's
+parking nightmare.
+
+His solution?
+
+The Park-O-Meter
+[https://www.history.com/this-day-in-history/worlds-first-parking-meter-installed]
+, a clever little coin-operated device that charged cars 5 cents per hour for
+parking. The first 150 metres were installed on a sweltering July day. And
+despite some initial grumbling and even a legal challenge
+[https://edition.cnn.com/2010/LIVING/07/16/parking.meter.anniversary/index.html]
+, the metres quickly proved their worth. They were a game-changer, making sure
+parking spots were regularly freed up for new customers, which helped local
+businesses thrive and even boosted commercial property values
+[https://www.vintag.es/2024/07/parking-meter.html].
+
+The concept caught on and spread across the country, and by 1941, there were
+1,40,000 parking metres in use, growing to millions in the US over the following
+decades.
+
+And even while mechanical metres began giving way to digital ones starting in 
+2017
+[https://www.oklahoman.com/story/business/columns/steve-lackmeyer/2017/09/11/okc-first-to-use-mechanical-parking-meters-taking-down-the-last-ones/60571264007/]
+, Magee's groundbreaking invention became a symbol of creative problem-solving.
+
+Readers Recommend 🗒️
+
+This week our reader Snehil Jain recommends watching Kaagaz Ki Kashti, a
+documentary about Jagjit Singh, the legend who brought ghazals into the Indian
+music mainstream.
+
+Thanks for the rec, Snehil!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winner of our previous weekly quiz. And the winner
+is…🥁
+
+Ravindra Bhandari! Congratulations. Keep an eye on your inbox and we’ll get in
+touch with you soon to send over your Finshots merch. And for the rest of you,
+we've moved the quiz to our weekly wrapup. So make sure you answer all the
+questions correctly by 12 noon on July 27, 2024 (Saturday) and tune in here next
+week to check if you got lucky.
+
+Also, some readers pointed out that we made an error in the previous version of
+a question on our Thursday's newsletter. We're sorry about that. But we've now
+changed the question to fix it. And don't worry if you've already answered the
+quiz, we'll take this into account when we pick the winners.
+
+Anyway, that's it from us this week. We'll see you next Sunday.
+
+Until then, don't forget to tell us what you thought of today's newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We'll feature them in the newsletter! Just hit reply to this
+email (or if you're reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+--===============2252688670032320935==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/N6BpDltMOXxdAeRRfDu6J=
+dGuVeI=3D383"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Who stole WazirX's crypto, economy versus Olympics a=
+nd more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/wazirx.jpg"=
+ alt=3D"=F0=9F=8D=B3 Who stole WazirX's crypto, economy versus Olympics and=
+ more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Ever had one of those days where everything se=
+ems to go haywire? Imagine that, but on a global scale!</p><p>On Friday, th=
+e digital world experienced what can only be described as a tech catastroph=
+e of epic proportions. Computers were getting stuck with the dreaded =E2=80=
+=9C<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftechc=
+runch.com%2F2024%2F07%2F19%2Fwhat-we-know-about-crowdstrikes-update-fail-th=
+ats-causing-global-outages-and-travel-chaos%2F/1/01000190d35f9bf8-ed09f7b3-=
+5854-44ef-a51d-ef2ba3ee7f27-000000/-9A7i0Ra0lj0JEiCONE4M_iO-e0=3D383" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">blue screen of death</a>=E2=80=9D =E2=80=94 that bright blue e=
+rror screen that pops up when Windows crashes or can't load.</p><p>The culp=
+rit?</p><p>A seemingly innocent yet faulty update from CrowdStrike, a cyber=
+security firm that's usually busy warding off malicious cyberattacks.</p><p=
+>The outage was the result of a defect in a software update for its securit=
+y product, Falcon Sensor. And while your home computer was probably fine, t=
+his outage really hit businesses hard.</p><p>It caused any Windows computer=
+s with Falcon installed to crash without fully loading, sending everything =
+from flights to TV broadcasts into a tailspin. <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Farticles%2Fcp4w=
+nrxqlewo/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/08y=
+YQtllF_CADTktVdQGEYaAMys=3D383" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">Airports</a> were jam-pac=
+ked with stranded travellers, banks and hospitals were feeling the heat and=
+ our favourite streaming services were suddenly out of service. All thanks =
+to a glitchy update that played havoc with Microsoft's Windows.</p><p>Now, =
+CrowdStrike has identified the problem and deployed a fix. And hopefully, w=
+e'll have fewer global tech blunders like this in the future. But these inc=
+idents really make you think about how scarily dependent we've become on di=
+gital systems, no?</p><p>Does this mean it's time to have a backup plan tha=
+t doesn't rely on tech for when things go awry next time? It's kind of funn=
+y how tech problems are making us think about going old school!</p><p><stro=
+ng>Here's a soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtu=
+be.com%2Fwatch%3Fv=3DWBRiu6vawsc%26t=3D4s/1/01000190d35f9bf8-ed09f7b3-5854-=
+44ef-a51d-ef2ba3ee7f27-000000/6iid4_8QL0PpAxa91-iZt3RFCb4=3D383" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Snooze</a> by Tushar Mathur</p><p>You can thank our talented reader=
+ Tushar himself for this rec.</p><p>Now, let's get cracking!</p><p><strong>=
+A couple of things caught our eye this week =F0=9F=91=80</strong></p><p><em=
+>Who stole WazirX's crypto?</em></p><p>WazirX just lost over a whopping <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpre=
+ss.com%2Farticle%2Fexplained%2Fexplained-economics%2Fcrypto-wazirx-security=
+-breach-cyberattack-9463004%2F/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-e=
+f2ba3ee7f27-000000/2sDYwrIXwZX3eS5juRIa87Z5NbA=3D383" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">$23=
+0 million</a> (at least =E2=82=B91,900 crores) worth of crypto assets or ne=
+arly half of its reserves to a hack attack! The hackers are already offload=
+ing these assets for illegal activities, and some analysts think they know =
+who's behind it.</p><p>But how did WazirX lose all that crypto, you ask?</p=
+><p>It all started with a special type of wallet called a multisignature or=
+ multisig wallet, where crypto assets are kept extra secure. This wallet ne=
+eds multiple keys or passwords to open. For WazirX, it required three keys =
+from their end plus a final approval from Liminal, a company that specialis=
+es in storage and wallet services for virtual assets.</p><p>Now, here's whe=
+re the hackers got sneaky. They tampered with the "payload" which is the da=
+ta sent for approval during a transaction. This move, known as a "transacti=
+on manipulation attack" involves changing the transaction details, like the=
+ amount being transferred or the recipient's account. By manipulating this =
+data, the hackers managed to redirect control or funds to themselves.</p><p=
+>And reports from <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.elliptic.co%2Fblog%2F235-million-lost-by-wazirx-in-north-kore=
+a-linked-breach/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000=
+000/PEyqV3QXSxGyVeRLHawyx02YE00=3D383" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">Elliptic</a>, a bl=
+ockchain analytics firm, and other cybersecurity researchers believe that t=
+he infamous North Korean criminal organisation Lazarus is behind the attack=
+. They've tracked the stolen assets being sold off, and all signs point to =
+Lazarus.</p><p>For the uninitiated, <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fcrypto.news%2Fwazirx-publishes-230m-hack-post-m=
+ortem%2F/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/I2k=
+_JE1EqDbVSh2VTUTIeFWVyFc=3D383" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">Lazarus</a> is a North Ko=
+rean state-sponsored group known for pulling off some of the biggest crypto=
+ heists ever. They're the ones behind the massive $600 million theft from t=
+he Ronin Network, which is a blockchain platform designed for games like Ax=
+ie Infinity.</p><p>And linking Lazarus to this heist may actually make sens=
+e because North Korea has turned to crypto theft as a way to sustain its ec=
+onomy. With <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.cfr.org%2Fbackgrounder%2Fnorth-korea-sanctions-un-nuclear-weapons/1=
+/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/d7xPcQ0lpcMYL=
+-NfZg_4H2EuR7Q=3D383" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">severe sanctions</a> or restriction=
+s imposed by the United Nations, the US and other countries to curb its nuc=
+lear weapons program since 2006, North Korea has increasingly relied on the=
+se illicit activities. These sanctions have banned the trade of weapons, lu=
+xury goods and more. And that has hit North Korea's economy hard.</p><p>Des=
+pite this, the country continues to push forward with its nuclear and missi=
+le technology, feeling threatened by major powers like the US and its allie=
+s. And to support its economy and nuclear ambitions, North Korea uses crypt=
+o heists, as cryptocurrencies can be laundered more easily and aren't affec=
+ted by trade sanctions.</p><p>In fact, <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fworld%2Frest-o=
+f-world%2Fhow-crypto-heists-help-north-korea-fund-its-nuclear-program%2Fart=
+icleshow%2F109581412.cms/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3e=
+e7f27-000000/fLV3hXUd0UMhUlNsKMP-gE-9bp0=3D383" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">a UN repo=
+rt</a> reveals that North Korea's malicious cyber activities generate aroun=
+d half of its foreign currency income, possibly earning about $3 billion be=
+tween 2017 and 2023, and covering 40% of the cost of weapons for its mass d=
+estruction programs.</p><p>Now, even with Lazarus suspected of being behind=
+ the heist, WazirX is still determined to recover its stolen assets. But si=
+nce recovering funds from such high-profile cases is notoriously tough, we'=
+ll only have to wait and see how this mystery unfolds.</p><p>***</p><p><em>=
+Can India=E2=80=99s economy determine its performance at the Paris Olympics=
+?</em></p><p>The Paris Olympics is kicking off this week, and India is all =
+set with a stellar lineup of 117 athletes competing in 16 sports!</p><p>But=
+ what are India=E2=80=99s chances of topping its 7-medal haul from Tokyo 20=
+20?</p><p>Well, there=E2=80=99s a <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fdata%2Fdata-does-economy-deter=
+mine-a-countrys-performance-at-olympics%2Farticle61430189.ece/1/01000190d35=
+f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/SnD0u5uL4XYvLEG43jQyLPRiK=
+HY=3D383" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">theory</a> that ties a country=E2=80=99s econom=
+ic muscle to its Olympic success. Between 1992 and 2021, 65% of high-income=
+ and upper-middle-income countries snagged at least 1 Olympic medal. At the=
+ Tokyo Olympics, the top 10 countries (8 of them high-income) scooped up 54=
+% of all the medals.</p><p>And India=E2=80=99s prospects look promising! Un=
+til 2004, India <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Folympics.com%2Fen%2Fnews%2Findia-olympics-medals/1/01000190d35f9bf8=
+-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/EAIwDluTDXYLasJhbBqy7nCRqfw=3D=
+383" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">averaged 1 or 2 Olympic medals</a> per Olympic Game.=
+ But things changed, culminating into a record 7 medals in 2020. India has =
+since ramped up its Olympic investments, spending <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2Fphotos%2Fsport=
+s%2Fparis-olympics-2024-sport-wise-split-of-rs-470-crore-worth-of-funding-o=
+n-16-disciplines-in-which-india-will-be-participating-in-19446149-8.htm/1/0=
+1000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/bhQvHuTPcWWZV3E=
+hvtC0Y9jj58Y=3D383" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">over =E2=82=B9470 crores</a> this tim=
+e, with a whopping <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.business-standard.com%2Fsports%2Folympics%2Fparis-olympics-n=
+eeraj-chopra-s-gold-boosts-athletic-budget-by-over-1600-124071500733_1.html=
+/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/fCtsCoSjkNK=
+sMT6wKNDYr1FzOO0=3D383" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">1,600% increase</a> in funding fo=
+r athletics alone!</p><p>Our economy has also soared, <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.firstpost.com%2Fopinion%2=
+Findias-lost-decade-falling-behind-bric-economies-between-2004-and-2014-and=
+-the-subsequent-recovery-13073382.html/1/01000190d35f9bf8-ed09f7b3-5854-44e=
+f-a51d-ef2ba3ee7f27-000000/lUeDzigLx3Zt5_o37Flkl7xONrs=3D383" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">growing 5x</a> over the last two decades to <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.forbesindia.com%2Farticle%2Fex=
+plainers%2Ftop-10-largest-economies-in-the-world%2F86159%2F1/1/01000190d35f=
+9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/fexxiBL-fBNJbKWRW9kM5ds3K7=
+I=3D383" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">$3.9 trillion</a>, and this economic boost seems=
+ to be fuelling our Olympic dreams.</p><p>But it=E2=80=99s not just about t=
+he money. Top athletes are now receiving immense support, training abroad a=
+nd working with the best support staff. But, as <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustantimes.com%2Fsports%2Fo=
+thers%2Findia-need-more-people-to-take-up-sports-for-bigger-olympic-success=
+-abhinav-bindra-101701350507086.html/1/01000190d35f9bf8-ed09f7b3-5854-44ef-=
+a51d-ef2ba3ee7f27-000000/gYk9YSM1tcYN0DvPIxZmxZ4aGRA=3D383" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Abhinav Bindra</a>, India=E2=80=99s first individual Olympic gold medali=
+st, points out =E2=80=95 focusing solely on elite athletes won=E2=80=99t ma=
+ke India a sporting superpower. To hit double-digit medal tallies, we need =
+more people in sports. You could look at the US, which holds the record for=
+ the most Olympic medals in history, for instance. It=E2=80=99s sending <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.usopc.o=
+rg%2Fnews%2F2024%2Fjuly%2F10%2Fu-s-olympic-paralympic-committee-names-592-m=
+ember-2024-u-s-olympic-team/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2b=
+a3ee7f27-000000/LiNNyezyQYshJE7CCAThUwDv6uo=3D383" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">over 5=
+90 athletes</a> to Paris this year!</p><p>Anyway, that=E2=80=99s something =
+for the government to think about for future strategies. But right now, we=
+=E2=80=99re here cheering for our athletes and wishing them all the best!</=
+p><p><strong>Jargon of the day =E2=9C=8F=EF=B8=8F</strong></p><!--kg-card-b=
+egin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://c=
+dn.finshots.app/images/2024/07/Neutral-Interest-Rate.png" class=3D"kg-image=
+" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" =
+height=3D"auto"></figure><!--kg-card-end: image--><p><strong>This Day in Fi=
+nancial History =F0=9F=93=9C</strong></p><p><em>16th of July, 1935 =E2=80=
+=95 The world's first parking metre is installed in Oklahoma City</em></p><=
+p>On this day, US' Oklahoma City made a splash in history with the installa=
+tion of the world's very first parking metre, thanks to the ingenious Carl =
+Magee.</p><p>Back in the 1930s, the streets outside retail stores in the ci=
+ty's main business area were jam-packed with cars, mostly from people worki=
+ng there or retail staff. This left shoppers and visitors struggling to fin=
+d parking, often forcing them to park far away or even turn around and go h=
+ome. Sometimes, cars didn't move for weeks, which really hurt local busines=
+ses.</p><p>Enter Magee, a lawyer and journalist with a turbulent past deali=
+ng with political scandals, who decided to start fresh in Oklahoma City by =
+launching a newspaper, the Oklahoma News. With his knack for solving tricky=
+ problems, Magee was appointed Chair of the Traffic Committee and tasked wi=
+th tackling the city's parking nightmare.</p><p>His solution?</p><p>The <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.history=
+.com%2Fthis-day-in-history%2Fworlds-first-parking-meter-installed/1/0100019=
+0d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/J_qoLOOKBmZBkje89msJl=
+iJWYiQ=3D383" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Park-O-Meter</a>, a clever little coin-oper=
+ated device that charged cars 5 cents per hour for parking. The first 150 m=
+etres were installed on a sweltering July day. And despite some initial gru=
+mbling and even a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fedition.cnn.com%2F2010%2FLIVING%2F07%2F16%2Fparking.meter.anniver=
+sary%2Findex.html/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-0=
+00000/bKTfBZDUeXIlVnMH6gJN-vX3dYQ=3D383" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">legal challenge<=
+/a>, the metres quickly proved their worth. They were a game-changer, makin=
+g sure parking spots were regularly freed up for new customers, which helpe=
+d local businesses thrive and even <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.vintag.es%2F2024%2F07%2Fparking-meter.html/1=
+/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/RCwEstB5ullVs=
+2uNMwhO9QLDy1c=3D383" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">boosted commercial property values<=
+/a>.</p><p>The concept caught on and spread across the country, and by 1941=
+, there were 1,40,000 parking metres in use, growing to millions in the US =
+over the following decades.</p><p>And even while mechanical metres began gi=
+ving way to digital ones starting in <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.oklahoman.com%2Fstory%2Fbusiness%2Fcolumns=
+%2Fsteve-lackmeyer%2F2017%2F09%2F11%2Fokc-first-to-use-mechanical-parking-m=
+eters-taking-down-the-last-ones%2F60571264007%2F/1/01000190d35f9bf8-ed09f7b=
+3-5854-44ef-a51d-ef2ba3ee7f27-000000/Z9i3iaVgdBaOGGXx4ro-mMVkTgM=3D383" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">2017</a>, Magee's groundbreaking invention became a symbol o=
+f creative problem-solving.</p><p><strong>Readers Recommend =F0=9F=97=92=EF=
+=B8=8F</strong></p><p>This week our reader Snehil Jain recommends watching =
+Kaagaz Ki Kashti, a documentary about Jagjit Singh, the legend who brought =
+ghazals into the Indian music mainstream.</p><p>Thanks for the rec, Snehil!=
+</p><h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</h3><p>It=E2=80=
+=99s time to announce the winner of our previous weekly quiz. And the winne=
+r is=E2=80=A6=F0=9F=A5=81</p><p><strong>Ravindra Bhandari!</strong> Congrat=
+ulations. Keep an eye on your inbox and we=E2=80=99ll get in touch with you=
+ soon to send over your Finshots merch. And for the rest of you, we've move=
+d the quiz to our weekly wrapup. So make sure you answer all the questions =
+correctly by 12 noon on July 27, 2024 (Saturday) and tune in here next week=
+ to check if you got lucky.</p><p>Also, some readers pointed out that we ma=
+de an error in the previous version of a question on our Thursday's newslet=
+ter. We're sorry about that. But we've now changed the question to fix it. =
+And don't worry if you've already answered the quiz, we'll take this into a=
+ccount when we pick the winners.</p><p>Anyway, that's it from us this week.=
+ We'll see you next Sunday.</p><p>Until then, don't forget to tell us what =
+you thought of today's newsletter. And send us your book, music, business m=
+ovies, documentaries or podcast recommendations. We'll feature them in the =
+newsletter! Just hit reply to this email (or if you're reading this on the =
+web, drop us a message: <a href=3D"mailto:morning@finshots.in" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p>=F0=9F=
+=93=A2Finshots is also on WhatsApp Channels. Click <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F002=
+9Va8sLgkIiRomBh4Uxs38/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f=
+27-000000/D4Ogx7LsrXaJDUmQPV-bL-51qCM=3D383" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">here</a> to =
+follow us and get your daily financial fix in just 3 minutes.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190d35f9bf8-ed09f7b3-5854-44ef-a5=
+1d-ef2ba3ee7f27-000000/JjZwn4Iuje65FyBJzlzLT5a_TEo=3D383" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190d35f9bf8-ed09f7b3-5854-44e=
+f-a51d-ef2ba3ee7f27-000000/S_7_G9i3Fo07abQqJJBVRNDeabM=3D383" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190d3=
+5f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/GqqxaAEnmvHbd-SNjTU_oWPS=
+VvA=3D383" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F79c87887-9ddf-4549-94fd-59095335686c%2F/1/010001=
+90d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/axpKypcoT8M9cHmkyqie=
+2UMJi9E=3D383" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90d35f9bf8-ed09f7b3-5854-44ef-a51d-ef2ba3ee7f27-000000/a2s36vqrhZADd-xiHPgO=
+9EFbCZs=3D383" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2252688670032320935==--

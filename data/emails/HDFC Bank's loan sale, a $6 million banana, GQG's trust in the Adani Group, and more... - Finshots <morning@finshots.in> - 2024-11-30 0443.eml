@@ -1,0 +1,517 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:cfa5:b0:1ce:d89e:f2a5 with SMTP id ib37csp1144833pzb;
+        Fri, 29 Nov 2024 19:43:38 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEgNwmjGz2ma4bmE2ZLRSpDHTsvQMI3XW59k6nsda90PQLK4U0fqOliUawg96fNg+BiY8Fr
+X-Received: by 2002:a05:6214:490:b0:6d4:22e9:b8b5 with SMTP id 6a1803df08f44-6d864de64aamr199237886d6.46.1732938218590;
+        Fri, 29 Nov 2024 19:43:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732938218; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kE6Li0MXrpwv7/UI9Ud4JnyWECpHyIbiAS/Cuj4IdqhOzu4CsaufiZpsJzifY+q1LL
+         dj16Sq7nXM46Xrfs+mVZpb2wETgBfZ5DM5xI0aB/8CWr2PPcHcBaaDSjZ2bY/RGXnWSG
+         MWXoQWSbuM5A1Q6JS4ChehhhLFavTqGhi5aiUNwdIf5nyx06C/FiSIx4wAMVeAlgYbq8
+         9ut1GzS3eLrCRYV1GtwL9gFCXkuFBsuQa7ZJDycSutOlDkdblP/v1TPld2ta3qpQ7kgO
+         qgMgBPbnhEmN+6Ux1XWwXgfFHsbz8ezdd1iLtEObX0TX8+GeUyCOJBehjkHZHz+x/A8M
+         dzNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=yd9uYdLzOlM31W4CagAZPml08V/efdOB2ZsT8TbZtfw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Jwq97p90dmoW7GapFrxVgujV9yvfZfChY4krv6kA3ue8ad2yxwQpU9SwUXQjPtCCbw
+         jGB235aDa+BXo846DqOishMLBPysa/6Wpy/c7yMFlb8/qu+zOc+wsej6Rb8ltPwYXdGb
+         gt3nBZeMps1hDoZNn2CxsxlJKas3Ogr2T1j7bZkMC6vM+fe4nuepr48r1uOFmOyk0YEQ
+         Vf5r/FVIQbxSfGpofBYFOTagXinaMDIEe3JSwhKt1JGP4YPNJeQoHflKGvsWw+nQI01G
+         uxV9aUKFDiu3ARiFdeBlwlPg8Npw6PovAcTr8C0Zh/cMHInmsf8zXrhc4Q9ffcJ773bM
+         7DzQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=k4fqjInq;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=loEFgGDM;
+       spf=pass (google.com: domain of 010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@mailer.finshots.in
+Return-Path: <010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6d88ee27a4esi12039236d6.386.2024.11.29.19.43.38
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 29 Nov 2024 19:43:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=k4fqjInq;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=loEFgGDM;
+       spf=pass (google.com: domain of 010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732938218;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=H0Y4rvT4utjm3fsQdZSEVId3BdsOXWYwdD9zHJCHi0Y=;
+	b=k4fqjInqDcJFi0XoVW4zzLlSz2+oBgoMFEwDSl1KjCt7Q7BgAgXk7nWN447wK0Zf
+	f0r6Q1L/ILrbQjPC4cYBkwmLcpK1u5mlLSwogFbba3i0hQML69rDacKMqbE3vtcMHPC
+	6BR+cdVGUvTXGgnGRPLRYLzoo0xeTzka2u4gG1rk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732938218;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=H0Y4rvT4utjm3fsQdZSEVId3BdsOXWYwdD9zHJCHi0Y=;
+	b=loEFgGDM5T4cZ2BewkTTVcNV5VLHsk5J/aZTUW3OjeyWSuOGaswZGRDerZnsxQIS
+	zjg0i1z7h1GfI9UYKMwP+joWg3Xmf7/xZHsUTL2Vi/zbJ2qg8w4Kyu+r0DiTxvlXu4S
+	AC/4FjIUI4HAauBI6c0LtoHoQGSqhHUQQEQ+teMM=
+Content-Type: multipart/alternative;
+ boundary="===============6691750194857333407=="
+MIME-Version: 1.0
+Subject: HDFC Bank's loan sale, a $6 million banana,
+ GQG's trust in the Adani Group,
+ and more...
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 30 Nov 2024 03:43:38 +0000
+Message-ID: <010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.30-23.251.230.210
+
+--===============6691750194857333407==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrap-up, we talk about a 6 million-dollar banana art piece,
+India’s rise to the 4th largest economy, the crossroads in the global plastics
+treaty, the battle for the 6GHz band, and unwavering investor confidence in the
+Adani Group.
+
+And for this week’s markets edition, we looked at HDFC Bank’s latest
+loan-selling spree. The bank has sold over ₹200 billion worth of car loans in
+just a few months. But why would a bank give up steady interest income? Well,
+it's all about keeping their balance sheet light and bringing something called
+the bank’s credit-to-deposit ratio (C/D ratio) back on track. Is this strategy
+working? Click here
+[https://finshots.in/markets/why-is-hdfc-bank-selling-its-loan-portfolios-securitization-cd-ratio/] 
+to find out in this week’s market story.
+
+Meanwhile, here’s a recap of what we wrote over the week...
+
+
+--------------------------------------------------------------------------------
+
+A $6 million banana?!
+Ever looked at an abstract painting worth a million dollars and wondered why
+it’s so pricey?
+
+Is it the artist’s fame? The rarity of the piece? The materials? Or maybe it’s
+the story behind it — like a celebrity-owned artwork that collectors can’t
+resist splurging on
+
+But none of this logic seems to apply to Comedian, better known as the
+‘duct-taped banana’. Yup! A banana taped to a wall sold for a staggering $6
+million at a Sotheby’s auction last week. And naturally, everyone’s wondering
+what makes it so valuable.
+
+That’s exactly what we explored in our Monday newsletter. We dug into how some
+artworks skyrocket in value. And trust us, it’s not as straightforward as it
+seems. 
+
+Curious? Click here
+[https://finshots.in/archive/duct-tape-banana-sothebys-comedian-art-basel-miami-beach-maurizio-cattelan-art-money-laundering/] 
+to read the full story.
+
+Is India's rise to the 4th largest economy overhyped?
+The Indian economy is on a roll. If the IMF's predictions hold true, our GDP
+could soon surpass Japan’s and Germany’s, placing us just behind the US and
+China.
+
+It’s not just speculation — real growth is happening, and people are feeling the
+benefits.
+
+But should we start celebrating yet?
+
+There are significant roadblocks in our path, like the looming risk of
+squandering our demographic dividend. And that’s just the tip of the iceberg.
+
+Want to know what’s holding us back from unlocking our full potential?
+
+Check out our Tuesday story
+[https://finshots.in/archive/indias-worlds-4th-largest-economy-overhyped-japan-germany-china/] 
+for the full scoop.
+
+Why is ending plastic pollution so hard for countries?
+Plastic production is a ticking time bomb for the planet. Between 2000 and 2019,
+plastic production doubled. And by 2040, it could exceed 70% of 2020’s
+production levels.
+
+That’s why nearly 70 countries are pushing for a global treaty to cut plastic
+production and regulate harmful chemicals used to make them. But some countries
+don’t agree. They argue that the issue isn’t really plastic production, but how
+we consume and dispose of it.
+
+And that got us thinking: Why would anyone oppose a plan to cut down on harmful
+plastic? That’s what we explored in Wednesday’s newsletter
+[https://finshots.in/archive/global-plastic-treaty-countries-busan-korea-rwanda-uk-us-iran-saudi-arabia-russia-cop29/]
+. 
+
+The battle for the 6GHz band and what’s at stake for India
+Imagine the internet as a crowded highway. Now picture a brand new, empty lane
+opening up just for you. That’s what the 6-gigahertz (GHz) frequency band could
+be for internet users in India.
+
+But there's a dilemma: Should the band be licensed to telecom giants for 5G and
+6G, or should it be made public (i.e., unlicensed) to boost innovation and
+connectivity?
+
+In our Thursday newsletter, we break down the debate and what’s at stake. Read
+the full story here
+[https://finshots.in/archive/the-battle-for-the-6ghz-band-and-whats-at-stake-for-india-telco-wifi-5g/]
+.
+
+Will GQG help restore investor confidence in Adani businesses?
+Adani Group is in hot water again.
+
+After the US SEC and the Department of Justice (DoJ) accused Gautam Adani and
+associates of bribing Indian officials to secure solar energy contracts, Adani
+Group stocks took a ₹2.45 lakh crore nosedive in just three days.
+
+While some investors, like TotalEnergies, have hit pause on fresh investments,
+one notable name — GQG Capital — isn’t budging, despite mounting criticism from
+its own clients.
+
+But why is GQG sticking around? What makes them so confident in Adani’s
+resilience? And what could happen if they decide to walk away?
+
+We’ve unpacked all this and more in Friday’s story. Catch the full scoop here
+[https://finshots.in/archive/gqg-adani-business-lic-hindenburg-us-bribery/].
+
+Finshots Weekly Quiz 🧩
+Here’s your chance to win some exclusive Finshots merch. All you have to do is
+click on this 👉🏽 link
+[https://quiz.qshala.com/qtest/c9f5c95891814e1987bddf435048a386], answer all the
+questions correctly by 12 noon on December 7, 2024 (Saturday) and tune in to our
+Sunday newsletter aka Sunny Side Up next week to check if you got lucky.
+
+That’s it from us this week. Have a great weekend!
+
+Liked this wrapup? Don’t forget to share it on WhatsApp
+[https://api.whatsapp.com/send?text=India%E2%80%99s%20ascent%20to%20the%204th%20largest%20economy%2C%20the%20crossroads%20of%20the%20global%20plastics%20treaty%2C%20the%20clash%20for%20the%206GHz%20band%2C%20and%20more%20in%20this%20week%E2%80%99s%20wrapup.%20https%3A%2F%2Fditto.sh%2Fj0lu79]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/jrexri] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/q9ctlr&via=finshots&text=India%E2%80%99s%20ascent%20to%20the%204th%20largest%20economy%2C%20the%20crossroads%20of%20the%20global%20plastics%20treaty%2C%20the%20clash%20for%20the%206GHz%20band%2C%20and%20more%20in%20this%20week%E2%80%99s%20wrapup.]
+.
+
+
+--------------------------------------------------------------------------------
+
+A whopping 2/3rd of Indians pay for medical expenses from their savings!
+Unfortunately, too many Indians have no health insurance or depend on their
+corporate plans which can often be inadequate.
+
+This is why Ditto Insurance always tells people to secure a personal
+comprehensive cover.
+
+If you’re young & healthy, a health insurance plan can be as affordable as
+₹10,000 to ₹15,000 a year. Click here to book a FREE call
+[https://ditto.sh/rc9ax6] with Ditto’s IRDAI-certified advisors and let them
+help you find the best plan for your needs!
+--===============6691750194857333407==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+37b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/SBkB9YeJO6A8KDFkcEDvU=
+WRjx1U=3D402"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">HDFC Bank's loan sale, a $6 million banana, GQG's trust in the Ad=
+ani Group, and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/weekly-wrap=
+up4--2-.jpg" alt=3D"HDFC Bank's loan sale, a $6 million banana, GQG's trust=
+ in the Adani Group, and more... | Finshots Daily Newsletter" style=3D"widt=
+h:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In this week=E2=80=99s wrap-up, we talk about a 6 million-d=
+ollar banana art piece, India=E2=80=99s rise to the 4th largest economy, th=
+e crossroads in the global plastics treaty, the battle for the 6GHz band, a=
+nd unwavering investor confidence in the Adani Group.</em></p><p><em>And fo=
+r this week=E2=80=99s markets edition, we looked at HDFC Bank=E2=80=99s lat=
+est loan-selling spree. The bank has sold over =E2=82=B9200 billion worth o=
+f car loans in just a few months. But why would a bank give up steady inter=
+est income? Well, it's all about keeping their balance sheet light and brin=
+ging something called the bank=E2=80=99s credit-to-deposit ratio (C/D ratio=
+) back on track. Is this strategy working? <strong><a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fwhy-is-h=
+dfc-bank-selling-its-loan-portfolios-securitization-cd-ratio%2F/1/010001937=
+b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/EOA_qCrarqbuQN7I_gdrOlN=
+3_Yg=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Click here</a> to find out in this week=E2=80=
+=99s market story</strong>.</em></p><p><em>Meanwhile, here=E2=80=99s a reca=
+p of what we wrote over the week...</em></p><!--kg-card-begin: hr--><hr sty=
+le=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pa=
+dding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><!--kg-card-end: hr--><h3 id=3D"a-6-million-banana-" style=3D"fon=
+t-size:26px; font-weight:700; margin:0.5em 0 0.2em">A $6 million banana?!</=
+h3><p>Ever looked at an abstract painting worth a million dollars and wonde=
+red why it=E2=80=99s so pricey?</p><p>Is it the artist=E2=80=99s fame? The =
+rarity of the piece? The materials? Or maybe it=E2=80=99s the story behind =
+it =E2=80=94 like a celebrity-owned artwork that collectors can=E2=80=99t r=
+esist splurging on</p><p>But none of this logic seems to apply to <em>Comed=
+ian</em>, better known as the =E2=80=98duct-taped banana=E2=80=99. Yup! A b=
+anana taped to a wall sold for a staggering $6 million at a Sotheby=E2=80=
+=99s auction last week. And naturally, everyone=E2=80=99s wondering what ma=
+kes it so valuable.</p><p>That=E2=80=99s exactly what we explored in our Mo=
+nday newsletter. We dug into how some artworks skyrocket in value. And trus=
+t us, it=E2=80=99s not as straightforward as it seems. </p><p>Curious? Clic=
+k <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinsho=
+ts.in%2Farchive%2Fduct-tape-banana-sothebys-comedian-art-basel-miami-beach-=
+maurizio-cattelan-art-money-laundering%2F/1/010001937b2aba46-b8f1f274-4cc5-=
+4e9b-83bd-2b8a457b33fc-000000/yW_xRTR3lkVF7s641hfrtIXQmVk=3D402" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">here</a> to read the full story.</p><h3 id=3D"is-india-s-rise-to-th=
+e-4th-largest-economy-overhyped" style=3D"font-size:26px; font-weight:700; =
+margin:0.5em 0 0.2em">Is India's rise to the 4th largest economy overhyped?=
+</h3><p>The Indian economy is on a roll. If the IMF's predictions hold true=
+, our GDP could soon surpass Japan=E2=80=99s and Germany=E2=80=99s, placing=
+ us just behind the US and China.</p><p>It=E2=80=99s not just speculation =
+=E2=80=94 real growth is happening, and people are feeling the benefits.</p=
+><p>But should we start celebrating yet?</p><p>There are significant roadbl=
+ocks in our path, like the looming risk of squandering our demographic divi=
+dend. And that=E2=80=99s just the tip of the iceberg.</p><p>Want to know wh=
+at=E2=80=99s holding us back from unlocking our full potential?</p><p>Check=
+ out our <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Ffinshots.in%2Farchive%2Findias-worlds-4th-largest-economy-overhyped-japan-=
+germany-china%2F/1/010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-00=
+0000/PDPPyaMVr5c7zidjPwkTrtSeIeQ=3D402" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">Tuesday story</a>=
+ for the full scoop.</p><h3 id=3D"why-is-ending-plastic-pollution-so-hard-f=
+or-countries" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2e=
+m">Why is ending plastic pollution so hard for countries?</h3><p>Plastic pr=
+oduction is a ticking time bomb for the planet. Between 2000 and 2019, plas=
+tic production doubled. And by 2040, it could exceed 70% of 2020=E2=80=99s =
+production levels.</p><p>That=E2=80=99s why nearly 70 countries are pushing=
+ for a global treaty to cut plastic production and regulate harmful chemica=
+ls used to make them. But some countries don=E2=80=99t agree. They argue th=
+at the issue isn=E2=80=99t really plastic production, but how we consume an=
+d dispose of it.</p><p>And that got us thinking: Why would anyone oppose a =
+plan to cut down on harmful plastic? That=E2=80=99s what we explored in <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in=
+%2Farchive%2Fglobal-plastic-treaty-countries-busan-korea-rwanda-uk-us-iran-=
+saudi-arabia-russia-cop29%2F/1/010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8=
+a457b33fc-000000/_Z2Mq4hZuCNnrmHCtDbW0hwRF6Q=3D402" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">Wedne=
+sday=E2=80=99s newsletter</a>. </p><h3 id=3D"the-battle-for-the-6ghz-band-a=
+nd-what-s-at-stake-for-india" style=3D"font-size:26px; font-weight:700; mar=
+gin:0.5em 0 0.2em">The battle for the 6GHz band and what=E2=80=99s at stake=
+ for India</h3><p>Imagine the internet as a crowded highway. Now picture a =
+brand new, empty lane opening up just for you. That=E2=80=99s what the 6-gi=
+gahertz (GHz) frequency band could be for internet users in India.</p><p>Bu=
+t there's a dilemma: Should the band be licensed to telecom giants for 5G a=
+nd 6G, or should it be made public (i.e., unlicensed) to boost innovation a=
+nd connectivity?</p><p>In our Thursday newsletter, we break down the debate=
+ and what=E2=80=99s at stake. Read the full story <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-battl=
+e-for-the-6ghz-band-and-whats-at-stake-for-india-telco-wifi-5g%2F/1/0100019=
+37b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/8-5BtsiSHxeyJcDvOMEgL=
+gUYqJw=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">here</a>.</p><h3 id=3D"will-gqg-help-restor=
+e-investor-confidence-in-adani-businesses" style=3D"font-size:26px; font-we=
+ight:700; margin:0.5em 0 0.2em">Will GQG help restore investor confidence i=
+n Adani businesses?</h3><p>Adani Group is in hot water again.</p><p>After t=
+he US SEC and the Department of Justice (DoJ) accused Gautam Adani and asso=
+ciates of bribing Indian officials to secure solar energy contracts, Adani =
+Group stocks took a =E2=82=B92.45 lakh crore nosedive in just three days.</=
+p><p>While some investors, like TotalEnergies, have hit pause on fresh inve=
+stments, one notable name =E2=80=94 GQG Capital =E2=80=94 isn=E2=80=99t bud=
+ging, despite mounting criticism from its own clients.</p><p>But why is GQG=
+ sticking around? What makes them so confident in Adani=E2=80=99s resilienc=
+e? And what could happen if they decide to walk away?</p><p>We=E2=80=99ve u=
+npacked all this and more in Friday=E2=80=99s story. Catch the full scoop <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.=
+in%2Farchive%2Fgqg-adani-business-lic-hindenburg-us-bribery%2F/1/010001937b=
+2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/0PBQlg2q7ifz_sX30805BLie=
+0O4=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">here</a>.</p><h3 id=3D"finshots-weekly-quiz-" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Finshots We=
+ekly Quiz =F0=9F=A7=A9</h3><p>Here=E2=80=99s your chance to win some exclus=
+ive Finshots merch. All you have to do is click on this =F0=9F=91=89=F0=9F=
+=8F=BD <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fq=
+uiz.qshala.com%2Fqtest%2Fc9f5c95891814e1987bddf435048a386/1/010001937b2aba4=
+6-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/k0s1Klxiu90K385-tzS7StZH04Y=
+=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">link</a>, answer all the questions correctly by 1=
+2 noon on December 7, 2024 (Saturday) and tune in to our Sunday newsletter =
+aka Sunny Side Up next week to check if you got lucky.</p><p>That=E2=80=99s=
+ it from us this week. Have a great weekend!</p><p><em>Liked this wrapup? D=
+on=E2=80=99t forget to share it on <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DIndia%25E2%2580=
+%2599s%2520ascent%2520to%2520the%25204th%2520largest%2520economy%252C%2520t=
+he%2520crossroads%2520of%2520the%2520global%2520plastics%2520treaty%252C%25=
+20the%2520clash%2520for%2520the%25206GHz%2520band%252C%2520and%2520more%252=
+0in%2520this%2520week%25E2%2580%2599s%2520wrapup.%2520https%253A%252F%252Fd=
+itto.sh%252Fj0lu79/1/010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-=
+000000/g1ip8ClMVH5t0-tLvPQdis__iW4=3D402" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linke=
+din.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fjrexri/=
+1/010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/ZfAnZJc-bB8Z=
+q067b4iQ7akIJn4=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftw=
+eet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fq9ctlr%26via=3Dfinshots%26text=3DIndia%2=
+5E2%2580%2599s%2520ascent%2520to%2520the%25204th%2520largest%2520economy%25=
+2C%2520the%2520crossroads%2520of%2520the%2520global%2520plastics%2520treaty=
+%252C%2520the%2520clash%2520for%2520the%25206GHz%2520band%252C%2520and%2520=
+more%2520in%2520this%2520week%25E2%2580%2599s%2520wrapup./1/010001937b2aba4=
+6-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/iPoaOqtecB6-4wHaJVdWozO4xL0=
+=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">X</a>.</em></p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"a-whopping-2-3rd-of-indians-pay-for-m=
+edical-expenses-from-their-savings-" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em">A whopping 2/3rd of Indians pay for medical expen=
+ses from their savings!</h3><p>Unfortunately, too many Indians have no heal=
+th insurance or depend on their corporate plans which can often be inadequa=
+te.</p><p>This is why Ditto Insurance always tells people to secure a perso=
+nal comprehensive cover.</p><p>If you=E2=80=99re young &amp; healthy, a hea=
+lth insurance plan can be as affordable as =E2=82=B910,000 to =E2=82=B915,0=
+00 a year. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fditto.sh%2Frc9ax6/1/010001937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33f=
+c-000000/8OcOpfB_51CvaPGIRy_rjI0jwco=3D402" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">Click here to=
+ book a FREE call</a> with Ditto=E2=80=99s IRDAI-certified advisors and let=
+ them help you find the best plan for your needs!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001937b2aba46-b8f1f274-4cc5-4e9b-83=
+bd-2b8a457b33fc-000000/6_i_XX-ceY5AgnynuGLDJQUhXCA=3D402" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001937b2aba46-b8f1f274-4cc5-4e9=
+b-83bd-2b8a457b33fc-000000/rlYgqe2Qvmfwu8sLRgVnfVCKqPU=3D402" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001937b=
+2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/BGzFjCAXT-S7WCPPZImwEHf2=
+Owc=3D402" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Faefab456-cc75-48ee-8d31-7e32e6e6242b%2F/1/010001=
+937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/AbcmSfoaJl9Pk5soqkmB=
+RBK3yqM=3D402" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+937b2aba46-b8f1f274-4cc5-4e9b-83bd-2b8a457b33fc-000000/ig-q7uy3Ug2b6Dx3nBGo=
+ICFziYY=3D402" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6691750194857333407==--

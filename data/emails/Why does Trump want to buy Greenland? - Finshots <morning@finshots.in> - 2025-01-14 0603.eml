@@ -1,0 +1,491 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1517:b0:1ce:d89e:f2a5 with SMTP id nq23csp2174131pzb;
+        Mon, 13 Jan 2025 21:03:11 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFGUHY0lVnETwpK9CaQBpHxi0eEGFsg2PGUimb9MzFblL8Tho9eKos6Y+i84ZBtwISD8DxU
+X-Received: by 2002:a05:6214:c46:b0:6d4:18ce:117f with SMTP id 6a1803df08f44-6df9b1f2416mr366500396d6.20.1736830991705;
+        Mon, 13 Jan 2025 21:03:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1736830991; cv=none;
+        d=google.com; s=arc-20240605;
+        b=NiO6aCyjlI34IU10jUEAwfUAPMDjhhXwA6lIAjNjoqv0OwqtjD8KSjKNYmRHvTDzqR
+         WlRPM3V1PTpUAW2K5Rjkx+as86mz2fijQ7jdFU/kdLawl56U04Ho848PwP4oTrbloBfk
+         kaGxK/EoqSfjh5yDuPE1cUUxigRP1cI1fBhD93/mFAiYvV3n5F8dOMoKA913CzpgW7ck
+         JgcODa5BtnSOdC4FQ9yO9yKxOvlfr6cRpFcm3XN/FA5xuQXzuqzesM+4c8xPE2B9XasO
+         SKxTofXeEENVKaLK/3v9PUWEOaIObrU2XT4Oh/l2rY00IDKG6ehSMDJR+mwj7m8R0Jem
+         HoZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=NCJv4RCNcIhTtV64qYM4pWdMa9zQsQSeNATSmq9Y1Yo=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Qrip9xWqOv6Ri8h9AdPONzelYgPMfV5xBM6TyZ7aRJ+06bg5dLWMMXug1iS/6w6nye
+         dpCKTgQD6l7vPX0Hv32NYiuAvrj8JcUBTlO/B5Z9Y9ZTIwFNLjFzBHYGzXw6khCGtXgX
+         UrF+WFg6z8m3zK969WVSav1+rWZM+b3CRpeAnfbSRnFeXRvGkXOUB/MffqT/VOWvXlXF
+         Jf86X4BAdXcNpwWoEv5JKXIfIU0/Y+OPn4DdJcYWUG7939nkYEQhYylNyDLgZTBf5G06
+         yLXRPmrfRYVc9xFQE00PUQcDLy95+HoTr1K032lE7YyaHUOWNZuHQNpEv5qo0FeQbBiA
+         7R5Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Qgq6xR8d;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=WWu+rfwM;
+       spf=pass (google.com: domain of 010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) smtp.mailfrom=010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@mailer.finshots.in
+Return-Path: <010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@mailer.finshots.in>
+Received: from a11-168.smtp-out.amazonses.com (a11-168.smtp-out.amazonses.com. [54.240.11.168])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6dfadf70a6fsi108831916d6.365.2025.01.13.21.03.11
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 13 Jan 2025 21:03:11 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) client-ip=54.240.11.168;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Qgq6xR8d;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=WWu+rfwM;
+       spf=pass (google.com: domain of 010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) smtp.mailfrom=010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1736830991;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=ceXS+QbNSahEQR/321hTWuW1HxD+oWBBmKvV0CVKmKM=;
+	b=Qgq6xR8d0PyHPSLZ1NHs1w6eTB4fwIn8hlBTcDtwZioNuTUvpFF8Ko4t8E+zfzrG
+	RRhtLZpiQHJ62Z8kfo8qK74adjjohW/45nl+60Kmyb+81cEZEHfkGhtaB9YOd5iDebi
+	EYNdCt1Mg2OLSKcpCFsHvUTYwwcHdBSJ2S2+8FOI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1736830991;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=ceXS+QbNSahEQR/321hTWuW1HxD+oWBBmKvV0CVKmKM=;
+	b=WWu+rfwMqWFd90ShahGpImsqqm/cdvWP9r6/sK6i9bXBzbWe0XQkGUoGVe7n3lOn
+	FiM21JGLZhf6cI/3QGAoFVpAjmHfwf3qz1WmUlF0BCfH3tD/zaQhqkSQvFgJFA7vkSs
+	YejKFCLqdBnG8dqpncR3in9z4oWNIIVWO0RCJ3+w=
+Content-Type: multipart/alternative;
+ boundary="===============4095245657797908393=="
+MIME-Version: 1.0
+Subject: Why does Trump want to buy Greenland?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 14 Jan 2025 05:03:11 +0000
+Message-ID: <010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.14-54.240.11.168
+
+--===============4095245657797908393==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dig into the reasons why Donald Trump is so eager to buy Greenland.
+
+
+The Story
+
+Are you amused by the title? Well, it’s sort of a real thing. You’ve probably heard the news that Trump has his eyes on the world’s largest island, Greenland, in the Arctic near the North Pole. Yes, he wants to buy it and make it a part of Alaska.
+
+And it’s not the first time that the US is doing that. It turns out the US has quite a history of shopping for land!
+
+Did you know Alaska wasn’t always a part of the United States? In 1867, the US bought the state of Alaska from Russia for $7.2 million. And even before that, in 1803, they bought Louisiana from France for $15 million.
+
+But these were not mere purchases for the sake of it. Take the Louisiana Purchase, for example.
+
+Back then, the New Orleans port of Louisiana was the main highway of trade for the US, connecting goods from the American heartland to the international markets. However, the Americans faced obstacles from Spain, which once controlled Louisiana, and then later from France.
+
+Then American President Thomas Jefferson stepped in swiftly, recognising New Orleans’ strategic importance and the need to keep trade routes unhindered. So, he sent negotiators to France to buy the port. But in a surprising twist, cash-strapped Napoleon Bonaparte made a once-in-a-lifetime offer. Instead of just New Orleans, he proposed selling the entire Louisiana Territory!
+
+And this story is a reminder of how America has historically approached land acquisitions through a lens of financial and geopolitical rationale. Greenland might just be the next chapter in this playbook.
+
+But to understand that, you'll need a bit of background.
+
+You’ve likely heard of China’s Belt and Road Initiative, a modern twist on the ancient Silk Route aimed at boosting global trade through infrastructure and connectivity. But China is taking it all the way to the Arctic, yes, to the frozen north. This initiative is called the Polar Silk Road (PSR).
+
+What’s the PSR all about, you ask?
+
+See, we all know that the polar ice is gradually melting. And in the coming decades, climate change could create ice-free seasons in the Arctic Ocean. This could generate a seaway as a leading trade route between the Americas, Europe and Asia, significantly reducing shipping times compared with the traditional trade routes like Suez or the Panama Canal. And even the costs would steeply decline, thereby benefitting China’s massive trade networks.
+
+Besides, it’s not just about shipping. The Arctic is like a treasure trove of natural resources ― oil, gas, rare earth minerals, you name it. And China, being a resource-hungry nation, wants to grab as much as it can. Plus, there’s the opportunity for scientific research as the Arctic offers a front-row seat to study climate change and explore new technologies.
+
+And to realise its ambitions, China is trying to bring near-Arctic countries on board to develop the Northern Sea Route (NSR). This route, part of the Polar Silk Road (PSR), could become a faster and more efficient shipping path between Asia and Europe.
+
+You see, China already has good relations with Russia, largely because it’s one of the biggest buyers of Russian oil at a time when Western nations have boycotted Russia. But it’s also reaching out to Norway, Sweden, and Denmark. To sweeten the deal, China is pitching joint projects like satellite navigation systems, fibre optic cables, and energy ventures, including Russia’s Yamal LNG project.
+
+Meanwhile, Iceland and Greenland have shown interest in China’s plans for Arctic infrastructure.
+
+And that’s where Donald Trump steps into the picture!
+
+He's determined to push back against China and Russia’s growing influence in the Arctic, especially in Greenland. Now Greenland, though technically part of Denmark, operates with a fair bit of autonomy, which is why Trump has offered Denmark a deal which essentially says that, “Hey, we’ll protect Greenland by deploying frigates, air wings, missiles and infantry. But in return, Denmark and Greenland would have to allow the US to tap into Greenland’s rare earth minerals, oil and other resources.”
+
+Sure, it might seem like Trump is doing Greenlanders and Denmark a favour, but that’s not really the whole picture. Just take a look at the prices of critical minerals like antimony and gallium. They’re soaring, thanks to their growing importance in battery and EV technologies. So, for the US, this is actually less about charity and more about seizing a golden opportunity to secure these valuable resources.
+
+But the Arctic isn’t just about resources. It also holds considerable military importance, serving as a prime location for nuclear-armed submarines that can hide beneath the ice and, in the event of conflict, strike North America, Europe and Russia. Now, if China controls the region, this will be a major threat to the US.
+
+Also, Greenland already hosts the US Pituffik Space Base under costly lease agreements. To put this in perspective, under the Biden administration, the US signed a 12-year, $4 billion deal to maintain a military presence on the island. So, owning Greenland could streamline Trump’s defence spending and turn the region into a self-sustaining financial asset.
+
+And guess what? Trump might actually stand a chance at influencing Greenland. 
+
+Look, although it’s an autonomous region, Greenland is still economically dependent on Denmark, which provides substantial annual support through a block grant. Fishing remains the most important driver of the Greenlandic economy, though the industry no longer sustains as many jobs as it once did. And at this juncture, Greenland’s government has its sights set on independence and is exploring how to cash in on the island’s rich mineral resources, including gold, natural gas, diamonds, lead and zinc, hoping to attract foreign investment.
+
+But if Trump were to persuade Greenland’s government that aligning with the US could bring more economic benefits than staying under Denmark’s umbrella, the island might consider straying.
+
+This would give the US a free hand to tap into Greenland’s vast resources while also countering China’s influence.
+
+When you think about it, doesn’t this feel like a modern twist on the Louisiana Purchase? Just like President Jefferson recognised the strategic and economic value of New Orleans, Trump seems to have his eyes on Greenland for its geopolitical and resource-rich perks.
+
+The only added layer this time is keeping rivals like China at bay.
+
+And who knows, just as Napoleon needed the cash and sold Louisiana, Greenland might eventually consider Trump’s offer, especially if it boosts their finances. That is unless their drive for independence burns too strong to compromise.
+
+Only time will tell. 
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+📢Finshots has a new WhatsApp Channel! If you want the sharpest analysis of all financial news without the jargon, Finshots is the place to be! Click here to join.
+
+
+🚨We are hiring!
+
+Have you ever read Finshots and thought, ‘Wow, someone actually made all this complicated stuff make sense?’
+
+Well, that someone could now be you.
+
+WE’RE HIRING!
+
+If you love breaking down complex ideas, crafting stories that stick, or knowing your way around marketing, we want to talk! We’re hiring writers, SEO specialists, video editors, and more!
+
+Our team made Finshots what it is today. And now, we need more curious minds to help us keep pushing boundaries and creating things people love!
+
+Interested? Head over to our Careers page.
+--===============4095245657797908393==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+46331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/2M0JLQDOLLPIpEbVm4S7M=
+Gkl4Dw=3D408"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why does Trump want to buy Greenland?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/Trump-Green=
+landV2.png" alt=3D"Why does Trump want to buy Greenland? | Finshots Daily N=
+ewsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we dig into the reasons why Donald Trump is so eager to b=
+uy Greenland.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; =
+display:block; height:1px; padding:0; position:relative; width:100%; margin=
+:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-siz=
+e:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Are you amu=
+sed by the title? Well, it=E2=80=99s sort of a real thing. You=E2=80=99ve p=
+robably heard the news that Trump has his eyes on the world=E2=80=99s large=
+st island, Greenland, in the Arctic near the North Pole. Yes, he wants to b=
+uy it and make it a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fasia.nikkei.com%2FSpotlight%2FTrump-administration%2FGreenland-=
+crucial-to-Arctic-race-vs.-Russia-China-ex-Trump-aide/1/010001946331bb0a-9a=
+939609-ae44-4e8d-aea0-670cd4953b4c-000000/6HOOt_yQbMjTI7xIw_lI-snXRps=3D408=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>part of Alaska</u></a>.</p><p>And it=E2=80=99s not t=
+he first time that the US is doing that. It turns out the US has quite a hi=
+story of shopping for land!</p><p>Did you know Alaska wasn=E2=80=99t always=
+ a part of the United States? In 1867, the US bought the state of Alaska fr=
+om Russia for $7.2 million. And even before that, in 1803, they bought Loui=
+siana from France for $15 million.</p><p>But these were not mere purchases =
+for the sake of it. Take the <a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.archives.gov%2Fpublications%2Fprologue%2F2003%2Fsp=
+ring%2Flouisiana-purchase.html/1/010001946331bb0a-9a939609-ae44-4e8d-aea0-6=
+70cd4953b4c-000000/pfFgWPELTp3aj4uFRHJ6D5CSKEo=3D408" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+Louisiana Purchase</u></a>, for example.</p><p>Back then, the New Orleans p=
+ort of Louisiana was the main highway of trade for the US, connecting goods=
+ from the American heartland to the international markets. However, the Ame=
+ricans faced obstacles from Spain, which once controlled Louisiana, and the=
+n later from France.</p><p>Then American President Thomas Jefferson stepped=
+ in swiftly, recognising New Orleans=E2=80=99 strategic importance and the =
+need to keep trade routes unhindered. So, he sent negotiators to France to =
+buy the port. But in a surprising twist, cash-strapped Napoleon Bonaparte m=
+ade a once-in-a-lifetime offer. Instead of just New Orleans, he proposed se=
+lling the entire Louisiana Territory!</p><p>And this story is a reminder of=
+ how America has historically approached land acquisitions through a lens o=
+f financial and geopolitical rationale. Greenland might just be the next ch=
+apter in this playbook.</p><p>But to understand that, you'll need a bit of =
+background.</p><p>You=E2=80=99ve likely heard of China=E2=80=99s <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Fis-chinas-trojan-horse-dead%2F/1/010001946331bb0a-9a939609-ae44-4e8d-=
+aea0-670cd4953b4c-000000/KhYu0Z6WbXTcw4nmzNcg_XK3e74=3D408" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>Belt and Road Initiative</u></a>, a modern twist on the ancient Silk =
+Route aimed at boosting global trade through infrastructure and connectivit=
+y. But China is taking it all the way to the Arctic, yes, to the frozen nor=
+th. This initiative is called the <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Finternational.thenewslens.com%2Farticle%2F187335/=
+1/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/Wvy5JSp_QsdE=
+eDKChBmSSH3RV1A=3D408" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>Polar Silk Road (PSR)</u></a>.<=
+/p><p>What=E2=80=99s the PSR all about, you ask?</p><p>See, we all know tha=
+t the polar ice is gradually melting. And in the coming decades, climate ch=
+ange could create ice-free seasons in the Arctic Ocean. This could generate=
+ a seaway as a leading trade route between the Americas, Europe and Asia, s=
+ignificantly reducing shipping times compared with the traditional trade ro=
+utes like Suez or the Panama Canal. And even the costs would steeply declin=
+e, thereby benefitting China=E2=80=99s massive trade networks.</p><p>Beside=
+s, it=E2=80=99s not just about shipping. The Arctic is like a treasure trov=
+e of natural resources =E2=80=95 oil, gas, rare earth minerals, you name it=
+. And China, being a resource-hungry nation, wants to grab as much as it ca=
+n. Plus, there=E2=80=99s the opportunity for scientific research as the Arc=
+tic offers a front-row seat to study climate change and explore new technol=
+ogies.</p><p>And to realise its ambitions, China is trying to bring near-Ar=
+ctic countries on board to develop the Northern Sea Route (NSR). This route=
+, part of the Polar Silk Road (PSR), could become a faster and more efficie=
+nt shipping path between Asia and Europe.</p><p>You see, China already has =
+good relations with Russia, largely because it=E2=80=99s one of the biggest=
+ buyers of Russian oil at a time when Western nations have boycotted Russia=
+. But it=E2=80=99s also reaching out to Norway, Sweden, and Denmark. To swe=
+eten the deal, China is pitching joint projects like satellite navigation s=
+ystems, fibre optic cables, and energy ventures, including Russia=E2=80=99s=
+ Yamal LNG project.</p><p>Meanwhile, Iceland and Greenland have shown inter=
+est in China=E2=80=99s plans for Arctic infrastructure. </p><p>And that=E2=
+=80=99s where Donald Trump steps into the picture! </p><p>He's determined t=
+o push back against China and Russia=E2=80=99s growing influence in the Arc=
+tic, especially in Greenland. Now Greenland, though technically part of Den=
+mark, operates with a fair bit of autonomy, which is why Trump has offered =
+Denmark a deal which essentially says that, =E2=80=9CHey, we=E2=80=99ll pro=
+tect Greenland by deploying frigates, air wings, missiles and infantry. But=
+ in return, Denmark and Greenland would have to allow the US to tap into Gr=
+eenland=E2=80=99s rare earth minerals, oil and other resources.=E2=80=9D</p=
+><p>Sure, it might seem like Trump is doing Greenlanders and Denmark a favo=
+ur, but that=E2=80=99s not really the whole picture. Just take a look at th=
+e prices of critical minerals like antimony and gallium. They=E2=80=99re so=
+aring, thanks to their growing importance in battery and EV technologies. S=
+o, for the US, this is actually less about charity and more about seizing a=
+ golden opportunity to secure these valuable resources.</p><p>But the Arcti=
+c isn=E2=80=99t just about resources. It also holds considerable military i=
+mportance, serving as a prime location for <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fasia.nikkei.com%2FSpotlight%2FTrump-admi=
+nistration%2FTrump-s-Greenland-interest-may-alter-China-s-Arctic-strategy-a=
+nalyst/1/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/bpdOu=
+Sts9RCS2rT7muU7V78b7bQ=3D408" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>nuclear-armed submarines=
+</u></a> that can hide beneath the ice and, in the event of conflict, strik=
+e North America, Europe and Russia. Now, if China controls the region, this=
+ will be a major threat to the US.</p><p>Also, Greenland already hosts the =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomic=
+times.indiatimes.com%2Fnews%2Finternational%2Fworld-news%2Fgreenland-trumps=
+-apparently-crazy-idea-holds-a-lot-of-water%2Farticleshow%2F117058194.cms/1=
+/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/cH_MRY9e6MhMU=
+WTJG3ix06KDV5k=3D408" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>US Pituffik Space Base</u></a> u=
+nder costly lease agreements. To put this in perspective, under the Biden a=
+dministration, the US signed a 12-year, $4 billion deal to maintain a milit=
+ary presence on the island. So, owning Greenland could streamline Trump=E2=
+=80=99s defence spending and turn the region into a self-sustaining financi=
+al asset.</p><p>And guess what? Trump might actually stand a chance at infl=
+uencing Greenland.=C2=A0</p><p>Look, although it=E2=80=99s an autonomous re=
+gion, Greenland is still economically dependent on Denmark, which provides =
+substantial annual support through a block grant. Fishing remains the most =
+important driver of the Greenlandic economy, though the industry no longer =
+sustains as many jobs as it once did.=C2=A0And at this juncture, Greenland=
+=E2=80=99s government has its sights set on independence and is exploring h=
+ow to cash in on the island=E2=80=99s rich <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fdenmark.dk%2Fpeople-and-culture%2Fgreenl=
+and/1/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/PsMFAFt5=
+LOzyAhvegq0-8hOUqPs=3D408" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>mineral resources</u></a>, =
+including gold, natural gas, diamonds, lead and zinc, hoping to attract for=
+eign investment.</p><p>But if Trump were to persuade Greenland=E2=80=99s go=
+vernment that aligning with the US could bring more economic benefits than =
+staying under Denmark=E2=80=99s umbrella, the island might consider strayin=
+g. </p><p>This would give the US a free hand to tap into Greenland=E2=80=99=
+s vast resources while also countering China=E2=80=99s influence.</p><p>Whe=
+n you think about it, doesn=E2=80=99t this feel like a modern twist on the =
+Louisiana Purchase? Just like President Jefferson recognised the strategic =
+and economic value of New Orleans, Trump seems to have his eyes on Greenlan=
+d for its geopolitical and resource-rich perks.</p><p>The only added layer =
+this time is keeping rivals like China at bay. </p><p>And who knows, just a=
+s Napoleon needed the cash and sold Louisiana, Greenland might eventually c=
+onsider Trump=E2=80=99s offer, especially if it boosts their finances. That=
+ is unless their drive for independence burns too strong to compromise.</p>=
+<p>Only time will tell.=C2=A0</p><p>Until then=E2=80=A6</p><p><em style=3D"=
+color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this sto=
+ry on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520digs%2520=
+into%2520the%2520reasons%2520why%2520Donald%2520Trump%2520is%2520so%2520eag=
+er%2520to%2520buy%2520Greenland.%2520https%253A%252F%252Fditto.sh%252Fcjx1i=
+2/1/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/Iv0pmtdXLL=
+vvdrb-lUIZQCVpvXw=3D408" rel=3D"noreferrer" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"=
+color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dt=
+rue%26url=3Dhttps:%2F%2Fditto.sh%2Fohi5ve/1/010001946331bb0a-9a939609-ae44-=
+4e8d-aea0-670cd4953b4c-000000/7iMKiCw89jlMg76kgGoX-my2AcM=3D408" rel=3D"nor=
+eferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0=
+and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F71uoca%26=
+via=3Dfinshots%26text=3DA%2520story%2520that%2520digs%2520into%2520the%2520=
+reasons%2520why%2520Donald%2520Trump%2520is%2520so%2520eager%2520to%2520buy=
+%2520Greenland./1/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000=
+000/TGygudg4hSaOTAjvHHd6T00Tcf4=3D408" rel=3D"noreferrer" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">.</em></p><p>=F0=9F=93=A2Finshots has a=
+ new WhatsApp Channel! If you want the sharpest analysis of all financial n=
+ews without the jargon, Finshots is the place to be!=C2=A0<a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%2F=
+0029Vat1Bln7NoZwd12jJJ0p%3Fref=3Dfinshots.in/1/010001946331bb0a-9a939609-ae=
+44-4e8d-aea0-670cd4953b4c-000000/npbteAwufpQ6i6NX5aAvwOwoD6M=3D408" rel=3D"=
+nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">Click here to join</a>.</p><hr style=3D"border:=
+0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posi=
+tion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 i=
+d=3D"%F0%9F%9A%A8we-are-hiring" style=3D"font-size:26px; font-weight:700; m=
+argin:0.5em 0 0.2em">=F0=9F=9A=A8We are hiring!</h3><p>Have you ever read F=
+inshots and thought, =E2=80=98Wow, someone actually made all this complicat=
+ed stuff make sense?=E2=80=99</p><p>Well, that someone could now be you.</p=
+><p>WE=E2=80=99RE HIRING!</p><p>If you love breaking down complex ideas, cr=
+afting stories that stick, or knowing your way around marketing, we want to=
+ talk! We=E2=80=99re hiring writers, SEO specialists, video editors, and mo=
+re!</p><p>Our team made Finshots what it is today. And now, we need more cu=
+rious minds to help us keep pushing boundaries and creating things people l=
+ove!</p><p>Interested? Head over to our=C2=A0<a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs%3Fref=
+=3Dfinshots.in/1/010001946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-0000=
+00/drQ6jYoVxqbABDvtU-7AjYD3HtI=3D408" rel=3D"nofollow" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Ca=
+reers page</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001946331bb0a-9a939609-ae44-4e8d-ae=
+a0-670cd4953b4c-000000/17TY8OQYFfmwFnK21CFrsmVy_0k=3D408" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001946331bb0a-9a939609-ae44-4e8=
+d-aea0-670cd4953b4c-000000/ynUySrWRkU_OhnJQC61A9-c7uro=3D408" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019463=
+31bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/cM8AT-Dx0dGkLfYqLE9fnLAc=
+SDc=3D408" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7cacc851-f516-4636-a161-ceb2b94ad663%2F/1/010001=
+946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/VnsKfRBrCqD_1jy0pRvL=
+4uzOEuI=3D408" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+946331bb0a-9a939609-ae44-4e8d-aea0-670cd4953b4c-000000/0aTLm4RLrtx511vXOuAN=
+fH9j2FA=3D408" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4095245657797908393==--

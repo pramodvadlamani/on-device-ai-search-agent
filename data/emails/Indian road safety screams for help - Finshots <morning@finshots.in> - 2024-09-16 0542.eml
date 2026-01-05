@@ -1,0 +1,614 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:4687:0:b0:374:b720:f0c6 with SMTP id u7csp865094wrq;
+        Sun, 15 Sep 2024 20:42:07 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IF7u/4pjCuPk1NLArKhVsz2C6WwjKxQZWTzzGCWICUycWapygH0inY8p28blDiUvgWCmGt0
+X-Received: by 2002:ac8:5782:0:b0:458:4eae:6c67 with SMTP id d75a77b69052e-458602e1099mr254510851cf.13.1726458127261;
+        Sun, 15 Sep 2024 20:42:07 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1726458127; cv=none;
+        d=google.com; s=arc-20240605;
+        b=c1QmdNBpUS+ROOH3NcLWqmPDQA3QMEVqKSZ7Guiijq4AOJlxhyxJbmgwpaOusTYusM
+         bfIgzXq5s3K5+mOef2dI1y5ti4auPKgyr3OgoZLwiIHo5Mkk9csZ+cFESU17nSmitwWm
+         zZnxzq/AbOlg2NyfKyO79feN5NbOlxgS3Zhk55CgWog1bBDZdwYaIYBItGGYVRgj6bNP
+         1xLH7JzVwEy3p1Qzh0Th9h9pXPTdQxgIxyH9QTWHKCJikLS1rWqrLiP1i+xSCOZ276hX
+         8KqITFQR4oG0pF44+DVTsoMr/XCrMAFsptwQ62lhW8PtP44UT8ZRSKhTLSUgS+s9L58J
+         fQHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=t2rZO47RgtzqDPqSfBNHgUg9iibnEEMVMP/OXoI2XCQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=OQv6dw3m08X27dmyXQUdPBd7ZuKeKJbROzxkX6Vj5XKWhWe4SPobcKQ8IU2x+jad6y
+         09n8utbUq2Zqj55uHYxDFcnk0FQkcW3LWdKTURvS7Lq4Ca0dlcisNPGLYjMpVqctxDnQ
+         7oFvoj04WGKfaFGG0U+D552zdZyUetrSJN49PZGbStQh5XwcKqkJeI3V+sYg2gyZCQ5T
+         0Hahj1Lf4MEIWIU2WGkL6CCH1c3GdC/6sNgmDY8hW5nCAigSISqyOiSWKMgEJWgmXBB8
+         s7G7aFbqhkAtvbvYmhTyBemnPjwgvIT+CO+xvTdeEwLwF3WyYSEWgIMjqOvqt+DUyGlB
+         vPhw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PPfmMkiR;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mZzw0Avw;
+       spf=pass (google.com: domain of 01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@mailer.finshots.in
+Return-Path: <01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-459aac6e0besi48408681cf.149.2024.09.15.20.42.06
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 15 Sep 2024 20:42:07 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PPfmMkiR;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mZzw0Avw;
+       spf=pass (google.com: domain of 01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1726458126;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=MDfgca2GdQ8mRjQsYCNttxcQpFwbAkbqOBvEQ4RBjhY=;
+	b=PPfmMkiRaZQczC/drAN5k6ueDc/gieL3UtJNuaxMXwjXdJ9jLX2ttxlAF25A8MJu
+	Edi5KvedbwylcJXpsWy8YpWRDwkK9rgIyBPj3avbnnNqPGhr2CUuimyt2oMW6QegAoL
+	zsbJJWGYnv4/ChRUzX+Fl0Lq1HP1Q5Qa6hEEI6dQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1726458126;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=MDfgca2GdQ8mRjQsYCNttxcQpFwbAkbqOBvEQ4RBjhY=;
+	b=mZzw0AvwOStllwXTDy27Fb8Aatgn7+za7ewEHlkA403AqXqQ+zF8BYnxgiqdbLUd
+	kx3PtvKX4Im5/hUSZtH7KJPkuoMiX9fiiyjJO482C5fHNnhl65kQunwPocf4KbvqtCA
+	wAWsHrdKHhC536AoIJAWT7eyGiXR1H9mGEBValA8=
+Content-Type: multipart/alternative;
+ boundary="===============0700886493305428350=="
+MIME-Version: 1.0
+Subject: Indian road safety screams for help
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 16 Sep 2024 03:42:06 +0000
+Message-ID: <01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.16-23.251.230.210
+
+--===============0700886493305428350==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Indian roads need data and surveillance.
+
+But before we dive in, here’s something that might catch your attention.
+Something strange is happening in India’s healthcare sector. Private equity
+firms are snapping up majority stakes in hospital chains. Temasek, for instance,
+now holds a 59% stake in Manipal Hospitals, while Blackstone controls CARE
+Hospitals and KIMS in Kerala. So, why are investors so keen and what does it
+mean for us? Find out in our latest video, right here
+[https://youtu.be/_dzUsrVL5xY]!
+
+Now, on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Indian roads are dangerous. Even the Road Transport and Highways Minister, 
+Nitin
+Gadkari
+[https://timesofindia.indiatimes.com/business/india-business/road-safety-efforts-a-failure-transport-minister-nitin-gadkari/articleshow/113205958.cms]
+, admits that despite all the success in developing Indian road infrastructure,
+his biggest regret is failing to make Indian roads safer. And the numbers don’t
+lie.
+
+Nearly 1.7 lakh
+[https://www.business-standard.com/india-news/168-491-died-in-461-312-road-accidents-in-2022-road-ministry-report-123103100625_1.html] 
+Indians lost their lives in road accidents in 2022. That’s over 460 deaths a
+day! But that number might be far from the real figure, and the reality could be
+much worse. And before we explain why, let’s see how India compares to countries
+with better road safety.
+
+If you were on the road in India back in 1990, you were 40% more likely to die
+in a road accident compared to someone in developed countries like Sweden and
+other Scandinavian nations. And if that sounds scary, buckle up. Because fast
+forward three decades to 2021, and the risk had skyrocketed to a staggering
+600%! Yup, you’re now six times more likely to die
+[https://www.thehindu.com/news/national/road-safety-in-india-challenges/article68623486.ece] 
+on an Indian road than in these safer nations. And this chilling stat comes from
+the latest Indian Status Report on Road Safety 2024.
+
+Now you might think that it’s unfair to compare India to these countries. They
+have more money and probably spend less time on the road, right? Well, not
+exactly.
+
+An average person in a metro city in India spends about 40 kilometres
+[https://economictimes.indiatimes.com/industry/transportation/roadways/an-average-indian-spent-59-minutes-to-commute-one-way-to-work-in-2023-report/articleshow/107240005.cms] 
+a day commuting to and from work. In Sweden and the US, people travel even more
+and yet experience far fewer road deaths. And the argument about being a
+developing country doesn't fly either. Data
+[https://tripc.iitd.ac.in/assets/publication/RSI_2023_web.pdf] shows that income
+levels don’t directly affect road safety, and there are countries like Kenya and
+Nigeria with similar or lower Gross National Income (GNI) per capita than India
+that have far fewer accidents. Research from the Global Status of Road Safety
+Report 2023 backs this up, stating that historical trends from many countries
+show that despite the increase of vehicles, incomes and population, road traffic
+injuries (RTIs) have reduced.
+
+So, being a “developing country” isn’t a valid excuse for the danger on Indian
+roads. Plus, let’s not forget that in 2022, India received $500 million
+[https://irap.org/2022/06/1-billion-for-making-indias-roads-safer/] from The
+World Bank and Asian Development Bank specifically to improve road safety.
+Despite having only 1% of the global vehicular population
+[https://www.bbc.com/news/world-asia-india-67282165] and not being the top
+car-owning country
+[https://finshots.in/infographic/car-ownership-across-the-world/], India still
+ranks among the highest in the world for annual road accident deaths.
+
+So, what’s going on? And why do we think that the 1.7 lakh figure we mentioned
+earlier could actually be even higher?
+
+See, when an accident happens in India, the first thing people do is head to the
+police to file an FIR (First Information Report). But here’s where the problem
+begins. Once an FIR is filed, the cause of the accident has to be recorded as
+‘fault’ of a driver or ‘human error’ for more than 80% of accidents
+[https://tripc.iitd.ac.in/assets/publication/RSI_2023_web.pdf]. The real causes
+like poor road design or faulty vehicles rarely get recorded. So, we never
+really get the full picture of what’s causing these accidents. And when these
+flawed reports pass through layers of bureaucracy and end up with the National
+Crime Records Bureau (NCRB), they become the official stats.
+
+So, a lot gets lost along the way.
+
+In fact, studies show that official data could underreport up to 40%
+[https://tripc.iitd.ac.in/assets/publication/RSI_2023_web.pdf] of actual road
+deaths! For context, a study in Bengaluru found that the police data missed 5%
+of road deaths. And another study estimated that there were over 2 lakh deaths
+in 2019, which was 40% higher than the government’s official figure. Shocking,
+no?
+
+That’s exactly why we say that the real number is probably much worse than the
+number of deaths reported. And all that clearly shows why Indian road safety is
+screaming for help.
+
+So what’s the solution, you ask?
+
+Well, it all boils down to what we just discussed ― data and surveillance.
+Because to save lives on roads, we need better data. And that requires a
+well-running crash surveillance system. It’s one of the recommendations in the
+latest road safety report.
+
+The countries we mentioned earlier ― Sweden, the US and Australia, all have
+already adopted these systems, and they’ve seen dramatic improvements in road
+safety.
+
+Sweden’s “Vision Zero
+[https://smartcitysweden.com/best-practice/408/vision-zero-reducing-road-traffic-casualties-and-injuries/]
+” strategy for instance, aims for zero road fatalities. And their data-driven
+traffic monitoring has reduced deaths by 50% over the past two decades. Their
+Strada system integrates police and hospital data, giving them a full picture of
+road traffic injuries.
+
+The US also plans to implement advanced Vehicle-to-Everything (V2X)
+[https://www.npr.org/2024/08/16/nx-s1-5078616/cars-v2x-connected-vehicles-transportation-dot-nhtsa] 
+technology which allows cars to “talk” to each other and to traffic signals,
+improving emergency response times and leading to data driven policy decisions.
+
+And Australia has implemented real-time surveillance on highways. And it has
+helped reduce accidents as well as improve road design.
+
+When we say crash surveillance systems, imagine cameras and sensors that track
+accidents in real-time. They capture details like what caused the crash, how
+fast the vehicles were going, and how bad the injuries were. With this kind of
+information, authorities can make smarter decisions to keep roads safer and cut
+down on accidents.
+
+But in India we’re nowhere near having that level of real-time monitoring. Sure,
+some cities have cameras and sensors. But they cover only a small portion of the
+roads. And the use of AI (artificial intelligence) to analyse this data is still
+in its early stages. Awareness and adoption of V2X tech is also relatively low
+[https://auto.economictimes.indiatimes.com/news/auto-technology/india-is-still-some-time-away-from-experiencing-v2x-technology/112093862#:~:text=The%20automotive%20industry%20is%20witnessing,years%20as%20per%20industry%20experts.]
+. And while smart roads exist, they’re not fully integrated with real-time data
+collection.
+
+So yeah, the government can take a serious look at these crash surveillance
+systems.
+
+And hey, it’s not just about saving lives. Improving road safety also has a
+significant economic impact. According to a World Bank report
+[https://www.worldbank.org/en/news/press-release/2021/02/13/road-crashes-in-india-increase-household-poverty-and-debt]
+, road accidents disproportionately affect poor households, pushing them further
+into poverty and debt. In fact, over 70% of crash victims come from these
+disadvantaged backgrounds. So, road crashes take a toll not only emotionally but
+also financially on families.
+
+On top of this, India has set a vision to achieve zero road fatalities by 2030
+[https://www.hindustantimes.com/india-news/need-to-save-lives-in-india-gadkari-inaugurates-road-safety-month-101610957794715.html] 
+as part of its global road safety targets. However, without better data and an
+effective surveillance system, reaching that goal might remain out of reach.
+
+But it’s not just about government efforts. As Mr. Gadkari highlights, the lack
+of respect for traffic laws among motorists and pedestrians plays a significant
+role in the problem. Until we as a society start taking road safety seriously,
+no amount of technology will make our roads safer.
+
+What do you think?
+
+Until next time…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20Indian%20roads%20need%20data%20and%20surveillance.%20https%3A%2F%2Fditto.sh%2Fayjqd0]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/ltnhws] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/hve0gh&via=finshots&text=An%20explainer%20on%20why%20Indian%20roads%20need%20data%20and%20surveillance.]
+.
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today! Click here to book a FREE call
+[https://ditto.sh/28snmk] with our IRDAI-certified advisors to understand the
+importance of Term Insurance.
+--===============0700886493305428350==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/bTB4Xv0NVfHRTDoo9ZpVw=
+zBx-x0=3D391"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Indian road safety screams for help</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/crash-surve=
+illance-system.jpg" alt=3D"Indian road safety screams for help | Finshots D=
+aily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why Indian roads n=
+eed data and surveillance.</em></p><p><em>But before we dive in, here=E2=80=
+=99s something that might catch your attention. Something strange is happen=
+ing in India=E2=80=99s healthcare sector. Private equity firms are snapping=
+ up majority stakes in hospital chains. Temasek, for instance, now holds a =
+59% stake in Manipal Hospitals, while Blackstone controls CARE Hospitals an=
+d KIMS in Kerala. So, why are investors so keen and what does it mean for u=
+s? Find out in <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fyoutu.be%2F_dzUsrVL5xY/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c=
+03ae11f830-000000/p134pX_IYVSHRRUvkencuWdPiRA=3D391" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">our =
+latest video, right here</a>!</em></p><p><em>Now, on to today=E2=80=99s sto=
+ry.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px s=
+olid #e3e9ed; display:block; height:1px; padding:0; position:relative; widt=
+h:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h=
+3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0=
+ 0.2em">The Story</h3><p>Indian roads are dangerous. Even the Road Transpor=
+t and Highways Minister, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusiness%2Findia-business%2F=
+road-safety-efforts-a-failure-transport-minister-nitin-gadkari%2Farticlesho=
+w%2F113205958.cms/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-0=
+00000/3oGJRs2k7G19lYDktsEZmOe4ls8=3D391" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Nitin Gadkari</a=
+>, admits that despite all the success in developing Indian road infrastruc=
+ture, his biggest regret is failing to make Indian roads safer. And the num=
+bers don=E2=80=99t lie.</p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.business-standard.com%2Findia-news%2F168-491-died=
+-in-461-312-road-accidents-in-2022-road-ministry-report-123103100625_1.html=
+/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/W4sBfJsYJHd=
+Gjc2pjIjKAyqhHjQ=3D391" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">Nearly 1.7 lakh</a> Indians lost =
+their lives in road accidents in 2022. That=E2=80=99s over 460 deaths a day=
+! But that number might be far from the real figure, and the reality could =
+be much worse. And before we explain why, let=E2=80=99s see how India compa=
+res to countries with better road safety.</p><p>If you were on the road in =
+India back in 1990, you were 40% more likely to die in a road accident comp=
+ared to someone in developed countries like Sweden and other Scandinavian n=
+ations. And if that sounds scary, buckle up. Because fast forward three dec=
+ades to 2021, and the risk had skyrocketed to a staggering 600%! Yup, you=
+=E2=80=99re now<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.thehindu.com%2Fnews%2Fnational%2Froad-safety-in-india-challenges=
+%2Farticle68623486.ece/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f=
+830-000000/Zm1mGKMWnqMs9O2AGz4KPYa5qms=3D391" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"> six times =
+more likely to die</a> on an Indian road than in these safer nations. And t=
+his chilling stat comes from the latest <em>Indian Status Report on Road Sa=
+fety 2024</em>.</p><p>Now you might think that it=E2=80=99s unfair to compa=
+re India to these countries. They have more money and probably spend less t=
+ime on the road, right? Well, not exactly.</p><p>An average person in a met=
+ro city in India spends about <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Ftransportat=
+ion%2Froadways%2Fan-average-indian-spent-59-minutes-to-commute-one-way-to-w=
+ork-in-2023-report%2Farticleshow%2F107240005.cms/1/01000191f8ec60cb-a91037f=
+f-8a2f-45a6-b8b4-3c03ae11f830-000000/KBfKth-AN1d48wdJ_IhH37Jmn_4=3D391" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">40 kilometres</a> a day commuting to and from work. In Swede=
+n and the US, people travel even more and yet experience far fewer road dea=
+ths. And the argument about being a developing country doesn't fly either. =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftripc.ii=
+td.ac.in%2Fassets%2Fpublication%2FRSI_2023_web.pdf/1/01000191f8ec60cb-a9103=
+7ff-8a2f-45a6-b8b4-3c03ae11f830-000000/hkpIxG_WEFpGvV8K6ucy1BkJlBA=3D391" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">Data</a> shows that income levels don=E2=80=99t directly a=
+ffect road safety, and there are countries like Kenya and Nigeria with simi=
+lar or lower Gross National Income (GNI) per capita than India that have fa=
+r fewer accidents. Research from the Global Status of Road Safety Report 20=
+23 backs this up, stating that historical trends from many countries show t=
+hat despite the increase of vehicles, incomes and population, road traffic =
+injuries (RTIs) have reduced.</p><p>So, being a =E2=80=9Cdeveloping country=
+=E2=80=9D isn=E2=80=99t a valid excuse for the danger on Indian roads. Plus=
+, let=E2=80=99s not forget that in 2022, India received <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Firap.org%2F2022%2F06%2F1-bi=
+llion-for-making-indias-roads-safer%2F/1/01000191f8ec60cb-a91037ff-8a2f-45a=
+6-b8b4-3c03ae11f830-000000/nDJ_D2NB3hXVVPuYuvDgHNMs97Y=3D391" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">$500 million</a> from The World Bank and Asian Development Bank specif=
+ically to improve road safety. Despite having <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Fworld-asia-india=
+-67282165/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/ia=
+OqliGjGwRUJDHeVV2WY2MCa9E=3D391" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">only 1% of the global ve=
+hicular population</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Ffinshots.in%2Finfographic%2Fcar-ownership-across-the-wor=
+ld%2F/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/k46cf9=
+v4cAQ_dhN1LpTBQPuQ340=3D391" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">not being the top car-owning=
+ country</a>, India still ranks among the highest in the world for annual r=
+oad accident deaths.</p><p>So, what=E2=80=99s going on? And why do we think=
+ that the 1.7 lakh figure we mentioned earlier could actually be even highe=
+r?</p><p>See, when an accident happens in India, the first thing people do =
+is head to the police to file an FIR (First Information Report). But here=
+=E2=80=99s where the problem begins. Once an FIR is filed, the cause of the=
+ accident has to be recorded as =E2=80=98fault=E2=80=99 of a driver or =E2=
+=80=98human error=E2=80=99 for more than <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Ftripc.iitd.ac.in%2Fassets%2Fpublication%2F=
+RSI_2023_web.pdf/2/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-00=
+0000/AnwV8JKYukrvWPMNuV-gBIX-Rn0=3D391" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">80% of accidents<=
+/a>. The real causes like poor road design or faulty vehicles rarely get re=
+corded. So, we never really get the full picture of what=E2=80=99s causing =
+these accidents. And when these flawed reports pass through layers of burea=
+ucracy and end up with the National Crime Records Bureau (NCRB), they becom=
+e the official stats.</p><p>So, a lot gets lost along the way.</p><p>In fac=
+t, studies show that official data could underreport up to<a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftripc.iitd.ac.in%2Fassets=
+%2Fpublication%2FRSI_2023_web.pdf/3/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b=
+4-3c03ae11f830-000000/W_W4FMU4l7Y3h1ffPzoiTn4-Kvs=3D391" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+ 40%</a> of actual road deaths! For context, a study in Bengaluru found tha=
+t the police data missed 5% of road deaths. And another study estimated tha=
+t there were over 2 lakh deaths in 2019, which was 40% higher than the gove=
+rnment=E2=80=99s official figure. Shocking, no?</p><p>That=E2=80=99s exactl=
+y why we say that the real number is probably much worse than the number of=
+ deaths reported. And all that clearly shows why Indian road safety is scre=
+aming for help.</p><p>So what=E2=80=99s the solution, you ask?</p><p>Well, =
+it all boils down to what we just discussed =E2=80=95 data and surveillance=
+. Because to save lives on roads, we need better data. And that requires a =
+well-running crash surveillance system. It=E2=80=99s one of the recommendat=
+ions in the latest road safety report.</p><p>The countries we mentioned ear=
+lier =E2=80=95 Sweden, the US and Australia, all have already adopted these=
+ systems, and they=E2=80=99ve seen dramatic improvements in road safety.</p=
+><p>Sweden=E2=80=99s =E2=80=9C<a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fsmartcitysweden.com%2Fbest-practice%2F408%2Fvision-ze=
+ro-reducing-road-traffic-casualties-and-injuries%2F/1/01000191f8ec60cb-a910=
+37ff-8a2f-45a6-b8b4-3c03ae11f830-000000/T83J-Cv2CLh77nTcs5vVF1PERk4=3D391" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">Vision Zero</a>=E2=80=9D strategy for instance, aims for =
+zero road fatalities. And their data-driven traffic monitoring has reduced =
+deaths by 50% over the past two decades. Their Strada system integrates pol=
+ice and hospital data, giving them a full picture of road traffic injuries.=
+</p><p>The US also plans to implement <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.npr.org%2F2024%2F08%2F16%2Fnx-s1-5078616%=
+2Fcars-v2x-connected-vehicles-transportation-dot-nhtsa/1/01000191f8ec60cb-a=
+91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/MuzXXK8qjIvqS1PaorGtFxpdQ5c=3D39=
+1" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">advanced Vehicle-to-Everything (V2X)</a> technology wh=
+ich allows cars to =E2=80=9Ctalk=E2=80=9D to each other and to traffic sign=
+als, improving emergency response times and leading to data driven policy d=
+ecisions.</p><p>And Australia has implemented real-time surveillance on hig=
+hways. And it has helped reduce accidents as well as improve road design.</=
+p><p>When we say crash surveillance systems, imagine cameras and sensors th=
+at track accidents in real-time. They capture details like what caused the =
+crash, how fast the vehicles were going, and how bad the injuries were. Wit=
+h this kind of information, authorities can make smarter decisions to keep =
+roads safer and cut down on accidents.</p><p>But in India we=E2=80=99re now=
+here near having that level of real-time monitoring. Sure, some cities have=
+ cameras and sensors. But they cover only a small portion of the roads. And=
+ the use of AI (artificial intelligence) to analyse this data is still in i=
+ts early stages. Awareness and <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fauto.economictimes.indiatimes.com%2Fnews%2Fauto-tech=
+nology%2Findia-is-still-some-time-away-from-experiencing-v2x-technology%2F1=
+12093862%23:~:text=3DThe%2520automotive%2520industry%2520is%2520witnessing,=
+years%2520as%2520per%2520industry%2520experts./1/01000191f8ec60cb-a91037ff-=
+8a2f-45a6-b8b4-3c03ae11f830-000000/x-2VzDmb54m5Mtmo1Ow4tkChAxQ=3D391" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">adoption of V2X tech is also relatively low</a>. And while sma=
+rt roads exist, they=E2=80=99re not fully integrated with real-time data co=
+llection.</p><p>So yeah, the government can take a serious look at these cr=
+ash surveillance systems.</p><p>And hey, it=E2=80=99s not just about saving=
+ lives. Improving road safety also has a significant economic impact. Accor=
+ding to a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.worldbank.org%2Fen%2Fnews%2Fpress-release%2F2021%2F02%2F13%2Froad-cra=
+shes-in-india-increase-household-poverty-and-debt/1/01000191f8ec60cb-a91037=
+ff-8a2f-45a6-b8b4-3c03ae11f830-000000/zmbZhurfUmhH2fX_BihWpsfvjzQ=3D391" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">World Bank report</a>, road accidents disproportionately af=
+fect poor households, pushing them further into poverty and debt. In fact, =
+over 70% of crash victims come from these disadvantaged backgrounds. So, ro=
+ad crashes take a toll not only emotionally but also financially on familie=
+s.</p><p>On top of this, India has set a vision to achieve <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustantimes.com%2=
+Findia-news%2Fneed-to-save-lives-in-india-gadkari-inaugurates-road-safety-m=
+onth-101610957794715.html/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae=
+11f830-000000/s3sZxPXFsIIzwBmTU5Ui4K0YZPo=3D391" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">zero roa=
+d fatalities by 2030</a> as part of its global road safety targets. However=
+, without better data and an effective surveillance system, reaching that g=
+oal might remain out of reach.</p><p>But it=E2=80=99s not just about govern=
+ment efforts. As Mr. Gadkari highlights, the lack of respect for traffic la=
+ws among motorists and pedestrians plays a significant role in the problem.=
+ Until we as a society start taking road safety seriously, no amount of tec=
+hnology will make our roads safer.</p><p>What do you think?</p><p>Until nex=
+t time=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fse=
+nd%3Ftext=3DAn%2520explainer%2520on%2520why%2520Indian%2520roads%2520need%2=
+520data%2520and%2520surveillance.%2520https%253A%252F%252Fditto.sh%252Fayjq=
+d0/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/1puPZLnqt=
+8fO38qXFFRAJ39cgjc=3D391" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareA=
+rticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fltnhws/1/01000191f8ec60=
+cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/GSfd0xZ_GrpDvsLmgxleBsQF0Jo=
+=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2Fhve0gh%26via=3Dfinshots%26text=3DAn%2520explainer%2520o=
+n%2520why%2520Indian%2520roads%2520need%2520data%2520and%2520surveillance./=
+1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/qCVFZvc9mr0p=
+8M0Z67ddhia0Gw4=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">X</a>.</em></p><!--kg-card-begin: =
+hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; he=
+ight:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"your-ultimate-term-in=
+surance-checklist-" style=3D"font-size:26px; font-weight:700; margin:0.5em =
+0 0.2em">Your ultimate Term Insurance checklist!</h3><!--kg-card-begin: ima=
+ge--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finsho=
+ts.app/images/2024/09/Image_20240912_124515_169.png" class=3D"kg-image" sty=
+le=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" heigh=
+t=3D"auto"></figure><!--kg-card-end: image--><p>Secure the future of your f=
+amily today! <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fditto.sh%2F28snmk/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f=
+830-000000/JQ9XOKVBUNh-PGBYxLX1LgJI--Q=3D391" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">Click here =
+to book a FREE call</a> with our IRDAI-certified advisors to understand the=
+ importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191f8ec60cb-a91037ff-8a2f-45a6-b8=
+b4-3c03ae11f830-000000/9MJRf2-5IbFeqrGJBsYIvEY2DQA=3D391" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191f8ec60cb-a91037ff-8a2f-45a=
+6-b8b4-3c03ae11f830-000000/2OCDsmVAe7Fbj72K6AHVwCY9rZQ=3D391" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191f8=
+ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/ew_NxCs5CyaH-XIXuXxiFe04=
+WFA=3D391" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F3de8dd4e-ef5d-4e74-84dd-8c7699453748%2F/1/010001=
+91f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/k-WVXQjeCbxLv0VHpKDP=
+-EmwpPY=3D391" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91f8ec60cb-a91037ff-8a2f-45a6-b8b4-3c03ae11f830-000000/om-hopkoDBF8JtuiulAm=
+UoIsM4o=3D391" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0700886493305428350==--

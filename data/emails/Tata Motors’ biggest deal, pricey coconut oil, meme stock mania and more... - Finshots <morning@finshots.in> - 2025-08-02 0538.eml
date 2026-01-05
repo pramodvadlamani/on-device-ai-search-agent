@@ -1,0 +1,554 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3216:b0:218:386f:fb9d with SMTP id hl22csp154788pzc;
+        Fri, 1 Aug 2025 20:38:34 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHBUO/j6EqGkUXxIPZaYaDTtcu2mcGwyNWUHeXvitVIqaJA3onn+hajzWAXGXN10XebQPrH
+X-Received: by 2002:a05:620a:4955:b0:7e1:9c2d:a862 with SMTP id af79cd13be357-7e6963530dcmr229500185a.39.1754105914535;
+        Fri, 01 Aug 2025 20:38:34 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1754105914; cv=none;
+        d=google.com; s=arc-20240605;
+        b=PUAShjVv5hfap1qaM5QNE/KQrbUTxZs2mnhy5nMjDuLYW7UO8VvI6j57pL70zXzZ+o
+         X5ylqSBBcJwvWStG75Cq4/GEHUNngnIpMC1eKK+8InKIFaSYvD77EuWpGxIOjqI5jrPa
+         evVE9EHNQUQ3zH00XIS1bYBklZ+cGnZ8wdok55u67PMLY/+V7bVudt33bMrShS7IX54w
+         Y2gLOsvKDXi1NAOYUk8Pj6XN2VZVRCycvtjsRigLyAvfwgxbGkSabBbkDApMKvkM1Qbm
+         4dcGm0jZC6nvj5OBst59KZXJy6TnAGRY4FFB/GvFkYwOT+KSzoiyMu7XPZHaxo1Sp91q
+         WtAA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=KO7tKwBW2VCU4Pl55/zuW7WXYPIMR1JJU6/7NklmyPs=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=PD+aktevqV9A7oRo2T3x+KD7hhHRTJa5aP++HQt3W9CXJm1DIzrciQzon0RhSy7hBQ
+         cuMXel1VxlGgnngncBYJ22VKO/V5AVfWhbg0E10/608vDvYMFTGbvMBQY6sJ4Zr5d84q
+         bD89tHIcJ7abrJgVm8/BQ5kKLTprrOT8Qj4GuCXBR8wS/VASd51Vri5Zyzvo8TBHTtqg
+         u7FXM7OQnaTRWIITkQXsMVx0I9rYN18aOf5zJW10plMDcd9GarNG1pDSEm6mIgSRmaz9
+         Rc60vAye8r0FUmbc8hB7LU0JlKer13InAd8Kg1/tHuIbLocqAK8Sntj/MELW6dCfKgYy
+         m9BA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=RqU03XhM;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=b4dzr+dF;
+       spf=pass (google.com: domain of 0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@mailer.finshots.in designates 54.240.10.117 as permitted sender) smtp.mailfrom=0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@mailer.finshots.in
+Return-Path: <0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@mailer.finshots.in>
+Received: from a10-117.smtp-out.amazonses.com (a10-117.smtp-out.amazonses.com. [54.240.10.117])
+        by mx.google.com with ESMTPS id af79cd13be357-7e67f6c829dsi284311285a.661.2025.08.01.20.38.34
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Aug 2025 20:38:34 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@mailer.finshots.in designates 54.240.10.117 as permitted sender) client-ip=54.240.10.117;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=RqU03XhM;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=b4dzr+dF;
+       spf=pass (google.com: domain of 0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@mailer.finshots.in designates 54.240.10.117 as permitted sender) smtp.mailfrom=0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1754105914;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=s3e2yo/c6JKaC+lYIug+YPeZQF6JTRErSRczEelbZZw=;
+	b=RqU03XhMv7juS455mrCgR5KNf7ZT8LMNFBEZzPbivrSZdepSF1uUkSx1X352nPxY
+	29DrAuR0hKBBZwtHXjf4mBpcqMMd03qtfkr1Wl8Ft5yoif++5iXo5zKIZ0PE+N+WYJW
+	3GD+/0WsEUmQ85xnJR+SHa65uAaMqjWXR8F79ynk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1754105914;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=s3e2yo/c6JKaC+lYIug+YPeZQF6JTRErSRczEelbZZw=;
+	b=b4dzr+dF+CMNpJ01QhqyrhZBs1GbE/GitjigCsWCmZ9yswzg9Xgd5wjNLI3xCMEr
+	wg4cPoh7whF/xS/IQfDuipMQAj3RpBk9ET7tDH6VWCbFZnyYshc/1Tg60ABb4Ik0pGV
+	rTeZ6+O0xqJnD/cLycSc8vHTIfrD+uSLWBubP8E8=
+Content-Type: multipart/alternative;
+ boundary="===============6078581609388154058=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Tata_Motors=E2=80=99_biggest_deal=2C_pricey_coconut_oil=2C_meme_st?=
+ =?utf-8?q?ock_mania_and_more=2E=2E=2E?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 2 Aug 2025 03:38:33 +0000
+Message-ID: <0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.08.02-54.240.10.117
+
+--===============6078581609388154058==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrapup, we tell you why Adani quietly grounded its super app dreams, what the NSDL IPO tells us about the invisible backbone of Indian capital markets, why your coconut oil is suddenly costing more than perfume, how memes are driving stock prices again and whether Indian IT’s golden era is truly over.
+
+And in this week’s Markets edition, we break down Tata Motors’ biggest bet — its ₹38,000 crore acquisition of Italy’s Iveco Group — and ask: does it finally give Tata a global edge in commercial vehicles, or is it a risky stretch? Click here to read the full Markets story.
+
+With that out of the way, let’s recap what we wrote this week.
+
+
+Super apps aren’t that super in India... Just ask Adani
+
+Remember Adani One? The super app that promised to do everything from airport check-ins to UPI payments?
+
+Well, after three years and $100 million in investment, the app is now grounded. The company folded it back into its airport business after it failed to take off. 
+
+The reason? It couldn’t scale beyond 30 million users (far from its 500 million target by 2030).
+
+But Adani isn’t alone. Tata Neu and MyJio haven’t exactly taken off either. So why aren’t such huge companies with deep pockets able to crack the code?
+
+Find out in our Monday newsletter.
+
+
+The NSDL IPO is here! Is the pioneer still the best in town?
+
+On Tuesday, we explored the ₹4,011 crore NSDL IPO: an offer for sale by existing shareholders of the depository that digitised India’s capital markets.
+
+NSDL may have been the first mover, but CDSL has been grabbing retail market share since the pandemic. And while NSDL holds far more in asset value (₹464 trillion vs. CDSL’s ₹71 trillion), its banking arm contributes little to profits, dragging overall returns.
+
+So should you bet on a legacy infrastructure player with institutional clout or wait for leaner, retail-driven growth stories?
+
+We broke down the pros, cons and financials in our Tuesday’s story.
+
+
+The curious case of rising coconut oil prices
+
+If you’ve been wincing at the ₹500 price tag on a bottle of coconut oil, you’re not alone.
+
+We dug into why prices have skyrocketed from a raw material crunch to booming export demand. And while all this is playing out, India’s ban on coconut imports is only adding fuel to the fire.
+
+So should the government temporarily ease import rules? And will that fix the mess or just paper over deeper cracks?
+
+We answered that and more in our Wednesday newsletter.
+
+
+Are memes driving stocks higher?
+
+On Thursday, we took you back to the wild world of meme stocks.
+
+GameStop might be old news, but the meme crowd is back. And this time, it’s chasing names like Krispy Kreme, GoPro and Opendoor. These stocks aren’t rallying on fundamentals. They're spiking on tweets, TikToks and short-squeeze potential.
+
+And it's not just a US story. 
+
+India has its own wave too. And the line between online enthusiasm and outright manipulation is getting blurrier than ever.
+
+So if you’ve ever wondered whether a stock went up because “the internet got bored”, this story’s for you.
+
+
+Is this the end of the Indian IT Industry?
+
+On Friday, we zoomed out to look at the $250-billion Indian IT industry and the cracks showing up.
+
+From mass layoffs at TCS to frozen hikes at HCL and shrinking US tech budgets, it’s clear the old outsourcing model is under pressure. 
+
+But the bigger threat? Global Capability Centres (GCCs), or the in-house tech hubs by MNCs, that are growing faster, paying more and cutting out Indian IT vendors.
+
+Meanwhile, companies like Zoho are quietly showing a new path forward. So, is it time for India’s IT giants to ditch the billing hours model and build their own software empires?
+
+We laid it all out in our Friday story. You can read it here.
+
+
+Bonus: One big story we skipped… on purpose!
+
+Okay, we know what you’re thinking. Why haven’t we talked about the big headline this week — where US President Donald Trump announced a 25% reciprocal tariff on India starting yesterday (August 1st)? Oh, and threw in an extra penalty for buying oil and military gear from Russia, even though the US wants the world to cut ties with them over the war in Ukraine.
+
+But the thing is that we’ve already written quite a bit about the effects of tariffs in the past — how they could hurt Indian exports, slow down GDP growth or even push up consumer prices in the US.
+
+So instead of repeating ourselves, we’ve compiled a list of Finshots stories that’ll give you all the context you need to make sense of this latest blow.
+
+ 1. Why Trump likes tariffs: An explainer on why Donald Trump is such a fan of tariffs
+ 2. Why Trump sent Canada and Mexico into a tariff panic: An explainer on what’s going on with tariffs and how they could impact the global economy
+ 3. A simple explainer on tariffs and the new world order: An explainer where we tell you the real reason Donald Trump sent Canada and Mexico into a tariff frenzy
+ 4. How can India’s pharma companies survive under Trump’s uncertainty?: Will Trump's clampdown on pharma force domestic drugmakers to climb the value ladder faster?
+
+
+Finshots Weekly Quiz 🧠
+
+Here’s your chance to win some exclusive Finshots merch. All you have to do is click on 👉🏽this link, answer all the questions correctly by 12 noon on August 8th (Friday) and tune in to our Sunday newsletter aka Sunny Side Up next week to check if you got lucky.
+
+That’s it from us this week. Have a great weekend!
+
+Liked this wrap-up?
+
+Don’t forget to share it on WhatsApp, LinkedIn and X.
+
+
+🔊Introducing Pitch Perfect 2025!
+
+If you've been following us for a while, you know our story didn't begin in a corporate boardroom. It started in a college dorm room with 3 broke students who chose to skip placements and chase something bigger.
+
+That something was Finshots.
+
+Today, Finshots reaches over 500,000 readers, and through Ditto, we've empowered 800,000+ Indians to make smarter insurance decisions.
+
+Now, we're looking for the next game-changing idea to back.
+
+Introducing Pitch Perfect 2025 – a flagship startup pitch challenge powered by Zerodha.
+
+So, if you've got a BIG idea that could help Indians get better with money, pitch it to us!
+
+What's at stake:
+
+✅₹10,00,000 in prizes
+✅Potential funding from Zerodha Rainmatter
+✅All-expenses-paid trip to Bangalore to pitch directly to Nithin Kamath and industry veterans
+
+Ready? 👉Apply Now!
+--===============6078581609388154058==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/1ZKEzO5e7uAivcxtAGEyq=
+CKEzFc=3D437"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Tata Motors=E2=80=99 biggest deal, pricey coconut oil, meme stock=
+ mania and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/08/weekly-wrap=
+up1--6-.jpg" alt=3D"Tata Motors=E2=80=99 biggest deal, pricey coconut oil, =
+meme stock mania and more... | Finshots Daily Newsletter" style=3D"width:90=
+%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>In this week=E2=80=99s wrapup, we tell you why Adani quietly gr=
+ounded its super app dreams, what the NSDL IPO tells us about the invisible=
+ backbone of Indian capital markets, why your coconut oil is suddenly costi=
+ng more than perfume, how memes are driving stock prices again and whether =
+Indian IT=E2=80=99s golden era is truly over.</p><p>And in this week=E2=80=
+=99s <em style=3D"color:color(var(--darkgrey) l(-5%))">Markets</em> edition=
+, we break down Tata Motors=E2=80=99 biggest bet =E2=80=94 its =E2=82=B938,=
+000 crore acquisition of Italy=E2=80=99s Iveco Group =E2=80=94 and ask: doe=
+s it finally give Tata a global edge in commercial vehicles, or is it a ris=
+ky stretch? <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ffinshots.in%2Fmarkets%2Fdid-tata-motors-just-bet-the-house-on-iveco%2F/=
+1/0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/BBbaL-IH8M60=
+Y8gVHQmR6ZXX3L0=3D437" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><strong style=3D"color:color(var(-=
+-darkgrey) l(-5%))"><u>Click here</u></strong></a> to read the full Markets=
+ story.</p><p>With that out of the way, let=E2=80=99s recap what we wrote t=
+his week.</p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:b=
+lock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" =
+height=3D"1" width=3D"100%"><h3 id=3D"super-apps-aren%E2%80%99t-that-super-=
+in-india-just-ask-adani" style=3D"font-size:26px; font-weight:700; margin:0=
+.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">Super a=
+pps aren=E2=80=99t that super in India... Just ask Adani</strong></h3><p>Re=
+member <em style=3D"color:color(var(--darkgrey) l(-5%))">Adani One</em>? Th=
+e super app that promised to do everything from airport check-ins to UPI pa=
+yments?</p><p>Well, after three years and $100 million in investment, the a=
+pp is now grounded. The company folded it back into its airport business af=
+ter it failed to take off.=C2=A0</p><p>The reason? It couldn=E2=80=99t scal=
+e beyond 30 million users (far from its 500 million target by 2030).</p><p>=
+But Adani isn=E2=80=99t alone. Tata Neu and MyJio haven=E2=80=99t exactly t=
+aken off either. So why aren=E2=80=99t such huge companies with deep pocket=
+s able to crack the code?</p><p>Find out in our <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fsuper-apps-=
+arent-that-super-in-india-just-ask-adani-one-tata-neu-myjio-reliance%2F/1/0=
+100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/6QpeuWP4qmjSjwE=
+mDsk5Eiz9tvM=3D437" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><u>Monday newsletter</u></a>.</p><h3 =
+id=3D"the-nsdl-ipo-is-here-is-the-pioneer-still-the-best-in-town" style=3D"=
+font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"col=
+or:color(var(--darkgrey) l(-5%))">The NSDL IPO is here! Is the pioneer stil=
+l the best in town?</strong></h3><p>On Tuesday, we explored the =E2=82=B94,=
+011 crore NSDL IPO: an offer for sale by existing shareholders of the depos=
+itory that digitised India=E2=80=99s capital markets.</p><p>NSDL may have b=
+een the first mover, but CDSL has been grabbing retail market share since t=
+he pandemic. And while NSDL holds far more in asset value (=E2=82=B9464 tri=
+llion vs. CDSL=E2=80=99s =E2=82=B971 trillion), its banking arm contributes=
+ little to profits, dragging overall returns.</p><p>So should you bet on a =
+legacy infrastructure player with institutional clout or wait for leaner, r=
+etail-driven growth stories?</p><p>We broke down the pros, cons and financi=
+als in our <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ffinshots.in%2Farchive%2Fthe-nsdl-ipo-is-here-is-the-pioneer-still-the-be=
+st-in-town-cdsl-depository%2F/1/0100019868dc2280-165eb908-b481-441c-83f8-47=
+4e91800838-000000/NlAliSrMm5-xqtNe7UaHl283cIE=3D437" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>T=
+uesday=E2=80=99s story</u></a>.</p><h3 id=3D"the-curious-case-of-rising-coc=
+onut-oil-prices" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0=
+.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">The curious cas=
+e of rising coconut oil prices</strong></h3><p>If you=E2=80=99ve been winci=
+ng at the =E2=82=B9500 price tag on a bottle of coconut oil, you=E2=80=99re=
+ not alone.</p><p>We dug into why prices have skyrocketed from a raw materi=
+al crunch to booming export demand. And while all this is playing out, Indi=
+a=E2=80=99s ban on coconut imports is only adding fuel to the fire.</p><p>S=
+o should the government temporarily ease import rules? And will that fix th=
+e mess or just paper over deeper cracks?</p><p>We answered that and more in=
+ our <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffin=
+shots.in%2Farchive%2Fthe-curious-case-of-rising-coconut-oil-prices-copra%2F=
+/1/0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/WMt3CVqMLT-=
+zRIiZZr8EDheV_uw=3D437" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>Wednesday newsletter</u></a>.<=
+/p><h3 id=3D"are-memes-driving-stocks-higher" style=3D"font-size:26px; font=
+-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkg=
+rey) l(-5%))">Are memes driving stocks higher?</strong></h3><p>On Thursday,=
+ we took you back to the wild world of meme stocks.</p><p>GameStop might be=
+ old news, but the meme crowd is back. And this time, it=E2=80=99s chasing =
+names like Krispy Kreme, GoPro and Opendoor. These stocks aren=E2=80=99t ra=
+llying on fundamentals. They're spiking on tweets, TikToks and short-squeez=
+e potential.</p><p>And it's not just a US story.=C2=A0</p><p>India has its =
+own wave too. And the line between online enthusiasm and outright manipulat=
+ion is getting blurrier than ever.</p><p>So if you=E2=80=99ve ever wondered=
+ whether a stock went up because =E2=80=9Cthe internet got bored=E2=80=9D, =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots=
+.in%2Farchive%2Fare-memes-driving-stocks-higher%2F/1/0100019868dc2280-165eb=
+908-b481-441c-83f8-474e91800838-000000/TrI28eSN336oumgtAXXDbzr2vRo=3D437" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>this story=E2=80=99s for you</u></a>.</p><h3 id=3D"is-t=
+his-the-end-of-the-indian-it-industry" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(=
+-5%))">Is this the end of the Indian IT Industry?</strong></h3><p>On Friday=
+, we zoomed out to look at the $250-billion Indian IT industry and the crac=
+ks showing up.</p><p>From mass layoffs at TCS to frozen hikes at HCL and sh=
+rinking US tech budgets, it=E2=80=99s clear the old outsourcing model is un=
+der pressure.=C2=A0</p><p>But the bigger threat? Global Capability Centres =
+(GCCs), or the in-house tech hubs by MNCs, that are growing faster, paying =
+more and cutting out Indian IT vendors.</p><p>Meanwhile, companies like Zoh=
+o are quietly showing a new path forward. So, is it time for India=E2=80=99=
+s IT giants to ditch the billing hours model and build their own software e=
+mpires?</p><p>We laid it all out in our Friday story. You can <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive=
+%2Fis-this-the-end-of-the-indian-it-industry%2F/1/0100019868dc2280-165eb908=
+-b481-441c-83f8-474e91800838-000000/zeb5t939MvEqaJXqAhlV3oxrNi4=3D437" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>read it here</u></a>.</p><h3 id=3D"bonus-one-big-story-we-=
+skipped%E2%80%A6-on-purpose" style=3D"font-size:26px; font-weight:700; marg=
+in:0.5em 0 0.2em">Bonus: One big story we skipped=E2=80=A6 on purpose!</h3>=
+<p>Okay, we know what you=E2=80=99re thinking. Why haven=E2=80=99t we talke=
+d about the big headline this week =E2=80=94 where US President Donald Trum=
+p announced a 25% reciprocal tariff on India starting yesterday (August 1st=
+)? Oh, and threw in an extra penalty for buying oil and military gear from =
+Russia, even though the US wants the world to cut ties with them over the w=
+ar in Ukraine.</p><p>But the thing is that we=E2=80=99ve already written qu=
+ite a bit about the effects of tariffs in the past =E2=80=94 how they could=
+ hurt Indian exports, slow down GDP growth or even push up consumer prices =
+in the US.</p><p>So instead of repeating ourselves, we=E2=80=99ve compiled =
+a list of Finshots stories that=E2=80=99ll give you all the context you nee=
+d to make sense of this latest blow.</p><ol><li style=3D"margin-top:0"><a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%=
+2Farchive%2Fwhy-donald-trump-likes-tariffs-us-president-presidential-electi=
+on-2024-india-america%2F/1/0100019868dc2280-165eb908-b481-441c-83f8-474e918=
+00838-000000/GXQuzGCjDtjXJwJLhjn2tnH1R4A=3D437" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Why Tr=
+ump likes tariffs</u></a>: An explainer on why Donald Trump is such a fan o=
+f tariffs</li><li><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fwhy-trump-sent-canada-and-mexico-into-a-t=
+ariff-panic%2F/1/0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-0000=
+00/U34Nsdd-chgh-MlnQFh_73xeVog=3D437" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>Why Trump sent C=
+anada and Mexico into a tariff panic</u></a>: An explainer on what=E2=80=99=
+s going on with tariffs and how they could impact the global economy</li><l=
+i><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinsho=
+ts.in%2Farchive%2Fa-simple-explainer-on-tariffs-and-the-new-world-order%2F/=
+1/0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/xd4AfzeKxH1S=
+Ro62CB6t9o-cB3A=3D437" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>A simple explainer on tariffs a=
+nd the new world order</u></a>: An explainer where we tell you the real rea=
+son Donald Trump sent Canada and Mexico into a tariff frenzy</li><li><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F=
+archive%2Fhow-can-indias-pharma-companies-survive-under-trumps-uncertainty%=
+2F/1/0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/qA1ycDqtZ=
+gMFbNd_QcZomGWqBfQ=3D437" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>How can India=E2=80=99s phar=
+ma companies survive under Trump=E2=80=99s uncertainty?</u></a>: Will Trump=
+'s clampdown on pharma force domestic drugmakers to climb the value ladder =
+faster?</li></ol><h3 id=3D"finshots-weekly-quiz-%F0%9F%A7%A0" style=3D"font=
+-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">Finshots Weekly Quiz =F0=9F=A7=A0</strong></h=
+3><p>Here=E2=80=99s your chance to win some exclusive Finshots merch. All y=
+ou have to do is click on <strong style=3D"color:color(var(--darkgrey) l(-5=
+%))">=F0=9F=91=89=F0=9F=8F=BD</strong><a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fquiz.qshala.com%2Fqtest%2F8b5b6a1c02b447d288f=
+e0cd1d2c96bac/1/0100019868dc2280-165eb908-b481-441c-83f8-474e91800838-00000=
+0/KbPBsk3VOjIcQ4Zbad3ravA1tgQ=3D437" rel=3D"noreferrer" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+strong style=3D"color:color(var(--darkgrey) l(-5%))">this link</strong></a>=
+, answer all the questions correctly by 12 noon on August 8th (Friday) and =
+tune in to our Sunday newsletter aka Sunny Side Up next week to check if yo=
+u got lucky.</p><p>That=E2=80=99s it from us this week. Have a great weeken=
+d!</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Liked this wrap-=
+up?</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=
+=99t forget to share it on </em><a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DTata%2520Motors-Iv=
+eco%2520deal%252C%2520tech%2520hubs%2520challenging%2520IT%2520industry%252=
+C%2520NSDL%2520IPO%2520and%2520more%2520in%2520this%2520week's%2520wrapup.%=
+2520https%253A%252F%252Fditto.sh%252Fs55rrc/1/0100019868dc2280-165eb908-b48=
+1-441c-83f8-474e91800838-000000/LhKU7FegXsFLsOn9KG6ZopKstNw=3D437" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></=
+a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshare=
+Article%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ffgz9vq/1/0100019868dc2=
+280-165eb908-b481-441c-83f8-474e91800838-000000/KjosSekAFmWimIF9Q9jmtSKeJrQ=
+=3D437" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> and </=
+em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fuh8fyy%26via=3Dfinsh=
+ots%26text=3DTata%2520Motors-Iveco%2520deal%252C%2520tech%2520hubs%2520chal=
+lenging%2520IT%2520industry%252C%2520NSDL%2520IPO%2520and%2520more%2520in%2=
+520this%2520week's%2520wrapup./1/0100019868dc2280-165eb908-b481-441c-83f8-4=
+74e91800838-000000/KB_YXPKiC_XqI8yJvL5ghQJ7_bM=3D437" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><em=
+ style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-top=
+:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relative=
+; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"%F0%9F%9=
+4%8Aintroducing-pitch-perfect-2025" style=3D"font-size:26px; font-weight:70=
+0; margin:0.5em 0 0.2em">=F0=9F=94=8A<strong style=3D"color:color(var(--dar=
+kgrey) l(-5%))">Introducing Pitch Perfect 2025!</strong></h3><figure class=
+=3D"kg-card kg-image-card"><a href=3D"http://rn619dmj.r.us-east-1.awstrack.=
+me/L0/http:%2F%2Fbit.ly%2F4o6iTR1/1/0100019868dc2280-165eb908-b481-441c-83f=
+8-474e91800838-000000/5yQRbI_7iP6s-Q0CtahtsudyTcE=3D437"><img src=3D"https:=
+//cdn.finshots.app/images/2025/07/Finshots-Newsletter-Banner.png" class=3D"=
+kg-image" alt=3D"" loading=3D"lazy" width=3D"2401" height=3D"auto" style=3D=
+"display:block; height:auto; margin:1.5em auto; max-width:700px"></a></figu=
+re><p>If you've been following us for a while, you know our story didn't be=
+gin in a corporate boardroom. It started in a college dorm room with 3 brok=
+e students who chose to skip placements and chase something bigger.</p><p>T=
+hat something was Finshots.</p><p>Today, Finshots reaches over 500,000 read=
+ers, and through Ditto, we've empowered 800,000+ Indians to make smarter in=
+surance decisions.</p><p>Now, we're looking for the next game-changing idea=
+ to back.</p><p>Introducing Pitch Perfect 2025 =E2=80=93 a flagship startup=
+ pitch challenge powered by Zerodha.</p><p>So, if you've got a BIG idea tha=
+t could help Indians get better with money, pitch it to us!</p><p>What's at=
+ stake:</p><p>=E2=9C=85=E2=82=B910,00,000 in prizes<br>=E2=9C=85Potential f=
+unding from Zerodha Rainmatter<br>=E2=9C=85All-expenses-paid trip to Bangal=
+ore to pitch directly to Nithin Kamath and industry veterans</p><p>Ready? <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpitch-per=
+fect.joinditto.in%2F/1/0100019868dc2280-165eb908-b481-441c-83f8-474e9180083=
+8-000000/6RMsVMkz55qG5HV2L5gwqP7uTEw=3D437" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">=F0=9F=91=89<=
+strong style=3D"color:color(var(--darkgrey) l(-5%))">Apply Now!</strong></a=
+></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019868dc2280-165eb908-b481-441c-83=
+f8-474e91800838-000000/EfYUA4xD2MncFAx-p8MWOSSJfb4=3D437" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019868dc2280-165eb908-b481-441=
+c-83f8-474e91800838-000000/WVwWOk4fSrzpzZ2LvCJnBfG2g3E=3D437" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019868=
+dc2280-165eb908-b481-441c-83f8-474e91800838-000000/dwm58U9JPxk3qIiv_sQ5NeBc=
+bh0=3D437" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F585dc5f0-7b58-4075-a0a4-ea28aedb5f1c%2F/1/010001=
+9868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/Bt4BwOcsI9BlmibK8BVy=
+qwrwKVU=3D437" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9868dc2280-165eb908-b481-441c-83f8-474e91800838-000000/s9cLQqhqSkotRpFCzdkH=
+LPyPv1s=3D437" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6078581609388154058==--

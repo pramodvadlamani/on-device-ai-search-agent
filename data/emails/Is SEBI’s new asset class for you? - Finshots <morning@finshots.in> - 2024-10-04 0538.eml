@@ -1,0 +1,638 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:7208:c308:b0:8b:261e:9da6 with SMTP id s8csp4533rbf;
+        Thu, 3 Oct 2024 20:38:59 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGIzug02vPaOj2ING0Q3cN2N0qi5Y10ZNyYzv/zwXoAoq3R3kupNlTOjA7+SwjOnxujg9QE
+X-Received: by 2002:a05:6214:3a83:b0:6cb:3987:650d with SMTP id 6a1803df08f44-6cb9a32ec26mr24806406d6.10.1728013138930;
+        Thu, 03 Oct 2024 20:38:58 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728013138; cv=none;
+        d=google.com; s=arc-20240605;
+        b=RvOAuEQcrZROdM/9YtVCqDl6rwl/HeajDxub0fE5XJYGxa99SHcm169GiWZiqhr500
+         2SlMq56fRqNnoTSG9neWy1FKaozOP4uKPzxhjdYt9Qcyd5bleyAwbh1kbEWWqGYbBia1
+         E4SU1Kk5w3bZo/ZxUNEXMLn7W/jHZqRbo42M3cmJhBlH7et2eC4ek98O2jgXLdSqhxBA
+         Zeg3csx00lLW5AFCr9ERxjursGtaJ0PahCPt6qfhq4iFzAe1f7d9d3WKaQ1XVfLmo3M5
+         a26RZ70SMNGUNTU+7248YRwuc4FA7Kj7GNb0VGy+ml5V+fP7IRBamFdjxeab/uuowfh3
+         jyEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=EWMU2gtThHaz9D5v1qaDz36MeqqmlHnwzm0+4DhOUv8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Pt/txi77vYixBzVKHDlDkgRQLj4ADp9R566vonpfPYYbV+SsLuPpNiZjLN0nQS2aX+
+         +H9TtclVZJ2tYxoTh89gGpIFZStPSr5M9tOdQns43G5AQuIXnCqbfgeHtG9p5Wx5qer7
+         wFJTk2OXS/aMybyjSiUgl/TXkesv3t8w2+SJnx0h45O7WnTji1K/5NxplF2WqIpspkv5
+         M+UDBeRP/mBVBKotunYj+00ICFx5ThFip9RvNtvMPeHKznkPdXoA/v9qSidxeKFSXLk/
+         yDsSynl/RIA72qhOCwt1b8/UzaXtqe0f7dckYTopsw+fNov49HrM3cQLuC88ZdWuWciz
+         nP7A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=CYhF+JeG;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=UPzaabNM;
+       spf=pass (google.com: domain of 01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@mailer.finshots.in
+Return-Path: <01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6cb937ff410si28094556d6.199.2024.10.03.20.38.58
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Oct 2024 20:38:58 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=CYhF+JeG;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=UPzaabNM;
+       spf=pass (google.com: domain of 01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728013138;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Jro/Ozcdi0K4akUAxnFkwDkBMOwTEsB0LwGHQl2WwRg=;
+	b=CYhF+JeGagWhW3tXSzPAiBvPephBvcjZEvFJ8fdlpsfb9dKUcM6kwo7+ZRseoamf
+	3OzNyUwHMav0O1P+edGdkYGgRSAOirA9nIkotVyGd3ptkwaIg5qI3hs4/HCBswaJnsQ
+	OdQhSZg4nhPV+dKkAC2IXENw9Qyx6T2VWf4AdjJA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728013138;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Jro/Ozcdi0K4akUAxnFkwDkBMOwTEsB0LwGHQl2WwRg=;
+	b=UPzaabNM5vWTOU6lRTMK45YYTcZm3ietjGa1yjvvguyDhzxwwBrUOpE/nau4iF2N
+	3sR94ARQp3D5/ibhdm8sDT9UDyoXTq65hIHxavd+h3CbGBwi5gSf2RPeYGPHOBALila
+	ik56fFF1xM3MmkgGX1EGRXfhYLULQ59vFRRAKd64=
+Content-Type: multipart/alternative;
+ boundary="===============4368414515920944349=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Is_SEBI=E2=80=99s_new_asset_class_for_you=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 4 Oct 2024 03:38:58 +0000
+Message-ID: <01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.04-23.251.230.209
+
+--===============4368414515920944349==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we try to make sense of SEBI’s newly proposed asset class.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Durga is a retired banker. Life’s been good to her, and she’s happily settled
+into this phase. But she’s not one to sit idle, especially when it comes to her
+savings. With ₹10 lakhs in hand, she’s searching for an investment that could
+help cover her grandchildren’s college expenses in a few years. As a banker,
+she’s already put enough into fixed deposits (FDs) and is now hoping for
+something with higher returns.
+
+Mutual funds seem like a promising option. But just as she’s mulling it over,
+her friend throws a curveball. “What if the market tanks because of some
+unexpected event? You could lose more than just the returns. You might not even
+get your money back”, her friend warns.
+
+This friend then suggests an alternative, a scheme run by a chap named Lena
+Bhai. Apparently, Lena Bhai promises a foolproof investment plan with a
+guaranteed 20% return every year. And the best part is that Durga’s money not
+only stays safe, but her grandkids’ education fund is secured too. It sounds
+perfect, and Durga, fully convinced, is ready to meet Lena Bhai and invest.
+
+But here’s the catch. If you’ve been following the markets, you’d know that Lena
+Bhai’s scheme is way too good to be true. No legitimate investment can guarantee
+such high returns without some serious backing.
+
+In fact, SEBI (Securities and Exchange Board of India), the market regulator,
+doesn’t allow mutual funds or any investment schemes to promise assured returns
+unless the sponsor or Asset Management Company (AMC) legally agrees to cover
+these returns. And this has to be clearly disclosed to investors upfront too.
+
+So, who exactly is this Lena Bhai?
+
+Most likely, he’s just another scammer preying on individuals like Durga. At
+least that’s what she realised when she read the news a few days ago about how
+SEBI is going after unregistered and unauthorised investment products just like
+Lena Bhai’s.
+
+And that’s how she also stumbled upon what she was looking for – a new asset
+class that fits most of her requirements.
+
+See, SEBI has finally given the green light to a new asset class that it had
+proposed back in July.1 And now that everyone’s buzzing about it, she’s eager to
+find out what this is all about.
+
+If you’re curious too, think of it as an investment product similar to mutual
+funds, but designed for those with a decent amount to invest ― just not enough
+to afford the high-end services of a professional portfolio management service
+(PMS).
+
+See, mutual funds allow you to start investing with as little as ₹500 a month
+(or even ₹100 in some cases). It’s a great way to dip your toes into the
+investment pool. But the world of PMS is often out of reach for everyday
+investors, requiring a minimum investment of ₹50 lakhs or more. That’s a hefty
+sum reserved for the wealthy, who can afford tailored investment strategies
+across various assets like stocks, bonds and gold.
+
+Now, picture SEBI stepping in with a solution designed for those of you who fall
+somewhere in between. That’s what this new asset class specifically targets ―
+investors with between ₹10 lakhs and ₹50 lakhs to invest. It’s for those who are
+willing to embrace a bit more risk than traditional mutual funds allow.
+
+And just like mutual funds, this new asset class will have its structure, but
+with a slightly different approach. Instead of categorising funds based on the
+type of stocks like large-cap or small-cap schemes, it will instead be organised
+based on the different investment strategies fund houses employ.
+
+Source: SEBIImagine a fund called Long-Short Equity Fund, for instance. This
+clever fund follows a strategy to profit from both rising and falling stock
+markets. So say if the fund managers believe the IT sector is set for a boom,
+they’ll buy stocks in that sector, going long. But if they predict that the
+banking sector will falter, they’ll bet against that sector and adjust the
+portfolio accordingly. This strategy allows them to benefit regardless of market
+conditions and gives investors the potential for gains in any scenario.
+
+Then there’s the exciting prospect of an Inverse ETF/Fund. This type of fund is
+designed to make money when the market or index (a benchmark that tracks the
+performance of a group of stocks) it tracks declines. Essentially, it seeks
+returns that move in the opposite direction of the benchmark index. So, if the
+index drops, this fund could rise in value, offering a unique way to hedge
+against market downturns.
+
+Until now, if you wanted access to such hedging strategies, you’d have to
+consider Alternative Investment Funds (AIFs), which typically required a minimum
+investment of ₹1 crore.2
+
+But with these new investment strategies, you not only get a variety of options
+but also the flexibility to choose how often you want to withdraw your money.
+Whether it’s daily, monthly or even annually, you can customise the withdrawal
+frequency to fit your needs. This flexibility also helps fund managers manage
+liquidity, ensuring that they can buy or sell investments without putting undue
+restrictions on you as an investor.
+
+Besides, the units of these investment strategies could even be listed on stock
+exchanges, especially for those with a withdrawal frequency of more than a week.
+This means that you could potentially sell your units on the exchange if the
+need arises, giving you even more options.
+
+“Wow!”, you might think, “...SEBI really knows what it’s doing!” And you won’t
+be wrong if you think that way. SEBI is indeed making some clever moves.
+
+But before we get too carried away, let’s also take a moment to delve into the
+inspiration behind these innovative ideas.
+
+Actually, these types of alternative investment asset classes aren’t new.
+They’ve proven effective in other countries too. For example, in Europe, you
+have hedge fund-lite strategies, basically liquid alternatives wrapped in mutual
+fund like packaging.3 These strategies came up in response to the Global
+Financial Crisis in 2008, as investors looked for solutions to diversify their
+portfolios. And similar concepts have made waves in the US and Australia, with
+the goal of protecting everyday investors’ portfolios just like hedge funds do
+for the wealthy folks.
+
+But here’s the thing. These liquid alternative funds haven’t exactly been
+stellar performers. To put things in perspective, in the 2010s, they averaged
+less than 2% in annual gains, falling short compared to most other types of
+investment funds.4 Sure, they didn’t lose money, but their returns were too low
+to justify their existence.
+
+The challenge was that liquid alternatives often struggled to keep pace with the
+broader stock and bond markets. That’s because stocks and bonds have something
+called “beta”, a measure of risk. And they typically provide returns over time
+without requiring much skill to manage. On the flip side, liquid alternatives
+need skilled management to truly shine or do better than the average benchmark
+returns.
+
+And if you look at the current mutual fund market in India, you’ll see that this
+could be a problem simply because just around 17% of total assets under
+management (AUM) are passively managed, while the rest are actively managed
+funds.5 And with this new asset class requiring more active management, it
+raises questions about whether it will be able to outperform benchmark indices
+as investors hope.6
+
+There’s proof to back this up too. Professor M Pattabiraman of IIT Madras
+crunched the numbers to analyse the performance of actively managed mutual funds
+since 2006 and found that only about half, or even fewer, managed to beat the
+index more than 70% of the time.7
+
+And since actively managed funds come with a higher expense ratio, meaning
+you’ll pay fund managers more to manage your money, this isn’t exactly the kind
+of track record you’d like to see as an investor. And while past performance
+might not be the best predictor of future returns, it’s certainly something to
+consider before diving headfirst into this new asset class, no?
+
+So yeah, this new asset class could be a ray of hope for investors caught
+between the world of mutual funds and PMS. But it’s not a magical fix for higher
+or guaranteed returns.
+
+As we wait to see if investors like Durga take the plunge, the question lingers
+― will these new options deliver the results everyone is hoping for?
+
+Only time will tell. Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20SEBI's%20proposed%20new%20asset%20class.%20https%3A%2F%2Fditto.sh%2Fv56hit]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/9th57l] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/6sk9gc&via=finshots&text=An%20explainer%20on%20SEBI's%20proposed%20new%20asset%20class.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: SEBI [1
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:d785a79e-fdc1-49fb-94fc-4bcf589c69ed]
+], The Daily Brief by Zerodha [2
+[https://thedailybriefing.substack.com/p/sebi-targets-unregistered-advisors]],
+Morningstar [3
+[https://www.morningstar.co.uk/uk/news/224402/is-a-hedge-fund-lite-right-for-you.aspx#:~:text=Liquid%20alternatives%20offer%20long%2Fshort,after%20the%20Global%20Financial%20Crisis.]
+] [4
+[https://www.morningstar.com.au/insights/markets/214221/liquid-alternatives-funds-is-there-any-hope]
+], Business Standard [5
+[https://www.business-standard.com/finance/personal-finance/passive-funds-are-growing-how-you-can-benefit-by-investing-in-them-124082901038_1.html]
+], Freefincal [6
+[https://freefincal.com/will-sebis-new-asset-class-proposal-help-investors/]][7
+[https://freefincal.com/watch-my-talk-on-active-vs-passive-investing-in-india/]]
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We are organising a FREE webinar on one of the most important financial topics —
+HEALTH INSURANCE.
+
+What will it cover?
+
+ * Navigating how Health Insurance can be planned for people of all ages
+ * Corporate Health Plans vs Personal Health Plans. Which is better?
+ * Why earlier is better for Health Insurance?
+ * Getting married or having kids? Discover why health coverage is important!
+
+LIMITED SLOTS AVAILABLE! Click here to Register Now [https://bit.ly/47WjqgL].
+--===============4368414515920944349==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/cAm8RfVfpeTDlDVKvGAFt=
+ZFdVW8=3D394"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is SEBI=E2=80=99s new asset class for you?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/new-asset-c=
+lass.jpg" alt=3D"Is SEBI=E2=80=99s new asset class for you? | Finshots Dail=
+y Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we try to make sense of SEBI=
+=E2=80=99s newly proposed asset class.</em></p><!--kg-card-begin: hr--><hr =
+style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px;=
+ padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" widt=
+h=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26=
+px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Durga is a reti=
+red banker. Life=E2=80=99s been good to her, and she=E2=80=99s happily sett=
+led into this phase. But she=E2=80=99s not one to sit idle, especially when=
+ it comes to her savings. With =E2=82=B910 lakhs in hand, she=E2=80=99s sea=
+rching for an investment that could help cover her grandchildren=E2=80=99s =
+college expenses in a few years. As a banker, she=E2=80=99s already put eno=
+ugh into fixed deposits (FDs) and is now hoping for something with higher r=
+eturns.</p><p>Mutual funds seem like a promising option. But just as she=E2=
+=80=99s mulling it over, her friend throws a curveball. =E2=80=9CWhat if th=
+e market tanks because of some unexpected event? You could lose more than j=
+ust the returns. You might not even get your money back=E2=80=9D, her frien=
+d warns.</p><p>This friend then suggests an alternative, a scheme run by a =
+chap named Lena Bhai. Apparently, Lena Bhai promises a foolproof investment=
+ plan with a guaranteed 20% return every year. And the best part is that Du=
+rga=E2=80=99s money not only stays safe, but her grandkids=E2=80=99 educati=
+on fund is secured too. It sounds perfect, and Durga, fully convinced, is r=
+eady to meet Lena Bhai and invest.</p><p>But here=E2=80=99s the catch. If y=
+ou=E2=80=99ve been following the markets, you=E2=80=99d know that Lena Bhai=
+=E2=80=99s scheme is way too good to be true. No legitimate investment can =
+guarantee such high returns without some serious backing.</p><p>In fact, SE=
+BI (Securities and Exchange Board of India), the market regulator, doesn=E2=
+=80=99t allow mutual funds or any investment schemes to promise assured ret=
+urns unless the sponsor or Asset Management Company (AMC) legally agrees to=
+ cover these returns. And this has to be clearly disclosed to investors upf=
+ront too.</p><p>So, who exactly is this Lena Bhai?</p><p>Most likely, he=E2=
+=80=99s just another scammer preying on individuals like Durga. At least th=
+at=E2=80=99s what she realised when she read the news a few days ago about =
+how SEBI is going after unregistered and unauthorised investment products j=
+ust like Lena Bhai=E2=80=99s.</p><p>And that=E2=80=99s how she also stumble=
+d upon what she was looking for =E2=80=93 a new asset class that fits most =
+of her requirements.</p><p>See, SEBI has finally given the green light to a=
+ new asset class that it had proposed back in July.<sup>1</sup> And now tha=
+t everyone=E2=80=99s buzzing about it, she=E2=80=99s eager to find out what=
+ this is all about.</p><p>If you=E2=80=99re curious too, think of it as an =
+investment product similar to mutual funds, but designed for those with a d=
+ecent amount to invest =E2=80=95 just not enough to afford the high-end ser=
+vices of a professional portfolio management service (PMS).</p><p>See, mutu=
+al funds allow you to start investing with as little as =E2=82=B9500 a mont=
+h (or even =E2=82=B9100 in some cases). It=E2=80=99s a great way to dip you=
+r toes into the investment pool. But the world of PMS is often out of reach=
+ for everyday investors, requiring a minimum investment of =E2=82=B950 lakh=
+s or more. That=E2=80=99s a hefty sum reserved for the wealthy, who can aff=
+ord tailored investment strategies across various assets like stocks, bonds=
+ and gold.</p><p>Now, picture SEBI stepping in with a solution designed for=
+ those of you who fall somewhere in between. That=E2=80=99s what this new a=
+sset class specifically targets =E2=80=95 investors with between =E2=82=B91=
+0 lakhs and =E2=82=B950 lakhs to invest. It=E2=80=99s for those who are wil=
+ling to embrace a bit more risk than traditional mutual funds allow.</p><p>=
+And just like mutual funds, this new asset class will have its structure, b=
+ut with a slightly different approach. Instead of categorising funds based =
+on the type of stocks like large-cap or small-cap schemes, it will instead =
+be organised based on the different investment strategies fund houses emplo=
+y.</p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card kg-=
+card-hascaption"><img src=3D"https://cdn.finshots.app/images/2024/10/SEBI-s=
+-Proposed-New-Asset-Class-Structure-1.png" class=3D"kg-image" style=3D"disp=
+lay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"=
+><figcaption style=3D"font-size:0.8em">Source: SEBI</figcaption></figure><!=
+--kg-card-end: image--><p>Imagine a fund called Long-Short Equity Fund, for=
+ instance. This clever fund follows a strategy to profit from both rising a=
+nd falling stock markets. So say if the fund managers believe the IT sector=
+ is set for a boom, they=E2=80=99ll buy stocks in that sector, going long. =
+But if they predict that the banking sector will falter, they=E2=80=99ll be=
+t against that sector and adjust the portfolio accordingly. This strategy a=
+llows them to benefit regardless of market conditions and gives investors t=
+he potential for gains in any scenario.</p><p>Then there=E2=80=99s the exci=
+ting prospect of an Inverse ETF/Fund. This type of fund is designed to make=
+ money when the market or index (a benchmark that tracks the performance of=
+ a group of stocks) it tracks declines. Essentially, it seeks returns that =
+move in the opposite direction of the benchmark index. So, if the index dro=
+ps, this fund could rise in value, offering a unique way to hedge against m=
+arket downturns.</p><p>Until now, if you wanted access to such hedging stra=
+tegies, you=E2=80=99d have to consider Alternative Investment Funds (AIFs),=
+ which typically required a minimum investment of =E2=82=B91 crore.<sup>2</=
+sup></p><p>But with these new investment strategies, you not only get a var=
+iety of options but also the flexibility to choose how often you want to wi=
+thdraw your money. Whether it=E2=80=99s daily, monthly or even annually, yo=
+u can customise the withdrawal frequency to fit your needs. This flexibilit=
+y also helps fund managers manage liquidity, ensuring that they can buy or =
+sell investments without putting undue restrictions on you as an investor.<=
+/p><p>Besides, the units of these investment strategies could even be liste=
+d on stock exchanges, especially for those with a withdrawal frequency of m=
+ore than a week. This means that you could potentially sell your units on t=
+he exchange if the need arises, giving you even more options.</p><p>=E2=80=
+=9CWow!=E2=80=9D, you might think, =E2=80=9C...SEBI really knows what it=E2=
+=80=99s doing!=E2=80=9D And you won=E2=80=99t be wrong if you think that wa=
+y. SEBI is indeed making some clever moves.</p><p>But before we get too car=
+ried away, let=E2=80=99s also take a moment to delve into the inspiration b=
+ehind these innovative ideas.</p><p>Actually, these types of alternative in=
+vestment asset classes aren=E2=80=99t new. They=E2=80=99ve proven effective=
+ in other countries too. For example, in Europe, you have hedge fund-lite s=
+trategies, basically liquid alternatives wrapped in mutual fund like packag=
+ing.<sup>3</sup> These strategies came up in response to the Global Financi=
+al Crisis in 2008, as investors looked for solutions to diversify their por=
+tfolios. And similar concepts have made waves in the US and Australia, with=
+ the goal of protecting everyday investors=E2=80=99 portfolios just like he=
+dge funds do for the wealthy folks.</p><p>But here=E2=80=99s the thing. The=
+se liquid alternative funds haven=E2=80=99t exactly been stellar performers=
+. To put things in perspective, in the 2010s, they averaged less than 2% in=
+ annual gains, falling short compared to most other types of investment fun=
+ds.<sup>4</sup> Sure, they didn=E2=80=99t lose money, but their returns wer=
+e too low to justify their existence.</p><p>The challenge was that liquid a=
+lternatives often struggled to keep pace with the broader stock and bond ma=
+rkets. That=E2=80=99s because stocks and bonds have something called =E2=80=
+=9Cbeta=E2=80=9D, a measure of risk. And they typically provide returns ove=
+r time without requiring much skill to manage. On the flip side, liquid alt=
+ernatives need skilled management to truly shine or do better than the aver=
+age benchmark returns.</p><p>And if you look at the current mutual fund mar=
+ket in India, you=E2=80=99ll see that this could be a problem simply becaus=
+e just around 17% of total assets under management (AUM) are passively mana=
+ged, while the rest are actively managed funds.<sup>5</sup> And with this n=
+ew asset class requiring more active management, it raises questions about =
+whether it will be able to outperform benchmark indices as investors hope.<=
+sup>6</sup></p><p>There=E2=80=99s proof to back this up too. Professor M Pa=
+ttabiraman of IIT Madras crunched the numbers to analyse the performance of=
+ actively managed mutual funds since 2006 and found that only about half, o=
+r even fewer, managed to beat the index more than 70% of the time.<sup>7</s=
+up></p><p>And since actively managed funds come with a higher expense ratio=
+, meaning you=E2=80=99ll pay fund managers more to manage your money, this =
+isn=E2=80=99t exactly the kind of track record you=E2=80=99d like to see as=
+ an investor. And while past performance might not be the best predictor of=
+ future returns, it=E2=80=99s certainly something to consider before diving=
+ headfirst into this new asset class, no?</p><p>So yeah, this new asset cla=
+ss could be a ray of hope for investors caught between the world of mutual =
+funds and PMS. But it=E2=80=99s not a magical fix for higher or guaranteed =
+returns.</p><p>As we wait to see if investors like Durga take the plunge, t=
+he question lingers =E2=80=95 will these new options deliver the results ev=
+eryone is hoping for?</p><p>Only time will tell. Until then=E2=80=A6</p><p>=
+<em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520exp=
+lainer%2520on%2520SEBI's%2520proposed%2520new%2520asset%2520class.%2520http=
+s%253A%252F%252Fditto.sh%252Fv56hit/1/01000192559bf99f-a5883d6a-6cfb-44de-a=
+5ae-13716304b17d-000000/QFr7y2y1y4q_nCPY1TUk3DDjmHw=3D394" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fd=
+itto.sh%2F9th57l/1/01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-00=
+0000/Zua7wVsEf3p-w6wFH3Ckx6A0nxU=3D394" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.=
+com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F6sk9gc%26via=3Dfinshots=
+%26text=3DAn%2520explainer%2520on%2520SEBI's%2520proposed%2520new%2520asset=
+%2520class./1/01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/=
+ONaVyVoVvKgdU1IZvE5tJskc-ro=3D394" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=
+=9F=93=A2 Ready for even more simplified updates? Dive into Finshots TV, ou=
+r YouTube channel, where we break down the latest in business and finance i=
+nto easy-to-understand videos =E2=80=94 just like our newsletter, but with =
+visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001=
+92559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/_9VzOHjv1BhV6PEU_vbp=
+rhsdRPA=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">here</a> to hit that subscribe button and =
+join the Finshots community today!</p><p><em>Story Sources: SEBI [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.adobe.c=
+om%2Fid%2Furn:aaid:sc:AP:d785a79e-fdc1-49fb-94fc-4bcf589c69ed/1/01000192559=
+bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/WPrw9o7PHuEzkTf8DpG-8yQIV=
+oA=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">1</a>], The Daily Brief by Zerodha [<a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthedailybriefing.su=
+bstack.com%2Fp%2Fsebi-targets-unregistered-advisors/1/01000192559bf99f-a588=
+3d6a-6cfb-44de-a5ae-13716304b17d-000000/JISVFOZX-xvsG3z5AqgCS4OrTnI=3D394" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">2</a>], Morningstar [<a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.morningstar.co.uk%2Fuk%2Fnews%2F224402%2=
+Fis-a-hedge-fund-lite-right-for-you.aspx%23:~:text=3DLiquid%2520alternative=
+s%2520offer%2520long%252Fshort,after%2520the%2520Global%2520Financial%2520C=
+risis./1/01000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/qgMJU=
+gBAhMKT2z60s2TodX48hO0=3D394" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">3</a>] [<a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.morningstar.com.au%2Fin=
+sights%2Fmarkets%2F214221%2Fliquid-alternatives-funds-is-there-any-hope/1/0=
+1000192559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/3isn07DcHfqHiNA=
+EFO1SNewk2iw=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">4</a>], Business Standard [<a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-stand=
+ard.com%2Ffinance%2Fpersonal-finance%2Fpassive-funds-are-growing-how-you-ca=
+n-benefit-by-investing-in-them-124082901038_1.html/1/01000192559bf99f-a5883=
+d6a-6cfb-44de-a5ae-13716304b17d-000000/26JM2Cdcr6X95F9YoN-S-94repg=3D394" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">5</a>], Freefincal [<a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Ffreefincal.com%2Fwill-sebis-new-asset-class-pr=
+oposal-help-investors%2F/1/01000192559bf99f-a5883d6a-6cfb-44de-a5ae-1371630=
+4b17d-000000/bYhFf68LlTU-gu9ECyRuuSM6Vhs=3D394" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">6</a>][<a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffreefincal=
+.com%2Fwatch-my-talk-on-active-vs-passive-investing-in-india%2F/1/010001925=
+59bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/TghvKTf9BlSDq0ZsAAvU2hp=
+wWuY=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">7</a>]</em></p><!--kg-card-begin: hr--><hr st=
+yle=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; p=
+adding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-attention-finshots-family" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTE=
+NTION: FINSHOTS FAMILY</h3><!--kg-card-begin: image--><figure class=3D"kg-c=
+ard kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/10/Fins=
+hots-Banner---5th-Oct.jpg" class=3D"kg-image" style=3D"display:block; heigh=
+t:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg=
+-card-end: image--><p>We are organising a FREE webinar on one of the most i=
+mportant financial topics =E2=80=94 HEALTH INSURANCE.</p><p>What will it co=
+ver?</p><ul><li style=3D"margin-top:0">Navigating how Health Insurance can =
+be planned for people of all ages</li><li>Corporate Health Plans vs Persona=
+l Health Plans. Which is better?</li><li>Why earlier is better for Health I=
+nsurance?</li><li>Getting married or having kids? Discover why health cover=
+age is important!</li></ul><p>LIMITED SLOTS AVAILABLE! <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fbit.ly%2F47WjqgL/1/010001925=
+59bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/G37jLQqsGO2Cshl_Js59m4E=
+MsXc=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Click here to Register Now</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192559bf99f-a5883d6a-6cfb-44de-a5=
+ae-13716304b17d-000000/wfOU0_THFIk7Ihx6TD4vDVjxqA4=3D394" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192559bf99f-a5883d6a-6cfb-44d=
+e-a5ae-13716304b17d-000000/M5yllpUEfm1tzNwsgvVrbONV2Ss=3D394" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019255=
+9bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/v3hGg_WVYnV_UXTHAO6zHLMl=
+swU=3D394" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe7f0abf8-624d-43a6-a6e1-3ada8da17357%2F/1/010001=
+92559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/f7KSPSYhDWAVh89QWL6G=
+-EF1Ht0=3D394" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92559bf99f-a5883d6a-6cfb-44de-a5ae-13716304b17d-000000/YnSKpwr0R9zqVZptTz2G=
+o9VQt0U=3D394" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4368414515920944349==--

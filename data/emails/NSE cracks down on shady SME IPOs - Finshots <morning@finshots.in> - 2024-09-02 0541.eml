@@ -1,0 +1,611 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a301:0:b0:374:b720:f0c6 with SMTP id c1csp1059842wrb;
+        Sun, 1 Sep 2024 20:41:08 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFRGqDLL45pEKa3zAyRCJtBokswd9ae+7/ReLiuZh3L5Ge8b3JzAqMzUa06A4qe2VWn5Dl3
+X-Received: by 2002:a05:620a:25c9:b0:79f:b72:fb30 with SMTP id af79cd13be357-7a8a3dc7929mr701057885a.59.1725248467767;
+        Sun, 01 Sep 2024 20:41:07 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725248467; cv=none;
+        d=google.com; s=arc-20160816;
+        b=fkJJ9P8BTUvTRtOdSXx5TABo6Y9evHMBKSZL94gXPOZ3U+R9R8Qkb41MTXPYYWCvuS
+         QUyZVU9Y8C7KHq9YfS6d1LSZ1i2L6iKLNkmv1hgAOvzxt3a5hq6puT1KeVXV4YVdXWjU
+         YG7OV+VUhbwooz0dlkEGCWWHCmmjNFfrSePbLDFo8XNyWIzqx+UdYNpuYlhOIVhjeWQg
+         lVESkDn/Qbb14lyOvIakcH4RzYtwjetjEkkkYNdjLS6kHDMxx/kBXJtFyuSxc1KYE9XH
+         lAQw21kaYq2nQla8hhRvVsUm4dSA/JQ9BAN47EznQjM9AGWp/b2D0uukjERv/7aOqPoR
+         4gxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=G6MHb8wlTy5pM9/3Jvq5wXEkKyLzybSvTDJi+La45uE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=FWnvMPdJkRmzW92Ld41GulAnOHpChVpE10cvieo7IIj8o2A/fnsjVnz+bs/2zv3/H2
+         X96n0wSXJqJwOG8LHj3avhNy5z9hw8liVYrew4+N3tuEYEJh9bZjjoWCiVf0+pbGXs4r
+         719EPJ5rLzhwUXpj7iOgxF0OJ9ET0zPlQSnnGt6V3aHAKK0IKsMmq+v19On3XDjfQHKJ
+         zV9ImN7l+mWk1ywIRbw3+9IeVcSitWJyN11196H9xUwyhHV2angSggIgoS3gSdA7l7lK
+         NKNEoI9luojWNjfHdS3ibW9taxHiyxQFBo2F4+9h7Fq5j6CsU9S1ar9idRPiILIMSWSY
+         OB0Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=fPNiyAqh;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=lSZdo7UV;
+       spf=pass (google.com: domain of 01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@mailer.finshots.in
+Return-Path: <01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7a806c18ab7si986984285a.134.2024.09.01.20.41.07
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 01 Sep 2024 20:41:07 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=fPNiyAqh;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=lSZdo7UV;
+       spf=pass (google.com: domain of 01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725248467;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=2AKLdH27+jH23uHSTRIRoISVnw5+X6GPjI25pfsdC9g=;
+	b=fPNiyAqhGit071QpPJ243ROwZtEj+w067zveyV8xlLvDavxeQMqHCqMY9mudUwwT
+	nP5Zu9vu5lSo+O1Gc4sD8Bs/sYiNNDXDuspXdXyngjHyI1dN/+tX9FcozJCnMFrD617
+	R+NyE6dA7C0fLqytZx3t2BwS/vW7qkh866XASdig=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725248467;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=2AKLdH27+jH23uHSTRIRoISVnw5+X6GPjI25pfsdC9g=;
+	b=lSZdo7UVH0Ha/WFIVjE6Qq6zeJnfqrYmSh4zm5NxbaIXghQOta2A+mb6ajmjqxIT
+	ZfVM7CNpwllearWnXYsBdU+s98wFX39VcmeT/Xs/MVGRUzw473bDXYf5t6KL2Kd6h3L
+	ta6gQ1RlNzMf4cXNakgliyShHg2SmDZ8+xqcpMio=
+Content-Type: multipart/alternative;
+ boundary="===============7211638891062099654=="
+MIME-Version: 1.0
+Subject: NSE cracks down on shady SME IPOs
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 2 Sep 2024 03:41:07 +0000
+Message-ID: <01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.02-23.251.230.209
+
+--===============7211638891062099654==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about NSE’s new strategy to crackdown on those
+sneaky, manipulative SME IPOs.
+
+But before we dive in, here’s something that might catch your attention.
+
+Adani Group has shelled out around ₹50,000 crore to snap up 14 bankrupt
+companies through the Insolvency and Bankruptcy Code Resolution. Sounds like a
+plot twist in a financial thriller, right?
+
+That’s why we made a video unravelling the reasons behind these massive
+investments and what they might reveal about Adani’s grand plans for the future.
+Click 👉🏽 here [https://www.youtube.com/watch?v=w8jmpjOBjzc] to check it out.
+
+Now, on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+If you’ve seen The Wolf of Wall Street, you’ll probably remember that iconic
+scene where Leonardo DiCaprio’s character, Jordan Belfort, spins a slick pitch
+over the phone, selling a questionable penny stock. But if you haven’t watched
+the movie, here’s what the scene looks like. The investor, sceptical at first,
+gets completely swept away by Belfort’s smooth talk and ends up investing more
+than they initially planned. It’s a masterclass in persuasion, and a cautionary
+tale for anyone thinking of jumping into the stock market.
+
+Now, if you think that this kind of pitch belongs only in the ’90s; believe it
+or not, something similar is playing out in the Indian markets today. But
+instead of Belfort’s phone calls, we’ve got small Indian companies asking for
+massive sums from the public. And investors aren’t shying away from showing up
+in droves.
+
+You could look at Resourceful Automobiles Ltd.
+[https://www.livemint.com/market/sme-ipo-resourceful-automobile-sawhney-automobiles-yamaha-dealership-swastika-investmart-broach-lifecare-hospital-11724821419526.html]
+, for example. It’s a bike dealership with just 2 showrooms and 8 employees. In
+FY23, the company recorded close to ₹20 crores in sales and made a profit of
+about ₹40 lakhs. Yet, it wanted ₹12 crores from its IPO. Sure, that might seem
+reasonable when you look at the sales-to-valuation figure. But here’s the
+kicker. The company was clearly running on negative operating cash flows. And
+nearly 40% of the IPO funds were intended to repay loans, not fuel business
+growth. Despite this, investors flooded the bike dealership with offers
+totalling a staggering ₹4,769 crores. And although the stock remained flat at
+₹122 per share on its first day of trading, it never dipped below its issue
+price of ₹117.
+
+Or consider Broach Lifecare Hospital, a tiny 25-bed facility. It set out to
+raise ₹4 crores but ended up with offers exceeding ₹640 crores from eager
+investors.
+
+These are just a couple of handpicked examples, but they’re far from isolated
+cases. So far in 2024, over 140 SMEs
+[https://www.fortuneindia.com/investing/resourceful-automobile-ipo-an-sme-with-2-yamaha-showrooms-and-8-staff-gets-bids-worth-27000-cr/118151] 
+(small and medium enterprises) have launched IPOs, raising a jaw-dropping ₹4,800
+crores.
+
+Sounds like a win-win for the company and the investors, right? Well, not quite.
+
+Unless you’ve been living under a rock, you’ve probably heard SEBI Chairperson
+Madhabi Puri Buch
+[https://www.moneycontrol.com/news/business/markets/we-see-signs-of-manipulation-in-the-sme-segment-says-sebi-chairperson-12436571.html] 
+raise concerns about this trend, pointing out that the market regulator has
+spotted signs of manipulation in the SME segment.
+
+And when we talk about SME IPOs, we’re referring to small Indian companies with
+₹25 crores or less in paid-up capital that are looking to raise money through
+IPOs, just like the big players. But they’ve got a different path. Instead of
+listing on the regular exchanges, they go public on platforms like BSE SME or
+NSE Emerge where investors can bid for shares. The idea is simple. SMEs need
+funds to grow before they can become big, listed companies.
+
+Well, on paper, it’s a brilliant move. It offers growth opportunities for these
+companies, new investment avenues for investors and boosts the economy too.
+Plus, it’s often a cheaper way for these businesses to raise money compared to
+taking on high-interest bank loans.
+
+But there’s a catch. When companies with shaky foundations start asking for, and
+also get huge sums of money, it stops being something to smile about. The
+National Stock Exchange (NSE) certainly isn’t amused. And that’s why it’s
+stepping in with stricter rules
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:b3e47246-0252-4df7-ae0d-fac61e9f9810] 
+for listing SME IPOs on its NSE Emerge platform.
+
+One of these new regulations, in fact, have already kicked in for companies
+filing their IPO documents from yesterday (September 1st).
+
+But how do these new rules work, you ask?
+
+First up, the NSE is saying, “Show me the money”. Simply put, it wants companies
+to have positive Free Cash Flow to Equity (FCFE) for at least two of the last
+three years. This means that after paying off all its debts, the company should
+still have some cash left — money that could be returned to shareholders. This
+ensures that only companies with real financial stability can make it to the
+market.
+
+Sounds solid, we know. But, like most rules, this one has its downsides too.
+
+For instance, a company could show positive cash flow while still being weighed
+down by high debt or declining revenues. Imagine a startup that reports positive
+FCFE after a temporary sales spike. If those sales aren’t sustainable or
+consistent, the company could find itself in trouble soon after, despite passing
+this rule.
+
+Moreover, this requirement might sideline promising SMEs that are in a growth
+phase. Let’s say a manufacturing firm invests in new machinery to boost
+production. That investment could lead to significant future profits, but it
+might also result in negative cash flow in the short term, disqualifying them
+from an IPO under the current rules.
+
+And let’s not forget the investors. Some of them might want to back high-risk,
+high-reward opportunities or innovative, fast-growing businesses. This rule
+could limit their options too.
+
+Then there’s the rule about a 90% cap
+[https://www.livemint.com/market/ipo/nse-imposes-90-price-control-cap-on-opening-price-of-sme-ipos-11720080665162.html] 
+on the opening share price compared to the issue price. And if that sounds
+confusing, here’s what it means.
+
+See, SME IPOs often face lower demand and supply, which can lead to a lot of
+stock price swings. That’s where this new rule comes in. It's designed to keep
+those crazy fluctuations in check. For example, if a company issues shares at
+₹100, they can’t trade at more than 90% above that issue price. In this case, it
+means no higher than ₹190 on the first day. The goal here is to create a fairer
+pricing environment and protect investors from extreme volatility.
+
+But even this rule has its challenges. Once trading begins, stock prices can
+still swing wildly based on market sentiment and news, no matter the initial 90%
+cap. Plus, some high-potential SMEs might hesitate to go public if they feel
+that their true market value won’t be reflected.
+
+And that’s not the only problem. This price cap could also open the door to more
+manipulation. Investors with large share holdings might inflate demand during
+the pre-open market session by placing big orders at inflated prices. This could
+end up pushing the share price closer to the 90% cap. For the uninitiated, the
+pre-open market session runs from 9:00 a.m. to 9:15 a.m. and helps set the IPO
+listing price. Once trading begins, these investors could then sell off their
+shares at a profit, leaving smaller investors stuck with the losses.
+
+Now, we aren’t saying that these new rules won’t change the game at all. They
+might. The SME market is wrestling with manipulation. And it’s great that
+regulators are gearing up to clean things up. They could bring more transparency
+to the SME market and also help investors make better choices.
+
+But let’s be honest. They’re not a magic fix.
+
+In the meantime, if you’re thinking about diving into SME IPOs, now might be the
+time to channel your inner Sherlock Holmes. Don’t get swept up by the charm of
+slick company pitches. After all, in a market filled with potential Jordan
+Belforts, it pays to be cautious, no?
+
+Until next time…
+
+Also, here’s a quick sidenote before you go. We’re on the lookout for
+enthusiastic Insurance Advisors to join our team at Ditto Insurance! No finance
+or insurance background? No worries. We’ll train you from the ground up. Click 
+here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+to apply.
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20NSE%E2%80%99s%20new%20strategy%20to%20crackdown%20on%20those%20sneaky%2C%20manipulative%20SME%20IPOs.%20https%3A%2F%2Fditto.sh%2Fbavdhs]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/5ombca] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/j5c74f&via=finshots&text=An%20explainer%20on%20NSE%E2%80%99s%20new%20strategy%20to%20crackdown%20on%20those%20sneaky%2C%20manipulative%20SME%20IPOs.]
+.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they’re
+not affected by any future rate hikes.
+
+If you’ve been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============7211638891062099654==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/HfFoeMHSOpWNYlCPF14GL=
+LEWEJI=3D389"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">NSE cracks down on shady SME IPOs</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/Image_20240=
+831_213731_780--1-.jpeg" alt=3D"NSE cracks down on shady SME IPOs | Finshot=
+s Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about NSE=E2=80=99s ne=
+w strategy to crackdown on those sneaky, manipulative SME IPOs.</em></p><p>=
+<em>But before we dive in, here=E2=80=99s something that might catch your a=
+ttention.</em></p><p><em>Adani Group has shelled out around =E2=82=B950,000=
+ crore to snap up 14 bankrupt companies through the Insolvency and Bankrupt=
+cy Code Resolution. Sounds like a plot twist in a financial thriller, right=
+?</em></p><p><em>That=E2=80=99s why we made a video unravelling the reasons=
+ behind these massive investments and what they might reveal about Adani=E2=
+=80=99s grand plans for the future. Click =F0=9F=91=89=F0=9F=8F=BD <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com=
+%2Fwatch%3Fv=3Dw8jmpjOBjzc/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b=
+882c3ef-000000/ZWwv7Hz9G-HRhGFbGzgM20JBIoI=3D389" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">here</a=
+> to check it out.</em></p><p><em>Now, on to today=E2=80=99s story.</em></p=
+><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9e=
+d; display:block; height:1px; padding:0; position:relative; width:100%; mar=
+gin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the=
+-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The=
+ Story</h3><p>If you=E2=80=99ve seen <em>The Wolf of Wall Street</em>, you=
+=E2=80=99ll probably remember that iconic scene where Leonardo DiCaprio=E2=
+=80=99s character, Jordan Belfort, spins a slick pitch over the phone, sell=
+ing a questionable penny stock. But if you haven=E2=80=99t watched the movi=
+e, here=E2=80=99s what the scene looks like. The investor, sceptical at fir=
+st, gets completely swept away by Belfort=E2=80=99s smooth talk and ends up=
+ investing more than they initially planned. It=E2=80=99s a masterclass in =
+persuasion, and a cautionary tale for anyone thinking of jumping into the s=
+tock market.</p><p>Now, if you think that this kind of pitch belongs only i=
+n the =E2=80=9990s; believe it or not, something similar is playing out in =
+the Indian markets today. But instead of Belfort=E2=80=99s phone calls, we=
+=E2=80=99ve got small Indian companies asking for massive sums from the pub=
+lic. And investors aren=E2=80=99t shying away from showing up in droves.</p=
+><p>You could look at <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.livemint.com%2Fmarket%2Fsme-ipo-resourceful-automobile-sa=
+whney-automobiles-yamaha-dealership-swastika-investmart-broach-lifecare-hos=
+pital-11724821419526.html/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b8=
+82c3ef-000000/EkAivZ7hWS9_CdLilOEwkia758M=3D389" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">Resource=
+ful Automobiles Ltd.</a>, for example. It=E2=80=99s a bike dealership with =
+just 2 showrooms and 8 employees. In FY23, the company recorded close to =
+=E2=82=B920 crores in sales and made a profit of about =E2=82=B940 lakhs. Y=
+et, it wanted =E2=82=B912 crores from its IPO. Sure, that might seem reason=
+able when you look at the sales-to-valuation figure. But here=E2=80=99s the=
+ kicker. The company was clearly running on negative operating cash flows. =
+And nearly 40% of the IPO funds were intended to repay loans, not fuel busi=
+ness growth. Despite this, investors flooded the bike dealership with offer=
+s totalling a staggering =E2=82=B94,769 crores. And although the stock rema=
+ined flat at =E2=82=B9122 per share on its first day of trading, it never d=
+ipped below its issue price of =E2=82=B9117.</p><p>Or consider Broach Lifec=
+are Hospital, a tiny 25-bed facility. It set out to raise =E2=82=B94 crores=
+ but ended up with offers exceeding =E2=82=B9640 crores from eager investor=
+s.</p><p>These are just a couple of handpicked examples, but they=E2=80=99r=
+e far from isolated cases. So far in 2024, <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.fortuneindia.com%2Finvesting%2Fresou=
+rceful-automobile-ipo-an-sme-with-2-yamaha-showrooms-and-8-staff-gets-bids-=
+worth-27000-cr%2F118151/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882=
+c3ef-000000/M608UtGLuo9-5DuQq7VWBaTmEbA=3D389" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">over 140 S=
+MEs</a> (small and medium enterprises) have launched IPOs, raising a jaw-dr=
+opping =E2=82=B94,800 crores.</p><p>Sounds like a win-win for the company a=
+nd the investors, right? Well, not quite.</p><p>Unless you=E2=80=99ve been =
+living under a rock, you=E2=80=99ve probably heard <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbu=
+siness%2Fmarkets%2Fwe-see-signs-of-manipulation-in-the-sme-segment-says-seb=
+i-chairperson-12436571.html/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1=
+b882c3ef-000000/WkDmM17bmxAoNIu67tO6COju2eU=3D389" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">SEBI C=
+hairperson Madhabi Puri Buch</a> raise concerns about this trend, pointing =
+out that the market regulator has spotted signs of manipulation in the SME =
+segment.</p><p>And when we talk about SME IPOs, we=E2=80=99re referring to =
+small Indian companies with =E2=82=B925 crores or less in paid-up capital t=
+hat are looking to raise money through IPOs, just like the big players. But=
+ they=E2=80=99ve got a different path. Instead of listing on the regular ex=
+changes, they go public on platforms like BSE SME or NSE Emerge where inves=
+tors can bid for shares. The idea is simple. SMEs need funds to grow before=
+ they can become big, listed companies.</p><p>Well, on paper, it=E2=80=99s =
+a brilliant move. It offers growth opportunities for these companies, new i=
+nvestment avenues for investors and boosts the economy too. Plus, it=E2=80=
+=99s often a cheaper way for these businesses to raise money compared to ta=
+king on high-interest bank loans.</p><p>But there=E2=80=99s a catch. When c=
+ompanies with shaky foundations start asking for, and also get huge sums of=
+ money, it stops being something to smile about. The National Stock Exchang=
+e (NSE) certainly isn=E2=80=99t amused. And that=E2=80=99s why it=E2=80=99s=
+ stepping in with <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:AP:b3e47246-0252-4df7-ae0d-f=
+ac61e9f9810/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/=
+uCwYRHEt3rQKaEZKSRvoDmzQps8=3D389" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">stricter rules</a> for=
+ listing SME IPOs on its NSE Emerge platform.</p><p>One of these new regula=
+tions, in fact, have already kicked in for companies filing their IPO docum=
+ents from yesterday (September 1st).</p><p>But how do these new rules work,=
+ you ask?</p><p>First up, the NSE is saying, =E2=80=9CShow me the money=E2=
+=80=9D. Simply put, it wants companies to have positive Free Cash Flow to E=
+quity (FCFE) for at least two of the last three years. This means that afte=
+r paying off all its debts, the company should still have some cash left =
+=E2=80=94 money that could be returned to shareholders. This ensures that o=
+nly companies with real financial stability can make it to the market.</p><=
+p>Sounds solid, we know. But, like most rules, this one has its downsides t=
+oo.</p><p>For instance, a company could show positive cash flow while still=
+ being weighed down by high debt or declining revenues. Imagine a startup t=
+hat reports positive FCFE after a temporary sales spike. If those sales are=
+n=E2=80=99t sustainable or consistent, the company could find itself in tro=
+uble soon after, despite passing this rule.</p><p>Moreover, this requiremen=
+t might sideline promising SMEs that are in a growth phase. Let=E2=80=99s s=
+ay a manufacturing firm invests in new machinery to boost production. That =
+investment could lead to significant future profits, but it might also resu=
+lt in negative cash flow in the short term, disqualifying them from an IPO =
+under the current rules.</p><p>And let=E2=80=99s not forget the investors. =
+Some of them might want to back high-risk, high-reward opportunities or inn=
+ovative, fast-growing businesses. This rule could limit their options too.<=
+/p><p>Then there=E2=80=99s the rule about a <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fmarket%2Fipo%2Fnse-i=
+mposes-90-price-control-cap-on-opening-price-of-sme-ipos-11720080665162.htm=
+l/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/Nd84iV71zB=
+vAk82Xy4D9etVYdd8=3D389" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">90% cap</a> on the opening share=
+ price compared to the issue price. And if that sounds confusing, here=E2=
+=80=99s what it means.</p><p>See, SME IPOs often face lower demand and supp=
+ly, which can lead to a lot of stock price swings. That=E2=80=99s where thi=
+s new rule comes in. It's designed to keep those crazy fluctuations in chec=
+k. For example, if a company issues shares at =E2=82=B9100, they can=E2=80=
+=99t trade at more than 90% above that issue price. In this case, it means =
+no higher than =E2=82=B9190 on the first day. The goal here is to create a =
+fairer pricing environment and protect investors from extreme volatility.</=
+p><p>But even this rule has its challenges. Once trading begins, stock pric=
+es can still swing wildly based on market sentiment and news, no matter the=
+ initial 90% cap. Plus, some high-potential SMEs might hesitate to go publi=
+c if they feel that their true market value won=E2=80=99t be reflected.</p>=
+<p>And that=E2=80=99s not the only problem. This price cap could also open =
+the door to more manipulation. Investors with large share holdings might in=
+flate demand during the pre-open market session by placing big orders at in=
+flated prices. This could end up pushing the share price closer to the 90% =
+cap. For the uninitiated, the pre-open market session runs from 9:00 a.m. t=
+o 9:15 a.m. and helps set the IPO listing price. Once trading begins, these=
+ investors could then sell off their shares at a profit, leaving smaller in=
+vestors stuck with the losses.</p><p>Now, we aren=E2=80=99t saying that the=
+se new rules won=E2=80=99t change the game at all. They might. The SME mark=
+et is wrestling with manipulation. And it=E2=80=99s great that regulators a=
+re gearing up to clean things up. They could bring more transparency to the=
+ SME market and also help investors make better choices.</p><p>But let=E2=
+=80=99s be honest. They=E2=80=99re not a magic fix.</p><p>In the meantime, =
+if you=E2=80=99re thinking about diving into SME IPOs, now might be the tim=
+e to channel your inner Sherlock Holmes. Don=E2=80=99t get swept up by the =
+charm of slick company pitches. After all, in a market filled with potentia=
+l Jordan Belforts, it pays to be cautious, no?</p><p>Until next time=E2=80=
+=A6</p><p><em>Also, here<em>=E2=80=99</em>s a quick sidenote before you go.=
+ <em>We=E2=80=99re on the lookout for enthusiastic Insurance Advisors to jo=
+in our team at Ditto Insurance! No finance or insurance background? No worr=
+ies. We=E2=80=99ll train you from the ground up. Click <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjo=
+bs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft_source=3DFinshots%2520Ne=
+wsletter_5000790830%26ft_medium=3DFinshots%2520Newsletter_5000706447/1/0100=
+0191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/3DM8Xy-bfTpP0mFq2M=
+2LYQGeMZM=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">here</a> to apply.</em></em></p><p><em>D=
+on't forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explaine=
+r%2520on%2520NSE%25E2%2580%2599s%2520new%2520strategy%2520to%2520crackdown%=
+2520on%2520those%2520sneaky%252C%2520manipulative%2520SME%2520IPOs.%2520htt=
+ps%253A%252F%252Fditto.sh%252Fbavdhs/1/01000191b0d2706b-410646ce-e851-44aa-=
+903b-8fd1b882c3ef-000000/LAEMI5Lz2ec6DJmfxXnQ19TrtNU=3D389" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2F5ombca/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-0=
+00000/eMvPWTDEFPOWGqowKaHbz3tb6y0=3D389" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter=
+.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fj5c74f%26via=3Dfinshot=
+s%26text=3DAn%2520explainer%2520on%2520NSE%25E2%2580%2599s%2520new%2520stra=
+tegy%2520to%2520crackdown%2520on%2520those%2520sneaky%252C%2520manipulative=
+%2520SME%2520IPOs./1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-=
+000000/gJOGt-_y098JGkZUj2yCwiQE3X0=3D389" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p>=
+<!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed=
+; display:block; height:1px; padding:0; position:relative; width:100%; marg=
+in:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-ter=
+m-life-insurance-prices-are-about-to-increase-" style=3D"font-size:26px; fo=
+nt-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices=
+ are About to INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"kg-=
+card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/07/Wha=
+tsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"disp=
+lay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"=
+></figure><!--kg-card-end: image--><p>A prominent insurer is set to raise t=
+heir term insurance rates in the next few weeks. This means if you don=E2=
+=80=99t secure a term plan now, your premiums could significantly go up!</p=
+><p>Here=E2=80=99s why this matters: When you purchase a term life insuranc=
+e policy, you pay a premium or a small fee each year to protect against fin=
+ancial risks. In the unfortunate event of your passing, the insurance compa=
+ny pays out a substantial sum to your family or loved ones.</p><p>The best =
+part? By buying early, you can lock in your premiums, ensuring they=E2=80=
+=99re not affected by any future rate hikes.</p><p>If you=E2=80=99ve been c=
+onsidering a term plan, now is the perfect time to act. To assist you in th=
+e process, our advisory team at Ditto is here to help. Click on the <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcp=
+du/1/01000191b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/xHvNnf6h3=
+N2WGzfybolfFC-iUU8=3D389" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">link here</a> to book a FREE ca=
+ll with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191b0d2706b-410646ce-e851-44aa-90=
+3b-8fd1b882c3ef-000000/tTuupb7rOnA85fcvhput2tJtGO0=3D389" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191b0d2706b-410646ce-e851-44a=
+a-903b-8fd1b882c3ef-000000/QkZ_MRToKyf7_Hv7XBewxzKX_NI=3D389" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191b0=
+d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/4NOFjsTPU1nFllLFt1kkg2xo=
+1oo=3D389" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F10fb68db-bb64-4fcb-9215-333edcd2bf33%2F/1/010001=
+91b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/AFJ3yuVNworcTNWwuTrh=
+WKoVJFM=3D389" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91b0d2706b-410646ce-e851-44aa-903b-8fd1b882c3ef-000000/r0iCi4ch1q5aFoHorr9a=
+Hp9as48=3D389" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7211638891062099654==--

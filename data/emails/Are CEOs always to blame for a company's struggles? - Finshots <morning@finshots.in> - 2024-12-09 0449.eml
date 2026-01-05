@@ -1,0 +1,551 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d526:b0:1ce:d89e:f2a5 with SMTP id ih38csp1783166pzb;
+        Sun, 8 Dec 2024 19:49:04 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEOw64AKD6MbHyfptfgMLtmc+Vr7FNk9mDSygHa64jzCe/ZmjjMTbpz4/MXJXle9ZaWFoHp
+X-Received: by 2002:a05:620a:63c9:b0:7b6:ce06:a5d8 with SMTP id af79cd13be357-7b6ce06a84fmr995469585a.36.1733716143833;
+        Sun, 08 Dec 2024 19:49:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733716143; cv=none;
+        d=google.com; s=arc-20240605;
+        b=KGRTp4m45V9WhegV6UZs+RcYClXz0ewq2dC5tfBdl30bGeWqot01N8yiWCDTWgFJCA
+         WX44AFK8QicmsBsiiJbW7t9ZlHCf4vIeHAxOmqsxDzplJ3aDi3csj3+BxOpO0/awtxRd
+         KktPnHAlytShdwLlxE0POpUO1HxIFU5bbNY4mwv7K+GKHVJuRefiEbFrnBr9T97feNRv
+         IQSvX3KNNp3Ph0IAS2KGg1/ngySIYKz31nmrzUSo2F1s1p23/eOzW+wdRZDxGXnQiLtS
+         QlW76mo2L6eMpbLsUzR7OUqoFTt3Z9/mOT3m1uoUj0nyaecHRKxsqaPcA0Scnhdzjid+
+         m0YA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=02XquvYNR8m13zY97rXZuyKOv1vl8AJKZyejjznY9Ik=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=NyJEuNES00qrw415SwqBeE0UszodnsMYrk9I+ih+Ld8rAzYsqCpue0T/9uJgSWcSe6
+         7GxHIueS8rT/yqyECUPWBAhHE4zreqfDDtqh1ot0kQ3IO+7oeV4lDFLJc7qGaVGJ7z3r
+         +Tv5T6LqLLrTn68h3JpwPYd+EXs6v2j8kDD4FzFoWUKWVoFWx0W9nU5pyZXJMxGhrXqt
+         V0RyK8WSOkS+jxruciHa3H0xykxv6ZNueIWm6NgmvJjDOojfXJnN48Pi4FZplnaMqKlN
+         cz98fZbanbn2xwahVPibC2gdxWfT6E0v0B029H4l4UcuNFOhrwRi+s1rHHmnpChKZ06H
+         Mzcw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=eE8oivig;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mQTHq6x3;
+       spf=pass (google.com: domain of 01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@mailer.finshots.in
+Return-Path: <01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-7b6b5a9017bsi954139485a.220.2024.12.08.19.49.03
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 08 Dec 2024 19:49:03 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=eE8oivig;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mQTHq6x3;
+       spf=pass (google.com: domain of 01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1733716143;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=VLiIt73xkGyqekK2o9xYjnTtgn8n/Fm9x8DDh+XxuA4=;
+	b=eE8oivigNFOcbnMan69GJll1o22Dhym1/KUvtjDnsTBivEIrJJq5Rhb/dCcsub+u
+	/f7TDgoNEK6ZDuVWNGjJ0fwpiMIkDtjvpRWg5B7CrZRlnNxkMIc3w+em47+cjmshSdd
+	7gapff6QOv6Gs/okTgRDTIRr3IpZJG2Sh8S483C4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1733716143;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=VLiIt73xkGyqekK2o9xYjnTtgn8n/Fm9x8DDh+XxuA4=;
+	b=mQTHq6x3fGunJQ5B0WPNxhvljNncF1xJ6XK3sJ9OjXquK0OAI5zNoM/sDDH49dAS
+	MTdQ0RQpTVXbl3yf4rwDu702aPWpVGyiamlEhmDU/nzk8XDlVyRTU3TnJ4thK38hmlB
+	toj+7ZNerFqwRFOnBMQf/9XRDRX8DhwikWheR9Bg=
+Content-Type: multipart/alternative;
+ boundary="===============6585909183128614699=="
+MIME-Version: 1.0
+Subject: Are CEOs always to blame for a company's struggles?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 9 Dec 2024 03:49:03 +0000
+Message-ID: <01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.09-23.251.230.210
+
+--===============6585909183128614699==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explore whether it’s fair to blame CEOs when a company
+doesn’t perform well.
+
+
+--------------------------------------------------------------------------------
+
+The Story 
+Even if you’re not a maritime expert, you probably know that a ship captain’s
+job is pretty important at sea. They plan the route, make the big decisions and
+handle pretty much everything on board. But it’s the helmsman who physically
+steers the ship, ensuring it follows the set course. These are different roles.
+Quite different, in fact: one more strategic and the other more tactical, yet
+both are essential for keeping the ship on track.
+
+Now, think of a company. It wouldn’t be an exaggeration to compare its CEO to a
+ship’s captain, would it?
+
+For starters, the CEO sets the vision, crafts strategies, and ensures the
+company stays afloat amid challenges. But when the waters get especially
+turbulent, they might also need to step in as the helmsman, taking direct
+control to navigate through storms.
+
+Simply put, CEOs are always at the helm, whether planning or actively steering. 
+
+And this brings us to today’s story.
+
+Last week, a Reuters article
+[https://www.reuters.com/technology/inside-intel-ceo-pat-gelsinger-fumbled-revival-an-american-icon-2024-10-29/] 
+gave an in-depth account of CEO Pat Gelsinger’s tenure at Intel. He recently
+stepped down or, as some suggest, was ousted even before completing his planned
+turnaround of the company.
+
+Here’s what happened.
+
+Intel was once the uncontested leader in computer chips. And they had a pretty
+sweet deal with TSMC, Taiwan’s chipmaking giant, to manufacture their chips. But
+when Gelsinger took over in 2021, he had a lofty dream: to make Intel a key
+player in the “foundry” business. That’s producing chips in-house, just like
+TSMC. He aimed to reduce reliance on the Taiwanese chipmaker and manufacture
+these indispensable chips on American soil.
+
+The US government was enticed to believe in Gelsinger’s vision and, through its
+CHIPS act, poured billions into bolstering Intel’s domestic manufacturing
+ambitions.
+
+But things went south quickly when Gelsinger made some not-so-humble public
+remarks about Taiwan’s geopolitical instability—further stating that relying
+solely on TSMC was not ideal due to Taiwan's strained relations with China. 
+
+Naturally, this didn’t go down well with TSMC. They retaliated quickly by
+scrapping Intel’s 40% discount on chip production, forcing Intel to pay full
+price. This hit profits hard.
+
+This was the first blow that shook the ground for Gelsinger. 
+
+And then came the AI wave. Tools like ChatGPT boosted demand for AI chips, but
+Intel missed the train. With its cutting-edge GPUs, Nvidia became the go-to
+choice for AI applications, skyrocketing its stock price. Though Gelsinger had
+plans of jumping onto the AI bandwagon, Intel struggled to find its footing in
+this booming AI market. 
+
+Two major blows and Gelsinger’s tenure was cut short.
+
+Sounds fair? Maybe.
+
+A similar fate befell Starbucks’ Laxman Narasimhan
+[https://www.business-standard.com/world-news/who-is-laxman-narasimhan-and-why-starbucks-fired-its-ceo-after-a-year-124081400998_1.html]
+. Declining sales and plunging stock prices in key markets like the US, China,
+and India led to his abrupt exit despite his earlier stellar track record at
+McKinsey, PepsiCo, and Reckitt.
+
+Nike’s John Donahoe, Nestlé’s Mark Schneider, Boeing’s Dave Calhoun, and Hertz’s
+Stephen Scherr, each of them had to step down recently amid sales slumps,
+competition, or even a shrinking market.
+
+In fact, according to exechange.com, 74 of the 191 CEOs
+[https://www.business-standard.com/world-news/who-is-laxman-narasimhan-and-why-starbucks-fired-its-ceo-after-a-year-124081400998_1.html] 
+who resigned from their roles in FY24 were allegedly forced out.
+
+So, here’s the question: Is it fair to put the blame on the CEO alone for a
+company’s struggles?
+
+Well, it’s a tricky debate. 
+
+On one hand, CEOs are the face of the company. But let’s not forget the fact
+that companies are complex ecosystems. The performance of a business isn’t
+solely dependent on the person at the top. Market conditions, geopolitical
+factors, and even decisions made by teams below the CEO might influence
+outcomes.
+
+Take Hertz’s Stephen Scherr
+[https://auto.economictimes.indiatimes.com/news/aftermarket/hertz-ceo-resigns-amid-electric-vehicle-fiasco/108606990] 
+as another example. His futuristic plan to electrify Hertz’s fleet by buying
+100,000 Teslas initially looked like a stroke of genius. His decision not only
+boosted Tesla’s valuation but also positioned Hertz as a forward-thinking leader
+in the EV revolution. 
+
+However, when Tesla unexpectedly cut prices of its EVs, the resale value of
+those cars decreased, forcing Hertz to swallow a $245 million charge. Add to
+that weak demand and mounting losses, and suddenly, Scherr was not a great
+leader and was shown the door. 
+
+Could he have foreseen Tesla’s pricing strategy or the lukewarm response from
+renters? Perhaps not.
+
+Then there’s the matter of execution. Even the best-laid plans can falter if
+middle management fails to deliver. 
+
+No doubt, it’s one of the toughest jobs out there. CEOs have to navigate
+internal operations, external market challenges, and economic headwinds while
+maintaining profitability and stock value. They need confidence, adaptability,
+and the ability to make and revise critical decisions on the fly.
+
+But on the flip side, with great responsibility comes great pay. 
+
+You see, the average S&P 500 CEO earns 196 times more than the typical employee.
+Global CEOs earn hundreds of millions of dollars. 
+
+In India, too, these top bosses are paid handsomely
+[https://www.fortuneindia.com/long-reads/salaries-ceos-drive-a-hard-bargain/118685]
+. Wipro’s former CEO, Thierry Delaporte, took home a whopping ₹167 crore in
+FY24. HCL Tech’s C. Vijayakumar wasn’t far behind with ₹84 crore, while
+Persistent Systems’ Sandeep Kalra made ₹77 crore. The list is long.
+
+This hefty compensation reflects the immense pressure and, more so, the
+expectations placed on their shoulders. If they earn this much, they had better
+be constantly on their toes and fulfil all their responsibilities. 
+
+And rightly so. When there is so much at stake, and the compensation is also
+massive, there cannot be much room for faults or bad decisions. 
+
+But when they falter, even the most respected leaders can be shown the door.
+
+As Alan Lafley once said [https://www.bbc.com/news/articles/c98d9e2n304o], “In
+football, if a team has a bad season, the players aren’t the first to go—it’s
+the coach or manager.”
+
+What do you think?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20where%20we%20explore%20whether%20it%E2%80%99s%20fair%20to%20blame%20CEOs%20when%20a%20company%20doesn%E2%80%99t%20perform%20well.%20https%3A%2F%2Fditto.sh%2Fgrwgnf]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/5a26xt] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/qouh9j&via=finshots&text=A%20story%20where%20we%20explore%20whether%20it%E2%80%99s%20fair%20to%20blame%20CEOs%20when%20a%20company%20doesn%E2%80%99t%20perform%20well.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+If you want the sharpest analysis of all financial news without the jargon,
+Finshots is the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today!
+
+Click here to book a FREE call [https://ditto.sh/lv04th] with our
+IRDAI-certified advisors to understand the importance of Term Insurance.
+--===============6585909183128614699==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/AgcrK6bs6M0T7bIzhtUCK=
+rZtrwg=3D403"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Are CEOs always to blame for a company's struggles?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/CEO.jpg" al=
+t=3D"Are CEOs always to blame for a company's struggles? | Finshots Daily N=
+ewsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we explore whether it=E2=80=99=
+s fair to blame CEOs when a company doesn=E2=80=99t perform well.</em></p><=
+!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-s=
+tory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The S=
+tory </h3><p>Even if you=E2=80=99re not a maritime expert, you probably kno=
+w that a ship captain=E2=80=99s job is pretty important at sea. They plan t=
+he route, make the big decisions and handle pretty much everything on board=
+. But it=E2=80=99s the helmsman who physically steers the ship, ensuring it=
+ follows the set course. These are different roles. Quite different, in fac=
+t: one more strategic and the other more tactical, yet both are essential f=
+or keeping the ship on track.</p><p>Now, think of a company. It wouldn=E2=
+=80=99t be an exaggeration to compare its CEO to a ship=E2=80=99s captain, =
+would it?</p><p>For starters, the CEO sets the vision, crafts strategies, a=
+nd ensures the company stays afloat amid challenges. But when the waters ge=
+t especially turbulent, they might also need to step in as the helmsman, ta=
+king direct control to navigate through storms.</p><p>Simply put, CEOs are =
+always at the helm, whether planning or actively steering. </p><p>And this =
+brings us to today=E2=80=99s story.</p><p>Last week, a <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Ftechnology=
+%2Finside-intel-ceo-pat-gelsinger-fumbled-revival-an-american-icon-2024-10-=
+29%2F/1/01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/da01pZ=
+tHhxOvhw1onYGku0Uljo8=3D403" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">Reuters article</a> gave an =
+in-depth account of CEO Pat Gelsinger=E2=80=99s tenure at Intel. He recentl=
+y stepped down or, as some suggest, was ousted even before completing his p=
+lanned turnaround of the company.</p><p>Here=E2=80=99s what happened.</p><p=
+>Intel was once the uncontested leader in computer chips. And they had a pr=
+etty sweet deal with TSMC, Taiwan=E2=80=99s chipmaking giant, to manufactur=
+e their chips. But when Gelsinger took over in 2021, he had a lofty dream: =
+to make Intel a key player in the =E2=80=9Cfoundry=E2=80=9D business. That=
+=E2=80=99s producing chips in-house, just like TSMC. He aimed to reduce rel=
+iance on the Taiwanese chipmaker and manufacture these indispensable chips =
+on American soil.</p><p>The US government was enticed to believe in Gelsing=
+er=E2=80=99s vision and, through its CHIPS act, poured billions into bolste=
+ring Intel=E2=80=99s domestic manufacturing ambitions.</p><p>But things wen=
+t south quickly when Gelsinger made some not-so-humble public remarks about=
+ Taiwan=E2=80=99s geopolitical instability=E2=80=94further stating that rel=
+ying solely on TSMC was not ideal due to Taiwan's strained relations with C=
+hina. </p><p>Naturally, this didn=E2=80=99t go down well with TSMC. They re=
+taliated quickly by scrapping Intel=E2=80=99s 40% discount on chip producti=
+on, forcing Intel to pay full price. This hit profits hard.</p><p>This was =
+the first blow that shook the ground for Gelsinger. </p><p>And then came th=
+e AI wave. Tools like ChatGPT boosted demand for AI chips, but Intel missed=
+ the train. With its cutting-edge GPUs, Nvidia became the go-to choice for =
+AI applications, skyrocketing its stock price. Though Gelsinger had plans o=
+f jumping onto the AI bandwagon, Intel struggled to find its footing in thi=
+s booming AI market. </p><p>Two major blows and Gelsinger=E2=80=99s tenure =
+was cut short.</p><p>Sounds fair? Maybe.</p><p>A similar fate befell <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-s=
+tandard.com%2Fworld-news%2Fwho-is-laxman-narasimhan-and-why-starbucks-fired=
+-its-ceo-after-a-year-124081400998_1.html/1/01000193a988ec83-02011125-56ec-=
+4849-9fd9-e073361e90a2-000000/xe7Qs7Fp_xN5RVYs6Rjj7uQb-4c=3D403" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Starbucks=E2=80=99 Laxman Narasimhan</a>. Declining sales and plung=
+ing stock prices in key markets like the US, China, and India led to his ab=
+rupt exit despite his earlier stellar track record at McKinsey, PepsiCo, an=
+d Reckitt.</p><p>Nike=E2=80=99s John Donahoe, Nestl=C3=A9=E2=80=99s Mark Sc=
+hneider, Boeing=E2=80=99s Dave Calhoun, and Hertz=E2=80=99s Stephen Scherr,=
+ each of them had to step down recently amid sales slumps, competition, or =
+even a shrinking market.</p><p>In fact, according to exechange.com, <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Fworld-news%2Fwho-is-laxman-narasimhan-and-why-starbucks-fired-=
+its-ceo-after-a-year-124081400998_1.html/2/01000193a988ec83-02011125-56ec-4=
+849-9fd9-e073361e90a2-000000/ZZ0gKxwCxlln0col_d7t6WxyNOQ=3D403" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">74 of the 191 CEOs</a> who resigned from their roles in FY24 were al=
+legedly forced out.</p><p>So, here=E2=80=99s the question: Is it fair to pu=
+t the blame on the CEO alone for a company=E2=80=99s struggles?</p><p>Well,=
+ it=E2=80=99s a tricky debate. </p><p>On one hand, CEOs are the face of the=
+ company. But let=E2=80=99s not forget the fact that companies are complex =
+ecosystems. The performance of a business isn=E2=80=99t solely dependent on=
+ the person at the top. Market conditions, geopolitical factors, and even d=
+ecisions made by teams below the CEO might influence outcomes.</p><p>Take <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fauto.econ=
+omictimes.indiatimes.com%2Fnews%2Faftermarket%2Fhertz-ceo-resigns-amid-elec=
+tric-vehicle-fiasco%2F108606990/1/01000193a988ec83-02011125-56ec-4849-9fd9-=
+e073361e90a2-000000/YJLad5mMqnMXPQeTjs1Mnb6PLK8=3D403" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">He=
+rtz=E2=80=99s Stephen Scherr</a> as another example. His futuristic plan to=
+ electrify Hertz=E2=80=99s fleet by buying 100,000 Teslas initially looked =
+like a stroke of genius. His decision not only boosted Tesla=E2=80=99s valu=
+ation but also positioned Hertz as a forward-thinking leader in the EV revo=
+lution. </p><p>However, when Tesla unexpectedly cut prices of its EVs, the =
+resale value of those cars decreased, forcing Hertz to swallow a $245 milli=
+on charge. Add to that weak demand and mounting losses, and suddenly, Scher=
+r was not a great leader and was shown the door. </p><p>Could he have fores=
+een Tesla=E2=80=99s pricing strategy or the lukewarm response from renters?=
+ Perhaps not.</p><p>Then there=E2=80=99s the matter of execution. Even the =
+best-laid plans can falter if middle management fails to deliver. </p><p>No=
+ doubt, it=E2=80=99s one of the toughest jobs out there. CEOs have to navig=
+ate internal operations, external market challenges, and economic headwinds=
+ while maintaining profitability and stock value. They need confidence, ada=
+ptability, and the ability to make and revise critical decisions on the fly=
+.</p><p>But on the flip side, with great responsibility comes great pay. </=
+p><p>You see, the average S&amp;P 500 CEO earns 196 times more than the typ=
+ical employee. Global CEOs earn hundreds of millions of dollars. </p><p>In =
+India, too, these <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.fortuneindia.com%2Flong-reads%2Fsalaries-ceos-drive-a-hard-ba=
+rgain%2F118685/1/01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-0000=
+00/nc7mFIWHIenf2LZB0KHX53SYe3s=3D403" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">top bosses are paid=
+ handsomely</a>. Wipro=E2=80=99s former CEO, Thierry Delaporte, took home a=
+ whopping =E2=82=B9167 crore in FY24. HCL Tech=E2=80=99s C. Vijayakumar was=
+n=E2=80=99t far behind with =E2=82=B984 crore, while Persistent Systems=E2=
+=80=99 Sandeep Kalra made =E2=82=B977 crore. The list is long.</p><p>This h=
+efty compensation reflects the immense pressure and, more so, the expectati=
+ons placed on their shoulders. If they earn this much, they had better be c=
+onstantly on their toes and fulfil all their responsibilities. </p><p>And r=
+ightly so. When there is so much at stake, and the compensation is also mas=
+sive, there cannot be much room for faults or bad decisions. </p><p>But whe=
+n they falter, even the most respected leaders can be shown the door.</p><p=
+>As <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+bbc.com%2Fnews%2Farticles%2Fc98d9e2n304o/1/01000193a988ec83-02011125-56ec-4=
+849-9fd9-e073361e90a2-000000/2sSaZNt_PpkpFCbIRlJxcm7miCU=3D403" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">Alan Lafley once said</a>, =E2=80=9CIn football, if a team has a bad=
+ season, the players aren=E2=80=99t the first to go=E2=80=94it=E2=80=99s th=
+e coach or manager.=E2=80=9D</p><p>What do you think?</p><p>Until then=E2=
+=80=A6</p><p><em>Don=E2=80=99t forget to share this story on <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsen=
+d%3Ftext=3DA%2520story%2520where%2520we%2520explore%2520whether%2520it%25E2=
+%2580%2599s%2520fair%2520to%2520blame%2520CEOs%2520when%2520a%2520company%2=
+520doesn%25E2%2580%2599t%2520perform%2520well.%2520https%253A%252F%252Fditt=
+o.sh%252Fgrwgnf/1/01000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000=
+000/aEYkLTdXoeClocDQiqhLEU2l3Tc=3D403" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin=
+.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F5a26xt/1/0=
+1000193a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/KhXMS9BYSetix46=
+FWxyJGaFh_uE=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet=
+%3Furl=3Dhttps:%2F%2Fditto.sh%2Fqouh9j%26via=3Dfinshots%26text=3DA%2520stor=
+y%2520where%2520we%2520explore%2520whether%2520it%25E2%2580%2599s%2520fair%=
+2520to%2520blame%2520CEOs%2520when%2520a%2520company%2520doesn%25E2%2580%25=
+99t%2520perform%2520well./1/01000193a988ec83-02011125-56ec-4849-9fd9-e07336=
+1e90a2-000000/1EhDCAOhugFbhoEPqNg2SV2CBFA=3D403" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</=
+em></p><p>=F0=9F=93=A2Finshots has a new WhatsApp Channel!</p><p>If you wan=
+t the sharpest analysis of all financial news without the jargon, Finshots =
+is the place to be! <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwhatsapp.com%2Fchannel%2F0029Vat1Bln7NoZwd12jJJ0p/1/01000193a98=
+8ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/8NmO42N9ajAP6mEO9X0VHSDX8=
+mI=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">Click here to join</a>.</p><!--kg-card-begin: h=
+r--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; hei=
+ght:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D=
+"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"your-ultimate-term-insur=
+ance-checklist-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0=
+.2em">Your ultimate Term Insurance checklist!</h3><!--kg-card-begin: image-=
+-><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.=
+app/images/2024/11/HOW-TO-SELECT-A-TERM-INSURANCE-PLAN-V2-Spet-2024-2.png" =
+class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; =
+max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Secur=
+e the future of your family today!</p><p><a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Flv04th/1/01000193a988ec83-02011=
+125-56ec-4849-9fd9-e073361e90a2-000000/6m7DDKp2lIG5b-og_wxGzL97_PE=3D403" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">Click here to book a FREE call</a> with our IRDAI-certifie=
+d advisors to understand the importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193a988ec83-02011125-56ec-4849-9f=
+d9-e073361e90a2-000000/A6-H7vToZp51Gwbw-gGW5GzOIvo=3D403" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193a988ec83-02011125-56ec-484=
+9-9fd9-e073361e90a2-000000/zHQAKjAspxM9SHEcEkMREC1oGro=3D403" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193a9=
+88ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/aEzemm0CTzWeVHCx2v47byT2=
+OhQ=3D403" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0ba58556-1a32-4631-9a80-42d0db23705a%2F/1/010001=
+93a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/X3yM0sv0S3cZouTVNyB0=
+rgzIJBw=3D403" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+93a988ec83-02011125-56ec-4849-9fd9-e073361e90a2-000000/H3txBlbnWpV-PkxD0Two=
+CZZqCZE=3D403" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6585909183128614699==--

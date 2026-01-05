@@ -1,0 +1,554 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:b82:b0:345:6476:1a15 with SMTP id ls2csp949391pzb;
+        Thu, 13 Nov 2025 19:40:20 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHKBJDUlMNt2grlCwry6wNUu9h18Ncaw6KHKjV2LfWlVQkZPgU2wQlmiVNAVMQmRAc/4fbI
+X-Received: by 2002:a05:6214:e8f:b0:880:5636:6241 with SMTP id 6a1803df08f44-88292771563mr21313486d6.65.1763091620003;
+        Thu, 13 Nov 2025 19:40:20 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1763091619; cv=none;
+        d=google.com; s=arc-20240605;
+        b=enIlDJBDSIPcp5YH19RaJr6Qhiiwyks6s0yqok0xkCwpT24v6e/Oswkuj427+WGvef
+         yq9Sjq3UEyvo8+l11qu2koZ0Ee9rIc0xizXZNDp29WcAxLk0+CSnDo5lbYU+rGHA+5jd
+         JHE5TzkjILcmbYLbOei7aRcQwlBV9qgtvlKuyE8bwFXEFEanFS7hp6pI8LyUjV1PdSvP
+         eGgCvAT3P6mnYqLeopDwMreAXr/ZKtuIK8JiE6HT/a+z6Q0eq53taaWq7OIzbAll4RPs
+         GCY8g57Bj5BFXvPmX395CEdNFlWhF1juGlQPLJ7eP2P5b+WNT7WNABeMoFuXGIw+PxpX
+         vQcg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=YOeUTaVVUTX0n4YBcC3iBk5r3bU8iWPPrKt/r8+X0EY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ViyiEvvd2aHhLUmQvT4iRgWW05IaUoZGpiQED9rQKX/Gj7M6pwJuFq6k8CwT0Je+5K
+         MQ3YfwEqrUk6QTaBgMxOAjS4HCI3K9upyxFUBZRWuzNwD+TZgRiMU6wejNjLPYz1JaoK
+         +iwQiq7b6phBvZNwdYIc4CM2NPFLq22oI5WCyV2DoDeGIRaWdkigdMgBFrK4JqKULskj
+         OpqpXffqFvL0OVxnfjC17R7TdYWsOagWt7l5vHdlGHSlwGRlBZ7uqbYEWHNkMgLieCE2
+         TSeF46qIJj0c/Wb1klhsgvxsizAXhaXO8DkUS3iOycdIrdMCKKxWHV4sncWlxqdXjruk
+         Qw0A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=OeKWI8zO;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=rMjdBkJC;
+       spf=pass (google.com: domain of 0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@mailer.finshots.in designates 54.240.8.32 as permitted sender) smtp.mailfrom=0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@mailer.finshots.in
+Return-Path: <0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@mailer.finshots.in>
+Received: from a8-32.smtp-out.amazonses.com (a8-32.smtp-out.amazonses.com. [54.240.8.32])
+        by mx.google.com with ESMTPS id 6a1803df08f44-882865c7982si11658256d6.580.2025.11.13.19.40.19
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 13 Nov 2025 19:40:19 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@mailer.finshots.in designates 54.240.8.32 as permitted sender) client-ip=54.240.8.32;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=OeKWI8zO;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=rMjdBkJC;
+       spf=pass (google.com: domain of 0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@mailer.finshots.in designates 54.240.8.32 as permitted sender) smtp.mailfrom=0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1763091619;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=9iHhGlQYjP8d87NAaeHB2qarmVh6uzSyZikjhxT4ank=;
+	b=OeKWI8zOEc4qoaoiUuYHqG+VZBFsZNBcexqj8HuQG858erG5oXLFT12o6r82/OSK
+	eRDDloN3HpPAyyx5qRVUNY0qMVFkpO6EGLPjG+mr9gZOtMATIiRKh95zdck7OpIR6CI
+	CVT9RbDWDDR571JtQPctn0m4t/hTvW2goxfeEALo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1763091619;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=9iHhGlQYjP8d87NAaeHB2qarmVh6uzSyZikjhxT4ank=;
+	b=rMjdBkJC66JQCidHMPImvpDOc4xxOOqwSzJu/T8PwEkSklLL+diOfyXXRyQyP6Bo
+	5ztlzVYOiZtIrRmZuf96Z6/tG1050p0hc2aV1qL4yykXwDymLf5D413gsImG6i3w0ip
+	1jnAyuNa4/r/TiuzZEEZYRHgbuQuqVvV+/WhaZdo=
+Content-Type: multipart/alternative;
+ boundary="===============7494727968139019778=="
+MIME-Version: 1.0
+Subject: How digital gold became India's favourite unregulated investment
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 14 Nov 2025 03:40:19 +0000
+Message-ID: <0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.11.14-54.240.8.32
+
+--===============7494727968139019778==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into why digital gold became such a popular product even though it remains unregulated.
+
+But here’s a quick sidenote before we begin. Finshots Idea Lab is back with season 2! Compete in 3 rounds to solve real-world business problems and receive cash prizes worth ₹2.25 lakh, Pre-Placement Interviews, Exclusive Goodies and a lot more! Click here to know more about the competition and apply.
+
+Now, on to today’s story.
+
+
+The Story
+
+You’ve probably already heard this by now. Digital gold is unregulated.
+
+That’s the alarm, market regulator SEBI (Securities and Exchange Board of India) sounded last weekend. Its message was simple. Digital gold doesn’t count as a security like a stock. Nor does it qualify as a commodity derivative like gold futures, where traders agree to buy gold at a pre-decided price on a future date, hoping that the price increases.
+
+And since digital gold doesn’t fit into either of these buckets, SEBI can’t regulate it. Neither can the RBI (Reserve Bank of India), because it’s not a banking, deposit, or payment product. It doesn’t neatly fit into anyone’s rulebook. It’s just a digital way of buying gold, sitting outside every existing category.
+
+So when you open an app and tap the “buy digital gold” button, you’re basically trusting the platform to take your money and store an equivalent amount of physical gold for you in a vault somewhere. And if everyone who’s ever bought digital gold suddenly says, “Hey, I want delivery of my gold” or “I want to redeem”, the platform should ideally have enough gold to honour those requests instantly.
+
+Which is also where the precise problem lies. These platforms operate like regular businesses. They don’t fall under any financial regulator. There’s no law that forces them to disclose how much gold they’re holding, whether it matches customer balances, or whether the storage is fully backed at all times. Some claim to undergo audits, but nothing is mandated.
+
+So if even one major platform hasn’t actually stocked the gold it promised, and people start redeeming in large numbers, we might find ourselves dealing with a crisis we didn’t see coming.
+
+But then, it made us wonder, “Digital gold has been around in India for over a decade. So, if it’s unregulated, how did it manage to grow this big without anyone stepping in?”
+
+Well, to get to the bottom of that, we’ll have to understand how digital gold investments proliferated in the first place.
+
+In 2012, Augmont, a company dealing in precious metals from refining to retailing, began experimenting with digital ways of selling gold in India. At that time, the only two practical ways to invest in gold were to buy it physically or invest in gold ETFs (Exchange Traded Funds). These ETFs track gold prices by holding physical gold in secure vaults, and trade on stock exchanges just like stocks. Basically, they’re a convenient way to own gold without storing it yourself.
+
+But the problem with these two methods was that in the former, you’d have to take the risk of storing physical gold on your own. And if someone wanted to use ETFs as a way to slowly save up for physical gold in the future, they’d eventually have to sell their ETF units, pay capital gains tax on the profits, and only then buy the gold. Plus, investing wasn’t as simple as firing up an app back then. Getting a demat account to invest in ETFs was another added headache. So you can imagine why that didn’t seem feasible for small investors and why Augmont spotted a gap there.
+
+So it introduced the idea of fractional digital gold, letting people buy gold digitally starting from as low as ₹1, while the company stored equivalent physical gold in secure, third-party vaults. It even offered features like buying gold with a small down payment and paying the rest in instalments.
+
+And the idea clicked. India has always had an obsession with gold, and if owning it became as easy as tapping a button, people were more than happy to jump in.
+
+Soon after, MMTC-PAMP, a joint venture between government-owned MMTC Ltd. and Swiss refiner MKS PAMP, emerged as another major player. It was (and still is) India’s largest gold refiner and eventually became the biggest custodian of digital gold in the country.
+
+It then partnered with companies like Motilal Oswal, Paytm, and PhonePe for wider distribution. And for these platforms, the tie-up was a win-win for two big reasons.
+
+First, around 2017, the RBI tightened rules for wallets. If a company wanted to run a wallet like Paytm Wallet, they had to follow strict KYC (Know Your Customer) norms and regulatory requirements. Digital gold, however, didn’t fall under any wallet regulations. And because jewellery purchases below ₹2 lakh didn’t require KYC under PMLA (Prevention of Money Laundering Act) rules, apps realised they could let users buy small amounts of digital gold without the paperwork. And once users held that gold balance inside the app, it helped these platforms retain some of the business they were losing from people who didn’t want to open wallets because of the stricter KYC rules.
+
+Second, digital gold became a great onboarding tool. Once customers were buying gold on the app, platforms could nudge them into exploring other financial products. That’s how players like HDFC Securities, Upstox, and Groww also began offering digital gold.
+
+And that gave digital gold serious momentum. People could invest tiny amounts, set up SIPs (Systematic Investment Plans), and treat it almost like a savings product. By 2021, stockbrokers were estimated to account for 10–12% of the roughly ₹5,000 crore worth of digital gold sold in India annually. And since nearly 85% of customers never requested physical delivery, it created an uncomfortable possibility. If a platform wasn’t maintaining sufficient gold reserves, redemptions could be funded using money from new buyers. Not that digital gold is a Ponzi scheme, but without mandated audits, the risk of such a situation going unnoticed was very real.
+
+And you could say that this was the moment regulators finally realised how big the problem had become. But by then, it was too late to step in with fresh rules. Or rather, impossible. No regulator actually had the authority to oversee digital gold in the first place, simply because of how it was classified, as we explained at the start. So SEBI did the only thing it could do. It told its regulated intermediaries — stockbrokers and later even registered investment advisers, to stop offering or recommending digital gold to customers.
+
+So in hindsight, you see that digital gold was never officially “allowed”. But no regulator could ban it either. And when something sits in that grey zone, it’s technically legal by default. Platforms capitalised on that ambiguity. It became a bit like those gold purchase schemes your neighbourhood jeweller offers — unregulated, based on trust, and meant for people who plan to buy gold later. If anything goes wrong, all you have is the protection of ordinary company and consumer laws.
+
+And that’s exactly how digital gold managed to grow as big as a ₹13,800 crore market today.
+
+But now, SEBI has made its concerns clearer. If something goes wrong with digital gold, it has no legal authority to step in and protect investors.
+
+So what does that mean for you, you ask?
+
+Well, first things first. If you’ve invested in digital gold, don’t panic. Many analysts suggest that investors gradually shift to SEBI regulated gold ETFs or EGRs (Electronic Gold Receipts). EGRs are slightly different from ETFs. In the sense, they’re receipts traded on the stock exchange that represent physical gold stored in a vault, and they can eventually be redeemed for actual gold.
+
+They also tend to be more cost-efficient. Because with digital gold, you usually pay a higher price to cover storage, insurance, and platform margins, plus a 3% GST on your purchase. Which means that even if gold prices rise by, say, 2% the next day, you could still end up selling at a loss because of these embedded costs.
+
+So yeah, if you already hold digital gold, you could either take delivery, sell and shift the money to regulated options, or simply leave your existing holdings untouched if you trust the platform (at your own discretion and risk) and start any fresh investments through ETFs or EGRs instead.
+
+Because a mass panic exit is the quickest way to make a worry turn real. And we definitely don’t want that.
+
+Until next time…
+
+If this story helped you make sense of SEBI’s warning on digital gold, don’t forget to share it with your friends, family, or even strangers on WhatsApp, LinkedIn, and X. And ask them to subscribe to Finshots too!
+
+
+The ultimate guide to selecting a Term Insurance plan
+
+83% of Indian millennials don’t have term life insurance!
+
+Maybe because we all think, “I’m still young, nothing’s going to happen.”
+
+But that’s exactly why it matters. Because if something did happen, would your family be okay? Protecting their future doesn’t start when you’re close to retirement — it starts while you still can.
+
+Click here to book a FREE call and speak with Ditto Insurance’s IRDAI-certified insurance advisor.
+--===============7494727968139019778==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/BuFq_bHvusjSwsxMkWRzC=
+0sHLEw=3D452"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">How digital gold became India's favourite unregulated investment<=
+/h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/11/digital-gol=
+d.jpg" alt=3D"How digital gold became India's favourite unregulated investm=
+ent | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we dive into why digital gold became such a popular produ=
+ct even though it remains unregulated.</em></p><p>But here=E2=80=99s a quic=
+k sidenote before we begin. Finshots Idea Lab is back with season 2! Compet=
+e in 3 rounds to solve real-world business problems and receive cash prizes=
+ worth =E2=82=B92.25 lakh, Pre-Placement Interviews, Exclusive Goodies and =
+a lot more! <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Funstop.com%2Fcompetitions%2Ffinshots-idea-lab-season-2-ditto-1580488%3F=
+ref=3Dfinshots.in/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-0=
+00000/uAglDEscau0l-vJkE6LkL6SwjnE=3D452" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Click here</a>=
+=C2=A0to know more about the competition and apply.</p><p><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">Now, on to today=E2=80=99s story.</em></p>=
+<hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:=
+1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" =
+width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:70=
+0; margin:0.5em 0 0.2em">The Story</h3><p>You=E2=80=99ve probably already h=
+eard this by now. Digital gold is unregulated.</p><p>That=E2=80=99s the ala=
+rm, market regulator SEBI (Securities and Exchange Board of India) <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi.gov.in=
+%2Fmedia-and-notifications%2Fpress-releases%2Fnov-2025%2Fcaution-to-public-=
+regarding-dealing-in-digital-gold-_97676.html/1/0100019a80731e90-13680a8e-8=
+353-477b-a598-39249d3ae2bb-000000/t-iTHVZCsJRugKSZNAAkx_c72CE=3D452" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>sounded last weekend</u></a>. Its message was simple. Digit=
+al gold doesn=E2=80=99t count as a security like a stock. Nor does it quali=
+fy as a commodity derivative like gold futures, where traders agree to buy =
+gold at a pre-decided price on a future date, hoping that the price increas=
+es.</p><p>And since digital gold doesn=E2=80=99t fit into either of these b=
+uckets, SEBI can=E2=80=99t regulate it. Neither can the RBI (Reserve Bank o=
+f India), because it=E2=80=99s not a banking, deposit, or payment product. =
+It doesn=E2=80=99t neatly fit into anyone=E2=80=99s rulebook. It=E2=80=99s =
+just a digital way of buying gold, sitting outside every existing category.=
+</p><p>So when you open an app and tap the =E2=80=9Cbuy digital gold=E2=80=
+=9D button, you=E2=80=99re basically trusting the platform to take your mon=
+ey and store an equivalent amount of physical gold for you in a vault somew=
+here. And if everyone who=E2=80=99s ever bought digital gold suddenly says,=
+ =E2=80=9CHey, I want delivery of my gold=E2=80=9D or =E2=80=9CI want to re=
+deem=E2=80=9D, the platform should ideally have enough gold to honour those=
+ requests instantly.</p><p>Which is also where the precise problem lies. Th=
+ese platforms operate like regular businesses. They don=E2=80=99t fall unde=
+r any financial regulator. There=E2=80=99s no law that forces them to discl=
+ose how much gold they=E2=80=99re holding, whether it matches customer bala=
+nces, or whether the storage is fully backed at all times. Some claim to un=
+dergo audits, but nothing is mandated.</p><p>So if even one major platform =
+hasn=E2=80=99t actually stocked the gold it promised, and people start rede=
+eming in large numbers, we might find ourselves dealing with a crisis we di=
+dn=E2=80=99t see coming.</p><p>But then, it made us wonder, =E2=80=9CDigita=
+l gold has been around in India for over a decade. So, if it=E2=80=99s unre=
+gulated, how did it manage to grow this big without anyone stepping in?=E2=
+=80=9D</p><p>Well, to get to the bottom of that, we=E2=80=99ll have to unde=
+rstand how digital gold investments proliferated in the first place.</p><p>=
+In 2012, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.ibef.org%2Fnews%2Fdigital-gold-accounts-cross-80-million-more-than-twi=
+ce-demat-accounts/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-0=
+00000/-yFAoVSW46kRgTx0Wj-GcpLGW8g=3D452" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>Augmont</u></=
+a>, a company dealing in precious metals from refining to retailing, began =
+experimenting with digital ways of selling gold in India. At that time, the=
+ only two practical ways to invest in gold were to buy it physically or inv=
+est in gold ETFs (Exchange Traded Funds). These ETFs track gold prices by h=
+olding physical gold in secure vaults, and trade on stock exchanges just li=
+ke stocks. Basically, they=E2=80=99re a convenient way to own gold without =
+storing it yourself.</p><p>But the problem with these two methods was that =
+in the former, you=E2=80=99d have to take the risk of storing physical gold=
+ on your own. And if someone wanted to use ETFs as a way to slowly save up =
+for physical gold in the future, they=E2=80=99d eventually have to sell the=
+ir ETF units, pay capital gains tax on the profits, and only then buy the g=
+old. Plus, investing wasn=E2=80=99t as simple as firing up an app back then=
+. Getting a demat account to invest in ETFs was another added headache. So =
+you can imagine why that didn=E2=80=99t seem feasible for small investors a=
+nd why Augmont spotted a gap there.</p><p>So it introduced the idea of <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia=
+.indiatimes.com%2Fbusiness%2Findia-business%2Fdigi-gold-is-becoming-more-po=
+pular-among-millenials-augmont-md%2Farticleshow%2F70450569.cms/1/0100019a80=
+731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/WyJcOdO4Qx1bV5fnYs5D_NRL=
+dE8=3D452" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>fractional digital gold</u></a>, letting pe=
+ople buy gold digitally starting from as low as =E2=82=B91, while the compa=
+ny stored equivalent physical gold in secure, third-party vaults. It even o=
+ffered features like buying gold with a small down payment and paying the r=
+est in instalments.</p><p>And the idea clicked. India has always had <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F=
+archive%2Fwhy-are-sgb-sovereign-gold-bond-giving-the-government-second-thou=
+ghts%2F/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/cb69=
+wIjjPvcXsl4DbnJ-GAmzSOU=3D452" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>an obsession with gold<=
+/u></a>, and if owning it became as easy as tapping a button, people were m=
+ore than happy to jump in.</p><p>Soon after, MMTC-PAMP, a joint venture bet=
+ween government-owned MMTC Ltd. and Swiss refiner MKS PAMP, emerged as anot=
+her major player. It was (and still is) <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Fcontent%2Fpress=
+-releases-ani%2Fmmtc-pamp-makes-strong-debut-in-top-100-of-fortune-500-indi=
+a-list-121122000454_1.html/1/0100019a80731e90-13680a8e-8353-477b-a598-39249=
+d3ae2bb-000000/KppClYNg6yFCHZ6gBxZT2eGOmiY=3D452" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Indi=
+a=E2=80=99s largest gold refiner</u></a> and eventually became the biggest =
+custodian of digital gold in the country.</p><p>It then <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Farticle%2=
+Fworld%2Fmotilal-oswal-mmtc-pamp-launch-digital-gold-service-idUSKBN1CH1JP%=
+2F%23:~:text=3DA%2520subsidiary%2520of%2520brokerage%2520Motilal%2520Oswal%=
+2520Financial,buy%2520gold%2520on%2520the%2520brokerage's%2520digital%2520p=
+latform./1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/hgu=
+EfmRXCddXyqMUCmyaIpjUqK4=3D452" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>partnered with compani=
+es</u></a> like Motilal Oswal, Paytm, and PhonePe for wider distribution. A=
+nd for these platforms, the tie-up was a win-win for two big reasons.</p><p=
+>First, around <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Finc42.com%2Fbuzz%2Frbi-kyc-norms-mobile-wallets-ppis%2F/1/0100019a80=
+731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/DDeXaBAo23X5YCdy59JneFdV=
+-w0=3D452" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>2017</u></a>, the RBI tightened rules for w=
+allets. If a company wanted to run a wallet like Paytm Wallet, they had to =
+follow strict KYC (Know Your Customer) norms and regulatory requirements. D=
+igital gold, however, didn=E2=80=99t fall under any wallet regulations. And=
+ because jewellery purchases below =E2=82=B92 lakh didn=E2=80=99t require K=
+YC under PMLA (Prevention of Money Laundering Act) rules, apps realised the=
+y could let users buy small amounts of digital gold without the paperwork. =
+And once users held that gold balance inside the app, it <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fblog.baseaccount.com%2Fgol=
+d-is-gold-is-gold-dbcc5b5762f9/1/0100019a80731e90-13680a8e-8353-477b-a598-3=
+9249d3ae2bb-000000/8WMPnojGITMmAMgBOa8Su0RWFK0=3D452" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+helped these platforms</u></a> retain some of the business they were losing=
+ from people who didn=E2=80=99t want to open wallets because of the stricte=
+r KYC rules.</p><p>Second, digital gold became a great <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indiainfoline.com%2Fknow=
+ledge-center%2Fgold-loan%2Fwhat-you-must-know-about-regulation-of-digital-g=
+old/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/H08aD908=
+BTYJiqTjgqgnjWI2qwk=3D452" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>onboarding tool</u></a>. On=
+ce customers were buying gold on the app, platforms could nudge them into e=
+xploring other financial products. That=E2=80=99s how players like HDFC Sec=
+urities, Upstox, and <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ffinshots.in%2Farchive%2Fthe-groww-ipo-explained-billionbrains-=
+garage-ventures%2F/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-=
+000000/b3m8CJ_Y0FOlPf8kofLgmghDkh0=3D452" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>Groww</u></a=
+> also began offering digital gold.</p><p>And that gave digital gold seriou=
+s momentum. People could invest tiny amounts, set up SIPs (Systematic Inves=
+tment Plans), and treat it almost like a savings product. By 2021, stockbro=
+kers were estimated to account for 10=E2=80=9312% of the <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.medianama.com%2F2021%2=
+F08%2F223-nse-fintech-digital-gold-sebi-3%2F%23:~:text=3DMost%2520digital%2=
+520gold%2520sellers%2520have,about%2520Rs%25205%252C000%2520crore%2520annua=
+lly./1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/J74o076=
+E2hffSSrIPeTWRRg_8kM=3D452" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>roughly =E2=82=B95,000 cro=
+re worth</u></a> of digital gold sold in India annually. And since nearly 8=
+5% of customers never requested physical delivery, it created an uncomforta=
+ble possibility. If a platform wasn=E2=80=99t maintaining sufficient gold r=
+eserves, redemptions could be funded using money from new buyers. Not that =
+digital gold is a Ponzi scheme, but without mandated audits, the risk of su=
+ch a situation going unnoticed was very real.</p><p>And you could say that =
+this was the moment regulators finally realised how big the problem had bec=
+ome. But by then, it was too late to step in with fresh rules. Or rather, i=
+mpossible. No regulator actually had the authority to oversee digital gold =
+in the first place, simply because of how it was classified, as we explaine=
+d at the start. So SEBI did the only thing it could do. It told its regulat=
+ed intermediaries =E2=80=94 stockbrokers and later even registered investme=
+nt advisers, to stop offering or recommending digital gold to customers.</p=
+><p>So in hindsight, you see that digital gold was never officially =E2=80=
+=9Callowed=E2=80=9D. But no regulator could ban it either. And when somethi=
+ng sits in that grey zone, it=E2=80=99s technically legal by default. Platf=
+orms capitalised on that ambiguity. It became a bit like those gold purchas=
+e schemes your neighbourhood jeweller offers =E2=80=94 unregulated, based o=
+n trust, and meant for people who plan to buy gold later. If anything goes =
+wrong, all you have is the protection of ordinary company and consumer laws=
+.</p><p>And that=E2=80=99s exactly how digital gold managed to grow as big =
+as a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.youtube.com%2Fwatch%3Fv=3D8n-pB6wrv5Q/1/0100019a80731e90-13680a8e-8353-477=
+b-a598-39249d3ae2bb-000000/Kz0boKt7rTFkNLXdTTkZhbgP578=3D452" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>=E2=82=B913,800 crore</u></a> market today.</p><p>But now, SEBI has=
+ made its concerns clearer. If something goes wrong with digital gold, it h=
+as no legal authority to step in and protect investors.</p><p>So what does =
+that mean for you, you ask?</p><p>Well, first things first. If you=E2=80=99=
+ve invested in digital gold, don=E2=80=99t panic. <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indiatoday.in%2Fbusiness%2Fpe=
+rsonal-finance%2Fstory%2Fsebi-warns-investors-about-digital-gold-how-it-dif=
+fers-from-gold-etfs-2816463-2025-11-10/1/0100019a80731e90-13680a8e-8353-477=
+b-a598-39249d3ae2bb-000000/hs62cKoMrVXibsC-BfQ1HWAAh5s=3D452" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>Many analysts suggest</u></a> that investors gradually shift to SEB=
+I regulated gold ETFs or EGRs (Electronic Gold Receipts). EGRs are slightly=
+ different from ETFs. In the sense, they=E2=80=99re receipts traded on the =
+stock exchange that represent physical gold stored in a vault, and they can=
+ eventually be redeemed for actual gold.</p><p>They also tend to be more co=
+st-efficient. Because with digital gold, you usually pay a higher price to =
+cover storage, insurance, and platform margins, plus a 3% GST on your purch=
+ase. Which means that even if gold prices rise by, say, 2% the next day, yo=
+u could still end up selling at a loss because of these embedded costs.</p>=
+<p>So yeah, if you already hold digital gold, you could either take deliver=
+y, sell and shift the money to regulated options, or simply leave your exis=
+ting holdings untouched if you trust the platform (at your own discretion a=
+nd risk) and start any fresh investments through ETFs or EGRs instead.</p><=
+p>Because a mass panic exit is the quickest way to make a worry turn real. =
+And we definitely don=E2=80=99t want that.</p><p>Until next time=E2=80=A6</=
+p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">If this story helped=
+ you make sense of SEBI=E2=80=99s warning on digital gold, don=E2=80=99t fo=
+rget to share it with your friends, family, or even strangers on </em><a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.=
+com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520how%2520digital%2520gold%25=
+20became%2520such%2520a%2520huge%2520investment%2520product%2520despite%252=
+0being%2520unregulated.%2520https%253A%252F%252Fditto.sh%252Feebr4r/1/01000=
+19a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/X2DYtwndnng63pOJVA-=
+aDTA23Tc=3D452" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) =
+l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%=
+2Fxl9tgn/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/-H_=
+SEQfRiJhw12jmu99REsuU744=3D452" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(=
+var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--da=
+rkgrey) l(-5%))">, and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.=
+sh%2Fikv4jn%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520how%2520d=
+igital%2520gold%2520became%2520such%2520a%2520huge%2520investment%2520produ=
+ct%2520despite%2520being%2520unregulated./1/0100019a80731e90-13680a8e-8353-=
+477b-a598-39249d3ae2bb-000000/0mpqCs0qG75L_v4lU5u11_Z9qLw=3D452" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">. And ask them to </em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F%=
+3Futm_source=3Dfinshots%26utm_medium=3Dnewsletter%23subscribe/1/0100019a807=
+31e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/pW11xMBqqKvDSvZMlPpz3UYbJ=
+xA=3D452" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">subscribe to Finshots</em></a><em style=3D"color:color(var(--darkgrey) l=
+(-5%))"> too!</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; =
+display:block; height:1px; padding:0; position:relative; width:100%; margin=
+:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-ultimate-guide-to-select=
+ing-a-term-insurance-plan" style=3D"font-size:26px; font-weight:700; margin=
+:0.5em 0 0.2em">The ultimate guide to selecting a Term Insurance plan</h3><=
+figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app=
+/images/2025/11/HOW-TO-SELECT-A-TERM-INSURANCE-PLAN-V2-Spet-2024.png" class=
+=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"2161" height=3D"auto" styl=
+e=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"></figu=
+re><p>83% of Indian millennials don=E2=80=99t have term life insurance!</p>=
+<p>Maybe because we all think, =E2=80=9CI=E2=80=99m still young, nothing=E2=
+=80=99s going to happen.=E2=80=9D</p><p>But that=E2=80=99s exactly why it m=
+atters. Because if something did happen, would your family be okay? Protect=
+ing their future doesn=E2=80=99t start when you=E2=80=99re close to retirem=
+ent =E2=80=94 it starts while you still can.</p><p><a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.in%2F%3Fhotline=3Dtrue=
+%2Futm_source=3DFinshots%26utm_campaign=3DCM15329%26utm_medium=3DNewsletter=
+/1/0100019a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/4fMPkCPHghz=
+eQX5Ptnru6DhFruo=3D452" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">Click here to book a FREE call</a=
+> and speak with Ditto Insurance=E2=80=99s IRDAI-certified insurance adviso=
+r.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019a80731e90-13680a8e-8353-477b-a5=
+98-39249d3ae2bb-000000/o8iAxSldzO5fkFcPS-kA4ddjKjA=3D452" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019a80731e90-13680a8e-8353-477=
+b-a598-39249d3ae2bb-000000/_EySfaJHZBmDI1Xriz2EAeuCXBA=3D452" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019a80=
+731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/cuJGush08G06v9FaggdB65vx=
+LbE=3D452" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fecd5b3ef-c029-4216-8654-7c228647768a%2F/1/010001=
+9a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/y5x8zomeUTTlXjI3zCLW=
+crCZokE=3D452" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9a80731e90-13680a8e-8353-477b-a598-39249d3ae2bb-000000/jBPXzhZ7yA8wrZCb3CCB=
+pgY-kz4=3D452" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7494727968139019778==--

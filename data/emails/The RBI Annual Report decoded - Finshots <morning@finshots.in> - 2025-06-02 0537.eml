@@ -1,0 +1,563 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1f17:b0:218:386f:fb9d with SMTP id ry23csp2515167pzb;
+        Sun, 1 Jun 2025 20:37:46 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHmb9CVA+pS9EFXznts3I2CJUblJgojKkAVGGpkUg+FBAMe59lRSt1itbPVMdDYyinQemOw
+X-Received: by 2002:a05:620a:19a6:b0:7cd:49d6:32ce with SMTP id af79cd13be357-7d0a1fd9718mr1802649985a.32.1748835466146;
+        Sun, 01 Jun 2025 20:37:46 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1748835466; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kJysoMp/hlEitvLwfA+vqovGGoiXGDrT0Cl9lvmqpmrWGi17VHckxDbQS3GkSdnWED
+         i9l6M9l6YYirWijpyFvi4MAVfQZ2CBj0jWEED9tO8zWUaMLGxuRRHVHXsgwZrneO1A6C
+         mQ5TkAUjH8yNXn0mFJh1XEuXoNGPdpIxInvqaS7g8+Dlt9cKDWgE796d3VUI/9aRx241
+         q/pwqETfr5NPIE5NeMpTY6YVs16rYbVoQ0qCuh8q44fxutoYhUKH7w5YoPquPQ2M2Bns
+         AYClKp3So9FASVx05L0MG1gfMeIzTttnxRIWT8TdXuJtG9TMfSTl38kpBeT4Vd0I1rGY
+         iHCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=nJUUUMhqPbm/jfpPaeIdW/NF9tWTUGXrnQRNmJ4uW2o=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=dRDcxAMMb3FZPwvV6QlqPSrxl0CAQiIfhjmT/+Hub/zvkI8xs1pgMOx8Jvkm3hYD0U
+         26B+3tMG1ma5xAUrF3db3ReIKNVLU/8mDpNwZHiNg5gV3btmBMzXKHNynjZN4T7aoSXJ
+         OJYvfwFwV+i12gl5ajIvE34x7pLM4+ZaqplWUeyencdGgp4q0P4P6uY8518B/6ZYlZCK
+         5sB+WXNmTR34LIypuzl035S6iVyB2B7I8ZoHD7BfxA0E/6pCqmMhkYlL2swibsaOZhBU
+         x/Tagw0l2tsgy6C+ZFuAFrekMJMd7vOfSc8ywiLA3+cl2pJWayAXxN2e7MUAboRF3U6Z
+         Yyrg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=U57A6HBb;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=TneyM7z4;
+       spf=pass (google.com: domain of 010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@mailer.finshots.in designates 54.240.10.44 as permitted sender) smtp.mailfrom=010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@mailer.finshots.in
+Return-Path: <010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@mailer.finshots.in>
+Received: from a10-44.smtp-out.amazonses.com (a10-44.smtp-out.amazonses.com. [54.240.10.44])
+        by mx.google.com with ESMTPS id af79cd13be357-7d09a1f92fcsi1002091585a.335.2025.06.01.20.37.45
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 01 Jun 2025 20:37:46 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@mailer.finshots.in designates 54.240.10.44 as permitted sender) client-ip=54.240.10.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=U57A6HBb;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=TneyM7z4;
+       spf=pass (google.com: domain of 010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@mailer.finshots.in designates 54.240.10.44 as permitted sender) smtp.mailfrom=010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1748835465;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=4RRWDwjqQJnguKLBHC8RYfguWJXUuSOsV4+Leb7y4Ig=;
+	b=U57A6HBbb8GHwcj4dZrPAg0ZH8ugXRZxs8BPE5Q5wP0kAu2EbfyEwVE91fke5/ix
+	7xT8logs8CJFRFGU1mKTqDACdyS5LSXzp2IGI1AnMNKd37K8Dc4oRV9q4qqzMpcxW9X
+	vC0GYtzaJgSWxBxVjYsqVpuTql3SjnOV179PxyZA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1748835465;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=4RRWDwjqQJnguKLBHC8RYfguWJXUuSOsV4+Leb7y4Ig=;
+	b=TneyM7z4FSKpsdWe/8wXJCYYsjKpzhaXiMSf7K9yCpTeJRp/JCp0ZCx/J1/FWQAs
+	e2/iCuv7Vzq06PBDyUc7fCvHDLQcx9ljDcOhFqvRuB1MPwlw0AwcHSUhdmJdEKxGU8m
+	abfZ+vOlOibr/q/w2Gva2gjlGitEd92Aqsci47Z4=
+Content-Type: multipart/alternative;
+ boundary="===============5158848994372193201=="
+MIME-Version: 1.0
+Subject: The RBI Annual Report decoded
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 2 Jun 2025 03:37:45 +0000
+Message-ID: <010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.02-54.240.10.44
+
+--===============5158848994372193201==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+The Reserve Bank of India (RBI) dropped its annual report for FY25 last week. So in today’s Finshots, we break down the key highlights that really matter.
+
+And yeah, just a heads up. Since this story is based on a 300+ page report, it’s going to take a little longer than usual.
+
+
+The Story
+
+Again today, we’re ditching the regular story format and diving straight into what’s in the report.
+
+Let’s begin with the accounts themselves. You probably know that this year, the RBI transferred a whopping ₹2.69 lakh crore in surplus to the government. That’s a 27% jump over the previous year and its highest ever!
+
+So, what led to this bumper bonanza?
+
+For starters, there were higher interest earnings. The RBI earned significantly more from foreign investments and interest on domestic securities. Think of it like getting better returns from its fixed deposits — both abroad and at home.
+
+Then, a large chunk of the income came from the sale and smart revaluation of foreign exchange reserves. When the value of foreign bonds or currencies went up, the RBI made gains just by holding them. These are called mark-to-market gains, kind of like your investments rising in value even if you haven’t sold them. And when it did sell some of these assets, it locked in profits. These gains — from both rising values and actual sales — added a lot of money to the RBI’s account.
+
+On the expense side, while printing currency cost a bit more — ₹6,372 crores vs. ₹5,101 crores last year — overall, the RBI managed its expenses well, which rose by only about 8%.
+
+But the RBI didn’t just hand over all the gains to the government.
+
+It beefed up its Contingency Fund, essentially its rainy-day kitty, from ₹4.28 lakh crore to ₹5.42 lakh crore, adding nearly ₹1.13 lakh crore. This move strengthens its financial cushion and shows careful planning for tough times ahead.
+
+The Economic Capital — the RBI’s capital buffer as a percentage of its balance sheet, now stands at 7.5% under its revised capital framework (We’ve written about this here).
+
+Speaking of the balance sheet…
+
+The RBI’s total assets grew by 8% to ₹76.25 lakh crore, driven mainly by a rise in foreign currency assets and increased liquidity operations.
+
+Its foreign exchange reserves stood strong, and despite global volatility, they played a key role in RBI’s income stream this year.
+
+With that out of the way, let’s get into some of the other interesting highlights from the annual report.
+
+#1 How the real economy grew
+
+India’s real GDP growth for FY25 slowed to 6.5%, down from 9.2% last year. But even with the dip, India remained one of the fastest-growing major economies in the world.
+
+So, what caused the slowdown?
+
+Let’s start with spending — the fuel for any economy. People spent more in FY25, with private consumption rising by 7.6%. Most of that push came from rural India. A good farming season meant folks in villages bought more two-wheelers, tractors and daily-use items. But city spending cooled off a bit.
+
+The government also opened its wallet, though not as generously as before. Its spending grew by 3.8%, slower than last year’s 8.1%. Exports outpaced imports too, giving the economy another leg up.
+
+Then there are investments — the building blocks for future growth.
+
+The share of investment in GDP slipped from 32.6% in FY23 to 31.4% in FY24, mostly because foreign investors pulled back. And signs show that investment growth has slowed down even further in FY25. Even domestic investment lost steam. Spending on infrastructure and machinery rose just 6.1%, down from 8.8%. The government tightening its belt on big projects didn’t help either. That hit demand for cement, steel and capital goods.
+
+Still, there was a flicker of optimism. Factories ran at higher capacity and businesses saw more demand toward the end of the year.
+
+On the savings front, things held steady. Households saved about 30% of their disposable income. Net household financial savings — that’s savings minus debt, nudged up to 5%.
+
+For the agriculture sector, FY25 was a bounce-back year, thanks to a generous monsoon. It arrived early and brought much-needed rain, helping refill reservoirs that had dipped to a five-year low. With more water, farmers planted more, and the area under foodgrains and oilseeds expanded. Foodgrain output hit record highs, along with strong harvests of fruits and vegetables. The government also hiked Minimum Support Prices (MSPs), ensuring at least 50% more than the cost of production.
+
+Stockpiles were in good shape too. So, the government eased rice export restrictions and sold wheat in the open market to keep prices in check.
+
+But the industrial and services sectors couldn’t keep pace. Industry grew by just 4.3%, down from 11% last year, dragged by cooling manufacturing. Services lost some steam in the first half, though things looked better later.
+
+Meanwhile, the job market had some good news. The Labour Force Participation Rate (LFPR) and Worker Population Ratio (WPR) hit record highs, thanks to more women joining the workforce. Urban unemployment dipped, though rural joblessness ticked up slightly.
+
+And yes, we can’t talk about the economy without mentioning inflation. Headline inflation dropped to 4.6%, from 5.4% the year before.
+
+#2 How money moved
+
+The RBI’s base money, also called reserve money, grew by 5.8%. Think of this as the bedrock of all money in the economy. It includes currency in circulation and the money banks park with the RBI. This growth was slower than last year’s 6.7%, and that’s largely because of a temporary policy twist in August 2023.
+
+Back then, the RBI asked banks to park more funds with it under something called the incremental Cash Reserve Ratio (CRR). That move had caused a spike in the previous year’s numbers, so this year’s growth looks slower in comparison.
+
+Now, the biggest chunk of base money is the cash you and I use or currency in circulation. It made up about 77% of the total, and it grew by 5.8% this year, up from 4.1% last year. One reason? The impact of the withdrawal of ₹2,000 notes faded.
+
+Meanwhile, banks’ deposits with the RBI (to meet CRR requirements) actually shrank by 6.5%. That’s because the RBI later cut the CRR by 0.5%, and overall bank deposit growth slowed down. But here’s the catch. If you leave the CRR cut out of the picture, those deposits actually grew by 4.4%.
+
+#3 How the global economy is doing
+
+The global economy’s heading into choppy waters in 2025 and 2026. Growth is expected to slow to 2.8% in 2025 and 3.0% in 2026 — down from 3.3% in 2024. A mix of slowing inflation, high government debt, ongoing wars, trade tensions and climate shocks is keeping things uncertain. And while advanced economies are expected to cool off, emerging markets might hold up a bit better.
+
+Inflation is easing, but rising service prices and new tariffs could still stir the pot. Global trade could even shrink by 0.2% this year.
+
+Meanwhile, heavy debt and volatile financial markets are flashing warning signs. And looming risks from climate change to AI disruptions and crypto wildcards, are keeping policymakers on their toes.
+
+#4 Some other interesting bits we observed
+
+Why’s e₹ circulation up 334%?
+
+The digital rupee (e₹) in circulation shot up by a whopping 334% in FY25. But hold on. It’s not like you and I are using it at shops or online, right?
+
+So what’s behind the spike?
+
+Turns out, it’s mostly pilot programmes involving banks, fintechs like MobiKwik and CRED and even government bodies.
+
+That said, the RBI is quietly adding some smart features to the retail version of e₹. You can now use it without the internet, which is great for remote areas. And it’s programmable, meaning the money can be earmarked for specific uses like food, fuel or school fees. These features are being tested in schemes like Direct Benefit Transfers, subsidies and employee allowances. In Odisha, for instance, 88,000 people under the Subhadra Yojana are getting benefits via e₹. It’s also being tested for farm subsidies, carbon credit payments and more.
+
+Gold loans are getting murky
+
+Gold loans have grown quite a bit over the past few years. But that also made the RBI pause and take a closer look at how banks and NBFCs are handling them.
+
+And well, what they found wasn’t all that shiny.
+
+Lenders were leaning too heavily on third-party agents to scout for customers and value the gold. And in many cases, they were doing it rather carelessly. Sometimes the gold was being valued without the borrower even present. Background checks were patchy. There was little oversight on how the loan money was being used. And when people couldn’t repay, the auction process lacked transparency. Even the loan-to-value (LTV) ratio, which tells you how much money is loaned against the gold, wasn’t being properly tracked.
+
+So, the RBI stepped in and asked lenders to tighten things up with better underwriting, stricter collateral rules and closer monitoring of how the funds are used. It also proposed a uniform cap that gold loans shouldn’t exceed 75% of the gold’s value.
+
+And while all of that sounds fair, the Finance Ministry’s a bit worried. See, these new rules might end up hurting small-ticket borrowers — especially folks seeking loans under ₹2 lakh. Many of them are rural households, small farmers or even housewives, who use gold loans for urgent needs or farming expenses. If documentation becomes too tedious and LTV caps too strict, they could struggle to access quick credit and might even fall back on informal lenders.
+
+So yeah, that’s pretty much it. There’s a lot more out there, of course. But this should keep you up to speed for now.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============5158848994372193201==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+72eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/GviTVyAHCaBuQ1WniWorV=
+mrox2w=3D428"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The RBI Annual Report decoded</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/RBI-annual-=
+report.jpg" alt=3D"The RBI Annual Report decoded | Finshots Daily Newslette=
+r" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">The Reserve B=
+ank of India (RBI) dropped its </em><a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Frbidocs.rbi.org.in%2Frdocs%2FAnnualReport%2FPDF=
+s%2F0ANNUALREPORT202425DA4AE08189C848C8846718B080F2A0A9.PDF/1/010001972eb77=
+9b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/69YItRoftd1CHRSKk4QCiAHUdY4=
+=3D428" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+><u>annual report</u></em></a><em style=3D"color:color(var(--darkgrey) l(-5=
+%))"> for FY25 last week. So in today=E2=80=99s Finshots, we break down the=
+ key highlights that really matter.</em></p><p><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">And yeah, just a heads up. Since this story is based =
+on a 300+ page report, it=E2=80=99s going to take a little longer than usua=
+l.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:blo=
+ck; height:1px; padding:0; position:relative; width:100%; margin:20px 0" he=
+ight=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; fon=
+t-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Again today, we=E2=80=
+=99re ditching the regular story format and diving straight into what=E2=80=
+=99s in the report.</p><p>Let=E2=80=99s begin with the accounts themselves.=
+ You probably know that this year, the RBI transferred a whopping =E2=82=B9=
+2.69 lakh crore in surplus to the government. That=E2=80=99s a 27% jump ove=
+r the previous year and its highest ever!</p><p>So, what led to this bumper=
+ bonanza?</p><p>For starters, there were higher interest earnings. The RBI =
+earned significantly more from foreign investments and interest on domestic=
+ securities. Think of it like getting better returns from its fixed deposit=
+s =E2=80=94 both abroad and at home.</p><p>Then, a large chunk of the incom=
+e came from the sale and smart revaluation of foreign exchange reserves. Wh=
+en the value of foreign bonds or currencies went up, the RBI made gains jus=
+t by holding them. These are called mark-to-market gains, kind of like your=
+ investments rising in value even if you haven=E2=80=99t sold them. And whe=
+n it did sell some of these assets, it locked in profits. These gains =E2=
+=80=94 from both rising values and actual sales =E2=80=94 added a lot of mo=
+ney to the RBI=E2=80=99s account.</p><p>On the expense side, while printing=
+ currency cost a bit more =E2=80=94 =E2=82=B96,372 crores vs. =E2=82=B95,10=
+1 crores last year =E2=80=94 overall, the RBI managed its expenses well, wh=
+ich rose by only about 8%.</p><p>But the RBI didn=E2=80=99t just hand over =
+all the gains to the government.</p><p>It beefed up its Contingency Fund, e=
+ssentially its rainy-day kitty, from =E2=82=B94.28 lakh crore to =E2=82=B95=
+.42 lakh crore, adding nearly =E2=82=B91.13 lakh crore. This move strengthe=
+ns its financial cushion and shows careful planning for tough times ahead.<=
+/p><p>The Economic Capital =E2=80=94 the RBI=E2=80=99s capital buffer as a =
+percentage of its balance sheet, now stands at 7.5% under its revised capit=
+al framework (We=E2=80=99ve written about this <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Frbis-conting=
+ency-risk-buffer-dilemma-government-finance-ministry-dividend-2-5-lakh-cror=
+e-3-5-lakh-crore%2F/1/010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152=
+-000000/CtCmzWnyh8Hqfa8p2w40PWYqO64=3D428" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>here</u></a=
+>).</p><p>Speaking of the balance sheet=E2=80=A6</p><p>The RBI=E2=80=99s to=
+tal assets grew by 8% to =E2=82=B976.25 lakh crore, driven mainly by a rise=
+ in foreign currency assets and increased liquidity operations.</p><p>Its f=
+oreign exchange reserves stood strong, and despite global volatility, they =
+played a key role in RBI=E2=80=99s income stream this year.</p><p>With that=
+ out of the way, let=E2=80=99s get into some of the other interesting highl=
+ights from the annual report.</p><p><strong style=3D"color:color(var(--dark=
+grey) l(-5%))">#1 How the real economy grew</strong></p><p>India=E2=80=99s =
+real GDP growth for FY25 slowed to 6.5%, down from 9.2% last year. But even=
+ with the dip, India remained one of the fastest-growing major economies in=
+ the world.</p><p>So, what caused the slowdown?</p><p>Let=E2=80=99s start w=
+ith spending =E2=80=94 the fuel for any economy. People spent more in FY25,=
+ with private consumption rising by 7.6%. Most of that push came from rural=
+ India. A good farming season meant folks in villages bought more two-wheel=
+ers, tractors and daily-use items. But city spending cooled off a bit.</p><=
+p>The government also opened its wallet, though not as generously as before=
+. Its spending grew by 3.8%, slower than last year=E2=80=99s 8.1%. Exports =
+outpaced imports too, giving the economy another leg up.</p><p>Then there a=
+re investments =E2=80=94 the building blocks for future growth.</p><p>The s=
+hare of investment in GDP slipped from 32.6% in FY23 to 31.4% in FY24, most=
+ly because foreign investors pulled back. And signs show that investment gr=
+owth has slowed down even further in FY25. Even domestic investment lost st=
+eam. Spending on infrastructure and machinery rose just 6.1%, down from 8.8=
+%. The government tightening its belt on big projects didn=E2=80=99t help e=
+ither. That hit demand for cement, steel and capital goods.</p><p>Still, th=
+ere was a flicker of optimism. Factories ran at higher capacity and busines=
+ses saw more demand toward the end of the year.</p><p>On the savings front,=
+ things held steady. Households saved about 30% of their disposable income.=
+ Net household financial savings =E2=80=94 that=E2=80=99s savings minus deb=
+t, nudged up to 5%.</p><p>For the agriculture sector, FY25 was a bounce-bac=
+k year, thanks to a generous monsoon. It arrived early and brought much-nee=
+ded rain, helping refill reservoirs that had dipped to a five-year low. Wit=
+h more water, farmers planted more, and the area under foodgrains and oilse=
+eds expanded. Foodgrain output hit record highs, along with strong harvests=
+ of fruits and vegetables. The government also hiked Minimum Support Prices=
+ (MSPs), ensuring at least 50% more than the cost of production.</p><p>Stoc=
+kpiles were in good shape too. So, the government eased rice export restric=
+tions and sold wheat in the open market to keep prices in check.</p><p>But =
+the industrial and services sectors couldn=E2=80=99t keep pace. Industry gr=
+ew by just 4.3%, down from 11% last year, dragged by cooling manufacturing.=
+ Services lost some steam in the first half, though things looked better la=
+ter.</p><p>Meanwhile, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Ffinshots.in%2Farchive%2Funderstanding-plfs-periodic-labour-fo=
+rce-survey-ministry-of-statistics-mospi%2F/1/010001972eb779b3-dbc576c6-d592=
+-4fe8-9a9a-dd6a1603e152-000000/zatyjfCd1v6sY82dTuAfjllFmw8=3D428" rel=3D"no=
+referrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">the job market</a> had some good news. The Labo=
+ur Force Participation Rate (LFPR) and Worker Population Ratio (WPR) hit re=
+cord highs, thanks to more women joining the workforce. Urban unemployment =
+dipped, though rural joblessness ticked up slightly.</p><p>And yes, we can=
+=E2=80=99t talk about the economy without mentioning inflation. Headline in=
+flation dropped to 4.6%, from 5.4% the year before.</p><p><strong style=3D"=
+color:color(var(--darkgrey) l(-5%))">#2 How money moved</strong></p><p>The =
+RBI=E2=80=99s base money, also called reserve money, grew by 5.8%. Think of=
+ this as the bedrock of all money in the economy. It includes currency in c=
+irculation and the money banks park with the RBI. This growth was slower th=
+an last year=E2=80=99s 6.7%, and that=E2=80=99s largely because of a tempor=
+ary policy twist in August 2023.</p><p>Back then, the RBI asked banks to pa=
+rk more funds with it under something called the incremental Cash Reserve R=
+atio (CRR). That move had caused a spike in the previous year=E2=80=99s num=
+bers, so this year=E2=80=99s growth looks slower in comparison.</p><p>Now, =
+the biggest chunk of base money is the cash you and I use or currency in ci=
+rculation. It made up about 77% of the total, and it grew by 5.8% this year=
+, up from 4.1% last year. One reason? The impact of the withdrawal of =E2=
+=82=B92,000 notes faded.</p><p>Meanwhile, banks=E2=80=99 deposits with the =
+RBI (to meet CRR requirements) actually shrank by 6.5%. That=E2=80=99s beca=
+use the RBI later cut the CRR by 0.5%, and overall bank deposit growth slow=
+ed down. But here=E2=80=99s the catch. If you leave the CRR cut out of the =
+picture, those deposits actually grew by 4.4%.</p><p><strong style=3D"color=
+:color(var(--darkgrey) l(-5%))">#3 How the global economy is doing</strong>=
+</p><p>The global economy=E2=80=99s heading into choppy waters in 2025 and =
+2026. Growth is expected to slow to 2.8% in 2025 and 3.0% in 2026 =E2=80=94=
+ down from 3.3% in 2024. A mix of slowing inflation, high government debt, =
+ongoing wars, trade tensions and climate shocks is keeping things uncertain=
+. And while advanced economies are expected to cool off, emerging markets m=
+ight hold up a bit better.</p><p>Inflation is easing, but rising service pr=
+ices and new tariffs could still stir the pot. Global trade could even shri=
+nk by 0.2% this year.</p><p>Meanwhile, heavy debt and volatile financial ma=
+rkets are flashing warning signs. And looming risks from climate change to =
+AI disruptions and crypto wildcards, are keeping policymakers on their toes=
+.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">#4 Some other=
+ interesting bits we observed</strong></p><p><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Why=E2=80=99s e=E2=82=B9 circulation up 334%?</em></p><=
+p>The digital rupee (e=E2=82=B9) in circulation shot up by a whopping 334% =
+in FY25. But hold on. It=E2=80=99s not like you and I are using it at shops=
+ or online, right?</p><p>So what=E2=80=99s behind the spike?</p><p>Turns ou=
+t, it=E2=80=99s mostly pilot programmes involving banks, fintechs like Mobi=
+Kwik and CRED and even government bodies.</p><p>That said, the RBI is quiet=
+ly adding some <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.fortuneindia.com%2Fmarkets%2Fcryptocurrency%2Fdigital-currency-g=
+ains-traction-but-still-a-long-way-to-go%2F123588/1/010001972eb779b3-dbc576=
+c6-d592-4fe8-9a9a-dd6a1603e152-000000/BbDNtcPNoZGrPbNXGuHQn9ENGPw=3D428" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><u>smart features</u></a> to the retail version of e=E2=82=
+=B9. You can now use it without the internet, which is great for remote are=
+as. And it=E2=80=99s programmable, meaning the money can be earmarked for s=
+pecific uses like food, fuel or school fees. These features are being teste=
+d in schemes like Direct Benefit Transfers, subsidies and employee allowanc=
+es. In Odisha, for instance, 88,000 people under the <em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">Subhadra Yojana</em> are getting benefits via e=
+=E2=82=B9. It=E2=80=99s also being tested for farm subsidies, carbon credit=
+ payments and more.</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>Gold loans are getting murky</em></p><p><a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-is-the-rbi-res=
+erve-bank-of-india-cracking-down-on-gold-loans-yellow-fever-bank-of-baroda-=
+iifl-finance%2F/1/010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000=
+000/CYjQXEHE5j7Opzmi6NntDrLsg8o=3D428" rel=3D"noreferrer" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>Gold loans have grown</a> quite a bit over the past few years. But that al=
+so made the RBI pause and take a closer look at how banks and NBFCs are han=
+dling them.</p><p>And well, what they found wasn=E2=80=99t all that shiny.<=
+/p><p>Lenders were leaning too heavily on third-party agents to scout for c=
+ustomers and value the gold. And in many cases, they were doing it rather c=
+arelessly. Sometimes the gold was being valued without the borrower even pr=
+esent. Background checks were patchy. There was little oversight on how the=
+ loan money was being used. And when people couldn=E2=80=99t repay, the auc=
+tion process lacked transparency. Even the loan-to-value (LTV) ratio, which=
+ tells you how much money is loaned against the gold, wasn=E2=80=99t being =
+properly tracked.</p><p>So, <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusiness%2Findia-business=
+%2Ffinance-ministry-seeks-exemption-in-gold-loan-rule%2Farticleshow%2F12152=
+5908.cms/1/010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/gJk=
+QKY8OIqE7Lh9awa3BOShxpyI=3D428" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>the RBI stepped in</u>=
+</a> and asked lenders to tighten things up with better underwriting, stric=
+ter collateral rules and closer monitoring of how the funds are used. It al=
+so proposed a uniform cap that gold loans shouldn=E2=80=99t exceed 75% of t=
+he gold=E2=80=99s value.</p><p>And while all of that sounds fair, the Finan=
+ce Ministry=E2=80=99s a bit worried. See, these new rules might end up hurt=
+ing small-ticket borrowers =E2=80=94 especially folks seeking loans under =
+=E2=82=B92 lakh. Many of them are rural households, small farmers or even h=
+ousewives, who use gold loans for urgent needs or farming expenses. If docu=
+mentation becomes too tedious and LTV caps too strict, they could struggle =
+to access quick credit and might even fall back on informal lenders.</p><p>=
+So yeah, that=E2=80=99s pretty much it. There=E2=80=99s a lot more out ther=
+e, of course. But this should keep you up to speed for now.</p><p>Until the=
+n=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=
+=80=99t forget to share this story on=C2=A0</em><a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%=
+2520story%2520that%2520dives%2520into%2520the%2520RBI's%2520Annual%2520Repo=
+rt%2520for%2520FY25.%2520https%253A%252F%252Fditto.sh%252Fhei6bo/1/01000197=
+2eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/Mr35j2GCvUN8gYnDo9lL59=
+9bmDg=3D428" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.=
+sh%2Fsq8qeo/1/010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/=
+vF5oill5kDoK9cqCRRf7cM9g2eg=3D428" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:=
+%2F%2Fditto.sh%2Fyabhnh%26via=3Dfinshots%26text=3DA%2520story%2520that%2520=
+dives%2520into%2520the%2520RBI's%2520Annual%2520Report%2520for%2520FY25./1/=
+010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/Pe4TUf9iM3-R4t=
+ilPC1NFF0cukI=3D428" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.=
+</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block=
+; height:1px; padding:0; position:relative; width:100%; margin:20px 0" heig=
+ht=3D"1" width=3D"100%"><h3 id=3D"75-of-indians-are-not-covered-by-life-ins=
+urance" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">75%=
+ of Indians are NOT covered by Life Insurance!</h3><p>Don=E2=80=99t be a pa=
+rt of the herd =E2=80=94 take the first step and lead the way.</p><p>A term=
+ life insurance plan offers a crucial safety net for your loved ones, ensur=
+ing they=E2=80=99ll be financially supported even in your absence.</p><p><a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2=
+F9hytoh%3Fref=3Dfinshots.in/1/010001972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a=
+1603e152-000000/7NoBiuzVq2ZmnowtdiKSyCTpRaE=3D428" rel=3D"nofollow" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">Book a FREE call with Ditto</a>=C2=A0to learn more about term =
+life insurance and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001972eb779b3-dbc576c6-d592-4fe8-9a=
+9a-dd6a1603e152-000000/KrwBQnp172jL6jejd4f0tHG-S4I=3D428" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001972eb779b3-dbc576c6-d592-4fe=
+8-9a9a-dd6a1603e152-000000/oeDZTZHDE6yq5MsCKsSEq0ks3ck=3D428" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001972e=
+b779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/ED9E8hsbVw3n4O5Qxo09CDlV=
+ZWk=3D428" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F41eb61e5-b975-41c8-9fb6-9d5556420e8b%2F/1/010001=
+972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/eXwH_bnOWeu6UYD-Q6xu=
+8jpwa8o=3D428" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+972eb779b3-dbc576c6-d592-4fe8-9a9a-dd6a1603e152-000000/bC9SKAXQQ9g2PQkfdSaw=
+_F0T0gs=3D428" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5158848994372193201==--

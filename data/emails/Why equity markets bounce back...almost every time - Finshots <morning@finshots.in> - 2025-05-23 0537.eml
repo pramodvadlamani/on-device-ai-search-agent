@@ -1,0 +1,501 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:de16:b0:218:386f:fb9d with SMTP id kz22csp2286127pzb;
+        Thu, 22 May 2025 20:37:33 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG/sih2g1d/RdRicCya5Ca/qRzJrNIp5n1lkOhIf+oAknKTm0Ox0cC18dIIAuPEMrBWPunF
+X-Received: by 2002:a05:622a:408b:b0:494:7e12:3af1 with SMTP id d75a77b69052e-49e1f4a7130mr22680611cf.36.1747971453057;
+        Thu, 22 May 2025 20:37:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747971453; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LTdmzOCMvsV4h06MDPPM5lC4cSS1VCoytR8vv3i2ESTGvVuhWQMdGoHOaHLMpRK95n
+         3EhMNDcjTwuH+x6miJosio//iTlITDU0EBKlwQL2QhQF5SxBd0yfGwq0CeMNnHRhOpkG
+         +kycwpeiDYoSEGo2IH2LfsItqsMFzVJRLs8ewGDn5S1c7NoWtBCfXjaBMvKROk2ZLaBx
+         srY2fOR4cY47yKKQzKOM6ThfC1G+ndUbr+uZ8vUXbGTIksdM7tuyIPiy8faanY3ug1eS
+         m8k/qZNZFNGmMP1gL1JU+TdkmRkwkoaDSzspFM2B4WIxz7tpkitjiMvUC1Ib4Zd+WNg1
+         oBLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=6fk1V639BAavgG5W5OFbJKyUgA4Z4k6RmwpwHXwM2yY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=VfGYe9mzb4ztOhv5iqwYbvSR8WaF1nuxu8OHhfBkwrkBLjOAnZB2ysswLCXZHiJTGO
+         E0DzQRGU7nB9qchS9HWdR64ZgRsxNRx8m7+j8ClHHGEo4SP7oi84cviXKUN0BZSp1VZT
+         NbindMAvv4Uz3eFoh6nuch4Z34ZUQGh/PfTwV74vVkqftgQib/490hFTWTPCFqgQQiuH
+         bRv0929hqKUTiwaiwuIegH4Q1+1nW+MAie+JU27dnY9rqwrfTrzs4io5TvZAe6SJOboL
+         dj4UxDOidm0dCU7REtFH8iHjTP/rUBypvbNz1QKqRe2L/VtkK0su29FhxKDm2XtOx0pJ
+         OyPg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mGsZx1fH;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=PPX3xlhT;
+       spf=pass (google.com: domain of 01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) smtp.mailfrom=01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@mailer.finshots.in
+Return-Path: <01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@mailer.finshots.in>
+Received: from a10-124.smtp-out.amazonses.com (a10-124.smtp-out.amazonses.com. [54.240.10.124])
+        by mx.google.com with ESMTPS id d75a77b69052e-494ae40c222si177251311cf.131.2025.05.22.20.37.32
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 22 May 2025 20:37:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) client-ip=54.240.10.124;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mGsZx1fH;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=PPX3xlhT;
+       spf=pass (google.com: domain of 01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) smtp.mailfrom=01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1747971452;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=5JIivzCUFPgVWeUbOb9PJJvC/jj5ROmYCr2mz+lgV2k=;
+	b=mGsZx1fH4OLQfFmQzI5mRF3WLNy4SLoTFZb8QgCLIhE4Me4vBreZtVWEOxXeWpFB
+	bIxN6QSH4ovTwmx6QC3vCBdLfUAHzt7ijjr0JDIHrQZkDKl6ZIuZCo/a8qkKEwLfswo
+	eQikCZ2NInr8zKk0NNlnDaPJnuqyy6JKR1hEh1H8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1747971452;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=5JIivzCUFPgVWeUbOb9PJJvC/jj5ROmYCr2mz+lgV2k=;
+	b=PPX3xlhT32mlK4i7czH1MUQquD9LBbLsX6TKFPTJ92kXwl2pt8mN+sErf733jQBv
+	ulEPao5fbWAQudKWqM3PMnN8bsLGnaDyAqTiwvdwlp3bew46PLk8q3RCEy8bFm/wb7Y
+	xX2s2CpOFVDBjk0hHge1H4sXsWdpzlvzeJNSu/5I=
+Content-Type: multipart/alternative;
+ boundary="===============4813580407937841423=="
+MIME-Version: 1.0
+Subject: Why equity markets bounce back...almost every time
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 23 May 2025 03:37:32 +0000
+Message-ID: <01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.23-54.240.10.124
+
+--===============4813580407937841423==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about why the stock markets might just be the most powerful force in the economy and whether that holds true for India markets too.
+
+
+The Story
+
+Barry Ritholtz, a popular columnist and fund manager, recently dropped a take titled ‘The Stock Market Remains Undefeated.’ And it opens with one big claim:
+
+There have been many winners and losers over the past few months. Perhaps none have been revealed for having furious, unbridled power more than the U.S. equity markets. … Bonds might drive the intellectual debate around policy, but it’s the equity markets that politicians pay closest attention to…
+
+And he backs this up with three iconic moments when the US equity markets threw a tantrum… and the government caved.
+
+2008. During that October, the US Congress initially said no to the Fed’s bailout plans following the Lehman Brothers implosion. The markets collapsed about 13% in a week. Within days, Congress passed the bill, and by November, the markets recovered all those losses.
+
+2020. The pandemic shut the world. US markets plummeted over 30% in just 17 trading days. The US government injected trillions of dollars through the CARES Act (about 10% of US GDP) to support the economy. Markets rebounded about 70% from their March lows and ended 2020 in green, even gaining another 28% in 2021.
+
+2025. Just months back, Trump slapped massive tariffs and markets tanked, while US treasury officials freaked out. And you know what turned up next. Trump pulled back and the markets recovered all losses within five weeks.
+
+So Barry’s point is clear. Equity markets don’t just reflect policy, system changes, or even the economy. They also shape them.
+
+Now, you might say, ‘Sure, that’s America. What about India?’
+
+Let’s take those same time frames and flip the camera.
+
+In 2008, the Sensex crashed from 21,000 to 8,000 levels in months. Foreign institutional investors (FIIs) pulled out billions. The government scrambled with excise cuts and infrastructure pushes. The Reserve Bank of India (RBI), which had been in a tightening mood, slammed the brakes and slashed rates from 9% to 4.75% within 9 months. SEBI activated circuit breakers to protect investors from panic-driven volatility. The government also rolled out stimulus packages like tax reliefs and infra spending. And within a year, by the end of 2009, the market bounced back nearly 80%.
+
+Then we have 2020. While Trump was debating lockdowns, India was already under one. From March to April 2020, the Sensex dropped about 20%. The response was historic. The government rolled out a ₹20 lakh crore stimulus package, which was 10% of India’s GDP at the time. The RBI cut rates to record lows and postponed loan repayments. The Sensex recovered all the losses by November 2020 and went on to see more gains while closing the year.
+
+And lastly, 2025. Not long ago, Indian markets saw a sentiment as well as tariff-driven fall. Valuations were frothy and FIIs pulled out. But this time, there was no massive stimulus or repo rate cut. Still, the system acted to save the markets. SEBI stepped in with tighter surveillance for the F&O markets. FIIs returned once Trump rolled back tariffs, and domestic institutional investors (DIIs) have bought ₹2.3 lakh crore worth of stocks in 2025 so far. Today, the markets are up about 3% since the start of this year.
+
+So yeah, India’s seen its own version of “Mr. Market slaps, the system responds.”
+
+Now, of course, there are exceptions to this.
+
+Take the 2018 IL&FS mess. Yes, the government acted, but much later. By then, non-banking financial companies (NBFCs) had already lost a significant chunk of their value and the recovery was slow as well as painful. Or look at 2021–22’s tech IPO party. Zomato, Paytm, Nykaa. These stocks popped, then flopped. But no major systemic changes showed up.
+
+But these instances weren’t strong enough to bust the broader market trend. However, when lakhs of crores in market capitalisation are on the line, like during Covid, the government races to save the day.
+
+Why?
+
+Because at its core, the market isn’t a machine. It’s a crowd. It’s a story the crowd tells — that the economy will grow, companies will earn more and the future will be better. As long as enough people believe that, the economy grows and the markets rise.
+
+Daniel Kahneman, the Nobel-winning psychologist, didn’t call the stock market a story-generation machine, but he may as well have. In Thinking, Fast and Slow, he explains how we spin coherent stories from limited facts. That’s what markets do. They don’t price what’s objectively true. They price what people believe.
+
+That’s why confidence and perception matter. A mere rumour of a bailout can trigger a rally. And a solid earnings number can tank a stock if the story changes. Markets don’t just react to the economy. They front-run it — pricing in what the next year might look like. In short, they’re forward-looking, crowd-driven, confidence-sensitive pricing mechanisms.
+
+So, when growth suddenly hits the brakes, markets drop like a rock. And because they’re often the first signal of trouble, policymakers look there first when things go south.
+
+Especially in India, where over ₹461 trillion worth of wealth is tied to equities through mutual funds, insurance, retirement schemes, demat accounts and startups — a falling market isn’t just a financial event. It’s a sentiment crisis. People stop spending, businesses stop expanding and foreign investors stop trusting your story. That’s why governments scramble to patch the wound.
+
+In that sense, the market isn’t just an outcome of the economy. It shapes it. When markets rise, people take risks. They spend. They invest. They hire. That belief becomes reality.
+
+So no, markets don’t always go up. But belief? That’s a hard thing to bet against.
+
+And when you’re betting against the crowd’s wisdom, someone usually steps in — the RBI, the finance ministry, the system. Liquidity returns. Confidence rebuilds. And slowly, like clockwork, the market grinds higher. Not because it’s magical. But because economies grow, profits expand, companies keep building and human nature leans toward hope.
+
+Now, this doesn’t mean the market is one big monolith.
+
+There’s a world of difference between what happens to the index and what happens to your portfolio. When the market crashes, large-caps bleed. But mid- and small-caps? They get hit the hardest. The Sensex fell about 60% in 2008 and 40% in 2020. But small-caps dropped even more.
+
+And timing matters too. Say you started investing in 2005 when the Sensex was around 6,000 — and just held through all the chaos. Today, you’d be up 14x. That’s a neat 14% CAGR. But what if you sold before the crash, at the top in December 2007 when Sensex sat at 20,000 levels, and bought back at the bottom of 9,000 levels in December 2008? Your 14x return would’ve turned into over 30x. Add one more move — sell in December 2019 at 41,000 levels, buy in March 2020 post-Covid at 26,000 levels, and that’s over a 50x return!
+
+Same market. Different timing. Different outcomes.
+
+So yeah, buy-and-hold works. But smart rebalancing, risk management and avoiding frothy stocks? That’s what better returns are about. If you only track the broader market and think you’re safe, you might be in for a surprise. Because while the index eventually recovers, not every stock joins the ride.
+
+But however you slice it, Barry’s right.
+
+As he puts it… Hell hath no fury like a market surprised.
+
+In simpler terms — when things don’t go as expected, the market sentiment turns fast. Brutally fast.
+
+And if you’ve tracked Indian equities long enough, you’ve seen that storm up close.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============4813580407937841423==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/YmDm_VSGHEtMGvb3u7764=
+Om7WKE=3D427"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why equity markets bounce back...almost every time</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/equity-mark=
+et3.jpg" alt=3D"Why equity markets bounce back...almost every time | Finsho=
+ts Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we talk about why the stock markets might just be the mos=
+t powerful force in the economy and whether that holds true for India marke=
+ts too.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%; margin:20px =
+0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px=
+; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(-=
+-darkgrey) l(-5%))">The Story</strong></h3><p>Barry Ritholtz, a popular col=
+umnist and fund manager, recently dropped a take titled <em style=3D"color:=
+color(var(--darkgrey) l(-5%))">=E2=80=98</em><a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fritholtz.com%2F2025%2F05%2Fundefeated%=
+2F/1/01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/DmU4lk6RX=
+CN_e5U7H0JCB53b2cQ=3D427" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))"><u>The Stock Market Remains Undefeated</u></em></a><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">.=E2=80=99</em> And it opens w=
+ith one big claim:</p><blockquote style=3D"border-left:#3eb0ef 3px solid; m=
+argin:0 0 1.5em; padding:0 1.5em"><em style=3D"color:color(var(--darkgrey) =
+l(-5%))">There have been many winners and losers over the past few months. =
+Perhaps none have been revealed for having furious, unbridled power more th=
+an the U.S. equity markets. =E2=80=A6 Bonds might drive the intellectual de=
+bate around policy, but it=E2=80=99s the equity markets that politicians pa=
+y closest attention to=E2=80=A6</em></blockquote><p>And he backs this up wi=
+th three iconic moments when the US equity markets threw a tantrum=E2=80=A6=
+ and the government caved.</p><p>2008. During that October, the US Congress=
+ initially said no to the Fed=E2=80=99s bailout plans following the Lehman =
+Brothers implosion. The markets collapsed about 13% in a week. Within days,=
+ Congress passed the bill, and by November, the markets recovered all those=
+ losses.</p><p>2020. The pandemic shut the world. US markets plummeted over=
+ 30% in just 17 trading days. The US government injected trillions of dolla=
+rs through the CARES Act (about 10% of US GDP) to support the economy. Mark=
+ets rebounded about 70% from their March lows and ended 2020 in green, even=
+ gaining another 28% in 2021.</p><p>2025. Just months back, Trump slapped m=
+assive tariffs and markets tanked, while US treasury officials freaked out.=
+ And you know what turned up next. Trump pulled back and the markets recove=
+red all losses within five weeks.</p><p>So Barry=E2=80=99s point is clear. =
+Equity markets don=E2=80=99t just reflect policy, system changes, or even t=
+he economy. They also shape them.</p><p>Now, you might say, =E2=80=98Sure, =
+that=E2=80=99s America. What about India?=E2=80=99</p><p>Let=E2=80=99s take=
+ those same time frames and flip the camera.</p><p>In 2008, the Sensex cras=
+hed from 21,000 to 8,000 levels in months. Foreign institutional investors =
+(FIIs) pulled out billions. The government scrambled with excise cuts and i=
+nfrastructure pushes. The Reserve Bank of India (RBI), which had been in a =
+tightening mood, slammed the brakes and slashed rates from 9% to <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.epw.in%2Fjourn=
+al%2F2019%2F12%2Fcommentary%2Foverreaction-indian-monetary-policy.html%23:~=
+:text=3DBefore%2520the%2520onset%2520of%2520the,growth%2520recovery%252C%25=
+20following%2520macroeconomic%2520stimulus./1/01000196fb37aefe-5a6d70e2-42f=
+2-4109-a331-33b0440421d3-000000/ErL200-6Fo_5_eFZCR59fnVqfmE=3D427" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>4.75%</u></a> within 9 months. SEBI activated circuit breakers=
+ to protect investors from panic-driven volatility. The government also rol=
+led out <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.indiabudget.gov.in%2Fbudget_archive%2Fub2009-10%2Fbs%2Fspeecha.htm/1/01=
+000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/TXXByNuDMLBAFMh1=
+9_mUOTqk-r0=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><u>stimulus packages</u></a> like tax =
+reliefs and infra spending. And within a year, by the end of 2009, the mark=
+et bounced back nearly 80%.</p><p>Then we have 2020. While Trump was debati=
+ng lockdowns, India was already under one. From March to April 2020, the Se=
+nsex dropped about 20%. The response was historic. The government rolled ou=
+t a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+investindia.gov.in%2Fsiru%2Fgovernment-indias-mega-economic-stimulus-packag=
+e%23:~:text=3DFinance%2520Minister%2520announces%2520a%2520major%2520econom=
+ic%2520stimulus%2520package%26text=3DThis%2520mega%2520economic%2520stimulu=
+s%2520package,sectors%2520of%2520the%2520Indian%2520economy./1/01000196fb37=
+aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/58b4_lxGeAOS3R7fOF1b692pnC=
+8=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>=E2=82=B920 lakh crore</u></a> stimulus packa=
+ge, which was 10% of India=E2=80=99s GDP at the time. The RBI cut rates to =
+record lows and postponed loan repayments. The Sensex recovered all the los=
+ses by November 2020 and went on to see more gains while closing the year.<=
+/p><p>And lastly, 2025. Not long ago, Indian markets saw a sentiment as wel=
+l as tariff-driven fall. Valuations were frothy and FIIs pulled out. But th=
+is time, there was no massive stimulus or repo rate cut. Still, the system =
+acted to save the markets. SEBI stepped in with tighter surveillance for th=
+e F&amp;O markets. FIIs returned once Trump rolled back tariffs, and domest=
+ic institutional investors (DIIs) have bought =E2=82=B92.3 lakh crore worth=
+ of stocks in 2025 so far. Today, the markets are up about 3% since the sta=
+rt of this year.</p><p>So yeah, India=E2=80=99s seen its own version of =E2=
+=80=9CMr. Market slaps, the system responds.=E2=80=9D</p><p>Now, of course,=
+ there are exceptions to this.</p><p>Take the 2018 IL&amp;FS mess. Yes, the=
+ government acted, but much later. By then, non-banking financial companies=
+ (NBFCs) had already lost a significant chunk of their value and the recove=
+ry was slow as well as painful. Or look at 2021=E2=80=9322=E2=80=99s tech I=
+PO party. Zomato, Paytm, Nykaa. These stocks popped, then flopped. But no m=
+ajor systemic changes showed up.</p><p>But these instances weren=E2=80=99t =
+strong enough to bust the broader market trend. However, when lakhs of cror=
+es in market capitalisation are on the line, like during Covid, the governm=
+ent races to save the day.</p><p>Why?</p><p>Because at its core, the market=
+ isn=E2=80=99t a machine. It=E2=80=99s a crowd. It=E2=80=99s a story the cr=
+owd tells =E2=80=94 that the economy will grow, companies will earn more an=
+d the future will be better. As long as enough people believe that, the eco=
+nomy grows and the markets rise.</p><p>Daniel Kahneman, the Nobel-winning p=
+sychologist, didn=E2=80=99t call the stock market a story-generation machin=
+e, but he may as well have. In <em style=3D"color:color(var(--darkgrey) l(-=
+5%))">Thinking, Fast and Slow</em>, he explains how we spin coherent storie=
+s from limited facts. That=E2=80=99s what markets do. They don=E2=80=99t pr=
+ice what=E2=80=99s objectively true. They price what people believe.</p><p>=
+That=E2=80=99s why confidence and perception matter. A mere rumour of a bai=
+lout can trigger a rally. And a solid earnings number can tank a stock if t=
+he story changes. Markets don=E2=80=99t just react to the economy. They fro=
+nt-run it =E2=80=94 pricing in what the next year might look like. In short=
+, they=E2=80=99re forward-looking, crowd-driven, confidence-sensitive prici=
+ng mechanisms.</p><p>So, when growth suddenly hits the brakes, markets drop=
+ like a rock. And because they=E2=80=99re often the first signal of trouble=
+, policymakers look there first when things go south.</p><p>Especially in I=
+ndia, where <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.business-standard.com%2Fmarkets%2Fstock-market-news%2Findia-s-total=
+-market-cap-touches-all-time-high-of-5-5-trn-for-first-time-124073001324_1.=
+html/1/01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/GuC7_hN=
+eKY5UpOu1DUKqPTCaIGs=3D427" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>over =E2=82=B9461 trillion=
+</u></a> worth of wealth is tied to equities through mutual funds, insuranc=
+e, retirement schemes, demat accounts and startups =E2=80=94 a falling mark=
+et isn=E2=80=99t just a financial event. It=E2=80=99s a sentiment crisis. P=
+eople stop spending, businesses stop expanding and foreign investors stop t=
+rusting your story. That=E2=80=99s why governments scramble to patch the wo=
+und.</p><p>In that sense, the market isn=E2=80=99t just an outcome of the e=
+conomy. It shapes it. When markets rise, people take risks. They spend. The=
+y invest. They hire. That belief becomes reality.</p><p>So no, markets don=
+=E2=80=99t always go up. But belief? That=E2=80=99s a hard thing to bet aga=
+inst.</p><p>And when you=E2=80=99re betting against the crowd=E2=80=99s wis=
+dom, someone usually steps in =E2=80=94 the RBI, the finance ministry, the =
+system. Liquidity returns. Confidence rebuilds. And slowly, like clockwork,=
+ the market grinds higher. Not because it=E2=80=99s magical. But because ec=
+onomies grow, profits expand, companies keep building and human nature lean=
+s toward hope.</p><p>Now, this doesn=E2=80=99t mean the market is one big m=
+onolith.</p><p>There=E2=80=99s a world of difference between what happens t=
+o the index and what happens to your portfolio. When the market crashes, la=
+rge-caps bleed. But mid- and small-caps? They get hit the hardest. The Sens=
+ex fell about 60% in 2008 and 40% in 2020. But small-caps dropped even more=
+.</p><p>And timing matters too. Say you started investing in 2005 when the =
+Sensex was around 6,000 =E2=80=94 and just held through all the chaos. Toda=
+y, you=E2=80=99d be up 14x. That=E2=80=99s a neat 14% CAGR. But what if you=
+ sold before the crash, at the top in December 2007 when Sensex sat at 20,0=
+00 levels, and bought back at the bottom of 9,000 levels in December 2008? =
+Your 14x return would=E2=80=99ve turned into over 30x. Add one more move =
+=E2=80=94 sell in December 2019 at 41,000 levels, buy in March 2020 post-Co=
+vid at 26,000 levels, and that=E2=80=99s over a 50x return!</p><p>Same mark=
+et. Different timing. Different outcomes.</p><p>So yeah, buy-and-hold works=
+. But smart rebalancing, risk management and avoiding frothy stocks? That=
+=E2=80=99s what better returns are about. If you only track the broader mar=
+ket and think you=E2=80=99re safe, you might be in for a surprise. Because =
+while the index eventually recovers, not every stock joins the ride.</p><p>=
+But however you slice it, Barry=E2=80=99s right.</p><p>As he puts it=E2=80=
+=A6 <em style=3D"color:color(var(--darkgrey) l(-5%))">Hell hath no fury lik=
+e a market surprised.</em></p><p>In simpler terms =E2=80=94 when things don=
+=E2=80=99t go as expected, the market sentiment turns fast. Brutally fast.<=
+/p><p>And if you=E2=80=99ve tracked Indian equities long enough, you=E2=80=
+=99ve seen that storm up close.</p><p>Until then=E2=80=A6</p><p><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this=
+ story on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520about%252=
+0why%2520the%2520stock%2520markets%2520might%2520just%2520be%2520the%2520mo=
+st%2520powerful%2520force%2520in%2520the%2520economy.%2520https%253A%252F%2=
+52Fditto.sh%252Fdevke5/1/01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b044042=
+1d3-000000/3Kof55AnUQ9ZafVXOzmIMFzaaws=3D427" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=
+=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F2a1ki7/1/01000196fb37aefe-5a6d70e2-4=
+2f2-4109-a331-33b0440421d3-000000/2TaYGDNEyZeXtSvxyr6WXIsOox8=3D427" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em>=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.=
+com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fnpmtmb%26via=3Dfinshots=
+%26text=3DAn%2520explainer%2520about%2520why%2520the%2520stock%2520markets%=
+2520might%2520just%2520be%2520the%2520most%2520powerful%2520force%2520in%25=
+20the%2520economy./1/01000196fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-=
+000000/-UIkfyR55kUaKUB4OQAqFTvODBs=3D427" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #=
+e3e9ed; display:block; height:1px; padding:0; position:relative; width:100%=
+; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"75-of-indians-are-no=
+t-covered-by-life-insurance" style=3D"font-size:26px; font-weight:700; marg=
+in:0.5em 0 0.2em">75% of Indians are NOT covered by Life Insurance!</h3><p>=
+Don=E2=80=99t be a part of the herd =E2=80=94 take the first step and lead =
+the way.</p><p>A term life insurance plan offers a crucial safety net for y=
+our loved ones, ensuring they=E2=80=99ll be financially supported even in y=
+our absence.</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/01000196fb37aefe-5a6d70e=
+2-42f2-4109-a331-33b0440421d3-000000/eXbOX-8S2d6iniWEjKn6YDbvGtE=3D427" rel=
+=3D"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Book a FREE call with Ditto</a>=C2=A0to lea=
+rn more about term life insurance and find the best plan for you and your f=
+amily.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196fb37aefe-5a6d70e2-42f2-4109-a3=
+31-33b0440421d3-000000/lisWHPeBgHqboRG4SgM3YdD5kBY=3D427" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196fb37aefe-5a6d70e2-42f2-410=
+9-a331-33b0440421d3-000000/joWrLt9e1KiBK2r5xO5UY5OXmAg=3D427" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196fb=
+37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/50tfSQgdSRTFDK_An0TOwSFG=
+uHs=3D427" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F74ec04ac-ae38-4fdc-a898-0b9665e7a012%2F/1/010001=
+96fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/vwXWnske_gQxHmUWNQxI=
+VUCL5C4=3D427" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96fb37aefe-5a6d70e2-42f2-4109-a331-33b0440421d3-000000/h7ISemPgeo0Ai5d5LiY1=
+7MK7Xfw=3D427" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4813580407937841423==--

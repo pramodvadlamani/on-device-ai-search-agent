@@ -1,0 +1,568 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6300:4c:b0:218:386f:fb9d with SMTP id cu12csp1891870pzc;
+        Sat, 21 Jun 2025 20:38:55 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFJH5ghL9g2cUYMU13BxSgJt5vfkhf4n1W7Cj7K4qx4x15vHU/VKNkwFdJUfEPdNS37Pvo/
+X-Received: by 2002:a05:620a:4450:b0:7c9:5501:80d2 with SMTP id af79cd13be357-7d3f98d8e0cmr1084656785a.15.1750563535524;
+        Sat, 21 Jun 2025 20:38:55 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1750563535; cv=none;
+        d=google.com; s=arc-20240605;
+        b=EUNYclRc60Xg/cfkYz0CzYPKzg9MSjzUeOlqAE01waDPpF5cj8BvCYm+T8kWGio15/
+         MNxZ/iEMih0irDiGaO0iSxIcktxsgxWZa3ZhEOz47/57MPKrJgRiCtRgk+wwfdluiaUG
+         k7jGjKtHX1ga3GysTNB4v4J5ZApO4hGHzL7+wIIgpQhPDQcMRMiHCh7gUaL60mOtEY/5
+         LS/+eGgymotnscwKc+V8MfpUtFlNLKsZLjfPiyjKgm4D8CsSVGxfRrUzaSEs3CrxvDxn
+         e9SKJHFFke1pm3atv8J6cvewCboShiNtYRM6xfd+1oZej+nUXvMZh2wGnWFLHDFKFRyv
+         fkxQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=u/JTVpHRtyJPEs/bdAZBztVrzak3O72zD1Dstyr6wtI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Oiudaz9GxfudYCNrY8TeTsUv+O4XDQ1WNeZwF4NftDcLdl+K1IIZyUhrGF92OqjTwT
+         BS1NXqYjCLkbYggpopAkdtxy6Q/0jMw/z9CM2z+Zkx3KQkYX3f5Oe9YGLqZcLMiiT01t
+         30Wk2dnb0B0jQBRXjLmuTTr2t7KVZp893WH8Q0XL83CINofe0oNA+SRyCIogx2SLWqGm
+         PqT45Ps+TKJHvAd5a9OCIOVMFxtgeLsQXUMc1/u7Daxe8/zjQJJrNwm1uM6idLMXllQX
+         B9bf2T8vf/fGed9j0HLL+47Qt9E3VKfhC2I9rK5WGEegxECLekD2SpeUXSSahd7qzGF+
+         v3Qg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="DN/Uy1mW";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jIjJ97gv;
+       spf=pass (google.com: domain of 0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@mailer.finshots.in
+Return-Path: <0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@mailer.finshots.in>
+Received: from a10-1.smtp-out.amazonses.com (a10-1.smtp-out.amazonses.com. [54.240.10.1])
+        by mx.google.com with ESMTPS id d75a77b69052e-4a779d48e0dsi53119321cf.68.2025.06.21.20.38.55
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 21 Jun 2025 20:38:55 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) client-ip=54.240.10.1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="DN/Uy1mW";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=jIjJ97gv;
+       spf=pass (google.com: domain of 0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1750563535;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=PcYzIMR02CF5nMSVRxwrNqecJXBqDIM8VQ5uD2ZMzSo=;
+	b=DN/Uy1mWWluHkAYPrPq7Eqm/4DhKu1yy79WEmz+9M4dJcEdW9ET7zzz5E6RK6Z2c
+	jW7sz1ozjH5TLQYwBW9RW9j/gvMOwg+rfNqSWSXZtremZYAuYPCnP9fA/u/E1QZpIM8
+	so48damPzl24eUpks9RFlexQlbo3nWcehY+lGFBo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1750563535;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=PcYzIMR02CF5nMSVRxwrNqecJXBqDIM8VQ5uD2ZMzSo=;
+	b=jIjJ97gvWiofOaUM5GpQ3Epaj4brEBpsaFtrXv60n9XCAXmptbMB4SUqgnDV3Vuc
+	0qDRkrizIQ7V6eJs25uB4Z1uGC5LHFPsv7du3T+coXZT5mJm68NpakvUJIKq/2YmxlK
+	ir+nS4Qmn/4313R1NAnEtpcHm+5GrMyUfu5aoozg=
+Content-Type: multipart/alternative;
+ boundary="===============5735625806082202670=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?b?8J+Ns0phcGFu4oCZcyBhbmltZSB0cm91Ymxlcywgd2hhdOKAmXMgdXAgd2l0aCBM?=
+ =?utf-8?b?YWJ1YnUgJiBtb3Jl4oCm?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 22 Jun 2025 03:38:55 +0000
+Message-ID: <0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.22-54.240.10.1
+
+--===============5735625806082202670==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+What if we told you that a tiny forest elf with a mischievous grin is helping power a multibillion-dollar company?
+
+Yup, meet Labubu, a cute, quirky toy that’s taken the internet (and celebrity handbags) by storm. From Rihanna to K-pop stars, everyone seems to be flaunting one. And behind Labubu’s global rise is the Chinese toy retailer Pop Mart International, whose stock has shot up by over 180% this year, boosting its market value to a whopping HK$350 billion ($44 billion).
+
+That makes it the third most valuable intellectual property (IP) company in the world, right after Disney and Nintendo. Not bad company to keep, eh?
+
+Now, if you’re wondering ‘what on earth is Labubu?’, here’s the backstory. It’s a character that Hong Kong artist Kasing Lung created for his book series The Monsters in 2015. And until 2019 Labubu was part of a fictional dinosaur-era species that lived in forests and were all-female elves.
+
+But that changed when Lung teamed up with Pop Mart, giving it exclusive rights to turn his characters into collectible toys. Fast forward to 2024, and Labubu has gone from a hidden gem to a must-have collectible.
+
+Sure, you could say that the ‘blind box’ strategy helped because some Labubus are rarer than others, and buyers don’t know which one they’re getting till they rip the box open. That element of surprise is undoubtedly addictive, especially for die-hard fans hunting for specific colours or designs.
+
+But what people aren’t talking about is that Labubu’s rise wasn’t just luck or clever packaging. It was creative strategy.
+
+In the early days, Pop Mart was just another startup trying to find its footing. Big-name IPs weren’t lining up to collaborate, and recognition was hard to come by.
+
+So Pop Mart would visit art fairs and watch which artist booths had the longest lines. That became their secret recipe for spotting future stars and building a killer IP portfolio.
+
+Labubu just happened to be one of those gems.
+
+But while the world’s busy unboxing Labubu toys, here’s a thought — could Pop Mart’s success be China’s quiet diversification from manufacturing muscle to cultural trendsetting and soft power expansion?
+
+We’ll let you ponder that over your Sunday coffee or chai. ☕
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Yeh Duniya Jala Do by Janisht Joshi
+
+Thanks for this lovely recommendation, Naitik Dhanani! Keep the recs coming, folks!
+
+What caught our eye this week 👀
+
+Japan’s anime crisis
+
+What comes to your mind when someone says anime?
+
+Probably ‘cool Japan’ or that thing you binge on weekends. And you wouldn’t be wrong.
+
+Anime is big business. Just look at what happened during the pandemic. While Hollywood hit pause, Japan’s Demon Slayer: Mugen Train sliced through global box office records, raking in over $470 million. In 2023, the Japanese anime industry, including streaming and merchandise, hit a record ¥3.34 trillion ($23 billion). That’s a 14% jump from the year before!
+
+But behind all the fandom and profits there’s a crisis brewing.
+
+Japan’s anime workforce is shrinking. The Japan Research Institute predicts that by 2030, the number of animators could fall nearly 30% from 6,200 in 2019.
+
+And we know what you’re thinking — If the money’s rolling in, why aren’t more people joining the party?
+
+Well, turns out, the working conditions aren’t exactly animated bliss.
+
+Most people join the industry for the love of the art. But reality hits hard. The work is grueling, the hours are long and the pay is pretty dismal.
+
+Just to put things in perspective, anime industry folks clock in around 219 hours a month. That’s way above Japan’s national average of 162 hours. And for comparison, Americans average about 176 hours a month. So yeah, that’s a lot of work.
+
+And they earn far less too. Entry-level animators in their early 20s take home less than ¥2 million a year, while the average young Tokyoite makes over ¥3 million. In the US, even beginner animators earn more than double that.
+
+Why’s that?
+
+Well, part of the problem seems to be that most studios don’t own the anime they produce. Instead, they work under budget constraints set by production committees, made up of publishers, toy companies and media firms that finance the shows and share the royalties. Studios are just one cog in the wheel. So they outsource work to smaller firms, which then subcontract to even smaller ones and freelancers. Which means that revenue trickles down very slowly.
+
+The end result is that streaming platforms and production houses cash in but the folks actually creating the anime don’t end up seeing much of that money. In 2023, while anime streaming revenues surged 51%, the production companies in Japan saw just a 6% bump. And this mismatch is breaking the backbone of the industry — the creators.
+
+That means there are fewer hands on deck and with higher demand, Japan is outsourcing work to other countries and even considering AI to plug the gap.
+
+Here’s the catch though. If Japan stops being the heart of anime, the magic could fade too.
+
+And the Japanese government seems to have noticed that, which is why it passed a new law to improve protections for freelancers.
+
+But there’s growing pressure to introduce tax credits for anime studios — something over 50 countries already offer their creative sectors, but is still missing in Japan.
+
+Maybe fixing that is what it will take for anime to start looking as good behind the scenes as it does on screen. What do you think?
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+23rd of June, 1964 — When India helped rewrite global trade rules
+
+In 1964, Geneva was buzzing with a summit. One where 120 countries gathered to ask a big question:
+
+Can global trade be fairer for developing nations?
+
+It was the closing day of the first UN Conference on Trade and Development (UNCTAD). And India, led by economist Lakshmi Kant Jha, wasn’t just present but also leading the charge.
+
+You see, in the two decades after World War II, the global economy was largely designed by and for the West. Rich countries set trade rules, fixed commodity prices and controlled capital flows through institutions like the IMF, World Bank and GATT (the predecessor to the WTO). But as newly independent countries like India entered the picture, they quickly realised something: 
+
+The rules weren’t made for them.
+
+So when UNCTAD was launched in 1964, India and other post-colonial nations pushed for a new agenda that included fairer trade terms, better financing options, stable commodity prices and access to technology. They didn’t want aid but equity.
+
+UNCTAD’s big win? It formalised the idea of “Special and Differential Treatment” for developing countries. It laid the groundwork for concessional lending, tariff preferences and institutions like the Global System of Trade Preferences among Developing Countries (GSTP) that still shape trade today.
+
+Exactly 61 years later, UNCTAD’s 2025 World Investment Report puts India at the 15th spot globally for foreign direct investment, despite a tough global environment and flat year-on-year growth at $28 billion. What’s even more striking is that India topped Asia in capital expenditures for new projects.
+
+That’s a full-circle moment.
+
+From demanding a voice in 1964 to becoming a serious magnet for global capital today, India’s journey mirrors UNCTAD’s vision: of levelling the trade field not through aid, but through agency.
+
+And the takeaway? It’s that the fight for a fairer trade system wasn’t won in one conference. But it started here. And as India builds digital public goods, attracts green investments and leads G20 and WTO talks, it’s no longer just asking for a seat at the table. It’s shaping the menu.
+
+Readers Recommend 🗒️
+
+This week, our reader Brindha Srinivasan recommends reading There Are Rivers in the Sky by Elif Shafak. This book is a poetic reflection on loss, longing and the invisible threads that connect people across time and space. Blending fiction and memoir, it explores how memories and emotions flow like rivers, quietly shaping lives beneath the surface.
+
+Thanks for the rec, Brindha!
+
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winner of our previous weekly quiz. And the winner is…🥁
+
+Anil! Congratulations. Keep an eye on your inbox and we’ll get in touch with you soon to send over your Finshots merch. And for the rest of you, don’t forget to check out our Weekly Wrapup for the latest quiz. Answer all the questions correctly, and who knows, you might just see your name here next week!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+We’ll see you next Sunday!
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============5735625806082202670==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/VMjtEG6ctjEkuU8PQ4taG=
+mv2Zaw=3D431"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Japan=E2=80=99s anime troubles, what=E2=80=99s up wit=
+h Labubu &amp; more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/anime@1x_1.=
+jpg" alt=3D"=F0=9F=8D=B3Japan=E2=80=99s anime troubles, what=E2=80=99s up w=
+ith Labubu &amp; more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:=
+90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>What if we told you that a tiny forest elf wit=
+h a mischievous grin is helping power a multibillion-dollar company?</p><p>=
+Yup, meet Labubu, a cute, quirky toy that=E2=80=99s taken the internet (and=
+ celebrity handbags) by storm. From Rihanna to K-pop stars, everyone seems =
+to be flaunting one. And behind Labubu=E2=80=99s global rise is the Chinese=
+ toy retailer Pop Mart International, whose stock has shot up by over 180% =
+this year, boosting its market value to a whopping <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.businesstimes.com.sg%2Finter=
+national%2Fglobal%2Fhow-pop-marts-labubu-became-monster-business/1/01000197=
+95b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/GDdQkt_xKypTnVoCAiE3ZZ=
+idugI=3D431" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><u>HK$350 billion</u></a> ($44 billion).</p>=
+<p>That makes it the third most valuable intellectual property (IP) company=
+ in the world, right after Disney and Nintendo. Not bad company to keep, eh=
+?</p><p>Now, if you=E2=80=99re wondering =E2=80=98what on earth is Labubu?=
+=E2=80=99, here=E2=80=99s the backstory. It=E2=80=99s a character that Hong=
+ Kong artist Kasing Lung created for his book series <em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">The Monsters</em> in 2015. And until 2019 Labub=
+u was part of a fictional dinosaur-era species that lived in forests and we=
+re all-female elves.</p><p>But that changed when Lung teamed up with Pop Ma=
+rt, giving it exclusive rights to turn his characters into collectible toys=
+. Fast forward to 2024, and Labubu has gone from a hidden gem to a must-hav=
+e collectible.</p><p>Sure, you could say that the =E2=80=98blind box=E2=80=
+=99 strategy helped because some Labubus are rarer than others, and buyers =
+don=E2=80=99t know which one they=E2=80=99re getting till they rip the box =
+open. That element of surprise is undoubtedly addictive, especially for die=
+-hard fans hunting for specific colours or designs.</p><p>But what people a=
+ren=E2=80=99t talking about is that Labubu=E2=80=99s rise wasn=E2=80=99t ju=
+st luck or clever packaging. It was creative strategy.</p><p>In the early d=
+ays, Pop Mart was just another startup trying to find its footing. Big-name=
+ IPs weren=E2=80=99t lining up to collaborate, and recognition was hard to =
+come by.</p><p>So Pop Mart would <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fen.people.cn%2Fn3%2F2025%2F0618%2Fc90000-20329275.=
+html/1/0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/B4tU5Ue=
+clVazGVlQd6kQ4H2kDrY=3D431" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>visit art fairs</u></a> an=
+d watch which artist booths had the longest lines. That became their secret=
+ recipe for spotting future stars and building a killer IP portfolio.</p><p=
+>Labubu just happened to be one of those gems.</p><p>But while the world=E2=
+=80=99s busy unboxing Labubu toys, here=E2=80=99s a thought =E2=80=94 could=
+ Pop Mart=E2=80=99s success be China=E2=80=99s quiet diversification from m=
+anufacturing muscle to cultural trendsetting and soft power expansion?</p><=
+p>We=E2=80=99ll let you ponder that over your Sunday coffee or chai. =E2=98=
+=95</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Here=E2=80=
+=99s a soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.co=
+m%2Fwatch%3Fv=3D9tlgRdap8Uc/1/0100019795b7b8d4-125f5311-9462-48eb-9ea7-118e=
+bae7d067-000000/vy_XO_nBj-vixVHIQjrAD9a52oU=3D431" rel=3D"noreferrer" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">Yeh Duniya Jala Do</a> by Janisht Joshi</p><p>Thanks for this =
+lovely recommendation, Naitik Dhanani! Keep the recs coming, folks!</p><p><=
+strong style=3D"color:color(var(--darkgrey) l(-5%))">What caught our eye th=
+is week =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">Japan=E2=80=99s anime crisis</em></p><p>What comes to your mind =
+when someone says anime?</p><p>Probably =E2=80=98cool Japan=E2=80=99 or tha=
+t thing you binge on weekends. And you wouldn=E2=80=99t be wrong.</p><p>Ani=
+me is big business. Just look at what happened during the pandemic. While H=
+ollywood hit pause, Japan=E2=80=99s <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Ffeatures%2F2025-02-1=
+3%2Fjapan-s-anime-industry-grapples-with-exploitation-of-animators-and-acto=
+rs/1/0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/zM11Slmp2=
+JZk_6AqgVhpHTgDJBo=3D431" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))"><u>Demon Slayer: Mugen Train</u></em></a> sliced through=
+ global box office records, raking in over $470 million. In 2023, the Japan=
+ese anime industry, including streaming and merchandise, hit a record <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fasia.nikkei.c=
+om%2FBusiness%2FMedia-Entertainment%2FWanted-30-000-animators.-Japan-s-anim=
+e-future-at-risk/1/0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-00=
+0000/S8HCbdg31nNHUyfUnMmjXwL9_QI=3D431" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>=C2=A53.34 tri=
+llion</u></a> ($23 billion). That=E2=80=99s a 14% jump from the year before=
+!</p><p>But behind all the fandom and profits there=E2=80=99s a crisis brew=
+ing.</p><p>Japan=E2=80=99s anime workforce is shrinking. The Japan Research=
+ Institute predicts that by 2030, the number of animators could fall nearly=
+ 30% from 6,200 in 2019.</p><p>And we know what you=E2=80=99re thinking =E2=
+=80=94 If the money=E2=80=99s rolling in, why aren=E2=80=99t more people jo=
+ining the party?</p><p>Well, turns out, the working conditions aren=E2=80=
+=99t exactly animated bliss.</p><p>Most people join the industry for the lo=
+ve of the art. But reality hits hard. The work is grueling, the hours are l=
+ong and the pay is pretty dismal.</p><p>Just to put things in perspective, =
+anime industry folks clock in around <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.cbr.com%2Fanime-industry-successful-vs-cri=
+sis-hideaki-anno%2F/1/0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067=
+-000000/2vZIsFtk2Gasaa1R8P9ifyUTxN4=3D431" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>219 hours</=
+u></a> a month. That=E2=80=99s way above Japan=E2=80=99s national average o=
+f 162 hours. And for comparison, Americans average about 176 hours a month.=
+ So yeah, that=E2=80=99s a lot of work.</p><p>And they earn far less too. E=
+ntry-level animators in their early 20s take home less than =C2=A52 million=
+ a year, while the average young Tokyoite makes over =C2=A53 million. In th=
+e US, even beginner animators earn more than double that.</p><p>Why=E2=80=
+=99s that?</p><p>Well, part of the problem seems to be that most studios do=
+n=E2=80=99t own the anime they produce. Instead, they work under budget con=
+straints set by production committees, made up of publishers, toy companies=
+ and media firms that finance the shows and share the royalties. Studios ar=
+e just one cog in the wheel. So they outsource work to smaller firms, which=
+ then subcontract to even smaller ones and freelancers. Which means that re=
+venue trickles down very slowly.</p><p>The end result is that streaming pla=
+tforms and production houses cash in but the folks actually creating the an=
+ime don=E2=80=99t end up seeing much of that money. In 2023, while anime st=
+reaming revenues surged 51%, the production companies in Japan saw just a 6=
+% bump. And this mismatch is breaking the backbone of the industry =E2=80=
+=94 the creators.</p><p>That means there are fewer hands on deck and with h=
+igher demand, Japan is outsourcing work to other countries and even conside=
+ring AI to plug the gap.</p><p>Here=E2=80=99s the catch though. If Japan st=
+ops being the heart of anime, the magic could fade too.</p><p>And the Japan=
+ese government seems to have noticed that, which is why it passed a new law=
+ to improve protections for freelancers.</p><p>But there=E2=80=99s growing =
+pressure to introduce tax credits for anime studios =E2=80=94 something ove=
+r 50 countries already offer their creative sectors, but is still missing i=
+n Japan.</p><p>Maybe fixing that is what it will take for anime to start lo=
+oking as good behind the scenes as it does on screen. What do you think?</p=
+><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Infographic =F0=
+=9F=93=8A</strong></p><figure class=3D"kg-card kg-image-card"><img src=3D"h=
+ttps://cdn.finshots.app/images/2025/06/Pharma-final.jpg" class=3D"kg-image"=
+ alt=3D"" loading=3D"lazy" width=3D"2161" height=3D"auto" style=3D"display:=
+block; height:auto; margin:1.5em auto; max-width:700px"></figure><p><strong=
+ style=3D"color:color(var(--darkgrey) l(-5%))">This Day in Financial Histor=
+y =F0=9F=93=9C</strong></p><p><em style=3D"color:color(var(--darkgrey) l(-5=
+%))">23rd of June, 1964 =E2=80=94 When India helped rewrite global trade ru=
+les</em></p><p>In 1964, Geneva was buzzing with a summit. One where 120 cou=
+ntries gathered to ask a big question:</p><p>Can global trade be fairer for=
+ developing nations?</p><p>It was the closing day of the <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Functad.org%2Fsystem%2Ffile=
+s%2Fofficial-document%2Feconf46d141vol1_en.pdf/1/0100019795b7b8d4-125f5311-=
+9462-48eb-9ea7-118ebae7d067-000000/xAWxRy87W-ZwIFJF0r9CoeJRajY=3D431" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>first UN Conference on Trade and Development</u></a> (UNCTA=
+D). And India, led by economist Lakshmi Kant Jha, wasn=E2=80=99t just prese=
+nt but also leading the charge.</p><p>You see, in the two decades after Wor=
+ld War II, the global economy was largely designed by and for the West. Ric=
+h countries set trade rules, fixed commodity prices and controlled capital =
+flows through institutions like the IMF, World Bank and GATT (the predecess=
+or to the WTO). But as newly independent countries like India entered the p=
+icture, they quickly realised something:=C2=A0</p><p>The rules weren=E2=80=
+=99t made for them.</p><p>So when UNCTAD was launched in 1964, India and ot=
+her post-colonial nations pushed for a new agenda that included fairer trad=
+e terms, better financing options, stable commodity prices and access to te=
+chnology. They didn=E2=80=99t want aid but equity.</p><p>UNCTAD=E2=80=99s b=
+ig win? It formalised the idea of =E2=80=9CSpecial and Differential Treatme=
+nt=E2=80=9D for developing countries. It laid the groundwork for concession=
+al lending, tariff preferences and institutions like the Global System of T=
+rade Preferences among Developing Countries (<a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Functad.org%2Fabout%2Fhistory/1/0100019=
+795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/0f6BU0Jnc1voqqOIHdkfz=
+G0Urt4=3D431" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>GSTP</u></a>) that still shape trade tod=
+ay.</p><p>Exactly 61 years later, UNCTAD=E2=80=99s 2025 World Investment Re=
+port puts India at the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.business-standard.com%2Ffinance%2Fnews%2Findia-retains-t=
+op-spot-in-greenfield-fdi-flows-despite-global-decline-125061900995_1.html/=
+1/0100019795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/NNRaFJ59Xhrs=
+txUDCXkCpStQhwc=3D431" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>15th spot</u></a> globally for =
+foreign direct investment, despite a tough global environment and flat year=
+-on-year growth at $28 billion. What=E2=80=99s even more striking is that I=
+ndia topped Asia in capital expenditures for new projects.</p><p>That=E2=80=
+=99s a full-circle moment.</p><p>From demanding a voice in 1964 to becoming=
+ a serious magnet for global capital today, India=E2=80=99s journey mirrors=
+ UNCTAD=E2=80=99s vision: of levelling the trade field not through aid, but=
+ through agency.</p><p>And the takeaway? It=E2=80=99s that the fight for a =
+fairer trade system wasn=E2=80=99t won in one conference. But it started he=
+re. And as India builds digital public goods, attracts green investments an=
+d leads G20 and WTO talks, it=E2=80=99s no longer just asking for a seat at=
+ the table. It=E2=80=99s shaping the menu.</p><p><strong style=3D"color:col=
+or(var(--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong=
+></p><p>This week, our reader Brindha Srinivasan recommends reading <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.c=
+om%2Fbook%2Fshow%2F202468422-there-are-rivers-in-the-sky/1/0100019795b7b8d4=
+-125f5311-9462-48eb-9ea7-118ebae7d067-000000/2HAfIbTcZhrfJK4rryx0YUfMHNc=3D=
+431" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">There Are Rivers in the Sky</a> b=
+y Elif Shafak. This book is a poetic reflection on loss, longing and the in=
+visible threads that connect people across time and space. Blending fiction=
+ and memoir, it explores how memories and emotions flow like rivers, quietl=
+y shaping lives beneath the surface.</p><p>Thanks for the rec, Brindha!</p>=
+<h3 id=3D"finshots-weekly-quiz-%F0%9F%A7%A9" style=3D"font-size:26px; font-=
+weight:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</h3><p>=
+It=E2=80=99s time to announce the winner of our previous weekly quiz. And t=
+he winner is=E2=80=A6=F0=9F=A5=81</p><p><strong style=3D"color:color(var(--=
+darkgrey) l(-5%))">Anil!</strong> Congratulations. Keep an eye on your inbo=
+x and we=E2=80=99ll get in touch with you soon to send over your Finshots m=
+erch. And for the rest of you, don=E2=80=99t forget to check out our Weekly=
+ Wrapup for the latest quiz. Answer all the questions correctly, and who kn=
+ows, you might just see your name here next week!</p><p>Until then, send us=
+ your book, music, business movies, documentaries or podcast recommendation=
+s. We=E2=80=99ll feature them in the newsletter! Also, don=E2=80=99t forget=
+ to tell us what you thought of today's edition. Just hit reply to this ema=
+il (or if you=E2=80=99re reading this on the web, drop us a message: <a hre=
+f=3D"mailto:morning@finshots.in" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>morning@finshots.in</=
+u></a>).</p><p>We=E2=80=99ll see you next Sunday!</p><p>=F0=9F=96=96=F0=9F=
+=8F=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99=
+t forget to share this edition on </em><a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny=
+%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520Japan'=
+s%2520anime%2520crisis%252C%2520the%2520Labubu%2520craze%2520and%2520more.%=
+2520https%253A%252F%252Fditto.sh%252Fd5ixpn/1/0100019795b7b8d4-125f5311-946=
+2-48eb-9ea7-118ebae7d067-000000/XkUrQe5RDGQc2vc_gJN57Ca9uGw=3D431" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></=
+a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshare=
+Article%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fn4n13a/1/0100019795b7b=
+8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/godwsPo4ZAOGB2fIQX0xdvgHRpI=
+=3D431" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgre=
+y) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F0=
+ke4na%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%252=
+0where%2520we%2520talk%2520about%2520Japan's%2520anime%2520crisis%252C%2520=
+the%2520Labubu%2520craze%2520and%2520more./1/0100019795b7b8d4-125f5311-9462=
+-48eb-9ea7-118ebae7d067-000000/yL6HVpVqTYwPRQJvC2QV6c-gdsw=3D431" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019795b7b8d4-125f5311-9462-48eb-9e=
+a7-118ebae7d067-000000/_k-1Gr50tuDVsIwy-P6IjL3SkZY=3D431" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019795b7b8d4-125f5311-9462-48e=
+b-9ea7-118ebae7d067-000000/nd3BEv-0cQnOQcLW_qenpkRwnds=3D431" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019795=
+b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/rnW_hXEpyMEd_4gp_kWt7SPu=
+4lg=3D431" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F3f678c80-f260-423e-b569-debf97c6975e%2F/1/010001=
+9795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/XDy2A-xkj4_rSJceyXv9=
+jVrz29I=3D431" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9795b7b8d4-125f5311-9462-48eb-9ea7-118ebae7d067-000000/lvfL7BCyK_vR1NCGwWsR=
+eha6bto=3D431" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5735625806082202670==--

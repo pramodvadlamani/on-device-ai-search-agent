@@ -1,0 +1,579 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:6388:b0:1ce:d89e:f2a5 with SMTP id m8csp142627pzg;
+        Wed, 16 Oct 2024 20:40:04 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFV0QXYvIpMpzEJYlZzHwK4SyJqjpm+aMERV6IiT6N3dhCuImaIGcSWZKApPAIuXW0V/uBe
+X-Received: by 2002:a05:6214:4983:b0:6cb:8a6a:25cb with SMTP id 6a1803df08f44-6cc2b923d11mr79769036d6.43.1729136403787;
+        Wed, 16 Oct 2024 20:40:03 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1729136403; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LeMAX3QEsvgSrO5mHPR7Rq6VjZols3TnNqpcmST5zIB16YWvKUO0pMcU9njS2sErvx
+         8UWQc6lZzAYEbgUyq4R8IZclkic1ejPi6GgtPfrztPDXCRkOwXElzUr/ph5PBEMbEja/
+         CBJYvQXQLptUc7NhI4gS7qMgC/ewMaV0hfIbqwnp0k2gjL9ynRo5kVQyQvPVDs+Z+L9t
+         Vma84vU8YHLoh/XTgVp46qLCpcHH6N86luFOwuMyy0iZF17fgXGLobG4Lc9Asr8kKJzO
+         /wISqWwTI4jiFpR7LPD2TBhYNHm6HICT/xbmah0/Dlfb658Tg1UkuJ4ii18xd133S0Rp
+         ZIJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=RanDwp5/X1XiM/9xzlWQ1TtcuVA1iJuRpz++PURa7YY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=DRmfZvCoCnq6UOhy7npAiz4fVCxO29HMreThT1llZ3Z/qX+WGHU5biVeIXlr8JAALG
+         DnkHn83efnZ0cT+CUZzsf//6YOIUQQKC8kx9M6EL5KDfC/BAcN2aKD3S6CUCUuKIAYpk
+         P/YDdCPFeOeIVctGIwBH+xN/xdhKwvbdRYSAtJyL1bX9EngPWujVrHfRL9uW0PFjKGif
+         nVRAhvmikygdhMhqWGsWwa2PZfbwAL+0hHVLTOHe3Zxkq3QAf5YvVwJWDUIaEs73SPxn
+         zJKchVU6A8b87fPabKjBM2eliGWrOTYjeRxwkIh9Gho76waU/EgnX7Sry8FI1C431GCZ
+         4QDA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=QowCWTk6;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=lWe4Ci1z;
+       spf=pass (google.com: domain of 01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@mailer.finshots.in
+Return-Path: <01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6cc22b3b1e1si55678436d6.404.2024.10.16.20.40.03
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Oct 2024 20:40:03 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=QowCWTk6;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=lWe4Ci1z;
+       spf=pass (google.com: domain of 01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1729136403;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=wNZN926k8y3bSb9yWXrpbnQku2VOaECwlHJWe80Ebvk=;
+	b=QowCWTk6m2vgwRlKgaRVg91o3PsDQmYI4CdnssCtvXnLTRnOdTnBhgGQB2VaAUmI
+	Q3tED88fyQcJ64ddZZ76d//ydMaMrS4l0ggi5GU4R6qG/QcmWFuLnRpP25DdgH6gZ1v
+	Xh30yojyb3EW1gujpf5v1ojj4Kl/sXVmzG67XQx4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1729136403;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=wNZN926k8y3bSb9yWXrpbnQku2VOaECwlHJWe80Ebvk=;
+	b=lWe4Ci1zGC/eXa1HPQrfPqhpn6oEWSkUVbAb7RitOlQmE0111dOrfd2paMWPdCzu
+	IADHsucOHVnFKEnYdKRhijImUO8UYeDx0vtPhmZO1U4HpMn4A4Pv5Ef95KXOLJxyzB8
+	Mm3ZRl0dJTzlOLaFX7PtpVaZQ4x1NZPIi1ylgfnI=
+Content-Type: multipart/alternative;
+ boundary="===============1798856323298908120=="
+MIME-Version: 1.0
+Subject: Why the Nobel Prize in Economics went to Acemoglu,
+ Johnson and Robinson
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 17 Oct 2024 03:40:03 +0000
+Message-ID: <01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.17-23.251.230.209
+
+--===============1798856323298908120==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Dr. Daron Acemoglu, Dr. Simon Johnson and
+Dr. James A. Robinson won the prestigious Sveriges Riksbank Prize in Economic
+Sciences ― commonly known as the Nobel Prize in Economics.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+India was one of the richest countries in the world until the 18th century.
+
+A favourable geographical location and the Indian Ocean allowing easy
+transportation, made it an important player in global trade. India exported
+spices, silk and minerals far and wide. And its industrial production was even
+higher than that of the US.1
+
+But then, everything changed.
+
+European colonisers, especially the British, gradually took control, exploiting
+India’s resources and people for labour. And today, 77 years after independence,
+the tables have turned. India is no longer richer than the US. Sure, it’s
+growing fast. But its global manufacturing output is still less than 20% of the
+US’.2
+
+But here’s the thing. The Europeans colonised the US too. So why did the US go
+on to become rich, while India is still working towards it? And why is it that,
+despite Europe colonising over 80% of the world at one point, some countries
+thrived, while others didn’t?
+
+That’s exactly what this year’s Nobel Laureates, Dr. Daron Acemoglu, Dr. Simon
+Johnson and Dr. James Robinson, tried to find out. They spent years researching
+and publishing papers and books on how colonial rulers set up institutions and
+how that shaped the wealth of nations. And what they found was fascinating.
+
+The richest 20% of countries today are 30 times wealthier than the poorest 20%.
+
+So how did this happen, you ask?
+
+Well, one of their observations is the city of Nogales, split by the US-Mexico
+border. The city’s northern half is in Arizona, USA, and the southern half is in
+Sonora, Mexico. So if you stand at the border and look at Nogales, you’ll see
+that its southern part is considerably poorer than its northern part. And that’s
+sort of odd because despite being in different countries, it’s literally the
+same place geographically. Both halves have a similar climate, similar origins
+and even common ancestors. They are also culturally similar with people eating
+similar food. Heck! They listen to more or less the same kind of music too.
+
+But the reason why the two sides are worlds apart in terms of prosperity is
+because in Nogales, USA, people feel secure. Their property and investments are
+protected by laws, and they can vote to remove politicians they don’t like. So
+naturally, people here are wealthier, live longer and have access to better
+education. In Nogales, Mexico, however, crime and corruption make it harder to
+start businesses or succeed. And although things have improved with democracy,
+removing corrupt politicians is still a challenge.
+
+And this all traces back to how European colonial rulers sowed the seeds of
+governance. If you’re still wondering how it’s all connected, here’s how the
+Nobel Laureates explain it.
+
+First, you could look at the motives behind why colonisers set up different
+political and economic systems in the places they ruled. They didn’t treat all
+colonies the same. In countries like India, Brazil, Mexico and many parts of
+Africa, a large population and higher protests or resistance made it difficult
+for them to maintain control. But once they held on, they exploited these large
+populations for cheap labour and resources. And since there was plenty of labour
+already, fewer European settlers moved to these places. The systems they set up,
+known as extractive systems, benefitted the colonisers at the expense of the
+local population. Even after independence, it was too costly for the new
+governments to overhaul these exploitative systems. So in some places, they
+continued using forced labour to maximise production, even if that meant keeping
+their economies stuck in poverty.
+
+On the flip side, places like Australia, Canada, New Zealand, the US, Hong Kong
+and Singapore had smaller populations, so European settlers moved into these
+places to make up for the labour shortage. The systems they created were more
+inclusive and benefitted everyone since there wasn’t much they could exploit.
+And thus, these countries went on to prosper.
+
+But that’s not the only reason why colonial rulers were biassed in how they set
+up governance systems. Another thing you can’t discount is their immunity
+levels. Yup! Diseases like malaria and cholera that spread in countries like
+India were deadly for the British, who didn’t have the immunity that the
+indigenous people had developed over the years.
+
+Acemoglu, Johnson and Robinson highlighted this by studying the mortality rates
+of British troops stationed in Bengal and Madras at the time.3 On average, local
+(Indian) troops saw 12 deaths per 1,000 soldiers every year, while British
+troops stationed in the same areas faced between 70 and 170 deaths per 1,000
+soldiers. Compare that to just 15 deaths per 1,000 for British soldiers back
+home, and that’s a huge difference. Because of these deadly conditions, fewer
+Europeans settled in such regions.
+
+In fact, they wouldn’t even send convicts to places like India, considering the
+disease risk too harsh. Instead, convicts were sent to Australia, where many of
+the early settlers were ex-convicts. With land owned by the local elites and no
+laws protecting the settlers, they demanded political rights similar to those in
+England. They wanted jury trials, protection from unfair arrests and the right
+to vote. Although the British government initially resisted these demands, the
+settlers argued that, as British citizens, they deserved the same rights. And
+eventually, by the late 1840s, the British government gave in by introducing
+constitutional changes. Later, a significant boost in public investment for
+building infrastructure helped the economy grow as voters expected politicians
+to actively work for their well-being.
+
+This explains why countries with higher British mortality rates had more
+extractive systems, and of course a lower chance of developing economic systems
+that promoted long-term growth. And the end result was that countries which were
+once rich before colonialism experienced a reversal of fortune and ended up
+poor.
+
+But why weren’t the new leaders in some poorer countries eager to change the
+exploitative systems left behind by colonisers?
+
+It’s simple. They feared losing power and wealth.
+
+Even if reforms could benefit everyone in the long run, they didn’t trust the
+population to compensate them for their losses. This is called a “commitment
+problem” or a situation where the elites don’t believe that things will go their
+way if they give up control. Even if people threaten to revolt, the elites often
+promise reforms just to calm things down, knowing that they could return to
+their old ways later. In extreme cases, when the threat of revolution is strong,
+they may be forced to hand over power and allow democracy. And in all of this
+struggle, the journey to becoming a richer or more economically developed
+country just slows down.
+
+So yeah, that’s exactly why India, along with many other once-wealthy nations,
+is still working to reclaim its lost prosperity.
+
+Colonial rulers and their exploitative systems left deep scars.
+
+But thanks to the Nobel Laureates who uncovered the real reasons behind these
+systems, we now have a clearer understanding of why India remains a developing
+country.
+
+And that does matter because as they say… while the scars of history run deep,
+we could only move forward if we know where we came from. That’s how we bounce
+back, eh?
+
+Until next time…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20explains%20why%20some%20countries%2C%20which%20were%20once%20rich%20before%20colonial%20rule%2C%20are%20now%20poor.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fwhy-daron-acemoglu-simon-johnson-james-a-robinson-won-the-nobel-prize-economics-2024-sveriges-riksbank-prize-in-economic-sciences]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/g1oc9v] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/why-daron-acemoglu-simon-johnson-james-a-robinson-won-the-nobel-prize-economics-2024-sveriges-riksbank-prize-in-economic-sciences&via=finshots&text=A%20story%20that%20explains%20why%20some%20countries%2C%20which%20were%20once%20rich%20before%20colonial%20rule%2C%20are%20now%20poor.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: The Nobel Prize Website [1
+[https://www.nobelprize.org/uploads/2024/10/popular-economicsciencesprize2024.pdf]
+], Safeguard Global [2
+[https://www.safeguardglobal.com/resources/top-10-manufacturing-countries-in-the-world/]
+], The Colonial Origins of Comparative Development, a 2001 paper by Acemoglu,
+Johnson and Robinson [3
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:4914cc53-0d03-49d8-96aa-65b948ee0239]
+]
+
+
+--------------------------------------------------------------------------------
+
+🚨 Don’t miss out: Surprises worth ₹2,000 are here!
+Get ready for an exciting Saturday, where surprises worth ₹2,000 are up for
+grabs.
+
+Sign up today for an exclusive webinar on Health Insurance and secure your
+chance to win amazing prizes. Don’t miss out!
+
+LIMITED SLOTS AVAILABLE! Click here to Register Now [https://lu.ma/utcpyfkq].
+--===============1798856323298908120==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000/RkFAz95kbWTvoLvfYdy4M=
+Ri3PTI=3D395"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why the Nobel Prize in Economics went to Acemoglu, Johnson and Ro=
+binson</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/NoblePrize2=
+024.jpg" alt=3D"Why the Nobel Prize in Economics went to Acemoglu, Johnson =
+and Robinson | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why Dr. Daron Acem=
+oglu, Dr. Simon Johnson and Dr. James A. Robinson won the prestigious Sveri=
+ges Riksbank Prize in Economic Sciences =E2=80=95 commonly known as the Nob=
+el Prize in Economics.</em></p><!--kg-card-begin: hr--><hr style=3D"border:=
+0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posi=
+tion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--k=
+g-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:=
+700; margin:0.5em 0 0.2em">The Story</h3><p>India was one of the richest co=
+untries in the world until the 18th century.</p><p>A favourable geographica=
+l location and the Indian Ocean allowing easy transportation, made it an im=
+portant player in global trade. India exported spices, silk and minerals fa=
+r and wide. And its industrial production was even higher than that of the =
+US.<sup>1</sup></p><p>But then, everything changed.</p><p>European colonise=
+rs, especially the British, gradually took control, exploiting India=E2=80=
+=99s resources and people for labour. And today, 77 years after independenc=
+e, the tables have turned. India is no longer richer than the US. Sure, it=
+=E2=80=99s growing fast. But its global manufacturing output is still less =
+than 20% of the US=E2=80=99.<sup>2</sup></p><p>But here=E2=80=99s the thing=
+. The Europeans colonised the US too. So why did the US go on to become ric=
+h, while India is still working towards it? And why is it that, despite Eur=
+ope colonising over 80% of the world at one point, some countries thrived, =
+while others didn=E2=80=99t?</p><p>That=E2=80=99s exactly what this year=E2=
+=80=99s Nobel Laureates, Dr. Daron Acemoglu, Dr. Simon Johnson and Dr. Jame=
+s Robinson, tried to find out. They spent years researching and publishing =
+papers and books on how colonial rulers set up institutions and how that sh=
+aped the wealth of nations. And what they found was fascinating.</p><p><em>=
+The richest 20% of countries today are 30 times wealthier than the poorest =
+20%.</em></p><p>So how did this happen, you ask?</p><p>Well, one of their o=
+bservations is the city of Nogales, split by the US-Mexico border. The city=
+=E2=80=99s northern half is in Arizona, USA, and the southern half is in So=
+nora, Mexico. So if you stand at the border and look at Nogales, you=E2=80=
+=99ll see that its southern part is considerably poorer than its northern p=
+art. And that=E2=80=99s sort of odd because despite being in different coun=
+tries, it=E2=80=99s literally the same place geographically. Both halves ha=
+ve a similar climate, similar origins and even common ancestors. They are a=
+lso culturally similar with people eating similar food. Heck! They listen t=
+o more or less the same kind of music too.</p><p>But the reason why the two=
+ sides are worlds apart in terms of prosperity is because in Nogales, USA, =
+people feel secure. Their property and investments are protected by laws, a=
+nd they can vote to remove politicians they don=E2=80=99t like. So naturall=
+y, people here are wealthier, live longer and have access to better educati=
+on. In Nogales, Mexico, however, crime and corruption make it harder to sta=
+rt businesses or succeed. And although things have improved with democracy,=
+ removing corrupt politicians is still a challenge.</p><p>And this all trac=
+es back to how European colonial rulers sowed the seeds of governance. If y=
+ou=E2=80=99re still wondering how it=E2=80=99s all connected, here=E2=80=99=
+s how the Nobel Laureates explain it.</p><p>First, you could look at the mo=
+tives behind why colonisers set up different political and economic systems=
+ in the places they ruled. They didn=E2=80=99t treat all colonies the same.=
+ In countries like India, Brazil, Mexico and many parts of Africa, a large =
+population and higher protests or resistance made it difficult for them to =
+maintain control. But once they held on, they exploited these large populat=
+ions for cheap labour and resources. And since there was plenty of labour a=
+lready, fewer European settlers moved to these places. The systems they set=
+ up, known as extractive systems, benefitted the colonisers at the expense =
+of the local population. Even after independence, it was too costly for the=
+ new governments to overhaul these exploitative systems. So in some places,=
+ they continued using forced labour to maximise production, even if that me=
+ant keeping their economies stuck in poverty.</p><p>On the flip side, place=
+s like Australia, Canada, New Zealand, the US, Hong Kong and Singapore had =
+smaller populations, so European settlers moved into these places to make u=
+p for the labour shortage. The systems they created were more inclusive and=
+ benefitted everyone since there wasn=E2=80=99t much they could exploit. An=
+d thus, these countries went on to prosper.</p><p>But that=E2=80=99s not th=
+e only reason why colonial rulers were biassed in how they set up governanc=
+e systems. Another thing you can=E2=80=99t discount is their immunity level=
+s. Yup! Diseases like malaria and cholera that spread in countries like Ind=
+ia were deadly for the British, who didn=E2=80=99t have the immunity that t=
+he indigenous people had developed over the years.</p><p>Acemoglu, Johnson =
+and Robinson highlighted this by studying the mortality rates of British tr=
+oops stationed in Bengal and Madras at the time.<sup>3</sup> On average, lo=
+cal (Indian) troops saw 12 deaths per 1,000 soldiers every year, while Brit=
+ish troops stationed in the same areas faced between 70 and 170 deaths per =
+1,000 soldiers. Compare that to just 15 deaths per 1,000 for British soldie=
+rs back home, and that=E2=80=99s a huge difference. Because of these deadly=
+ conditions, fewer Europeans settled in such regions.</p><p>In fact, they w=
+ouldn=E2=80=99t even send convicts to places like India, considering the di=
+sease risk too harsh. Instead, convicts were sent to Australia, where many =
+of the early settlers were ex-convicts. With land owned by the local elites=
+ and no laws protecting the settlers, they demanded political rights simila=
+r to those in England. They wanted jury trials, protection from unfair arre=
+sts and the right to vote. Although the British government initially resist=
+ed these demands, the settlers argued that, as British citizens, they deser=
+ved the same rights. And eventually, by the late 1840s, the British governm=
+ent gave in by introducing constitutional changes. Later, a significant boo=
+st in public investment for building infrastructure helped the economy grow=
+ as voters expected politicians to actively work for their well-being.</p><=
+p>This explains why countries with higher British mortality rates had more =
+extractive systems, and of course a lower chance of developing economic sys=
+tems that promoted long-term growth. And the end result was that countries =
+which were once rich before colonialism experienced a reversal of fortune a=
+nd ended up poor.</p><p>But why weren=E2=80=99t the new leaders in some poo=
+rer countries eager to change the exploitative systems left behind by colon=
+isers?</p><p>It=E2=80=99s simple. They feared losing power and wealth.</p><=
+p>Even if reforms could benefit everyone in the long run, they didn=E2=80=
+=99t trust the population to compensate them for their losses. This is call=
+ed a =E2=80=9Ccommitment problem=E2=80=9D or a situation where the elites d=
+on=E2=80=99t believe that things will go their way if they give up control.=
+ Even if people threaten to revolt, the elites often promise reforms just t=
+o calm things down, knowing that they could return to their old ways later.=
+ In extreme cases, when the threat of revolution is strong, they may be for=
+ced to hand over power and allow democracy. And in all of this struggle, th=
+e journey to becoming a richer or more economically developed country just =
+slows down.</p><p>So yeah, that=E2=80=99s exactly why India, along with man=
+y other once-wealthy nations, is still working to reclaim its lost prosperi=
+ty.</p><p>Colonial rulers and their exploitative systems left deep scars.</=
+p><p>But thanks to the Nobel Laureates who uncovered the real reasons behin=
+d these systems, we now have a clearer understanding of why India remains a=
+ developing country.</p><p>And that does matter because as they say=E2=80=
+=A6 while the scars of history run deep, we could only move forward if we k=
+now where we came from. That=E2=80=99s how we bounce back, eh?</p><p>Until =
+next time=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story on <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsa=
+pp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520explains%2520why%2520some%2=
+520countries%252C%2520which%2520were%2520once%2520rich%2520before%2520colon=
+ial%2520rule%252C%2520are%2520now%2520poor.%2520https%253A%252F%252Ffinshot=
+s.in%252Farchive%252Fwhy-daron-acemoglu-simon-johnson-james-a-robinson-won-=
+the-nobel-prize-economics-2024-sveriges-riksbank-prize-in-economic-sciences=
+/1/01000192988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000/dDBPopM1RtT=
+aWg_Thlu2kUuakp4=3D395" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArt=
+icle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fg1oc9v/1/01000192988fa2d5=
+-92962398-32ec-4222-814c-4b112a78900e-000000/iVHOEFU7yMSTrXbutwje6o_Aa2k=3D=
+395" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:=
+%2F%2Ffinshots.in%2Farchive%2Fwhy-daron-acemoglu-simon-johnson-james-a-robi=
+nson-won-the-nobel-prize-economics-2024-sveriges-riksbank-prize-in-economic=
+-sciences%26via=3Dfinshots%26text=3DA%2520story%2520that%2520explains%2520w=
+hy%2520some%2520countries%252C%2520which%2520were%2520once%2520rich%2520bef=
+ore%2520colonial%2520rule%252C%2520are%2520now%2520poor./1/01000192988fa2d5=
+-92962398-32ec-4222-814c-4b112a78900e-000000/S5OGLUeE3nYUUIl5IGJA4IJGmPE=3D=
+395" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more s=
+implified updates? Dive into Finshots TV, our YouTube channel, where we bre=
+ak down the latest in business and finance into easy-to-understand videos =
+=E2=80=94 just like our newsletter, but with visuals!</p><p>Don=E2=80=99t m=
+iss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000192988fa2d5-92962398-32ec-4222-=
+814c-4b112a78900e-000000/rOGT8PkX2iuo04XuFyar-y3GN8Y=3D395" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">here</a> to hit that subscribe button and join the Finshots community to=
+day!</p><p><em>Story Sources: The Nobel Prize Website [<a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nobelprize.org%2Fuploads=
+%2F2024%2F10%2Fpopular-economicsciencesprize2024.pdf/1/01000192988fa2d5-929=
+62398-32ec-4222-814c-4b112a78900e-000000/BoSt3psK5FBHNxIqV5JYgsIbo6c=3D395"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">1</a>], Safeguard Global [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.safeguardglobal.com%2Fresources%2F=
+top-10-manufacturing-countries-in-the-world%2F/1/01000192988fa2d5-92962398-=
+32ec-4222-814c-4b112a78900e-000000/I7XOiHWhFNRE9C8D7Td7VN7ElAk=3D395" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">2</a>], The Colonial Origins of Comparative Development, a 200=
+1 paper by Acemoglu, Johnson and Robinson [<a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:AP:=
+4914cc53-0d03-49d8-96aa-65b948ee0239/1/01000192988fa2d5-92962398-32ec-4222-=
+814c-4b112a78900e-000000/_8qRjqfWxQxNagr7q1I_STxeaBA=3D395" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">3</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top=
+:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relative=
+; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: h=
+r--><h3 id=3D"-don-t-miss-out-surprises-worth-2-000-are-here-" style=3D"fon=
+t-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8 Don=E2=80=
+=99t miss out: Surprises worth =E2=82=B92,000 are here!</h3><!--kg-card-beg=
+in: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn=
+.finshots.app/images/2024/10/Finshots-Banner---Medical-InflationV2--2-.jpg"=
+ class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto;=
+ max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Get =
+ready for an exciting Saturday, where surprises worth =E2=82=B92,000 are up=
+ for grabs.</p><p>Sign up today for an exclusive webinar on Health Insuranc=
+e and secure your chance to win amazing prizes. Don=E2=80=99t miss out!</p>=
+<p>LIMITED SLOTS AVAILABLE! <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Flu.ma%2Futcpyfkq/1/01000192988fa2d5-92962398-32ec-4222-=
+814c-4b112a78900e-000000/PAmVdofICLWUSPKs5FqTSzfJqe4=3D395" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Click here to Register Now</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192988fa2d5-92962398-32ec-4222-81=
+4c-4b112a78900e-000000/AwayCzFqCZFlk__CxnkfZH5J5DI=3D395" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192988fa2d5-92962398-32ec-422=
+2-814c-4b112a78900e-000000/zRK8A05Ylrd1LFQXTszEzStY82k=3D395" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019298=
+8fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000/LvrxlhsGIUmNA3iCJtzOEBNH=
+AoA=3D395" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F4d183fb3-bc6e-40c6-9d25-55dc43602a4c%2F/1/010001=
+92988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000/XT0gJCL4f6UJYlKiHnyR=
+hfJRI4s=3D395" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92988fa2d5-92962398-32ec-4222-814c-4b112a78900e-000000/5693Rf-vwPp1_adrmjFq=
+zXA8bwg=3D395" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1798856323298908120==--

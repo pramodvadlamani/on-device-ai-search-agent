@@ -1,0 +1,612 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6d89:b0:1ce:d89e:f2a5 with SMTP id wl9csp1401063pzb;
+        Wed, 18 Dec 2024 19:38:07 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGMo+JVmrfegTIFPKnYmY02BYvKIqCuOXlkZ0Hh4Gm+9g4XxpoqiVFbCjgH4kJK3y/xuQ1I
+X-Received: by 2002:ad4:5941:0:b0:6d4:142d:8119 with SMTP id 6a1803df08f44-6dd14c74ea3mr32798836d6.42.1734579486811;
+        Wed, 18 Dec 2024 19:38:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1734579486; cv=none;
+        d=google.com; s=arc-20240605;
+        b=TDMFt67o+S6actzQUPjRjbh7PIOQa72oJN4aM3/U82BLOKka82anxPVC83E5Qwj0HN
+         FaNtABPuDM5QPl4mW3yJcWqHTCNIawmYjVbtBSlYtAGkCK7hFk2c+6ktwM3JnKE1WTT/
+         RTJHJy2/pGEtNNduSAh6b8M2Sq/nyNMTOuIii/uyeQLXdP9vQEpTKgUbAEz5wfyT/VEP
+         CauZtcj6CW9pQNbiwTRKUS/dgHHqrtH2KAaFlB1jEVDXCOC/LIKVMnvYgu2P3C71Ntew
+         QuzgO7wD4xjIjb3p4XaakF+NwSzX9nvS2Tq9Iz0X9eqH6Z5g2tWTIpLK7+2UhdfpsXX6
+         SHEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=27JZpS5WWSgrouQY+YsQ45bspwhfQ4be5D5uPZ61RpE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=cbxVqvKHrMzxzgueZrx+usWsbTJz5G1ljpJbXKgzAGTKP/Soq3ji+De6Xvg37Jo+k8
+         LVLSjujTMSF+DEud8ZzWX6Z5ngP6I+zY5HiiLy8NmcpsqOahyOhosBYsMH/Lzq8u1VxV
+         PQxMt3qhJznn6y/TSNG7aD2YBvADbzqMGPVAxR60V8m3lBOhAhJEHtmSQ57io/1tnSjz
+         YTxw78SLZ56cg50FnAZRz3VWBipJcVBHeUApynPdsBjZJg4rWhH0ApG0kP9H7ijNSYjA
+         FUEpAZ+p2KdwkdStIFUevaReFPsOCn/xW+DyJg53zy7XbFroWX1g//bfJttb7dLJIACm
+         aeBA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=FKzH19bO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=H9poB0iE;
+       spf=pass (google.com: domain of 01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) smtp.mailfrom=01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@mailer.finshots.in
+Return-Path: <01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@mailer.finshots.in>
+Received: from a11-55.smtp-out.amazonses.com (a11-55.smtp-out.amazonses.com. [54.240.11.55])
+        by mx.google.com with ESMTPS id d75a77b69052e-46a3eb9a1ffsi5130011cf.298.2024.12.18.19.38.06
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 18 Dec 2024 19:38:06 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) client-ip=54.240.11.55;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=FKzH19bO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=H9poB0iE;
+       spf=pass (google.com: domain of 01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) smtp.mailfrom=01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1734579486;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=IbqjPUaezL+Ca2HMqxLakEJkVJXngwtSVPrdZLhkuG0=;
+	b=FKzH19bOwZvNzuHQBHNe4nI59WrIFn1jUw0qtlFmfQTaA0jkY3TP47pLQeLelDKc
+	5iJFU81NPxJ1bVEBfdCw4GGnEW/DmNMUqPpZMTIIe+sx8UQ09YT9auojSMIMJf/c6tr
+	W5gZxW3eEfvPPi8Hav8Ut2/Zoj63vs15jsAyhg7Y=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1734579486;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=IbqjPUaezL+Ca2HMqxLakEJkVJXngwtSVPrdZLhkuG0=;
+	b=H9poB0iE80B8DXfs89UOGwxreUwIBZ1sgpVH+Lm1nrolwop6OheVFw/1/ZiCeGlN
+	wpbTbzxJ1SmigT+D2jLzqNgvvrQoSLxHZm8WiZ2IF8m80hkG4awQmsNBBX0zBcGtgjn
+	eL7PVtdtARLEV5o/Hyca3jYxQm3v+N1pvyucj1/4=
+Content-Type: multipart/alternative;
+ boundary="===============3405018140184799033=="
+MIME-Version: 1.0
+Subject: SEBI has an algo trading plan for retail investors
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 19 Dec 2024 03:38:06 +0000
+Message-ID: <01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.19-54.240.11.55
+
+--===============3405018140184799033==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down SEBI’s idea of letting retail investors use
+algo trading in a more regulated setup.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+India has nearly 10 crore retail investors
+[https://businessindia.co/magazine/cover-feature/the-rise-and-rise-of-retail-investors#:~:text=Ashishkumar%20Chauhan%2C%20MD%20%26%20CEO%20of,corporate%20governance%20and%20investor%20trust.]
+. That’s one in every five households across the country!
+
+Many of these investors are everyday folks like us, juggling full-time jobs. So
+while the stock market might lure us with the prospect of making some cool
+profits, keeping track of price tickers all day is tough and sometimes even
+impractical. That could often mean higher chances of losses or stepping away
+from markets altogether.
+
+Enter algorithmic trading, or algo trading, which is a game-changer for
+situations like these. Think of it like having a computer trade for you. You set
+rules for price, timing and volume, and it executes trades automatically. For
+instance, if you’re interested in textile stocks, you could program an algorithm
+to buy stocks in this sector when prices rise 5% over a week, assuming that
+demand is strong, or sell when they drop by 5%. The best part? You don’t have to
+stay glued to the screen. It’s all automated.
+
+But here’s the thing. Despite all the buzz around algo trading, Indian retail
+investors have largely been left out of it. That’s because institutional
+investors have enjoyed greater freedom since algo trading launched in 2008
+[https://thedailybrief.zerodha.com/p/sebi-has-something-to-say-about-algo]. But
+retail investors only got a set of these regulations in 2021. These rules placed
+the responsibility for algo trading on brokers, meaning retail investors had to
+rely on pre-built algorithms provided by brokers, which were executed
+exclusively on their servers.
+
+And this setup wasn’t ideal. Just think about it. A glitch in the broker’s
+system, a loophole in their strategy or even manipulation from their end could
+lead to massive losses for retail investors. Unregulated algo providers also
+offered risky services, leaving investors with no way to address grievances.
+SEBI seemed to catch on to these problems and naturally it cracked down.
+
+But it didn’t stop there. It also realised that simply clamping down on algo
+trading wasn’t the solution. It needed to go a step further, regulate the space
+and take charge of overseeing it.
+
+And there’s enough reason that nudged it to think on these lines. A recent study
+revealed that individual traders lost over ₹61,000 crores
+[https://www.sebi.gov.in/media-and-notifications/press-releases/sep-2024/updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equity-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over-three-years_86906.html] 
+in the equity F&O segment in FY24, while large entities using trading
+algorithms, like proprietary traders and foreign investors, walked away with
+gross profits of ₹33,000 crores and ₹28,000 crores, respectively.
+
+Clearly, retail investors were fighting a losing battle
+[https://www.ndtvprofit.com/markets/fo-fno-trading-sebi-study-fpis-prop-traders-profit-from-fno-algorithms-individuals-lose-big] 
+against sophisticated algorithms. And that’s exactly why SEBI is now working to
+make algo trading more accessible to retail investors, in a safer and
+well-regulated environment.
+
+And SEBI’s suggestions
+[https://www.sebi.gov.in/reports-and-statistics/reports/dec-2024/participation-of-retail-investors-in-algorithmic-trading_89837.html] 
+are simple.
+
+It proposes tagging orders exceeding certain speed or volume as algo orders.
+Then, it requires brokers to get stock exchange approvals for any algorithm they
+offer. Third-party algo providers will act as agents of brokers and must also
+meet eligibility criteria and register with stock exchanges.
+
+Then, SEBI splits these algorithms into two types. First up, there are White Box
+Algos that are fully transparent. Here, investors can see and understand the
+logic, like say, an algo that buys shares when a stock hits ₹100. And second, we
+have Black Box Algos, where the investors don’t really know how the algorithms
+work internally. Such algos are opaque and therefore providers must register as
+“Research Analysts” and submit detailed reports for these to stock exchanges.
+
+Exchanges will also supervise algo trading and ensure everything runs smoothly.
+
+So stock exchanges will now have to have a rule book to test algorithms.
+Basically, rules so that stock brokers can verify how these algos would have
+performed using past data. This helps traders figure out which parts of their
+system work and which don’t. It also allows exchanges to ensure that brokers
+submitting algos for approval are ironing out any flaws beforehand.
+
+Besides, if an algo goes rogue, it prescribes a kill switch mechanism or a kind
+of emergency brake tool. If an algorithm malfunctions, the kill switch can
+instantly halt trading to minimise damage. Think of it as the last line of
+defence, kicking in automatically based on pre-set conditions.
+
+So yeah, with these measures, SEBI wants to make algo trading safer, hold
+brokers accountable and protect retail investors like us from unnecessary risks.
+
+And these regulations are actually an upgrade from their 2021 version.
+
+Back then, SEBI suggested that all orders coming through an API i.e. Application
+Programming Interface, or a bridge that allows different software to
+communicate, should be treated as algo orders. Because frankly, neither
+exchanges nor brokers could differentiate between algo trades and non-algo
+trades if they came through an API link. But here’s the thing. APIs are
+everywhere! Even the trading apps you use to log in or place simple limit orders
+(orders at a specific stock price) rely on APIs. So treating every API order as
+an algo trade would have been quite overboard and could have slowed down tech
+advancements designed to make trading easier for investors.
+
+SEBI seems to have realised this and tweaked its stance. Its new approach
+focuses on speed and volume thresholds instead. So now, only orders exceeding a
+certain speed or volume threshold will be treated as algo trades.
+
+And this thoughtful regulation could transform India’s markets for the better.
+For context, today, around 50%
+[https://www.shareindia.com/knowledge-center/algo/what-percentage-of-trading-is-algorithmic] 
+of traders in India use algorithms, compared to 60–70% in markets like the US
+and Europe. And making algo trading more accessible could bring more accurate
+and cost-effective trades.
+
+Moreover, algorithms can analyse and execute trades at lightning speed and
+eliminate emotional biases like fear or greed that we humans have, reducing the
+chances of poor decisions. So yeah, this truly feels like a step forward.
+
+It’s not all smooth sailing, though.
+
+One potential hurdle lies in the requirement for stock exchanges to approve
+every trading algorithm. According to the Indian Association of Investment
+Professionals
+[https://cfasocietyindia.org/wp-content/uploads/2022/05/CFA-Society-India-Response-to-SEBI-Consultation-Paper-on-Algorithmic-Trading-by-Retail-Investors-1.pdf]
+, a similar rule in SEBI’s 2021 regulations could make things tricky. Because
+trading strategies need to adapt quickly to changing market conditions. And by
+the time an exchange approves a strategy, it might already be outdated and the
+trading opportunity could slip away.
+
+So this time, SEBI has suggested fast-track registration for certain algos,
+aiming for quicker approvals. But the turnaround time is still up to the
+exchanges, so we’ll have to see how well it works in practice.
+
+And even with these regulations, algo trading isn’t immune to Black Swan events
+— those rare, unpredictable shocks. Take the example of textile stocks we
+mentioned earlier. If an algo is programmed to buy when prices rise 5% in a
+week, an unexpected event, like the Bangladesh crisis pushing textile stocks up
+by 20% overnight, could throw it off. The algorithm might be in a situation
+where it’s unable to handle such wild swings and end up buying or selling at the
+wrong time, causing poorly timed trades and huge losses.
+
+That’s where stock exchanges could step in. If they not only back-test
+algorithms with past data but also stress-test them for extreme scenarios, much
+like they do with equity derivatives
+[https://legal.economictimes.indiatimes.com/news/regulators/sebi-introduces-new-stress-testing-methodologies-for-equity-derivatives-segment/113860457#:~:text=Sebi's%20previous%20guidelines%20issued%20in,(MRC)%20in%20each%20segment.] 
+like F&O, it could reduce risks and improve preparedness.
+
+For now, though, these rules are just part of a consultation paper SEBI floated
+last week. And we’ll only have to wait and see how things shape up after the
+feedback rolls in.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20SEBI's%20proposed%20algo%20trading%20rules%20for%20retail%20investors.%20https%3A%2F%2Fditto.sh%2Fwxjpjh]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/hbyie6] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/jpfvy1&via=finshots&text=An%20explainer%20on%20SEBI's%20proposed%20algo%20trading%20rules%20for%20retail%20investors.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+If you want the sharpest analysis of all financial news without the jargon,
+Finshots is the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+
+--------------------------------------------------------------------------------
+
+📢WE’RE HIRING!
+Ever wondered how content can change lives?
+
+At Ditto, we’re not just talking about “content that ranks.”
+
+We’re talking about content that helps someone choose the right health
+insurance, secures their family’s future, and empowers them to make informed
+decisions.
+
+This is the kind of impact you’ll have as our Organic Growth Head and Senior
+Editor.
+
+With 10,000+ glowing Google reviews and backing from Zerodha, we’re on a mission
+to make insurance simple, helpful, and even a bit fun. And we want YOU to be
+part of this movement.
+
+Think you’ve got what it takes? Check out the roles here
+[https://joinditto.freshteam.com/jobs].
+--===============3405018140184799033==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/-jxgEDh544ErxDe3NTulM=
+OxVDCQ=3D405"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">SEBI has an algo trading plan for retail investors</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/SEBI-Automa=
+ticV2.jpg" alt=3D"SEBI has an algo trading plan for retail investors | Fins=
+hots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we break down SEBI=E2=80=99s i=
+dea of letting retail investors use algo trading in a more regulated setup.=
+</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px soli=
+d #e3e9ed; display:block; height:1px; padding:0; position:relative; width:1=
+00%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 i=
+d=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.=
+2em">The Story</h3><p>India has nearly<a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fbusinessindia.co%2Fmagazine%2Fcover-feature%2=
+Fthe-rise-and-rise-of-retail-investors%23:~:text=3DAshishkumar%2520Chauhan%=
+252C%2520MD%2520%2526%2520CEO%2520of,corporate%2520governance%2520and%2520i=
+nvestor%2520trust./1/01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-=
+000000/GsECPxPEUYQr6RBAv24s6ZltN3U=3D405" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"> 10 crore retai=
+l investors</a>. That=E2=80=99s one in every five households across the cou=
+ntry!</p><p>Many of these investors are everyday folks like us, juggling fu=
+ll-time jobs. So while the stock market might lure us with the prospect of =
+making some cool profits, keeping track of price tickers all day is tough a=
+nd sometimes even impractical. That could often mean higher chances of loss=
+es or stepping away from markets altogether.</p><p>Enter algorithmic tradin=
+g, or algo trading, which is a game-changer for situations like these. Thin=
+k of it like having a computer trade for you. You set rules for price, timi=
+ng and volume, and it executes trades automatically. For instance, if you=
+=E2=80=99re interested in textile stocks, you could program an algorithm to=
+ buy stocks in this sector when prices rise 5% over a week, assuming that d=
+emand is strong, or sell when they drop by 5%. The best part? You don=E2=80=
+=99t have to stay glued to the screen. It=E2=80=99s all automated.</p><p>Bu=
+t here=E2=80=99s the thing. Despite all the buzz around algo trading, India=
+n retail investors have largely been left out of it. That=E2=80=99s because=
+ institutional investors have enjoyed greater freedom since algo trading la=
+unched in<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fthedailybrief.zerodha.com%2Fp%2Fsebi-has-something-to-say-about-algo/1/010=
+00193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/WbvQ1PIdR9ma_g-Y_=
+MhcINqmKXc=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"> 2008</a>. But retail investors only go=
+t a set of these regulations in 2021. These rules placed the responsibility=
+ for algo trading on brokers, meaning retail investors had to rely on pre-b=
+uilt algorithms provided by brokers, which were executed exclusively on the=
+ir servers.</p><p>And this setup wasn=E2=80=99t ideal. Just think about it.=
+ A glitch in the broker=E2=80=99s system, a loophole in their strategy or e=
+ven manipulation from their end could lead to massive losses for retail inv=
+estors. Unregulated algo providers also offered risky services, leaving inv=
+estors with no way to address grievances. SEBI seemed to catch on to these =
+problems and naturally it cracked down.</p><p>But it didn=E2=80=99t stop th=
+ere. It also realised that simply clamping down on algo trading wasn=E2=80=
+=99t the solution. It needed to go a step further, regulate the space and t=
+ake charge of overseeing it.</p><p>And there=E2=80=99s enough reason that n=
+udged it to think on these lines. A recent study revealed that individual t=
+raders lost<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.sebi.gov.in%2Fmedia-and-notifications%2Fpress-releases%2Fsep-2024%2F=
+updated-sebi-study-reveals-93-of-individual-traders-incurred-losses-in-equi=
+ty-fando-between-fy22-and-fy24-aggregate-losses-exceed-1-8-lakh-crores-over=
+-three-years_86906.html/1/01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099=
+c95e-000000/X0WrHAkUnEOfK1oDQX8xqvDhOFk=3D405" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"> over =E2=
+=82=B961,000 crores</a> in the equity F&amp;O segment in FY24, while large =
+entities using trading algorithms, like proprietary traders and foreign inv=
+estors, walked away with gross profits of =E2=82=B933,000 crores and =E2=82=
+=B928,000 crores, respectively.</p><p>Clearly, retail investors were<a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ndtvprofit.=
+com%2Fmarkets%2Ffo-fno-trading-sebi-study-fpis-prop-traders-profit-from-fno=
+-algorithms-individuals-lose-big/1/01000193dcfe7e3a-5579577b-6419-4c14-b20f=
+-6b759099c95e-000000/BmTh_l2PjBClnxa5nztB3aL5iag=3D405" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"> =
+fighting a losing battle</a> against sophisticated algorithms. And that=E2=
+=80=99s exactly why SEBI is now working to make algo trading more accessibl=
+e to retail investors, in a safer and well-regulated environment.</p><p>And=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi=
+.gov.in%2Freports-and-statistics%2Freports%2Fdec-2024%2Fparticipation-of-re=
+tail-investors-in-algorithmic-trading_89837.html/1/01000193dcfe7e3a-5579577=
+b-6419-4c14-b20f-6b759099c95e-000000/J2-JnsksQg9ELV4Jm_xGYbILOIE=3D405" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"> SEBI=E2=80=99s suggestions</a> are simple.</p><p>It propose=
+s tagging orders exceeding certain speed or volume as algo orders. Then, it=
+ requires brokers to get stock exchange approvals for any algorithm they of=
+fer. Third-party algo providers will act as agents of brokers and must also=
+ meet eligibility criteria and register with stock exchanges.</p><p>Then, S=
+EBI splits these algorithms into two types. First up, there are White Box A=
+lgos that are fully transparent. Here, investors can see and understand the=
+ logic, like say, an algo that buys shares when a stock hits =E2=82=B9100. =
+And second, we have Black Box Algos, where the investors don=E2=80=99t real=
+ly know how the algorithms work internally. Such algos are opaque and there=
+fore providers must register as =E2=80=9CResearch Analysts=E2=80=9D and sub=
+mit detailed reports for these to stock exchanges.</p><p>Exchanges will als=
+o supervise algo trading and ensure everything runs smoothly.</p><p>So stoc=
+k exchanges will now have to have a rule book to test algorithms. Basically=
+, rules so that stock brokers can verify how these algos would have perform=
+ed using past data. This helps traders figure out which parts of their syst=
+em work and which don=E2=80=99t. It also allows exchanges to ensure that br=
+okers submitting algos for approval are ironing out any flaws beforehand.</=
+p><p>Besides, if an algo goes rogue, it prescribes a kill switch mechanism =
+or a kind of emergency brake tool. If an algorithm malfunctions, the kill s=
+witch can instantly halt trading to minimise damage. Think of it as the las=
+t line of defence, kicking in automatically based on pre-set conditions.</p=
+><p>So yeah, with these measures, SEBI wants to make algo trading safer, ho=
+ld brokers accountable and protect retail investors like us from unnecessar=
+y risks.</p><p>And these regulations are actually an upgrade from their 202=
+1 version.</p><p>Back then, SEBI suggested that all orders coming through a=
+n API i.e. Application Programming Interface, or a bridge that allows diffe=
+rent software to communicate, should be treated as algo orders. Because fra=
+nkly, neither exchanges nor brokers could differentiate between algo trades=
+ and non-algo trades if they came through an API link. But here=E2=80=99s t=
+he thing. APIs are everywhere! Even the trading apps you use to log in or p=
+lace simple limit orders (orders at a specific stock price) rely on APIs. S=
+o treating every API order as an algo trade would have been quite overboard=
+ and could have slowed down tech advancements designed to make trading easi=
+er for investors.</p><p>SEBI seems to have realised this and tweaked its st=
+ance. Its new approach focuses on speed and volume thresholds instead. So n=
+ow, only orders exceeding a certain speed or volume threshold will be treat=
+ed as algo trades.</p><p>And this thoughtful regulation could transform Ind=
+ia=E2=80=99s markets for the better. For context, today, around<a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.shareindia.com%2=
+Fknowledge-center%2Falgo%2Fwhat-percentage-of-trading-is-algorithmic/1/0100=
+0193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/hKG9tcWexJR_tQ3m4i=
+1g_6s8940=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"> 50%</a> of traders in India use algorit=
+hms, compared to 60=E2=80=9370% in markets like the US and Europe. And maki=
+ng algo trading more accessible could bring more accurate and cost-effectiv=
+e trades.</p><p>Moreover, algorithms can analyse and execute trades at ligh=
+tning speed and eliminate emotional biases like fear or greed that we human=
+s have, reducing the chances of poor decisions. So yeah, this truly feels l=
+ike a step forward.</p><p>It=E2=80=99s not all smooth sailing, though.</p><=
+p>One potential hurdle lies in the requirement for stock exchanges to appro=
+ve every trading algorithm. According to the<a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fcfasocietyindia.org%2Fwp-content%2Fuplo=
+ads%2F2022%2F05%2FCFA-Society-India-Response-to-SEBI-Consultation-Paper-on-=
+Algorithmic-Trading-by-Retail-Investors-1.pdf/1/01000193dcfe7e3a-5579577b-6=
+419-4c14-b20f-6b759099c95e-000000/rZeWqNTk7BJ-X-pilYdlxsYvMrw=3D405" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"> Indian Association of Investment Professionals</a>, a similar=
+ rule in SEBI=E2=80=99s 2021 regulations could make things tricky. Because =
+trading strategies need to adapt quickly to changing market conditions. And=
+ by the time an exchange approves a strategy, it might already be outdated =
+and the trading opportunity could slip away.</p><p>So this time, SEBI has s=
+uggested fast-track registration for certain algos, aiming for quicker appr=
+ovals. But the turnaround time is still up to the exchanges, so we=E2=80=99=
+ll have to see how well it works in practice.</p><p>And even with these reg=
+ulations, algo trading isn=E2=80=99t immune to Black Swan events =E2=80=94 =
+those rare, unpredictable shocks. Take the example of textile stocks we men=
+tioned earlier. If an algo is programmed to buy when prices rise 5% in a we=
+ek, an unexpected event, like the Bangladesh crisis pushing textile stocks =
+up by 20% overnight, could throw it off. The algorithm might be in a situat=
+ion where it=E2=80=99s unable to handle such wild swings and end up buying =
+or selling at the wrong time, causing poorly timed trades and huge losses.<=
+/p><p>That=E2=80=99s where stock exchanges could step in. If they not only =
+back-test algorithms with past data but also stress-test them for extreme s=
+cenarios, much like they do with<a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Flegal.economictimes.indiatimes.com%2Fnews%2Fregulat=
+ors%2Fsebi-introduces-new-stress-testing-methodologies-for-equity-derivativ=
+es-segment%2F113860457%23:~:text=3DSebi's%2520previous%2520guidelines%2520i=
+ssued%2520in,(MRC)%2520in%2520each%2520segment./1/01000193dcfe7e3a-5579577b=
+-6419-4c14-b20f-6b759099c95e-000000/TpPAkUyvKwyCXT5l-cvLDockzn0=3D405" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"> equity derivatives</a> like F&amp;O, it could reduce risks a=
+nd improve preparedness.</p><p>For now, though, these rules are just part o=
+f a consultation paper SEBI floated last week. And we=E2=80=99ll only have =
+to wait and see how things shape up after the feedback rolls in.</p><p>Unti=
+l then=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story on <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.=
+com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520SEBI's%2520proposed%2520alg=
+o%2520trading%2520rules%2520for%2520retail%2520investors.%2520https%253A%25=
+2F%252Fditto.sh%252Fwxjpjh/1/01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759=
+099c95e-000000/XEtQQg_HkvBRRfvCumJVMRI9lHw=3D405" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsAp=
+p</a>, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2=
+Fhbyie6/1/01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/-LNv=
+-5UX_N83imVCOZo0OlKOPUE=3D405" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fi=
+ntent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fjpfvy1%26via=3Dfinshots%26text=
+=3DAn%2520explainer%2520on%2520SEBI's%2520proposed%2520algo%2520trading%252=
+0rules%2520for%2520retail%2520investors./1/01000193dcfe7e3a-5579577b-6419-4=
+c14-b20f-6b759099c95e-000000/K7OdanDrg12N_pFYPCFsM5jprAE=3D405" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots has a new WhatsApp Channel!</=
+p><p>If you want the sharpest analysis of all financial news without the ja=
+rgon, Finshots is the place to be! <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%2F0029Vat1Bln7NoZwd12jJJ0=
+p/1/01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/lp97_k5JP-=
+m3cEkzgP5-ErTzQ6c=3D405" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">Click here to join</a>.</p><!--k=
+g-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; dis=
+play:block; height:1px; padding:0; position:relative; width:100%; margin:20=
+px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-we-re-hi=
+ring-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=
+=9F=93=A2WE=E2=80=99RE HIRING!</h3><p><em>Ever wondered how content can cha=
+nge lives?</em></p><p>At Ditto, we=E2=80=99re not just talking about <em><e=
+m>=E2=80=9Ccontent that ranks.=E2=80=9D</em></em></p><p>We=E2=80=99re talki=
+ng about content that helps someone choose the right health insurance, secu=
+res their family=E2=80=99s future, and empowers them to make informed decis=
+ions.</p><p>This is the kind of impact you=E2=80=99ll have as our <strong><=
+strong>Organic Growth Head</strong></strong> and <strong><strong>Senior Edi=
+tor</strong></strong>.</p><p>With 10,000+ glowing Google reviews and backin=
+g from Zerodha, we=E2=80=99re on a mission to make insurance simple, helpfu=
+l, and even a bit fun. And we want YOU to be part of this movement.</p><p>T=
+hink you=E2=80=99ve got what it takes? Check out the roles <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%=
+2Fjobs/1/01000193dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/zQhT3=
+SQY4ZErmdDBfLZ_kQUqrsI=3D405" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">here</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193dcfe7e3a-5579577b-6419-4c14-b2=
+0f-6b759099c95e-000000/eaRN4mqJZXbImPWjmBuf_6Xi0rA=3D405" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193dcfe7e3a-5579577b-6419-4c1=
+4-b20f-6b759099c95e-000000/rClipQvEIF-M6cRiAzIpjg72JX8=3D405" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193dc=
+fe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/6uECrZlSRQGj3MGkqUaEDwgT=
+NBU=3D405" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc8acd079-9f06-4889-8429-3c243c16a633%2F/1/010001=
+93dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/52KkCGbtxrIOevH3YuZ-=
+Gysg8Ak=3D405" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+93dcfe7e3a-5579577b-6419-4c14-b20f-6b759099c95e-000000/eftOFoaI7TM3D6HoyCNv=
+cZsPTdE=3D405" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3405018140184799033==--

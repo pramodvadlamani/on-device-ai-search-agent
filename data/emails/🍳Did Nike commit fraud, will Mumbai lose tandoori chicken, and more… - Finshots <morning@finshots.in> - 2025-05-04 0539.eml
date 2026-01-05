@@ -1,0 +1,601 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:e590:b0:1f3:3336:da71 with SMTP id er16csp1671800pzc;
+        Sat, 3 May 2025 20:39:34 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEXqRArLHHqRhXR2dQP59hNIK6ZXh9R7TUkUtGFJ9wcTlaQohl+HBJFzoMsH2kmZKtQbYuk
+X-Received: by 2002:a05:620a:1a0e:b0:7c7:6667:ade5 with SMTP id af79cd13be357-7cadfe16904mr790363985a.27.1746329973746;
+        Sat, 03 May 2025 20:39:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746329973; cv=none;
+        d=google.com; s=arc-20240605;
+        b=MwdC2cNaaBnDp07cm+rjCwJsFdfymcWqadPekMgf402DukDZNIkLrWmm09ajl9CiL5
+         P2l+4aYcK361wY2q6QB6dVs/6A0CoBVvuTgmLttKxYcDV+tazOYX9t4mhFFW51G3Tbbz
+         CXyMtPkj1hDulotTQTv/MulEof9LlWGAJXtxUM9znX1ozPfgIaQdcWZMjC55eWXMTM4R
+         yfO5H4fnvEHiaJ98iyJfjhAg/btLZ1SK3imJqcHKv3mDbPl4ralVmgi19tD51tAVmlXM
+         B3B1fPrg9RiTlGTQ/vvkuhgYifPEKnD+66q+hhwX9BqpVJY9SIeu73W6Fothru/eEuhc
+         Rbvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=2mioWJGtF8yIxO3CDJ60140zzVpgMyxzzc2wLSEBehw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=NUJW7pdN6JCgj28x2YonIy60OAj8tLQjS9r4x8LYoVNXSnuvHNiKysBAJdAfmvPco4
+         lbBWSyADX9VOBPus2MZ50qdbBSAQ7JOK7t4omir0oI203MPaRKen3o5NHKW+RwZUKsg9
+         CzpPMNVP38dGlpE85wpS5/CKmIJrCAr9SbKrwlPH3L0xBp1Xn9Nu1Ehu72h+zUO3oXSR
+         uhQokJ1qqUtDxwX3cSFwQaCuHcwLAMHRYL0debRbpqwzgA4zQ7XCdev0/jbmG1MQ+xb8
+         a+SO7LmMvtAvdknh6ULI/TS+o8fBtLJx74Wwqp7nko+JkT8BicJnhbQnIhlVY6nH+ArW
+         pZhg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bM4jLT2e;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=hBFJ09UR;
+       spf=pass (google.com: domain of 010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@mailer.finshots.in designates 54.240.11.145 as permitted sender) smtp.mailfrom=010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@mailer.finshots.in
+Return-Path: <010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@mailer.finshots.in>
+Received: from a11-145.smtp-out.amazonses.com (a11-145.smtp-out.amazonses.com. [54.240.11.145])
+        by mx.google.com with ESMTPS id af79cd13be357-7cad2436233si625070085a.450.2025.05.03.20.39.33
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 03 May 2025 20:39:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@mailer.finshots.in designates 54.240.11.145 as permitted sender) client-ip=54.240.11.145;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bM4jLT2e;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=hBFJ09UR;
+       spf=pass (google.com: domain of 010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@mailer.finshots.in designates 54.240.11.145 as permitted sender) smtp.mailfrom=010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1746329973;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=QNiYffRIYCvVYKrcG61JXj472/HNUYtf2CQ1lk10UuE=;
+	b=bM4jLT2eDMY9iS2eITRtD8XDAXHDAS/WR3RBqldkS40mqqEWn/sq8/SaOWwawnhI
+	NrR1En4jF2dwEOO8XfjN5ujxW/FCwdIyxzchHhZuwY6nDIU8um030nL6qvaCaReV1Dj
+	nS+vx92wOZK5/GjssXUgKl16+rDsNO/l5cw99eFk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1746329973;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=QNiYffRIYCvVYKrcG61JXj472/HNUYtf2CQ1lk10UuE=;
+	b=hBFJ09URLhYVbirp7fqj5/cqT9cMtWUn+2mFc4Sa1YxFGpAKaYGuxuj3I2Pp7WQP
+	5DGRVp6YCg7RfTSIq8211OgSfpbJ5qbCnywm7vpfITgrzHjKiDdzP+AicE1pJbYp3Lf
+	3T41LpWaAV5Celrs9oSWmQrRwwbYCiu2+93i3Ois=
+Content-Type: multipart/alternative;
+ boundary="===============8757952554408503974=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Did_Nike_commit_fraud=2C_will_Mumbai_lose_tandoori_chi?=
+ =?utf-8?q?cken=2C_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 4 May 2025 03:39:33 +0000
+Message-ID: <010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.04-54.240.11.145
+
+--===============8757952554408503974==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+You walk into your favourite dhaba, order a plate of tandoori parathas, and when they arrive… they just don’t hit the same. The smoky flavour? Gone. The magic tandoor? Replaced.
+
+That might soon be reality. Because Mumbai is planning to ban traditional charcoal tandoors. The Bombay High Court and the BMC want restaurants to ditch coal and charcoal for electric or gas cooking by July 8th. And thousands of eateries across the city are affected.
+
+But here’s where things get a little bit… well, charred.
+
+It began with the court asking bakeries using wood to switch to greener fuels. But the BMC bundled charcoal in with coal, labelling both as polluting fuels. The thing is, coal and charcoal aren’t the same thing. Coal’s a fossil fuel, full of ash and sulphur. Charcoal, on the other hand, is made by heating wood without oxygen. It burns cleaner, with way less smoke.
+
+Even if we leave the science aside and talk about flavour, that char on your kebab? That rustic naan? It’s charcoal that gives it the punch. If legacy restaurants are forced to go electric, flavour might take a hit. So might business.
+
+Now, the court has asked the Maharashtra Pollution Control Board to assess if charcoal really is polluting. Even NGOs and charcoal traders have been roped into the discussion.
+
+Sure, Mumbai’s air needs cleaning. But cars, dust and construction are bigger culprits. Singling out tandoors may not fix that.
+
+And if your kebab starts tasting bland soon… now you’ll know why.
+
+But until then, let’s hope flavour, logic and climate action all find a way to co-exist!
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Syndicate by Bipul Chettri
+
+What caught our eye this week 👀
+
+Did Nike just commit fraud?
+
+Nike’s a fraudster!
+
+That’s not us saying it, but a group of investors who’d put their money into Nike’s NFTs (Non-Fungible Tokens), or virtual sneakers.
+
+To give you some context, NFTs like digital ownership certificates. They prove you own a unique digital item like art, music, videos or even virtual sneakers as in this case. And unlike regular files you can copy, NFTs are one of a kind and live on a blockchain, which keeps a permanent record of who owns what.
+
+And back in 2021, Nike jumped onto this digital fashion hype. It bought a flashy studio called RTFKT (pronounced “artifact”) — a company making digital collectibles, especially sneakers you couldn’t wear but could definitely flex online. They could be traded on secondary markets and also came with other perks like gamified challenges, people creating their own sneakers, exclusive gifts, access to rare releases, all wrapped in NFT wrappers.
+
+Nike wanted to woo Gen Z and gamers, and RTFKT gave them the shortcut. 
+
+Buyers were excited too. They saw potential. And hoped that the value of these NFTs would grow over time.
+
+But the excitement didn’t last. As the crypto market cooled, interest in NFTs faded and prices crashed. RTFKT struggled to keep people engaged or hold up the value of its assets. So in 2024, Nike shut it down, saying the studio wasn’t making enough money. They kept a website to showcase its work, but with all support gone, the NFTs lost their value. And what were once collectibles worth millions of dollars, were now practically worthless.
+
+That’s when things got legal.
+
+A bunch of investors have now sued Nike for over $5 million, claiming that the company “rug pulled” them. It’s a crypto slang for building hype, selling tokens fast and then vanishing after the cash flows in.
+
+So how does the court decide if Nike committed fraud or if shutting down RTFKT was just a strategic exit?
+
+Well, it boils down to whether these NFTs were just digital collectibles or actual securities like stocks and investments. Because if they were securities, Nike had some legal homework it didn’t do.
+
+This is where the Howey Test comes in. It's a legal checklist from a 1946 US Supreme Court case that decides if something counts as a security and has 4 parts:
+
+ 1. Are people putting in money or something valuable?
+ 2. Are they pooling money with others or depending on a shared project?
+ 3. Are they expecting to make profits?
+ 4. Will the profits mainly come from someone else’s work or management?
+
+If the answer is “yes” to all four, it’s a security. And Nike should’ve registered it, played by the rules, and probably kept the project alive longer.
+
+Now, investors who filed the lawsuit will likely argue that Nike’s marketing created the expectation that it would continue supporting and growing the NFT project. They’ll point to the gamification and perks Nike promised, suggesting that these efforts were meant to increase the value of the NFTs. And that shutting it all down abruptly left them holding the bag.
+
+Nike will likely deny these claims, arguing that the RTFKT NFTs were just collectibles, not securities, which is why they didn’t register them with the SEC. They’ll also argue that they had no obligation to continue supporting the project once it became financially unviable.
+
+The thing is, NFT regulation is still murky. And unless the court decides that these tokens count as securities, investors may struggle to prove Nike broke the law.
+
+But if they do win, it could make brands hesitant to launch NFT projects in the future. No company wants to get stuck having to support a collection indefinitely just to avoid a lawsuit.
+
+And we’ll have to wait and see how the court handles this and whether Nike shakes off its “fraudster” label.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+29th of April, 2004 — Google files for its IPO (and rewrites the rules of Wall Street!)
+
+It’s the summer of 2004. Facebook is still just a Harvard experiment. Amazon mostly sells books. And the idea of asking a search engine to find your soulmate, order pizza, or write an essay sounds absolutely bonkers.
+
+But on April 29, something game-changing happens.
+
+Google — the quirky search engine with a clean homepage and an even cleaner motto (“Don’t be evil”) — decides to go public and files for its IPO. But it wasn’t your typical IPO.
+
+Instead of letting big investment banks price the stock and hand it over to their favourite institutional buddies, Google ran what’s called an auction process.
+
+Its filing said…
+
+The price to the public and allocation of shares will be determined primarily by an auction process. As part of this auction process, we are attempting to assess the market demand for our Class A common stock and to set the size and price to the public of this offering to meet that demand. Buyers hoping to capture profits shortly after our Class A common stock begins trading may be disappointed. 
+
+Basically, anyone — from seasoned fund managers to a grandma in a town — could bid for shares. The idea was to let the market decide the price. Level the playing field. Flip the script.
+
+And flip it did.
+
+The shares were priced at $85. People scoffed. Some even called the bidding process arrogant. The press mocked the move, analysts weren’t impressed, and the IPO got delayed thanks to a Playboy interview featuring Google’s founders (yup, that actually happened). The issue was that the interview may have violated the “quiet period” rules.
+
+But on debut day, Google shares jumped 18% and closed over $100. And just like that, Google was on the markets.
+
+Now here’s the fun part — if you invested $1,000 in Google back then, your shares of Alphabet (the search giant’s new name and also its parent) would have ballooned to $65,000 by August last year.
+
+And come to think of it, that’s the power of backing the internet’s quietest revolutionaries. Because Google didn’t stop at search. Over the next two decades, it became the foundation of the modern internet. It runs the world’s most-used mobile operating system (Android), dominates the online ad industry, redefined maps, gobbled up YouTube, launched Gmail, and now leads the AI race with DeepMind and Gemini.
+
+Today, Google — or Alphabet, its parent company — is worth over $2 trillion in market capitalisation!
+
+Sure, the journey hasn’t been all good. Google faced antitrust scrutiny, with the US Department of Justice pushing for the breakup of its digital advertising business, citing monopolistic practices. Despite legal hurdles, Google's innovative ventures, including its foray into artificial intelligence and cloud services, continue to shape the digital landscape.
+
+But funnily enough, all those critics back in 2004 who said going public would make Google lose its soul? Turns out, they were mostly wrong. The company still bets on moonshots. It still annoys Wall Street with big R&D spends. And it still builds new stuff like self-driving cars.
+
+So yeah. Being unconventional could be the best kind of business strategy sometimes. Especially when the internet is just getting started!
+
+Readers Recommend 🗒️
+
+This week, our reader Gunjan Chitlange recommends reading “An Immense World” by Ed Yon, a book that explores how animals experience the world through their unique senses.
+
+From elephants hearing with their feet to dogs navigating with their sense of smell and bees seeing ultraviolet, Yong reveals just how different their realities are from ours. It also encourages us to think more carefully about how we affect other creatures’ sensory worlds — from artificial light to noise pollution.
+
+Thanks for the rec, Gunjan!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============8757952554408503974==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+69960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/j9Xov8ye6AhLGJsv9RO7t=
+KsUU8A=3D424"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Did Nike commit fraud, will Mumbai lose tandoori chic=
+ken, and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/Nike-NFT.jp=
+g" alt=3D"=F0=9F=8D=B3Did Nike commit fraud, will Mumbai lose tandoori chic=
+ken, and more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>You walk into your favourite dhaba, order a pl=
+ate of tandoori parathas, and when they arrive=E2=80=A6 they just don=E2=80=
+=99t hit the same. The smoky flavour? Gone. The magic tandoor? Replaced.</p=
+><p>That might soon be reality. Because Mumbai is planning to ban tradition=
+al charcoal tandoors. The Bombay High Court and the BMC want restaurants to=
+ ditch coal and charcoal for electric or gas cooking by July 8th. And thous=
+ands of eateries across the city are affected.</p><p>But here=E2=80=99s whe=
+re things get a little bit=E2=80=A6 well, charred.</p><p>It began with the =
+court asking bakeries using wood to switch to greener fuels. But the BMC bu=
+ndled charcoal in with coal, labelling both as polluting fuels. The thing i=
+s, coal and charcoal aren=E2=80=99t the same thing. Coal=E2=80=99s a fossil=
+ fuel, full of ash and sulphur. Charcoal, on the other hand, is made by hea=
+ting wood without oxygen. It burns cleaner, with way less smoke.</p><p>Even=
+ if we leave the science aside and talk about flavour, that char on your ke=
+bab? That rustic naan? It=E2=80=99s charcoal that gives it the punch. If le=
+gacy restaurants are forced to go electric, flavour might take a hit. So mi=
+ght business.</p><p>Now, the court has asked the Maharashtra Pollution Cont=
+rol Board to assess if charcoal really is polluting. Even NGOs and charcoal=
+ traders have been roped into the discussion.</p><p>Sure, Mumbai=E2=80=99s =
+air needs cleaning. But cars, dust and construction are bigger culprits. Si=
+ngling out tandoors may not fix that.</p><p>And if your kebab starts tastin=
+g bland soon=E2=80=A6 now you=E2=80=99ll know why.</p><p>But until then, le=
+t=E2=80=99s hope flavour, logic and climate action all find a way to co-exi=
+st!</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Here=E2=80=
+=99s a soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.co=
+m%2Fwatch%3Fv=3D0bfk90rWV9U/1/010001969960b1f2-069887c7-4f8e-4138-ae55-c87c=
+a1ddebfc-000000/Npb6RQrgLni6g0bPr8cDAqB3GU4=3D424" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Syn=
+dicate</u></a> by Bipul Chettri</p><p><strong style=3D"color:color(var(--da=
+rkgrey) l(-5%))">What caught our eye this week =F0=9F=91=80</strong></p><p>=
+<em style=3D"color:color(var(--darkgrey) l(-5%))">Did Nike just commit frau=
+d?</em></p><p>Nike=E2=80=99s a <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.theverge.com%2Fnews%2F656960%2Fnike-lawsuit-rtfk=
+t-nft-virtual-shoes/1/010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc=
+-000000/uKkO3sYCV1oGovRXxNbHOVo2OEg=3D424" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>fraudster</=
+u></a>!</p><p>That=E2=80=99s not us saying it, but a group of investors who=
+=E2=80=99d put their money into Nike=E2=80=99s NFTs (Non-Fungible Tokens), =
+or virtual sneakers.</p><p>To give you some context, NFTs like digital owne=
+rship certificates. They prove you own a unique digital item like art, musi=
+c, videos or even virtual sneakers as in this case. And unlike regular file=
+s you can copy, NFTs are one of a kind and live on a blockchain, which keep=
+s a permanent record of who owns what.</p><p>And back in 2021, Nike jumped =
+onto this digital fashion hype. It bought a flashy studio called <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.binance.com%2F=
+en-IN%2Fsquare%2Fpost%2F23537854956881/1/010001969960b1f2-069887c7-4f8e-413=
+8-ae55-c87ca1ddebfc-000000/5TzkzYJulWETG9QupdK3WOqfpoE=3D424" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>RTFKT</u></a> (pronounced =E2=80=9Cartifact=E2=80=9D) =E2=80=94 a c=
+ompany making digital collectibles, especially sneakers you couldn=E2=80=99=
+t wear but could definitely flex online. They could be traded on secondary =
+markets and also came with other perks like gamified challenges, people cre=
+ating their own sneakers, exclusive gifts, access to rare releases, all wra=
+pped in NFT wrappers.</p><p>Nike wanted to woo Gen Z and gamers, and RTFKT =
+gave them the shortcut.=C2=A0</p><p>Buyers were excited too. They saw poten=
+tial. And hoped that the value of these NFTs would grow over time.</p><p>Bu=
+t the excitement didn=E2=80=99t last. As the crypto market cooled, interest=
+ in NFTs faded and prices crashed. RTFKT struggled to keep people engaged o=
+r hold up the value of its assets. So in 2024, Nike shut it down, saying th=
+e studio wasn=E2=80=99t making enough money. They kept a website to showcas=
+e its work, but with all support gone, the NFTs lost their value. And what =
+were once collectibles worth millions of dollars, were now practically wort=
+hless.</p><p>That=E2=80=99s when things got legal.</p><p>A bunch of investo=
+rs have now sued Nike for over $5 million, claiming that the company =E2=80=
+=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinsh=
+ots.in%2Farchive%2Ffinshots-cracks-crypto-7-the-harsh-truth-about-cryptos-a=
+nd-where-theyre-headed%2F/1/010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1=
+ddebfc-000000/Qmyyy-NOr34XFCBOALI8gdGDRH4=3D424" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>rug p=
+ulled</u></a>=E2=80=9D them. It=E2=80=99s a crypto slang for building hype,=
+ selling tokens fast and then vanishing after the cash flows in.</p><p>So h=
+ow does the court decide if Nike committed fraud or if shutting down RTFKT =
+was just a strategic exit?</p><p>Well, it boils down to whether these NFTs =
+were just digital collectibles or actual securities like stocks and investm=
+ents. Because if they were securities, Nike had some legal homework it didn=
+=E2=80=99t do.</p><p>This is where the <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fmemecoin-fraud-just-=
+became-easier-us-sec-securities-and-exchange-commission%2F/1/010001969960b1=
+f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/bOQInUOb-rr_j7I1rloCAdagsUw=
+=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Howey Test</u></a> comes in. It's a legal chec=
+klist from a 1946 US Supreme Court case that decides if something counts as=
+ a security and has 4 parts:</p><ol><li style=3D"margin-top:0">Are people p=
+utting in money or something valuable?</li><li>Are they pooling money with =
+others or depending on a shared project?</li><li>Are they expecting to make=
+ profits?</li><li>Will the profits mainly come from someone else=E2=80=99s =
+work or management?</li></ol><p>If the answer is =E2=80=9Cyes=E2=80=9D to a=
+ll four, it=E2=80=99s a security. And Nike should=E2=80=99ve registered it,=
+ played by the rules, and probably kept the project alive longer.</p><p>Now=
+, investors who filed the lawsuit <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fnftnow.com%2Fnewsletter%2Fnike-rtfkt-nft-lawsuit-=
+securities%2F/1/010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-00000=
+0/-GkwHOpLyEdlh5QqDVIE_hR9o6Q=3D424" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>will likely argue=
+</u></a> that Nike=E2=80=99s marketing created the expectation that it woul=
+d continue supporting and growing the NFT project. They=E2=80=99ll point to=
+ the gamification and perks Nike promised, suggesting that these efforts we=
+re meant to increase the value of the NFTs. And that shutting it all down a=
+bruptly left them holding the bag.</p><p>Nike will likely deny these claims=
+, arguing that the RTFKT NFTs were just collectibles, not securities, which=
+ is why they didn=E2=80=99t register them with the SEC. They=E2=80=99ll als=
+o argue that they had no obligation to continue supporting the project once=
+ it became financially unviable.</p><p>The thing is, NFT regulation is stil=
+l murky. And unless the court decides that these tokens count as securities=
+, investors may struggle to prove Nike broke the law.</p><p>But if they do =
+win, it could make brands hesitant to launch NFT projects in the future. No=
+ company wants to get stuck having to support a collection indefinitely jus=
+t to avoid a lawsuit.</p><p>And we=E2=80=99ll have to wait and see how the =
+court handles this and whether Nike shakes off its =E2=80=9Cfraudster=E2=80=
+=9D label.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Info=
+graphic =F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-image-card"><i=
+mg src=3D"https://cdn.finshots.app/images/2025/05/Cooking-fuel.jpg" class=
+=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1080" height=3D"auto" styl=
+e=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"></figu=
+re><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">This Day in Fin=
+ancial History =F0=9F=93=9C</strong></p><p><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">29th of April, 2004 =E2=80=94 Google files for its IPO (a=
+nd rewrites the rules of Wall Street!)</em></p><p>It=E2=80=99s the summer o=
+f 2004. Facebook is still just a Harvard experiment. Amazon mostly sells bo=
+oks. And the idea of asking a search engine to find your soulmate, order pi=
+zza, or write an essay sounds absolutely bonkers.</p><p>But on April 29, so=
+mething game-changing happens.</p><p>Google =E2=80=94 the quirky search eng=
+ine with a clean homepage and an even cleaner motto (=E2=80=9CDon=E2=80=99t=
+ be evil=E2=80=9D) =E2=80=94 decides to go public and <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sec.gov%2FArchives%2Fedga=
+r%2Fdata%2F1288776%2F000119312504073639%2Fds1.htm/1/010001969960b1f2-069887=
+c7-4f8e-4138-ae55-c87ca1ddebfc-000000/BN21cMpSzYH1qen4k4LukeGMcd4=3D424" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><u>files for its IPO</u></a>. But it wasn=E2=80=99t your ty=
+pical IPO.</p><p>Instead of letting big investment banks price the stock an=
+d hand it over to their favourite institutional buddies, Google ran what=E2=
+=80=99s called an auction process.</p><p>Its filing said=E2=80=A6</p><block=
+quote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1=
+.5em"><em style=3D"color:color(var(--darkgrey) l(-5%))">The price to the pu=
+blic and allocation of shares will be determined primarily by an auction pr=
+ocess. As part of this auction process, we are attempting to assess the mar=
+ket demand for our Class A common stock and to set the size and price to th=
+e public of this offering to meet that demand. Buyers hoping to capture pro=
+fits shortly after our Class A common stock begins trading may be disappoin=
+ted.=C2=A0</em></blockquote><p>Basically, anyone =E2=80=94 from seasoned fu=
+nd managers to a grandma in a town =E2=80=94 could bid for shares. The idea=
+ was to let the market decide the price. Level the playing field. Flip the =
+script.</p><p>And flip it did.</p><p>The shares were priced at $85. People =
+scoffed. Some even called the bidding process <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fhbr.org%2F2010%2F05%2Fhow-i-did-it-go=
+ogles-ceo-on-the-enduring-lessons-of-a-quirky-ipo/1/010001969960b1f2-069887=
+c7-4f8e-4138-ae55-c87ca1ddebfc-000000/Gecg9t9D42R0mZWGrTcDwIYzUkA=3D424" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><u>arrogant</u></a>. The press mocked the move, analysts we=
+ren=E2=80=99t impressed, and the IPO got delayed thanks to a Playboy interv=
+iew featuring Google=E2=80=99s founders (yup, that actually happened). The =
+issue was that the interview may have violated the <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fhbr.org%2F2010%2F05%2Fhow-i-did-=
+it-googles-ceo-on-the-enduring-lessons-of-a-quirky-ipo/2/010001969960b1f2-0=
+69887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/1hHyuorLUMiJwd4Hzau9L4eJIcM=3D42=
+4" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none"><u>=E2=80=9Cquiet period=E2=80=9D</u></a> rules.</p><p=
+>But on debut day, Google shares jumped 18% and closed over $100. And just =
+like that, Google was on the markets.</p><p>Now here=E2=80=99s the fun part=
+ =E2=80=94 if you <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ffinance.yahoo.com%2Fnews%2Fgoogle-went-public-20-years-165744013.=
+html/1/010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/LYo03zV=
+YLF4H0N7LgAJdvYyykdw=3D424" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>invested $1,000</u></a> in=
+ Google back then, your shares of Alphabet (the search giant=E2=80=99s new =
+name and also its parent) would have ballooned to $65,000 by August last ye=
+ar.</p><p>And come to think of it, that=E2=80=99s the power of backing the =
+internet=E2=80=99s quietest revolutionaries. Because Google didn=E2=80=99t =
+stop at search. Over the next two decades, it became the foundation of the =
+modern internet. It runs the world=E2=80=99s most-used mobile operating sys=
+tem (Android), dominates the online ad industry, redefined maps, gobbled up=
+ YouTube, launched Gmail, and now leads the AI race with DeepMind and Gemin=
+i.</p><p>Today, Google =E2=80=94 or Alphabet, its parent company =E2=80=94 =
+is worth over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Ffinance.yahoo.com%2Fquote%2FGOOG%2F/1/010001969960b1f2-069887c7-4f8e-=
+4138-ae55-c87ca1ddebfc-000000/IIHul31lmasTked1nq45dtWWW0M=3D424" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>$2 trillion</u></a> in market capitalisation!</p><p>Sure, the jo=
+urney hasn=E2=80=99t been all good. Google faced antitrust scrutiny, with t=
+he US Department of Justice pushing for the <a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-openai-perp=
+lexity-yahoo-want-to-buy-google-chrome-and-who-might-get-it%2F/1/0100019699=
+60b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/i7uI4Gsz1jlM3f9qq3yXNNXy=
+Lgw=3D424" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">breakup of its digital adve=
+rtising business</a>, citing monopolistic practices. Despite legal hurdles,=
+ Google's innovative ventures, including its foray into artificial intellig=
+ence and cloud services, continue to shape the digital landscape.</p><p>But=
+ funnily enough, all those critics back in 2004 who said going public would=
+ make Google lose its soul? Turns out, they were mostly wrong. The company =
+still bets on <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fx.company%2F/1/010001969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-=
+000000/HIwdzZZSyZeAGCOWVF84GcjNjiI=3D424" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>moonshots</u=
+></a>. It still annoys Wall Street with big R&amp;D spends. And it still bu=
+ilds new stuff like <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.investopedia.com%2Farticles%2Finvesting%2F052014%2Fhow-goog=
+les-selfdriving-car-will-change-everything.asp/1/010001969960b1f2-069887c7-=
+4f8e-4138-ae55-c87ca1ddebfc-000000/XDu51849qnBL2-71ihbrozppS8c=3D424" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>self-driving cars</u></a>.</p><p>So yeah. Being unconventio=
+nal could be the best kind of business strategy sometimes. Especially when =
+the internet is just getting started!</p><p><strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p>=
+<p>This week, our reader Gunjan Chitlange recommends reading =E2=80=9C<a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads=
+.com%2Fbook%2Fshow%2F59575939-an-immense-world/1/010001969960b1f2-069887c7-=
+4f8e-4138-ae55-c87ca1ddebfc-000000/_UV0I1mqc8Vr-WDCQdvJetge960=3D424" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>An Immense World</u></a>=E2=80=9D by Ed Yon, a book that ex=
+plores how animals experience the world through their unique senses.</p><p>=
+From elephants hearing with their feet to dogs navigating with their sense =
+of smell and bees seeing ultraviolet, Yong reveals just how different their=
+ realities are from ours. It also encourages us to think more carefully abo=
+ut how we affect other creatures=E2=80=99 sensory worlds =E2=80=94 from art=
+ificial light to noise pollution.</p><p>Thanks for the rec, Gunjan!</p><p>T=
+hat=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!</p><=
+p>Until then, send us your book, music, business movies, documentaries or p=
+odcast recommendations. We=E2=80=99ll feature them in the newsletter! Also,=
+ don=E2=80=99t forget to tell us what you thought of today's edition. Just =
+hit reply to this email (or if you=E2=80=99re reading this on the web, drop=
+ us a message: <a href=3D"mailto:morning@finshots.in" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+morning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share thi=
+s edition on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520=
+edition%2520where%2520we%2520talk%2520about%2520Nike's%2520alleged%2520rug%=
+2520pull%252C%2520Mumbai's%2520charcoal%2520tandoors%2520and%2520more.%2520=
+https%253A%252F%252Fditto.sh%252Fzfqfof/1/010001969960b1f2-069887c7-4f8e-41=
+38-ae55-c87ca1ddebfc-000000/8RRgLV1CDvS1MyQrOEn9Z2khxww=3D424" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><e=
+m style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArti=
+cle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fd1rorz/1/010001969960b1f2-=
+069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/hv7ObYBPjqMwrW_E2-1NU3JMAYM=3D4=
+24" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">Lin=
+kedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> and </em><=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.c=
+om%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fcdky0y%26via=3Dfinshots%=
+26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%=
+2520about%2520Nike's%2520alleged%2520rug%2520pull%252C%2520Mumbai's%2520cha=
+rcoal%2520tandoors%2520and%2520more./1/010001969960b1f2-069887c7-4f8e-4138-=
+ae55-c87ca1ddebfc-000000/aI4FoByKFPgNLKjYufV6mMxyU5w=3D424" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D=
+"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001969960b1f2-069887c7-4f8e-4138-ae=
+55-c87ca1ddebfc-000000/2a0yu5hbcHy66uWz-49trZ1-7E0=3D424" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001969960b1f2-069887c7-4f8e-413=
+8-ae55-c87ca1ddebfc-000000/ljAZnlRJwYY20OMGRh0Q8RTGyes=3D424" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019699=
+60b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/ief7zZ3YHV1vMDCc-htY_Czw=
+R0s=3D424" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F744ae1c3-bd5c-4f8a-b8c3-f1d8630a0531%2F/1/010001=
+969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/MKKucDimcnaDvcGVaE-8=
+oJ34Rxg=3D424" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+969960b1f2-069887c7-4f8e-4138-ae55-c87ca1ddebfc-000000/hm_h34MYadXbS8-PcOCh=
+t2QkXPw=3D424" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8757952554408503974==--

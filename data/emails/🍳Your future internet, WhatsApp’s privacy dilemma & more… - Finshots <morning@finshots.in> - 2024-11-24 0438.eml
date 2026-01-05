@@ -1,0 +1,636 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:3086:b0:1ce:d89e:f2a5 with SMTP id ye6csp486650pzb;
+        Sat, 23 Nov 2024 19:38:24 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFMRQBlQICk0QLqr6oFEj6Q727Kmm62657K1W6M73jjLLZXZifWnZQVdYe+rxVemxGnqBmb
+X-Received: by 2002:a05:620a:408b:b0:7b1:7508:9f38 with SMTP id af79cd13be357-7b50c1416abmr2151330085a.16.1732419503858;
+        Sat, 23 Nov 2024 19:38:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732419503; cv=none;
+        d=google.com; s=arc-20240605;
+        b=PVVp1UqqvYLf0+cmlibiQTVUaZp+k63tNZvc/l0i+bqS4HCxv5EJwMt3wBFyScK9zL
+         qTnTPZkkFIX6zndDU0NQ54JcwKqyfOW8vGGzDU+tcpOUKuCEQY/EA9gsi1c3C74fRONB
+         xfgwAzlpgr6XaS86PbEJsJ7qJkdA8kyTggph6O25J6tx2573A0siVbsEmb/hnK6ROPCV
+         b3dooB9dsVZ53851q6zC3xkPxCUVVxwmEkg1CQfFDIIOorxeu63TP4YFw6E01bB79sck
+         WzqwVY+j8f5gc15K+2YckgwrLJqU8rNWaMNgAKcXCdYY5M0xdbFJvi0a7O+PB0N8RyHD
+         JF6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=p70iBhgZ1cLd2pm0Z8+Z0bqAIfVUaf9RrIWA0LbVG/s=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=MDGe9WPJn+GSS8vJ0pJv44TutfGtp1SIoPsvBCpp8QOnXxqtJxJh/VcPxXpRA+pBb0
+         i2OSYBDE3IUvhy7L9hlaPV2obhL0fJzg7LErhRSHZWIHZKhwPaMzdA3zXFfb7pBqOglG
+         KQA+R4wRlFpnNN+zA1W/9lA2QsLx5iNFrMP3M+LZrH8ZMItwBkG+nU1qSy9HHQlJMrWR
+         GYJVsndBbFZNMVBX5jeMW7YQUUNZ1sXZXpkikMKec5tgNGoCip+O2BVA6n5ZgB5UR6u0
+         TXnH6FkvJVvz8w4dBA3jz3Lkj3ogfkWQRDdzGHTtZ7COU4V8tbO1VXygqtB2Hc7hQFI5
+         /PuA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=YsOdOkBZ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=K53YBpjc;
+       spf=pass (google.com: domain of 010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@mailer.finshots.in
+Return-Path: <010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7b6575b5a90si410511585a.703.2024.11.23.19.38.23
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 23 Nov 2024 19:38:23 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=YsOdOkBZ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=K53YBpjc;
+       spf=pass (google.com: domain of 010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732419503;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=WqT2FGwOIECg1kpgf5lcB9ETPKIWAit5Q0ff1C/vcBM=;
+	b=YsOdOkBZUbFzcRscs2ZpQGAj1SrZJzCdGz5cTdBATwpsMyvygiJypH1beIONjYz3
+	540o+Yg5qkxavz2cD7U0rjmtPKKKJ13WlXqM8DFdBVzwOG3PGLMsmK5GNaqRBKQY+K2
+	qKP3gLseqc/WPBfYyyJyZrJbKgy9hreBF37/0vRo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732419503;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=WqT2FGwOIECg1kpgf5lcB9ETPKIWAit5Q0ff1C/vcBM=;
+	b=K53YBpjcI9EJBhZ5vMIwLDxNqi+jtNh/U4Vgk35CWaxBC4f+6f5rLTiZpvoxRttq
+	G82YkLVQkwQrGKhDmRRa5Vsaa5XUf2Wc8A0ZfCGcQYs/96xQGbsh3nqLVl91/Vc0FYv
+	1RCx9qPAWSu6gXU4qSF/xbLcZPM1BQehZSOGWmCw=
+Content-Type: multipart/alternative;
+ boundary="===============7507026241895339363=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Your_future_internet=2C_WhatsApp=E2=80=99s_privacy_dil?=
+ =?utf-8?q?emma_=26_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 24 Nov 2024 03:38:23 +0000
+Message-ID: <010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.24-23.251.230.209
+
+--===============7507026241895339363==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+We’ve been telling you about the search engine wars heating up lately — Google
+this, Safari that. Well, it seems like the drama isn’t cooling down anytime
+soon. In fact, it’s just getting juicier. OpenAI, the brains behind ChatGPT, has
+big dreams.1 And guess what, it’s eyeing your browser next!
+
+Yup!
+
+It isn’t happy with just spicing up web searches. It now wants to cook up a
+full-blown web browser. And this won’t be your typical browser. It could be as
+AI-driven as it gets, with ChatGPT integrated to fetch web info on demand. Think
+of it as combining AI brainpower with the convenience of a browser that actually
+gets you.
+
+And what could be the impact if this turns up?
+
+Well, Google’s comfy position at the top might be at risk. Right now, Chrome
+owns a whopping 90% of the search and browser market. But with OpenAI stepping
+into the game, it could shake things up big time. Wall Street’s already feeling
+jittery with Alphabet’s stock taking a dip. Plus, OpenAI’s cosying up with big
+players like Apple and Samsung. If those relations deepen, Google’s grip might
+loosen, especially with the US Department of Justice suggesting it should sell
+Chrome.
+
+Now, it makes us think what could change majorly if OpenAI did launch an
+AI-powered browser…
+
+Ads: Google’s empire runs on ads tailored to your every click. But if OpenAI is
+the one gathering your data, does Google still know what you’re craving?
+
+Data use: Can browsers be “smarter” without monopolising data? OpenAI seems to
+be suggesting a new way—maybe fairer—to collect and use data.
+
+Power shift: Could we see a world where Google’s grip finally loosens? Where
+AI-first browsers give us options we never knew we wanted?
+
+But hey, this doesn’t mean we’re uninstalling Chrome right away. Because
+OpenAI’s got the brains, sure, but Google’s ad network is a beast. It’s not
+something that’ll topple overnight. Google’s already pushing back, saying that
+the DOJ order would “jeopardise America’s global economic and technological
+leadership at precisely the moment it’s needed most.” Dramatic much?
+
+Still, it’s fun to think about a world where the browsing game gets a refresh.
+Maybe in a few years, we’ll all be using something other than Chrome, and it’ll
+make us rethink how we find stuff online.
+
+Here's a soundtrack to put you in the mood 🎵
+
+CO2 [https://www.youtube.com/watch?v=U2SVCCENLjE] by Prateek Kuhad
+
+Thanks for this lovely rec, Zahra Ejaz!
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+CCI hits WhatsApp. Will your privacy come at a cost?
+
+Imagine waking up to new year morning in 2021 just to find that WhatsApp had
+left you with an ultimatum: accept our new privacy policy or lose access. No
+questions, no options to opt out.2
+
+And even if switching apps was a consideration, convincing all your friends and
+contacts to migrate to a new platform was daunting. This is what’s known as the
+network effect—everyone sticks around because everyone else is already there.
+For most Indians, the choice was obvious: click “Accept” and move on, without
+really knowing how much of our personal lives we were handing over to Meta
+(WhatsApp’s parent company), all in the name of convenience.
+
+But the Competition Commission of India (CCI) didn’t see eye to eye with Meta.
+
+This week, they fined Meta ₹213 crores for anti-competitive practices tied to
+that 2021 update.3 They also prohibited WhatsApp from sharing user data with
+Meta for ads for the next five years. Plus, WhatsApp must clearly inform users
+which data is shared and provide an opt-out option in its settings tab.
+
+Now, this ruling could shake Meta’s strategy in India.
+
+How?
+
+Well, Meta thrives on user data to serve personalised ads and generate revenue.
+“Free” has always been the name of its game – for data as well as use cases.
+
+And restricting this data flow could hurt their cash flows. In Europe, Meta
+offered a paid plan for those wanting privacy, and people surprisingly paid up.4 
+It’s an intriguing trade-off: buy a semblance of privacy or keep using the
+service for free, but with targeted ads.
+
+But is this really a win-win, or just a new way for Meta to profit off our need
+for control?
+
+Let’s turn to India and think... Would we really pay for WhatsApp after years of
+using them for free? In a country where “free” reigns supreme, that’s a tough
+ask, right? Sure, privacy may hold value, but paying out of pocket for it is a
+whole different story.
+
+So yeah, the CCI’s intervention might push WhatsApp to rethink its strategy.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+23rd of November 1992 ― IBM unveils the first smartphone!
+
+On this day, IBM introduced the world to the first-ever smartphone: the IBM
+Simon.
+
+It all started with a bold vision—IBM wanted to put the power of a computer in
+your pocket. And with Simon, they did just that.
+
+Simon what? Allow us to explain.
+
+See, back in 1992, the term "smartphone" didn’t even exist. But looking at its
+features, people later recognised it as the first true smartphone. And branded
+as a Personal Digital Assistant (PDA) or a Personal Communicator, Simon was far
+ahead of its time.
+
+Side note: Ericsson’s R380, which came much later, was the first phone marketed
+as a “smartphone”.5
+
+In addition to its calling capabilities through a cellular connection, Simon was
+equipped with smartphone-like features ahead of its time. It featured a
+touchscreen that could be used with a stylus. And while there was no App Store
+or Play Store back then, Simon came preloaded with a suite of applications like
+a calendar, calculator, world clock, on-screen QWERTY keyboard, address book,
+fax sender, notepad, sketch pad, and even a to-do list.6
+
+There was no web browser, but it supported paging and could send and receive
+emails. And the real game-changer? You could sketch on the screen with the
+stylus and fax your drawings. Pretty futuristic for the 90s, yeah?
+
+Simon even made its way into pop culture, featuring in the Hollywood film The
+Net and, more recently, in the Apple TV+ series For All Mankind.
+
+But Simon had its drawbacks. The battery lasted just an hour, and it was out of
+reach for most people at $1,100 (over $2,400 today).7 Unsurprisingly, only
+50,000 units sold between 1994 and 1995 before IBM pulled the plug. And as time
+passed, flip phones took over in the mid-90s, followed by Nokia’s dominance in
+the early 2000s. And eventually, we got the internet-powered smartphones that
+you might be reading this on.
+
+But undoubtedly, Simon laid the foundation for the sleek, powerful mobile
+devices we can’t imagine living without.
+
+Readers Recommend 🗒️
+
+This week our reader Thomas Kuriakose is back with another recommendation. He
+suggests watching My Octopus Teacher [https://www.netflix.com/in/title/81045007]
+, a Netflix documentary that showcases an unlikely friendship between the
+filmmaker and an octopus living in a South African underwater forest. As the
+animal reveals the mysteries of her world, the filmmaker embarks on a journey of
+learning and discovery.
+
+Thanks for the rec, Thomas!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winners of our last two weekly quizzes. And the
+winners are…🥁
+
+Akash. Congratulations! Keep an eye on your inbox and we’ll get in touch with
+you soon to send over your Finshots merch. And for the rest of you, we’ve moved
+the quiz to our weekly wrapup. So make sure you answer all the questions
+correctly by 12 noon on November 30, 2024 (Saturday) and tune in here next week
+to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message:
+morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20future%20of%20the%20internet%2C%20CCI%20penalising%20Meta%20and%20more.%20https%3A%2F%2Fditto.sh%2F23wfej]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/l9d96v] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/31ejkr&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20future%20of%20the%20internet%2C%20CCI%20penalising%20Meta%20and%20more.]
+.
+
+Sources: Reuters [1
+[https://www.reuters.com/technology/artificial-intelligence/openai-considers-taking-google-with-browser-information-reports-2024-11-21/]
+], The Indian Express [2
+[https://indianexpress.com/article/technology/social/whatsapp-heres-why-you-will-have-to-accept-the-messaging-apps-new-privacy-policy-limit-of-features-7310480/]
+], CCI [3 [https://www.cci.gov.in/antitrust/press-release/details/451/0]], CNN [
+4
+[https://edition.cnn.com/2024/02/29/tech/meta-data-processing-europe-gdpr/index.html]
+], Mobile Phone Museum [5
+[https://www.mobilephonemuseum.com/phone-detail/ibm-simon]], TIME [6
+[https://time.com/3137005/first-smartphone-ibm-simon/]], CNBC TV18 [7
+[https://www.cnbctv18.com/technology/hello-simon-the-worlds-first-true-smartphone-turns-31-today-18397811.htm]
+]
+
+
+--------------------------------------------------------------------------------
+
+📢Read ‘The Little Book of Indian Business’ by Finshots yet? We’d love to have a
+chat! 
+
+Just like with everything we do, we want to get your thoughts, feedback and
+suggestions about our debut book. Fill out this quick form
+[https://docs.google.com/forms/d/e/1FAIpQLSdLwIhwFoqNaj63m8wxOwrMm_ybnJITdqCEujUms4pegJUaYw/viewform] 
+and we’ll get in touch with you soon. Thanks in advance :)
+--===============7507026241895339363==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+35c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/DytkkBmkqdRjnMzLtKNqJ=
+zjkOPU=3D401"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Your future internet, WhatsApp=E2=80=99s privacy dile=
+mma &amp; more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/Meta.png" a=
+lt=3D"=F0=9F=8D=B3Your future internet, WhatsApp=E2=80=99s privacy dilemma =
+&amp; more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>We=E2=80=99ve been telling you about the searc=
+h engine wars heating up lately =E2=80=94 Google this, Safari that. Well, i=
+t seems like the drama isn=E2=80=99t cooling down anytime soon. In fact, it=
+=E2=80=99s just getting juicier. OpenAI, the brains behind ChatGPT, has big=
+ dreams.<sup>1</sup> And guess what, it=E2=80=99s eyeing your browser next!=
+</p><p>Yup!</p><p>It isn=E2=80=99t happy with just spicing up web searches.=
+ It now wants to cook up a full-blown web browser. And this won=E2=80=99t b=
+e your typical browser. It could be as AI-driven as it gets, with ChatGPT i=
+ntegrated to fetch web info on demand. Think of it as combining AI brainpow=
+er with the convenience of a browser that actually gets you.</p><p>And what=
+ could be the impact if this turns up?</p><p>Well, Google=E2=80=99s comfy p=
+osition at the top might be at risk. Right now, Chrome owns a whopping 90% =
+of the search and browser market. But with OpenAI stepping into the game, i=
+t could shake things up big time. Wall Street=E2=80=99s already feeling jit=
+tery with Alphabet=E2=80=99s stock taking a dip. Plus, OpenAI=E2=80=99s cos=
+ying up with big players like Apple and Samsung. If those relations deepen,=
+ Google=E2=80=99s grip might loosen, especially with the US Department of J=
+ustice suggesting it should sell Chrome.</p><p>Now, it makes us think what =
+could change majorly if OpenAI did launch an AI-powered browser=E2=80=A6</p=
+><p>Ads: Google=E2=80=99s empire runs on ads tailored to your every click. =
+But if OpenAI is the one gathering your data, does Google still know what y=
+ou=E2=80=99re craving?</p><p>Data use: Can browsers be =E2=80=9Csmarter=E2=
+=80=9D without monopolising data? OpenAI seems to be suggesting a new way=
+=E2=80=94maybe fairer=E2=80=94to collect and use data.</p><p>Power shift: C=
+ould we see a world where Google=E2=80=99s grip finally loosens? Where AI-f=
+irst browsers give us options we never knew we wanted?</p><p>But hey, this =
+doesn=E2=80=99t mean we=E2=80=99re uninstalling Chrome right away. Because =
+OpenAI=E2=80=99s got the brains, sure, but Google=E2=80=99s ad network is a=
+ beast. It=E2=80=99s not something that=E2=80=99ll topple overnight. Google=
+=E2=80=99s already pushing back, saying that the DOJ order would <em>=E2=80=
+=9Cjeopardise America=E2=80=99s global economic and technological leadershi=
+p at precisely the moment it=E2=80=99s needed most.=E2=80=9D</em> Dramatic =
+much?</p><p>Still, it=E2=80=99s fun to think about a world where the browsi=
+ng game gets a refresh. Maybe in a few years, we=E2=80=99ll all be using so=
+mething other than Chrome, and it=E2=80=99ll make us rethink how we find st=
+uff online.</p><p><strong>Here's a soundtrack to put you in the mood =F0=9F=
+=8E=B5</strong></p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DU2SVCCENLjE/1/010001935c3fc4c6-=
+ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/dGzG7xjyH-CSVNcYtCEjU4GQLSI=3D4=
+01" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">CO2</a> by Prateek Kuhad</p><p>Thanks for this lovely=
+ rec, Zahra Ejaz!</p><p>Ready to roll?</p><p><strong>What caught our eye th=
+is week =F0=9F=91=80</strong></p><p><em>CCI hits WhatsApp. Will your privac=
+y come at a cost?</em></p><p>Imagine waking up to new year morning in 2021 =
+just to find that WhatsApp had left you with an ultimatum: accept our new p=
+rivacy policy or lose access. No questions, no options to opt out.<sup>2</s=
+up></p><p>And even if switching apps was a consideration, convincing all yo=
+ur friends and contacts to migrate to a new platform was daunting. This is =
+what=E2=80=99s known as the network effect=E2=80=94everyone sticks around b=
+ecause everyone else is already there. For most Indians, the choice was obv=
+ious: click =E2=80=9CAccept=E2=80=9D and move on, without really knowing ho=
+w much of our personal lives we were handing over to Meta (WhatsApp=E2=80=
+=99s parent company), all in the name of convenience.</p><p>But the Competi=
+tion Commission of India (CCI) didn=E2=80=99t see eye to eye with Meta.</p>=
+<p>This week, they fined Meta =E2=82=B9213 crores for anti-competitive prac=
+tices tied to that 2021 update.<sup>3</sup> They also prohibited WhatsApp f=
+rom sharing user data with Meta for ads for the next five years. Plus, What=
+sApp must clearly inform users which data is shared and provide an opt-out =
+option in its settings tab.</p><p>Now, this ruling could shake Meta=E2=80=
+=99s strategy in India.</p><p>How?</p><p>Well, Meta thrives on user data to=
+ serve personalised ads and generate revenue. =E2=80=9CFree=E2=80=9D has al=
+ways been the name of its game =E2=80=93 for data as well as use cases.</p>=
+<p>And restricting this data flow could hurt their cash flows. In Europe, M=
+eta offered a paid plan for those wanting privacy, and people surprisingly =
+paid up.<sup>4</sup> It=E2=80=99s an intriguing trade-off: buy a semblance =
+of privacy or keep using the service for free, but with targeted ads.</p><p=
+>But is this really a win-win, or just a new way for Meta to profit off our=
+ need for control?</p><p>Let=E2=80=99s turn to India and think... Would we =
+really pay for WhatsApp after years of using them for free? In a country wh=
+ere =E2=80=9Cfree=E2=80=9D reigns supreme, that=E2=80=99s a tough ask, righ=
+t? Sure, privacy may hold value, but paying out of pocket for it is a whole=
+ different story.</p><p>So yeah, the CCI=E2=80=99s intervention might push =
+WhatsApp to rethink its strategy.</p><p><strong>Infographic =F0=9F=93=8A</s=
+trong></p><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card=
+"><img src=3D"https://cdn.finshots.app/images/2024/11/ITR-infog.png" class=
+=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-w=
+idth:700px" height=3D"auto"></figure><!--kg-card-end: image--><p><strong>Th=
+is Day in Financial History =F0=9F=93=9C</strong></p><p><em>23rd of Novembe=
+r 1992 =E2=80=95 IBM unveils the first smartphone!</em></p><p>On this day, =
+IBM introduced the world to the first-ever smartphone: the IBM Simon.</p><p=
+>It all started with a bold vision=E2=80=94IBM wanted to put the power of a=
+ computer in your pocket. And with Simon, they did just that.</p><p>Simon w=
+hat? Allow us to explain.</p><p>See, back in 1992, the term "smartphone" di=
+dn=E2=80=99t even exist. But looking at its features, people later recognis=
+ed it as the first true smartphone. And branded as a Personal Digital Assis=
+tant (PDA) or a Personal Communicator, Simon was far ahead of its time.</p>=
+<p><em>Side note: Ericsson=E2=80=99s R380, which came much later, was the f=
+irst phone marketed as a =E2=80=9Csmartphone=E2=80=9D.<sup>5</sup></em></p>=
+<p>In addition to its calling capabilities through a cellular connection, S=
+imon was equipped with smartphone-like features ahead of its time. It featu=
+red a touchscreen that could be used with a stylus. And while there was no =
+App Store or Play Store back then, Simon came preloaded with a suite of app=
+lications like a calendar, calculator, world clock, on-screen QWERTY keyboa=
+rd, address book, fax sender, notepad, sketch pad, and even a to-do list.<s=
+up>6</sup></p><p>There was no web browser, but it supported paging and coul=
+d send and receive emails. And the real game-changer? You could sketch on t=
+he screen with the stylus and fax your drawings. Pretty futuristic for the =
+90s, yeah?</p><p>Simon even made its way into pop culture, featuring in the=
+ Hollywood film <em>The Net</em> and, more recently, in the Apple TV+ serie=
+s <em>For All Mankind</em>.</p><p>But Simon had its drawbacks. The battery =
+lasted just an hour, and it was out of reach for most people at $1,100 (ove=
+r $2,400 today).<sup>7</sup> Unsurprisingly, only 50,000 units sold between=
+ 1994 and 1995 before IBM pulled the plug. And as time passed, flip phones =
+took over in the mid-90s, followed by Nokia=E2=80=99s dominance in the earl=
+y 2000s. And eventually, we got the internet-powered smartphones that you m=
+ight be reading this on.</p><p>But undoubtedly, Simon laid the foundation f=
+or the sleek, powerful mobile devices we can=E2=80=99t imagine living witho=
+ut.</p><p><strong>Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>Th=
+is week our reader Thomas Kuriakose is back with another recommendation. He=
+ suggests watching <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.netflix.com%2Fin%2Ftitle%2F81045007/1/010001935c3fc4c6-ddf6e=
+07e-a4a6-4445-9fd3-9c345eda0b1e-000000/7-nr1VU8nL3XUHDbhvWRN9Glffc=3D401" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">My Octopus Teacher</a>, a Netflix documentary that showcas=
+es an unlikely friendship between the filmmaker and an octopus living in a =
+South African underwater forest. As the animal reveals the mysteries of her=
+ world, the filmmaker embarks on a journey of learning and discovery.</p><p=
+>Thanks for the rec, Thomas!</p><h3 id=3D"finshots-weekly-quiz-" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =
+=F0=9F=A7=A9</h3><p>It=E2=80=99s time to announce the winners of our last t=
+wo weekly quizzes. And the winners are=E2=80=A6=F0=9F=A5=81</p><p><strong>A=
+kash</strong>. Congratulations! Keep an eye on your inbox and we=E2=80=99ll=
+ get in touch with you soon to send over your Finshots merch. And for the r=
+est of you, we=E2=80=99ve moved the quiz to our weekly wrapup. So make sure=
+ you answer all the questions correctly by 12 noon on November 30, 2024 (Sa=
+turday) and tune in here next week to check if you got lucky.</p><p>Anyway,=
+ that=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!</p=
+><p>Until then, don=E2=80=99t forget to tell us what you thought of today=
+=E2=80=99s newsletter. And send us your book, music, business movies, docum=
+entaries or podcast recommendations. We=E2=80=99ll feature them in the news=
+letter! Just hit reply to this email (or if you=E2=80=99re reading this on =
+the web, drop us a message: morning@finshots.in).</p><p>=F0=9F=96=96=F0=9F=
+=8F=BD</p><p><em>Don=E2=80=99t forget to share this edition on <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fs=
+end%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520t=
+alk%2520about%2520the%2520future%2520of%2520the%2520internet%252C%2520CCI%2=
+520penalising%2520Meta%2520and%2520more.%2520https%253A%252F%252Fditto.sh%2=
+52F23wfej/1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/6m=
+-6VA0QpCSygwHP_AnEPnUe-jY=3D401" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2=
+FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fl9d96v/1/0100019=
+35c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/qMACXA-Z7DbBKzdEUxTUX=
+KZPhxw=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Fditto.sh%2F31ejkr%26via=3Dfinshots%26text=3DA%2520Sunny%2520=
+Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520the%2520fut=
+ure%2520of%2520the%2520internet%252C%2520CCI%2520penalising%2520Meta%2520an=
+d%2520more./1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/=
+bYgB16pJRQDpSzbGBaVrfxc1YEA=3D401" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p><em>=
+Sources: Reuters [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.reuters.com%2Ftechnology%2Fartificial-intelligence%2Fopenai-c=
+onsiders-taking-google-with-browser-information-reports-2024-11-21%2F/1/010=
+001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/TwmF2SCblUyQ1Awpq=
+FzMJNIY4Co=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">1</a>], The Indian Express [<a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2=
+Farticle%2Ftechnology%2Fsocial%2Fwhatsapp-heres-why-you-will-have-to-accept=
+-the-messaging-apps-new-privacy-policy-limit-of-features-7310480%2F/1/01000=
+1935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/Wk3HKXAcpuuG1IvuJ5Z=
+nLrnPM14=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">2</a>], CCI [<a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cci.gov.in%2Fantitrust%2Fpress-r=
+elease%2Fdetails%2F451%2F0/1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345=
+eda0b1e-000000/U35xNBufJDfAq5cbBSJdYrcAebw=3D401" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>],=
+ CNN [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fed=
+ition.cnn.com%2F2024%2F02%2F29%2Ftech%2Fmeta-data-processing-europe-gdpr%2F=
+index.html/1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/3=
+ZI98JHOi_jEwBsjvpmcnd5-qvY=3D401" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">4</a>], Mobile Phone Mu=
+seum [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.mobilephonemuseum.com%2Fphone-detail%2Fibm-simon/1/010001935c3fc4c6-ddf6e=
+07e-a4a6-4445-9fd3-9c345eda0b1e-000000/wjhUttM0AT57k4IzRih1N0FFUAk=3D401" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">5</a>], TIME [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Ftime.com%2F3137005%2Ffirst-smartphone-ibm-simon%2F/1=
+/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/senrX9ME_p18v=
+dBZsum0FAb9TU4=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">6</a>], CNBC TV18 [<a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2Ftechn=
+ology%2Fhello-simon-the-worlds-first-true-smartphone-turns-31-today-1839781=
+1.htm/1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/L4wCmW=
+wEPdTsvJHVK3ViMdoccm8=3D401" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">7</a>]</em></p><!--kg-card-b=
+egin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:blo=
+ck; height:1px; padding:0; position:relative; width:100%; margin:20px 0" he=
+ight=3D"1" width=3D"100%"><!--kg-card-end: hr--><p>=F0=9F=93=A2Read =E2=80=
+=98<strong>The Little Book of Indian Business</strong>=E2=80=99 by Finshots=
+ yet? We=E2=80=99d love to have a chat! <br><br>Just like with everything w=
+e do, we want to get your thoughts, feedback and suggestions about our debu=
+t book. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+docs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSdLwIhwFoqNaj63m8wxOwrMm_ybnJITdqC=
+EujUms4pegJUaYw%2Fviewform/1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345=
+eda0b1e-000000/xn6tYlSFKv0j5vbWtBhZtYn8o-M=3D401" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">Fill ou=
+t this quick form</a> and we=E2=80=99ll get in touch with you soon. Thanks =
+in advance :)</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001935c3fc4c6-ddf6e07e-a4a6-4445-9f=
+d3-9c345eda0b1e-000000/XYRfcAdq5-w_-9Ikh61sTvlBdl0=3D401" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001935c3fc4c6-ddf6e07e-a4a6-444=
+5-9fd3-9c345eda0b1e-000000/HyfVfk6wqBjdaR8_ld84yP56YTM=3D401" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001935c=
+3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/sWxS6vdpnkU59Jua0njddbnw=
+bEQ=3D401" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F1226435b-83f7-4da7-9ed0-e752a900e33c%2F/1/010001=
+935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/kWW0N1AOdIyVVyjEIko4=
+SHY2nps=3D401" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+935c3fc4c6-ddf6e07e-a4a6-4445-9fd3-9c345eda0b1e-000000/3kNv3rklEPq5TmOTwXZ7=
+ueSz1jA=3D401" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7507026241895339363==--

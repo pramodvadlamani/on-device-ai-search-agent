@@ -1,0 +1,589 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:4687:0:b0:374:b720:f0c6 with SMTP id u7csp1330219wrq;
+        Mon, 16 Sep 2024 20:41:31 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IH4IIaqsYJM8FdlBMxV4awCq0G7pk70rT1IpNOK/tQS9Gocap/i5boUtqKHfoUO6b6AUyYV
+X-Received: by 2002:a05:620a:3711:b0:79d:6d7d:e5b3 with SMTP id af79cd13be357-7a9e5f673d4mr2711644685a.42.1726544491175;
+        Mon, 16 Sep 2024 20:41:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1726544491; cv=none;
+        d=google.com; s=arc-20240605;
+        b=gF+jIFtJ9E4XD2l7rSV5lxOJFBaxzljbEvVZcvM8MmfnYjEww3F8WMDY0I1QaqdUMW
+         Jwp2lJ2NCvQl5NPvKKJ6yaXDlaYBvP/Ds1H2HHnt9+4K9r+QQ2jRcsZ1CXa9r4kQhH7B
+         R4rzHQyrMvdL93Vv2/2M6jiiU4ItoEttAy5JHA1LoKMhnjuGyGae6v7gl5IRQLcQiOQN
+         SPDIbp+KI7UVrq4SozcZ+30ZC5O9F8NztjIGI8irCjyqNth+RNeOk5zOINgdvK9ZFm6r
+         7UMj5skp7pmlT4xjMhocp4yPUcbhj7h1pY9e9kTXt3xcPEcJ0WJM/kNN9muvP/JiBMUb
+         c6Vg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=f5UCuV5pwAkNkas+kiYuOYCNU8G2XdfTkjC4imT3oLs=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=E5XdfH6ZXdvj/oqW5c23hnQ/ZlxMdcSryZgdmgTXeA7xoSuJ6chz6z+HWva6G4qD6T
+         FA3KzWXV4LcyVvM+JWf8MaCnywL12WGrlJLnkNJRn6uHYhIeKDUPrDBwER6cHjjsf48F
+         ReE9LQYy81E10ZtsEbPi0dgS7fLJazL3Lg3PeCP8ZtwBVpO8d0m0eUNHthuf6B4WjwxF
+         C1KukRQzDiElLQjdgdhmYdpMEIKwQf9e3W5jEUDLnY5cM0RVUjEkGKvpP2jzdE9aGV+F
+         bt3kZeXaSFgdHbamvtMZ42FLMRDndejTcEnvzACuFQeDuxjiRvyuUkbpoA24npHXNaQt
+         fZjQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=FGWdwRQv;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ELh46VXM;
+       spf=pass (google.com: domain of 01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@mailer.finshots.in
+Return-Path: <01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7ab3eb789a8si768042285a.544.2024.09.16.20.41.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 16 Sep 2024 20:41:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=FGWdwRQv;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ELh46VXM;
+       spf=pass (google.com: domain of 01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1726544490;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=15oQNz7Bu5c/SdzLBxPMQwfG3jsPcoUHKV3Zo6qiU+s=;
+	b=FGWdwRQvFDa1B3Fm5tVFILeVcyASv8gxqTDRPbgRCzMujhjyE9CHn+8gpAVKsOKb
+	SlKeY427uGpjy89PsesG9BVpOi87Y4Lhx5X1GWzlzvWxfVnx57BHOqyYuCxOOGuskxY
+	MPdEBZVtzS+IDkDr9CQcCbHPL1fNwrnrWMXkSOuE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1726544490;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=15oQNz7Bu5c/SdzLBxPMQwfG3jsPcoUHKV3Zo6qiU+s=;
+	b=ELh46VXMdOp/UWwKiypUY8J2QRXeU+rl5gQR2RRfir8LtKqOXQ1SuNX0GesWUSBP
+	pMxWZ70JWkFS503XM+/VfRXGQwMFNvQ2LZSoAcZOcwvgmeBkB/4czB2xZXCYB5270V5
+	ru57XFTu3vH9SsuQC0S2tI0X61rRgGA8V0tXlcVk=
+Content-Type: multipart/alternative;
+ boundary="===============3376799206165190406=="
+MIME-Version: 1.0
+Subject: Is the world running out of coffee?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 17 Sep 2024 03:41:30 +0000
+Message-ID: <01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.17-23.251.230.211
+
+--===============3376799206165190406==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why coffee production is in trouble, why your
+cup of joe is getting pricier and whether we’re really running out of coffee.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Coffee isn’t having the best of times these days. The world consumes around 2
+billion cups
+[https://www.dw.com/en/why-your-coffee-may-soon-taste-different/video-68660847] 
+of it every day, but the production is only dropping. And if the demand for
+coffee keeps rising as it has over the past three decades, consumption could
+double by 2050, while half of the land
+[https://www.nzz.ch/english/the-looming-global-coffee-crisis-ld.1778468] ideal
+for growing it may no longer be suitable. Naturally, you can see why prices are
+shooting up.
+
+And if you think that this doesn’t matter to you because India loves chai (tea),
+think again! Sure, we may drink 30 cups
+[https://retail.economictimes.indiatimes.com/news/food-entertainment/grocery/every-time-is-a-tea-time-in-india/58558066] 
+of tea for every cup of coffee, but India still gulps down 11 million cups
+[https://balancecoffee.co.uk/blogs/blog/global-coffee-consumption-statistics#:~:text=What%20Percentage%20Of%20People%20Drink,Here's%20a%20quick%20look:] 
+of coffee every day. That’s no small feat, especially when less than a third of
+the population are coffee drinkers. And let’s not forget that India is the
+eighth-largest coffee producer in the world. So we are going to feel the pinch
+too. 
+
+But why are coffee prices rising in the first place?
+
+Well, as you’ve probably guessed already, the real culprit behind it all is
+climate change. And it’s hitting all the major coffee-producing nations hard.
+
+Take Brazil, for instance — the world’s coffee giant, responsible for 40% of
+the
+global supply
+[https://www.visualcapitalist.com/worlds-top-coffee-producing-countries/]. In
+2021, a frost wiped out coffee plantations
+[https://www.dw.com/en/coffee-prices-soar-on-poor-harvests-and-new-consumers/a-69141931] 
+the size of Mauritius. And now, erratic weather, including droughts,
+insufficient rain and extreme heat, continues to wreak havoc. Coffee farmers are
+left with smaller-than-usual beans. And the arabica variety of coffee has been
+hit really bad. This is the stuff that most people sip at cafés. Brazil produces
+it in abundance, but these climate swings are shrinking its output.
+
+So, naturally, we look to Vietnam, the second-largest coffee producer, which
+specialises in robusta coffee beans. It’s the variety used in instant coffee,
+and thankfully, it’s more resilient to heat and pests. Plus, it’s cheap and
+mass-produced, making it the go-to for multinational companies that use coffee
+beans for instant coffee, soft drinks and even pharmaceuticals. So, while it may
+not be as fancy as arabica, robusta is kind of the world’s backup plan
+[https://www.aljazeera.com/features/2024/3/17/as-climate-change-threatens-arabica-beans-can-quality-robusta-save-coffee] 
+right now.
+
+But here’s the thing. Vietnam isn’t immune to climate troubles
+[https://www.nasdaq.com/articles/insufficient-rain-in-vietnam-and-brazil-pushes-coffee-prices-higher] 
+either. The country’s been dealing with prolonged dry spells, and a recent
+typhoon has raised fears that coffee production will take a hit. And even though
+Vietnam’s robusta coffee is more weather-resistant, the country isn’t willing to
+gamble with unpredictable climate shifts. So, it’s making a move that’s crushing
+the coffee industry’s last hope. It’s shifting away from coffee production and
+turning to a rather unusual alternative ― a pungent fruit called durian.
+
+The logic is simple. Global demand for this garbage-smelling, yet oddly tasty
+fruit has skyrocketed — up 400% year on year
+[https://www.cnbc.com/2023/09/13/durian-demand-has-soared-400percent-fueled-by-chinas-craze-for-the-fruit.html]
+. All thanks to a craze fuelled by China.
+
+You see, China’s middle class is growing
+[https://www.economist.com/china/2024/06/13/china-is-going-crazy-for-durians],
+and more people can now afford durians, which are far from cheap. For context, a
+durian from Thailand, China’s main supplier, sells for about $20. And another
+prized variety from Malaysia can fetch up to three times that price! Not only
+that. Durians have also become a popular gift among friends and family in China. 
+
+So, Vietnamese farmers are ditching coffee and jumping on the durian bandwagon
+to cash in on this booming market.
+
+And you can’t blame them either. Growing and selling durians can be five times
+more profitable [https://www.bbc.com/news/articles/c5y37dvlr70o] than coffee.
+So, coffee’s last hope isn’t really much of a hope anymore.
+
+The end result is that this reduced coffee output from two of the biggest coffee
+suppliers is translating into rising prices. In fact, just a few months ago,
+coffee prices on the commodity exchange shot up, especially for the robusta
+variety, which saw its biggest spike
+[https://economictimes.indiatimes.com/small-biz/trade/exports/insights/robusta-coffee-rises-most-since-2010-on-vietnam-rain-concerns/articleshow/110319892.cms?from=mdr] 
+since 2010.
+
+So, what’s the solution, you ask?
+
+Well, one option gaining traction is synthetic or no-bean coffee alternatives
+[https://yourstory.com/2024/09/saas-for-indian-classical-music-zyod-tech-textiles]
+. Companies are turning to biotechnology and food science to brew up coffee
+replacements that don’t come with all the climate baggage.
+
+These alternatives are made from things like chickpeas or “upcycled”
+agricultural waste
+[https://www.wsj.com/arts-culture/food-cooking/ynthetic-coffee-chocolate-climate-change-bfa9cce3]
+, such as date seeds. Some even use lab-grown cells from real coffee plants to
+mimic the taste and feel of your regular cup of joe.
+
+And since these substitutes are sustainable and don’t rely on deforestation to
+plant more coffee trees, they might just be the future of your morning brew.
+Just a heads up though. Your coffee could start tasting a little different.
+
+But that’s more of a workaround than a solution, no?
+
+That’s exactly why some countries
+[https://www.nationalgeographic.com/environment/article/what-climate-change-means-for-future-of-coffee-cashew-avocado]
+, like the US, Argentina, Uruguay and China, are thinking ahead by taking
+advantage of warmer temperatures to start growing coffee in new regions. While
+that’s promising, it likely won’t be enough to replace the output of the world’s
+top coffee producers.
+
+So the real solution may actually be tackling climate change head-on. By keeping
+temperatures in check, we can protect wild coffee species that could help revive
+production. You see, there are over 120 varieties of coffee in the world, but we
+mostly drink just two — arabica and robusta. But these other wild varieties hold
+potential for crossbreeding to create more resilient strains that can withstand
+pests, diseases and changing climates.
+
+But there’s still a catch. Climate change is threatening those wild coffee
+varieties too.
+
+And even if we develop new varieties, there’s still a long road ahead for coffee
+farmers. Coffee bushes take three to four years to bear fruit, and new crops
+require more labour and support.
+
+So, while backup solutions like no-bean coffee and new coffee-growing regions
+may hold us over for now, the real key to safeguarding coffee’s future is
+addressing climate change.
+
+And let’s hope we do. Because the last thing we need is a world without coffee.
+
+Until then...
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20the%20world's%20coffee%20production%20is%20in%20trouble%20and%20whether%20we%20may%20be%20running%20out%20of%20it.%20https%3A%2F%2Fditto.sh%2F8mjf2e]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/2drwjq] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/sipb2p&via=finshots&text=An%20explainer%20on%20why%20the%20world's%20coffee%20production%20is%20in%20trouble%20and%20whether%20we%20may%20be%20running%20out%20of%20it.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today! Click here to book a FREE call
+[https://ditto.sh/28snmk] with our IRDAI-certified advisors to understand the
+importance of Term Insurance.
+--===============3376799206165190406==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/_jpL8Rnotco3xrm2OMjA1=
+MtVnzo=3D391"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is the world running out of coffee?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/Coffee.png"=
+ alt=3D"Is the world running out of coffee? | Finshots Daily Newsletter" st=
+yle=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why coffee product=
+ion is in trouble, why your cup of joe is getting pricier and whether we=E2=
+=80=99re really running out of coffee.</em></p><!--kg-card-begin: hr--><hr =
+style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px;=
+ padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" widt=
+h=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26=
+px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Coffee isn=E2=
+=80=99t having the best of times these days. The world consumes around <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.dw.com%2=
+Fen%2Fwhy-your-coffee-may-soon-taste-different%2Fvideo-68660847/1/01000191f=
+e123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/3eKn3xVWk7K1VkJJ0w8u9EY=
+lHu8=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">2 billion cups</a> of it every day, but the p=
+roduction is only dropping. And if the demand for coffee keeps rising as it=
+ has over the past three decades, consumption could double by 2050, while <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nzz.c=
+h%2Fenglish%2Fthe-looming-global-coffee-crisis-ld.1778468/1/01000191fe12301=
+3-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/6YPApZp78N8k8CRb8tZsxGFfQjI=
+=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">half of the land</a> ideal for growing it may no =
+longer be suitable. Naturally, you can see why prices are shooting up.</p><=
+p>And if you think that this doesn=E2=80=99t matter to you because India lo=
+ves chai (tea), think again! Sure, we may drink <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fretail.economictimes.indiatimes.com=
+%2Fnews%2Ffood-entertainment%2Fgrocery%2Fevery-time-is-a-tea-time-in-india%=
+2F58558066/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/t=
+VkAPhKJDByhmwp7Aey43cBCYK0=3D391" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">30 cups</a> of tea for =
+every cup of coffee, but India still gulps down <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fbalancecoffee.co.uk%2Fblogs%2Fblog%=
+2Fglobal-coffee-consumption-statistics%23:~:text=3DWhat%2520Percentage%2520=
+Of%2520People%2520Drink,Here's%2520a%2520quick%2520look:/1/01000191fe123013=
+-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/WKc4ClwcLYc8NXwCjyz573TC658=3D=
+391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">11 million cups</a> of coffee every day. That=E2=80=
+=99s no small feat, especially when less than a third of the population are=
+ coffee drinkers. And let=E2=80=99s not forget that India is the eighth-lar=
+gest coffee producer in the world. So we are going to feel the pinch too. <=
+/p><p>But why are coffee prices rising in the first place?</p><p>Well, as y=
+ou=E2=80=99ve probably guessed already, the real culprit behind it all is c=
+limate change. And it=E2=80=99s hitting all the major coffee-producing nati=
+ons hard.</p><p>Take Brazil, for instance =E2=80=94 the world=E2=80=99s cof=
+fee giant, responsible for <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.visualcapitalist.com%2Fworlds-top-coffee-producing-c=
+ountries%2F/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/=
+Ve_Lw7N9_IRN4TBbc4jM8JcL_r8=3D391" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">40% of the global supp=
+ly</a>. In 2021, a frost <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.dw.com%2Fen%2Fcoffee-prices-soar-on-poor-harvests-and-=
+new-consumers%2Fa-69141931/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea8=
+5d646fc-000000/kLtaMR1o5mUWYk__Re2ivwja38k=3D391" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">wiped o=
+ut coffee plantations</a> the size of Mauritius. And now, erratic weather, =
+including droughts, insufficient rain and extreme heat, continues to wreak =
+havoc. Coffee farmers are left with smaller-than-usual beans. And the arabi=
+ca variety of coffee has been hit really bad. This is the stuff that most p=
+eople sip at caf=C3=A9s. Brazil produces it in abundance, but these climate=
+ swings are shrinking its output.</p><p>So, naturally, we look to Vietnam, =
+the second-largest coffee producer, which specialises in robusta coffee bea=
+ns. It=E2=80=99s the variety used in instant coffee, and thankfully, it=E2=
+=80=99s more resilient to heat and pests. Plus, it=E2=80=99s cheap and mass=
+-produced, making it the go-to for multinational companies that use coffee =
+beans for instant coffee, soft drinks and even pharmaceuticals. So, while i=
+t may not be as fancy as arabica, robusta is kind of the <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.aljazeera.com%2Ffeatur=
+es%2F2024%2F3%2F17%2Fas-climate-change-threatens-arabica-beans-can-quality-=
+robusta-save-coffee/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc=
+-000000/PmGj5J-1a-3_5VWzX0onF5oqv6k=3D391" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">world=E2=80=99=
+s backup plan</a> right now.</p><p>But here=E2=80=99s the thing. Vietnam is=
+n=E2=80=99t immune to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.nasdaq.com%2Farticles%2Finsufficient-rain-in-vietnam-and-=
+brazil-pushes-coffee-prices-higher/1/01000191fe123013-92e125dc-0a1e-4c6c-bd=
+6d-43ea85d646fc-000000/Wk1RGiJoLLftWluSwFt9LhnU3To=3D391" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>climate troubles</a> either. The country=E2=80=99s been dealing with prolo=
+nged dry spells, and a recent typhoon has raised fears that coffee producti=
+on will take a hit. And even though Vietnam=E2=80=99s robusta coffee is mor=
+e weather-resistant, the country isn=E2=80=99t willing to gamble with unpre=
+dictable climate shifts. So, it=E2=80=99s making a move that=E2=80=99s crus=
+hing the coffee industry=E2=80=99s last hope. It=E2=80=99s shifting away fr=
+om coffee production and turning to a rather unusual alternative =E2=80=95 =
+a pungent fruit called <em>durian</em>.</p><p>The logic is simple. Global d=
+emand for this garbage-smelling, yet oddly tasty fruit has skyrocketed =E2=
+=80=94 <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.cnbc.com%2F2023%2F09%2F13%2Fdurian-demand-has-soared-400percent-fueled-b=
+y-chinas-craze-for-the-fruit.html/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6=
+d-43ea85d646fc-000000/8gynvgt0FN-wy5zLGBU4-cKjy1M=3D391" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+up 400% year on year</a>. All thanks to a craze fuelled by China.</p><p>You=
+ see, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.economist.com%2Fchina%2F2024%2F06%2F13%2Fchina-is-going-crazy-for-durians=
+/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/DNN95onWSRP=
+UeBFmRW_IZ4LfwCs=3D391" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">China=E2=80=99s middle class is g=
+rowing</a>, and more people can now afford durians, which are far from chea=
+p. For context, a durian from Thailand, China=E2=80=99s main supplier, sell=
+s for about $20. And another prized variety from Malaysia can fetch up to t=
+hree times that price! Not only that. Durians have also become a popular gi=
+ft among friends and family in China. </p><p>So, Vietnamese farmers are dit=
+ching coffee and jumping on the durian bandwagon to cash in on this booming=
+ market.</p><p>And you can=E2=80=99t blame them either. Growing and selling=
+ durians can be <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.bbc.com%2Fnews%2Farticles%2Fc5y37dvlr70o/1/01000191fe123013-92e=
+125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/kVDL0NyCgPd-t1Ejr9V3KAZm-gY=3D391"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">five times more profitable</a> than coffee. So, coffee=
+=E2=80=99s last hope isn=E2=80=99t really much of a hope anymore.</p><p>The=
+ end result is that this reduced coffee output from two of the biggest coff=
+ee suppliers is translating into rising prices. In fact, just a few months =
+ago, coffee prices on the commodity exchange shot up, especially for the ro=
+busta variety, which <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Feconomictimes.indiatimes.com%2Fsmall-biz%2Ftrade%2Fexports%2Fi=
+nsights%2Frobusta-coffee-rises-most-since-2010-on-vietnam-rain-concerns%2Fa=
+rticleshow%2F110319892.cms%3Ffrom=3Dmdr/1/01000191fe123013-92e125dc-0a1e-4c=
+6c-bd6d-43ea85d646fc-000000/_-9G7CDkd7xN273S2zOF01tEYqY=3D391" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">saw its biggest spike</a> since 2010.</p><p>So, what=E2=80=99s the so=
+lution, you ask?</p><p>Well, one option gaining traction is synthetic or <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fyourstory.=
+com%2F2024%2F09%2Fsaas-for-indian-classical-music-zyod-tech-textiles/1/0100=
+0191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/o6SwzXs9KKPCpiOIF2=
+Ek8E0ZRrs=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">no-bean coffee alternatives</a>. Compani=
+es are turning to biotechnology and food science to brew up coffee replacem=
+ents that don=E2=80=99t come with all the climate baggage.</p><p>These alte=
+rnatives are made from things like chickpeas or <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Farts-culture%2Ffood-c=
+ooking%2Fynthetic-coffee-chocolate-climate-change-bfa9cce3/1/01000191fe1230=
+13-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/v1_s5M08UzG75SuCFu3SqRZShyE=
+=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">=E2=80=9Cupcycled=E2=80=9D agricultural waste</a>=
+, such as date seeds. Some even use lab-grown cells from real coffee plants=
+ to mimic the taste and feel of your regular cup of joe.</p><p>And since th=
+ese substitutes are sustainable and don=E2=80=99t rely on deforestation to =
+plant more coffee trees, they might just be the future of your morning brew=
+. Just a heads up though. Your coffee could start tasting a little differen=
+t.</p><p>But that=E2=80=99s more of a workaround than a solution, no?</p><p=
+>That=E2=80=99s exactly why <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.nationalgeographic.com%2Fenvironment%2Farticle%2Fwh=
+at-climate-change-means-for-future-of-coffee-cashew-avocado/1/01000191fe123=
+013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/U6zhmGKyhsgSAKkYOK-irCiCWUw=
+=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">some countries</a>, like the US, Argentina, Urugu=
+ay and China, are thinking ahead by taking advantage of warmer temperatures=
+ to start growing coffee in new regions. While that=E2=80=99s promising, it=
+ likely won=E2=80=99t be enough to replace the output of the world=E2=80=99=
+s top coffee producers.</p><p>So the real solution may actually be tackling=
+ climate change head-on. By keeping temperatures in check, we can protect w=
+ild coffee species that could help revive production. You see, there are ov=
+er 120 varieties of coffee in the world, but we mostly drink just two =E2=
+=80=94 arabica and robusta. But these other wild varieties hold potential f=
+or crossbreeding to create more resilient strains that can withstand pests,=
+ diseases and changing climates.</p><p>But there=E2=80=99s still a catch. C=
+limate change is threatening those wild coffee varieties too.</p><p>And eve=
+n if we develop new varieties, there=E2=80=99s still a long road ahead for =
+coffee farmers. Coffee bushes take three to four years to bear fruit, and n=
+ew crops require more labour and support.</p><p>So, while backup solutions =
+like no-bean coffee and new coffee-growing regions may hold us over for now=
+, the real key to safeguarding coffee=E2=80=99s future is addressing climat=
+e change.</p><p>And let=E2=80=99s hope we do. Because the last thing we nee=
+d is a world without coffee.</p><p>Until then...</p><p><em>Don't forget to =
+share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520wh=
+y%2520the%2520world's%2520coffee%2520production%2520is%2520in%2520trouble%2=
+520and%2520whether%2520we%2520may%2520be%2520running%2520out%2520of%2520it.=
+%2520https%253A%252F%252Fditto.sh%252F8mjf2e/1/01000191fe123013-92e125dc-0a=
+1e-4c6c-bd6d-43ea85d646fc-000000/VC354hsecJmp2N7HgZtYYHRpmHs=3D391" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Fditto.sh%2F2drwjq/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-43ea=
+85d646fc-000000/nLH-UrQOyJDqjHd71p-z4Ov3SUo=3D391" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">Linked=
+In</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fsipb2p%26via=
+=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520the%2520world's%25=
+20coffee%2520production%2520is%2520in%2520trouble%2520and%2520whether%2520w=
+e%2520may%2520be%2520running%2520out%2520of%2520it./1/01000191fe123013-92e1=
+25dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/XIiiHgPbX04ambQiEKqtPYoJ3X8=3D391" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simpli=
+fied updates? Dive into Finshots TV, our YouTube channel, where we break do=
+wn the latest in business and finance into easy-to-understand videos =E2=80=
+=94 just like our newsletter, but with visuals!</p><p>Don=E2=80=99t miss ou=
+t. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.youtube.com%2F@finshotstv/1/01000191fe123013-92e125dc-0a1e-4c6c-bd6d-4=
+3ea85d646fc-000000/Vk4bwMInbpNu7Eso-Pe13kzFGyE=3D391" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">her=
+e</a> to hit that subscribe button and join the Finshots community today!</=
+p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9=
+ed; display:block; height:1px; padding:0; position:relative; width:100%; ma=
+rgin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"yo=
+ur-ultimate-term-insurance-checklist-" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">Your ultimate Term Insurance checklist!</h3><!-=
+-kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D=
+"https://cdn.finshots.app/images/2024/09/Image_20240912_124515_169.png" cla=
+ss=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max=
+-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Secure t=
+he future of your family today! <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fditto.sh%2F28snmk/1/01000191fe123013-92e125dc-0a1e-=
+4c6c-bd6d-43ea85d646fc-000000/PXqUXxrqr7kEHL_8uzT-K_68dRo=3D391" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Click here to book a FREE call</a> with our IRDAI-certified advisor=
+s to understand the importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191fe123013-92e125dc-0a1e-4c6c-bd=
+6d-43ea85d646fc-000000/nv5tiI4-t_lsj4fNhXZ6xAf9pOU=3D391" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191fe123013-92e125dc-0a1e-4c6=
+c-bd6d-43ea85d646fc-000000/NNB42FU77baRtsNs4O3nM-jdbKE=3D391" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191fe=
+123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/vox9F1xKVCx9RzBITBOnGDq2=
+Y4I=3D391" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F204d9870-34c2-4451-acc6-e87577a6f2bb%2F/1/010001=
+91fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/1viLDgNB-lZnIF7jpBji=
+f_41X9U=3D391" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91fe123013-92e125dc-0a1e-4c6c-bd6d-43ea85d646fc-000000/YdQe8DtB97wp65sTwsdW=
+VIjHtTw=3D391" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3376799206165190406==--

@@ -1,0 +1,585 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d81b:b0:1f3:3336:da71 with SMTP id iv27csp820206pzb;
+        Sun, 9 Mar 2025 20:43:28 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHdIHsM9/lxsN8nxo1D4FT++WV4OzT0iumlvWjDsIp0aek3z2snqigsRVxhJvSfN+rojrb9
+X-Received: by 2002:ac8:5994:0:b0:476:8132:c556 with SMTP id d75a77b69052e-4768132cdb8mr46950581cf.48.1741578207990;
+        Sun, 09 Mar 2025 20:43:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1741578207; cv=none;
+        d=google.com; s=arc-20240605;
+        b=jzGWb1PCjIudEa3/1Cs4r2x8NlG9EUpQpW20YY9STb12SYUgllf+w/8P4hIfrkjDtT
+         wskYPRBBgvFqsegJvN1NiRxI1UUHpveA0+b+8VnkWrMNdJzSpuBFJCc+oyFF015YgwuD
+         X6JCgwPcQv65UxQ+N2jAan7yNsLzzyw33HkH51LhRK3DOGrtxQvlLsf79lAa0ewX0Hrh
+         mYLivk/Jh3dtqyAy8WkZUlMMGJ178YSJAfC4nGJXYCsVOGJ5SFo5TRpNwIYKpdOQUWyQ
+         TyuHE1a6ZnWTKrDNJFV3P9/SV3Nr3c7Qc6qbQM8bCzr76FuivUNmfMU/6v2tKlCDtvst
+         6XaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=ApS3XPk64O8cxO6p7bpo0gxg6sV43tN8HMQP5kcfii0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=f2nJcVjcwxYVaX15LD0ewIA0E+qCgTrGveFEhZh/jgYcHy8NCXBnpXBgf8wzADaK7G
+         j3twRhToA18T7n/nRN6VnJm0JhfuwpRpgZxJksjETb/lP25ok9UxFWOR89xP6dDgwltH
+         etu/WOBnvLMUww0XOOcdpeS1ChpNSCRVqCg9k5ylo7/MYgfQTMJVdacWkbCtCZ4eB8H0
+         +QEEzr57sGg+PM9LOXuXj25K9OCoA2/xNtY+n6zDc7t0h47fGBI5ynZEFSQr9AaDcic1
+         Uq2rC+7PFCGQHGY/WurbYp7PNvtf4H9CNrIa32no2mARB1GKZA9aWJEpozn/lrbQmzoy
+         mNsA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GyCPNz7Z;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="e93+/JSH";
+       spf=pass (google.com: domain of 010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) smtp.mailfrom=010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@mailer.finshots.in
+Return-Path: <010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@mailer.finshots.in>
+Received: from a10-204.smtp-out.amazonses.com (a10-204.smtp-out.amazonses.com. [54.240.10.204])
+        by mx.google.com with ESMTPS id d75a77b69052e-47684a40687si17623241cf.283.2025.03.09.20.43.27
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 09 Mar 2025 20:43:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) client-ip=54.240.10.204;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GyCPNz7Z;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="e93+/JSH";
+       spf=pass (google.com: domain of 010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) smtp.mailfrom=010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1741578207;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=56dORo8Qkst/HDlsPldOkrsI8WQ+6fGctBlTE+tfjkQ=;
+	b=GyCPNz7ZXkl4vzomkJz696G0Khdg4bJkhzmhRKrvGG1UBD/rSAARG9ZrsUGpl4dk
+	nfRALNyP1nI/2Ai48bOaY5MgyB5Dhed6FjdkgWV1xxyoDMRiukzZiH/Nc8/zZLPz/6W
+	CWHYIrVNKsneUgsmDAVDsDDM3MHnRDIfH+z2fOqE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1741578207;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=56dORo8Qkst/HDlsPldOkrsI8WQ+6fGctBlTE+tfjkQ=;
+	b=e93+/JSHgRU281VRZSf+ZhFSfTJZtLRv+03weCx0UcL2ixtL6C5O4NDdIkmAZT8v
+	nRQ8NIGP0MddX8AROO1Wy3uhcGUdaF4YruhtHV1qdl6M2gBKaMxr/Mlf03hiHLrAM3P
+	r41/NWC3WmYi2M0vrj8si05KRrLLrsOCRhTjNFk0=
+Content-Type: multipart/alternative;
+ boundary="===============8152150142782035155=="
+MIME-Version: 1.0
+Subject: Can Tether sustain its dominance?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 10 Mar 2025 03:43:27 +0000
+Message-ID: <010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.10-54.240.10.204
+
+--===============8152150142782035155==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explore the challenges to Tether’s dominant position in the stablecoin market.
+
+But before we begin… We’re on the lookout for a Financial Writer!
+
+If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads.
+
+If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+
+The Story
+
+Last week, Binance, the world’s top crypto exchange, dropped a bombshell. It announced that by the end of the financial year (FY25), it will delist Tether’s stablecoin, USDT, from its platform for users in the European Economic Area (EEA).
+
+Wait… what on earth are stablecoins?
+
+Let’s say you love the idea of crypto. You want to buy and sell things using digital currencies, but there’s one big problem — volatility. Bitcoin might touch $100,000 one minute and drop to $99,000 in the next. That’s not exactly ideal for everyday transactions.
+
+And that’s where stablecoins step in.
+
+It’s like someone taking a dollar from you, parking it in a bank and giving you a digital token in return. This token promises to always be worth $1. There are no wild swings or unexpected crashes — just pure stability. In the crypto world, you can use it for payments, trading, or even lending. So in simple terms, stablecoins are digital assets pegged to the US dollar, and their value is maintained through reserves that include US Treasury bills, gold, Bitcoin and various other assets.
+
+And no prizes for guessing who the biggest player in this space is.
+
+It’s Tether!
+
+Tether is the most traded stablecoin with a market cap of almost $140 billion and the third-largest cryptocurrency after Bitcoin and Ethereum.
+
+So then why would Binance delist it in Europe, you ask?
+
+Well, it all boils down to new European regulations under the Markets in Crypto-Assets (MiCA) framework, a rulebook designed to bring order to the chaotic crypto world. It lays down three strict rules for crypto issuers:
+
+ 1. The issuers must have sufficient liquid reserves to back them fully.
+ 2. They must obtain regulatory approval from the EU’s national markets regulators to operate in the EEA.
+ 3. Absolute transparency is non-negotiable. Issuers must make regular disclosures and ensure complete consumer protection. Coin holders must have clear rights to redeem their stablecoins for fiat currencies.
+
+The regulation also aims to crack down on money laundering, terrorist financing and evasion of sanctions, which some coins enable due to their decentralised nature. Which means that stablecoins would naturally have to abide by these rules, too.
+
+But it turns out that Tether’s USDT didn’t quite make the cut. So Binance had no choice but to drop it in Europe.
+
+But again, here’s something you should know. Stablecoins aren’t just an alternative cryptocurrency. They’re quietly replacing traditional banking systems, mostly in unstable economies.
+
+Take Argentina, for instance. Inflation here is at a staggering 80%. And many times last year, it shot past 200%. That means the peso loses value faster than a melting ice cream cone on a summer afternoon. So, people are always looking for ways to safeguard their money, and Tether (USDT) is filling that role. Businesses and consumers alike have started using USDT for everyday transactions  — buying groceries, paying bills and even receiving salaries in USDT instead of pesos. Many Argentinians also convert their savings into USDT, treating it like a digital dollar that won’t lose value overnight.
+
+In Turkey too, merchants trading across borders use stablecoins to sidestep currency fluctuations and ensure smoother, more predictable transactions.
+
+The reason people trust them? Stablecoins, particularly Tether, is one of the world’s biggest holders of US government securities, giving it credibility and making it accessible to those who can’t easily get US dollars.
+
+Here’s the catch though. Despite its dominance, over the years, Tether has been embroiled in controversies and even fined for flouting regulations.
+
+Unlike a bank deposit, where regulators ensure your money is safe, stablecoins operate in a grey area. While Tether claims it is fully backed by cash, bonds and other reserves, regulators have often questioned how much of it is actually liquid and accessible.
+
+In 2021 for instance, the US Commodity Futures Trading Commission (CFTC) fined Tether $41 million for falsely claiming that every USDT was backed 1:1 by cash reserves. For years, Tether had been using a mix of assets, including commercial paper (short-term debt), which isn’t risk-free.
+
+That’s not all. Tether’s also found itself entangled in some shady business, used by criminals for illicit operations.
+
+That’s because unlike Bitcoin, which jumps up and down in value, Tether is pegged to the US dollar, making it stable. This makes it the perfect substitute for people who can’t access real dollars. Terrorist groups, drug cartels, sanctioned governments; they all love Tether.
+
+Reports even say that it’s helping fund North Korea’s nuclear weapons program, moving money for Mexican drug cartels and also being used by Russian arms dealers and Chinese chemical manufacturers making fentanyl (a pain treatment drug that can be dangerous even in small doses).
+
+Another interesting bit? Tether started in the British Virgin Islands and then moved to El Salvador. This keeps it away from strict banking regulations. No one is watching it the way they watch traditional banks. And because it’s a cryptocurrency, people can move millions in seconds, without dealing with banks or paperwork.
+
+That’s why for years, regulators have been trying to pin it down. The company even paid fines for misleading people about its reserves. But it kept growing, which is why regulators are worried.
+
+In February 2025, Turkey introduced new licensing requirements for crypto exchanges, enforced anti-money-laundering controls, and mandated user verification. In Nigeria, authorities revoked the licenses of over 4,000 exchanges, blaming them for the naira’s (Nigeria’s currency) decline. Meanwhile, the US has also proposed stricter stablecoin regulations, calling for issuers to hold only cash or highly liquid assets and operate under bank-like oversight.
+
+And now, with the EU tightening the noose under MiCA, Tether faces more scrutiny than ever. It has even passed another bill that restricts the use of Tether tokens issued offshore.
+
+If such rules are enforced globally, Tether may have to change how it manages its operations or risk being phased out of major markets.
+
+So, what does this mean for its dominance?
+
+For now, undoubtedly, Tether remains the undisputed king of stablecoins, with over 80% market share. It’s widely used, deeply integrated into crypto markets and still trusted by millions.
+
+But its future depends on regulation.
+
+If Tether fails to meet stricter compliance standards, competitors like Circle’s USDC, which is already more transparent and regulated and also apparently lobbying to make the rules stricter for stablecoins’ transparency, could start eating into its dominance. 
+
+Sure, Tether has come a long way overcoming a multitude of hurdles and isn’t disappearing overnight. But its iron grip on the stablecoin market might be loosening!
+
+And if regulations continue to tighten, the future of stablecoins may look very different because Tether has thrived largely due to its elusive nature, keeping regulators at bay. But if users no longer find this advantage, they may switch to another cryptocurrency.
+
+What do you think?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============8152150142782035155==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+57e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/jviO7UyvQNOW_w6QkM3sH=
+HYFgXM=3D416"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can Tether sustain its dominance?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/Tether.jpg"=
+ alt=3D"Can Tether sustain its dominance? | Finshots Daily Newsletter" styl=
+e=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we explore the challenges to Tether=E2=80=99s dominant po=
+sition in the stablecoin market.</em></p><p>But before we begin=E2=80=A6 We=
+=E2=80=99re on the lookout for a Financial Writer!</p><p>If you love financ=
+e and have a knack for storytelling, this is your chance to join Finshots. =
+We simplify business and finance for 5,00,000+ readers every day, and now, =
+we=E2=80=99re looking for someone who can break down market trends, economi=
+c policies and business stories into crisp, engaging reads.</p><p>If this s=
+ounds like you, or you know someone who=E2=80=99d be perfect for the role,=
+=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fjo=
+inditto.freshteam.com%2Fjobs%2FQ8NLuVui6Odo%2Ffinancial-writer%3Fref=3Dfins=
+hots.in/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/cbGU=
+Qwkh9uJzko_oymGYKigY1ZY=3D416" rel=3D"nofollow" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>apply =
+here</u></a>=C2=A0or share it with them.</p><hr style=3D"border:0; border-t=
+op:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relati=
+ve; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-st=
+ory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The St=
+ory</h3><p>Last week, Binance, the world=E2=80=99s top crypto exchange, dro=
+pped a bombshell. It announced that by the end of the financial year (FY25)=
+, it will <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.binance.com%2Fen%2Fsupport%2Fannouncement%2Fdetail%2Fbcaa1f68d6a64500=
+99056ff694ad6c46/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-00=
+0000/uGbyrXKVlwkU4h3egKHamdZ_ahs=3D416" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>delist Tether=
+=E2=80=99s stablecoin</u></a>, USDT, from its platform for users in the Eur=
+opean Economic Area (EEA).</p><p>Wait=E2=80=A6 what on earth are stablecoin=
+s?</p><p>Let=E2=80=99s say you love the idea of <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Ffinshots-cr=
+acks-crypto-1-what-are-blockchain-and-cryptocurrency-anyway%2F/1/010001957e=
+2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/qQ7tv0w5xdCI8J-6CYgUUpRa=
+Dc4=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>crypto</u></a>. You want to buy and sell th=
+ings using digital currencies, but there=E2=80=99s one big problem =E2=80=
+=94 volatility. Bitcoin might touch $100,000 one minute and drop to $99,000=
+ in the next. That=E2=80=99s not exactly ideal for everyday transactions.</=
+p><p>And that=E2=80=99s where stablecoins step in.</p><p>It=E2=80=99s like =
+someone taking a dollar from you, parking it in a bank and giving you a dig=
+ital token in return. This token promises to always be worth $1. There are =
+no wild swings or unexpected crashes =E2=80=94 just pure stability. In the =
+crypto world, you can use it for payments, trading, or even lending. So in =
+simple terms, stablecoins are digital assets pegged to the US dollar, and t=
+heir value is maintained through reserves that include US Treasury bills, g=
+old, Bitcoin and various other assets.</p><p>And no prizes for guessing who=
+ the biggest player in this space is.</p><p>It=E2=80=99s Tether!</p><p>Teth=
+er is the most traded stablecoin with a market cap of almost <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.investopedia.com%2=
+Fthe-cryptocurrency-criminals-are-turning-to-8771622/1/010001957e2680c0-85d=
+20808-9a50-408f-9b49-8bca8ee974f5-000000/KknUbFNajbXYYmpYtgMhe3N-JEs=3D416"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>$140 billion</u></a> and the third-largest cryptocurr=
+ency after Bitcoin and Ethereum.</p><p>So then why would Binance delist it =
+in Europe, you ask?</p><p>Well, it all boils down to new European regulatio=
+ns under the Markets in Crypto-Assets (MiCA) framework, a rulebook designed=
+ to bring order to the chaotic crypto world. It lays down three <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ft.com%2Fconten=
+t%2F38df2e75-76a8-4be9-bde5-ad410e3f95e0/1/010001957e2680c0-85d20808-9a50-4=
+08f-9b49-8bca8ee974f5-000000/PntutCwKM-xy5jIgEBojTlOxKIE=3D416" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><u>strict rules for crypto issuers</u></a>:</p><ol><li style=3D"marg=
+in-top:0">The issuers must have sufficient liquid reserves to back them ful=
+ly.</li><li>They must obtain regulatory approval from the EU=E2=80=99s nati=
+onal markets regulators to operate in the EEA.</li><li>Absolute transparenc=
+y is non-negotiable. Issuers must make regular disclosures and ensure compl=
+ete consumer protection. Coin holders must have clear rights to redeem thei=
+r stablecoins for fiat currencies.</li></ol><p>The regulation also aims to =
+crack down on <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Ffinance.ec.europa.eu%2Fdigital-finance%2Fcrypto-assets_en%23legislati=
+on/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/w4DkAXKsA=
+VZbBW2VrU3VLzeSZ10=3D416" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>money laundering, terrorist =
+financing and evasion of sanctions</u></a>, which some coins enable due to =
+their decentralised nature. Which means that stablecoins would naturally ha=
+ve to abide by these rules, too.</p><p>But it turns out that Tether=E2=80=
+=99s USDT didn=E2=80=99t quite make the cut. So Binance had no choice but t=
+o drop it in Europe.</p><p>But again, here=E2=80=99s something you should k=
+now. Stablecoins aren=E2=80=99t just an alternative cryptocurrency. They=E2=
+=80=99re quietly replacing traditional banking systems, mostly in unstable =
+economies.</p><p>Take Argentina, for instance. Inflation here is at a stagg=
+ering 80%. And many times last year, it <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftradingeconomics.com%2Fargentina%2Finflatio=
+n-cpi/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/eM_FUM=
+dvZrE5ord4MNiihmWJPpk=3D416" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>shot past 200%</u></a>. T=
+hat means the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fdecrypt.co%2F285491%2Fargentina-stablecoin-use-booms-inflation/1/0100=
+01957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/6oPoVpWfL0xh6kmEQF=
+lkfOoM62w=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>peso loses value faster</u></a> than =
+a melting ice cream cone on a summer afternoon. So, people are always looki=
+ng for ways to safeguard their money, and Tether (USDT) is filling that rol=
+e. Businesses and consumers alike have started using USDT for everyday tran=
+sactions=C2=A0 =E2=80=94 buying groceries, paying bills and even <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.chainalysis.co=
+m%2Fblog%2F2024-latin-america-crypto-adoption%2F/1/010001957e2680c0-85d2080=
+8-9a50-408f-9b49-8bca8ee974f5-000000/jSY2iRmMXM5ijI-a42wuaYhFEY8=3D416" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>receiving salaries in USDT instead of pesos</u></a>. Many=
+ Argentinians also convert their savings into USDT, treating it like a digi=
+tal dollar that won=E2=80=99t lose value overnight.</p><p>In <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.economist.com%2Ffi=
+nance-and-economics%2F2025%2F02%2F23%2Fstablecoins-the-real-crypto-craze/1/=
+010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/0WBsFsJKsSHidJ=
+3wbCktsjhaqp4=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><u>Turkey</u></a> too, merchants tra=
+ding across borders use stablecoins to sidestep currency fluctuations and e=
+nsure smoother, more predictable transactions.</p><p>The reason people trus=
+t them? Stablecoins, particularly Tether, is one of the world=E2=80=99s big=
+gest holders of US government securities, giving it credibility and making =
+it accessible to those who can=E2=80=99t easily get US dollars.</p><p>Here=
+=E2=80=99s the catch though. Despite its dominance, over the years, Tether =
+has been embroiled in controversies and even fined for flouting regulations=
+.</p><p>Unlike a bank deposit, where regulators ensure your money is safe, =
+stablecoins operate in a grey area. While Tether claims it is fully backed =
+by cash, bonds and other reserves, regulators have often questioned how muc=
+h of it is actually liquid and accessible.</p><p>In 2021 for instance, the =
+US Commodity Futures Trading Commission (CFTC) fined Tether <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fmarkets.businessinsider=
+.com%2Fnews%2Fcurrencies%2Ftether-cftc-41-million-misleading-statements-sta=
+blecoin-fiat-currency-backing-2021-10/1/010001957e2680c0-85d20808-9a50-408f=
+-9b49-8bca8ee974f5-000000/UFtawrhL746IGbaoFbA_qPkJW-M=3D416" rel=3D"norefer=
+rer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">$41 million</a> for falsely claiming that every USDT=
+ was backed 1:1 by cash reserves. For years, Tether had been using a mix of=
+ assets, including commercial paper (short-term debt), which isn=E2=80=99t =
+risk-free.</p><p>That=E2=80=99s not all. Tether=E2=80=99s also found itself=
+ entangled in some shady business, used by criminals for illicit operations=
+.</p><p>That=E2=80=99s because unlike Bitcoin, which jumps up and down in v=
+alue, Tether is pegged to the US dollar, making it stable. This makes it th=
+e perfect substitute for people who can=E2=80=99t access real dollars. Terr=
+orist groups, drug cartels, sanctioned governments; they all love Tether.</=
+p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.wsj.com%2Ffinance%2Fcurrencies%2Ffederal-investigators-probe-cryptocurrenc=
+y-firm-tether-a13804e5/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee97=
+4f5-000000/8f_xfD9gu7fj8NATMdzv-mIpyQs=3D416" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Reports<=
+/u></a> even say that it=E2=80=99s helping fund North Korea=E2=80=99s nucle=
+ar weapons program, moving money for Mexican drug cartels and also being us=
+ed by Russian arms dealers and Chinese chemical manufacturers making <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F=
+archive%2Fwhy-trump-sent-canada-and-mexico-into-a-tariff-panic%2F/1/0100019=
+57e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/hjbyy6BphK8hZkmLjoQH2=
+KJ3LYE=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>fentanyl</u></a> (a pain treatment drug =
+that can be dangerous even in small doses).</p><p>Another interesting bit? =
+Tether started in the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.economist.com%2Ffinance-and-economics%2F2025%2F02%2F23%2F=
+stablecoins-the-real-crypto-craze/2/010001957e2680c0-85d20808-9a50-408f-9b4=
+9-8bca8ee974f5-000000/Xc9nDTdcoufASTEucXPCKiT8PDA=3D416" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>British Virgin Islands and then moved to El Salvador</u></a>. This keeps=
+ it away from strict banking regulations. No one is watching it the way the=
+y watch traditional banks. And because it=E2=80=99s a cryptocurrency, peopl=
+e can move millions in seconds, without dealing with banks or paperwork.</p=
+><p>That=E2=80=99s why for years, regulators have been trying to pin it dow=
+n. The company even paid fines for misleading people about its reserves. Bu=
+t it kept growing, which is why regulators are worried.</p><p>In February 2=
+025, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.economist.com%2Ffinance-and-economics%2F2025%2F02%2F23%2Fstablecoins-the-r=
+eal-crypto-craze/3/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-00=
+0000/1Yb35lRvMPpZ-r1dHfbGFhNTyPU=3D416" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>Turkey introdu=
+ced new licensing requirements</u></a> for crypto exchanges, enforced anti-=
+money-laundering controls, and mandated user verification. In Nigeria, auth=
+orities revoked the licenses of over 4,000 exchanges, blaming them for the =
+naira=E2=80=99s (Nigeria=E2=80=99s currency) decline. Meanwhile, the US has=
+ also proposed stricter stablecoin regulations, calling for issuers to hold=
+ only cash or highly liquid assets and operate under bank-like oversight.</=
+p><p>And now, with the EU tightening the noose under MiCA, Tether faces mor=
+e scrutiny than ever. It has even passed another bill that restricts the us=
+e of <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.wsj.com%2Ffinance%2Fcurrencies%2Fwho-is-giancarlo-devasini-tether-jeremy-a=
+llaire-circle-90a408b9/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee97=
+4f5-000000/1BNVqcgoAWQ37z1paJIckjJLJUQ=3D416" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Tether t=
+okens issued offshore</u></a>.</p><p>If such rules are enforced globally, T=
+ether may have to change how it manages its operations or risk being phased=
+ out of major markets.</p><p>So, what does this mean for its dominance?</p>=
+<p>For now, undoubtedly, Tether remains the undisputed king of stablecoins,=
+ with over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.wsj.com%2Ffinance%2Fcurrencies%2Fwho-is-giancarlo-devasini-tether-je=
+remy-allaire-circle-90a408b9/2/010001957e2680c0-85d20808-9a50-408f-9b49-8bc=
+a8ee974f5-000000/vt0PYEWBuDeeXXUAe5XIRmihNgM=3D416" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>80=
+% market share</u></a>. It=E2=80=99s widely used, deeply integrated into cr=
+ypto markets and still trusted by millions.</p><p>But its future depends on=
+ regulation.</p><p>If Tether fails to meet stricter compliance standards, c=
+ompetitors like Circle=E2=80=99s USDC, which is already more transparent an=
+d regulated and also apparently <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.wsj.com%2Ffinance%2Fcurrencies%2Fwho-is-giancar=
+lo-devasini-tether-jeremy-allaire-circle-90a408b9/3/010001957e2680c0-85d208=
+08-9a50-408f-9b49-8bca8ee974f5-000000/frN6au1--eh23WgUM9PTK8yrOs4=3D416" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><u>lobbying to make the rules stricter for stablecoins=E2=
+=80=99 transparency</u></a>, could start eating into its dominance.=C2=A0</=
+p><p>Sure, Tether has come a long way overcoming a multitude of hurdles and=
+ isn=E2=80=99t disappearing overnight. But its iron grip on the stablecoin =
+market might be loosening!</p><p>And if regulations continue to tighten, th=
+e future of stablecoins may look very different because Tether has thrived =
+largely due to its elusive nature, keeping regulators at bay. But if users =
+no longer find this advantage, they may switch to another cryptocurrency.</=
+p><p>What do you think?</p><p>Until then=E2=80=A6</p><p><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520where%2520we%2520explor=
+e%2520the%2520challenges%2520to%2520Tether%25E2%2580%2599s%2520dominant%252=
+0position%2520in%2520the%2520stablecoin%2520market.%2520https%253A%252F%252=
+Fditto.sh%252Fywccrc/1/010001957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f=
+5-000000/tOzTLKyYLEXHQJJy42xyMhQtV_8=3D416" rel=3D"noreferrer" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><e=
+m style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshar=
+eArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ftyf0fp/1/010001957e26=
+80c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/JMwYU88jiwvcwqX6DHB-cf1ukn=
+E=3D416" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(=
+--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgr=
+ey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fd=
+itto.sh%2F4wf3b3%26via=3Dfinshots%26text=3DA%2520story%2520where%2520we%252=
+0explore%2520the%2520challenges%2520to%2520Tether%25E2%2580%2599s%2520domin=
+ant%2520position%2520in%2520the%2520stablecoin%2520market./1/010001957e2680=
+c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/NmWcNTfv8J0oCx0xNRo-IK3Y9sY=
+=3D416" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">X</em></a>.</p><hr style=3D"border:0; border-top:1px so=
+lid #e3e9ed; display:block; height:1px; padding:0; position:relative; width=
+:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"only-17-of-mill=
+ennials-have-a-term-plan%E2%9D%97" style=3D"font-size:26px; font-weight:700=
+; margin:0.5em 0 0.2em">Only 17% of millennials have a term plan=E2=9D=97</=
+h3><p>Here=E2=80=99s why getting a term plan early can do wonders for you &=
+amp; your family:</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgre=
+y) l(-5%))">Protection</strong>: Simply put, term insurance is where you pa=
+y a small amount of money in exchange for a large amount of protection. Thi=
+s protection usually kicks in in the event the policyholder passes away.</p=
+><p>But not just that, if you ever develop a critical illness (eg. cancer) =
+and have to quit your job, a term plan can give you a lump sum amount to ma=
+ke up for the lost income.</p><p>=E2=9C=85<strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">Secure Your Parents</strong>: As your parents near ret=
+irement, they may start to rely on your income. And so, a term plan will gi=
+ve you peace knowing that they'll be financially supported even in your abs=
+ence.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">=
+Low Premiums Forever</strong>: A term plan of =E2=82=B91 crore will cost yo=
+u much lower premiums at 25 years than at 35. You can even get a =E2=82=B91=
+ crore cover for as little as =E2=82=B910,000 a year if you are young and h=
+ealthy. Plus, once these premiums are locked in, they remain the same throu=
+ghout the term!</p><p>So don=E2=80=99t delay it! As they say, =E2=80=9CThe =
+best time to buy term insurance was yesterday; the next best time is today.=
+=E2=80=9D</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fditto.sh%2F06jff6%3Fref=3Dfinshots.in/1/010001957e2680c0-85d20808-9=
+a50-408f-9b49-8bca8ee974f5-000000/itrnQZLe5b4DxeQbB8xbTDCt8Vs=3D416" rel=3D=
+"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">Click here to book a FREE call</a>=C2=A0with D=
+itto Insurance=E2=80=99s certified advisors and get your personalised term =
+insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001957e2680c0-85d20808-9a50-408f-9b=
+49-8bca8ee974f5-000000/XaiD1mu4rX5_Du2fmXmR209PjDI=3D416" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001957e2680c0-85d20808-9a50-408=
+f-9b49-8bca8ee974f5-000000/9Fy1GlkTIQcYnFn6BJ0VnGwMcl8=3D416" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001957e=
+2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/jAb5CBquHejuQu16RX_MmnoA=
+q-c=3D416" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0daf5aed-b0fb-49fc-885a-f66696901253%2F/1/010001=
+957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/qKRcn7Yip8KJLeUAh0PA=
+IvJpUos=3D416" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+957e2680c0-85d20808-9a50-408f-9b49-8bca8ee974f5-000000/lSk4JFFpKbIHP3a2bLb4=
+vthOnvA=3D416" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8152150142782035155==--

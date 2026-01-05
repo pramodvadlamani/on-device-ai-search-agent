@@ -1,0 +1,695 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:279d:b0:1ce:d89e:f2a5 with SMTP id s29csp976476pzf;
+        Sat, 5 Oct 2024 20:38:48 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEEJgAegn/dk8+xvyt9PzxlrMvFbINfaN3z4bXVGjptbwgLHlNVd3icA3rThZ5mAGLB3URy
+X-Received: by 2002:a05:620a:4103:b0:7a2:e53:3f5d with SMTP id af79cd13be357-7ae6f4ae00emr1124255785a.66.1728185928644;
+        Sat, 05 Oct 2024 20:38:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728185928; cv=none;
+        d=google.com; s=arc-20240605;
+        b=D0LjhLVi70wGMIQ78nck0y4b3iOEEjyvwZaCN4TraM6KfvBsgmgdmjKYXyAMFkpLLO
+         KnoKZo8iJ0twcHMTa2M/Sh2IEyzr6f6mDiJijJJjbjV8mCp/m2rsT833sNwLUJVYPhBo
+         6B3BmmdRMLPDr6Ij4hZUfj3vJ0pL2GhNwPbnRfFMX0MFxO943lpv13GLpZGU6nkZgKTr
+         440Af+Kvx5uuyyM/uX9ynSkmw0X+HmqUIDuTV5Qxku+4++gqNB1BRIVOMQIZysjr857g
+         HWyAdbpiVCiU9MRR+uikMJ2k+IpCvbTgBxOzecOkP0esrVrCSps122LYZmwkoKfauDut
+         t9vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=Ria+15o5l7r53vfIbUUoIIznVkC7K0Xce9gSCAZIoSg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=H3y1mwV+zj3fDWsxvNi+kN50RWWt4Hql/CjJ/KZYTNEog+aulqsQ1tHGw+HtFqVxi5
+         YCCa0mXjQkRZG/FBH0+6SXyVyKKPyYFOZeyYHpKQPfhCikpsyaKTOMTvWpNLWX/JOtA3
+         nNzfttQXFNnaZrBOclYBRFQmTyjDqBR98ErEo87y96oJJeTC0d8d/qZZBhHmvdGnlZD4
+         R1vFYiM35DVnHitLwuAhlcL0EJ94+mq4PH1DmBlUBtEJ2vc6j4V1mSU5AjeQtNdejR9z
+         62OmzceFJ3iEUnnMSHFC9EWHvOZSf/F0eeP91LbCjCGJ7M0XeZyUG99uRLELQ32pJbtT
+         LD4w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SlCLcz6j;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=IyZIQNGr;
+       spf=pass (google.com: domain of 010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@mailer.finshots.in
+Return-Path: <010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-45da75e26a0si35259091cf.331.2024.10.05.20.38.48
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Oct 2024 20:38:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SlCLcz6j;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=IyZIQNGr;
+       spf=pass (google.com: domain of 010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728185928;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=CjprX6iNY2Fd6psAM9Mx45jOKH5mxDVUNC5HVBtMqbo=;
+	b=SlCLcz6j0brrwPkHZan6UlSjWFXguD8orW1Ub7vtmlnE/lwbniBua74RngRReYt7
+	wn/0Is/I8UvdKVUSmaQHlaWpILvIsn0RQGC5lo7qcQ24+w+VH6D+KJfeIeI8TonDdpy
+	eXB5o6m07YaHDn1VbdvnURe5yl/OxRMvooJwVfys=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728185928;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=CjprX6iNY2Fd6psAM9Mx45jOKH5mxDVUNC5HVBtMqbo=;
+	b=IyZIQNGr3aUPgjLU/1oJcIFOQ67gYHfFlXzXsctN1cIiYYKtI2Zk4owX7Phx8yY9
+	IY08CzU5jUHwUF5K0qNjp2/pfcHx3mF62l2cEkaLVj8Dfn9JXO6d2rIv/lu8jtflL69
+	yy3c+jMaS5FTgYaQzrsKutMJFpId304LVZf2rsH8=
+Content-Type: multipart/alternative;
+ boundary="===============6933127264467681591=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_X_is_down=E2=80=A6_=2C_why_Gandhi_smiles_on_Indian_cu?=
+ =?utf-8?q?rrency_notes_=26_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 6 Oct 2024 03:38:48 +0000
+Message-ID: <010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.06-23.251.230.210
+
+--===============6933127264467681591==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+X is down. And no, we’re not talking about the website or app being unavailable.
+
+Its valuation is literally 80% down from the $44 billion Elon Musk paid for it a
+couple of years ago.1 And it’s not us saying this, but estimates from the
+investment management firm, Fidelity.
+
+The culprit could be X’s ad revenue.
+
+When Musk took over Twitter, advertisers were worried about the coinciding rise
+in hate speech and misinformation. They didn’t want their ads appearing next to
+inappropriate content as it could damage their reputation. So, they wanted Musk
+to assure them that X would handle this problem better.
+
+With little progress on that front, the World Federation of Advertisers’ Global
+Alliance for Responsible Media (GARM) nudged companies to pause their ad
+spending on X.2 This quickly escalated into a lawsuit from X against GARM, which
+ultimately led to the group’s shutdown.
+
+Despite GARM’s demise, the fiasco influenced many companies, both those involved
+with GARM and those not, including Dell, BP, Electronic Arts, IKEA, Microsoft
+and PepsiCo, to stop advertising on X. And eventually X’s ad revenue began to
+free-fall.
+
+For context, in the first half of 2024, advertisers spent just $740 million on
+the platform, which is 24% lower than their spending in the same period last
+year. With ads making up nearly 90% of X’s income, attempts to boost revenue by
+charging for verification haven’t really paid off.
+
+And the end result is that as revenue continues to shrink, X’s price tag is
+shrinking too.
+
+What do you think? Can X get back up?
+
+Here's a soundtrack to put you in the mood 🎵
+
+Cupcake [https://www.youtube.com/watch?v=W6kZe-_XuYc] by Mohit Gaur
+
+This adorable song has been dedicated to all of us at Finshots by our reader,
+Karan Gangwani. He says that it’s now part of his everyday morning routine to
+wake up and make some time for our newsletter, as it keeps him updated on what’s
+happening in the world of finance. And by the tone of it, we can’t help but
+think that Karan might have a little crush on us! Thanks, Karan. We’re
+flattered!
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+How did the Father of the Nation become the face of Indian currency notes?
+
+Some crooks just got caught up in a counterfeit currency case. And while we have
+no clue of their identities, we know one thing about them. They might be Anupam
+Kher fans!3
+
+How do we know that?
+
+Well, it seems they duped a gold firm owner of ₹1.6 crores with fake currency
+notes from the ‘Resole Bank of India’ featuring none other than actor Anupam
+Kher instead of Mahatma Gandhi!
+
+But hey, we could be wrong in calling them fans because they might have just
+picked Kher because he shares the same hairdo as Gandhi’s. That’ll remain a
+mystery, and we’ll only know if we’re right once they’re caught.
+
+But that got us thinking. Why is Gandhi the face of our currency notes and not
+someone else?
+
+Now, we know that Gandhi seems like a natural first choice to represent India.
+But he wasn’t actually the first pick. After independence, we needed to move
+away from colonial symbols like King George VI on our currency.4 And Gandhi was
+on the shortlist too. But ultimately, the Lion Capital of Ashoka at Sarnath was
+chosen to symbolise Independent India on our notes.
+
+Over time, our notes began telling stories of India’s growth.5 Early designs
+featured animals like tigers and sambar deer, while the 1970s shifted to images
+of agriculture, plucking tea leaves and farming scenes. The 1980s celebrated
+scientific achievements, with images like the Aryabhata satellite. And it wasn’t
+until 1969, during Gandhi’s 100th birth anniversary, that his image first
+appeared on Indian currency as part of a special series of notes issued by the
+RBI.
+
+Fast forward to the 1990s, and the RBI (Reserve Bank of India) realised that
+Indian currency notes needed more security features to combat counterfeits. So
+in 1996, it decided to phase out the Lion Capital and put Gandhi’s smiling face
+on our notes permanently. And in case you’re curious, this picture was cropped
+out from a photo with British politician Lord Pethick-Lawrence, taken just
+before independence. Since his smiling expression seemed most suitable to appear
+on our currency, that image went on to become the face of all Indian rupee notes
+except ₹1.
+
+If you’re wondering why, there’s a simple reason. Unlike other notes, the ₹1
+note is issued directly by the Government of India and not the RBI. It even
+bears the signature of the Finance Secretary, not the RBI Governor. That’s
+because the money circulating in the economy is backed by assets like gold and
+foreign exchange reserves. But the ₹1 coin and its paper equivalent are fiat
+currency not backed by anything tangible such as gold like it used to be decades
+ago. Instead, they derive their value from the government’s guarantee. So, the
+government issues the ₹1 coin and note, along with all other coins. And in turn
+the RBI circulates this currency and issues notes, helping it balance its assets
+and debts.
+
+Interesting, no?
+
+Jargon of the day ✏️
+
+This Day in Financial History 📜
+
+5th of October, 1962 ― The first James Bond movie and the Eady Levy
+
+On this day, the world was introduced to a suave British secret agent with a
+licence to kill.
+
+Dr. No, the first James Bond movie, premiered in the UK.
+
+The film was made on a modest budget of about $1 million, a relatively small sum
+even by 1960s standards. But Dr. No defied expectations, grossing over $59
+million worldwide.
+
+But here’s the twist. The film wasn’t released in the US until a year later.
+
+And no, it wasn’t some clever marketing strategy. The delay was actually caused
+by a little-known financial policy called the Eady Levy.6
+
+Back in the 1950s, the UK film industry was struggling. To give it a much-needed
+boost, the British government introduced the Eady Levy, a fund designed to
+support local filmmakers. This fund was formed as a result of cinema owners
+charging slightly higher ticket prices and funnelling a portion of that revenue
+into the fund pool. This money was then distributed to British filmmakers based
+on the box-office success of their films.
+
+But it wasn’t just British filmmakers who saw an opportunity. Hollywood studios
+too, soon realised that they could access these subsidies by meeting a few key
+criteria.
+
+And that’s exactly how Dr. No got made.
+
+To finance the Bond film, American studio United Artists (UA) teamed up with
+Albert R. Broccoli (an American) and Harry Saltzman (a Canadian). Together, they
+set up Eon Productions, a British film production company, with the goal of
+creating a truly British product but with American dollars.
+
+To tap into the Eady Levy, Dr. No had to fulfil two key conditions ― a film with
+an almost entirely British cast and crew and filmed in the UK or the British
+Commonwealth.
+
+With Pinewood Studios in the U.K. as the primary filming location and scenes
+shot in Jamaica (then a British Commonwealth country), Dr. No checked all the
+boxes.
+
+The Eady Levy effectively reduced production costs, allowing Broccoli and
+Saltzman to bring 007 to life on the big screen without breaking the bank.
+
+And it paid off.
+
+Dr. No became a huge hit, grossing $840,000 in just two weeks in the UK. The
+Bond franchise went on to benefit even more from the Eady Levy in the following
+years.
+
+For instance, 1965’s Thunderball, the fourth Bond film, received $2.1 million
+from the Eady fund or about a whopping 15% of the total subsidies available that
+year. By the early 1970s, the Bond series had drawn more than $7 million (£3
+million) from the Eady Levy.
+
+But there was a trade-off.
+
+To qualify for this financial support, the film had to be released in the UK
+first, which meant that the US audiences had to wait until 1963 to catch Bond’s
+thrilling adventures.
+
+Thanks to Eady Levy, Bond wasn’t just a British spy but also a product of
+British financial policy.
+
+And as they say, the rest is history!
+
+Readers Recommend 🗒️
+
+This week our buddy Harshit Nayyar is back with another recommendation. He
+suggests reading The Prize
+[https://www.goodreads.com/book/show/169354.The_Prize], a recommendation
+inspired by our section This Day in Financial History. It’s about the history of
+oil and the struggle for wealth and power that has always surrounded the prized
+commodity.
+
+Thanks for the rec, Harshit!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winner of our previous weekly quiz. And the winner
+is…🥁
+
+Meenakshi Sundaram B. Congratulations! Keep an eye on your inbox and we’ll get
+in touch with you soon to send over your Finshots merch. And for the rest of
+you, we’ve moved the quiz to our weekly wrapup. So make sure you answer all the
+questions correctly by 12 noon on October 12, 2024 (Saturday) and tune in here
+next week to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20X's%20valuation%20drop%2C%20the%20first%20James%20Bond%20film%20and%20more.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-x-twitter-elon-musk-value-down-fidelity-mahatma-gandhi-indian-rupee-currency-notes-coins-rbi-government-jargon-block-deal-james-bond-first-film-movie-dr-no]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/sunny-side-up-x-twitter-elon-musk-value-down-fidelity-mahatma-gandhi-indian-rupee-currency-notes-coins-rbi-government-jargon-block-deal-james-bond-first-film-movie-dr-no] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sunny-side-up-x-twitter-elon-musk-value-down-fidelity-mahatma-gandhi-indian-rupee-currency-notes-coins-rbi-government-jargon-block-deal-james-bond-first-film-movie-dr-no&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20X's%20valuation%20drop%2C%20the%20first%20James%20Bond%20film%20and%20more.]
+.
+
+Sources: CNN Business [1
+[https://edition.cnn.com/2024/10/02/business/elon-musk-twitter-x-fidelity/index.html?_hsenc=p2ANqtz--LoZdTpafOGm13wgPuPTQ2KH7M1Z0O2x3Ll7IDvp86cyV5AbEIY3S-mpG_m9jEKJpZjz8x3T0kQILlDQTuvajBX5TRTQ&_hsmi=327407565]
+], Quartz [2
+[https://qz.com/twitter-x-ad-revenue-tumbles-elon-musk-grok-1851624340]],
+Business Standard [3
+[https://www.business-standard.com/india-news/fake-notes-with-anupam-kher-s-pic-instead-of-gandhi-dupes-firm-of-rs-1-6-cr-124093000799_1.html]
+], Deccan Herald [4
+[https://www.deccanherald.com/india/heres-how-mahatma-gandhi-made-it-to-the-indian-currency-notes-3216618]
+], The Indian Express [5
+[https://indianexpress.com/article/explained/story-mahatma-gandhi-portrait-indian-banknotes-8963152/]
+], Sheffield Hallam University [6
+[https://shura.shu.ac.uk/26670/3/Fenwick-EadyLevyAndRunawayProductions%28AM%29.pdf]
+]
+
+
+--------------------------------------------------------------------------------
+
+Should you buy Swiggy's Unlisted Shares?
+Swiggy’s IPO may still be a while away. But you’ve probably seen influencers
+buzzing about buying its unlisted shares lately.
+
+But should you even consider doing that? Find out in this video of Finshots TV
+[https://youtu.be/OaSK1aCXf80]!
+--===============6933127264467681591==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+25fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000/RyonOoDdRQVNrZ1u1lZx3=
+8_ccZg=3D394"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 X is down=E2=80=A6 , why Gandhi smiles on Indian cur=
+rency notes &amp; more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/gandhi.jpg"=
+ alt=3D"=F0=9F=8D=B3 X is down=E2=80=A6 , why Gandhi smiles on Indian curre=
+ncy notes &amp; more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:9=
+0%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>X is down. And no, we=E2=80=99re not talking a=
+bout the website or app being unavailable.</p><p>Its valuation is literally=
+ 80% down from the $44 billion Elon Musk paid for it a couple of years ago.=
+<sup>1</sup> And it=E2=80=99s not us saying this, but estimates from the in=
+vestment management firm, Fidelity.</p><p>The culprit could be X=E2=80=99s =
+ad revenue.</p><p>When Musk took over Twitter, advertisers were worried abo=
+ut the coinciding rise in hate speech and misinformation. They didn=E2=80=
+=99t want their ads appearing next to inappropriate content as it could dam=
+age their reputation. So, they wanted Musk to assure them that X would hand=
+le this problem better.</p><p>With little progress on that front, the World=
+ Federation of Advertisers=E2=80=99 Global Alliance for Responsible Media (=
+GARM) nudged companies to pause their ad spending on X.<sup>2</sup> This qu=
+ickly escalated into a lawsuit from X against GARM, which ultimately led to=
+ the group=E2=80=99s shutdown.</p><p>Despite GARM=E2=80=99s demise, the fia=
+sco influenced many companies, both those involved with GARM and those not,=
+ including Dell, BP, Electronic Arts, IKEA, Microsoft and PepsiCo, to stop =
+advertising on X. And eventually X=E2=80=99s ad revenue began to free-fall.=
+</p><p>For context, in the first half of 2024, advertisers spent just $740 =
+million on the platform, which is 24% lower than their spending in the same=
+ period last year. With ads making up nearly 90% of X=E2=80=99s income, att=
+empts to boost revenue by charging for verification haven=E2=80=99t really =
+paid off.</p><p>And the end result is that as revenue continues to shrink, =
+X=E2=80=99s price tag is shrinking too.</p><p>What do you think? Can X get =
+back up?</p><p><strong>Here's a soundtrack to put you in the mood =F0=9F=8E=
+=B5</strong></p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DW6kZe-_XuYc/1/010001925fe889d2-56e=
+e159d-0afe-4fa5-a8ba-0b6316156909-000000/-mI75CokCbalyxF_3logzLikb80=3D394"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Cupcake</a> by Mohit Gaur</p><p>This adorable song has b=
+een dedicated to all of us at Finshots by our reader, Karan Gangwani. He sa=
+ys that it=E2=80=99s now part of his everyday morning routine to wake up an=
+d make some time for our newsletter, as it keeps him updated on what=E2=80=
+=99s happening in the world of finance. And by the tone of it, we can=E2=80=
+=99t help but think that Karan might have a little crush on us! Thanks, Kar=
+an. We=E2=80=99re flattered!</p><p>Ready to roll?</p><p><strong>What caught=
+ our eye this week =F0=9F=91=80</strong></p><p><em>How did the Father of th=
+e Nation become the face of Indian currency notes?</em></p><p>Some crooks j=
+ust got caught up in a counterfeit currency case. And while we have no clue=
+ of their identities, we know one thing about them. They might be Anupam Kh=
+er fans!<sup>3</sup></p><p>How do we know that?</p><p>Well, it seems they d=
+uped a gold firm owner of =E2=82=B91.6 crores with fake currency notes from=
+ the =E2=80=98Resole Bank of India=E2=80=99 featuring none other than actor=
+ Anupam Kher instead of Mahatma Gandhi!</p><p>But hey, we could be wrong in=
+ calling them fans because they might have just picked Kher because he shar=
+es the same hairdo as Gandhi=E2=80=99s. That=E2=80=99ll remain a mystery, a=
+nd we=E2=80=99ll only know if we=E2=80=99re right once they=E2=80=99re caug=
+ht.</p><p>But that got us thinking. Why is Gandhi the face of our currency =
+notes and not someone else?</p><p>Now, we know that Gandhi seems like a nat=
+ural first choice to represent India. But he wasn=E2=80=99t actually the fi=
+rst pick. After independence, we needed to move away from colonial symbols =
+like King George VI on our currency.<sup>4</sup> And Gandhi was on the shor=
+tlist too. But ultimately, the Lion Capital of Ashoka at Sarnath was chosen=
+ to symbolise Independent India on our notes.</p><p>Over time, our notes be=
+gan telling stories of India=E2=80=99s growth.<sup>5</sup> Early designs fe=
+atured animals like tigers and sambar deer, while the 1970s shifted to imag=
+es of agriculture, plucking tea leaves and farming scenes. The 1980s celebr=
+ated scientific achievements, with images like the Aryabhata satellite. And=
+ it wasn=E2=80=99t until 1969, during Gandhi=E2=80=99s 100th birth annivers=
+ary, that his image first appeared on Indian currency as part of a special =
+series of notes issued by the RBI.</p><p>Fast forward to the 1990s, and the=
+ RBI (Reserve Bank of India) realised that Indian currency notes needed mor=
+e security features to combat counterfeits. So in 1996, it decided to phase=
+ out the Lion Capital and put Gandhi=E2=80=99s smiling face on our notes pe=
+rmanently. And in case you=E2=80=99re curious, this picture was cropped out=
+ from a photo with British politician Lord Pethick-Lawrence, taken just bef=
+ore independence. Since his smiling expression seemed most suitable to appe=
+ar on our currency, that image went on to become the face of all Indian rup=
+ee notes except =E2=82=B91.</p><p>If you=E2=80=99re wondering why, there=E2=
+=80=99s a simple reason. Unlike other notes, the =E2=82=B91 note is issued =
+directly by the Government of India and not the RBI. It even bears the sign=
+ature of the Finance Secretary, not the RBI Governor. That=E2=80=99s becaus=
+e the money circulating in the economy is backed by assets like gold and fo=
+reign exchange reserves. But the =E2=82=B91 coin and its paper equivalent a=
+re fiat currency not backed by anything tangible such as gold like it used =
+to be decades ago. Instead, they derive their value from the government=E2=
+=80=99s guarantee. So, the government issues the =E2=82=B91 coin and note, =
+along with all other coins. And in turn the RBI circulates this currency an=
+d issues notes, helping it balance its assets and debts.</p><p>Interesting,=
+ no?</p><p><strong>Jargon of the day =E2=9C=8F=EF=B8=8F</strong></p><!--kg-=
+card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"htt=
+ps://cdn.finshots.app/images/2024/10/block-deal.png" class=3D"kg-image" sty=
+le=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" heigh=
+t=3D"auto"></figure><!--kg-card-end: image--><p><strong>This Day in Financi=
+al History =F0=9F=93=9C</strong></p><p><em>5th of October, 1962 =E2=80=95 T=
+he first James Bond movie and the Eady Levy</em></p><p>On this day, the wor=
+ld was introduced to a suave British secret agent with a licence to kill.</=
+p><p><em>Dr. No</em>, the first James Bond movie, premiered in the UK.</p><=
+p>The film was made on a modest budget of about $1 million, a relatively sm=
+all sum even by 1960s standards. But <em>Dr. No</em> defied expectations, g=
+rossing over $59 million worldwide.</p><p>But here=E2=80=99s the twist. The=
+ film wasn=E2=80=99t released in the US until a year later.</p><p>And no, i=
+t wasn=E2=80=99t some clever marketing strategy. The delay was actually cau=
+sed by a little-known financial policy called the Eady Levy.<sup>6</sup></p=
+><p>Back in the 1950s, the UK film industry was struggling. To give it a mu=
+ch-needed boost, the British government introduced the Eady Levy, a fund de=
+signed to support local filmmakers. This fund was formed as a result of cin=
+ema owners charging slightly higher ticket prices and funnelling a portion =
+of that revenue into the fund pool. This money was then distributed to Brit=
+ish filmmakers based on the box-office success of their films.</p><p>But it=
+ wasn=E2=80=99t just British filmmakers who saw an opportunity. Hollywood s=
+tudios too, soon realised that they could access these subsidies by meeting=
+ a few key criteria.</p><p>And that=E2=80=99s exactly how <em>Dr. No</em> g=
+ot made.</p><p>To finance the Bond film, American studio United Artists (UA=
+) teamed up with Albert R. Broccoli (an American) and Harry Saltzman (a Can=
+adian). Together, they set up Eon Productions, a British film production co=
+mpany, with the goal of creating a truly British product but with American =
+dollars.</p><p>To tap into the Eady Levy, <em>Dr. No</em> had to fulfil two=
+ key conditions =E2=80=95 a film with an almost entirely British cast and c=
+rew and filmed in the UK or the British Commonwealth.</p><p>With Pinewood S=
+tudios in the U.K. as the primary filming location and scenes shot in Jamai=
+ca (then a British Commonwealth country), <em>Dr. No</em> checked all the b=
+oxes.</p><p>The Eady Levy effectively reduced production costs, allowing Br=
+occoli and Saltzman to bring 007 to life on the big screen without breaking=
+ the bank.</p><p>And it paid off.</p><p><em>Dr. No</em> became a huge hit, =
+grossing $840,000 in just two weeks in the UK. The Bond franchise went on t=
+o benefit even more from the Eady Levy in the following years.</p><p>For in=
+stance, 1965=E2=80=99s Thunderball, the fourth Bond film, received $2.1 mil=
+lion from the Eady fund or about a whopping 15% of the total subsidies avai=
+lable that year. By the early 1970s, the Bond series had drawn more than $7=
+ million (=C2=A33 million) from the Eady Levy.</p><p>But there was a trade-=
+off.</p><p>To qualify for this financial support, the film had to be releas=
+ed in the UK first, which meant that the US audiences had to wait until 196=
+3 to catch Bond=E2=80=99s thrilling adventures.</p><p>Thanks to Eady Levy, =
+Bond wasn=E2=80=99t just a British spy but also a product of British financ=
+ial policy.</p><p>And as they say, the rest is history!</p><p><strong>Reade=
+rs Recommend </strong><strong>=F0=9F=97=92=EF=B8=8F</strong></p><p>This wee=
+k our buddy Harshit Nayyar is back with another recommendation. He suggests=
+ reading <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.goodreads.com%2Fbook%2Fshow%2F169354.The_Prize/1/010001925fe889d2-56ee=
+159d-0afe-4fa5-a8ba-0b6316156909-000000/6FVl_5solbKFmkJsA1M-zKqpFuU=3D394" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">The Prize</a>, a recommendation inspired by our section <=
+em>This Day in Financial History</em>. It=E2=80=99s about the history of oi=
+l and the struggle for wealth and power that has always surrounded the priz=
+ed commodity.</p><p>Thanks for the rec, Harshit!</p><h3 id=3D"finshots-week=
+ly-quiz-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">F=
+inshots Weekly Quiz =F0=9F=A7=A9</h3><p>It=E2=80=99s time to announce the w=
+inner of our previous weekly quiz. And the winner is=E2=80=A6=F0=9F=A5=81</=
+p><p><strong>Meenakshi Sundaram B</strong>. Congratulations! Keep an eye on=
+ your inbox and we=E2=80=99ll get in touch with you soon to send over your =
+Finshots merch. And for the rest of you, we=E2=80=99ve moved the quiz to ou=
+r weekly wrapup. So make sure you answer all the questions correctly by 12 =
+noon on October 12, 2024 (Saturday) and tune in here next week to check if =
+you got lucky.</p><p>Anyway, that=E2=80=99s it from us this week. We=E2=80=
+=99ll see you next Sunday!</p><p>Until then, don=E2=80=99t forget to tell u=
+s what you thought of today=E2=80=99s newsletter. And send us your book, mu=
+sic, business movies, documentaries or podcast recommendations. We=E2=80=99=
+ll feature them in the newsletter! Just hit reply to this email (or if you=
+=E2=80=99re reading this on the web, drop us a message: <a href=3D"mailto:m=
+orning@finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">morning@finshots.in</a>).</p><p>=F0=
+=9F=96=96=F0=9F=8F=BD</p><p><em>Don't forget to share this edition on <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.=
+com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520w=
+e%2520talk%2520about%2520X's%2520valuation%2520drop%252C%2520the%2520first%=
+2520James%2520Bond%2520film%2520and%2520more.%2520https%253A%252F%252Ffinsh=
+ots.in%252Farchive%252Fsunny-side-up-x-twitter-elon-musk-value-down-fidelit=
+y-mahatma-gandhi-indian-rupee-currency-notes-coins-rbi-government-jargon-bl=
+ock-deal-james-bond-first-film-movie-dr-no/1/010001925fe889d2-56ee159d-0afe=
+-4fa5-a8ba-0b6316156909-000000/DQFzJpUVwTo4t8rDtmo0SRLO1rE=3D394" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:=
+%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-x-twitter-elon-musk-value-down-=
+fidelity-mahatma-gandhi-indian-rupee-currency-notes-coins-rbi-government-ja=
+rgon-block-deal-james-bond-first-film-movie-dr-no/1/010001925fe889d2-56ee15=
+9d-0afe-4fa5-a8ba-0b6316156909-000000/_rP7kzFwGIZgHdtU3cystxN6_74=3D394" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ff=
+inshots.in%2Farchive%2Fsunny-side-up-x-twitter-elon-musk-value-down-fidelit=
+y-mahatma-gandhi-indian-rupee-currency-notes-coins-rbi-government-jargon-bl=
+ock-deal-james-bond-first-film-movie-dr-no%26via=3Dfinshots%26text=3DA%2520=
+Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520X=
+'s%2520valuation%2520drop%252C%2520the%2520first%2520James%2520Bond%2520fil=
+m%2520and%2520more./1/010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909=
+-000000/tFI3eBByuDgHIvUx5UEIqRt7MvY=3D394" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p=
+><p><em>Sources: CNN Business [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fedition.cnn.com%2F2024%2F10%2F02%2Fbusiness%2Felon-m=
+usk-twitter-x-fidelity%2Findex.html%3F_hsenc=3Dp2ANqtz--LoZdTpafOGm13wgPuPT=
+Q2KH7M1Z0O2x3Ll7IDvp86cyV5AbEIY3S-mpG_m9jEKJpZjz8x3T0kQILlDQTuvajBX5TRTQ%26=
+_hsmi=3D327407565/1/010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-0=
+00000/GcKD7u0ptIUKANG2TtgxBOpZQwA=3D394" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">1</a>], Quartz [=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fqz.com%2=
+Ftwitter-x-ad-revenue-tumbles-elon-musk-grok-1851624340/1/010001925fe889d2-=
+56ee159d-0afe-4fa5-a8ba-0b6316156909-000000/3-KzpAOSYl2BqZubActvZCMsREo=3D3=
+94" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">2</a>], Business Standard [<a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Findia-=
+news%2Ffake-notes-with-anupam-kher-s-pic-instead-of-gandhi-dupes-firm-of-rs=
+-1-6-cr-124093000799_1.html/1/010001925fe889d2-56ee159d-0afe-4fa5-a8ba-0b63=
+16156909-000000/tqgCdVI3w4Lhk79Jx-xVVIDPiuY=3D394" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>]=
+, Deccan Herald [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.deccanherald.com%2Findia%2Fheres-how-mahatma-gandhi-made-it-to=
+-the-indian-currency-notes-3216618/1/010001925fe889d2-56ee159d-0afe-4fa5-a8=
+ba-0b6316156909-000000/NM9CsHoo9-UM8iEo9IgKqZd0jkQ=3D394" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>4</a>], The Indian Express [<a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Fexplained%2Fstory-mahatm=
+a-gandhi-portrait-indian-banknotes-8963152%2F/1/010001925fe889d2-56ee159d-0=
+afe-4fa5-a8ba-0b6316156909-000000/w1fbnd9MCKzvZv6RAQ2xWsSRcoM=3D394" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">5</a>], Sheffield Hallam University [<a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fshura.shu.ac.uk%2F26670%2F3%2FFen=
+wick-EadyLevyAndRunawayProductions%2528AM%2529.pdf/1/010001925fe889d2-56ee1=
+59d-0afe-4fa5-a8ba-0b6316156909-000000/WWSQPDIwTMgXO-6AeFrvt53z_l0=3D394" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">6</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border=
+:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; pos=
+ition:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--=
+kg-card-end: hr--><h3 id=3D"should-you-buy-swiggy-s-unlisted-shares" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Should you buy S=
+wiggy's Unlisted Shares?</h3><!--kg-card-begin: image--><figure class=3D"kg=
+-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/10/Bl=
+ack-Modern-Bold-Stock-Market-Tutorial-YouTube-Thumbnail--6-.png" class=3D"k=
+g-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:=
+700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Swiggy=E2=80=99=
+s IPO may still be a while away. But you=E2=80=99ve probably seen influence=
+rs buzzing about buying its unlisted shares lately.</p><p>But should you ev=
+en consider doing that? <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fyoutu.be%2FOaSK1aCXf80/1/010001925fe889d2-56ee159d-0afe-4fa=
+5-a8ba-0b6316156909-000000/jiY4Mm99Rq5pfz003RSQyWnfvgE=3D394" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">Find out in this video of Finshots TV</a>!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001925fe889d2-56ee159d-0afe-4fa5-a8=
+ba-0b6316156909-000000/Qj8P1o3vvHrJSVjD2s7oIQo5rP0=3D394" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001925fe889d2-56ee159d-0afe-4fa=
+5-a8ba-0b6316156909-000000/ed7dA50cLuyQk787eOuenzaIahw=3D394" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001925f=
+e889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000/oMy0JLkyUeZVlx17RwLjEbCm=
+0js=3D394" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ffb14f178-ad60-4780-9dde-4cf0fb52625b%2F/1/010001=
+925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000/DVC6n9IZxrK52Plb24um=
+OsqVVoI=3D394" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+925fe889d2-56ee159d-0afe-4fa5-a8ba-0b6316156909-000000/DeBLDk7fUKvQFAti_c1p=
+HFno3cE=3D394" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6933127264467681591==--

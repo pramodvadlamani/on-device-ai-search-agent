@@ -1,0 +1,701 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:7208:34a:b0:8b:261e:9da6 with SMTP id o10csp1199490rbb;
+        Sat, 28 Sep 2024 20:38:45 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IH9OmkJK08xRfvsv6M+p/kkHxUo7DRHyZbgfRN/wN+ZNZ0V9q3KZVBXfOh22ctZegfNUD/G
+X-Received: by 2002:a05:620a:3711:b0:7a2:d73:ae7d with SMTP id af79cd13be357-7ae378d4711mr1409390285a.59.1727581125144;
+        Sat, 28 Sep 2024 20:38:45 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1727581125; cv=none;
+        d=google.com; s=arc-20240605;
+        b=FshceaXBvR0tcE+zCK8DegVV/tyTNgxazLaDTa8dH+LJjpX1qJufYRnxxIhjRAPmKw
+         uvb8kzcC3yTmANlNGRbZ1eFYOmXkFpMMYD0CGfuAjRDb9PdLvq5gr9Xjgn1txjk7TVXS
+         ARYJFsi1HC6m7RBCxduI3BAfyZecXaiaUrknIepHKGfTfi5KKFm4mZZ9NmAYrt1NSfFy
+         mWh3OeAsdw50bSbNUT+mjukn/teSXdHPOLGeDcAW9wgdB+scR3BVbkKwM50BpTXfz0SF
+         kO1QXHWjo2qjsnHir9YB1MR83MWRrYz0+T721L0Ca/Xd+n7EruDozv5YJWTGnF2EJf9P
+         FWEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=x1McslIZqaEoCpC5JHDkucWxPFXToZM4/4JQ1Bo41d0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Nf2hoFX4gJ0KECSssdNHwtozxxTcNRKFJdVX3xoTPnmU90yv8x0V+yZupBkbdXHlZk
+         PY6fFz5SKiKyeHXk5kA+CcI72DNzdnRhYPjYm9VHcYA+LO33FcbSMKrMO1rtEitg2Gtq
+         yoC9Y7viSTS6a3kwpnIY0hK5JVeR7jvf7+nSiUVrKqOn/kucNzxWUhff/6uP1sb1LUBx
+         G6H2/zRxusqmo0yVV5VPFV78cTjwVDu0QRBmEIGx0OhhPjsWr/1hB4YJPLKJANzUgher
+         0JDeHEVxGBHSrPOW01KFrgXDv39AjJuZIXwvY1JdkyJxHtIERxltKqv1U3/pskDLHM4v
+         Bz8A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hBcdtpMc;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=keBZvy31;
+       spf=pass (google.com: domain of 010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@mailer.finshots.in
+Return-Path: <010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7ae37854f2csi591308785a.526.2024.09.28.20.38.44
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 28 Sep 2024 20:38:45 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hBcdtpMc;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=keBZvy31;
+       spf=pass (google.com: domain of 010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1727581124;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=InEDJDPmaSLaXai8sdRVdyBmlpjVgQIcNbmNAQtqHvc=;
+	b=hBcdtpMc2bJ3+sxMdF2oR+jUXQlJtWgcPIIF1oATJh0bweQFhdkCSD6aNeOOFe/W
+	tPYfANMBmAO8kpKlKjRc9J79AC5BydjLP5mA1Yhc7x2bi4j3mIWCXmtjRPbbTFRKxBe
+	AHdTQ/crVKJyBpa2IBEZxdDoYO3LDqqQAE1nEG/A=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1727581124;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=InEDJDPmaSLaXai8sdRVdyBmlpjVgQIcNbmNAQtqHvc=;
+	b=keBZvy31XbBec7okqMpaj8RhwwfWdZk9o/bG8/5BdLzoPlmrICDEu56Gga98z6lm
+	6XjttBSLqfxXx+qKFG+hlYUkvLVgd3yUA2iXeVk8ArzvnEl01GLbAQsdd3j/vvD3HBV
+	ybpe66exC830f+LFQNYnqvVvHE7OLB7UOGcGexPY=
+Content-Type: multipart/alternative;
+ boundary="===============8848409389024149664=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Japan_turning_the_dead_into_gold=2C_Chhota_Bheem?=
+ =?utf-8?q?=E2=80=99s_audacity_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 29 Sep 2024 03:38:44 +0000
+Message-ID: <010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.29-23.251.230.211
+
+--===============8848409389024149664==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+So, Laapataa Ladies
+[https://finshots.in/archive/why-should-the-oscars-matter-to-laapataa-ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-imagine-as-light-jyoti-deshpande-yash-raj-films/] 
+snagged the spot as India’s official entry to the Oscars 2025 this week. And
+sure, the controversy around it is still buzzing, with some people questioning
+whether it truly deserves the spot.
+
+But let’s put that aside for a while. Because we have to talk about something
+even wilder.
+
+Chhota Bheem.
+
+Yup! The cartoon kid who powers up on laddus (delicious round Indian sweets)
+just like Popeye does with spinach, and then goes on to smash villains. Well,
+turns out he and his gang had a movie based on them. And believe it or not, they
+dared to throw their hat in the ring for the Oscars.1
+
+Why, you ask?
+
+Well… why not?
+
+The Film Federation of India (FFI) invites any filmmaker whose film has been
+released in India during the qualifying period (November 2023 to September 2024)
+to submit it for Oscars consideration.2 And the movie just needs to hit a few
+basic checkboxes. It needs to be at least 40 minutes long, mostly in a
+non-English language and have a 7-day run in theatres. Oh, and pay ₹1.25 lakh as
+the entry fee. That’s it! So, pretty much anyone can make the cut.
+
+And that’s how Chhota Bheem and the Curse of Damyaan ended up on the list. Maybe
+they were aiming to take Indian action films to the world stage. Who knows?
+Either way, you’ve got to admire that level of boldness. And hey, wouldn’t we
+all love to have that kind of confidence in life?
+
+Here's a soundtrack to put you in the mood 🎵
+
+Dream to keep us going [https://www.youtube.com/watch?v=_ewU3NpB9gY] by Easy
+Wanderlings
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Japan’s turning the dead into gold. Wait… what???
+
+We know that headline sounds a bit spooky. But trust us, this is about business.
+Japan’s cities are earning some serious extra cash by extracting precious metals
+from cremated remains.3 Yes, you heard that right!
+
+You see, Japan has the world’s highest cremation rate of nearly 100%.4 Over 1.5
+million people are cremated every year, and during the process, some valuable
+materials don’t burn away completely. Think implants like titanium hips,
+stainless steel bone screws and even gold teeth. So the ashes leave behind
+valuable metals like gold, silver, platinum, palladium and more.
+
+And about half of Japan’s 88 major cities are scooping them up, selling the
+metals and pocketing around ¥6.5 billion (about $45 million) over the last five
+years. This money goes straight into the cities’ coffers to help cover cremation
+costs.
+
+But you can imagine that many families feel uneasy about their loved ones being
+a source of profit after death. So this practice has sparked quite a bit of
+controversy.
+
+Some Japanese citizens want laws to ensure that the dead are treated with
+respect like how other countries like the UK, already have regulations for
+recycling metals from cremations.5 And if that happens, Japan may soon have to
+follow suit. Cities might need permission from families before extracting and
+selling off precious metals from ashes of the dead. And that could potentially
+shrink their extra income.
+
+And guess who else has a similar practice?
+
+India of course.
+
+India has one of the highest cremation rates in the world too, sitting at around
+75%.6 In Varanasi, you’ll find people working on the cremation ghats, sifting
+through ashes washed into the river.7
+
+That’s because in Hinduism, there’s a belief that placing gold in the mouth,
+nostrils or ears of the deceased helps protect the soul on its journey to the
+afterlife. Besides, sometimes families also forget to remove small gold
+ornaments like rings or nose pins, and those get washed away, too.
+
+This ends up in the hands of the collectors, who put in about seven hours a day
+to collect ash. And if luck’s on their side, they can extract gold from these
+remains, earning between ₹10,000 and ₹15,000 daily.
+
+This practice isn’t regulated either, but it hasn’t sparked much controversy in
+India, perhaps because it supports the livelihoods of the Dom community, who
+dedicate long hours to collecting gold from ashes of the deceased. Should this
+be regulated as well?
+
+Let us know what you think!
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+24th of September, 1869 ― A gold scandal sparks Black Friday
+
+On this day something big went down in the US financial world, an event that
+would later be known as “Black Friday”.8
+
+And no, it wasn’t about shopping.
+
+This Black Friday was about gold and two shrewd financiers, Jay Gould and James
+Fisk, who nearly broke Wall Street with a sneaky plan to corner the gold market.
+9
+
+Their plan was simple ― buy enough gold to drive prices sky-high, and sell for
+huge profits.
+
+Now, at the time, gold was key to international trade. However, after the US
+went off the gold standard (a system that connects the value of a currency to a
+fixed amount of gold) during the Civil War, Congress issued paper money called
+greenbacks or dollars to help fund the war. So, for a while, gold and greenbacks
+were both in circulation, competing for dominance.
+
+And here’s the kicker. There wasn’t much gold around, only about $20 million at
+any given time. So, Gould saw an opportunity to exploit this limited supply.
+
+He teamed up with Fisk and quietly planned to buy gold to create scarcity.
+
+But there was a catch. The US government held a significant portion of the
+country’s gold. And if President Ulysses S. Grant decided to release some, the
+market would crash, ruining their scheme.
+
+To keep the government from selling, Gould and Fisk cosied up to Abel Corbin,
+President Grant’s brother-in-law, and tried to influence policy.10 And it may
+have worked for a while.
+
+By late September, gold prices were at record highs, and speculators on Wall
+Street were starting to panic.
+
+But on September 24, 1869, President Grant got wind of the manipulation and
+ordered the Treasury to release $4 million worth of gold. The bubble burst,
+prices plummeted, and chaos hit Wall Street. Investors were wiped out, firms
+went bankrupt and the stock market took a major hit.
+
+Surprisingly, Gould managed to escape with some profit, while the rest of the
+market was left in ruins. Black Friday became a wake-up call, showing how easily
+unchecked speculation could destabilise financial markets, sparking calls for
+stronger regulations.
+
+Readers Recommend 🗒️
+
+This week, Tripti Joshi from our content team recommends listening to The Man
+Enough Podcast [https://manenough.com/podcast/], hosted by filmmaker and actor
+Justin Baldoni, journalist Liz Plank and Wayfarer Studios CEO Jamey Heath. It’s
+all about mental health and what it really means to be human in today’s world.
+Tripti’s favourite episode features guest Alok Vaid Menon, and she says it’s a
+must-listen!
+
+And if you end up enjoying this podcast, you can thank Tripti for the rec. We’ve
+thanked her already. 😁
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winner of our previous weekly quiz. And the winner is…
+🥁
+
+Durga Prasad Palacharla! Congratulations. Keep an eye on your inbox and we’ll
+get in touch with you soon to send over your Finshots merch. And for the rest of
+you, we’ve moved the quiz to our weekly wrapup
+[https://finshots.in/archive/weekly-wrapup-sensex-changes-rejig-coldplay-ticket-frenzy-laapata-ladies-oscar-nomination-big-tech-carbon-neutral-no-oil-renewable-energy-starbucks-trent-bajaj-finserv/]
+. So make sure you answer all the questions correctly by 12 noon on October 5,
+2024 (Saturday) and tune in here next week to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20Chhota%20Bheem%2C%20Japan's%20spooky%20business%20and%20more.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-japan-turning-the-dead-into-gold-cremation-chhota-bheem-oscar-academy-awards-2025-laapataa-ladies-black-friday-zomato-blinkit-akriti-chopra]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/sunny-side-up-japan-turning-the-dead-into-gold-cremation-chhota-bheem-oscar-academy-awards-2025-laapataa-ladies-black-friday-zomato-blinkit-akriti-chopra] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sunny-side-up-japan-turning-the-dead-into-gold-cremation-chhota-bheem-oscar-academy-awards-2025-laapataa-ladies-black-friday-zomato-blinkit-akriti-chopra&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20Chhota%20Bheem%2C%20Japan's%20spooky%20business%20and%20more.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Sources: Hindustan Times [1
+[https://www.hindustantimes.com/entertainment/bollywood/chhota-bheem-and-the-curse-of-damyaan-animal-kalki-2898-ad-how-laapataa-ladies-bizarre-contenders-in-oscars-race-101727185172845.html]
+] [7
+[https://www.hindustantimes.com/india-news/from-ashes-to-gold-quest-for-livelihood-at-a-varanasi-ghat-101661711896903.html]
+], The Times of India [2
+[https://timesofindia.indiatimes.com/etimes/trending/laapataa-ladies-to-represent-india-at-the-oscars-know-movies-selection-process-for-oscars/articleshow/113665704.cms]
+], Nikkei Asia [3
+[https://asia.nikkei.com/Spotlight/Society/Who-gets-the-gold-from-cremated-remains-In-Japan-some-cities-do]
+], World Population Review [4
+[https://worldpopulationreview.com/country-rankings/cremation-rate-by-country]],
+BBC [5 [https://www.bbc.com/news/uk-northern-ireland-44643617]], Pulvis [6
+[https://www.pulvisurns.com/blogs/news/cremations-are-on-the-rise-which-countries-are-leaders#:~:text=the%20traditional%20funeral.-,Popularity%20of%20Cremation%20Globally,religions%20as%20in%20other%20places.]
+], History [8
+[https://www.history.com/news/the-black-friday-gold-scandal-145-years-ago]],
+Britannica Money [9 [https://www.britannica.com/money/Black-Friday-1869]], PBS [
+10 [https://www.pbs.org/wgbh/americanexperience/features/grant-black-friday/]]
+
+
+--------------------------------------------------------------------------------
+
+🚨 Get a Term Plan Now OR Lose This Key Feature
+By 30th September, many prominent life insurers will significantly dilute or
+remove a key feature of term insurance plans — the Critical Illness (CI) Rider.
+
+With a CI rider, you and your family are given a lump sum if you're diagnosed
+with a critical illness — giving you enough financial strength to tide over the
+crisis.
+
+The good news is that if you lock in your plan now, most insurers are still
+offering the original benefits of this rider.
+
+Click here to speak to our team [https://ditto.sh/fchml2] at Ditto for
+spam-free, term insurance guidance.
+--===============8848409389024149664==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+23bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/KWgvszElCcfBEkC-Q7iDo=
+AnDH9Y=3D393"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Japan turning the dead into gold, Chhota Bheem=E2=80=
+=99s audacity and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/cremation.j=
+pg" alt=3D"=F0=9F=8D=B3 Japan turning the dead into gold, Chhota Bheem=E2=
+=80=99s audacity and more=E2=80=A6 | Finshots Daily Newsletter" style=3D"wi=
+dth:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>So, <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-should-the-oscars-matt=
+er-to-laapataa-ladies-anyway-aamir-khan-kiran-rao-academy-awards-all-we-ima=
+gine-as-light-jyoti-deshpande-yash-raj-films%2F/1/010001923bdbf7df-3bc1d18c=
+-5c38-47d5-849f-46cf017c41bb-000000/tfSgLq0duyFnVr0NJZrlD7ULCdA=3D393" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><em>Laapataa Ladies</em></a> snagged the spot as India=E2=80=
+=99s official entry to the Oscars 2025 this week. And sure, the controversy=
+ around it is still buzzing, with some people questioning whether it truly =
+deserves the spot.</p><p>But let=E2=80=99s put that aside for a while. Beca=
+use we have to talk about something even wilder.</p><p><em>Chhota Bheem</em=
+>.</p><p>Yup! The cartoon kid who powers up on laddus (delicious round Indi=
+an sweets) just like Popeye does with spinach, and then goes on to smash vi=
+llains. Well, turns out he and his gang had a movie based on them. And beli=
+eve it or not, they dared to throw their hat in the ring for the Oscars.<su=
+p>1</sup></p><p>Why, you ask?</p><p>Well=E2=80=A6 why not?</p><p>The Film F=
+ederation of India (FFI) invites any filmmaker whose film has been released=
+ in India during the qualifying period (November 2023 to September 2024) to=
+ submit it for Oscars consideration.<sup>2</sup> And the movie just needs t=
+o hit a few basic checkboxes. It needs to be at least 40 minutes long, most=
+ly in a non-English language and have a 7-day run in theatres. Oh, and pay =
+=E2=82=B91.25 lakh as the entry fee. That=E2=80=99s it! So, pretty much any=
+one can make the cut.</p><p>And that=E2=80=99s how <em>Chhota Bheem and the=
+ Curse of Damyaan</em> ended up on the list. Maybe they were aiming to take=
+ Indian action films to the world stage. Who knows? Either way, you=E2=80=
+=99ve got to admire that level of boldness. And hey, wouldn=E2=80=99t we al=
+l love to have that kind of confidence in life?</p><p><strong>Here's a soun=
+dtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3=
+Fv=3D_ewU3NpB9gY/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-00=
+0000/JMWaKc0Frvbg1GGeLD4cs2KF5l8=3D393" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">Dream to keep us =
+going</a> by Easy Wanderlings</p><p>Ready to roll?</p><p><strong>What caugh=
+t our eye this week =F0=9F=91=80</strong></p><p><em>Japan=E2=80=99s turning=
+ the dead into gold. Wait=E2=80=A6 what???</em></p><p>We know that headline=
+ sounds a bit spooky. But trust us, this is about business. Japan=E2=80=99s=
+ cities are earning some serious extra cash by extracting precious metals f=
+rom cremated remains.<sup>3</sup> Yes, you heard that right!</p><p>You see,=
+ Japan has the world=E2=80=99s highest cremation rate of nearly 100%.<sup>4=
+</sup> Over 1.5 million people are cremated every year, and during the proc=
+ess, some valuable materials don=E2=80=99t burn away completely. Think impl=
+ants like titanium hips, stainless steel bone screws and even gold teeth. S=
+o the ashes leave behind valuable metals like gold, silver, platinum, palla=
+dium and more.</p><p>And about half of Japan=E2=80=99s 88 major cities are =
+scooping them up, selling the metals and pocketing around =C2=A56.5 billion=
+ (about $45 million) over the last five years. This money goes straight int=
+o the cities=E2=80=99 coffers to help cover cremation costs.</p><p>But you =
+can imagine that many families feel uneasy about their loved ones being a s=
+ource of profit after death. So this practice has sparked quite a bit of co=
+ntroversy.</p><p>Some Japanese citizens want laws to ensure that the dead a=
+re treated with respect like how other countries like the UK, already have =
+regulations for recycling metals from cremations.<sup>5</sup> And if that h=
+appens, Japan may soon have to follow suit. Cities might need permission fr=
+om families before extracting and selling off precious metals from ashes of=
+ the dead. And that could potentially shrink their extra income.</p><p>And =
+guess who else has a similar practice?</p><p>India of course.</p><p>India h=
+as one of the highest cremation rates in the world too, sitting at around 7=
+5%.<sup>6</sup> In Varanasi, you=E2=80=99ll find people working on the crem=
+ation ghats, sifting through ashes washed into the river.<sup>7</sup></p><p=
+>That=E2=80=99s because in Hinduism, there=E2=80=99s a belief that placing =
+gold in the mouth, nostrils or ears of the deceased helps protect the soul =
+on its journey to the afterlife. Besides, sometimes families also forget to=
+ remove small gold ornaments like rings or nose pins, and those get washed =
+away, too.</p><p>This ends up in the hands of the collectors, who put in ab=
+out seven hours a day to collect ash. And if luck=E2=80=99s on their side, =
+they can extract gold from these remains, earning between =E2=82=B910,000 a=
+nd =E2=82=B915,000 daily.</p><p>This practice isn=E2=80=99t regulated eithe=
+r, but it hasn=E2=80=99t sparked much controversy in India, perhaps because=
+ it supports the livelihoods of the Dom community, who dedicate long hours =
+to collecting gold from ashes of the deceased. Should this be regulated as =
+well?</p><p>Let us know what you think!</p><p><strong>Infographic =F0=9F=93=
+=8A</strong></p><!--kg-card-begin: image--><figure class=3D"kg-card kg-imag=
+e-card"><img src=3D"https://cdn.finshots.app/images/2024/09/Akriti-Chopra-V=
+3-1.png" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5=
+em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--=
+><p><strong>This Day in Financial History =F0=9F=93=9C</strong></p><p><em>2=
+4th of September, 1869 =E2=80=95 A gold scandal sparks Black Friday</em></p=
+><p>On this day something big went down in the US financial world, an event=
+ that would later be known as =E2=80=9CBlack Friday=E2=80=9D.<sup>8</sup></=
+p><p>And no, it wasn=E2=80=99t about shopping.</p><p>This Black Friday was =
+about gold and two shrewd financiers, Jay Gould and James Fisk, who nearly =
+broke Wall Street with a sneaky plan to corner the gold market.<sup>9</sup>=
+</p><p>Their plan was simple =E2=80=95 buy enough gold to drive prices sky-=
+high, and sell for huge profits.</p><p>Now, at the time, gold was key to in=
+ternational trade. However, after the US went off the gold standard (a syst=
+em that connects the value of a currency to a fixed amount of gold) during =
+the Civil War, Congress issued paper money called greenbacks or dollars to =
+help fund the war. So, for a while, gold and greenbacks were both in circul=
+ation, competing for dominance.</p><p>And here=E2=80=99s the kicker. There =
+wasn=E2=80=99t much gold around, only about $20 million at any given time. =
+So, Gould saw an opportunity to exploit this limited supply.</p><p>He teame=
+d up with Fisk and quietly planned to buy gold to create scarcity.</p><p>Bu=
+t there was a catch. The US government held a significant portion of the co=
+untry=E2=80=99s gold. And if President Ulysses S. Grant decided to release =
+some, the market would crash, ruining their scheme.</p><p>To keep the gover=
+nment from selling, Gould and Fisk cosied up to Abel Corbin, President Gran=
+t=E2=80=99s brother-in-law, and tried to influence policy.<sup>10</sup> And=
+ it may have worked for a while.</p><p>By late September, gold prices were =
+at record highs, and speculators on Wall Street were starting to panic.</p>=
+<p>But on September 24, 1869, President Grant got wind of the manipulation =
+and ordered the Treasury to release $4 million worth of gold. The bubble bu=
+rst, prices plummeted, and chaos hit Wall Street. Investors were wiped out,=
+ firms went bankrupt and the stock market took a major hit.</p><p>Surprisin=
+gly, Gould managed to escape with some profit, while the rest of the market=
+ was left in ruins. Black Friday became a wake-up call, showing how easily =
+unchecked speculation could destabilise financial markets, sparking calls f=
+or stronger regulations.</p><p><strong>Readers Recommend =F0=9F=97=92=EF=B8=
+=8F</strong></p><p>This week, Tripti Joshi from our content team recommends=
+ listening to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fmanenough.com%2Fpodcast%2F/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f=
+-46cf017c41bb-000000/K7nLGNe84AV5urApt1EP_37a0ys=3D393" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">T=
+he Man Enough Podcast</a>, hosted by filmmaker and actor Justin Baldoni, jo=
+urnalist Liz Plank and Wayfarer Studios CEO Jamey Heath. It=E2=80=99s all a=
+bout mental health and what it really means to be human in today=E2=80=99s =
+world. Tripti=E2=80=99s favourite episode features guest Alok Vaid Menon, a=
+nd she says it=E2=80=99s a must-listen!</p><p>And if you end up enjoying th=
+is podcast, you can thank Tripti for the rec. We=E2=80=99ve thanked her alr=
+eady. =F0=9F=98=81</p><h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:2=
+6px; font-weight:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=
+=A9</h3><p>It=E2=80=99s time to announce the winner of our previous weekly =
+quiz. And the winner is=E2=80=A6<strong>=F0=9F=A5=81</strong></p><p><strong=
+>Durga Prasad Palacharla!</strong> Congratulations. Keep an eye on your inb=
+ox and we=E2=80=99ll get in touch with you soon to send over your Finshots =
+merch. And for the rest of you, we=E2=80=99ve moved the quiz to our <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fa=
+rchive%2Fweekly-wrapup-sensex-changes-rejig-coldplay-ticket-frenzy-laapata-=
+ladies-oscar-nomination-big-tech-carbon-neutral-no-oil-renewable-energy-sta=
+rbucks-trent-bajaj-finserv%2F/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46=
+cf017c41bb-000000/7itI_M4waJ3yW9XIs6nEyrcAzIQ=3D393" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">week=
+ly wrapup</a>. So make sure you answer all the questions correctly by 12 no=
+on on October 5, 2024 (Saturday) and tune in here next week to check if you=
+ got lucky.</p><p>Anyway, that=E2=80=99s it from us this week. We=E2=80=99l=
+l see you next Sunday!</p><p>Until then, don=E2=80=99t forget to tell us wh=
+at you thought of today=E2=80=99s newsletter. And send us your book, music,=
+ business movies, documentaries or podcast recommendations. We=E2=80=99ll f=
+eature them in the newsletter! Just hit reply to this email (or if you=E2=
+=80=99re reading this on the web, drop us a message: <a href=3D"mailto:morn=
+ing@finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">morning@finshots.in</a>).</p><p>=F0=9F=
+=96=96=F0=9F=8F=BD</p><p><em>Don't forget to share this edition on <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%=
+2520talk%2520about%2520Chhota%2520Bheem%252C%2520Japan's%2520spooky%2520bus=
+iness%2520and%2520more.%2520https%253A%252F%252Ffinshots.in%252Farchive%252=
+Fsunny-side-up-japan-turning-the-dead-into-gold-cremation-chhota-bheem-osca=
+r-academy-awards-2025-laapataa-ladies-black-friday-zomato-blinkit-akriti-ch=
+opra/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/5RiFLUT=
+G2G9oESWEvAMrGH8GFD8=3D393" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fshar=
+eArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fsunny-si=
+de-up-japan-turning-the-dead-into-gold-cremation-chhota-bheem-oscar-academy=
+-awards-2025-laapataa-ladies-black-friday-zomato-blinkit-akriti-chopra/1/01=
+0001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/mTissUAX3Jbi6NTI=
+REZILw6NbIo=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%=
+3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-japan-turning-the=
+-dead-into-gold-cremation-chhota-bheem-oscar-academy-awards-2025-laapataa-l=
+adies-black-friday-zomato-blinkit-akriti-chopra%26via=3Dfinshots%26text=3DA=
+%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%=
+2520Chhota%2520Bheem%252C%2520Japan's%2520spooky%2520business%2520and%2520m=
+ore./1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/F8AJv_X=
+CyyhGouio56rvd-r6yM0=3D393" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=
+=A2 Ready for even more simplified updates? Dive into Finshots TV, our YouT=
+ube channel, where we break down the latest in business and finance into ea=
+sy-to-understand videos =E2=80=94 just like our newsletter, but with visual=
+s!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001923bdb=
+f7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/QExYnApdHjzSYQ50InmB99CdhE=
+k=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">here</a> to hit that subscribe button and join t=
+he Finshots community today!</p><p><em>Sources: Hindustan Times [<a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustantimes=
+.com%2Fentertainment%2Fbollywood%2Fchhota-bheem-and-the-curse-of-damyaan-an=
+imal-kalki-2898-ad-how-laapataa-ladies-bizarre-contenders-in-oscars-race-10=
+1727185172845.html/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-=
+000000/ZGV2q6CDy0UhD9MkozQf4cScnx8=3D393" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">1</a>] [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustanti=
+mes.com%2Findia-news%2Ffrom-ashes-to-gold-quest-for-livelihood-at-a-varanas=
+i-ghat-101661711896903.html/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf=
+017c41bb-000000/my1SbZNiyMDH8OLBHnQbvQ7_m9U=3D393" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">7</a>]=
+, The Times of India [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Ftimesofindia.indiatimes.com%2Fetimes%2Ftrending%2Flaapataa-la=
+dies-to-represent-india-at-the-oscars-know-movies-selection-process-for-osc=
+ars%2Farticleshow%2F113665704.cms/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849=
+f-46cf017c41bb-000000/qr1tHeUexc6Ye4jX_8A43Z4nVnw=3D393" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+2</a>], Nikkei Asia [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fasia.nikkei.com%2FSpotlight%2FSociety%2FWho-gets-the-gold-from=
+-cremated-remains-In-Japan-some-cities-do/1/010001923bdbf7df-3bc1d18c-5c38-=
+47d5-849f-46cf017c41bb-000000/n3AVZxDoy0TPYjHRLys2_Ehj22M=3D393" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">3</a>], World Population Review [<a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fworldpopulationreview.com%2Fcountry-rankin=
+gs%2Fcremation-rate-by-country/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-4=
+6cf017c41bb-000000/k9a2goULguFth9PIe0O597CbKqU=3D393" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">4</=
+a>], BBC [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.bbc.com%2Fnews%2Fuk-northern-ireland-44643617/1/010001923bdbf7df-3bc1=
+d18c-5c38-47d5-849f-46cf017c41bb-000000/Knok6BDPFEb44YQr8Nxd6Hya8g0=3D393" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">5</a>], Pulvis [<a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.pulvisurns.com%2Fblogs%2Fnews%2Fcremations-ar=
+e-on-the-rise-which-countries-are-leaders%23:~:text=3Dthe%2520traditional%2=
+520funeral.-,Popularity%2520of%2520Cremation%2520Globally,religions%2520as%=
+2520in%2520other%2520places./1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46c=
+f017c41bb-000000/5ivn0RF7snT4j3blg_kHSkLK9ns=3D393" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">6</a>=
+], History [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.history.com%2Fnews%2Fthe-black-friday-gold-scandal-145-years-ago/1/=
+010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/wkolF3PHMRDrVp=
+VWITbAMAPttVw=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">8</a>], Britannica Money [<a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.britannica.com=
+%2Fmoney%2FBlack-Friday-1869/1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46c=
+f017c41bb-000000/jqI9FH99L8HUTyZGmRROt6VKDlI=3D393" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">9</a>=
+], PBS [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.pbs.org%2Fwgbh%2Famericanexperience%2Ffeatures%2Fgrant-black-friday%2F/=
+1/010001923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/TrGBDMqfWiSY=
+JhIfRr3oertzkEo=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">10</a>]</em></p><!--kg-card-begin:=
+ hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; h=
+eight:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-get-a-term-plan-now-=
+or-lose-this-key-feature" style=3D"font-size:26px; font-weight:700; margin:=
+0.5em 0 0.2em">=F0=9F=9A=A8 Get a Term Plan Now OR Lose This Key Feature</h=
+3><p>By 30th September, many prominent life insurers will significantly dil=
+ute or remove a key feature of term insurance plans =E2=80=94 the Critical =
+Illness (CI) Rider.</p><p>With a CI rider, you and your family are given a =
+lump sum if you're diagnosed with a critical illness =E2=80=94 giving you e=
+nough financial strength to tide over the crisis.</p><p>The good news is th=
+at if you lock in your plan now, most insurers are still offering the origi=
+nal benefits of this rider.</p><p><a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fditto.sh%2Ffchml2/1/010001923bdbf7df-3bc1d18c-5c3=
+8-47d5-849f-46cf017c41bb-000000/7NX_v1Mj6PBg_XhPCOkXoXNsIv4=3D393" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">Click here to speak to our team</a> at Ditto for spam-free, term =
+insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001923bdbf7df-3bc1d18c-5c38-47d5-84=
+9f-46cf017c41bb-000000/9crfV6gpmX9gOGerdKjjIqPmYug=3D393" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001923bdbf7df-3bc1d18c-5c38-47d=
+5-849f-46cf017c41bb-000000/6o_TVP4EoAyaTAXMR_TbGzFeInE=3D393" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001923b=
+dbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/bSkGATllyw4kAhh-EsXqSurA=
+B1c=3D393" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F10e5552d-bfdd-4f6a-b34c-cefb8676651d%2F/1/010001=
+923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/rlDrP2XgXhH4KfeIPLim=
+QER8sqI=3D393" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+923bdbf7df-3bc1d18c-5c38-47d5-849f-46cf017c41bb-000000/zvC08569px7DhE7n5B1C=
+4PPgWts=3D393" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8848409389024149664==--

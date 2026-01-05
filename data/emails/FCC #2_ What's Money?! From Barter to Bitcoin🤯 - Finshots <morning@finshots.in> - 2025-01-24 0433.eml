@@ -1,0 +1,736 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:100f:b0:1ce:d89e:f2a5 with SMTP id nk15csp632405pzb;
+        Thu, 23 Jan 2025 19:33:36 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHl4Jy9iq2NVzMBewlHBSxZREJPWTpTsmuP/gVqyrElomqQfb7PQLJFD4noHC4mgt0NxjOJ
+X-Received: by 2002:a05:6214:408:b0:6d8:9065:2033 with SMTP id 6a1803df08f44-6e1b2213e69mr473471716d6.31.1737689615970;
+        Thu, 23 Jan 2025 19:33:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1737689615; cv=none;
+        d=google.com; s=arc-20240605;
+        b=CCKqIjczBg7jd8PFjfJxpvShDErSGgGSsRxi4rk9DYb3C4Yr/IpxqU/hMRno/U6IMj
+         OJMlp9KWtoiMtNC8Gh0as23LHKA52Vc1vV1Ov+mS78yiA0RBwCeUO8uFen8CBGBuvoub
+         sDkUIKUAqLmAQTHwCr6uZ4qyAD+CaBqcR30847gimZHEje4wb6LqkBqqzSW9lE+b23uK
+         flfIWuOHV2nb0WtSaJ/TUPNVMlm1Hknf1Xswq1mBm5PY2BdMAlkYl/2X/aEwOmCoGAco
+         WzncOlrEWPYqrvrGgqPgHo9sbSwhrFWVCNppKNQoVAtxgbBPjDyVIwhg30adPB+0dit3
+         GL3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=d4d59NQaE+3syPsAfJUtVRarwPfYAkKBi1IE/oAKBHc=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=UpbiM7L1qBZB/owzGuN87AB6i0SWd2BlPiaGw+hcTYMRXKZH4+p71SwGDKWAxHbU2C
+         R4ttd4DvsNCtuGMXOP+4U0DCa2VcrrnJtHY59xjaggH76zXF09xgv70NfCGOwCzPY+3h
+         OB9dKKDA7lyJNMhBLq6t4nP7H7llMZ5Jmma2zAIq79ptjthX5TtB37MNq/6P9qvgr+KK
+         LF6Bvq8vvwQwarAJV5Sa8FNr0ZsuAzDeEGTiqKyBPSx2hQ63Bq9+cJRDaUfxarWbdVZe
+         R4Vd+u6erh1qKx97WASGjbIqCzNkQ3yurPI6G/TJAzAwlmU0ZA4AiwVOzE6GT7iu9O7G
+         1f5g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=oV9zLBGl;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=MntBq5GH;
+       spf=pass (google.com: domain of 01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) smtp.mailfrom=01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@mailer.finshots.in
+Return-Path: <01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@mailer.finshots.in>
+Received: from a11-141.smtp-out.amazonses.com (a11-141.smtp-out.amazonses.com. [54.240.11.141])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6e20613408dsi12542296d6.471.2025.01.23.19.33.35
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 23 Jan 2025 19:33:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) client-ip=54.240.11.141;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=oV9zLBGl;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=MntBq5GH;
+       spf=pass (google.com: domain of 01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) smtp.mailfrom=01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1737689615;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=SgxDZ7CnQBzBdqk1V/bzbB9yActe8/CLQWK/+owtA9w=;
+	b=oV9zLBGlaGKrn97DZEP4CyuHZD+IgiF3Y4Dkr8kDK6zxAFlYZVqF6UKOYG9pn2Ws
+	YUX40RSvhTXS3WRbp4mWX2Q/2IjCxLxbvXjlAAaa0NtHeX6n8ApraF9DUa+0o1lyd0s
+	d2r5JhuZTgv7F5AExxXfUULKJGazHCw0JV5k4eRc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1737689615;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=SgxDZ7CnQBzBdqk1V/bzbB9yActe8/CLQWK/+owtA9w=;
+	b=MntBq5GHKGZMmAH6lQJdayIx35ZOgTm9ptfdDNTXEEIHfW4EWXlK1hDyckRA6wBy
+	GImudDoHI2IS2TgpGjwoRiJC1DbnUZ0bOL/U4o394ECfyjTiF3ybuqGNI85fMu0Zzy/
+	HR7Elhr83PPj4dc+XRQGfqnVSDx10UxRyFv7Gaxk=
+Content-Type: multipart/alternative;
+ boundary="===============7123270369369906852=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?FCC_=232=3A_What=27s_Money=3F!_From_Barter_to_Bitcoin=F0=9F=A4=AF?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 24 Jan 2025 03:33:35 +0000
+Message-ID: <01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.24-54.240.11.141
+
+--===============7123270369369906852==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In the first part of Finshots Cracks Crypto, we went over the basics of blockchain and Bitcoin. 
+
+Now it’s time to take a step back. In this second story, we tell you about the evolution of money itself. From barter systems and gold to paper money, we’ll see how societies have redefined value and trust over centuries. And where Bitcoin fits into this fascinating journey.
+
+Ready to roll?
+
+
+The Story
+
+I was a kid when I first realised that money was more than coins or paper—it was an idea, a construct.
+
+So it was the late 90s, and ATMs had just begun to pop up across India. For a kid like me, though, money was only as real as the crumpled notes in my mom’s purse. That illusion shattered one day at a park when I wanted an ice cream. My mom checked her wallet and came up empty. But then she pulled out a plastic card and said, “I’ve got your back.” We walked to an ATM, and what I saw next was pure magic…a machine that spat out cash just because my mom punched in a few numbers. "Is there a secret tunnel to the bank?", my mind raced. She smiled and explained the basics.
+
+But the questions wouldn’t stop swirling in my head: “How does this money thing really work? If it’s so easy to get money, why do we not have more of it? And why can’t everyone have as much as they want?” My mom, amused by my curiosity, told me, “Keep those questions alive, and one day you’ll understand.” Then she dropped a word that stuck with me: “inflation” (or “mehengai” as she called it). It was her way of saying, “There’s more to this money game than meets the eye.”
+
+So I kept digging. With every question, every new fact, the rabbit hole of money’s mysteries grew deeper. It wasn’t just coins, notes, or ATMs anymore. It was about history, human behaviour, and how societies agreed to trust abstract ideas that held the world together.
+
+In high school, our economics teacher told us about a fascinating experiment with primates and their introduction to the concept of money. So, chimpanzees, in various studies, were taught to use specific stones as a currency to trade for bananas. And what happened next? They quickly learned to game the system. Some invented “armed robbery”, stealing stones from weaker chimps to secure their bananas. Others figured out that they could exchange favours, including sexual ones, for stones. It was both amusing and unsettling to see how quickly they mimicked human behaviour, using money as a tool for power and exchange.
+
+The point here?
+
+Money isn’t just coins or bills but an abstract form of communication, a way for humans to agree on and exchange value. Think of it as the glue that holds civilisations together. And that’s probably why money is fundamentally a social construct — because it relies on shared trust. At its most basic level, money helps us exchange things we agree have equal worth, creating the social bonds that make trade, cooperation, and even societies possible.
+
+So it’s no surprise that when I think about Bitcoin today, I’m amazed at how far we’ve come in redefining money.
+
+But to understand its significance, we need to rewind to where it all began. To the very roots of value, trust and exchange. Let’s jump in…
+
+Barter
+
+Now money, in its earliest form, was about survival. Imagine a time when barter was the way to trade. Apples for fish, wheat for milk. On paper, it sounds simple, but it had a glaring flaw. Economists call it the "double coincidence of wants”—you had to want exactly what the other person was offering, and vice versa. If a farmer wants fish, but the fisherman doesn’t need wheat, the trade collapses right there. And even when the trade worked, goods like cows or sacks of grain were bulky, perishable, and often indivisible. What if you only needed half a cow? Tricky, no? All this made barter messy and limited trade to local exchanges.
+
+So humanity moved on to...
+
+Collectibles
+
+Shells, beads, feathers and even stones. And it was here when money became an abstraction for the first time. How? It wasn’t about something you could eat or directly use, but about something people agreed had value. In that sense, this was revolutionary, the first major technological leap in the story of money.
+
+These collectibles were durable, divisible and portable, making trade easier than ever before. But there was a catch: abundance. If anyone could find or make more of these items, their value would just collapse. They couldn’t hold value over time. Plus, it was also difficult to trade outside of established communities because each of them had a different collectible of their own which they termed as money.
+
+So, the search for something scarcer and uniform led humanity to...
+
+Gold
+
+And you’ve to hold on to your seats, because this is one of the most popular abstractions that money saw at a larger level – to use precious metals to express value.
+
+Gold checked all the boxes. Shiny and durable, easy to divide and transport (at least when compared to a rock), and most importantly, scarce. Its universal use as jewellery added intrinsic value, and its adoption by powerful rulers through taxation gave it legitimacy. Gold became the first universally accepted form of money, enabling trade across nations and creating unprecedented wealth.
+
+So yeah, two big revolutions for money. And then nothing happens for hundreds of years.
+
+But as trade and globalisation grew, societies realised that gold wasn’t perfect. Imagine trying to carry enough gold coins to buy a ship. Impractical, yes?
+
+So humankind came up with a brilliant idea then – if we can deposit this gold with someone trustworthy, they can give us a promise note saying we have this gold in this trustworthy vault. We can then trade this paper instead of gold!!! It would solve a ton of our problems.
+
+And that idea led to the invention of – you guessed it...
+
+Paper Money
+
+Paper money was a BIG deal.
+
+You think people are freaking out about cryptocurrencies today? Think how much they must have been terrified about paper money! 
+
+It was unfathomable for many because well, the paper didn’t have any value. It was nothing that they had imagined as money before. And it took hundreds of years before paper money became globally acceptable.
+
+Now, initially, paper notes were backed by gold reserves. You could exchange them for a fixed amount of gold. 
+
+So each note was essentially a promise that it could be exchanged for a specific amount of gold stored in central bank vaults. This system gave people trust in paper money, as it was directly tied to something tangible and scarce. Central banks would print money only equivalent to the gold they held, ensuring stability. This principle was officially established during the Bretton Woods Agreement in 1944, which pegged global currencies to the US dollar, itself tied to gold. 
+
+Thus it created a system where the trust in paper money was intrinsically linked to the gold reserves backing it. But this wasn’t just an economic strategy; it was a psychological one. The connection to gold made people believe in the value of the notes, anchoring the abstract concept of money to something real.
+
+However, the abandonment of the gold standard marked a seismic shift in the story of money. It led us to what we today call...
+
+Fiat Money
+
+You see, in 1971, under US President Richard Nixon, the US decoupled the dollar from gold entirely. This decision, driven by rising deficits from the Vietnam War and domestic spending, was meant to stabilise the economy but had far-reaching consequences. 
+
+Governments could now print money freely. And this eroded the natural checks that gold once imposed. The shift fundamentally altered the dynamics of money, transforming it into a tool of policy rather than a store of value, and set the stage for the financial instabilities like soaring inflation, mounting national debts and inequities we grapple with today.
+
+The removal of the gold standard was a turning point in monetary history. It was then when the US dollar emerged as the world’s reserve currency, largely because of America’s post-World War II economic dominance. And even when the US unilaterally ended this system in 1971, the dollar’s dominance remained.
+
+Why? Trust. Despite its flaws, the dollar was backed by the strength of the US economy. It became a new kind of social contract.
+
+And then, as the financial system grew, so did the layers of money as a form of abstraction.
+
+Just that way a few decades ago, we saw a new form of money in the form of plastic cards. In fact, the first cards such as the US Diners Club cards were actually paper or cardboard, which were a form of traveller’s cheques. And in case you aren’t familiar with that term, a traveller’s cheque is a type of pre-printed paper currency that you can use instead of cash while travelling. It’s safer than carrying a lot of cash because if you lose it or it gets stolen, you can get a replacement.
+
+And as we progressed, with credit cards, digital banking and now UPI payments, money became more intangible. Most of the money in the world today exists only as numbers on a screen. It’s a breakthrough and it keeps you in wonder. 
+
+Yet, for all its innovation, this system is riddled with huge problems.
+
+That’s because banks don’t operate on a one-to-one reserve system. Instead, they practice something called fractional-reserve banking or a system where they lend out more money than they actually hold. 
+
+For instance, if you deposit ₹100, the bank might keep only ₹10 in reserve and lend out the remaining ₹90. And it doesn’t stop there. Banks also borrow from one another, creating a web of interbank lending that fuels even more debt. This domino effect means that if too many people try to withdraw their money at once, it could trigger a scenario known as “a bank run” and the system can collapse. 
+
+And let me tell you that history is littered with such examples, from the Great Depression in the US to more recent crises in countries like Greece, where citizens lined up at ATMs only to find their accounts frozen or empty. It’s a stark reminder that the money you see on your screen might not actually exist when you need it the most.
+
+So yeah, to say the least, it’s a fragile system prone to collapse. And apart from banks, we have governments manipulate interest rates and print money to solve short-term crises, often at the expense of long-term stability.
+
+The result?
+
+A system that's riddled with problems: centralised control, inflation and inequality.
+
+Enter Bitcoin!
+
+In 2008, an idea called Bitcoin was born and a year later, in 2009, the first bitcoin transaction happened (something called a genesis block on the network). And that’s when the revolutionary journey truly began. It wasn’t just about creating digital money but a complete reinvention of the concept of money itself.
+
+It’s entirely abstract. Forget the shiny gold coins that represent it with a “B” you see in pictures. Bitcoin is formless and shapeless or rather, just mathematical code. You can even hide it in a painting or write it down on paper. This makes it very different and special. And this abstraction is what makes it revolutionary.
+
+No governments. No banks. No middlemen. Just pure code.
+
+So obviously, when I first heard about Bitcoin, I couldn’t wrap my head around it. It was nothing like the money I knew. And so I started comparing it to the characteristics of traditional money and here’s how it went…
+
+Like gold, bitcoin is scarce — only 21 million will ever exist. It’s durable too to an extent as it’s going to be around as long as we have the internet and a decentralised, incentivised network to back it. It’s more portable and divisible than any other form of money we’ve known. But unlike gold, its value isn’t physical. It’s in its network. Every transaction strengthens its dominance and adoption.
+
+And the game-changer? No one can freeze or seize your bitcoin if you hold the private keys yourself. That’s because it’s not controlled by any single authority. Instead, it’s powered by a network of users and computers working together to keep things running smoothly.
+
+So here’s the thumb rule, and the only rule with Bitcoin ownership: Your private keys, your bitcoin!!
+
+(Private keys are like secret passwords that let you access and control your bitcoin. They’re long strings of numbers and letters—usually 64 characters—that keep your bitcoin safe. Without them, no one, not even you, can access your bitcoin.)
+
+This makes it a big deal for financial freedom, especially in authoritarian regimes or during economic crises.
+
+To understand this, let’s think about how money evolved. For centuries, and especially with the invention of modern money, hierarchical institutions like rulers, banks, governments, and other gatekeepers decided how money was used. They held the keys to your actions. Want to send some funds overseas? You’ll need a bank’s approval to accept or deny that request.
+
+Then came the internet, which brought us apps and online services. But even these platforms have gatekeepers.
+
+Bitcoin changed that. Because Bitcoin isn’t a platform, it’s a protocol. You see, platforms need middlemen to work. But protocols like Bitcoin let people deal with each other directly (peer-to-peer interactions). Thus it eliminates the need for gatekeepers.
+
+Bitcoin’s creator, who used the name Satoshi Nakamoto, remains a mystery. But that’s part of its genius. It’s more of a feature than a bug. Why? Well, you can see all of Bitcoin transactions, thanks to its transparent system. But you’ll never know who made those transactions. Because Bitcoin is pseudonymous—that is, its addresses don’t reveal personal identities, unlike bank accounts.
+
+So yeah, Bitcoin is different. Because protocols don’t need sign-ups or permissions. Just code and math. 
+
+When you buy bitcoin, you’re getting access to digital units stored on a decentralised ledger, secured by a public and private key system. Move it off a crypto exchange to a cold wallet (a device or a paper) or even write down your private key, and it’s all under your control.
+
+It’s a system where nodes and participants work together under the same consensus rules. Every participant is equal. No one person or entity controls it.
+
+So essentially, Bitcoin is the first widely adopted, network-centric, protocol-based form of money. Think of it like a universal language for money, opening up endless possibilities. Gold is durable but hard to carry. Paper money is easy to carry but not rare. Fiat money struggles with trust and censorship. Bitcoin scores high across the board.
+
+Its major weakness? It’s young. But with each transaction, it gains legitimacy. All these years, it has survived countless attacks from hackers and governments, yet it goes on to shine brighter with every blow. It’s what they call antifragile—it thrives under pressure.
+
+Sure, we could argue that it is a bubble or too volatile to be money. Maybe. But remember, money has always gone through chaotic changes before becoming stable as you just saw earlier. And volatility could also be a feature of its early stage of adoption, yeah? As more people and institutions adopt this technology, who knows, its price might just stabilise.
+
+So Bitcoin is a simple line of code, but it holds the potential to change how we think about trust, value, and freedom.
+
+Yes, it terrifies a lot. A transformation this fundamental always does.
+
+But as the expression in the US goes, “Possession is nine-tenths of the law”. Well, in bitcoin possession is tenth-tenths of the law. There is no debt. No fake money.
+
+In Bitcoin, possession of private keys is the ultimate proof of ownership, unlike traditional systems where intermediaries often control access to your funds.
+
+If you hold your private keys, your bitcoin is yours. If you don’t, it’s not.
+
+Internet changed many industries with just a few lines of Python code. That’s possibly what’s happening to money with the invention of Bitcoin and cryptocurrencies. 
+
+It’s one mathematical formula (and the only currency with a mathematical formula) that’s changing industries, nations, and how we think about value. And it may very well be years or decades from now that the world understands and accepts this. 
+
+We’ll end this long story on that note.
+
+And in the next one, we’ll explore how Bitcoin goes beyond money—challenging economic systems and even sparking questions about its role in a world run by AI. Stay tuned!
+
+Until next time…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+📢Finshots has a new WhatsApp Channel! If you want the sharpest analysis of all financial news without the jargon, Finshots is the place to be! Click here to join.
+
+
+A whopping 2/3rd of Indians pay for medical expenses from their savings!
+
+Unfortunately, too many Indians have no health insurance or depend on their corporate plans, which can often be inadequate.
+
+This is why Ditto Insurance always tells people to secure a personal comprehensive cover.
+
+If you’re young & healthy, a health insurance plan can be as affordable as ₹10,000 to ₹15,000 a year. Click here to book a FREE call with Ditto’s IRDAI-certified advisors and let them help you find the best plan for your needs!
+--===============7123270369369906852==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+4965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/v_2wWwepHwzBX2Ybc9ayS=
+o5gSkg=3D410"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">FCC #2: What's Money?! From Barter to Bitcoin=F0=9F=A4=AF</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/evolution-o=
+f-money--1-.jpg" alt=3D"FCC #2: What's Money?! From Barter to Bitcoin=F0=9F=
+=A4=AF | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In the </em><=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.=
+in%2Farchive%2Ffinshots-cracks-crypto-1-what-are-blockchain-and-cryptocurre=
+ncy-anyway%2F/1/01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-00000=
+0/1HS_ZE4uxaP-mShZ_NVU1dScCP0=3D410" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))"><u>first part</u></em></a><em style=3D"color:=
+color(var(--darkgrey) l(-5%))"> of  <strong style=3D"color:color(var(--dark=
+grey) l(-5%))">Finshots Cracks Crypto</strong>, we went over the basics of =
+blockchain and Bitcoin.=C2=A0</em></p><p><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">Now it=E2=80=99s time to take a step back. In this second s=
+tory, we tell you about the evolution of money itself. From barter systems =
+and gold to paper money, we=E2=80=99ll see how societies have redefined val=
+ue and trust over centuries. And where Bitcoin fits into this fascinating j=
+ourney.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Ready =
+to roll?</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; displ=
+ay:block; height:1px; padding:0; position:relative; width:100%; margin:20px=
+ 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26p=
+x; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">The Story</strong></h3><p>I was a kid when I first rea=
+lised that money was more than coins or paper=E2=80=94it was an idea, a con=
+struct.</p><p>So it was the late 90s, and ATMs had just begun to pop up acr=
+oss India. For a kid like me, though, money was only as real as the crumple=
+d notes in my mom=E2=80=99s purse. That illusion shattered one day at a par=
+k when I wanted an ice cream. My mom checked her wallet and came up empty. =
+But then she pulled out a plastic card and said, =E2=80=9CI=E2=80=99ve got =
+your back.=E2=80=9D We walked to an ATM, and what I saw next was pure magic=
+=E2=80=A6a machine that spat out cash just because my mom punched in a few =
+numbers. "Is there a secret tunnel to the bank?", my mind raced. She smiled=
+ and explained the basics.</p><p>But the questions wouldn=E2=80=99t stop sw=
+irling in my head: =E2=80=9CHow does this money thing really work? If it=E2=
+=80=99s so easy to get money, why do we not have more of it? And why can=E2=
+=80=99t everyone have as much as they want?=E2=80=9D My mom, amused by my c=
+uriosity, told me, =E2=80=9CKeep those questions alive, and one day you=E2=
+=80=99ll understand.=E2=80=9D Then she dropped a word that stuck with me: =
+=E2=80=9Cinflation=E2=80=9D (or =E2=80=9Cmehengai=E2=80=9D as she called it=
+). It was her way of saying, =E2=80=9CThere=E2=80=99s more to this money ga=
+me than meets the eye.=E2=80=9D</p><p>So I kept digging. With every questio=
+n, every new fact, the rabbit hole of money=E2=80=99s mysteries grew deeper=
+. It wasn=E2=80=99t just coins, notes, or ATMs anymore. It was about histor=
+y, human behaviour, and how societies agreed to trust abstract ideas that h=
+eld the world together.</p><p>In high school, our economics teacher told us=
+ about a fascinating experiment with primates and their introduction to the=
+ concept of money. So, chimpanzees, in various studies, were taught to use =
+specific stones as a currency to trade for bananas. And what happened next?=
+ They quickly learned to game the system. Some invented =E2=80=9Carmed robb=
+ery=E2=80=9D, stealing stones from weaker chimps to secure their bananas. O=
+thers figured out that they could exchange favours, including sexual ones, =
+for stones. It was both amusing and unsettling to see how quickly they mimi=
+cked human behaviour, using money as a tool for power and exchange.</p><p>T=
+he point here?</p><p>Money isn=E2=80=99t just coins or bills but an abstrac=
+t form of communication, a way for humans to agree on and exchange value. T=
+hink of it as the glue that holds civilisations together. And that=E2=80=99=
+s probably why money is fundamentally a social construct =E2=80=94 because =
+it relies on shared trust. At its most basic level, money helps us exchange=
+ things we agree have equal worth, creating the social bonds that make trad=
+e, cooperation, and even societies possible.</p><p>So it=E2=80=99s no surpr=
+ise that when I think about Bitcoin today, I=E2=80=99m amazed at how far we=
+=E2=80=99ve come in redefining money.</p><p>But to understand its significa=
+nce, we need to rewind to where it all began. To the very roots of value, t=
+rust and exchange. Let=E2=80=99s jump in=E2=80=A6</p><figure class=3D"kg-ca=
+rd kg-image-card"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD=
+_4nXd3TBptilDNdDabJU2lOVVWPNU1RxQJo7r1hiI5nQyiY-cSlwljhbCcZUIz58Mjsx7DSZtqC=
+mQywS-Ay7EPOmIMZUXjGDnWkjKuPHY636N-sWOWshY0Xh99_B6GcvqhaoDhJqe0mw?key=3D3Zi=
+ICEYl_CorpiKvrgPWRLbl" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=
+=3D"694" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em =
+auto; max-width:700px"></figure><p><strong style=3D"color:color(var(--darkg=
+rey) l(-5%))"><em style=3D"color:color(var(--darkgrey) l(-5%))">Barter</em>=
+</strong></p><p>Now money, in its earliest form, was about survival. Imagin=
+e a time when barter was the way to trade. Apples for fish, wheat for milk.=
+ On paper, it sounds simple, but it had a glaring flaw. Economists call it =
+the <em style=3D"color:color(var(--darkgrey) l(-5%))">"double coincidence o=
+f wants=E2=80=9D</em>=E2=80=94you had to want exactly what the other person=
+ was offering, and vice versa. If a farmer wants fish, but the fisherman do=
+esn=E2=80=99t need wheat, the trade collapses right there. And even when th=
+e trade worked, goods like cows or sacks of grain were bulky, perishable, a=
+nd often indivisible. What if you only needed half a cow? Tricky, no? All t=
+his made barter messy and limited trade to local exchanges.</p><p>So humani=
+ty moved on to...</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%)=
+)"><em style=3D"color:color(var(--darkgrey) l(-5%))">Collectibles</em></str=
+ong></p><p>Shells, beads, feathers and even stones. And it was here when mo=
+ney became an abstraction for the first time. How? It wasn=E2=80=99t about =
+something you could eat or directly use, but about something people agreed =
+had value. In that sense, this was revolutionary, the first major technolog=
+ical leap in the story of money.</p><p>These collectibles were durable, div=
+isible and portable, making trade easier than ever before. But there was a =
+catch: abundance. If anyone could find or make more of these items, their v=
+alue would just collapse. They couldn=E2=80=99t hold value over time. Plus,=
+ it was also difficult to trade outside of established communities because =
+each of them had a different collectible of their own which they termed as =
+money.</p><p>So, the search for something scarcer and uniform led humanity =
+to...</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Gold</em></strong></p><p>And you=
+=E2=80=99ve to hold on to your seats, because this is one of the most popul=
+ar abstractions that money saw at a larger level =E2=80=93 to use precious =
+metals to express value.</p><p>Gold checked all the boxes. Shiny and durabl=
+e, easy to divide and transport (at least when compared to a rock), and mos=
+t importantly, scarce. Its universal use as jewellery added intrinsic value=
+, and its adoption by powerful rulers through taxation gave it legitimacy. =
+Gold became the first universally accepted form of money, enabling trade ac=
+ross nations and creating unprecedented wealth.</p><p>So yeah, two big revo=
+lutions for money. And then nothing happens for hundreds of years. </p><p>B=
+ut as trade and globalisation grew, societies realised that gold wasn=E2=80=
+=99t perfect. Imagine trying to carry enough gold coins to buy a ship. Impr=
+actical, yes?</p><p>So humankind came up with a brilliant idea then =E2=80=
+=93 if we can deposit this gold with someone trustworthy, they can give us =
+a promise note saying we have this gold in this trustworthy vault. We can t=
+hen trade this paper instead of gold!!! It would solve a ton of our problem=
+s.</p><p>And that idea led to the invention of =E2=80=93 you guessed it...<=
+/p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">Paper Money</em></strong></p><p>Paper mo=
+ney was a BIG deal.</p><p>You think people are freaking out about cryptocur=
+rencies today? Think how much they must have been terrified about paper mon=
+ey!=C2=A0</p><p>It was unfathomable for many because well, the paper didn=
+=E2=80=99t have any value. It was nothing that they had imagined as money b=
+efore. And it took hundreds of years before paper money became globally acc=
+eptable.</p><p>Now, initially, paper notes were backed by gold reserves. Yo=
+u could exchange them for a fixed amount of gold.=C2=A0</p><p>So each note =
+was essentially a promise that it could be exchanged for a specific amount =
+of gold stored in central bank vaults. This system gave people trust in pap=
+er money, as it was directly tied to something tangible and scarce. Central=
+ banks would print money only equivalent to the gold they held, ensuring st=
+ability. This principle was officially established during the Bretton Woods=
+ Agreement in 1944, which pegged global currencies to the US dollar, itself=
+ tied to gold.=C2=A0</p><p>Thus it created a system where the trust in pape=
+r money was intrinsically linked to the gold reserves backing it. But this =
+wasn=E2=80=99t just an economic strategy; it was a psychological one. The c=
+onnection to gold made people believe in the value of the notes, anchoring =
+the abstract concept of money to something real.</p><p>However, the abandon=
+ment of the gold standard marked a seismic shift in the story of money.=C2=
+=A0It led us to what we today call...</p><p><strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))"><em style=3D"color:color(var(--darkgrey) l(-5%))">Fi=
+at Money</em></strong></p><p>You see, in 1971, under US President Richard N=
+ixon, the US decoupled the dollar from gold entirely. This decision, driven=
+ by rising deficits from the Vietnam War and domestic spending, was meant t=
+o stabilise the economy but had far-reaching consequences.=C2=A0</p><p>Gove=
+rnments could now print money freely. And this eroded the natural checks th=
+at gold once imposed.=C2=A0The shift fundamentally altered the dynamics of =
+money, transforming it into a tool of policy rather than a store of value, =
+and set the stage for the financial instabilities like soaring inflation, m=
+ounting national debts and inequities we grapple with today.</p><p>The remo=
+val of the gold standard was a turning point in monetary history. It was th=
+en when the US dollar emerged as the world=E2=80=99s reserve currency, larg=
+ely because of America=E2=80=99s post-World War II economic dominance. And =
+even when the US unilaterally ended this system in 1971, the dollar=E2=80=
+=99s dominance remained.</p><p>Why? Trust. Despite its flaws, the dollar wa=
+s backed by the strength of the US economy. It became a new kind of social =
+contract. </p><p>And then, as the financial system grew, so did the layers =
+of money as a form of abstraction.</p><p>Just that way a few decades ago, w=
+e saw a new form of money in the form of plastic cards. In fact, the first =
+cards such as the US Diners Club cards were actually paper or cardboard, wh=
+ich were a form of traveller=E2=80=99s cheques. And in case you aren=E2=80=
+=99t familiar with that term, a traveller=E2=80=99s cheque is a type of pre=
+-printed paper currency that you can use instead of cash while travelling. =
+It=E2=80=99s safer than carrying a lot of cash because if you lose it or it=
+ gets stolen, you can get a replacement.</p><p>And as we progressed, with c=
+redit cards, digital banking and now <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Finfographic%2Fthe-meteoric-rise-=
+of-upi%2F/1/01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/mi=
+UychJRFep9kMjHNbDLqw2YHsA=3D410" rel=3D"noreferrer" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">UPI</=
+a> payments, money became more intangible. Most of the money in the world t=
+oday exists only as numbers on a screen. It=E2=80=99s a breakthrough and it=
+ keeps you in wonder.=C2=A0</p><p>Yet, for all its innovation, this system =
+is riddled with huge problems.</p><p>That=E2=80=99s because banks don=E2=80=
+=99t operate on a one-to-one reserve system. Instead, they practice somethi=
+ng called fractional-reserve banking or a system where they lend out more m=
+oney than they actually hold.=C2=A0</p><p>For instance, if you deposit =E2=
+=82=B9100, the bank might keep only =E2=82=B910 in reserve and lend out the=
+ remaining =E2=82=B990. And it doesn=E2=80=99t stop there. Banks also borro=
+w from one another, creating a web of interbank lending that fuels even mor=
+e debt. This domino effect means that if too many people try to withdraw th=
+eir money at once, it could trigger a scenario known as =E2=80=9C<a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Fthe-1000-panic-attack%2F/1/01000194965f4c98-e431e975-641b-4c37-ab9d-0=
+537936dce02-000000/zgI7KxZl3uPSY7R2BWfoXvGF4vg=3D410" rel=3D"noreferrer" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">a bank run</a>=E2=80=9D and the system can collapse.=C2=A0<=
+/p><p>And let me tell you that history is littered with such examples, from=
+ the Great Depression in the US to more recent crises in countries like Gre=
+ece, where citizens lined up at ATMs only to find their accounts frozen or =
+empty. It=E2=80=99s a stark reminder that the money you see on your screen =
+might not actually exist when you need it the most.</p><p>So yeah, to say t=
+he least, it=E2=80=99s a fragile system prone to collapse. And apart from b=
+anks, we have governments manipulate interest rates and print money to solv=
+e short-term crises, often at the expense of long-term stability.</p><p>The=
+ result?</p><p>A system that's riddled with problems: centralised control, =
+inflation and inequality.</p><p><strong style=3D"color:color(var(--darkgrey=
+) l(-5%))"><em style=3D"color:color(var(--darkgrey) l(-5%))">Enter Bitcoin!=
+</em></strong></p><p>In 2008, an idea called Bitcoin was born and a year la=
+ter, in 2009, the first bitcoin transaction happened (something called a <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fen.bitcoin=
+.it%2Fwiki%2FGenesis_block%23cite_note-block-1/1/01000194965f4c98-e431e975-=
+641b-4c37-ab9d-0537936dce02-000000/tKRxuEgjWalHpJrOBiKFxkSssLs=3D410" rel=
+=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">genesis block</a> on the network). And th=
+at=E2=80=99s when the revolutionary journey truly began. It wasn=E2=80=99t =
+just about creating digital money but a complete reinvention of the concept=
+ of money itself.</p><p>It=E2=80=99s entirely abstract. Forget the shiny go=
+ld coins that represent it with a =E2=80=9CB=E2=80=9D you see in pictures. =
+Bitcoin is formless and shapeless or rather, just mathematical code. You ca=
+n even hide it in a painting or write it down on paper. This makes it very =
+different and special. And this abstraction is what makes it revolutionary.=
+</p><p>No governments. No banks. No middlemen. Just pure code.</p><p>So obv=
+iously, when I first heard about Bitcoin, I couldn=E2=80=99t wrap my head a=
+round it. It was nothing like the money I knew. And so I started comparing =
+it to the characteristics of traditional money and here=E2=80=99s how it we=
+nt=E2=80=A6</p><figure class=3D"kg-card kg-image-card"><img src=3D"https://=
+lh7-rt.googleusercontent.com/docsz/AD_4nXcA6QHgqm7F6GwiYLtvbkf0JYQt1sRW1OM_=
+1k8iziu3yqyoUdkUAH5pL6659qHB0LIdqVBt_MoC5nItC7moIPmmWzsgm7eyl_IlWCL3dHtCoBs=
+oH5ZHQqZDJ9mk6gUqeZrwgbrH3Q?key=3D3ZiICEYl_CorpiKvrgPWRLbl" class=3D"kg-ima=
+ge" alt=3D"" loading=3D"lazy" width=3D"512" height=3D"auto" style=3D"displa=
+y:block; height:auto; margin:1.5em auto; max-width:700px"></figure><p>Like =
+gold, bitcoin is scarce =E2=80=94 only 21 million will ever exist. It=E2=80=
+=99s durable too to an extent as it=E2=80=99s going to be around as long as=
+ we have the internet and a decentralised, incentivised network to back it.=
+ It=E2=80=99s more portable and divisible than any other form of money we=
+=E2=80=99ve known. But unlike gold, its value isn=E2=80=99t physical. It=E2=
+=80=99s in its network. Every transaction strengthens its dominance and ado=
+ption.</p><p>And the game-changer? No one can freeze or seize your bitcoin =
+if you hold the private keys yourself. That=E2=80=99s because it=E2=80=99s =
+not controlled by any single authority. Instead, it=E2=80=99s powered by a =
+network of users and computers working together to keep things running smoo=
+thly.</p><p>So here=E2=80=99s the thumb rule, and the only rule with Bitcoi=
+n ownership: <em style=3D"color:color(var(--darkgrey) l(-5%))">Your private=
+ keys, your bitcoin!!</em></p><p>(Private keys are like secret passwords th=
+at let you access and control your bitcoin. They=E2=80=99re long strings of=
+ numbers and letters=E2=80=94usually 64 characters=E2=80=94that keep your b=
+itcoin safe. Without them, no one, not even you, can access your bitcoin.)<=
+/p><p>This makes it a big deal for financial freedom, especially in authori=
+tarian regimes or during economic crises.</p><p>To understand this, let=E2=
+=80=99s think about how money evolved. For centuries, and especially with t=
+he invention of modern money, hierarchical institutions like rulers, banks,=
+ governments, and other gatekeepers decided how money was used. They held t=
+he keys to your actions. Want to send some funds overseas? You=E2=80=99ll n=
+eed a bank=E2=80=99s approval to accept or deny that request.</p><p>Then ca=
+me the internet, which brought us apps and online services. But even these =
+platforms have gatekeepers.</p><p>Bitcoin changed that. Because Bitcoin isn=
+=E2=80=99t a platform, it=E2=80=99s a protocol. You see, platforms need mid=
+dlemen to work. But protocols like Bitcoin let people deal with each other =
+directly (peer-to-peer interactions). Thus it eliminates the need for gatek=
+eepers.</p><p>Bitcoin=E2=80=99s creator, who used the name Satoshi Nakamoto=
+, remains a mystery. But that=E2=80=99s part of its genius. It=E2=80=99s mo=
+re of a feature than a bug. Why? Well, you can see all of Bitcoin transacti=
+ons, thanks to its transparent system. But you=E2=80=99ll never know who ma=
+de those transactions. Because Bitcoin is pseudonymous=E2=80=94that is, its=
+ addresses don=E2=80=99t reveal personal identities, unlike bank accounts.<=
+/p><p>So yeah, Bitcoin is different. Because protocols don=E2=80=99t need s=
+ign-ups or permissions. Just code and math.=C2=A0</p><p>When you buy bitcoi=
+n, you=E2=80=99re getting access to digital units stored on a decentralised=
+ ledger, secured by a public and private key system. Move it off a crypto e=
+xchange to a cold wallet (a device or a paper) or even write down your priv=
+ate key, and it=E2=80=99s all under your control.</p><p>It=E2=80=99s a syst=
+em where nodes and participants work together under the same consensus rule=
+s. Every participant is equal. No one person or entity controls it. </p><p>=
+So essentially, Bitcoin is the first widely adopted, network-centric, proto=
+col-based form of money. Think of it like a universal language for money, o=
+pening up endless possibilities. Gold is durable but hard to carry. Paper m=
+oney is easy to carry but not rare. Fiat money struggles with trust and cen=
+sorship. Bitcoin scores high across the board.</p><p>Its major weakness? It=
+=E2=80=99s young. But with each transaction, it gains legitimacy. All these=
+ years, it has survived countless attacks from hackers and governments, yet=
+ it goes on to shine brighter with every blow. It=E2=80=99s what they call =
+antifragile=E2=80=94it thrives under pressure.</p><p>Sure, we could argue t=
+hat it is a bubble or too volatile to be money. Maybe. But remember, money =
+has always gone through chaotic changes before becoming stable as you just =
+saw earlier. And volatility could also be a feature of its early stage of a=
+doption, yeah? As more people and institutions adopt this technology, who k=
+nows, its price might just stabilise.</p><p>So Bitcoin is a simple line of =
+code, but it holds the potential to change how we think about trust, value,=
+ and freedom.</p><p>Yes, it terrifies a lot. A transformation this fundamen=
+tal always does.</p><p>But as the expression in the US goes, =E2=80=9CPosse=
+ssion is nine-tenths of the law=E2=80=9D. Well, in bitcoin possession is te=
+nth-tenths of the law. There is no debt. No fake money.</p><p>In Bitcoin, p=
+ossession of private keys is the ultimate proof of ownership, unlike tradit=
+ional systems where intermediaries often control access to your funds.</p><=
+p>If you hold your private keys, your bitcoin is yours. If you don=E2=80=99=
+t, it=E2=80=99s not.</p><p>Internet changed many industries with just a few=
+ lines of Python code. That=E2=80=99s possibly what=E2=80=99s happening to =
+money with the invention of Bitcoin and cryptocurrencies.=C2=A0</p><p>It=E2=
+=80=99s one mathematical formula (and the only currency with a mathematical=
+ formula) that=E2=80=99s changing industries, nations, and how we think abo=
+ut value. And it may very well be years or decades from now that the world =
+understands and accepts this.=C2=A0</p><p>We=E2=80=99ll end this long story=
+ on that note.</p><p>And in the next one, we=E2=80=99ll explore how Bitcoin=
+ goes beyond money=E2=80=94challenging economic systems and even sparking q=
+uestions about its role in a world run by AI. Stay tuned!</p><p>Until next =
+time=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=
+=E2=80=99t forget to share this story on=C2=A0</em><a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=
+=3DThe%2520second%2520part%2520to%2520our%2520Finshots%2520Cracks%2520Crypt=
+o%2520series%2520where%2520we%2520take%2520a%2520trip%2520down%2520the%2520=
+money%2520lane!%2520https%253A%252F%252Fditto.sh%252Fpzdl2g/1/01000194965f4=
+c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/2ryWWsmqtegSK2sBghh0m9tROQM=
+=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0=
+</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fh=
+9z7nh/1/01000194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/k2s6Zi=
+pS5WG8hzO2QJKVGtDXDvc=3D410" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2F=
+ditto.sh%2Ft67gkk%26via=3Dfinshots%26text=3DThe%2520second%2520part%2520to%=
+2520our%2520Finshots%2520Cracks%2520Crypto%2520series%2520where%2520we%2520=
+take%2520a%2520trip%2520down%2520the%2520money%2520lane!/1/01000194965f4c98=
+-e431e975-641b-4c37-ab9d-0537936dce02-000000/tulnUaYTKCUmFL_zXoGvlcBee3Y=3D=
+410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X<=
+/em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><p>=F0=
+=9F=93=A2Finshots has a new WhatsApp Channel! If you want the sharpest anal=
+ysis of all financial news without the jargon, Finshots is the place to be!=
+=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwh=
+atsapp.com%2Fchannel%2F0029Vat1Bln7NoZwd12jJJ0p%3Fref=3Dfinshots.in/1/01000=
+194965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/t86ynhWSijvz2lYiiPA=
+0EstqSg4=3D410" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">Click here to join</a>.<=
+/p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; heig=
+ht:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"=
+1" width=3D"100%"><h3 id=3D"a-whopping-23rd-of-indians-pay-for-medical-expe=
+nses-from-their-savings" style=3D"font-size:26px; font-weight:700; margin:0=
+.5em 0 0.2em">A whopping 2/3rd of Indians pay for medical expenses from the=
+ir savings!</h3><p>Unfortunately, too many Indians have no health insurance=
+ or depend on their corporate plans, which can often be inadequate.</p><p>T=
+his is why Ditto Insurance always tells people to secure a personal compreh=
+ensive cover.</p><p>If you=E2=80=99re young &amp; healthy, a health insuran=
+ce plan can be as affordable as =E2=82=B910,000 to =E2=82=B915,000 a year.=
+=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fdi=
+tto.sh%2Frc9ax6%3Fref=3Dfinshots.in/1/01000194965f4c98-e431e975-641b-4c37-a=
+b9d-0537936dce02-000000/hG6ZQHxd0WCoUE8q_AGSqXM7URQ=3D410" rel=3D"nofollow"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Click here to book a FREE call</a>=C2=A0with Ditto=E2=80=
+=99s IRDAI-certified advisors and let them help you find the best plan for =
+your needs!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000194965f4c98-e431e975-641b-4c37-ab=
+9d-0537936dce02-000000/Xh8SSPoMdSiSkb_XXzF4oTD4q-M=3D410" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000194965f4c98-e431e975-641b-4c3=
+7-ab9d-0537936dce02-000000/6WlKgWlsCGaqqknt4vqx7ZDKxDA=3D410" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019496=
+5f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/sQziJCepASpKvbkKC3oyOsR7=
+dMo=3D410" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F4619904d-4e03-476c-81ad-54d2a4b7912b%2F/1/010001=
+94965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/QByE6ijDpeDj-9U7Z4Ls=
+vT1yGJs=3D410" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+94965f4c98-e431e975-641b-4c37-ab9d-0537936dce02-000000/Z337fgX2IflaHaYsgjn2=
+xNRaZTk=3D410" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7123270369369906852==--

@@ -1,0 +1,515 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:de16:b0:218:386f:fb9d with SMTP id kz22csp905778pzb;
+        Tue, 20 May 2025 20:37:50 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEOnSciBJyolFFFDMkkAhsWvXqyAP+8IG4iXctLvdsxfE3wQLYUYD6Wz+QBCUTvz1Y61IHD
+X-Received: by 2002:a05:620a:29d6:b0:7c5:42c8:ac82 with SMTP id af79cd13be357-7cd4672de2emr2961045885a.23.1747798659569;
+        Tue, 20 May 2025 20:37:39 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747798659; cv=none;
+        d=google.com; s=arc-20240605;
+        b=K2wIPBB6rFp/bxCDsmTNCJXKo0U42tbRvFpG0CQJqv7Riera/pZlLH8Y1Qd2ZZQtnM
+         NfGqx7AaKfAM3WTGAWxPI+Pg8a980dUCCSdMUTFRy6MaH7GER4W/NSzdE/BOhQOTnCBk
+         YgM8a0rfyNOxKHBt9Px9xzlbqiAF3wn3GUFjoJLo2nXYrGGF5yi9ul5bF5Tf86GS51M/
+         08IK7/JDxaiZZkR/nakNxdanA55RtPGROqtLdIj6mKMhUequRfI2H3i3jU/mUFhf260i
+         H5ux6AcR3zbZQ5aYGtTzFL7+Y28njNDV0aNEJTVI0HSN4ep0fOZhaJiXsnFJBBn0TXGc
+         aR6w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=xXcIQEyvBmGo/eFZRBlJfdXMQZBySuY/Jn7erpD6lvs=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=chryWSawtSXH8+I6aV5bswbQvtCbGkqEddBbjDe79a7VmjfmUWcjRVbpqeARbAqO2q
+         ywSSC53JFTy4dbM3lNsDVcDFWYVVdhZNC79AyeRpsEe5Kg/F21L14bLqhyAYtyp+VKkk
+         ZytGocJMT8RhEhD35pPTWfXuzB8n3Ykx8fLHtedFmqdyFMuyPP4apelXLaBe9NSekAFK
+         +Y4wn42YpdTw+x7WEuYceRgSDHnkC21sqpIYc50iNaDGbnjhRoz6KTMvkrvdnzKAK3+H
+         0L63EDr0qwyn8GVerFjBO8Bt5yJe/4/RcbtsZxI/Px5cv+Tn+5Jk+4pLobnNTHzd6D/V
+         ITAg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NNYmX3Aq;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="gZZzhU/v";
+       spf=pass (google.com: domain of 01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@mailer.finshots.in designates 54.240.10.119 as permitted sender) smtp.mailfrom=01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@mailer.finshots.in
+Return-Path: <01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@mailer.finshots.in>
+Received: from a10-119.smtp-out.amazonses.com (a10-119.smtp-out.amazonses.com. [54.240.10.119])
+        by mx.google.com with ESMTPS id af79cd13be357-7cd468ccfc4si1249976885a.513.2025.05.20.20.37.39
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 20 May 2025 20:37:39 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@mailer.finshots.in designates 54.240.10.119 as permitted sender) client-ip=54.240.10.119;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NNYmX3Aq;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="gZZzhU/v";
+       spf=pass (google.com: domain of 01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@mailer.finshots.in designates 54.240.10.119 as permitted sender) smtp.mailfrom=01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1747798659;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=ol9GEWt5jozz3L/3l9H12orAuj681sE8oC0benivEFY=;
+	b=NNYmX3AqnATSoZVii0xo4xnyqQcHXrLuD0UG3DjCBXIDOU2OPcznTBMA1NUhvNhV
+	fR9GL9k9jA5biqHZ116juuOM9GmECj6SC4sZdOzwr0YpoBNojIA5afp15LZuuKDN9CC
+	qwbvDYcClunXV0VnWwsvG05eSXPy3k0lulCc72FM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1747798659;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=ol9GEWt5jozz3L/3l9H12orAuj681sE8oC0benivEFY=;
+	b=gZZzhU/v+TgMH2iI8THlwmXqOC2Qin4FUeDDtADTkVl6I8QFdj2OatuwHSr5ETcp
+	byZ2L0FO0wId/njxPDGoytCEe4oAqWeTYtc1/vHGT8z0l/z/GqlB9pFmY2dkrKSw0IQ
+	4bZuBlA6pnMuFDDJLeZxJwlhDCuS/cf7nlY3fSZ4=
+Content-Type: multipart/alternative;
+ boundary="===============6609330621667598796=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?RBI=E2=80=99s_risk_buffer_dilemma?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 21 May 2025 03:37:38 +0000
+Message-ID: <01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.21-54.240.10.119
+
+--===============6609330621667598796==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you about a new tussle brewing between the RBI and the government.
+
+But before we begin, here’s a quick side note. If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads. If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+Now onto today’s story.
+
+
+The Story
+
+Exactly a year ago, we wrote about the Reserve Bank of India (RBI) transferring a record ₹2.1 lakh crores to the government. We told you where the money came from and why the RBI was even handing over such a chunky cheque to the government.
+
+But in case you missed it, here’s a quick recap.
+
+The RBI earns profits from its regular operations — things like lending to banks, trading government bonds and a little something called seigniorage. That’s just a fancy word for the difference between the face value of money (like ₹100) and what it costs to actually print it. So if it costs ₹3 to print a ₹100 note, the RBI technically pockets ₹97 as profit.
+
+Now, before it hands over any money to the government, the RBI keeps a portion of these profits aside. This is called the Contingency Risk Buffer (CRB). It’s like a rainy day fund for the RBI. This buffer helps cover potential hits like bad loans, falling asset values, staff costs or surprise economic shocks. Only what’s left over or the surplus, gets transferred to the government as a dividend. And the government, in turn, uses that money on improving infrastructure, health, education, etc. … just like it uses our tax money.
+
+But there’s a bit of a tug of war going on again between the RBI and the government.
+
+The RBI has been reviewing something called the Economic Capital Framework (ECF). It’s the formula it uses to decide how much money to keep and how much to give the government. And while doing that, it’s seeking approval to expand the CRB’s range.
+
+Right now, it sits between 5.5–6.5% of the RBI’s balance sheet. This range was recommended by the Bimal Jalan committee back in 2019. But the RBI is proposing to stretch that to 5.5–7.5%.
+
+Now, that matters because a bigger buffer means a smaller dividend. So the more the RBI keeps for itself, the less the government gets. And that’s not something the government’s Finance Ministry is thrilled about. It’s conducting its own review of the ECF, probably with an eye on squeezing out a higher dividend from the RBI.
+
+So yeah, both sides seem to be pulling in different directions. The RBI wants to keep more. The government wants more handed over.
+
+So how do we solve this problem, you ask?
+
+Well, let’s be honest. It’s not for us to solve. That decision lies with the RBI, which will sit down with the government and take a call when its board meets on Friday (May 23rd). But we can certainly try to understand whether the RBI needs to maintain a higher CRB or not.
+
+Let’s start by looking at it from the RBI’s point of view and talking about liquidity or the amount of money floating around in the banking system. When banks have more liquidity, they can lend, invest or meet payment obligations easily.
+
+If the RBI raises the CRB, it keeps more of its profits and gives less to the government. That means the government has less cash in hand and may need to borrow more to fund its spending. When the government borrows, it may issue bonds for example. And that pulls money out of the system. In short, liquidity tightens.
+
+But if the RBI lowers the CRB, it transfers more to the government. More money in government hands means more spending and more liquidity in the economy.
+
+Now if you look at what’s happening today, you’ll notice that bond yields, or the interest rates the government pays on the bonds it issues, have been falling. That’s partly because people expect the RBI to hand over a hefty dividend again. If the government receives more money, it won’t need to borrow or issue bonds as much. And fewer bonds in the market means higher demand for the ones that do exist, which pushes bond prices up and yields down. And if you’ve read Finshots enough, you know by now that bond prices and yields move in opposite directions.
+
+And there’s something else. Consumer price inflation is easing. That tells markets that the RBI is less likely to hike interest rates, and might even cut them later. So investors are rushing to lock in the current bond yields before they fall further. Again, more demand, higher prices, lower yields.
+
+Put both together, and you have bond yields drifting downwards.
+
+Now here’s the catch. If the RBI really does transfer a large dividend by keeping the CRB low, it could flood the system with even more liquidity — possibly over ₹6 lakh crores. That kind of excess cash could overheat the economy and even stoke inflation.
+
+So the RBI may want to tweak its liquidity management tools. Maybe mop up some of that surplus money. Or simply keep the dividend in check by sticking with a higher CRB.
+
+There’s also another angle — internal risk assessments. The RBI’s push to expand the CRB range likely reflects a cautious outlook. Maybe it’s spotting vulnerabilities and wants to bulk up its rainy day fund. And sometimes, central banks don’t speak. They signal. If the RBI boosts its CRB, it’s like saying, “We think things might get risky out there. We’re preparing for trouble.” Banks hear this and may respond by behaving more cautiously themselves, such as lending more carefully or keeping extra capital aside. It’s the classic signalling effect.
+
+We saw something similar earlier this year with the IndusInd Bank fiasco. The bank had to take a ₹1,300 crore hit after the RBI flagged some wrongly classified derivatives. If other banks have similar risk exposures, the RBI might just be bracing for more shoes to drop.
+
+And here’s the thing. Even with a higher CRB, the government might still get a sizeable payout. Last year, despite the RBI raising the CRB range to 5.5–6.5%, it still paid a record dividend. And this year, even if the CRB is pushed up to 7.5%, the government could receive around ₹2.5 lakh crores. If the CRB remains unchanged, that could go up to ₹3.5 lakh crores.
+
+Which brings us to the government’s side of the story.
+
+From its lens, that extra ₹1 lakh crore could be a big deal. And it’s not hard to guess why. The geopolitical situation isn’t exactly calm and quiet. With rising tensions with Pakistan, it may feel the need to ramp up spending on defence. That could mean more allocation for research, development, procurement of weapons, ammunition and other critical military infrastructure. And that’s on top of the already massive ₹7 lakh crore defence budget, which, by the way, is 13% of the entire Union Budget and the highest among all ministries.
+
+So from the government’s perspective, every extra rupee from the RBI helps.
+
+It could also argue that the RBI doesn’t need to be that cautious. If the actual risks the central bank is guarding against fall closer to the lower end of the recommended buffer range, then keeping provisions at the upper end might just be a bit too much. After all, isn’t holding on to more than necessary just locking away useful funds that could be put to better use?
+
+And maybe it has a point.
+
+Raising the CRB could backfire too. If the RBI transfers less money, the government may need to borrow more to meet its spending plans. And when liquidity tightens, banks start feeling the pressure to meet growth targets. That’s when they might begin lending more aggressively, even to riskier borrowers, just to keep things moving.
+
+And that’s not great news for banks or the economy. It could lead to more bad loans and bloated balance sheets — something no one wants to see again.
+
+So yeah, there’s a lot to think through. What happens on Friday will tell us which way the scale tips.
+
+Until then...
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============6609330621667598796==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/99XDTc7hvEvI20qcDh4kg=
+OVN9ok=3D427"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">RBI=E2=80=99s risk buffer dilemma</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/RBI-Dilemma=
+.jpg" alt=3D"RBI=E2=80=99s risk buffer dilemma | Finshots Daily Newsletter"=
+ style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you about a new tussle brewing between the RBI an=
+d the government.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">But before we begin, here=E2=80=99s a quick side note. If you love fina=
+nce and have a knack for storytelling, this is your chance to join Finshots=
+. We simplify business and finance for 5,00,000+ readers every day, and now=
+, we=E2=80=99re looking for someone who can break down market trends, econo=
+mic policies and business stories into crisp, engaging reads. If this sound=
+s like you, or you know someone who=E2=80=99d be perfect for the role,=C2=
+=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+joinditto.freshteam.com%2Fjobs%2FQ8NLuVui6Odo%2Ffinancial-writer%3Fref=3Dfi=
+nshots.in/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/5D=
+rAcGh8DhOwmPZgWiBMj5SdXoA=3D427" rel=3D"noreferrer" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))"><u>apply here</u></em></a><em =
+style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0or share it with them.<=
+/em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Now onto today=
+=E2=80=99s story.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9=
+ed; display:block; height:1px; padding:0; position:relative; width:100%; ma=
+rgin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font=
+-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Exactly=
+ a year ago, we wrote about the Reserve Bank of India (RBI) transferring <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.i=
+n%2Farchive%2Frbi-record-transfer-to-the-government%2F/1/01000196f0eb0faf-6=
+ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/1U6CD8tjZfCWvLKXa0oTaQCfRMM=3D42=
+7" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none"><u>a record =E2=82=B92.1 lakh crores</u></a> to the go=
+vernment. We told you where the money came from and why the RBI was even ha=
+nding over such a chunky cheque to the government.</p><p>But in case you mi=
+ssed it, here=E2=80=99s a quick recap.</p><p>The RBI earns profits from its=
+ regular operations =E2=80=94 things like lending to banks, trading governm=
+ent bonds and a little something called seigniorage. That=E2=80=99s just a =
+fancy word for the difference between the face value of money (like =E2=82=
+=B9100) and what it costs to actually print it. So if it costs =E2=82=B93 t=
+o print a =E2=82=B9100 note, the RBI technically pockets =E2=82=B997 as pro=
+fit.</p><p>Now, before it hands over any money to the government, the RBI k=
+eeps a portion of these profits aside. This is called the Contingency Risk =
+Buffer (CRB). It=E2=80=99s like a rainy day fund for the RBI. This buffer h=
+elps cover potential hits like bad loans, falling asset values, staff costs=
+ or surprise economic shocks. Only what=E2=80=99s left over or the surplus,=
+ gets transferred to the government as a dividend. And the government, in t=
+urn, uses that money on improving infrastructure, health, education, etc. =
+=E2=80=A6 just like it uses our tax money.</p><p>But there=E2=80=99s a bit =
+of a tug of war going on again between the RBI and the government.</p><p>Th=
+e RBI has been reviewing something called the Economic Capital Framework (E=
+CF). It=E2=80=99s the formula it uses to decide how much money to keep and =
+how much to give the government. And while doing that, it=E2=80=99s seeking=
+ approval to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.business-standard.com%2Ffinance%2Fnews%2Frbi-seeks-govt-nod-for-bi=
+gger-contingent-risk-buffer-band-after-ecf-review-125051800702_1.html/1/010=
+00196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/mwBbwJeKvjmRd5R4Z=
+0BMgx4cgJw=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>expand the CRB=E2=80=99s range</u></=
+a>.</p><p>Right now, it sits between 5.5=E2=80=936.5% of the RBI=E2=80=99s =
+balance sheet. This range was recommended by the Bimal Jalan committee back=
+ in 2019. But the RBI is proposing to stretch that to 5.5=E2=80=937.5%.</p>=
+<p>Now, that matters because a bigger buffer means a smaller dividend. So t=
+he more the RBI keeps for itself, the less the government gets. And that=E2=
+=80=99s not something the government=E2=80=99s Finance Ministry is thrilled=
+ about. It=E2=80=99s <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.thehindu.com%2Fbusiness%2FEconomy%2Ffinance-ministry-looki=
+ng-into-how-to-enhance-dividends-from-rbi%2Farticle69582700.ece/1/01000196f=
+0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/HCZ8-FUVoabe6SC_ol5QfSU=
+sH-I=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>conducting its own review</u></a> of the E=
+CF, probably with an eye on squeezing out a higher dividend from the RBI.</=
+p><p>So yeah, both sides seem to be pulling in different directions. The RB=
+I wants to keep more. The government wants more handed over.</p><p>So how d=
+o we solve this problem, you ask?</p><p>Well, let=E2=80=99s be honest. It=
+=E2=80=99s not for us to solve. That decision lies with the RBI, which will=
+ sit down with the government and take a call when its board meets on Frida=
+y (May 23rd). But we can certainly try to understand whether the RBI needs =
+to maintain a higher CRB or not.</p><p>Let=E2=80=99s start by looking at it=
+ from the RBI=E2=80=99s point of view and talking about liquidity or the am=
+ount of money floating around in the banking system. When banks have more l=
+iquidity, they can lend, invest or meet payment obligations easily.</p><p>I=
+f the RBI raises the CRB, it keeps more of its profits and gives less to th=
+e government. That means the government has less cash in hand and may need =
+to borrow more to fund its spending. When the government borrows, it may is=
+sue bonds for example. And that pulls money out of the system. In short, li=
+quidity tightens.</p><p>But if the RBI lowers the CRB, it transfers more to=
+ the government. More money in government hands means more spending and mor=
+e liquidity in the economy.</p><p>Now if you look at what=E2=80=99s happeni=
+ng today, you=E2=80=99ll notice that <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.aninews.in%2Fnews%2Fbusiness%2Famid-drop-i=
+n-domestic-yield-and-surplus-liquidity-rbi-may-change-its-liquidity-managem=
+ent-approach-report20250520113606%2F/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-=
+a5a8-c21544d31c66-000000/PKOZzU29jdPM3R9uzwyjJicXoG8=3D427" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>bond yields</u></a>, or the interest rates the government pays on the=
+ bonds it issues, have been falling. That=E2=80=99s partly because people e=
+xpect the RBI to hand over a hefty dividend again. If the government receiv=
+es more money, it won=E2=80=99t need to borrow or issue bonds as much. And =
+fewer bonds in the market means higher demand for the ones that do exist, w=
+hich pushes bond prices up and yields down. And if you=E2=80=99ve read Fins=
+hots enough, you know by now that <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-yield-curve-is-scarin=
+g-everyone%2F/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-00000=
+0/20_YrD-7YbyUMLwBStbCVEq73aU=3D427" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>bond prices and y=
+ields</u></a> move in opposite directions.</p><p>And there=E2=80=99s someth=
+ing else. Consumer price inflation is easing. That tells markets that the R=
+BI is less likely to hike interest rates, and might even cut them later. So=
+ investors are rushing to lock in the current bond yields before they fall =
+further. Again, more demand, higher prices, lower yields.</p><p>Put both to=
+gether, and you have bond yields drifting downwards.</p><p>Now here=E2=80=
+=99s the catch. If the RBI really does transfer a large dividend by keeping=
+ the CRB low, it could flood the system with even more liquidity =E2=80=94 =
+possibly over =E2=82=B96 lakh crores. That kind of excess cash could overhe=
+at the economy and even stoke inflation.</p><p>So the RBI may want to tweak=
+ its liquidity management tools. Maybe mop up some of that surplus money. O=
+r simply keep the dividend in check by sticking with a higher CRB.</p><p>Th=
+ere=E2=80=99s also another angle =E2=80=94 internal risk assessments. The R=
+BI=E2=80=99s push to expand the CRB range likely reflects a cautious outloo=
+k. Maybe it=E2=80=99s spotting vulnerabilities and wants to bulk up its rai=
+ny day fund. And sometimes, central banks don=E2=80=99t speak. They signal.=
+ If the RBI boosts its CRB, it=E2=80=99s like saying, =E2=80=9CWe think thi=
+ngs might get risky out there. We=E2=80=99re preparing for trouble.=E2=80=
+=9D Banks hear this and may respond by behaving more cautiously themselves,=
+ such as lending more carefully or keeping extra capital aside. It=E2=80=99=
+s the classic signalling effect.</p><p>We saw something similar earlier thi=
+s year with <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ffinshots.in%2Farchive%2Fwhen-derivatives-go-wrong-indusind-bank-barings=
+%2F/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/3CcsCpCo=
+w8ezqSoaCpPhZY6hX5Q=3D427" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>the IndusInd Bank fiasco</u=
+></a>. The bank had to take a =E2=82=B91,300 crore hit after the RBI flagge=
+d some wrongly classified derivatives. If other banks have similar risk exp=
+osures, the RBI might just be bracing for more shoes to drop.</p><p>And her=
+e=E2=80=99s the thing. Even with a higher CRB, the government might still g=
+et a sizeable payout. Last year, despite the RBI raising the CRB range to 5=
+.5=E2=80=936.5%, it still paid a record dividend. And this year, <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2=
+Fbusiness%2Ffinance%2Frbi-board-meet-next-week-dividend-to-government-top-o=
+ver-2-lakh-crore-19605470.htm/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c2=
+1544d31c66-000000/IYDFQcGLsxMGjMHlx8azi2IgrNs=3D427" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>e=
+ven if the CRB is pushed up</u></a> to 7.5%, the government could receive a=
+round =E2=82=B92.5 lakh crores. If the CRB remains unchanged, that could go=
+ up to =E2=82=B93.5 lakh crores.</p><p>Which brings us to the government=E2=
+=80=99s side of the story.</p><p>From its lens, that extra =E2=82=B91 lakh =
+crore could be a big deal. And it=E2=80=99s not hard to guess why. The geop=
+olitical situation isn=E2=80=99t exactly calm and quiet. With rising tensio=
+ns with Pakistan, it may feel the need to ramp up <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Find=
+ia%2Findia-s-defence-budget-may-receive-boost-of-rs-50-000-crore-after-oper=
+ation-sindoor-says-report-13028920.html/1/01000196f0eb0faf-6ce7bf15-8a30-4a=
+59-a5a8-c21544d31c66-000000/Acp8o_K4qeqHMgUaYNc7zeUT_00=3D427" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>spending on defence</u></a>. That could mean more allocation for r=
+esearch, development, procurement of weapons, ammunition and other critical=
+ military infrastructure. And that=E2=80=99s on top of the already massive =
+=E2=82=B97 lakh crore defence budget, which, by the way, is 13% of the enti=
+re Union Budget and the highest among all ministries.</p><p>So from the gov=
+ernment=E2=80=99s perspective, every extra rupee from the RBI helps.</p><p>=
+It could also argue that the RBI doesn=E2=80=99t need to be that cautious. =
+If the actual risks the central bank is guarding against fall closer to the=
+ lower end of the recommended buffer range, then keeping provisions at the =
+upper end might just be a bit too much. After all, isn=E2=80=99t holding on=
+ to more than necessary just locking away useful funds that could be put to=
+ better use?</p><p>And maybe it has a point.</p><p>Raising the CRB could ba=
+ckfire too. If the RBI transfers less money, the government may need to bor=
+row more to meet its spending plans. And when liquidity tightens, banks sta=
+rt feeling the pressure to meet growth targets. That=E2=80=99s when they mi=
+ght begin lending more aggressively, even to riskier borrowers, just to kee=
+p things moving.</p><p>And that=E2=80=99s not great news for banks or the e=
+conomy. It could lead to more bad loans and bloated balance sheets =E2=80=
+=94 something no one wants to see again.</p><p>So yeah, there=E2=80=99s a l=
+ot to think through. What happens on Friday will tell us which way the scal=
+e tips.</p><p>Until then...</p><p><em style=3D"color:color(var(--darkgrey) =
+l(-5%))">Don=E2=80=99t forget to share this story on=C2=A0</em><a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fs=
+end%3Ftext=3DAn%2520explainer%2520on%2520whether%2520the%2520RBI%2520needs%=
+2520to%2520maintain%2520a%2520higher%2520Contingency%2520Risk%2520Buffer%25=
+20(CRB)%2520or%2520not.%2520https%253A%252F%252Fditto.sh%252Fs08ewu/1/01000=
+196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/PdG4MQomuVqZpjSqbgc=
+V2VmS2wk=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) =
+l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditt=
+o.sh%2F1zm750/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-00000=
+0/BkOYylD2YHGDzeAmriIOjCUw8fo=3D427" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttp=
+s:%2F%2Fditto.sh%2F1eioyw%26via=3Dfinshots%26text=3DAn%2520explainer%2520on=
+%2520whether%2520the%2520RBI%2520needs%2520to%2520maintain%2520a%2520higher=
+%2520Contingency%2520Risk%2520Buffer%2520(CRB)%2520or%2520not./1/01000196f0=
+eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/9Zzi5_Ued6c4NqCcBEACiHWc=
+_qc=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><=
+hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1=
+px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" w=
+idth=3D"100%"><h3 id=3D"75-of-indians-are-not-covered-by-life-insurance" st=
+yle=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">75% of Indian=
+s are NOT covered by Life Insurance!</h3><p>Don=E2=80=99t be a part of the =
+herd =E2=80=94 take the first step and lead the way.</p><p>A term life insu=
+rance plan offers a crucial safety net for your loved ones, ensuring they=
+=E2=80=99ll be financially supported even in your absence.</p><p><a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%=
+3Fref=3Dfinshots.in/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66=
+-000000/HZMv8skJLmU2l4SVtYEgkkwk5DE=3D427" rel=3D"nofollow" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Book a FREE call with Ditto</a>=C2=A0to learn more about term life insur=
+ance and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196f0eb0faf-6ce7bf15-8a30-4a59-a5=
+a8-c21544d31c66-000000/a6rk7PYqBjob8dG4G8zx4uiUi90=3D427" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196f0eb0faf-6ce7bf15-8a30-4a5=
+9-a5a8-c21544d31c66-000000/Xg4hlGsuv3Lb0AoaRpAOyrJQkFQ=3D427" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196f0=
+eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/uzK01ixGSc-dKJdL81eBYPLm=
+yMU=3D427" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F6067e28f-e55a-4088-b84e-9c257b245ce0%2F/1/010001=
+96f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/cnrAsCHLVpYz3VFR4qdn=
+FTY3K74=3D427" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96f0eb0faf-6ce7bf15-8a30-4a59-a5a8-c21544d31c66-000000/W_0AKs7MeqAI1Qxzit37=
+lo2PU9o=3D427" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6609330621667598796==--

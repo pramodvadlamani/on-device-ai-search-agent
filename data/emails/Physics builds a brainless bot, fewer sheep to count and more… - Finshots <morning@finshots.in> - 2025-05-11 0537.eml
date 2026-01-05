@@ -1,0 +1,513 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:c990:b0:1f3:3336:da71 with SMTP id gy16csp2051931pzb;
+        Sat, 10 May 2025 20:37:47 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHyWEHP0dbmwLievZ4AamCnaz6wUbMf63mfv1DLYJ9MOTMnKdxBE//VrhJwHMHulcRE3OB0
+X-Received: by 2002:a05:6214:e87:b0:6e8:8d76:f38c with SMTP id 6a1803df08f44-6f6e4811531mr135563346d6.40.1746934667342;
+        Sat, 10 May 2025 20:37:47 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746934667; cv=none;
+        d=google.com; s=arc-20240605;
+        b=JM/1X2Q9PIOB5h4ZLxgGv+f98H/9h8NMiU4qoUq80Bs8TfA2NYeBcPcmkvf4SJnXYZ
+         W0gAbJtd+jgERBEmAItfm09fS6IrxL6UNOkH0AqQfyIRKkTm0A3w6tQbLJ71KwQTOIjz
+         MANGm8Pli4Bb8+cmvNYCWGfL5YIQriTaSO41O25hzoNzF4CSYRicADvc6Q5XvZ1lhaxG
+         a+hxisugNLRwuD7INvDhGytUhlyAosGPcOvFfhjI5uVGwjTummPyj7sLzsLiSxSY9NbC
+         PtRMZ3nEvfrVMQraI+kpnyJ2jALygg68dghJLJllaEhhmRCBLiNIjxwpGy5rMO8zJhph
+         gNuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=fmpCOYJYlMOBCjaNuu4ZggURmQB87+Y5G/zWiyqaKTI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=YHOghuKhxVVl4OfnR5ws1BS5DoNMHEQRfCvXIoqGJsjwM7RcHwfcvd0YS0BrxYpW6s
+         n+95AhI1jcFjJMs3t4lMjOLxiwXW+wwrxhFnNAMdpcpOOI8yoO5KT7A80iqYn2tTsfPP
+         zSmTfUkNAUVBty5s7Vd79e0bXT+NGwZmrrM6aguzu9GfSAFLl6UM7usFXryAYwOYqKnX
+         TKd1vYzQSbZuSuS0KlflPncBKaSmhVfaHk8RVHXz9l2S5t0oAuKMYsBNxSs2xcUkBmTU
+         eVNJtviz3TsDlFfm8vowZTrCQ5XPJaw5xGjZorUVJEj6/QGP8evgTKZlNYJO6xO3e2PM
+         TjoA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=DcUnWf0G;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Wz1Wm0ig;
+       spf=pass (google.com: domain of 01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@mailer.finshots.in designates 54.240.11.54 as permitted sender) smtp.mailfrom=01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@mailer.finshots.in
+Return-Path: <01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@mailer.finshots.in>
+Received: from a11-54.smtp-out.amazonses.com (a11-54.smtp-out.amazonses.com. [54.240.11.54])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6f6e3a428d5si63138606d6.188.2025.05.10.20.37.47
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 10 May 2025 20:37:47 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@mailer.finshots.in designates 54.240.11.54 as permitted sender) client-ip=54.240.11.54;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=DcUnWf0G;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Wz1Wm0ig;
+       spf=pass (google.com: domain of 01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@mailer.finshots.in designates 54.240.11.54 as permitted sender) smtp.mailfrom=01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1746934666;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=+rw+ngA1kNCkjrUyquK2veuh2CI/afqL6GO0dYwOLVU=;
+	b=DcUnWf0GQKTupxYzFgM74rxTl56eYFeFWZlkyfVr9Nn9Tum5UR0JgN6w/G7HJww6
+	54m9Rtk1+6ArEteyGFK1fDm151Qs7cS62+h/6Hk2jV55pVyqxmcDjj9Tz//YVQrIMkI
+	Phhn4rhoY2zdGSeB/z4DISM6ChDiHVP5qOLx57q4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1746934666;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=+rw+ngA1kNCkjrUyquK2veuh2CI/afqL6GO0dYwOLVU=;
+	b=Wz1Wm0ig2ih1NSqbWxm/pQIfVTKVygG6VDUGAIP0D+tukGXVYhkj49UsNgsG1ePn
+	OPQDPxc6x+CtcjbrRBYGuZHWAAzP/PoIyYMLZPMjTAUs4uUy5AvszZ7EWYUDa9glVQg
+	3V7G7aAOQD5uoHFD/ZMD83BEd3b1vcbelHmxncSM=
+Content-Type: multipart/alternative;
+ boundary="===============6736780797310892647=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Physics_builds_a_brainless_bot=2C_fewer_sheep_to_count_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 11 May 2025 03:37:46 +0000
+Message-ID: <01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.11-54.240.11.54
+
+--===============6736780797310892647==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks,
+
+Physics is amazing and it just pulled off something wild.
+
+Scientists in Amsterdam have recently built a robot that can walk, hop and even swim without a brain, battery, remote control or a single line of code. It thinks with its legs. Seriously.
+
+At first, it sounds like science fiction. But it’s real. And the secret behind it? Just a bit of air and some brilliant design.
+
+You see, each leg of this robot is made of a soft, bendy tube. When air flows through it, the leg starts to wobble. On its own, that wobble doesn’t do much and is clumsy. But if you connect a few of these soft air filled tube shaped legs together, something magical happens. The legs fall into rhythm and the robot takes off like it knows where it’s going. All without any instructions, but just clever physics at play.
+
+And there’s a name for this — emergent coordination. It’s the same phenomenon that makes your heart cells beat in rhythm. No one’s in charge. But together, the parts figure it out.
+
+Now this robot thing is fast. How fast, you ask? Well, it can travel 30 times its body length every second. That’s faster than a Ferrari, relatively speaking. (The car hits around 20 body lengths per second)
+
+And if it hits a wall or slips into water? It automatically changes its walk to a swim. Just like that. How? Well, the legs react to their surroundings. If the ground changes or the water pushes back, the robot adjusts not by thinking, but by feeling. And this idea of “intelligence through structure” is not new in nature. Sea stars, for instance, have hundreds of tiny feet and no central brain. But they still move with purpose. The feet simply talk to each other and figure it out.
+
+And that’s what makes this robot so exciting. It flips the whole idea of robotics. We usually imagine robots with sensors, chips and software. But this one proves that sometimes, simple stuff like air, rubber and shape can do things brains can’t.
+
+But what’s the big deal of this invention?
+
+Well, imagine tiny robots that could go inside your body and deliver medicines safely, because there are no electronics involved. Or wearable exosuits that help people walk, without needing wires or programming. Or machines that could work in outer space, where normal electronics fail. And researchers are saying these are all possible future applications.
+
+So yeah, the next time you think intelligence needs a brain, just remember that sometimes, all it takes is a good pair of legs, the right rhythm, and a curious little wiggle.
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Summer Came for Us by Nevin
+
+You can thank our reader, Himani Kumar for this rec!
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Is it baa-d time for sheep and wool?
+
+Once upon a time in New Zealand, there were more sheep than anyone knew what to do with. In 1982, the country had 70 million of them against just around 3 million human New Zealanders. That’s 22 sheep per person. But as of 2024, that ratio has dropped to just 4.5 sheep per person. New Zealand now has about 23 million sheep and 5 million people. The humans are catching up after all, it seems.
+
+So… what happened to all the sheep?
+
+Well, it’s the economics. Sheep farming just isn’t the money-spinner it used to be.
+
+For close to 150 years, wool and mutton were New Zealand’s pride and profit. But now, global wool prices have crashed. And you can blame the rise of synthetic fabrics for this which are cheaper, trendier and easier to mass produce. So farmers are pivoting. They are turning to dairy exports of creamy milk and cheese or switching to pine plantations to cash in on carbon credit markets.
+
+The government is trying to step in. It’s urging government buildings to use wool carpets and insulation. It’s placing curbs on converting sheep farms into forests. But the flock keeps shrinking.
+
+Now, why are we telling you all this in India? Because India’s got a similar story when it comes to sheep and wool.
+
+We’ve got over 74 million sheep, the second-largest population in the world. But our wool production has plummeted. From 40 million kg in FY19 to 33 million kg in FY23. Worse still, we are the third largest importers of wool which comes majorly from Australia, New Zealand and Syria.
+
+And a major reason for this is that most of our wool goes to waste because we don’t have enough research and a structured supply chain in this space. Plus, climate change, loss of grazing land and vanishing pastures are pushing communities out of pastoralism altogether.
+
+Jammu & Kashmir’s fine wool, once sold at about ₹110/kg, now fetches just around ₹35. In Gujarat, shepherds discard wool or give it away for free. Why? Because coarse Indian wool isn’t seen as “fashionable” or machine-friendly. Even our indigenous breeds like the Vembur sheep in Tamil Nadu are losing their grazing land to industrial projects. 
+
+There are silver linings, though. States are experimenting crossbreeding local sheep with Australian Merinos. The government has launched policies to revive the pastoral economy. And wool does have emerging markets, especially in defence, apparel and industrial use. But for all this to work, wool needs better policies and recognition. A minimum support price. Better shearing tech. Processing and distribution centres. And above all, awareness.
+
+Because whether you’re in New Zealand or India, it’s clear that the wool economy needs a bit of untangling. So the next time you wrap yourself in a woolen shawl or spot a sheep on a hill, just remember they’re not just warm, they’re worth saving.
+
+Infographic 📊
+
+
+📽️ 
+
+We’re skipping the This Day in Financial History section this week. Because we’ve got something even better! It’s our latest episode of Finshots Money Playbook, where we break down ‘How to make ₹10 crores through Mutual Fund Investments?’
+
+We all dream of making andha paisa! But finance can get tricky. So we broke it down with simple, actionable insights to grow your wealth the smart way.
+
+You can watch the entire episode by clicking here.
+
+Readers Recommend 🗒️
+
+This week, our reader Gautham Patel recommends reading Stiff by Mary Roach.
+
+“A funny, fascinating look at what happens to our bodies after we die—from crash tests to surgical training. Stiff makes death less scary and strangely inspiring. Dark humor meets sharp science”, he says.
+
+Thanks for the rec, Gautham!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in)
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============6736780797310892647==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/b421QU48HTVMl4AvodSun=
+T3QCn0=3D425"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Physics builds a brainless bot, fewer sheep to count and more=E2=
+=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/wool.jpg" a=
+lt=3D"Physics builds a brainless bot, fewer sheep to count and more=E2=80=
+=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks,</p><p>Physics is amazing and it just pulled off some=
+thing wild.</p><p>Scientists in Amsterdam have <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.science.org%2Fdoi%2F10.1126%2Fsc=
+ience.adr3661/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-00000=
+0/LN1K-1Xx3IFKhwrCBg6K7NLmBJ0=3D425" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>recently built a =
+robot</u></a> that can walk, hop and even swim without a brain, battery, re=
+mote control or a single line of code. It thinks with its legs. Seriously.<=
+/p><p>At first, it sounds like science fiction. But it=E2=80=99s real. And =
+the secret behind it? Just a bit of air and some brilliant design.</p><p>Yo=
+u see, each leg of this robot is made of a soft, bendy tube. When air flows=
+ through it, the leg starts to wobble. On its own, that wobble doesn=E2=80=
+=99t do much and is clumsy. But if you connect a few of these soft air fill=
+ed tube shaped legs together, something magical happens. The legs fall into=
+ rhythm and the robot takes off like it knows where it=E2=80=99s going. All=
+ without any instructions, but just clever physics at play.</p><p>And there=
+=E2=80=99s a name for this =E2=80=94 emergent coordination. It=E2=80=99s th=
+e same phenomenon that makes your heart cells beat in rhythm. No one=E2=80=
+=99s in charge. But together, the parts figure it out.</p><p>Now this robot=
+ thing is fast. How fast, you ask? Well, it can travel 30 times its body le=
+ngth every second. That=E2=80=99s <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ftechxplore.com%2Fnews%2F2025-05-brain-problem-sof=
+t-robot-legs.html/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-0=
+00000/4cOhMx4eBIRTYrXcZx5INEgIAq4=3D425" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>faster than a=
+ Ferrari</u></a>, relatively speaking. (The car hits around 20 body lengths=
+ per second)</p><p>And if it hits a wall or slips into water? It automatica=
+lly changes its walk to a swim. Just like that. How? Well, the legs react t=
+o their surroundings. If the ground changes or the water pushes back, the r=
+obot adjusts not by thinking, but by feeling. And this idea of =E2=80=9Cint=
+elligence through structure=E2=80=9D is not new in nature. <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fphys.org%2Fnews%2F2020-0=
+1-sea-stars-brain-impact-robotics.html/1/01000196bd6b94f9-169d7b30-bae2-431=
+2-957c-ef8a1d3dc2d3-000000/K3OkAC1kNY4fiQNG-YI2ujpV6sI=3D425" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>Sea stars</u></a>, for instance, have hundreds of tiny feet and no =
+central brain. But they still move with purpose. The feet simply talk to ea=
+ch other and figure it out.</p><p>And that=E2=80=99s what makes this robot =
+so exciting. It flips the whole idea of robotics. We usually imagine robots=
+ with sensors, chips and software. But this one proves that sometimes, simp=
+le stuff like air, rubber and shape can do things brains can=E2=80=99t.</p>=
+<p>But what=E2=80=99s the big deal of this invention?</p><p>Well, imagine t=
+iny robots that could go inside your body and deliver medicines safely, bec=
+ause there are no electronics involved. Or wearable exosuits that help peop=
+le walk, without needing wires or programming. Or machines that could work =
+in outer space, where normal electronics fail. And researchers are saying t=
+hese are all possible future applications.</p><p>So yeah, the next time you=
+ think intelligence needs a brain, just remember that sometimes, all it tak=
+es is a good pair of legs, the right rhythm, and a curious little wiggle.</=
+p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Here=E2=80=99s a=
+ soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwa=
+tch%3Fv=3DmFxUGm3Y1W0/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2=
+d3-000000/feMHuIs6V_gloU4PfbUTU44hlNc=3D425" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Summer Ca=
+me for Us</u></a> by Nevin</p><p>You can thank our reader, Himani Kumar for=
+ this rec!</p><p>Ready to roll?</p><p><strong style=3D"color:color(var(--da=
+rkgrey) l(-5%))">What caught our eye this week =F0=9F=91=80</strong></p><p>=
+<em style=3D"color:color(var(--darkgrey) l(-5%))">Is it baa-d time for shee=
+p and wool?</em></p><p>Once upon a time in New Zealand, there were more she=
+ep than anyone knew what to do with. In 1982, the country had 70 million of=
+ them against just around 3 million human New Zealanders. That=E2=80=99s 22=
+ sheep per person. But as of 2024, that ratio has dropped to just <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.yourerie.co=
+m%2Fnews%2Fweird%2Fap-yes-new-zealand-still-has-more-sheep-than-people-but-=
+humans-are-catching-up%2F/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d=
+3dc2d3-000000/1fP5usfFWydFh8djGgWRzhOG25s=3D425" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>4.5 s=
+heep per person</u></a>. New Zealand now has about 23 million sheep and 5 m=
+illion people. The humans are catching up after all, it seems.</p><p>So=E2=
+=80=A6 what happened to all the sheep?</p><p>Well, it=E2=80=99s the economi=
+cs. Sheep farming just isn=E2=80=99t the money-spinner it used to be.</p><p=
+>For close to 150 years, wool and mutton were New Zealand=E2=80=99s pride a=
+nd profit. But now, global wool prices have crashed. And you can blame the =
+rise of synthetic fabrics for this which are cheaper, trendier and easier t=
+o mass produce. So farmers are pivoting. They are turning to dairy exports =
+of creamy milk and cheese or switching to pine plantations to cash in on ca=
+rbon credit markets.</p><p>The government is trying to step in. It=E2=80=99=
+s urging government buildings to <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.rnz.co.nz%2Fnews%2Fpolitical%2F557634%2Fnew-pr=
+ocurement-rules-urge-wool-use-in-government-buildings/1/01000196bd6b94f9-16=
+9d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/HrsRBctUusQFhY65aj2a47zDKis=3D425=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>use wool carpets</u></a> and insulation. It=E2=80=99=
+s placing curbs on converting sheep farms into forests. But the flock keeps=
+ shrinking.</p><p>Now, why are we telling you all this in India? Because In=
+dia=E2=80=99s got a similar story when it comes to sheep and wool.</p><p>We=
+=E2=80=99ve got over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fworldpopulationreview.com%2Fcountry-rankings%2Fsheep-populatio=
+n-by-country/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000=
+/4z5JpQUORy9ryf7A25AG4SE0Am4=3D425" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>74 million sheep</=
+u></a>, the second-largest population in the world. But our wool production=
+ has plummeted. From 40 million kg in FY19 to 33 million kg in FY23. Worse =
+still, we are the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ftimesofindia.indiatimes.com%2Fcity%2Fbengaluru%2Fthousands-of-ton=
+nes-of-wool-produced-but-90-wasted%2Farticleshow%2F118209648.cms%23:~:text=
+=3DPearl%2520D'souza%2520%2F%2520TNN%2520%2F,to%2520empower%2520self%252Dsu=
+staining%2520communities./1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d=
+3dc2d3-000000/-Ns7Kbi_B08Cz6TBje6CYCVGZCM=3D425" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>third=
+ largest</u></a> importers of wool which comes majorly from Australia, New =
+Zealand and Syria.</p><p>And a major reason for this is that most of our wo=
+ol goes to waste because we don=E2=80=99t have enough research and a struct=
+ured supply chain in this space. Plus, climate change, loss of grazing land=
+ and vanishing pastures are pushing communities out of pastoralism altogeth=
+er.</p><p>Jammu &amp; Kashmir=E2=80=99s fine wool, once sold at about =E2=
+=82=B9110/kg, now fetches just around <a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Ftheprint.in%2Fopinion%2Findias-pastoral-wool-=
+producers-are-being-fleeced-govt-must-make-urgent-policy-changes%2F1963939%=
+2F/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/02L1Vpyqv=
+0y3OXjbKfIexnDAAu8=3D425" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>=E2=82=B935</u></a>. In Guja=
+rat, shepherds <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Findiafellow.org%2Fblog%2Fall-posts%2Fthe-struggles-of-sheep-shearing=
+-in-gujarat%2F/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-0000=
+00/VWE4jef2XEyMw_O2hSSvECrXP78=3D425" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>discard wool</u>=
+</a> or give it away for free. Why? Because coarse Indian wool isn=E2=80=99=
+t seen as =E2=80=9Cfashionable=E2=80=9D or machine-friendly. Even our indig=
+enous breeds like the Vembur sheep in Tamil Nadu are losing their grazing l=
+and to industrial projects.=C2=A0</p><p>There are silver linings, though. S=
+tates are experimenting <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.downtoearth.org.in%2Feconomy%2Fshear-desperation-how-ca=
+n-india-s-wool-sector-be-revived-78546/1/01000196bd6b94f9-169d7b30-bae2-431=
+2-957c-ef8a1d3dc2d3-000000/NLlGdf0iwsYcE0RuduWSmVGyWVE=3D425" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>crossbreeding</u></a> local sheep with Australian Merinos. The gove=
+rnment has launched policies to revive the pastoral economy. And wool does =
+have emerging markets, especially in defence, apparel and industrial use. B=
+ut for all this to work, wool needs better policies and recognition. A mini=
+mum support price. Better shearing tech. Processing and distribution centre=
+s. And above all, awareness.</p><p>Because whether you=E2=80=99re in New Ze=
+aland or India, it=E2=80=99s clear that the wool economy needs a bit of unt=
+angling. So the next time you wrap yourself in a woolen shawl or spot a she=
+ep on a hill, just remember they=E2=80=99re not just warm, they=E2=80=99re =
+worth saving.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">I=
+nfographic =F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-image-card"=
+><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXckxAOX9H-Ebvp=
+bMBJGmrZrz29KuM3W5pg0LceSSVwhhgijxXZbUs3-dLlsNlPan0Ol5x5kw-hlaJM7Wch4i2td5t=
+EHKyejc9M7SWDWBNMAGVmICRjzO10bX6yi1llsuaUXegFP0A?key=3DpLsaLwx-UZFSJUG91LPZ=
+tQ" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"694" height=3D"au=
+to" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px=
+"></figure><h3 id=3D"%F0%9F%93%BD%EF%B8%8F" style=3D"font-size:26px; font-w=
+eight:700; margin:0.5em 0 0.2em">=F0=9F=93=BD=EF=B8=8F=C2=A0</h3><p>We=E2=
+=80=99re skipping the <em style=3D"color:color(var(--darkgrey) l(-5%))">Thi=
+s Day in Financial History</em> section this week. Because we=E2=80=99ve go=
+t something even better! It=E2=80=99s our latest episode of <em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">Finshots Money Playbook,</em> where we b=
+reak down =E2=80=98<em style=3D"color:color(var(--darkgrey) l(-5%))">How to=
+ make =E2=82=B910 crores through Mutual Fund Investments?=E2=80=99</em></p>=
+<p>We all dream of making <em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>andha paisa!</em> But finance can get tricky. So we broke it down with sim=
+ple, actionable insights to grow your wealth the smart way.</p><p>You can w=
+atch the entire episode by <a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fyoutu.be%2FscLPGFXp6EU/1/01000196bd6b94f9-169d7b30-bae2-=
+4312-957c-ef8a1d3dc2d3-000000/vDUWYjUAzo_c0lpTMu-1xyakopE=3D425" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>clicking here</u></a>.</p><p><strong style=3D"color:color(var(--=
+darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>T=
+his week, our reader Gautham Patel recommends reading <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fsh=
+ow%2F56769575-stiff/1/01000196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3=
+-000000/b0UwQoUcoo9osdU3MNYkZNGkgdk=3D425" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Stiff </u><=
+/a>by Mary Roach.</p><p>=E2=80=9CA funny, fascinating look at what happens =
+to our bodies after we die=E2=80=94from crash tests to surgical training. S=
+tiff makes death less scary and strangely inspiring. Dark humor meets sharp=
+ science=E2=80=9D, he says.</p><p>Thanks for the rec, Gautham!</p><p>That=
+=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!</p><p>U=
+ntil then, send us your book, music, business movies, documentaries or podc=
+ast recommendations. We=E2=80=99ll feature them in the newsletter! Also, do=
+n=E2=80=99t forget to tell us what you thought of today's edition. Just hit=
+ reply to this email (or if you=E2=80=99re reading this on the web, drop us=
+ a message: <u>morning@finshots.in</u>)</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><=
+p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to=
+ share this edition on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2=
+520Up%2520edition%2520where%2520we%2520talk%2520about%2520robots%2520that%2=
+520think%2520with%2520legs%252C%2520shrinking%2520sheep%2520flocks%2520and%=
+2520more.%2520https%253A%252F%252Fditto.sh%252F8f9p3o/1/01000196bd6b94f9-16=
+9d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/t9hppvagWBku3pvFhkFOpywrkow=3D425=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">Whats=
+App</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.c=
+om%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fuv8t3f/1/010=
+00196bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/9NA61TtrVBRb4Cs2R=
+74NbGuyVoc=3D425" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Flpw6pr%26v=
+ia=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%25=
+20we%2520talk%2520about%2520robots%2520that%2520think%2520with%2520legs%252=
+C%2520shrinking%2520sheep%2520flocks%2520and%2520more./1/01000196bd6b94f9-1=
+69d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/8qJ_pIbqRKGlSE3B5JKHnNPao8g=3D42=
+5" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</e=
+m></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196bd6b94f9-169d7b30-bae2-4312-95=
+7c-ef8a1d3dc2d3-000000/eaoKlE2NxumARix5NVNrYNWOxvE=3D425" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196bd6b94f9-169d7b30-bae2-431=
+2-957c-ef8a1d3dc2d3-000000/9Nt1GEdAtoNKnTcShJGdw5DTzy8=3D425" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196bd=
+6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/CYqYa5e7mcylGQ5NlgxKrOc8=
+e50=3D425" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7a1c5d49-af63-41f9-af5b-5be07e22cc0e%2F/1/010001=
+96bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/im9oEXiitPrwnLc1miyB=
+y69MIH0=3D425" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96bd6b94f9-169d7b30-bae2-4312-957c-ef8a1d3dc2d3-000000/V4620uh95oL42Y0x_zTG=
+Ahts4MY=3D425" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6736780797310892647==--

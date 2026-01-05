@@ -1,0 +1,580 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:7208:7006:b0:8b:261e:9da6 with SMTP id n6csp139510rba;
+        Tue, 24 Sep 2024 20:40:26 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG2yNQ5OEyO2W5uNEK3jm9cp1QuE/CG0c3YhejyNyo4gHDaT9jxlNGKizS2lNNfPjvFXUId
+X-Received: by 2002:a05:620a:28cb:b0:7a6:6453:359 with SMTP id af79cd13be357-7ace74631a3mr206561785a.53.1727235626505;
+        Tue, 24 Sep 2024 20:40:26 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1727235626; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fGHtS/jZ9a811+8qghWE3MyYYlU8fS0f9AaCjL2D9AXZz/faSzfdQ1eufaDnkjoutN
+         Z4JY8dMTl9/m8d0ziylNiuHyMXV0x2IG7AlZ6ZGsbF7ZXFmAnjtHySXTVuW5fPqS02kR
+         fYp+0xPVUWSO/be7NgNA360wG6zyU7VrsJvOWK/I/6T6ACMUejYavVPAJWYHEeviOVjr
+         sKSQe4crVzvQ5i7Hy4J38AkV2Hk1s8SKvJvxxr2RNG6MU33vLjw/oWy9cCl4jj0B7r03
+         CnDKdbj8mRu1ni47ZnnMuzk3p023N+dd5zEqeR7YSPPjyJ/uu+u+LZN03hGJneKVsbwF
+         zpIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=/B+DLLYuX3sHvse5kkTXq22+rV7O+hja1uRDeHWbEfw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=k+Iz4cH3/RKlILs8R8T60Bdzs1Bs2M3cCx+wO43AWBbkfEVTdmyp9jgY7wzooQqkra
+         Ew+MM3uxbp8S7p6kMHQOlQNhwUf/fiwYDGFTnIAZJpqxGG2QYizFAc1HFNoCrTSrrdUQ
+         g0la/RPWHVEF4P11gHueLCUCqONkQPdyhzvoyG+xMPO87LhzEDy7xACUZRMs3PPXBlhQ
+         u6lMUu0VooIQosUIk5I5q+fJ5B+mT+wP7zqBjYav/GWstgPews/YV9Nk2bSP4U1gCWcO
+         ZFcUiogWhNMm9kyQvAtfJHyI2qzjRdGTPdXZEoK5GDE+qBjTYumECLI4z2xxrn1YiiAf
+         7YxA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=qeuSIJlt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Ppd3V07P;
+       spf=pass (google.com: domain of 01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@mailer.finshots.in
+Return-Path: <01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-7acde5cc88esi305269985a.362.2024.09.24.20.40.26
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 24 Sep 2024 20:40:26 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=qeuSIJlt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Ppd3V07P;
+       spf=pass (google.com: domain of 01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1727235625;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Ve2mo9CRhxFmKRH3cmipMrA+Otwjb9Lfs6cNtuh3xzQ=;
+	b=qeuSIJltKZOL/O2JV1GSzNZwS4eoMq5d4vPxUWHrD5Cn+yJU4ZtO9BV7sE1dVUh6
+	CLs6JMJtFc2oE34fl/RFPvuSH4abbXpYU0TUXVA05/6U9iI+Tgo3jmmkw3mvLZuaTPe
+	vc/WHZlp8W3Xy6tpJvxhuaSUDEAh/UU4uqEitVOk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1727235625;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Ve2mo9CRhxFmKRH3cmipMrA+Otwjb9Lfs6cNtuh3xzQ=;
+	b=Ppd3V07P21lnmae+eIuIGFFbjkGals1N/HFftGAXLIqxjQBFE73FCcO2pva/mxIU
+	RpvBMny5eTPGNdcS7CQidx8GCRC7lT4C3T4R+RTGcmgNda+CG8rEi+cc1i3V/hNZjMk
+	Pvg8i3b7quIiweihBIXXkqJujx51oiaIp4rOzqxQ=
+Content-Type: multipart/alternative;
+ boundary="===============4090664545872366182=="
+MIME-Version: 1.0
+Subject: The Coldplay and BookMyShow Ticketing Frenzy!
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 25 Sep 2024 03:40:25 +0000
+Message-ID: <01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.25-23.251.230.210
+
+--===============4090664545872366182==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we look at the chaos behind Coldplay’s concert ticket
+bookings and a potential way out.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+You’re out for brunch on a peaceful Sunday, when suddenly, you notice people
+seated around, all doing the same thing — heads down, fingers racing across
+their phones. You wonder what’s going on, until someone excitedly shouts, “I got
+them!”
+
+That’s when it hits you. It’s Coldplay ticket booking day, and it’s 12 noon —
+the exact moment tickets for their concert went live on BookMyShow (BMS).
+
+By 12:15 p.m., social media was ablaze with stories of waiting lists, app
+crashes and disappointed fans lamenting their missed chance at the concert
+[https://finshots.in/archive/taylor-swift-and-the-baumol-effect/] of the decade.
+
+For the uninitiated, Coldplay’s Music of the Spheres World Tour has been a
+phenomenon, grossing over $1 billion, becoming the first tour to hit that
+milestone. Naturally, the excitement was palpable, especially for those who’ve
+grown up with their music. But with great excitement comes even greater chaos.
+And the BMS app didn’t stand a chance. It crashed almost immediately. And if you
+were one of the lucky few who managed to stay logged in, the tickets vanished
+faster than you could say “Viva La Vida”.
+
+But let’s be honest. The odds were never in our favour.
+
+Just think about it. The D Y Patil Stadium, where Coldplay will perform in
+January 2025, can accommodate around 50,000 people. Add another 10,000 for
+standing room, and that’s 1.8 lakh tickets across three shows. But with 1.3
+crore people
+[https://economictimes.indiatimes.com/news/india/rs-3-4-lakh-for-a-coldplay-concert-ticket-frustrated-fans-say-people-are-buying-to-make-money-not-to-attend/articleshow/113587153.cms?from=mdr] 
+vying for those tickets, each of us had just a measly 1.3% chance of snagging
+one. It’s no wonder that Instagram was flooded with waitlist screenshots
+stretching into the lakhs.
+
+And when demand skyrockets like this, a black market is almost inevitable.
+
+Tickets originally priced between ₹3,500 and ₹35,000 were soon popping up on
+resale platforms like Viagogo, with some going for as much as ₹10 lakhs. This
+trick, called scalping, is the digital age’s version of those touts outside
+theatres selling ‘black’ tickets at sky-high prices.
+
+But, why is this happening?
+
+You see, India’s concert scene is booming, especially post-pandemic. For
+context, just last year, the organised live events sector grew by 20%,
+generating a whopping ₹8,800 crores in revenue, even surpassing pre-pandemic
+numbers. And it’s only getting bigger! An EY report
+[https://www.ey.com/content/dam/ey-unified-site/ey-com/en-in/insights/media-entertainment/documents/ey-the-music-creator-economy.pdf] 
+says that the number of concerts with over 5,000 attendees each, is expected to
+hit 300 by 2025. That’s 50% more than in 2018! Besides, concert revenues are
+expected to jump to ₹1,000 crore, up 25% from where we are now.
+
+And if you look at Coldplay, the three shows alone are set to bring in over
+₹100
+crores
+[https://www.linkedin.com/posts/rajviagrawal_business-india-coldplay-activity-7243567790081687552-ejjx] 
+in ticket sales. Throw in the surge in hotel bookings, flights and dining
+expenses, and the economic impact skyrockets. Nearby hotels are already quoting
+₹5 lakhs for a three-night stay, with most rooms booked solid. It’s classic
+supply and demand.
+
+Clearly, the industry is maturing, and the appetite for live events has never
+been stronger. But with this surge in enthusiasm, the flaws in our ticketing
+systems have become glaringly obvious.
+
+So, how do we put an end to this frenzy, you ask?
+
+One possible solution is to adopt a model like airports use — requiring tickets
+to be linked to barcodes and verified with Aadhaar. But checking Aadhaar cards
+for 1.5 lakh people would be a logistical and privacy nightmare, right?
+
+Another approach could be inspired by Zomato’s ‘book now, sell anytime’ feature,
+which allows users to resell their tickets
+[https://www.outlookbusiness.com/start-up/in-depth/zomatos-book-now-sell-anytime-feature-for-dua-lipa-concert-sparks-debate-on-ticket-black-marketing] 
+through the platform. You list your ticket at a fixed price, pay a small fee,
+and when it sells, you get your money back. But this system isn’t foolproof
+either, as scalpers could still take advantage of this, buying tickets only to
+flip them for profit.
+
+This leaves us with a potential fix that everyone’s buzzing about — NFTs or
+non-fungible tokens.
+
+Imagine you draw a picture and give it to your friend. It’s one of a kind, and
+no one else can claim ownership. That’s essentially what an NFT is, except it’s
+digital. It represents ownership of a unique item. So, if Coldplay tickets were
+NFTs, each ticket would have a unique identity, like a fingerprint. This would
+make it much harder for scalpers to resell tickets at inflated prices, as event
+organisers would know exactly who owns each ticket and who’s trying to sell it.
+
+And there’s already proof that NFTs can work for ticketing.
+
+You could look at Thailand’s Wonderfruit festival. They switched to NFT
+ticketing and managed to reward
+[https://hongkongbusiness.hk/information-technology/exclusive/ticketing-and-membership-platform-extends-customer-journeys-through-nfts] 
+concertgoers. Or even Coachella
+[https://www.linkedin.com/pulse/coachella-integrates-nfts-ticketing-new-use-case-digital-o-karkar]
+, one of the biggest music festivals in the US. It adopted NFT tickets to
+protect fans from the inflated resale market as well as pass on numerous
+benefits.
+
+Plus, NFT tickets could offer extra perks — exclusive merchandise, backstage
+passes or even lifetime event access. Few of Coachella’s NFT ticket holders were
+granted lifetime festival access, benefiting both the festival and original
+buyers as prices soared.
+
+So, exploring NFTs to solve India’s ticketing troubles is definitely worth a
+shot.
+
+It could make scalping a thing of the past, give event organisers more control
+and ensure tickets go to genuine fans instead of opportunistic resellers.
+
+After all, with India’s concert economy growing so rapidly, the ticketing system
+needs to evolve to keep pace. And NFTs might be a way to address this challenge,
+alongside other innovations in this developing market. As the music and
+ticketing market in India continues to expand too, we could see new solutions
+emerge. And who knows, maybe even virtual events
+[https://finshots.in/archive/virtual-land-real-money/] on the horizon.
+
+For now, many of us will have to settle for watching Chris Martin from our
+living rooms. But with better technology and fairer practices, perhaps next time
+we’ll have a better chance at being there?
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=The%20chaos%20behind%20Coldplay's%20concert%20ticket%20booking%20in%20India%20and%20a%20potential%20way%20out.%20https%3A%2F%2Fditto.sh%2Fvg9i32]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/1uo0e6] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/urflrm&via=finshots&text=The%20chaos%20behind%20Coldplay's%20concert%20ticket%20booking%20in%20India%20and%20a%20potential%20way%20out.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+We're Hiring!
+Hey there,
+
+I’m Shrehith, one of the co-founders of Finshots and Ditto, and I’ve been
+entrusted with an important mission—finding talented marketers to join our
+growing team.
+
+You’re probably familiar with Ditto, our insurance advisory platform where we
+break down the complexities of insurance and make it a LOT less daunting. Along
+the way, we’ve learned just how crucial content and marketing are in making that
+happen.
+
+That’s why we’re on the lookout for talented, driven, and—most
+importantly—empathetic people to join our marketing team. We’re currently
+looking for Content Writers, Digital Marketers, and SEO Content
+Specialists—folks who can help us simplify topics that are often seen as
+complicated and even a bit dull, and turn them into something engaging and easy
+to understand, maybe even fun?
+
+Think this sounds like you? Head over to Ditto's Careers page
+[https://joinditto.freshteam.com/jobs] and apply! Or, if you know someone who’d
+be a great fit, please pass this on—it might just kick-start an incredible
+journey for them!
+
+P.S. A tip: Reach out to someone from our team for a referral to give your
+application an extra edge! Good luck! 🙂
+--===============4090664545872366182==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/3JrAT4jGlFIWaDj4JCrBd=
+EKWZUM=3D393"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Coldplay and BookMyShow Ticketing Frenzy!</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/ColdPlayXBm=
+s_Finshots.jpg" alt=3D"The Coldplay and BookMyShow Ticketing Frenzy! | Fins=
+hots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we look at the chaos behind Co=
+ldplay=E2=80=99s concert ticket bookings and a potential way out.</em></p><=
+!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-s=
+tory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The S=
+tory</h3><p>You=E2=80=99re out for brunch on a peaceful Sunday, when sudden=
+ly, you notice people seated around, all doing the same thing =E2=80=94 hea=
+ds down, fingers racing across their phones. You wonder what=E2=80=99s goin=
+g on, until someone excitedly shouts, =E2=80=9CI got them!=E2=80=9D</p><p>T=
+hat=E2=80=99s when it hits you. It=E2=80=99s Coldplay ticket booking day, a=
+nd it=E2=80=99s 12 noon =E2=80=94 the exact moment tickets for their concer=
+t went live on BookMyShow (BMS).</p><p>By 12:15 p.m., social media was abla=
+ze with stories of waiting lists, app crashes and disappointed fans lamenti=
+ng their missed chance at the <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Ftaylor-swift-and-the-baumol-e=
+ffect%2F/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/Zp1=
+EfPbv--7RJpooa0CfIY5lS4Q=3D393" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">concert</a> of the decade=
+.</p><p>For the uninitiated, Coldplay=E2=80=99s <em>Music of the Spheres</e=
+m> World Tour has been a phenomenon, grossing over $1 billion, becoming the=
+ first tour to hit that milestone. Naturally, the excitement was palpable, =
+especially for those who=E2=80=99ve grown up with their music. But with gre=
+at excitement comes even greater chaos. And the BMS app didn=E2=80=99t stan=
+d a chance. It crashed almost immediately. And if you were one of the lucky=
+ few who managed to stay logged in, the tickets vanished faster than you co=
+uld say =E2=80=9CViva La Vida=E2=80=9D.</p><p>But let=E2=80=99s be honest. =
+The odds were never in our favour.</p><p>Just think about it. The D Y Patil=
+ Stadium, where Coldplay will perform in January 2025, can accommodate arou=
+nd 50,000 people. Add another 10,000 for standing room, and that=E2=80=99s =
+1.8 lakh tickets across three shows. But with <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2=
+Findia%2Frs-3-4-lakh-for-a-coldplay-concert-ticket-frustrated-fans-say-peop=
+le-are-buying-to-make-money-not-to-attend%2Farticleshow%2F113587153.cms%3Ff=
+rom=3Dmdr/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/gy=
+37eeyt7XP8KFcuqtWfVpevJEg=3D393" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">1.3 crore people</a> vyi=
+ng for those tickets, each of us had just a measly 1.3% chance of snagging =
+one. It=E2=80=99s no wonder that Instagram was flooded with waitlist screen=
+shots stretching into the lakhs.</p><p>And when demand skyrockets like this=
+, a black market is almost inevitable.</p><p>Tickets originally priced betw=
+een =E2=82=B93,500 and =E2=82=B935,000 were soon popping up on resale platf=
+orms like Viagogo, with some going for as much as =E2=82=B910 lakhs. This t=
+rick, called scalping, is the digital age=E2=80=99s version of those touts =
+outside theatres selling =E2=80=98black=E2=80=99 tickets at sky-high prices=
+.</p><p>But, why is this happening?</p><p>You see, India=E2=80=99s concert =
+scene is booming, especially post-pandemic. For context, just last year, th=
+e organised live events sector grew by 20%, generating a whopping =E2=82=B9=
+8,800 crores in revenue, even surpassing pre-pandemic numbers. And it=E2=80=
+=99s only getting bigger! An <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.ey.com%2Fcontent%2Fdam%2Fey-unified-site%2Fey-com%=
+2Fen-in%2Finsights%2Fmedia-entertainment%2Fdocuments%2Fey-the-music-creator=
+-economy.pdf/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000=
+/5V0vA1I_BBJQCI3QyrSAgl3lyyA=3D393" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">EY report</a> says th=
+at the number of concerts with over 5,000 attendees each, is expected to hi=
+t 300 by 2025. That=E2=80=99s 50% more than in 2018! Besides, concert reven=
+ues are expected to jump to =E2=82=B91,000 crore, up 25% from where we are =
+now.</p><p>And if you look at Coldplay, the three shows alone are set to br=
+ing in <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.linkedin.com%2Fposts%2Frajviagrawal_business-india-coldplay-activity-724=
+3567790081687552-ejjx/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64=
+e5-000000/9furHaHU7ZR6uFO7__00QjPyo2I=3D393" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">over =E2=82=
+=B9100 crores</a> in ticket sales. Throw in the surge in hotel bookings, fl=
+ights and dining expenses, and the economic impact skyrockets. Nearby hotel=
+s are already quoting =E2=82=B95 lakhs for a three-night stay, with most ro=
+oms booked solid. It=E2=80=99s classic supply and demand.</p><p>Clearly, th=
+e industry is maturing, and the appetite for live events has never been str=
+onger. But with this surge in enthusiasm, the flaws in our ticketing system=
+s have become glaringly obvious.</p><p>So, how do we put an end to this fre=
+nzy, you ask?</p><p>One possible solution is to adopt a model like airports=
+ use =E2=80=94 requiring tickets to be linked to barcodes and verified with=
+ Aadhaar. But checking Aadhaar cards for 1.5 lakh people would be a logisti=
+cal and privacy nightmare, right?</p><p>Another approach could be inspired =
+by Zomato=E2=80=99s =E2=80=98book now, sell anytime=E2=80=99 feature, which=
+ allows users to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.outlookbusiness.com%2Fstart-up%2Fin-depth%2Fzomatos-book-now-s=
+ell-anytime-feature-for-dua-lipa-concert-sparks-debate-on-ticket-black-mark=
+eting/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/ElbKnR=
+brNtynu0yT2TAiSIgbskw=3D393" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">resell their tickets</a> thr=
+ough the platform. You list your ticket at a fixed price, pay a small fee, =
+and when it sells, you get your money back. But this system isn=E2=80=99t f=
+oolproof either, as scalpers could still take advantage of this, buying tic=
+kets only to flip them for profit.</p><p>This leaves us with a potential fi=
+x that everyone=E2=80=99s buzzing about =E2=80=94 NFTs or non-fungible toke=
+ns.</p><p>Imagine you draw a picture and give it to your friend. It=E2=80=
+=99s one of a kind, and no one else can claim ownership. That=E2=80=99s ess=
+entially what an NFT is, except it=E2=80=99s digital. It represents ownersh=
+ip of a unique item. So, if Coldplay tickets were NFTs, each ticket would h=
+ave a unique identity, like a fingerprint. This would make it much harder f=
+or scalpers to resell tickets at inflated prices, as event organisers would=
+ know exactly who owns each ticket and who=E2=80=99s trying to sell it.</p>=
+<p>And there=E2=80=99s already proof that NFTs can work for ticketing.</p><=
+p>You could look at Thailand=E2=80=99s Wonderfruit festival. They switched =
+to NFT ticketing and managed to <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fhongkongbusiness.hk%2Finformation-technology%2Fexcl=
+usive%2Fticketing-and-membership-platform-extends-customer-journeys-through=
+-nfts/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/f_kwAs=
+0dkltoYrzPxuS4k7B1E8w=3D393" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">reward</a> concertgoers. Or =
+even <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.linkedin.com%2Fpulse%2Fcoachella-integrates-nfts-ticketing-new-use-case-di=
+gital-o-karkar/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-0000=
+00/pMVIPSq9izEnRILhX4S8KCs4LOY=3D393" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">Coachella</a>, one =
+of the biggest music festivals in the US. It adopted NFT tickets to protect=
+ fans from the inflated resale market as well as pass on numerous benefits.=
+</p><p>Plus, NFT tickets could offer extra perks =E2=80=94 exclusive mercha=
+ndise, backstage passes or even lifetime event access. Few of Coachella=E2=
+=80=99s NFT ticket holders were granted lifetime festival access, benefitin=
+g both the festival and original buyers as prices soared.</p><p>So, explori=
+ng NFTs to solve India=E2=80=99s ticketing troubles is definitely worth a s=
+hot.</p><p>It could make scalping a thing of the past, give event organiser=
+s more control and ensure tickets go to genuine fans instead of opportunist=
+ic resellers.</p><p>After all, with India=E2=80=99s concert economy growing=
+ so rapidly, the ticketing system needs to evolve to keep pace. And NFTs mi=
+ght be a way to address this challenge, alongside other innovations in this=
+ developing market. As the music and ticketing market in India continues to=
+ expand too, we could see new solutions emerge. And who knows, maybe even <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.=
+in%2Farchive%2Fvirtual-land-real-money%2F/1/01000192274412e7-a15b871e-54d2-=
+4ee3-a93c-271681ef64e5-000000/-FZCurGM-DflopcjOVyKRaDRXac=3D393" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">virtual events</a> on the horizon.</p><p>For now, many of us will h=
+ave to settle for watching Chris Martin from our living rooms. But with bet=
+ter technology and fairer practices, perhaps next time we=E2=80=99ll have a=
+ better chance at being there?</p><p>Until then=E2=80=A6</p><p><em><em><em>=
+<em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DThe%2520ch=
+aos%2520behind%2520Coldplay's%2520concert%2520ticket%2520booking%2520in%252=
+0India%2520and%2520a%2520potential%2520way%2520out.%2520https%253A%252F%252=
+Fditto.sh%252Fvg9i32/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e=
+5-000000/Q7bvxuMVEMm1TpYHQlKmgepypR8=3D393" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>,=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.lin=
+kedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F1uo0e=
+6/1/01000192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/xUuTRPrwvZ=
+j9jJM4XnJGy_6yfj4=3D393" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">LinkedIn</a> and </em></em><a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2=
+Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Furflrm%26via=3Dfinshots%26te=
+xt=3DThe%2520chaos%2520behind%2520Coldplay's%2520concert%2520ticket%2520boo=
+king%2520in%2520India%2520and%2520a%2520potential%2520way%2520out./1/010001=
+92274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/4w6WYKbEXAvY4J0pfZrn=
+_kc-g9M=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">X</a><em><em>.</em></em></em></em></p><p>=
+=F0=9F=93=A2 Ready for even more simplified updates? Dive into Finshots TV,=
+ our YouTube channel, where we break down the latest in business and financ=
+e into easy-to-understand videos =E2=80=94 just like our newsletter, but wi=
+th visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010=
+00192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/dE45Seznve7OcOWRy=
+yyBgnr1EAs=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">here</a> to hit that subscribe button a=
+nd join the Finshots community today!</p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"we-re-hiring-" style=3D"font-size:26p=
+x; font-weight:700; margin:0.5em 0 0.2em">We're Hiring!</h3><p>Hey there,</=
+p><p>I=E2=80=99m Shrehith, one of the co-founders of Finshots and Ditto, an=
+d I=E2=80=99ve been entrusted with an important mission=E2=80=94finding tal=
+ented marketers to join our growing team.</p><p>You=E2=80=99re probably fam=
+iliar with Ditto, our insurance advisory platform where we break down the c=
+omplexities of insurance and make it a LOT less daunting. Along the way, we=
+=E2=80=99ve learned just how crucial content and marketing are in making th=
+at happen.</p><p>That=E2=80=99s why we=E2=80=99re on the lookout for talent=
+ed, driven, and=E2=80=94most importantly=E2=80=94empathetic people to join =
+our marketing team. We=E2=80=99re currently looking for Content Writers, Di=
+gital Marketers, and SEO Content Specialists=E2=80=94folks who can help us =
+simplify topics that are often seen as complicated and even a bit dull, and=
+ turn them into something engaging and easy to understand, maybe even fun?<=
+/p><p>Think this sounds like you? Head over to <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs/1/010=
+00192274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/JdBsV1h_c0FQTposc=
+gL1SlvdVR0=3D393" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">Ditto's Careers page</a> and apply! Or,=
+ if you know someone who=E2=80=99d be a great fit, please pass this on=E2=
+=80=94it might just kick-start an incredible journey for them!</p><p><em>P.=
+S. A tip: Reach out to someone from our team for a referral to give your ap=
+plication an extra edge! Good luck!</em> =F0=9F=99=82</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192274412e7-a15b871e-54d2-4ee3-a9=
+3c-271681ef64e5-000000/uruAnTMLjDQu2jIVbPntHKUGw_E=3D393" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192274412e7-a15b871e-54d2-4ee=
+3-a93c-271681ef64e5-000000/lLppAt1-CTAnNpK4LbZuKDRdNOk=3D393" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019227=
+4412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/lgEEBUT6MYP_E73In3CqSfQz=
+Ux8=3D393" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fdcb9f8ca-f71e-47b2-b9d0-287afb79541c%2F/1/010001=
+92274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/qgcoUZStHqfmgQPg5Byy=
+r27jZoo=3D393" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92274412e7-a15b871e-54d2-4ee3-a93c-271681ef64e5-000000/RuNL5r4zaiaG_rkcD0S3=
+u5NwOn0=3D393" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4090664545872366182==--

@@ -1,0 +1,625 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a413:0:b0:35f:cf9:1617 with SMTP id d19csp429790wra;
+        Wed, 7 Aug 2024 20:41:27 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG80RFvwIasOpKimWkzw4DeZ5SEVTefTUNsMsmQGZRcT/yA8Xs/f7rn4DMITLqevNkmD0L9
+X-Received: by 2002:a05:620a:28d3:b0:79f:f85:e82 with SMTP id af79cd13be357-7a3817ac033mr80942585a.10.1723088487389;
+        Wed, 07 Aug 2024 20:41:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1723088487; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Jgtkn6tqBYx3aQDEsKbFPUNXzPlxGHsQHK9plT5hfwEt2rGdypLApKh3cWJJr7pHuK
+         SGDwecPWrJV4Kw/lBq70nb5q7RADjU58ICPYARXlQOY0NXMUjeRnC+OC5HUf6otjx7rK
+         I/uu+f+8nJS2URTSCLMl2Xjx4zpf9Eok+t4xvLhOfqXPOdTnAgn2ya6hiwMc3PUG1sE4
+         nMT292nd2hneY03DmMrux9Bk0JTuVH2Mra5k7uzbToa+kC5NRLE7u5Qq+BvSFJFD8iv8
+         TVRL7pBBstSsQdRmI8+nQyT5UIs5gQY3Q3nN5B9GUQpGKv9WZPu5itgyVd6fEAWPSn7k
+         4fhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=ztVAj71qXcH6EGnpe5y69NrlXDl17VKMb2sHpsOeq8o=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=o6J533MZBCdub9QLqziNib/F4BdQI6E8I/rq3xcTMey1TTjYIPGTpylwOV3TNFA1eY
+         74+l+sjGkYrJAx5+3WQt7tl7CHeXtRkRbWIgIrFl0zz44x7hdk4G1FAB3XcoQRQK/HPj
+         3kGjOcOc0aMT6c7U/1ukacKW0UnOIX6OMKkHLoK+bnYvfmEPganzLEvqy7YBnu4IWJee
+         MSPESwSNhw6gcJQaAAveUx6Bf8XnJs8rlj3l7+BqmKUo5f6l3nHX+MAXAe+GVFvkHsfy
+         FRfD+kvcqWJxvhUyEOyV0Ms5M+bVMG657Kj4n3Feqp6e63kvwQRA4UG6oQsfmEbeTRRy
+         hjZw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=feRu7Vmj;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=o6V8Ng6s;
+       spf=pass (google.com: domain of 010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@mailer.finshots.in
+Return-Path: <010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7a3785f9324si333352785a.142.2024.08.07.20.41.27
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 07 Aug 2024 20:41:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=feRu7Vmj;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=o6V8Ng6s;
+       spf=pass (google.com: domain of 010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1723088487;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Lju/uBndwDblf3tH7/UHhcd5PNXllngm/QMt75B6L9s=;
+	b=feRu7VmjFoRQOYEJg0QBzd0aBEigUIv6bBOyNtHOPbiTmzZQFQW6FxOsNrh2/Sc1
+	pxYnPxgscpMgicoXS1pibjuTL4RnX47ZXpUflHNtSVg8qyzj7yMnsYKh8iyin/8Ku10
+	8wfuQd1dLWdiq5PNWsDEhBUBJ0sXNvKN5n7pKn64=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1723088487;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Lju/uBndwDblf3tH7/UHhcd5PNXllngm/QMt75B6L9s=;
+	b=o6V8Ng6sYH1VCXgMuJQOYtTQ4gDHJH2gTWKBTftDMOkVFN+UFCzgClX/cqIO6Kdw
+	Bj3SJ5z39ivdyh9hPgI0Snyii5m2tT1jBtMl+KiDuYed7p6qJW+4H1rqNcbaNAU4qbQ
+	LuLHBvqUr0YEVeVKGyJlnnwNxPYdH5U71o/uUDP0=
+Content-Type: multipart/alternative;
+ boundary="===============7653608539762342512=="
+MIME-Version: 1.0
+Subject: India's internship conundrum
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 8 Aug 2024 03:41:26 +0000
+Message-ID: <010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.08-23.251.230.209
+
+--===============7653608539762342512==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into the government’s ambitious plan to offer
+internships to 1 crore young folks over the next five years and the roadblocks
+along the way.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The government is revving up to keep its employment promises from the Union
+Budget for FY25. And we’re saying this because it has already kickstarted
+discussions
+[https://www.business-standard.com/companies/news/corporate-ministry-begins-industry-discussions-on-internship-scheme-124080601220_1.html] 
+with 20 companies to offer internships to young Indians over the next five
+years. The grand plan is  to get 500 companies on board and skill up young India
+for the workforce.
+
+It’s a promising start, especially considering India’s job market is a bit of a
+paradox. Remember, we wrote
+[https://finshots.in/archive/the-budget-explained-2024-25-nirmala-sitharaman/] 
+about this just a few days ago when the Budget was announced?
+
+> While the number of employed people has gone up by 3% over the past seven years,
+the unemployed crowd has grown by 12%. The main issue? Job creation hasn't kept
+pace with the rising number of job seekers.
+And the reason behind this trend may be that about one in two
+[https://www.livemint.com/budget/union-budget-2024-nirmala-sitharaman-unemployment-youth-skills-workforce-livelihood-internships-human-resource-11721813015908.html] 
+college graduates isn't employable right away. So jumping straight into the
+workforce just isn’t an option for them. They need hands-on training, which is
+where the internships come in. 
+
+The plan
+[https://economictimes.indiatimes.com/jobs/fresher/budget-2024-explained-govts-new-internship-scheme-for-employable-youth-in-top-ompanies/articleshow/111988472.cms?from=mdr] 
+is simple. Get 500 top companies on board and have each one hire about 4,000
+interns every year for the next five years. These interns will earn ₹5,000 a
+month, plus a one-time allowance of ₹6,000 for other expenses.
+
+And here’s the kicker. Companies only need to cover 10% of the stipend and
+training costs, using their CSR (Corporate Social Responsibility) funds. For the
+uninitiated, corporates under the Companies Act must spend 2% of their average
+net profits on voluntary contributions like education, health, a cleaner
+environment… you get the drift . So, this plan doesn’t demand extra spending
+from them. They’ll just need to redirect existing funds to skill up young folks
+through practical work.
+
+This could mean we’ll have 1 crore young people ready to step into real jobs
+after five years.
+
+But wait… that’s just how the vision looks on paper. The big question to ask
+here is ― Is it practically viable?
+
+Well, it’s a bit tricky actually.
+
+That’s because there’s no issue with every company taking in 4,000 interns a
+year. They’ve got the capacity and the cash for it. Research shows that if the
+top 500 companies on the BSE spent just 10% of their CSR budget on this program,
+they could afford to hire about 2.4 crore interns [http://.] annually. So
+really, each company only needs to use less than 10% of their total capacity,
+and they could manage this without any extra financial support from the
+government. So, this financial incentive from the government isn’t really much
+of an incentive after all.
+
+And this could mean that companies might not bother hiring new interns for a few
+practical reasons.
+
+First off, not every company has the space or resources to bring on 4,000 extra
+people annually. You need enough floor space to fit them all and existing staff
+to spend time training these interns for at least the first couple of months.
+
+Next, you have to keep in mind that this internship scheme isn’t for everyone
+[https://economictimes.indiatimes.com/jobs/fresher/task-force-in-works-to-lay-out-road-map-for-cos-to-hire-interns/articleshow/112232677.cms?from=mdr]
+. It’s aimed specifically at underprivileged individuals who might struggle to
+get hired elsewhere without government incentives. So, while it helps some, it’s
+not very inclusive. And many who could benefit from hands-on training might
+still miss out.
+
+Then, there’s the issue of current hiring trends. The Economic Survey notes that
+India needs to create around 80 lakh jobs
+[https://indianexpress.com/article/opinion/columns/budget-2024-long-term-growth-story-focus-jobs-skilling-fiscal-consolidation-9471186/] 
+in the non-farm sector each year to absorb the rising workforce. While that
+might not seem daunting, given that we added 1.6 crore jobs annually
+[https://economictimes.indiatimes.com/jobs/fresher/india-created-over-80-million-jobs-from-fy18-to-fy22-says-ministry-of-labour-and-employment/articleshow/111582070.cms?from=mdr] 
+between FY18 and FY22, economists
+[https://economictimes.indiatimes.com/news/economy/indicators/india-needs-to-create-115-million-jobs-by-2030-research-shows/articleshow/110274050.cms?from=mdr] 
+suggest that India actually needs 1 crore formal sector jobs each year until
+2030 to employ its growing unemployed population.
+
+However, with companies currently slowing down on hiring or even laying off
+employees, it’s hard to imagine them taking in interns when they’re cutting
+skilled or experienced staff. In FY23, each of the top 500 BSE-listed companies
+had an average of 13,500 employees
+[https://www.business-standard.com/industry/news/turn-of-the-intern-can-india-inc-absorb-10-million-interns-over-5-years-124080501453_1.html]
+. Adding 4,000 interns annually is like increasing the workforce by 30% each
+year. Given the current sluggish hiring pace, this seems a bit far-fetched.
+
+Also, there’s not much reason to believe this scheme will take off in the first
+few years. Right now, only 45% of graduates
+[https://economictimes.indiatimes.com/jobs/fresher/just-45-of-indias-graduate-jobseekers-meet-industry-needs-study/articleshow/102289251.cms?from=mdr] 
+who apply for jobs meet industry standards. This means companies have to put in
+a lot of effort to get these folks job-ready. It’s a big bet.
+
+Sure, the government is tackling this issue
+[https://www.indiatoday.in/magazine/cover-story/story/20240805-the-new-gen-budget-2572562-2024-07-27] 
+by skilling 20 lakh youth through various upskilling programs over the next five
+years, upgrading a thousand industrial training institutes (ITIs) and providing
+upskilling loans to about 25,000 people. But these numbers are tiny compared to
+the massive pool of interns the government wants companies to absorb. It would
+make a lot more sense to skill these folks first, then put them through
+internships and finally transition them into the real job market.
+
+In fact, Germany
+[https://www.livemint.com/Politics/TwcEzjHZcbpnLiK3DnTImM/Apprenticeship-the-German-way.html] 
+has nailed this approach. After high school, students can apply for up to
+three-year internships with private companies. They then get in-class training
+in their chosen field at government-funded vocational schools. So, most students
+spend about 4 days a week at work and the rest in school. At the end of the
+program, they receive a certificate that qualifies them for real jobs. It’s all
+integrated with the education system.
+
+But with India’s current plan, this coordination seems to be missing.
+
+We've seen a similar issue with ITIs
+[https://thewire.in/macro/does-the-budget-give-us-jobs] in the past. India has
+around 15,000 public and private ITIs. But for the last 15 years, they’ve been
+government-driven, financed and managed, with very little industry engagement.
+
+Fixing this link could start with a digital infrastructure that connects
+prospective interns, companies looking to onboard them and educational
+institutions with internship requirements in their courses. This would simplify
+a lot of things initially.
+
+And, of course, it would make a lot of sense to gradually fine-tune the
+internship scheme itself. For instance, instead of focusing only on the top 500
+Indian companies who might not feel compelled or incentivised enough to onboard
+interns, the government could incentivise small and mid-sized companies,
+startups and businesses. These folks could really benefit from interns. Besides,
+spreading interns across a wider range of businesses would make it easier to
+provide better training. Interns would find it easier too since they wouldn’t
+have to travel to larger cities away from home, where most top companies are
+located. Or where the measly ₹5,000 stipend wouldn’t be enough to make ends
+meet.
+
+But hey, that’s just our two cents. How it all pans out is something we’ll only
+have to wait and see. Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20the%20viability%20of%20the%20government's%20ambitious%20new%20internship%20scheme.%20https%3A%2F%2Fditto.sh%2Fx1eqps]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/yp1lfv] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/4wfdi9&via=finshots&text=A%20story%20that%20dives%20into%20the%20viability%20of%20the%20government's%20ambitious%20new%20internship%20scheme.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============7653608539762342512==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+13013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/rCMrOscShUYJOsjOn7scb=
+R8R3D4=3D386"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India's internship conundrum</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/Govt_Hiring=
+_FinshotsV4.jpg" alt=3D"India's internship conundrum | Finshots Daily Newsl=
+etter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into the government=E2=
+=80=99s ambitious plan to offer internships to 1 crore young folks over the=
+ next five years and the roadblocks along the way.</em></p><!--kg-card-begi=
+n: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block;=
+ height:1px; padding:0; position:relative; width:100%; margin:20px 0" heigh=
+t=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"=
+font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>The=
+ government is revving up to keep its employment promises from the Union Bu=
+dget for FY25. And we=E2=80=99re saying this because it has already <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Fcompanies%2Fnews%2Fcorporate-ministry-begins-industry-discussi=
+ons-on-internship-scheme-124080601220_1.html/1/010001913013c197-3be3ce4b-84=
+6c-4b15-aa93-f5b6e72c31c5-000000/HcrFQNLZMtOk3hLd8tsv8ScuPhc=3D386" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">kickstarted discussions</a> with 20 companies to offer interns=
+hips to young Indians over the next five years. The grand plan is =C2=A0to =
+get 500 companies on board and skill up young India for the workforce.</p><=
+p>It=E2=80=99s a promising start, especially considering India=E2=80=99s jo=
+b market is a bit of a paradox. Remember, <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-budget-explai=
+ned-2024-25-nirmala-sitharaman%2F/1/010001913013c197-3be3ce4b-846c-4b15-aa9=
+3-f5b6e72c31c5-000000/oKkwkvfCACI9-vnNeAtRmNH7WlA=3D386" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+we wrote</a> about this just a few days ago when the Budget was announced?<=
+/p><blockquote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; pa=
+dding:0 1.5em"><em>While the number of employed people has gone up by 3% ov=
+er the past seven years, the unemployed crowd has grown by 12%. The main is=
+sue? Job creation hasn't kept pace with the rising number of job seekers.</=
+em></blockquote><p>And the reason behind this trend may be that about <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.=
+com%2Fbudget%2Funion-budget-2024-nirmala-sitharaman-unemployment-youth-skil=
+ls-workforce-livelihood-internships-human-resource-11721813015908.html/1/01=
+0001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/vgZj8ZSqZ2BDnf8t=
+AChy6Q6CZrk=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">one in two</a> college graduates isn't=
+ employable right away. So jumping straight into the workforce just isn=E2=
+=80=99t an option for them. They need hands-on training, which is where the=
+ internships come in. </p><p>The <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjobs%2Ffresher%2Fbu=
+dget-2024-explained-govts-new-internship-scheme-for-employable-youth-in-top=
+-ompanies%2Farticleshow%2F111988472.cms%3Ffrom=3Dmdr/1/010001913013c197-3be=
+3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/d4mniyw2buWmQzL2wpRcWM5FRpQ=3D386"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">plan</a> is simple. Get 500 top companies on board and h=
+ave each one hire about 4,000 interns every year for the next five years. T=
+hese interns will earn =E2=82=B95,000 a month, plus a one-time allowance of=
+ =E2=82=B96,000 for other expenses.</p><p>And here=E2=80=99s the kicker. Co=
+mpanies only need to cover 10% of the stipend and training costs, using the=
+ir CSR (Corporate Social Responsibility) funds. For the uninitiated, corpor=
+ates under the Companies Act must spend 2% of their average net profits on =
+voluntary contributions like education, health, a cleaner environment=E2=80=
+=A6 you get the drift . So, this plan doesn=E2=80=99t demand extra spending=
+ from them. They=E2=80=99ll just need to redirect existing funds to skill u=
+p young folks through practical work.</p><p>This could mean we=E2=80=99ll h=
+ave 1 crore young people ready to step into real jobs after five years.</p>=
+<p>But wait=E2=80=A6 that=E2=80=99s just how the vision looks on paper. The=
+ big question to ask here is =E2=80=95 Is it practically viable?</p><p>Well=
+, it=E2=80=99s a bit tricky actually.</p><p>That=E2=80=99s because there=E2=
+=80=99s no issue with every company taking in 4,000 interns a year. They=E2=
+=80=99ve got the capacity and the cash for it. Research shows that if the t=
+op 500 companies on the BSE spent just 10% of their CSR budget on this prog=
+ram, they could afford to hire about <a href=3D"http://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/http:%2F%2F./1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b=
+6e72c31c5-000000/3blWmmR-0X7nR_9mdXdnGMHtX0g=3D386" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">2.4 c=
+rore interns</a> annually. So really, each company only needs to use less t=
+han 10% of their total capacity, and they could manage this without any ext=
+ra financial support from the government. So, this financial incentive from=
+ the government isn=E2=80=99t really much of an incentive after all.</p><p>=
+And this could mean that companies might not bother hiring new interns for =
+a few practical reasons.</p><p>First off, not every company has the space o=
+r resources to bring on 4,000 extra people annually. You need enough floor =
+space to fit them all and existing staff to spend time training these inter=
+ns for at least the first couple of months.</p><p>Next, you have to keep in=
+ mind that this internship scheme <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjobs%2Ffresher%2Ft=
+ask-force-in-works-to-lay-out-road-map-for-cos-to-hire-interns%2Farticlesho=
+w%2F112232677.cms%3Ffrom=3Dmdr/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f=
+5b6e72c31c5-000000/MRhCLn48XBaHmWYAQ420rniCJxE=3D386" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">isn=
+=E2=80=99t for everyone</a>. It=E2=80=99s aimed specifically at underprivil=
+eged individuals who might struggle to get hired elsewhere without governme=
+nt incentives. So, while it helps some, it=E2=80=99s not very inclusive. An=
+d many who could benefit from hands-on training might still miss out.</p><p=
+>Then, there=E2=80=99s the issue of current hiring trends. The Economic Sur=
+vey notes that India needs to create around <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Fopinion%2=
+Fcolumns%2Fbudget-2024-long-term-growth-story-focus-jobs-skilling-fiscal-co=
+nsolidation-9471186%2F/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c3=
+1c5-000000/qR_pZwevkkGBmoSWLbX9iZGO4CY=3D386" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">80 lakh job=
+s</a> in the non-farm sector each year to absorb the rising workforce. Whil=
+e that might not seem daunting, given that we added <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2F=
+jobs%2Ffresher%2Findia-created-over-80-million-jobs-from-fy18-to-fy22-says-=
+ministry-of-labour-and-employment%2Farticleshow%2F111582070.cms%3Ffrom=3Dmd=
+r/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/IE-0Y87J-r=
+wcQxPg3NeCZ-lwudY=3D386" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">1.6 crore jobs annually</a> betw=
+een FY18 and FY22, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Feconomy%2Findicators%2Find=
+ia-needs-to-create-115-million-jobs-by-2030-research-shows%2Farticleshow%2F=
+110274050.cms%3Ffrom=3Dmdr/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e=
+72c31c5-000000/tJLkqxwy7FJSZjD14MGeNamBht8=3D386" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">economi=
+sts</a> suggest that India actually needs 1 crore formal sector jobs each y=
+ear until 2030 to employ its growing unemployed population.</p><p>However, =
+with companies currently slowing down on hiring or even laying off employee=
+s, it=E2=80=99s hard to imagine them taking in interns when they=E2=80=99re=
+ cutting skilled or experienced staff. In FY23, each of the top 500 BSE-lis=
+ted companies had an average of <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.business-standard.com%2Findustry%2Fnews%2Fturn-=
+of-the-intern-can-india-inc-absorb-10-million-interns-over-5-years-12408050=
+1453_1.html/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/=
+NCyxXBvDLrcOPhSgnEdkCQmk728=3D386" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">13,500 employees</a>. =
+Adding 4,000 interns annually is like increasing the workforce by 30% each =
+year. Given the current sluggish hiring pace, this seems a bit far-fetched.=
+</p><p>Also, there=E2=80=99s not much reason to believe this scheme will ta=
+ke off in the first few years. Right now, <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjobs%2Ffre=
+sher%2Fjust-45-of-indias-graduate-jobseekers-meet-industry-needs-study%2Far=
+ticleshow%2F102289251.cms%3Ffrom=3Dmdr/1/010001913013c197-3be3ce4b-846c-4b1=
+5-aa93-f5b6e72c31c5-000000/EN8-rmkKD5N7f9DElB6CYc_xiWw=3D386" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">only 45% of graduates</a> who apply for jobs meet industry standards. =
+This means companies have to put in a lot of effort to get these folks job-=
+ready. It=E2=80=99s a big bet.</p><p>Sure, the <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indiatoday.in%2Fmagazine%2Fcover=
+-story%2Fstory%2F20240805-the-new-gen-budget-2572562-2024-07-27/1/010001913=
+013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/-2Bs7Cx05Ml14YCj_sh2jRE=
+03ys=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">government is tackling this issue</a> by skil=
+ling 20 lakh youth through various upskilling programs over the next five y=
+ears, upgrading a thousand industrial training institutes (ITIs) and provid=
+ing upskilling loans to about 25,000 people. But these numbers are tiny com=
+pared to the massive pool of interns the government wants companies to abso=
+rb. It would make a lot more sense to skill these folks first, then put the=
+m through internships and finally transition them into the real job market.=
+</p><p>In fact, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.livemint.com%2FPolitics%2FTwcEzjHZcbpnLiK3DnTImM%2FApprenticesh=
+ip-the-German-way.html/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c3=
+1c5-000000/Vv3CzHiQFcOtCsIWf-zj0VqMmSU=3D386" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">Germany</a>=
+ has nailed this approach. After high school, students can apply for up to =
+three-year internships with private companies. They then get in-class train=
+ing in their chosen field at government-funded vocational schools. So, most=
+ students spend about 4 days a week at work and the rest in school. At the =
+end of the program, they receive a certificate that qualifies them for real=
+ jobs. It=E2=80=99s all integrated with the education system.</p><p>But wit=
+h India=E2=80=99s current plan, this coordination seems to be missing.</p><=
+p>We've seen a similar issue with <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fthewire.in%2Fmacro%2Fdoes-the-budget-give-us-jobs=
+/1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/jAqFy6iDPWt=
+yjUj4gSZx4foFzNw=3D386" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">ITIs</a> in the past. India has a=
+round 15,000 public and private ITIs. But for the last 15 years, they=E2=80=
+=99ve been government-driven, financed and managed, with very little indust=
+ry engagement.</p><p>Fixing this link could start with a digital infrastruc=
+ture that connects prospective interns, companies looking to onboard them a=
+nd educational institutions with internship requirements in their courses. =
+This would simplify a lot of things initially.</p><p>And, of course, it wou=
+ld make a lot of sense to gradually fine-tune the internship scheme itself.=
+ For instance, instead of focusing only on the top 500 Indian companies who=
+ might not feel compelled or incentivised enough to onboard interns, the go=
+vernment could incentivise small and mid-sized companies, startups and busi=
+nesses. These folks could really benefit from interns. Besides, spreading i=
+nterns across a wider range of businesses would make it easier to provide b=
+etter training. Interns would find it easier too since they wouldn=E2=80=99=
+t have to travel to larger cities away from home, where most top companies =
+are located. Or where the measly =E2=82=B95,000 stipend wouldn=E2=80=99t be=
+ enough to make ends meet.</p><p>But hey, that=E2=80=99s just our two cents=
+. How it all pans out is something we=E2=80=99ll only have to wait and see.=
+ Until then=E2=80=A6</p><p><em>Don't forget to share this story on <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520the%2520viabi=
+lity%2520of%2520the%2520government's%2520ambitious%2520new%2520internship%2=
+520scheme.%2520https%253A%252F%252Fditto.sh%252Fx1eqps/1/010001913013c197-3=
+be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/jhNG2zWoxtogwdTASxV6aOs-h9s=3D38=
+6" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26=
+url=3Dhttps:%2F%2Fditto.sh%2Fyp1lfv/1/010001913013c197-3be3ce4b-846c-4b15-a=
+a93-f5b6e72c31c5-000000/8d1j6ngGXehJzOa7EMWLBB2fPKU=3D386" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F4wfd=
+i9%26via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520into%2520th=
+e%2520viability%2520of%2520the%2520government's%2520ambitious%2520new%2520i=
+nternship%2520scheme./1/010001913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31=
+c5-000000/HKW_PEi75ulloVQXU8ujOuupuuk=3D386" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em><=
+/p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels. Click <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fc=
+hannel%2F0029Va8sLgkIiRomBh4Uxs38/1/010001913013c197-3be3ce4b-846c-4b15-aa9=
+3-f5b6e72c31c5-000000/MPzZA98DcY2GQcgdhsxSNZlloq8=3D386" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+here</a> to follow us and get your daily financial fix in just 3 minutes.</=
+p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9=
+ed; display:block; height:1px; padding:0; position:relative; width:100%; ma=
+rgin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-t=
+erm-life-insurance-prices-are-about-to-increase-" style=3D"font-size:26px; =
+font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Pric=
+es are About to INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"k=
+g-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/07/W=
+hatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"di=
+splay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"aut=
+o"></figure><!--kg-card-end: image--><p>A prominent insurer is set to raise=
+ their term insurance rates in the next few weeks. This means if you don=E2=
+=80=99t secure a term plan now, your premiums could significantly go up!</p=
+><p>Here=E2=80=99s why this matters: When you purchase a term life insuranc=
+e policy, you pay a premium or a small fee each year to protect against fin=
+ancial risks. In the unfortunate event of your passing, the insurance compa=
+ny pays out a substantial sum to your family or loved ones.</p><p>The best =
+part? By buying early, you can lock in your premiums, ensuring they're not =
+affected by any future rate hikes.</p><p>If you've been considering a term =
+plan, now is the perfect time to act. To assist you in the process, our adv=
+isory team at Ditto is here to help. Click on the <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/010001913013c=
+197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/WHeD5O1PMubLlry2scarJBJctAA=
+=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">link here</a> to book a FREE call with our IRDAI-=
+certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001913013c197-3be3ce4b-846c-4b15-aa=
+93-f5b6e72c31c5-000000/ui5zL7rBUwY76PIswNcD4qi3n24=3D386" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001913013c197-3be3ce4b-846c-4b1=
+5-aa93-f5b6e72c31c5-000000/lLTsrxtj7vi5Fwd2gf5tmjdRYjA=3D386" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019130=
+13c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/gsl1-Nb04L_Jwt8CwIJJDw67=
+kQg=3D386" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7214d8c7-3341-4de1-a87d-39873cda10f2%2F/1/010001=
+913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/1G-XxgXho0sHcXTksj5z=
+Le1nadM=3D386" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+913013c197-3be3ce4b-846c-4b15-aa93-f5b6e72c31c5-000000/J8NObLbpmiZUvJ5pNsCF=
+NrTEkEs=3D386" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7653608539762342512==--

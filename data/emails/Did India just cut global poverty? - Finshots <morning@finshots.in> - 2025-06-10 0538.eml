@@ -1,0 +1,493 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:734f:b0:218:386f:fb9d with SMTP id v15csp1855337pzc;
+        Mon, 9 Jun 2025 20:38:25 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IF8lq6lseBXNnhgsrBwG+eZWbIwxyILEw8vrsw8Ynl/RbXrHOfbE56ZMwkKImgQAFSgVIJ3
+X-Received: by 2002:a05:620a:4154:b0:7cd:c6:40f3 with SMTP id af79cd13be357-7d22985c859mr2512624185a.2.1749526705708;
+        Mon, 09 Jun 2025 20:38:25 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1749526705; cv=none;
+        d=google.com; s=arc-20240605;
+        b=hnJMaISYoMrWwq/iTkVLqnJpTQnH5lc9wEoVJKUl5ltjW/UQd3W5FnuPea8yU2QAX4
+         HGvslalyvM667kMBaEnR23fVWhnaPIRMCLRE8wWXN5HIgbnHKplzVeZfStal3BLFy4sU
+         9EEZ1PdrlqwmhDpz7bUcjgzFPoCfSJi5n9ZQv0SnDORabumi+p8MJaYWwMJHEzktDPxI
+         VlgQAkCaPvA2mN/oDPfHrEmgnoBwb8zBs6xkFl3FZcxnCDOrl7HNqbcQbhBvYV5LwEN0
+         4pylDrqZl/UbNebDcLbR2aClZJ7fcTFZCYD1TQzCl/F3btqMEdr2glsZtiYAAQ6pU7hV
+         0nXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=2tG/NJd1bLYLpz6ha+AlnS+9Su6HFCd8PO63//ei7cM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=A1vlolIJBFOsx4nkGtbx2slT+eyKkqxa4Khayh8xD0N5ZeFiYf40Cjp+YsHmqOCcyz
+         cfwyPrD0e4xsgWaxMa7E+Bp19Xrg0R6pI/MRpPE/ZakmVLz+hABdgSdfae/Hhs/4okkR
+         IJ9QE6D1Mur3ZSZCaLd3vAP20u5TQ/HZT2v52TJpP7hh63ispCIWyzbcslODHQZLKwWb
+         U7O8a833UmZNjQikwsIksszcgupHZS44KKqX15PKnycvn2CWkkg5ZmYvNsBLU+pjwTMg
+         Z+MVXA4EhBhAohso2sP+rZaXjhcnY9xZhsl25RixkNGLw6HqYuS10W+FHSCvtEIIZH5v
+         F+hA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NfdOyCKK;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Qe3L6+6k;
+       spf=pass (google.com: domain of 0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) smtp.mailfrom=0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@mailer.finshots.in
+Return-Path: <0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@mailer.finshots.in>
+Received: from a8-192.smtp-out.amazonses.com (a8-192.smtp-out.amazonses.com. [54.240.8.192])
+        by mx.google.com with ESMTPS id af79cd13be357-7d25a61001bsi982794885a.390.2025.06.09.20.38.25
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 09 Jun 2025 20:38:25 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) client-ip=54.240.8.192;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NfdOyCKK;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Qe3L6+6k;
+       spf=pass (google.com: domain of 0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) smtp.mailfrom=0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1749526705;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=//38wYDi/z5xXZmquZP6zzXQvcMkdIjluy0tqWLR7KM=;
+	b=NfdOyCKKYliDizl6qx8Q4AxFrSMk45M+R8CFCzSBZJ33vL+KioLTD4l0/fiKXyQJ
+	yOUv9iXGE4FirvUw8VNPhDhtrgvZrh7YDsOTPGotcUZUEwLWdXDraxrHUjepOFVHiOL
+	3+fqzMK/9J6kixCtapsi/Xm4FPByCSTtwgNTRqpw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1749526705;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=//38wYDi/z5xXZmquZP6zzXQvcMkdIjluy0tqWLR7KM=;
+	b=Qe3L6+6kNbMz49iIGAJ7ulODGhtX0DFHu6L0UzfyGu5ykBj8hq8VGvNqfkLgO9x1
+	pKBiQd686449ZlDWGYLQzvjZTuaGADgnMsT48sCw3usaQ9JabQ8NSs0GmpBpqSQkIOa
+	gg090Ru39YnxgHQoXZ0uReRgkhudBhLjfa5ctYh0=
+Content-Type: multipart/alternative;
+ boundary="===============5396961461200173599=="
+MIME-Version: 1.0
+Subject: Did India just cut global poverty?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 10 Jun 2025 03:38:25 +0000
+Message-ID: <0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.10-54.240.8.192
+
+--===============5396961461200173599==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explain what it means when the World Bank raises the International Poverty Line (IPL) and if and how India helped curb the net rise in global poverty.
+
+
+The Story
+
+A few days ago, the World Bank made a big move. It raised the International Poverty Line (IPL).
+
+Now, if you’re wondering what that means, the poverty line is basically the minimum amount of money a person needs each day to meet basic needs like food, clothing and shelter. It’s a global benchmark to measure extreme poverty.
+
+Earlier, this line was set at $2.15 a day. But after adjusting for inflation and changes in the cost of living, the World Bank has raised it to $3 per day.
+
+Now, in theory, this should’ve pushed around 226 million more people globally below the poverty line.
+
+But here’s the twist.
+
+Only 125 million people were added to the tally of extreme poor, which is 101 million fewer than expected. The reason?
+
+India.
+
+Yup! India’s updated consumption data and better survey methods meant that the numbers looked dramatically different. When the World Bank factored in India’s new data, it turned out that far fewer people in the country were living in extreme poverty than earlier estimated. That alone offset a huge chunk of the global increase.
+
+But does this mean that poverty around the world actually dropped, all because of India?
+
+Well, to make sense of this, we need to go back to the basics.
+
+Back in 1990, the World Bank introduced the IPL at $1 a day. It was a simple benchmark to measure extreme poverty in low income countries. Over the years, the line has been revised several times — in 2001, 2008, 2015, 2022 and now again, to reflect rising prices and the changing cost of basic needs.
+
+And every time the poverty line is updated, the World Bank uses something called Purchasing Power Parities (PPPs). Think of PPPs as a tool to level the playing field. They help us understand how much something costs in one country compared to another. Like how far a dollar stretches in India versus the US. This makes global poverty numbers more comparable.
+
+In the latest revision, the World Bank used new PPP data from 2021 and adjusted poverty thresholds across income levels. So for low income countries, the poverty line moved from $2.15 to $3 a day. For lower middle income countries, it shifted from $3.65 to $4.20. And for upper-middle income countries, it jumped from $6.85 to $8.40.
+
+So, with higher thresholds, more people should technically be pushed below the poverty line. But like we said earlier, India was an exception.
+
+And if you’re wondering how India pulled this off, well, it came down to a simple trick.
+
+See, national poverty estimates rely heavily on household surveys — data collected on how much people spend on things like food, transport, rent and so on. But many developing countries don’t update these surveys often enough. India, too, was using outdated data for years. The last official household consumption survey was conducted way back in 2011–12.
+
+That changed in 2023, when India released fresh survey data. This time, it also overhauled its methodology. The older method, called the Uniform Reference Period (URP), had limitations. It didn’t quite capture everyday spending accurately, especially for frequently purchased items.
+
+The new method, called the Modified Mixed Recall Period (MMRP), fixed that. It used shorter time frames for items people bought more often. To put that in perspective, when surveys ask people how much they spent on frequently purchased items like vegetables, milk, or snacks, over a longer period, they may forget or guess, leading to inaccurate data. But if they’re asked to recall their spending over a shorter period, like just the past week, they’re more likely to remember it accurately. That’s what MMRP did. It also asked about a broader list of goods and services — 405 items instead of 347, including meals eaten outside the home, phone bills, housing repairs and more. This gave a more realistic picture of what people were actually spending.
+
+And guess what?
+
+When you record consumption more accurately, people don’t look as poor as they did earlier. That’s what happened in India.
+
+Back in 2011–12, under the $3 poverty line, 27% of Indians or about 344 million people, were considered extremely poor. But by 2022–23, that number had dropped to just 5%, or about 75 million people. That’s a massive shift.
+
+Also, a story by Livemint adds an important point here. India is a lower-middle income country. So while the $3 poverty line is the new global benchmark, a more appropriate one for India is $4.20 a day. Using that, around 24% of Indians were living in poverty in 2022. That’s still a big improvement from 28% under the old poverty line. And if we look back at 2011–12, nearly 58% of Indians were below that line. Sure, the old and new numbers aren’t perfectly comparable, but the overall direction is pretty clear. Poverty has dropped a lot.
+
+That being said, no, India didn’t single handedly lift the world out of poverty. It’s basically revised data that offset what would have otherwise been a much larger global increase in poverty due to the raised threshold.
+
+But we’d be wrong if we said that this was just a statistical adjustment.
+
+India has also made real progress in reducing poverty through economic growth, government programmes and targeted welfare schemes.
+
+Take states like Uttar Pradesh, Maharashtra, Bihar, West Bengal and Madhya Pradesh. In 2012, they accounted for 65% of India’s extreme poor. But by 2023, they also contributed to two-thirds of the total reduction in poverty.
+
+That’s partly because of major welfare programmes rolled out over the past decade like PM Awas Yojana for affordable housing, PM Ujjwala Yojana for clean cooking fuel, Jan Dhan Yojana for financial inclusion and Ayushman Bharat for healthcare access. Systems like Direct Benefit Transfer (DBT) and digital services have also made it easier for the government to deliver benefits directly to people, without leakage.
+
+Add to that the improved infrastructure in rural areas, rising wages and broader access to basic services, and you get a more complete picture of how poverty has fallen, not just on paper, but in real life.
+
+So yeah, while some countries saw a rise in poverty after the new poverty line was introduced, India’s updated data helped soften the blow globally.
+
+But the takeaway here is that up to date data matters. If countries rely on outdated surveys or flawed methods, they risk painting an inaccurate picture, both to themselves and to the world.
+
+India’s experience shows what happens when you get the data right.
+
+And maybe that’s the bigger lesson here. It’s not just about whether poverty went up or down. It’s about measuring it honestly and making sure the numbers reflect reality.
+
+Because only then can the world track real progress and figure out who’s truly moving the needle.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============5396961461200173599==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/tz46fRfgK1y6QFgP5GUHt=
+UOIA3I=3D429"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Did India just cut global poverty?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/BPL-World-B=
+ankV2.jpg" alt=3D"Did India just cut global poverty? | Finshots Daily Newsl=
+etter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we explain what it means when the World Bank raises the I=
+nternational Poverty Line (IPL) and if and how India helped curb the net ri=
+se in global poverty.</em></p><hr style=3D"border:0; border-top:1px solid #=
+e3e9ed; display:block; height:1px; padding:0; position:relative; width:100%=
+; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"=
+font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>A f=
+ew days ago, the World Bank <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fdocuments1.worldbank.org%2Fcurated%2Fen%2F0995032060325=
+33226%2Fpdf%2FIDU-e2e09dcf-0af2-481a-a60a-64adf28171d0.pdf/1/0100019757eaf3=
+eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/jCzUGk4J1VWmVwSzmR6mWP-Kf8c=
+=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>made a big move</u></a>. It raised the Interna=
+tional Poverty Line (IPL).</p><p>Now, if you=E2=80=99re wondering what that=
+ means, the poverty line is basically the minimum amount of money a person =
+needs each day to meet basic needs like food, clothing and shelter. It=E2=
+=80=99s a global benchmark to measure extreme poverty.</p><p>Earlier, this =
+line was set at $2.15 a day. But after adjusting for inflation and changes =
+in the cost of living, the World Bank has raised it to $3 per day.</p><p>No=
+w, in theory, this should=E2=80=99ve pushed around 226 million more people =
+globally below the poverty line.</p><p>But here=E2=80=99s the twist.</p><p>=
+Only <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.pib.gov.in%2FFactsheetDetails.aspx%3FId=3D149221%23:~:text=3DIntroduction%=
+253A%2520A%2520Revised%2520Global%2520Standard,%252Fday%2520(2021%2520PPP).=
+/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/ivfcRu0eASC=
+uR5ySfVA977XDf-0=3D429" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>125 million people</u></a> wer=
+e added to the tally of extreme poor, which is 101 million fewer than expec=
+ted. The reason?</p><p>India.</p><p>Yup! India=E2=80=99s updated consumptio=
+n data and better survey methods meant that the numbers looked dramatically=
+ different. When the World Bank factored in India=E2=80=99s new data, it tu=
+rned out that far fewer people in the country were living in extreme povert=
+y than earlier estimated. That alone offset a huge chunk of the global incr=
+ease.</p><p>But does this mean that poverty around the world actually dropp=
+ed, all because of India?</p><p>Well, to make sense of this, we need to go =
+back to the basics.</p><p>Back in <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fblogs.worldbank.org%2Fen%2Fvoices%2Ffurther-stren=
+gthening-how-we-measure-global-poverty/1/0100019757eaf3eb-f07a71cc-c8f4-464=
+9-bf13-3bcce52bae8d-000000/WSewvQf94NARu2jNrtngemym8lg=3D429" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>1990</u></a>, the World Bank introduced the IPL at $1 a day. It was=
+ a simple benchmark to measure extreme poverty in low income countries. Ove=
+r the years, the line has been revised several times =E2=80=94 in 2001, 200=
+8, 2015, 2022 and now again, to reflect rising prices and the changing cost=
+ of basic needs.</p><p>And every time the poverty line is updated, the Worl=
+d Bank uses something called Purchasing Power Parities (PPPs). Think of PPP=
+s as a tool to level the playing field. They help us understand how much so=
+mething costs in one country compared to another. Like how far a dollar str=
+etches in India versus the US. This makes global poverty numbers more compa=
+rable.</p><p>In the latest revision, the World Bank used new PPP data from =
+2021 and adjusted poverty thresholds across income levels. So for low incom=
+e countries, the poverty line moved from $2.15 to $3 a day. For lower middl=
+e income countries, it shifted from $3.65 to $4.20. And for upper-middle in=
+come countries, it jumped from $6.85 to $8.40.</p><p>So, with higher thresh=
+olds, more people should technically be pushed below the poverty line. But =
+like we said earlier, India was an exception.</p><p>And if you=E2=80=99re w=
+ondering how India pulled this off, well, it came down to a simple trick.</=
+p><p>See, national poverty estimates rely heavily on household surveys =E2=
+=80=94 data collected on how much people spend on things like food, transpo=
+rt, rent and so on. But many developing countries don=E2=80=99t update thes=
+e surveys often enough. India, too, was using outdated data for years. The =
+last official household consumption survey was conducted way back in 2011=
+=E2=80=9312.</p><p>That changed in 2023, when India released fresh survey d=
+ata. This time, it also <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fstatic.pib.gov.in%2FWriteReadData%2Fspecificdocs%2Fdocument=
+s%2F2025%2Fjun%2Fdoc202567566101.pdf/1/0100019757eaf3eb-f07a71cc-c8f4-4649-=
+bf13-3bcce52bae8d-000000/9pb1q-pkxFxRkG4tw6WDGvB2NTk=3D429" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>overhauled its methodology</u></a>. The older method, called the Unif=
+orm Reference Period (URP), had limitations. It didn=E2=80=99t quite captur=
+e everyday spending accurately, especially for frequently purchased items.<=
+/p><p>The new method, called the Modified Mixed Recall Period (MMRP), fixed=
+ that. It used shorter time frames for items people bought more often. To p=
+ut that in perspective, when surveys ask people how much they spent on freq=
+uently purchased items like vegetables, milk, or snacks, over a longer peri=
+od, they may forget or guess, leading to inaccurate data. But if they=E2=80=
+=99re asked to recall their spending over a shorter period, like just the p=
+ast week, they=E2=80=99re more likely to remember it accurately. That=E2=80=
+=99s what MMRP did. It also asked about a broader list of goods and service=
+s =E2=80=94 <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.livemint.com%2Fnews%2Findia%2Fworld-bank-poverty-line-india-extreme=
+-poverty-purchasing-power-parity-india-international-poverty-line-poverty-l=
+ine-11749371270703.html/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52b=
+ae8d-000000/uo9crQj954TCd5h8c9YhXAZsCk0=3D429" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>405 ite=
+ms</u></a> instead of 347, including meals eaten outside the home, phone bi=
+lls, housing repairs and more. This gave a more realistic picture of what p=
+eople were actually spending.</p><p>And guess what?</p><p>When you record c=
+onsumption more accurately, people don=E2=80=99t look as poor as they did e=
+arlier. That=E2=80=99s what happened in India.</p><p>Back in 2011=E2=80=931=
+2, under the $3 poverty line, 27% of Indians or about 344 million people, w=
+ere considered extremely poor. But by 2022=E2=80=9323, that number had drop=
+ped to just 5%, or about 75 million people. That=E2=80=99s a massive shift.=
+</p><p>Also, a story by <em style=3D"color:color(var(--darkgrey) l(-5%))">L=
+ivemint</em> adds an important point here. India is a lower-middle income c=
+ountry. So while the $3 poverty line is the new global benchmark, a more ap=
+propriate one for India is $4.20 a day. Using that, around <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpip.worldbank.org%2Fcoun=
+try-profiles%2FIND/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-=
+000000/ahynNYHJj_AZuV6JSaKkCqF0BKw=3D429" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>24%</u></a> =
+of Indians were living in poverty in 2022. That=E2=80=99s still a big impro=
+vement from 28% under the old poverty line. And if we look back at 2011=E2=
+=80=9312, nearly 58% of Indians were below that line. Sure, the old and new=
+ numbers aren=E2=80=99t perfectly comparable, but the overall direction is =
+pretty clear. Poverty has dropped a lot.</p><p>That being said, no, India d=
+idn=E2=80=99t single handedly lift the world out of poverty. It=E2=80=99s b=
+asically revised data that offset what would have otherwise been a much lar=
+ger global increase in poverty due to the raised threshold.</p><p>But we=E2=
+=80=99d be wrong if we said that this was just a statistical adjustment.</p=
+><p>India has also made real progress in <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fan-explainer-on-mu=
+ltidimensional-poverty%2F/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce5=
+2bae8d-000000/7CX_TTOLNTpIeO91Z7iXJGFf0XM=3D429" rel=3D"noreferrer" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">reducing poverty</a> through economic growth, government progr=
+ammes and <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.business-standard.com%2Feconomy%2Fnews%2Findia-extreme-poverty-rate-d=
+rop-world-bank-report-poverty-reduction-data-125060700253_1.html/1/01000197=
+57eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/xzInfu3_Bo536kO3sjYDDX=
+2uT3U=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><u>targeted welfare schemes</u></a>.</p><p>T=
+ake states like Uttar Pradesh, Maharashtra, Bihar, West Bengal and Madhya P=
+radesh. In 2012, they accounted for 65% of India=E2=80=99s extreme poor. Bu=
+t by 2023, they also contributed to two-thirds of the total reduction in po=
+verty.</p><p>That=E2=80=99s partly because of major welfare programmes roll=
+ed out over the past decade like PM Awas Yojana for affordable housing, PM =
+Ujjwala Yojana for clean cooking fuel, Jan Dhan Yojana for financial inclus=
+ion and Ayushman Bharat for healthcare access. Systems like Direct Benefit =
+Transfer (DBT) and digital services have also made it easier for the govern=
+ment to deliver benefits directly to people, without leakage.</p><p>Add to =
+that the improved infrastructure in rural areas, rising wages and broader a=
+ccess to basic services, and you get a more complete picture of how poverty=
+ has fallen, not just on paper, but in real life.</p><p>So yeah, while some=
+ countries saw a rise in poverty after the new poverty line was introduced,=
+ India=E2=80=99s updated data helped soften the blow globally.</p><p>But th=
+e takeaway here is that up to date data matters. If countries rely on outda=
+ted surveys or flawed methods, they risk painting an inaccurate picture, bo=
+th to themselves and to the world.</p><p>India=E2=80=99s experience shows w=
+hat happens when you get the data right.</p><p>And maybe that=E2=80=99s the=
+ bigger lesson here. It=E2=80=99s not just about whether poverty went up or=
+ down. It=E2=80=99s about measuring it honestly and making sure the numbers=
+ reflect reality.</p><p>Because only then can the world track real progress=
+ and figure out who=E2=80=99s truly moving the needle.</p><p>Until then=E2=
+=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99=
+t forget to share this story on=C2=A0</em><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520e=
+xplainer%2520on%2520the%2520World%2520Bank's%2520new%2520International%2520=
+Poverty%2520Line%2520(IPL)%2520and%2520how%2520India%2520helped%2520curb%25=
+20the%2520net%2520rise%2520in%2520global%2520poverty.%2520https%253A%252F%2=
+52Fditto.sh%252Fqxmu43/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52ba=
+e8d-000000/7iyehecoPkaNz4eQNx8f_2eWwUw=3D429" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=
+=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fi6ddya/1/0100019757eaf3eb-f07a71cc-c=
+8f4-4649-bf13-3bcce52bae8d-000000/k0Ng8AIHrREjqra1tSRCnTXX5Dk=3D429" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em>=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.=
+com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fh3n1ee%26via=3Dfinshots=
+%26text=3DAn%2520explainer%2520on%2520the%2520World%2520Bank's%2520new%2520=
+International%2520Poverty%2520Line%2520(IPL)%2520and%2520how%2520India%2520=
+helped%2520curb%2520the%2520net%2520rise%2520in%2520global%2520poverty./1/0=
+100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/5HCjMKFmAvCXDL7=
+pNaG7-rpxAvY=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgr=
+ey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.<=
+/em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block;=
+ height:1px; padding:0; position:relative; width:100%; margin:20px 0" heigh=
+t=3D"1" width=3D"100%"><h3 id=3D"75-of-indians-are-not-covered-by-life-insu=
+rance" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">75% =
+of Indians are NOT covered by Life Insurance!</h3><p>Don=E2=80=99t be a par=
+t of the herd =E2=80=94 take the first step and lead the way.</p><p>A term =
+life insurance plan offers a crucial safety net for your loved ones, ensuri=
+ng they=E2=80=99ll be financially supported even in your absence.</p><p><a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F=
+9hytoh%3Fref=3Dfinshots.in/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce=
+52bae8d-000000/iTkwqV_KAhNL8no19Ig29ThXw1w=3D429" rel=3D"nofollow" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">Book a FREE call with Ditto</a>=C2=A0to learn more about term lif=
+e insurance and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019757eaf3eb-f07a71cc-c8f4-4649-bf=
+13-3bcce52bae8d-000000/dEOfIjpcZx2sSitFh-mpJinMVf4=3D429" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019757eaf3eb-f07a71cc-c8f4-464=
+9-bf13-3bcce52bae8d-000000/kecyUIVGP3NX2-hYZM2fF-1lF7M=3D429" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019757=
+eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/fZDKAf7PfwbA8ZLqIpbyhsym=
+ggU=3D429" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F18f7d49d-6ec0-49bf-a1f6-a9bee4f92499%2F/1/010001=
+9757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/37Fhkr5hF9-44axt8v9R=
+ItWTf4Y=3D429" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9757eaf3eb-f07a71cc-c8f4-4649-bf13-3bcce52bae8d-000000/hNwRaSRMhkK59D8BCO_b=
+D6dQyf4=3D429" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5396961461200173599==--

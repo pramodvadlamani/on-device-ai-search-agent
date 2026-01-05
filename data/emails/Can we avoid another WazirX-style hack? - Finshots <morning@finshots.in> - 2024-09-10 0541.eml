@@ -1,0 +1,593 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a2d9:0:b0:374:b720:f0c6 with SMTP id t25csp1478295wra;
+        Mon, 9 Sep 2024 20:42:00 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGmIRtFR65rBN+a/rNyAStNqV11cd4ndg0l0lLteqvvrGoAI/HvilGuISKOaGY+73q+L4mA
+X-Received: by 2002:a05:6214:4610:b0:6c3:5c0e:2bbd with SMTP id 6a1803df08f44-6c532b44d0dmr149971146d6.50.1725939720635;
+        Mon, 09 Sep 2024 20:42:00 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725939720; cv=none;
+        d=google.com; s=arc-20240605;
+        b=QqKGvODH458qzdinkNw4inTwMm2PSpATcd/+zDSDBAQL/jh+2C2o317MBRePW1oqmV
+         pG+dU5W8yzrMKaIsUhOT6e6PDx33Vwq0GPNnEPUknwcbZmbRv5Z+sSEI4PyaMjC1fdc5
+         GJQm1vvIYLg487eNxg6Juxo3wTQdh5hjyvuqORqxLy7CC96jJZlgINgNcS2A2+omr0dT
+         +1wpNBfvmdBjq579W/gTRZNLku41tQ/ZJcaE2E1nhasLdvQ2aDXL5Hgdy8SBfkod1LSm
+         /IMdf2WeBpt34b0QwwbezfqRhWR5HgMRGDSH2xGo8i7Pa/oTJxVmX39MEUHfGc4K3jk6
+         q7Yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=CDTd1r4ChwJNd7EIIASyUJS15tn7j5/VXG9vn3+6mF4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Sym0HDsbGiv9qAsqr2yVpP8ph8Ueu4cb3ajAQuNFwg7Uwqkv0A1M9N2ID0gDYdhvwi
+         BR0jHGJuyl5F1bYXKG7AWwCQUOfKZk0gkI0uysTbDEsm2AtbT8LrRbtmlpLMdAU3b85n
+         ZX9jCXmhlg9HGy7nfEvWf3GsfkEUXl9eoZL7884P5xIPxKrNcCV1JDYDjQdXS4oG4lR7
+         CWy5pFxO9PiicM/kMY33ElHNUlXVRziabHkuw4yEM4KoMpAV3U/VH31UAtPkgNIqy1Ay
+         QLrPhTURLiwSO2D3qI3/8CMYdhIltefVcySvj/qvwmOT+EagngHrSV/sALTIlDvjncCL
+         NhFg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=e+tHl905;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Mv+p9Qxh;
+       spf=pass (google.com: domain of 01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@mailer.finshots.in
+Return-Path: <01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6c5348dbbffsi67666736d6.611.2024.09.09.20.42.00
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 09 Sep 2024 20:42:00 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=e+tHl905;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Mv+p9Qxh;
+       spf=pass (google.com: domain of 01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725939720;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=d38+wgdZrFzYlYl20BYocigkW+1lS3QzoBcua0cWLzI=;
+	b=e+tHl905/W9PPK6T86KmDNERJRQUpagSkqRr6D1whVRsB6+v/wpHhkcP0hArhBTp
+	up+s9u7JpjO+EWBIsFFwpmaLY7pCG08E4DbntjSA+mtnuCuYtonqHfUP5lon2Dhv4GL
+	qssdkuJs7/V3I7t7OD+U4rbS1yxASa7Uo/5l+zC0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725939720;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=d38+wgdZrFzYlYl20BYocigkW+1lS3QzoBcua0cWLzI=;
+	b=Mv+p9Qxh4e4S5QeBWgrDYF5+1onRKi1mKpt+CkVbznT6C8UNyhzWj+eIf2+H84/U
+	3htJxeawlzFitqDLfaXVq6viJyOQ1vSekiPxRh9U5UwZuezhRV+8EkaImjpI/vaembO
+	qtAdpjiOKFRFfi2qge8oPVBJ7CQWVkOWSMTXHzdQ=
+Content-Type: multipart/alternative;
+ boundary="===============3218679411862428193=="
+MIME-Version: 1.0
+Subject: Can we avoid another WazirX-style hack?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 10 Sep 2024 03:41:59 +0000
+Message-ID: <01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.10-23.251.230.210
+
+--===============3218679411862428193==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down the WazirX crypto hack and explore possible
+ways to steer clear of similar disasters in the future.
+
+But before we dive in, we’ve got some exciting news that we spilled in our
+Sunday newsletter. It’s something we wanted to share exclusively with you before
+we told the world. Check it out here
+[https://finshots.in/archive/announcement-weve-been-working-on-something-special-exciting-news/] 
+if you missed it!
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Understanding cryptocurrencies can feel like trying to juggle maths, science,
+tech and investing all at once. Confusing, right? So, let’s simplify things and
+break it down like we’re five. Sounds good?
+
+Alright, so you know how we use money — like the cash in your wallet or the
+funds in your bank account? Well, cryptocurrencies (cryptos) are like money too,
+but they only exist online. You can’t hold them like a coin or note.
+
+The cool thing about cryptos, like Bitcoin, is that they work 24/7, without any
+bank, government or individual controlling them. They’re powered by something
+called Blockchain.
+
+Think of blockchain as a giant notebook that everyone can see and write in. But
+no one can erase or edit what’s written. This notebook is shared across millions
+of computers (called nodes). So every time you buy or sell crypto, it gets
+recorded in this notebook. And if anyone tries to mess with it, the other
+computers (nodes) immediately reject those changes, making it incredibly
+difficult to alter past transactions.
+
+That’s exactly why blockchain is seen as super secure, and why people place so
+much value on crypto. Amazing, right?
+
+But here’s the kicker. While the blockchain itself is tough to crack, the
+wallets and platforms where you store or trade your crypto aren’t always as
+foolproof.
+
+Just look at what happened at WazirX. It’s one of India’s largest crypto
+exchanges, an online platform or market where you can buy, sell or trade
+cryptocurrencies. And it recently made headlines when hackers managed to swipe
+around $230 million
+[https://economictimes.indiatimes.com/tech/technology/cryptos-legal-tangles-seem-as-mystifying-as-digital-asset-itself/articleshow/112973421.cms] 
+worth of cryptocurrency from one of its wallets, where investors’ crypto were
+stored.
+
+To put this in perspective, imagine that you bought Bitcoin (BTC) on WazirX, and
+your investment was doing great. But then, on July 18, 2024, hackers hit WazirX,
+and overnight, you could have lost up to ₹50 for every ₹100 you invested.
+
+Now, imagine that it wasn’t just you. Millions of Indians felt the sting too.
+Ouch!
+
+That’s what happened at WazirX. At the time of the hack, WazirX had over 16
+million users and held $570 million
+[https://www.livemint.com/money/personal-finance/wazirx-hack-victims-cryptocurrency-regulatory-gaps-investors-protection-digital-theft-legal-action-11725170979443.html#:~:text=About%204.2%20million%20of%20WazirX's,those%20affected%20users%20were%20Indians.] 
+in customer balances. About 4.2 million users, or 25% of the total, were
+affected and saw their crypto balances drop by nearly half. WazirX had to freeze
+all trades and halt withdrawals temporarily. When withdrawals did start again,
+you could only take out two-thirds of your balance, but in phases. Things took a
+turn when WazirX struggled to sort out the mess. And now, it’s all tangled up in
+the High Court of Singapore, where its parent company, Zettai Pte, is based.
+
+And this begs the question — If hackers can steal crypto, how is it even safe??
+
+Well, remember what we told you earlier? Blockchain itself may be rock-solid
+secure, but crypto wallets and platforms? Not so much.
+
+The WazirX hack didn’t occur on the blockchain. What got compromised was the
+exchange’s wallet, not the cryptocurrency or the underlying tech. It’s a bit
+like banks getting hacked and leaving your money in limbo. The only difference
+is that banks in India are protected by the government, but crypto isn’t
+officially recognised by any authority here. So, when something goes wrong,
+investors find themselves without any legal protection.
+
+So what’s the way out, you ask?
+
+Well, cold wallets!
+
+See, cryptocurrencies were created to be decentralised, meaning no single entity
+controls them. But when you use exchanges, you’re basically trusting them to
+keep your crypto safe. And that kind of goes against the whole idea of
+decentralisation.
+
+So, when it comes to securing your crypto, it really boils down to two key
+things:
+
+ 1. Who controls the private keys (the secret passcode that gives access to your
+    crypto)?, and
+ 2. Whether your wallet is connected to the internet.
+
+Most exchanges actually hold the private keys to your crypto, meaning you only
+get a login password. This is known as a custodial wallet, and it means that the
+exchange has control over your crypto. So, if something happens to the exchange
+— like a hack — you could be at risk of losing your assets. That’s a big fail on
+the security front.
+
+Enter the cold wallet — a physical device, kind of like a super-secure USB
+drive, where you can store your private key offline. These wallets aren’t
+connected to the internet (hence the term “cold”), making them much safer from
+hackers. You set it up with your private key, and when you need to make a
+transaction, you connect it to your computer or phone. And this setup passes the
+security test with flying colours.
+
+With a cold wallet, you hold the private keys, and since it’s offline, your
+crypto is truly in your hands — no middleman, no exchange, no third party. It’s
+the closest you can get to real crypto independence.
+
+But here’s the thing. Cold wallets are perfect for long-term investors who don’t
+need to trade often. If you’re someone who buys and sells crypto frequently, you
+might need the quick access that exchanges offer. Plus, not everyone knows about
+cold wallets or feels comfortable using them. They can be a bit pricey
+[https://shop.ledger.com/?utm_source=The_Pomp_Letter&utm_medium=partnership_content&utm_campaign=22-08-HW-US-Brand_Consideration-Partnership&utm_content=msg_LNSPlus_LNX_Pomp_Letter] 
+and technical to set up, which makes exchanges the easier option for a lot of
+people.
+
+That said, more and more investors globally are opting to move their crypto,
+especially Bitcoin, off exchanges and into cold wallets.
+
+And the proof is in the pudding. In January 2024, the total Bitcoin balance on
+exchanges [https://www.coinglass.com/Balance] was about 2.7 million BTC. Today,
+it’s down to 2.4 million BTC. That’s 300,000 Bitcoins pulled from exchanges and
+moved into cold wallets in less than a year.
+
+But in India, the story is different. Indian crypto exchanges have seen a surge
+in user registrations and deposits. Thanks to the Finance Ministry which blocked
+access to foreign crypto exchanges in December last year. This pushed Indian
+platforms to swoop in with massive discounts and cashback offers, sparking a
+boom in user growth. Deposits increased anywhere between 100% to 2,000%. Plus,
+about $4 billion
+[https://economictimes.indiatimes.com/tech/technology/cryptocurrency-comeback-indian-exchanges-shine-amid-offshore-challenges/articleshow/107191714.cms?from=mdr] 
+worth of Indian crypto assets were sitting in foreign exchange wallets as well.
+
+If you look at WazirX itself, in 2023, 600,000 new users
+[https://wazirx.com/blog/wp-content/uploads/2023/12/WazirX-Year-End-Report-2023.pdf] 
+signed up on the platform, with BTC leading the charge as the most traded
+crypto. Between October 2023 and March 2024, WazirX saw a 122% spike in sign-ups
+and a 217% jump in trading volumes.
+
+This just goes to show how much Indians rely on exchanges to manage their
+crypto, making them outliers in the global crypto space. While investors
+worldwide are pulling their assets off exchanges, Indians seem to be sticking
+with them.
+
+Maybe it’s because India’s crypto market is still developing, or perhaps it’s
+because we have a large number of traders who need fast access for frequent
+trading.
+
+Could this trend change now that crypto users are losing trust in exchanges and
+wallets after the WazirX hack? That’s anyone’s guess.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20the%20WazirX%20crypto%20hack%20and%20possible%20ways%20to%20steer%20clear%20of%20similar%20disasters%20in%20the%20future.%20https%3A%2F%2Fditto.sh%2Ftppkg4]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/j1rpyq] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/lpp8sa&via=finshots&text=An%20explainer%20on%20the%20WazirX%20crypto%20hack%20and%20possible%20ways%20to%20steer%20clear%20of%20similar%20disasters%20in%20the%20future.]
+.
+
+Before you go, we’re looking for a Content Writer to join our team at Finshots.
+If you’ve got a way with words and can turn complex business and finance topics
+into engaging content, we want to hear from you. Ready to create something
+awesome? Click here to apply
+[https://joinditto.freshteam.com/jobs/44WTD99rl2p6/finshots-content-writer]!
+
+
+--------------------------------------------------------------------------------
+
+Don't let medical bills break the bank!
+Most Indian families are just one major medical bill away from bankruptcy.
+That’s why having the right health insurance is so important. Whether you’re
+looking for a new plan or want to review your current one, Ditto’s
+IRDAI-certified advisors are here to help. Click here [https://ditto.sh/6zcpdu] 
+to book a FREE call today!
+--===============3218679411862428193==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/ZFdm6SzNNPPcMzjPzpuHG=
+SDnWjQ=3D390"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can we avoid another WazirX-style hack?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/CryptoHackV=
+3.jpg" alt=3D"Can we avoid another WazirX-style hack? | Finshots Daily News=
+letter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we break down the WazirX crypt=
+o hack and explore possible ways to steer clear of similar disasters in the=
+ future.</em></p><p><em>But before we dive in, we=E2=80=99ve got some excit=
+ing news that we spilled in our Sunday newsletter. It=E2=80=99s something w=
+e wanted to share exclusively with you before we told the world. <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Fannouncement-weve-been-working-on-something-special-exciting-news%2F/=
+1/01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/jQygLbGEkxMZ=
+U7QrBbltKKq-K4I=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">Check it out here</a> if you misse=
+d it!</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px=
+ solid #e3e9ed; display:block; height:1px; padding:0; position:relative; wi=
+dth:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr-->=
+<h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em=
+ 0 0.2em">The Story</h3><p>Understanding cryptocurrencies can feel like try=
+ing to juggle maths, science, tech and investing all at once. Confusing, ri=
+ght? So, let=E2=80=99s simplify things and break it down like we=E2=80=99re=
+ five. Sounds good?</p><p>Alright, so you know how we use money =E2=80=94 l=
+ike the cash in your wallet or the funds in your bank account? Well, crypto=
+currencies (cryptos) are like money too, but they only exist online. You ca=
+n=E2=80=99t hold them like a coin or note.</p><p>The cool thing about crypt=
+os, like Bitcoin, is that they work 24/7, without any bank, government or i=
+ndividual controlling them. They=E2=80=99re powered by something called Blo=
+ckchain.</p><p>Think of blockchain as a giant notebook that everyone can se=
+e and write in. But no one can erase or edit what=E2=80=99s written. This n=
+otebook is shared across millions of computers (called nodes). So every tim=
+e you buy or sell crypto, it gets recorded in this notebook. And if anyone =
+tries to mess with it, the other computers (nodes) immediately reject those=
+ changes, making it incredibly difficult to alter past transactions.</p><p>=
+That=E2=80=99s exactly why blockchain is seen as super secure, and why peop=
+le place so much value on crypto. Amazing, right?</p><p>But here=E2=80=99s =
+the kicker. While the blockchain itself is tough to crack, the wallets and =
+platforms where you store or trade your crypto aren=E2=80=99t always as foo=
+lproof.</p><p>Just look at what happened at WazirX. It=E2=80=99s one of Ind=
+ia=E2=80=99s largest crypto exchanges, an online platform or market where y=
+ou can buy, sell or trade cryptocurrencies. And it recently made headlines =
+when hackers managed to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Feconomictimes.indiatimes.com%2Ftech%2Ftechnology%2Fcryptos-=
+legal-tangles-seem-as-mystifying-as-digital-asset-itself%2Farticleshow%2F11=
+2973421.cms/1/01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/=
+oAZYUev76ytAroEN9HTgPI2nxYo=3D390" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">swipe around $230 mill=
+ion</a> worth of cryptocurrency from one of its wallets, where investors=E2=
+=80=99 crypto were stored.</p><p>To put this in perspective, imagine that y=
+ou bought Bitcoin (BTC) on WazirX, and your investment was doing great. But=
+ then, on July 18, 2024, hackers hit WazirX, and overnight, you could have =
+lost up to =E2=82=B950 for every =E2=82=B9100 you invested.</p><p>Now, imag=
+ine that it wasn=E2=80=99t just you. Millions of Indians felt the sting too=
+. Ouch!</p><p>That=E2=80=99s what happened at WazirX. At the time of the ha=
+ck, WazirX had over 16 million users and held <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fmoney%2Fpersonal-f=
+inance%2Fwazirx-hack-victims-cryptocurrency-regulatory-gaps-investors-prote=
+ction-digital-theft-legal-action-11725170979443.html%23:~:text=3DAbout%2520=
+4.2%2520million%2520of%2520WazirX's,those%2520affected%2520users%2520were%2=
+520Indians./1/01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/=
+ExDNCKrteqKqINJhgth7pgLIvLo=3D390" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">$570 million</a> in cu=
+stomer balances. About 4.2 million users, or 25% of the total, were affecte=
+d and saw their crypto balances drop by nearly half. WazirX had to freeze a=
+ll trades and halt withdrawals temporarily. When withdrawals did start agai=
+n, you could only take out two-thirds of your balance, but in phases. Thing=
+s took a turn when WazirX struggled to sort out the mess. And now, it=E2=80=
+=99s all tangled up in the High Court of Singapore, where its parent compan=
+y, Zettai Pte, is based.</p><p>And this begs the question =E2=80=94 If hack=
+ers can steal crypto, how is it even safe??</p><p>Well, remember what we to=
+ld you earlier? Blockchain itself may be rock-solid secure, but crypto wall=
+ets and platforms? Not so much.</p><p>The WazirX hack didn=E2=80=99t occur =
+on the blockchain. What got compromised was the exchange=E2=80=99s wallet, =
+not the cryptocurrency or the underlying tech. It=E2=80=99s a bit like bank=
+s getting hacked and leaving your money in limbo. The only difference is th=
+at banks in India are protected by the government, but crypto isn=E2=80=99t=
+ officially recognised by any authority here. So, when something goes wrong=
+, investors find themselves without any legal protection.</p><p>So what=E2=
+=80=99s the way out, you ask?</p><p>Well, cold wallets!</p><p>See, cryptocu=
+rrencies were created to be decentralised, meaning no single entity control=
+s them. But when you use exchanges, you=E2=80=99re basically trusting them =
+to keep your crypto safe. And that kind of goes against the whole idea of d=
+ecentralisation.</p><p>So, when it comes to securing your crypto, it really=
+ boils down to two key things:</p><ol><li style=3D"margin-top:0">Who contro=
+ls the private keys (the secret passcode that gives access to your crypto)?=
+, and</li><li>Whether your wallet is connected to the internet.</li></ol><p=
+>Most exchanges actually hold the private keys to your crypto, meaning you =
+only get a login password. This is known as a custodial wallet, and it mean=
+s that the exchange has control over your crypto. So, if something happens =
+to the exchange =E2=80=94 like a hack =E2=80=94 you could be at risk of los=
+ing your assets. That=E2=80=99s a big fail on the security front.</p><p>Ent=
+er the cold wallet =E2=80=94 a physical device, kind of like a super-secure=
+ USB drive, where you can store your private key offline. These wallets are=
+n=E2=80=99t connected to the internet (hence the term =E2=80=9Ccold=E2=80=
+=9D), making them much safer from hackers. You set it up with your private =
+key, and when you need to make a transaction, you connect it to your comput=
+er or phone. And this setup passes the security test with flying colours.</=
+p><p>With a cold wallet, you hold the private keys, and since it=E2=80=99s =
+offline, your crypto is truly in your hands =E2=80=94 no middleman, no exch=
+ange, no third party. It=E2=80=99s the closest you can get to real crypto i=
+ndependence.</p><p>But here=E2=80=99s the thing. Cold wallets are perfect f=
+or long-term investors who don=E2=80=99t need to trade often. If you=E2=80=
+=99re someone who buys and sells crypto frequently, you might need the quic=
+k access that exchanges offer. Plus, not everyone knows about cold wallets =
+or feels comfortable using them. They <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fshop.ledger.com%2F%3Futm_source=3DThe_Pomp_Le=
+tter%26utm_medium=3Dpartnership_content%26utm_campaign=3D22-08-HW-US-Brand_=
+Consideration-Partnership%26utm_content=3Dmsg_LNSPlus_LNX_Pomp_Letter/1/010=
+00191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/Hu4lWUXrlSLPHtcie=
+hQFlzycmmw=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">can be a bit pricey</a> and technical t=
+o set up, which makes exchanges the easier option for a lot of people.</p><=
+p>That said, more and more investors globally are opting to move their cryp=
+to, especially Bitcoin, off exchanges and into cold wallets.</p><p>And the =
+proof is in the pudding. In January 2024, the total <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.coinglass.com%2FBalance/1/0=
+1000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/M2XyXiqZT2boinC=
+MwvvJJ82hx_4=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">Bitcoin balance on exchanges</a> was =
+about 2.7 million BTC. Today, it=E2=80=99s down to 2.4 million BTC. That=E2=
+=80=99s 300,000 Bitcoins pulled from exchanges and moved into cold wallets =
+in less than a year.</p><p>But in India, the story is different. Indian cry=
+pto exchanges have seen a surge in user registrations and deposits. Thanks =
+to the Finance Ministry which blocked access to foreign crypto exchanges in=
+ December last year. This pushed Indian platforms to swoop in with massive =
+discounts and cashback offers, sparking a boom in user growth. Deposits inc=
+reased anywhere between 100% to 2,000%. Plus, about <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2F=
+tech%2Ftechnology%2Fcryptocurrency-comeback-indian-exchanges-shine-amid-off=
+shore-challenges%2Farticleshow%2F107191714.cms%3Ffrom=3Dmdr/1/01000191da061=
+f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/bj4Gu9r2xMXRPyT_uYr0Hhr8PMY=
+=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">$4 billion</a> worth of Indian crypto assets were=
+ sitting in foreign exchange wallets as well.</p><p>If you look at WazirX i=
+tself, in 2023, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwazirx.com%2Fblog%2Fwp-content%2Fuploads%2F2023%2F12%2FWazirX-Year-=
+End-Report-2023.pdf/1/01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b=
+-000000/adlFnjHx2sL5wintfnobwpwP26E=3D390" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">600,000 new us=
+ers</a> signed up on the platform, with BTC leading the charge as the most =
+traded crypto. Between October 2023 and March 2024, WazirX saw a 122% spike=
+ in sign-ups and a 217% jump in trading volumes.</p><p>This just goes to sh=
+ow how much Indians rely on exchanges to manage their crypto, making them o=
+utliers in the global crypto space. While investors worldwide are pulling t=
+heir assets off exchanges, Indians seem to be sticking with them.</p><p>May=
+be it=E2=80=99s because India=E2=80=99s crypto market is still developing, =
+or perhaps it=E2=80=99s because we have a large number of traders who need =
+fast access for frequent trading.</p><p>Could this trend change now that cr=
+ypto users are losing trust in exchanges and wallets after the WazirX hack?=
+ That=E2=80=99s anyone=E2=80=99s guess.</p><p>Until then=E2=80=A6</p><p><em=
+>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explai=
+ner%2520on%2520the%2520WazirX%2520crypto%2520hack%2520and%2520possible%2520=
+ways%2520to%2520steer%2520clear%2520of%2520similar%2520disasters%2520in%252=
+0the%2520future.%2520https%253A%252F%252Fditto.sh%252Ftppkg4/1/01000191da06=
+1f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/W1b_8zdTXrL76WPEF-ro8T69PN=
+U=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dt=
+rue%26url=3Dhttps:%2F%2Fditto.sh%2Fj1rpyq/1/01000191da061f1d-a3b35575-b883-=
+445f-acbb-51599bc5e97b-000000/lEYRPh9h74Q2dQ1XqwjBJt0DHf8=3D390" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%=
+2Flpp8sa%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520the%2520Wazi=
+rX%2520crypto%2520hack%2520and%2520possible%2520ways%2520to%2520steer%2520c=
+lear%2520of%2520similar%2520disasters%2520in%2520the%2520future./1/01000191=
+da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/W4auDgtwjQX4l7kthYbc3m=
+Nov-s=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">X</a>.</em></p><p>Before you go, we=E2=80=99=
+re looking for a Content Writer to join our team at Finshots. If you=E2=80=
+=99ve got a way with words and can turn complex business and finance topics=
+ into engaging content, we want to hear from you. Ready to create something=
+ awesome? <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fjoinditto.freshteam.com%2Fjobs%2F44WTD99rl2p6%2Ffinshots-content-writer/1=
+/01000191da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/OC985nw-Oy79D=
+y-khEPwgFfpEVQ=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">Click here to apply</a>!</p><!--kg-=
+card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; displ=
+ay:block; height:1px; padding:0; position:relative; width:100%; margin:20px=
+ 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"don-t-let-m=
+edical-bills-break-the-bank-" style=3D"font-size:26px; font-weight:700; mar=
+gin:0.5em 0 0.2em">Don't let medical bills break the bank!</h3><!--kg-card-=
+begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://=
+cdn.finshots.app/images/2024/09/Ditto-infog.jpg" class=3D"kg-image" style=
+=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" height=
+=3D"auto"></figure><!--kg-card-end: image--><p>Most Indian families are jus=
+t one major medical bill away from bankruptcy. That=E2=80=99s why having th=
+e right health insurance is so important. Whether you=E2=80=99re looking fo=
+r a new plan or want to review your current one, Ditto=E2=80=99s IRDAI-cert=
+ified advisors are here to help. <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/01000191da061f1d-a3b35575-b883=
+-445f-acbb-51599bc5e97b-000000/PWCWKgRH6ftICH7oyWfsthigXIk=3D390" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">Click here</a> to book a FREE call today!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191da061f1d-a3b35575-b883-445f-ac=
+bb-51599bc5e97b-000000/T4mEV-aWmIMpMzcBuiqixqFz_RM=3D390" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191da061f1d-a3b35575-b883-445=
+f-acbb-51599bc5e97b-000000/Q5l-berqN43-J2i56w4UMHpaETI=3D390" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191da=
+061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/ugSBhrMtsH11YrNpa4KjmF-z=
+W_A=3D390" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F66e2d800-06df-4723-99b4-96b217532fed%2F/1/010001=
+91da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/Meqz6Dr22y2lggxWyWoF=
+9e8LPVU=3D390" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91da061f1d-a3b35575-b883-445f-acbb-51599bc5e97b-000000/NNeede_CixI6xxVKfzLA=
+UHUViSU=3D390" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3218679411862428193==--

@@ -1,0 +1,560 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:7208:d053:b0:8b:261e:9da6 with SMTP id y19csp1153833rba;
+        Wed, 2 Oct 2024 20:40:30 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFktOMAF+w3F08TibSS1vGDtHQ2YVeG5pEiI1PUnxhqFKZm0R2VmqOzrH45NioCpRFtoZ77
+X-Received: by 2002:a05:622a:134a:b0:458:3eb3:7485 with SMTP id d75a77b69052e-45d8054da22mr77666291cf.45.1727926830330;
+        Wed, 02 Oct 2024 20:40:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1727926830; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Ch37SnevU+HUFU2Uim84ZTo5a5869E17tOJueHI481Vhfe4YYnEpKVpo6oX9kdwqUf
+         QdbKlmC8HNbivZUv5djfkgzIPM7nsgwIgZIM0yISl6NSgcxtO6DhmYK/fPCDqZXmUCcO
+         OagQgMbjBDSykEvv7PJRe1nShFi/ONifTdoKTvI9p56WHzlVJ0J0UROaOukr9fBmbNTB
+         XQDMWGmPMbbEPxITq3TRRLT1GEluowCFV68AfnGkAOFOlJdBR8UA7vu7t0zFqwIDa2ni
+         jtbdCIM+ItQ7eXWH85zhKe8QXdNLxYY1c8DU8hCrfkx0Zp6wNRMlr54dcO1MlEZdL1/O
+         E4fg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=jGmnzDxs8GfxN0i5D66ch6H10WK4K/xzSfE6HS9Y2ZY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=FAzDZA+Vc39DsZBahQHSJ0HlBb0dIjBt9oj3BFcyaDfQAE9EqhJ6T5qJWTTX8481ns
+         Gek7V1LNDpE36WoDrHEC+yuwFybyBIwrsL1v4J7p2uOTgS29HThuEZc+wIgrbLx/v+v2
+         cOvX+DklcNB9POp4niT6WylFtPnhT2upkyku1808hZRMYvL6nMwKi7E6NNsg9QtQ7hQe
+         U5fNo4qBNc5FIFHAFaCn5PoWVWX8rLw4uUBDm6D4cWOLNhGyhuKqGdNHE0mEtftQFE+i
+         k+99mg3rbD0MCR3XfFlhPXq92JYnMetpOYW8ZMWJLUHTfM1liCv9RLmU0Y2q181i12a0
+         GFZw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="EGLT/yuZ";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="gj75tvr/";
+       spf=pass (google.com: domain of 01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@mailer.finshots.in
+Return-Path: <01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-45d94669284si440061cf.414.2024.10.02.20.40.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Oct 2024 20:40:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="EGLT/yuZ";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="gj75tvr/";
+       spf=pass (google.com: domain of 01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1727926829;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=j+bOHyAItuyOrTfs5Q8qK+PukswXCLr19caN7g8Zquw=;
+	b=EGLT/yuZqXLZjpAIJyaFrk5ic3pr/g93TZv/hpJF7bZFu6ifECH6Xwe9ht831VWv
+	WpoMWndgpy8Bfg/FcstPM2g3dCsovPvAdHz/UjJ34ojUWshb6eRIeYgnw+VFJJE/V1u
+	+0/Z/5qfoExpTMThgxzt0/e5BFAVmeBmsGQpjf1s=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1727926829;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=j+bOHyAItuyOrTfs5Q8qK+PukswXCLr19caN7g8Zquw=;
+	b=gj75tvr/R2HKUL25IUrAfSbAAaB9rHzXqa0QVMD7XnorVTykC2wzZ1/dFnhta30s
+	EEQScReMiFAWBSHIvCZhW82Jwv1qMiP09aRJT6msGpLWsK1rYJq3BX32GHfGCoMu6ll
+	3gPC9W6CR9z4vOEL0j+gFMufyMbH8BTd6aUNfYL4=
+Content-Type: multipart/alternative;
+ boundary="===============5995268889601581561=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?What=E2=80=99s_the_gold_rally_telling_us=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 3 Oct 2024 03:40:29 +0000
+Message-ID: <01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.03-23.251.230.209
+
+--===============5995268889601581561==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into the meteoric rise in gold prices and what it
+could be telling us about the state of the world economy.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Gold prices have been on a tear over the last year. Just 12 months ago, gold was
+trading at ₹58,000 per 10 grams. Today, it’s brushing up against ₹77,000. And
+this isn’t a one-off moment; it follows another solid rise
+[https://finshots.in/archive/understanding-the-gold-rally/] in 2022 when prices
+stood at ₹50,000.
+
+So, why is everyone suddenly eyeing gold again?
+
+Well, gold has always been a bit dramatic, reacting to the world’s economic
+twists and turns. But this isn’t just any ordinary gold rally. It’s part of a
+bigger story that involves currencies, central banks, and a world economy that’s
+growing increasingly unstable.
+
+Let’s start with gold’s long-time partner, the US dollar. You see, gold is a bit
+like oil. Globally, people buy and sell gold using the dollar. And this means
+the value of Gold is inextricably tied to the value of the dollar. Therefore, a
+weaker dollar makes gold appear more affordable for investors using other
+currencies. And that’s exactly what’s been happening. The dollar has lost
+ground, making gold more attractive and driving up its demand.1
+
+But the dollar weakening isn’t the whole story. There’s more, and it starts with
+the folks in charge of managing the world’s largest economy: the US Federal
+Reserve.
+
+After hiking interest rates aggressively in 2022, the Fed finally hit pause in
+2023. And recently, it did something it hasn’t done in four years. It cut rates
+[https://www.wsj.com/economy/central-banking/fed-cuts-rates-by-half-percentage-point-03566d82]
+. This had ripple effects. When interest rates drop, bond yields (the return
+investors get for holding bonds) fall too.2 So, when bonds don’t offer much in
+the way of returns, investors look for alternatives. That’s where gold comes in.
+It doesn’t pay interest, but it’s a solid store of value. And when bonds aren’t
+delivering, gold shines as the safer bet.
+
+Then there’s global inflation. Rising prices are eating into the value of
+currencies everywhere. Central banks, in response, have been printing money like
+there’s no tomorrow. But the more money that floods the system, the less
+valuable it becomes. And when that happens, investors turn to gold, the age-old
+hedge against inflation. Gold’s been a tangible, finite resource for centuries,
+and its value remains, even when paper currencies falter.
+
+But you might wonder, don’t these factors always influence gold prices? Yes,
+they do. 
+
+So how do we know if this rally has legs and if gold is undervalued or
+overvalued?
+
+A good place to start is by looking at central banks. In 2022, they bought a
+record-breaking 1,136 tonnes of gold—the highest in over 50 years. And in just
+the first half of 2024, they’ve added another 483 tonnes.3
+
+Why the gold rush? Well, central banks are hedging against potential currency
+crises and inflation. They’re not just issuing money but they’re protecting
+themselves from its risks by increasing their gold reserves.
+
+However, the problem with gold buying data is that it gives you just the number
+of gold purchased, without any comparison for analysis.
+
+And that’s where money supply comes in.
+
+The money supply, or the total currency floating around in an economy, has
+exploded over the last few decades. In the US, the broadest measure, the M2
+money supply [https://fred.stlouisfed.org/series/M2SL] (which includes cash,
+checking deposits, and savings), has more than quadrupled since the early 2000s.
+Here’s a look:
+
+US M2 Money Supply over the years
+
+And gold has reliably tracked money supply growth for the last 50 years,
+according to the World Gold Council.4 Why? Two reasons: the US dollar is the
+global reserve currency, and gold is priced in dollars on most exchanges.
+
+So, as more money floods the market, people lose faith in paper currencies.
+Gold, being a finite resource, holds its value and becomes the go-to asset for
+wealth protection.
+
+Now, while a moderate rise in money supply is generally desirable, when it
+spikes too much, it spells trouble. A significant jump in M2 can indicate too
+much money chasing too few goods, which pushes inflation higher and erodes the
+value of currency and other assets. In these times, investors flock to
+safe-haven gold, and central banks might increase their gold reserves to shield
+themselves from the impacts of inflation.
+
+If you want to take this analysis further, there’s something called the M2 to
+Gold ratio. It compares the price of gold to the money supply, giving us a sense
+of whether gold is under or overvalued.
+
+And finally, we can’t ignore the US national debt, which has skyrocketed from
+$5.77 trillion in 2000 to an eye-watering $35 trillion today.5 As debt rises,
+the risk of economic instability grows, prompting more investors to hedge with
+gold.
+
+So yeah, while the gold rally we’re witnessing lately can be attributed to
+various factors, the link between gold and money supply is an interesting one to
+follow.
+
+It’s hard to say if gold will continue its rally, but the factors driving gold’s
+rise—the weakening dollar, inflation, central bank buying, and skyrocketing
+debt—aren’t going away anytime soon.
+
+After all, this rally isn’t just about gold prices going up. It’s about what
+those rising prices are signaling. The world economy is in a precarious
+position, and gold is serving as a barometer for that uncertainty. This rally
+could be hinting at something much larger shift in the financial system as we
+know it.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20the%20rise%20in%20gold%20prices%20and%20what%20it%20could%20be%20telling%20us%20about%20the%20state%20of%20the%20world%20economy.%20https%3A%2F%2Fditto.sh%2Fp0gz9n]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/b376o6] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/wrzqlo&via=finshots&text=An%20explainer%20on%20the%20rise%20in%20gold%20prices%20and%20what%20it%20could%20be%20telling%20us%20about%20the%20state%20of%20the%20world%20economy.]
+.
+
+Story Sources: Reuters [1
+[https://www.reuters.com/markets/currencies/bears-circle-weakening-dollar-fed-rate-cuts-loom-2024-09-05/]
+], Morningstar [2
+[https://www.morningstar.co.uk/uk/news/255673/how-to-position-your-bond-portfolio-as-short-term-yields-fall.aspx]
+], World Gold Council [3
+[https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q2-2024/central-banks]
+] [4
+[https://www.gold.org/goldhub/research/beyond-cpi-gold-as-a-strategic-inflation-hedge]
+], FiscalData [5
+[https://fiscaldata.treasury.gov/americas-finance-guide/national-debt/]]
+
+
+--------------------------------------------------------------------------------
+
+📢We're Hiring!
+Hey there,
+
+I’m Shrehith, one of the co-founders of Finshots and Ditto, and I’ve been
+entrusted with an important mission — finding talented marketers to join our
+growing team.
+
+You’re probably familiar with Ditto, our insurance advisory platform where we
+break down the complexities of insurance and make it a LOT less daunting. Along
+the way, we’ve learned just how crucial content and marketing are in making that
+happen.
+
+That’s why we’re on the lookout for talented, driven, and — most importantly —
+empathetic people to join our marketing team. We’re currently looking for
+Content Writers, Digital Marketers, and SEO Content Specialists — folks who can
+help us simplify topics that are often seen as complicated and even a bit dull,
+and turn them into something engaging and easy to understand, maybe even fun?
+
+Think this sounds like you? Head over to Ditto’s Careers page
+[https://joinditto.freshteam.com/jobs] and apply! Or, if you know someone who’d
+be a great fit, please pass this on — it might just kick-start an incredible
+journey for them!
+
+P.S. A tip: Reach out to someone from our team for a referral to give your
+application an extra edge! Good luck! 🙂
+--===============5995268889601581561==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/fz1j0BfAN51W82NLa7ZZu=
+hBMhfk=3D394"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">What=E2=80=99s the gold rally telling us?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/gold-rush.j=
+pg" alt=3D"What=E2=80=99s the gold rally telling us? | Finshots Daily Newsl=
+etter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into the meteoric rise=
+ in gold prices and what it could be telling us about the state of the worl=
+d economy.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-to=
+p:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relativ=
+e; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: =
+hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:=
+0.5em 0 0.2em">The Story</h3><p>Gold prices have been on a tear over the la=
+st year. Just 12 months ago, gold was trading at =E2=82=B958,000 per 10 gra=
+ms. Today, it=E2=80=99s brushing up against =E2=82=B977,000. And this isn=
+=E2=80=99t a one-off moment; it follows another<a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Funderstandin=
+g-the-gold-rally%2F/1/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c=
+-000000/kznof84bOMxfDAevCuuz4WZDkC8=3D394" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"> solid rise</a=
+> in 2022 when prices stood at =E2=82=B950,000.</p><p>So, why is everyone s=
+uddenly eyeing gold again?</p><p>Well, gold has always been a bit dramatic,=
+ reacting to the world=E2=80=99s economic twists and turns. But this isn=E2=
+=80=99t just any ordinary gold rally. It=E2=80=99s part of a bigger story t=
+hat involves currencies, central banks, and a world economy that=E2=80=99s =
+growing increasingly unstable.</p><p>Let=E2=80=99s start with gold=E2=80=99=
+s long-time partner, the US dollar. You see, gold is a bit like oil. Global=
+ly, people buy and sell gold using the dollar. And this means the value of =
+Gold is inextricably tied to the value of the dollar. Therefore, a weaker d=
+ollar makes gold appear more affordable for investors using other currencie=
+s. And that=E2=80=99s exactly what=E2=80=99s been happening. The dollar has=
+ lost ground, making gold more attractive and driving up its demand.<sup>1<=
+/sup></p><p>But the dollar weakening isn=E2=80=99t the whole story. There=
+=E2=80=99s more, and it starts with the folks in charge of managing the wor=
+ld=E2=80=99s largest economy: the US Federal Reserve.</p><p>After hiking in=
+terest rates aggressively in 2022, the Fed finally hit pause in 2023. And r=
+ecently, it did something it hasn=E2=80=99t done in four years.<a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Feconom=
+y%2Fcentral-banking%2Ffed-cuts-rates-by-half-percentage-point-03566d82/1/01=
+000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/5H5A9_x6N2dVxWCG=
+jB7O59saR-Q=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"> It cut rates</a>. This had ripple eff=
+ects. When interest rates drop, bond yields (the return investors get for h=
+olding bonds) fall too.<sup>2</sup> So, when bonds don=E2=80=99t offer much=
+ in the way of returns, investors look for alternatives. That=E2=80=99s whe=
+re gold comes in. It doesn=E2=80=99t pay interest, but it=E2=80=99s a solid=
+ store of value. And when bonds aren=E2=80=99t delivering, gold shines as t=
+he safer bet.</p><p>Then there=E2=80=99s global inflation. Rising prices ar=
+e eating into the value of currencies everywhere. Central banks, in respons=
+e, have been printing money like there=E2=80=99s no tomorrow. But the more =
+money that floods the system, the less valuable it becomes. And when that h=
+appens, investors turn to gold, the age-old hedge against inflation. Gold=
+=E2=80=99s been a tangible, finite resource for centuries, and its value re=
+mains, even when paper currencies falter.</p><p>But you might wonder, don=
+=E2=80=99t these factors always influence gold prices? Yes, they do. </p><p=
+>So how do we know if this rally has legs and if gold is undervalued or ove=
+rvalued?</p><p>A good place to start is by looking at central banks. In 202=
+2, they bought a record-breaking 1,136 tonnes of gold=E2=80=94the highest i=
+n over 50 years. And in just the first half of 2024, they=E2=80=99ve added =
+another 483 tonnes.<sup>3</sup></p><p>Why the gold rush? Well, central bank=
+s are hedging against potential currency crises and inflation. They=E2=80=
+=99re not just issuing money but they=E2=80=99re protecting themselves from=
+ its risks by increasing their gold reserves.</p><p>However, the problem wi=
+th gold buying data is that it gives you just the number of gold purchased,=
+ without any comparison for analysis.</p><p>And that=E2=80=99s where money =
+supply comes in.</p><p>The money supply, or the total currency floating aro=
+und in an economy, has exploded over the last few decades. In the US, the b=
+roadest measure, the<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Ffred.stlouisfed.org%2Fseries%2FM2SL/1/01000192507702f8-ddfd916b=
+-ea63-4e02-ae2e-8f892b113f0c-000000/QBOn2LCX0y0KWlAiwg8pVjlX9UE=3D394" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"> M2 money supply</a> (which includes cash, checking deposits,=
+ and savings), has more than quadrupled since the early 2000s. Here=E2=80=
+=99s a look:</p><p><strong>US M2 Money Supply over the years</strong></p><!=
+--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=
+=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXeVSyUEqlFYxRnCnkQut7Dv=
+zGVZCnerfiIzrvPlLjMqNuw0iB-b4Cpho2J_4bef3PwdQLiQaUzroCWr_1tkZ5rqspFofUVWdmZ=
+UC9Orra84RSDTeT2gqDCG22PSc2FJyZpVKYjtUKfHplSF8WqcXgjc9gz8?key=3DjxmaX_Yjuy0=
+mDaOCgsYR5g" class=3D"kg-image" style=3D"display:block; height:auto; margin=
+:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: ima=
+ge--><p>And gold has reliably tracked money supply growth for the last 50 y=
+ears, according to the World Gold Council.<sup>4</sup> Why? Two reasons: th=
+e US dollar is the global reserve currency, and gold is priced in dollars o=
+n most exchanges.</p><p>So, as more money floods the market, people lose fa=
+ith in paper currencies. Gold, being a finite resource, holds its value and=
+ becomes the go-to asset for wealth protection.</p><p>Now, while a moderate=
+ rise in money supply is generally desirable, when it spikes too much, it s=
+pells trouble. A significant jump in M2 can indicate too much money chasing=
+ too few goods, which pushes inflation higher and erodes the value of curre=
+ncy and other assets. In these times, investors flock to safe-haven gold, a=
+nd central banks might increase their gold reserves to shield themselves fr=
+om the impacts of inflation.</p><p>If you want to take this analysis furthe=
+r, there=E2=80=99s something called the M2 to Gold ratio. It compares the p=
+rice of gold to the money supply, giving us a sense of whether gold is unde=
+r or overvalued.</p><p>And finally, we can=E2=80=99t ignore the US national=
+ debt, which has skyrocketed from $5.77 trillion in 2000 to an eye-watering=
+ $35 trillion today.<sup>5</sup> As debt rises, the risk of economic instab=
+ility grows, prompting more investors to hedge with gold.</p><p>So yeah, wh=
+ile the gold rally we=E2=80=99re witnessing lately can be attributed to var=
+ious factors, the link between gold and money supply is an interesting one =
+to follow.</p><p>It=E2=80=99s hard to say if gold will continue its rally, =
+but the factors driving gold=E2=80=99s rise=E2=80=94the weakening dollar, i=
+nflation, central bank buying, and skyrocketing debt=E2=80=94aren=E2=80=99t=
+ going away anytime soon.</p><p>After all, this rally isn=E2=80=99t just ab=
+out gold prices going up. It=E2=80=99s about what those rising prices are s=
+ignaling. The world economy is in a precarious position, and gold is servin=
+g as a barometer for that uncertainty. This rally could be hinting at somet=
+hing much larger shift in the financial system as we know it.</p><p>Until t=
+hen=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%=
+3Ftext=3DAn%2520explainer%2520on%2520the%2520rise%2520in%2520gold%2520price=
+s%2520and%2520what%2520it%2520could%2520be%2520telling%2520us%2520about%252=
+0the%2520state%2520of%2520the%2520world%2520economy.%2520https%253A%252F%25=
+2Fditto.sh%252Fp0gz9n/1/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f=
+0c-000000/MDZrmUc4-fyaJDuAIAtjwd3hNY0=3D394" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>=
+, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.li=
+nkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fb376=
+o6/1/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/H3lpkE0k0=
+ZlWG1W7ow2MH_lJ6Jw=3D394" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2=
+Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fwrzqlo%26via=3Dfinshots%26text=3DAn%2=
+520explainer%2520on%2520the%2520rise%2520in%2520gold%2520prices%2520and%252=
+0what%2520it%2520could%2520be%2520telling%2520us%2520about%2520the%2520stat=
+e%2520of%2520the%2520world%2520economy./1/01000192507702f8-ddfd916b-ea63-4e=
+02-ae2e-8f892b113f0c-000000/--JdOd0jliMJefIgPQ9TeBxaiDk=3D394" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">X</a>.</em></p><p><em>Story Sources: Reuters [<a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fmarkets%2Fcur=
+rencies%2Fbears-circle-weakening-dollar-fed-rate-cuts-loom-2024-09-05%2F/1/=
+01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/cku-vuWkErMTIo=
+6QKvcn0sYkJ3s=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">1</a>], Morningstar [<a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.morningstar.co.uk%2=
+Fuk%2Fnews%2F255673%2Fhow-to-position-your-bond-portfolio-as-short-term-yie=
+lds-fall.aspx/1/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-00000=
+0/CLzuWTHToNNlklZpWRu26o8FyhE=3D394" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">2</a>], World Gold C=
+ouncil [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.gold.org%2Fgoldhub%2Fresearch%2Fgold-demand-trends%2Fgold-demand-trends=
+-q2-2024%2Fcentral-banks/1/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b1=
+13f0c-000000/dI3Qt7L_IzY2oEiGFHOgrUPE5N0=3D394" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>] [<=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.gold.=
+org%2Fgoldhub%2Fresearch%2Fbeyond-cpi-gold-as-a-strategic-inflation-hedge/1=
+/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/9Ki618VYYKSpE=
+hJKTUjHW4HhEUc=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">4</a>], FiscalData [<a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffiscaldata.treasury.gov=
+%2Famericas-finance-guide%2Fnational-debt%2F/1/01000192507702f8-ddfd916b-ea=
+63-4e02-ae2e-8f892b113f0c-000000/4JCLLZl-6oyOJv-bY7JWVIVJwz8=3D394" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">5</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; =
+border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positio=
+n:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-c=
+ard-end: hr--><h3 id=3D"-we-re-hiring-" style=3D"font-size:26px; font-weigh=
+t:700; margin:0.5em 0 0.2em">=F0=9F=93=A2We're Hiring!</h3><p>Hey there,</p=
+><p>I=E2=80=99m Shrehith, one of the co-founders of Finshots and Ditto, and=
+ I=E2=80=99ve been entrusted with an important mission =E2=80=94 finding ta=
+lented marketers to join our growing team.</p><p>You=E2=80=99re probably fa=
+miliar with Ditto, our insurance advisory platform where we break down the =
+complexities of insurance and make it a LOT less daunting. Along the way, w=
+e=E2=80=99ve learned just how crucial content and marketing are in making t=
+hat happen.</p><p>That=E2=80=99s why we=E2=80=99re on the lookout for talen=
+ted, driven, and =E2=80=94 most importantly =E2=80=94 empathetic people to =
+join our marketing team. We=E2=80=99re currently looking for Content Writer=
+s, Digital Marketers, and SEO Content Specialists =E2=80=94 folks who can h=
+elp us simplify topics that are often seen as complicated and even a bit du=
+ll, and turn them into something engaging and easy to understand, maybe eve=
+n fun?</p><p>Think this sounds like you? Head over to <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjob=
+s/1/01000192507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/9fo8wGlHyf=
+G29_19xm1iQgAVZzE=3D394" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">Ditto=E2=80=99s Careers page</a>=
+ and apply! Or, if you know someone who=E2=80=99d be a great fit, please pa=
+ss this on =E2=80=94 it might just kick-start an incredible journey for the=
+m!</p><p><em>P.S. A tip: Reach out to someone from our team for a referral =
+to give your application an extra edge! Good luck! </em>=F0=9F=99=82</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192507702f8-ddfd916b-ea63-4e02-ae=
+2e-8f892b113f0c-000000/imBup43VHXpXa85jxgPNBFr8-0I=3D394" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000192507702f8-ddfd916b-ea63-4e0=
+2-ae2e-8f892b113f0c-000000/huisbUbI9f0HJxkC_as4O-z8fBs=3D394" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019250=
+7702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/juTaHMKvVTsMU_ieo04TdDV5=
+2VM=3D394" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F277eed9b-50be-4e0c-9c19-ba79ef68e6b4%2F/1/010001=
+92507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/lofym53xPhJWAk81zBOO=
+cchh85s=3D394" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92507702f8-ddfd916b-ea63-4e02-ae2e-8f892b113f0c-000000/KZe1F-LdVF_WrtGOs9-G=
+qVOnmX0=3D394" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5995268889601581561==--

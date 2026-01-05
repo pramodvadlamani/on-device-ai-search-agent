@@ -1,0 +1,598 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp3198713pzb;
+        Mon, 18 Nov 2024 19:39:19 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHzFH32QHiZA4vypHL3j+8ZZi/Kzz2uUuuiOEZov7qMCLuknc6DXCHzC1OjD3XZXmT2xOgo
+X-Received: by 2002:a05:622a:549b:b0:460:39be:10a8 with SMTP id d75a77b69052e-46363e395e5mr196989101cf.32.1731987558784;
+        Mon, 18 Nov 2024 19:39:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1731987558; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fPXgymtMDyK3r9ioXYlqpRSltze6kNwUAnUXuLTIyGnUayLQaVarK3A1VhK+NAaJHP
+         F7gLiD911ODlYM8Ext/OHBSxVCy/xEny4wAuzCsH/g+hhjZGjY2PuSrklwBiEDmds/EK
+         eSqo3VL/Gvt2OmVjggtztU9x+nnlwHcje3GZ4C01pDCuDOxLglNAhZcfcAblBvsRym7l
+         PByTFRz0UyKtTmWGS7G1uKzIXLFU9vjEWo9p71kL/XsL9yDPcE6uTsKh46zO8HK16pIf
+         4fAF4n0Qh8RizbVdL2mcKTPhGITHLvxZyCKvN6eJ+YS+ITJwQxPv9givm9l8dvjkNBw2
+         PQew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=3w7aQeBp76NaQu3kS0qDN+pHmXZgaCxwhE7pIYhf9E0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=SDX8RmYd3453oAqInZ4TQDB2fI60HpYVB02YXzKreK3V1YHPGwbBtcA3jFmLzEOf1T
+         s6+BEzdRzuDI6o/Vc6YoRYHD2xT7z0IRPvaew/2nRnuVdlfDXlNDfzf5yhS1m16w0A3m
+         k4h4BbUXcRxAeFMAa91B56mPfA4z25Gvy2/FmD31xBTMkaJVz7mZ1bBUBq55j6We/fVO
+         Aorkdh1vwcPbFiSzxC2Y4SDeYE5plWWZMHm2iojUAh7pAmTUpnoBhWVw87769WEQMH7n
+         +GblMaKTW6AeoC7srTQPOpI/4EBx9Y3TuLlMv8BehpY0ZqR3HUWVXTD669Se3jO8TN0M
+         io4g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Uy27+xoQ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=J3+fGxes;
+       spf=pass (google.com: domain of 010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@mailer.finshots.in
+Return-Path: <010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-46392c7a4f7si12081971cf.707.2024.11.18.19.39.18
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 18 Nov 2024 19:39:18 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Uy27+xoQ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=J3+fGxes;
+       spf=pass (google.com: domain of 010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1731987558;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=QkuM8jCO4LuJxccN52s9KiyqIHVF0n/fv+g3nkhaVa0=;
+	b=Uy27+xoQ4jyBigHu+E48oaRRb9eg89Oh44mRqh9GXpxCcdzk7RpHYXNg5CU0iNte
+	5OwtkfXyjiq6gL5lBgZIXJxIGdvTmcPcGz8SCPERvCK0DXcC3J8vImnicFyRPvxu2Z6
+	x2YZW3Gs9hENGSqX9Ji+4zSd1V0m+aJJK37SUe98=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1731987558;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=QkuM8jCO4LuJxccN52s9KiyqIHVF0n/fv+g3nkhaVa0=;
+	b=J3+fGxesrqrP/l3cwkI/nuiKUfjwLPI8B6br0/Mi9SIXRmTRV9/38pwHaleJkN5j
+	wigOE5aKKLNAR+OoMxY5fx0XBzb5zZe4otQtlrFKhnoUjRAAAi+eFnL0/Kv/08sgubn
+	TanB/rTYFCvYFyIGOx6I91y8YRpAToRhfUFV2shM=
+Content-Type: multipart/alternative;
+ boundary="===============1091697468215092738=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Is_Elon_Musk=E2=80=99s_Starlink_risky_for_India=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 19 Nov 2024 03:39:18 +0000
+Message-ID: <010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.19-23.251.230.210
+
+--===============1091697468215092738==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about Starlink’s plans to bring satellite internet
+to India and the challenges it’s facing.
+
+But here's a quick sidenote before we begin. We're on the lookout for an Organic
+Growth Head to help us take our content, SEO, and organic growth efforts to the
+next level at Ditto Insurance! If you have a knack for content strategy, love
+building outreach and help change how millions of Indians understand and
+experience insurance, apply on our careers page here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+or share this with a friend who’d be a great fit.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Imagine having super-fast, uninterrupted internet no matter where you are. Deep
+in the ocean, on remote islands, across deserts, on top of mountains, flying in
+aeroplanes, or even in places hit by disasters or wars. Basically, anywhere with
+a clear sky can get a satellite signal.
+
+That’s Starlink for you—Elon Musk’s satellite internet service.
+
+Now, Starlink wants to set up shop in India. But the Indian government isn’t
+rolling out the red carpet just yet. It has a laundry list of regulations that
+Starlink must follow before it can begin.
+
+What are these must-follow rules?1
+
+First, the government is laser-focused on where Indian users' data is stored. If
+you use Starlink’s services, your data – like personal details, browsing habits,
+or streaming preferences – must stay within India’s borders. Simply put, it
+needs to be processed on servers within India and not sent to another country.
+
+There’s another layer to this, too. Imagine you’re using Starlink’s internet
+while enjoying your cruise holiday in Indian waters. Your data gets sent to a
+satellite. If that data is processed through a gateway outside India, the
+government has no control over it. And that’s a big problem, especially when
+critical communications or sensitive information are involved.
+
+So, the government has put its foot down and said that any internet traffic
+passing through Indian airspace or waters must also go through a local gateway.
+
+And that’s not all.
+
+The Department of Telecommunications has laid down another rule: Starlink can’t
+have investors or stakeholders from countries that share a land border with
+India—like China or Pakistan. Why? Because having investors from these countries
+could give them access to data or influence over company decisions. And since
+internet connectivity is linked to everything from defence systems to
+communication networks, that’s a risk India isn’t willing to take. Remember
+Huawei? The Chinese tech company was blocked from India’s 5G rollout because of
+its ties with the Chinese government. The same logic applies here.
+
+And guess what? Musk’s Starlink has agreed to play by all of these rules!
+
+So does that mean everything’s fine, and we could soon subscribe to Starlink
+internet plans in India?
+
+Not really.
+
+A Delhi-based think tank has raised another big concern: Starlink’s close ties
+with the U.S. government.2 For instance, SpaceX, Starlink’s parent company, has
+a $1.8 billion contract with the National Reconnaissance Office to make spy
+satellites under the Starshield program. These satellites don’t just monitor and
+watch – they also help the U.S. military’s operational capabilities.
+
+So, here’s the worry: could Starlink give U.S. agencies access to Indian users’
+data without the Indian government even knowing? And given America’s history
+with surveillance programs like the Foreign Intelligence Surveillance Act
+(FISA), this isn’t just a wild fear; it’s a real concern.3
+
+Take the example of Ukraine. Starlink provided free internet to the country
+after Russia invaded in 2022, but when Ukraine asked Musk to use Starlink to
+help in an attack on Russia’s fleet, he said no.4 This shows how a private
+company like Starlink can influence the military actions of countries. And this
+kind of power is worrying, especially if Starlink operates without local
+oversight.
+
+And lastly there’s also a risk to local players. India has spent years building
+a robust satellite communication ecosystem through the Indian Space Research
+Organisation (ISRO), Antrix, and NewSpace India Limited (NSIL). If Starlink
+takes over the market, it could sideline local innovations and companies like
+Jio, Airtel, and BSNL.
+
+The financial angle to all of this? Well, think of it like this: even if
+Starlink captures just 10% of the untapped market, it could make $34 billion a
+year in India at its current data price in the U.S.5 That’s a lot of money
+leaving India rather than helping local growth.
+
+Countries like Taiwan are already being careful about this. Even though Taiwan
+relies on the U.S., it has refused to grant Starlink a licence. Why? Because of
+Musk’s business ties with China—he has the biggest Tesla factory there. Instead,
+Taiwan is spending $1.3 billion to build its own satellite network, which is
+completely controlled by its government.6
+
+But here’s the thing: developing a satellite network isn’t easy.
+
+Look, it’s not like Starlink was the first to offer satellite internet
+connectivity. Companies like Viasat, HughesNet, and Amazon have been doing it
+for years. But Starlink has a smart strategy in its arsenal.7 Instead of relying
+on a handful of large satellites, it uses thousands of smaller ones equipped
+with lasers to communicate with one another up in the sky itself. And this
+reduces its dependency on ground-based satellite stations.
+
+This setup helps Starlink provide fast internet without the delay (or so-called
+latency) issues that traditional satellite providers often face.
+
+How does it work, you ask?
+
+Instead of using cables like regular broadband services, Starlink sends radio
+signals to satellites in low-Earth orbit (LEO). These satellites, which orbit
+between 200 and 2,000 kilometres above Earth, send the data to users on the
+ground. Since these satellites are closer to Earth, there is less delay in
+communication.
+
+Today, over half of the LEO satellites in space belong to Starlink. This gives
+Starlink a massive head start over competitors. Of course, building this isn’t
+easy. It’s expensive, technically demanding, and it takes a lot of time. And
+Starlink is already miles ahead.
+
+Of course, there’s a good side to all of this. If Starlink succeeds in India, we
+could have cheaper, high-speed internet across the country. That means better
+connectivity for people in remote areas, more opportunities for education, and
+even improved communication during disasters. But these benefits come with risks
+that we can't ignore—especially when it comes to something as crucial,
+sensitive, and intricate as the internet, right?
+
+Nevertheless, does all of this also mean that we’ll see India invest heavily in
+low-Earth orbit satellites and other satellite internet infrastructure to
+improve its position in global communication? You tell us.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20of%20Starlink%E2%80%99s%20efforts%20to%20provide%20satellite%20internet%20in%20India%20and%20the%20potential%20risks%20involved.%20https%3A%2F%2Fditto.sh%2Figq88p]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/go6eqo] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/edk3bs&via=finshots&text=An%20explainer%20of%20Starlink%E2%80%99s%20efforts%20to%20provide%20satellite%20internet%20in%20India%20and%20the%20potential%20risks%20involved.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Outlook Business [1
+[https://www.outlookbusiness.com/economy-and-policy/india-to-issue-licence-to-elon-musks-starlink-after-security-compliance-says-telecom-minister]
+], Business Today [2
+[https://www.businesstoday.in/latest/corporate/story/wolf-in-sheeps-clothing-research-report-raises-alarm-over-elon-musks-starlinks-ties-to-us-intelligence-and-military-as-it-seeks-to-enter-india-453654-2024-11-13]
+], domain B [3
+[https://www.domain-b.com/economy/investments/musk-s-starlink-will-undermine-india-s-strategic-and-technological-independence-says-think-tank]
+] [5
+[https://www.domain-b.com/economy/investments/musk-s-starlink-will-undermine-india-s-strategic-and-technological-independence-says-think-tank]
+], Economic Times [4
+[https://economictimes.indiatimes.com/news/defence/elon-musk-says-he-refused-kyiv-request-for-starlink-use-in-attack-on-russia/articleshow/103524958.cms?from=mdr]
+], The New York Times [6
+[https://www.nytimes.com/2024/03/14/business/taiwan-starlink-satellite.html]],
+Indian Express [7
+[https://indianexpress.com/article/technology/techook/starlink-satellite-internet-features-price-availability-advantages-9673041/]
+]
+
+
+--------------------------------------------------------------------------------
+
+A whopping 2/3rd of Indians pay for medical expenses from their savings!
+Unfortunately, too many Indians have no health insurance or depend on their
+corporate plans which can often be inadequate.
+
+This is why Ditto Insurance always tells people to secure a personal
+comprehensive cover.
+
+If you’re young & healthy, a health insurance plan can be as affordable as
+₹10,000 to ₹15,000 a year. Click here to book a FREE call
+[https://ditto.sh/rc9ax6] with Ditto’s IRDAI-certified advisors and let them
+help you find the best plan for your needs!
+--===============1091697468215092738==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+34280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/ybsCcMU4xskV38xvTob4s=
+6pnOuc=3D400"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is Elon Musk=E2=80=99s Starlink risky for India?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/StarlinkInd=
+ia--1-.jpg" alt=3D"Is Elon Musk=E2=80=99s Starlink risky for India? | Finsh=
+ots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about Starlink=E2=80=
+=99s plans to bring satellite internet to India and the challenges it=E2=80=
+=99s facing.</em></p><p><em>But here's a quick sidenote before we begin. We=
+'re on the lookout for an <strong>Organic Growth Head</strong> to help us t=
+ake our content, SEO, and organic growth efforts to the next level at Ditto=
+ Insurance! If you have a knack for content strategy, love building outreac=
+h and help change how millions of Indians understand and experience insuran=
+ce, apply on our <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fjoinditto.freshteam.com%2Fjobs%2FGHECyqpcFOu2%2Finsurance-advisory=
+-remote%3Fft_source=3DFinshots%2520Newsletter_5000790830%26ft_medium=3DFins=
+hots%2520Newsletter_5000706447/1/010001934280cf26-1d2ee460-a4fa-4206-9400-f=
+96f1d74c6a5-000000/vUiQuSXXttbo-NEY6LJVNawpiTY=3D400" rel=3D"noopener nofol=
+low noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">careers page here</a> or share this with =
+a friend who=E2=80=99d be a great fit.</em></p><!--kg-card-begin: hr--><hr =
+style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px;=
+ padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" widt=
+h=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26=
+px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Imagine having =
+super-fast, uninterrupted internet no matter where you are. Deep in the oce=
+an, on remote islands, across deserts, on top of mountains, flying in aerop=
+lanes, or even in places hit by disasters or wars. Basically, anywhere with=
+ a clear sky can get a satellite signal.</p><p>That=E2=80=99s Starlink for =
+you=E2=80=94Elon Musk=E2=80=99s satellite internet service.</p><p>Now, Star=
+link wants to set up shop in India. But the Indian government isn=E2=80=99t=
+ rolling out the red carpet just yet. It has a laundry list of regulations =
+that Starlink must follow before it can begin.</p><p>What are these must-fo=
+llow rules?<sup>1</sup></p><p>First, the government is laser-focused on whe=
+re Indian users' data is stored. If you use Starlink=E2=80=99s services, yo=
+ur data =E2=80=93 like personal details, browsing habits, or streaming pref=
+erences =E2=80=93 must stay within India=E2=80=99s borders. Simply put, it =
+needs to be processed on servers within India and not sent to another count=
+ry.</p><p>There=E2=80=99s another layer to this, too. Imagine you=E2=80=99r=
+e using Starlink=E2=80=99s internet while enjoying your cruise holiday in I=
+ndian waters. Your data gets sent to a satellite. If that data is processed=
+ through a gateway outside India, the government has no control over it. An=
+d that=E2=80=99s a big problem, especially when critical communications or =
+sensitive information are involved.</p><p>So, the government has put its fo=
+ot down and said that any internet traffic passing through Indian airspace =
+or waters must also go through a local gateway.</p><p>And that=E2=80=99s no=
+t all.</p><p>The Department of Telecommunications has laid down another rul=
+e: Starlink can=E2=80=99t have investors or stakeholders from countries tha=
+t share a land border with India=E2=80=94like China or Pakistan. Why? Becau=
+se having investors from these countries could give them access to data or =
+influence over company decisions. And since internet connectivity is linked=
+ to everything from defence systems to communication networks, that=E2=80=
+=99s a risk India isn=E2=80=99t willing to take. Remember Huawei? The Chine=
+se tech company was blocked from India=E2=80=99s 5G rollout because of its =
+ties with the Chinese government. The same logic applies here.</p><p>And gu=
+ess what? Musk=E2=80=99s Starlink has agreed to play by all of these rules!=
+</p><p>So does that mean everything=E2=80=99s fine, and we could soon subsc=
+ribe to Starlink internet plans in India?</p><p>Not really.</p><p>A Delhi-b=
+ased think tank has raised another big concern: Starlink=E2=80=99s close ti=
+es with the U.S. government.<sup>2</sup> For instance, SpaceX, Starlink=E2=
+=80=99s parent company, has a $1.8 billion contract with the National Recon=
+naissance Office to make spy satellites under the Starshield program. These=
+ satellites don=E2=80=99t just monitor and watch =E2=80=93 they also help t=
+he U.S. military=E2=80=99s operational capabilities.</p><p>So, here=E2=80=
+=99s the worry: could Starlink give U.S. agencies access to Indian users=E2=
+=80=99 data without the Indian government even knowing? And given America=
+=E2=80=99s history with surveillance programs like the Foreign Intelligence=
+ Surveillance Act (FISA), this isn=E2=80=99t just a wild fear; it=E2=80=99s=
+ a real concern.<sup>3</sup></p><p>Take the example of Ukraine. Starlink pr=
+ovided free internet to the country after Russia invaded in 2022, but when =
+Ukraine asked Musk to use Starlink to help in an attack on Russia=E2=80=99s=
+ fleet, he said no.<sup>4</sup> This shows how a private company like Starl=
+ink can influence the military actions of countries. And this kind of power=
+ is worrying, especially if Starlink operates without local oversight.</p><=
+p>And lastly there=E2=80=99s also a risk to local players. India has spent =
+years building a robust satellite communication ecosystem through the India=
+n Space Research Organisation (ISRO), Antrix, and NewSpace India Limited (N=
+SIL). If Starlink takes over the market, it could sideline local innovation=
+s and companies like Jio, Airtel, and BSNL.</p><p>The financial angle to al=
+l of this? Well, think of it like this: even if Starlink captures just 10% =
+of the untapped market, it could make $34 billion a year in India at its cu=
+rrent data price in the U.S.<sup>5</sup> That=E2=80=99s a lot of money leav=
+ing India rather than helping local growth.</p><p>Countries like Taiwan are=
+ already being careful about this. Even though Taiwan relies on the U.S., i=
+t has refused to grant Starlink a licence. Why? Because of Musk=E2=80=99s b=
+usiness ties with China=E2=80=94he has the biggest Tesla factory there. Ins=
+tead, Taiwan is spending $1.3 billion to build its own satellite network, w=
+hich is completely controlled by its government.<sup>6</sup></p><p>But here=
+=E2=80=99s the thing: developing a satellite network isn=E2=80=99t easy.</p=
+><p>Look, it=E2=80=99s not like Starlink was the first to offer satellite i=
+nternet connectivity. Companies like Viasat, HughesNet, and Amazon have bee=
+n doing it for years. But Starlink has a smart strategy in its arsenal.<sup=
+>7</sup> Instead of relying on a handful of large satellites, it uses thous=
+ands of smaller ones equipped with lasers to communicate with one another u=
+p in the sky itself. And this reduces its dependency on ground-based satell=
+ite stations.</p><p>This setup helps Starlink provide fast internet without=
+ the delay (or so-called latency) issues that traditional satellite provide=
+rs often face.</p><p>How does it work, you ask?</p><p>Instead of using cabl=
+es like regular broadband services, Starlink sends radio signals to satelli=
+tes in low-Earth orbit (LEO). These satellites, which orbit between 200 and=
+ 2,000 kilometres above Earth, send the data to users on the ground. Since =
+these satellites are closer to Earth, there is less delay in communication.=
+</p><p>Today, over half of the LEO satellites in space belong to Starlink. =
+This gives Starlink a massive head start over competitors. Of course, build=
+ing this isn=E2=80=99t easy. It=E2=80=99s expensive, technically demanding,=
+ and it takes a lot of time. And Starlink is already miles ahead.</p><p>Of =
+course, there=E2=80=99s a good side to all of this. If Starlink succeeds in=
+ India, we could have cheaper, high-speed internet across the country. That=
+ means better connectivity for people in remote areas, more opportunities f=
+or education, and even improved communication during disasters. But these b=
+enefits come with risks that we can't ignore=E2=80=94especially when it com=
+es to something as crucial, sensitive, and intricate as the internet, right=
+?</p><p>Nevertheless, does all of this also mean that we=E2=80=99ll see Ind=
+ia invest heavily in low-Earth orbit satellites and other satellite interne=
+t infrastructure to improve its position in global communication? You tell =
+us.</p><p>Until then=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this =
+story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520of%2520Starlink%25E2=
+%2580%2599s%2520efforts%2520to%2520provide%2520satellite%2520internet%2520i=
+n%2520India%2520and%2520the%2520potential%2520risks%2520involved.%2520https=
+%253A%252F%252Fditto.sh%252Figq88p/1/010001934280cf26-1d2ee460-a4fa-4206-94=
+00-f96f1d74c6a5-000000/wNzBi-m4BlG4qU_ECaL9XDU9T64=3D400" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fdi=
+tto.sh%2Fgo6eqo/1/010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000=
+000/m54DzbRKdCqbJx4fQMEwGjggLXY=3D400" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.c=
+om%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fedk3bs%26via=3Dfinshots%=
+26text=3DAn%2520explainer%2520of%2520Starlink%25E2%2580%2599s%2520efforts%2=
+520to%2520provide%2520satellite%2520internet%2520in%2520India%2520and%2520t=
+he%2520potential%2520risks%2520involved./1/010001934280cf26-1d2ee460-a4fa-4=
+206-9400-f96f1d74c6a5-000000/ExRajnB0K248qlwUrnsD5LYqWTQ=3D400" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified update=
+s? Dive into Finshots TV, our YouTube channel, where we break down the late=
+st in business and finance into easy-to-understand videos =E2=80=94 just li=
+ke our newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtub=
+e.com%2F@finshotstv/1/010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5=
+-000000/vCvbS_j91irhqSnMRKo3IfUSApE=3D400" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">here</a> to hi=
+t that subscribe button and join the Finshots community today!</p><p><em>St=
+ory Sources: Outlook Business [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.outlookbusiness.com%2Feconomy-and-policy%2Findia=
+-to-issue-licence-to-elon-musks-starlink-after-security-compliance-says-tel=
+ecom-minister/1/010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-00000=
+0/1YMpcvYcQq20k3zLSyI5zQ7kKHA=3D400" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">1</a>], Business Tod=
+ay [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+businesstoday.in%2Flatest%2Fcorporate%2Fstory%2Fwolf-in-sheeps-clothing-res=
+earch-report-raises-alarm-over-elon-musks-starlinks-ties-to-us-intelligence=
+-and-military-as-it-seeks-to-enter-india-453654-2024-11-13/1/010001934280cf=
+26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/yVt3XR_t5rTVHeyIKyd3Hpoe39g=
+=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">2</a>], domain B [<a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.domain-b.com%2Feconomy%2Finvestment=
+s%2Fmusk-s-starlink-will-undermine-india-s-strategic-and-technological-inde=
+pendence-says-think-tank/1/010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d7=
+4c6a5-000000/46yHm3ecYQG-2_IP9JRd22UJzMU=3D400" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>] [<=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.domai=
+n-b.com%2Feconomy%2Finvestments%2Fmusk-s-starlink-will-undermine-india-s-st=
+rategic-and-technological-independence-says-think-tank/2/010001934280cf26-1=
+d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/tnPRGEvfPulQJ8vyLgJXweoFn54=3D40=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">5</a>], Economic Times [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2F=
+defence%2Felon-musk-says-he-refused-kyiv-request-for-starlink-use-in-attack=
+-on-russia%2Farticleshow%2F103524958.cms%3Ffrom=3Dmdr/1/010001934280cf26-1d=
+2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/iX_KFC2Qn6QjZnkKrT_ymaZtVco=3D400=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">4</a>], The New York Times [<a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nytimes.com%2F2024%2F03%2F14%2F=
+business%2Ftaiwan-starlink-satellite.html/1/010001934280cf26-1d2ee460-a4fa-=
+4206-9400-f96f1d74c6a5-000000/2TT8zpPFGNzQAoJqWHxBsY3h3UE=3D400" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">6</a>], Indian Express [<a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Ftechnology%2Ftechook%=
+2Fstarlink-satellite-internet-features-price-availability-advantages-967304=
+1%2F/1/010001934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/jwuQ1R4=
+waDOu5XQf5QL3ZEFZldk=3D400" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">7</a>]</em></p><!--kg-card-be=
+gin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:bloc=
+k; height:1px; padding:0; position:relative; width:100%; margin:20px 0" hei=
+ght=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"a-whopping-2-3rd-o=
+f-indians-pay-for-medical-expenses-from-their-savings-" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">A whopping 2/3rd of Indians pa=
+y for medical expenses from their savings!</h3><p>Unfortunately, too many I=
+ndians have no health insurance or depend on their corporate plans which ca=
+n often be inadequate.</p><p>This is why Ditto Insurance always tells peopl=
+e to secure a personal comprehensive cover.</p><p>If you=E2=80=99re young &=
+amp; healthy, a health insurance plan can be as affordable as =E2=82=B910,0=
+00 to =E2=82=B915,000 a year. <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fditto.sh%2Frc9ax6/1/010001934280cf26-1d2ee460-a4fa-42=
+06-9400-f96f1d74c6a5-000000/sbBI_rjUesJXyVOTmJ0urv8dh64=3D400" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">Click here to book a FREE call</a> with Ditto=E2=80=99s IRDAI-certifi=
+ed advisors and let them help you find the best plan for your needs!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001934280cf26-1d2ee460-a4fa-4206-94=
+00-f96f1d74c6a5-000000/tk-flTDjAlYGJmVOqr9sAOAussw=3D400" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001934280cf26-1d2ee460-a4fa-420=
+6-9400-f96f1d74c6a5-000000/oXJwHY3Wtr6g_3BcXrEYVYYWFIA=3D400" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019342=
+80cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/CNibds_7YjpNu35SMwUEOpLA=
+3Dw=3D400" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F81514c2d-b994-425e-a1dc-079eead6c69e%2F/1/010001=
+934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/rHcxfAxHul6w6wZOJ6Kd=
+yyTmHbM=3D400" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+934280cf26-1d2ee460-a4fa-4206-9400-f96f1d74c6a5-000000/oYsjNRonVQawOQm9Ciqg=
+eYztlPQ=3D400" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1091697468215092738==--

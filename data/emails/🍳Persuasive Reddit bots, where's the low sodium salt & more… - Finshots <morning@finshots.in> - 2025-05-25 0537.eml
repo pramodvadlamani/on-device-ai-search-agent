@@ -1,0 +1,548 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:de16:b0:218:386f:fb9d with SMTP id kz22csp3430272pzb;
+        Sat, 24 May 2025 20:37:59 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGEwzbH1MRD+5skiDAWzbKZCM1iYBkQidoxTbeRGCJh5Uv6294FlQXGbcP7ZfrmcivZgBnX
+X-Received: by 2002:a05:620a:3190:b0:7c5:4c6d:7f95 with SMTP id af79cd13be357-7ceecc4188amr846108785a.48.1748144279429;
+        Sat, 24 May 2025 20:37:59 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1748144279; cv=none;
+        d=google.com; s=arc-20240605;
+        b=VkavCsvFkuofkgjTOs5KesCtA81B+8IkDKo8plR9idUIw2k2BgVcZEfZaUV4GP92Oh
+         WjjBT3emSop7W1IwIOUvE2/jPTO6c3HBjb03YMdgFlu2Qe9MHVmkVphBfHrUAxfxBDTH
+         9hp3eMM7g2q3ZWmkEBdXIWUVp3k/Q0AMKQM69rMVMUqhaYL2NsjAr+GsfGDHVAm3jaXF
+         TPT9Ut2NZW1HBwD2eR7Xce/HcoEj4dnX8wlHf7ELAlmGLaf2kVA6adQG+x+P5MGKGN4q
+         kPwBBna4Stj49MzOg7B6DHRopoqupS3uFR2Ynv+11sQO9DWIoURPtGVT+/phwNfBzyJw
+         pHFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=ZTBVRLLp5H5us6DRIUo5RkOL0SVt8GSQPIw5NuDcAxk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=JtF90bLftMohbVtLPwr6mzVd9WKAgSojEYKMDpoe/enBkmhDIyufa99MHzK+tbxXNm
+         BDdokTsXVonkXQFnF+svWU2dishPKWnclBxWpCco3baVHQonYEoE3lHB4XXmkda6YTUL
+         75YHAze0G4qfbId4oKTDtePP5Wj9otyaMF5htHi/Gw5WEVS7F0LGmuoMGgE8fWhXXRgh
+         7s79vQDl4OmCcZvMu4cUC/5CojCkJTUaNVIV200pZPRYIr1qA2az1ny7nv6uiNd9gMOK
+         cqZWU4/nypj/IwKGJhvZVhQu+yqZ3m9SV+Uhww/XlMkjFdEBMA64v+yiaT/T4Zgm2M04
+         TsvQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=UJFv6TQo;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="b3h2/owY";
+       spf=pass (google.com: domain of 010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@mailer.finshots.in
+Return-Path: <010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@mailer.finshots.in>
+Received: from a10-1.smtp-out.amazonses.com (a10-1.smtp-out.amazonses.com. [54.240.10.1])
+        by mx.google.com with ESMTPS id af79cd13be357-7cd468cbe04si1841235085a.498.2025.05.24.20.37.59
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 24 May 2025 20:37:59 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) client-ip=54.240.10.1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=UJFv6TQo;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="b3h2/owY";
+       spf=pass (google.com: domain of 010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1748144279;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=HRTQffIcAeWagNWljo86HSojLe6k8Imj2SYaFw59YKc=;
+	b=UJFv6TQoC3MjjC26mSgOO4ebUaUJ8JpBo8ylAYC2bmFhb0WlJfXd11/2cos8pvru
+	Al0VJhHAWxvAZLtbBwEPrVKM11g50La8h7rHuXptufhMsgJA9ErbpA/S+bMUFYh+E5M
+	q7WrQaijrQ4qr/4HLAsudi8XhgntHrJsfGZIqRaY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1748144279;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=HRTQffIcAeWagNWljo86HSojLe6k8Imj2SYaFw59YKc=;
+	b=b3h2/owYUiWdbIrbZDsK/tsQp6TWRtGjZhefbEWhSwNAQz8T9mqnMasxuP7UbTZz
+	rzQgYxcf0kUVaQXDlLtkG4yuoxkwUAP8txOeYqLhj/fPDIzTXTmdhANRQPqV5WG2a7Y
+	l9zRGsnvNSoH600lgySEMBq9qku3bs9kb86tQ8QM=
+Content-Type: multipart/alternative;
+ boundary="===============8301647722981568834=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Persuasive_Reddit_bots=2C_where=27s_the_low_sodium_sal?=
+ =?utf-8?q?t_=26_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 25 May 2025 03:37:58 +0000
+Message-ID: <010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.25-54.240.10.1
+
+--===============8301647722981568834==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Ever debated with someone online and thought, “Wow, this person really changed my mind”? Well, turns out... you may have been arguing with a bot.
+
+This month, researchers at the University of Zurich just pulled off one of the wildest internet experiments we’ve seen in a while. Over four months, they unleashed 13 AI bots on the subreddit ‘r/changemyview’. And these bots posed as real people, with personal stories like being a trauma counsellor, and posted over 1,000 comments. All designed to change people’s opinions.
+
+And they killed it. Because the study found that the bots were 6 times more persuasive than actual humans.
+
+But here’s the thing. No one knew it was an experiment. Not Reddit, not the subreddit moderators and definitely not the people being argued with. And that’s shocking because the researchers didn’t just post generic takes. They used AI models to scrape user histories, infer personal details like age, gender and political orientation, and then tailor comments to hit emotional pressure points.
+
+So as the news broke, moderators called it a violation. Reddit threatened legal action. Researchers defended themselves with, “Well... it was for science.” The university gave a warning and promised tougher reviews.
+
+But let’s be honest, this raised every red flag possible. Because AI didn’t just blend in. It became us. It convinced, manipulated and made humans think they were having real conversations.
+
+So yeah, if bots can change minds about Reddit arguments, what’s stopping them from influencing elections, movements or your next big decision?
+
+The Turing Test asked if a machine could fool us into thinking it’s human. But maybe the real Turing Test today isn’t just whether AI sounds human… It’s whether we notice before we start agreeing with it.
+
+Here’s a soundtrack to put you in the mood 🎵
+
+'Naiharva' by Bindhumalini & Vedanth
+
+What caught our eye this week 👀
+
+Salt is getting a health upgrade. But will India bite?
+
+A few months ago, the World Health Organisation (WHO) made a salty announcement.
+
+For the first time ever, it recommended that regular table salt be swapped out for low sodium salt substitutes (LSSS). That is, if you’re a healthy adult without kidney issues.
+
+Why’s that?
+
+Because too much sodium can lead to high blood pressure and a higher risk of heart and kidney diseases. In fact, WHO says that out of the 8 million people dying from poor diets each year, nearly 2 million deaths are linked to excessive sodium intake. That’s a big chunk!
+
+Now, WHO has been warning folks since 2012, asking everyone to cut salt to under 5 grams a day and sodium to under 2 grams. The goal is to have a 30% cut in population-wide sodium intake by 2030.
+
+But the progress has been… well again, salty. The global average sodium intake still sits at 4.3 grams a day, which is more than double the safe limit.
+
+And in India we’re even higher. On average, Indians consume 8 grams of salt daily. So ideally, we should be switching to LSSS.
+
+But here’s the catch. You won’t find much LSSS on grocery shelves. This week, a survey in Chennai found out that 52% of supermarkets stocked it, but only 4% of local kirana stores did.
+
+If you’re wondering why, well, for starters, most people know sugar is bad. You’ll find folks cutting down on sweets, reading labels, switching to jaggery. But salt? It’s the silent one. You toss a pinch or two while cooking and forget about it. No one’s scooping out spoonfuls of salt into their coffee or chai, right?
+
+That’s exactly why excess salt doesn’t get the same hate as sugar. And since it doesn’t feel like a problem, hardly anyone thinks of switching to LSSS. Not many people even know of it, let alone why they should switch to it. Turns out, even some doctors don’t bring it up.
+
+So, if people don’t ask for it, local kirana shops don’t bother stocking it. No demand means no shelf space. Supermarkets and hypermarkets might have some, sure, but they’re also the places where the more health-conscious folks shop.
+
+Then there’s the price. LSSS swaps out some of the sodium chloride (regular salt) with potassium chloride — a fancier, pricier cousin. That makes LSSS almost double the cost of your regular table salt. And for many Indian families, especially in rural areas or low-income urban homes, that difference is enough to stick with the usual stuff.
+
+So yeah, awareness is key. People need to know that excess salt can be just as risky as sugar. And if we really want to cut our salt habit, we’ll need to spread the word first. And maybe even get LSSS into public distribution systems so that everyone, whether rich or poor, has a shot at better heart health.
+
+What do you think?
+
+Infographic 📊
+
+This Day in Financial History📜
+
+19th May, 2007: BSE Completes Demutualisation
+
+For over 130 years, the Bombay Stock Exchange wasn’t just an exchange but also a tightly-knit club of brokers. It was founded in 1875 under a banyan tree and it grew into a formal institution. But until the 2000s, only trading members could own it, manage it and use it. and that also meant that these members were making the rules.
+
+By 2001, there were about 700 active members but there was no clear separation between owners and operators, no independent directors. And unsurprisingly, that lack of oversight led to cracks. Then came the Ketan Parekh scam. The stock market was rocked by allegations of circular trading, price rigging, manipulated scrips and the public trust eroded.
+
+So in 2005, SEBI told all stock exchanges in India to demutualise.
+
+And what did that mean? Well, demutualisation is a fancy term for a simple fix: separate the people who own the exchange from the people who run it and the ones who trade on it. No more mixing roles.
+
+And on 19th May 2007, the BSE completed the demutualisation. It sold 51% of broker members’ stake to about 20 investors including SBI, LIC and Aditya Birla group. So the exchange that once ran on old-school relationships now had a modern corporate board and added accountability.
+
+And it showed. BSE launched a bunch of new indices. It set up India INX, India’s first international exchange at GIFT City. It rolled out trading in commodities and SME listings. And in 2017, BSE itself listed on the exchange, becoming India’s first listed bourse.
+
+Apart from the structure, it was also a change in mindset. The BSE had to start competing, innovating as well as earn investor trust like any business.
+
+Today, BSE’s market cap hovers around one lakh crore, with over 5,500 listed companies—the highest for any exchange in the world.
+
+So the next time you see the Sensex flash on your screen, remember that it took more than just bulls and bears to build one of the modern market exchanges. It took a hard reset. And it began on this day in 2007.
+
+Readers Recommend 🗒️
+
+This week, our reader Brindha Srinivasan recommends reading There Are Rivers in the Sky by Elif Shafak.
+
+Brindha tells that the book is so beautifully written. Set at three different times, it ports us back to different cultures and eras. A must-read!
+
+Thanks for the rec, Brindha.
+
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winner of our previous weekly quiz. And the winner is…🥁
+
+Sanjana Jha! Congratulations. Keep an eye on your inbox and we’ll get in touch with you soon to send over your Finshots merch. And for the rest of you, don’t forget to check out our Weekly Wrapup for the latest quiz. Answer all the questions correctly, and who knows, you might just see your name here next week!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+We’ll see you next Sunday!
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============8301647722981568834==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+70584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/o1RxIgy4B_0zAOcaIiovF=
+mioep0=3D427"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Persuasive Reddit bots, where's the low sodium salt &=
+amp; more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/Low-sodium.=
+jpg" alt=3D"=F0=9F=8D=B3Persuasive Reddit bots, where's the low sodium salt=
+ &amp; more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Ever debated with someone online and thought, =
+=E2=80=9CWow, this person really changed my mind=E2=80=9D? Well, turns out.=
+.. you may have been arguing with a bot.</p><p>This month, researchers at t=
+he University of Zurich just pulled off one of the wildest internet experim=
+ents we=E2=80=99ve seen in a while. Over four months, they unleashed <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reddit.com=
+%2Fr%2Fchangemyview%2Fcomments%2F1k8b2hj%2Fmeta_unauthorized_experiment_on_=
+cmv_involving%2F/1/010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-00=
+0000/CRrdcOZ6QCeaZgVgBA4-moX2RS0=3D427" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>13 AI bots</u>=
+</a> on the subreddit =E2=80=98r/changemyview=E2=80=99. And these bots pose=
+d as real people, with personal stories like being a trauma counsellor, and=
+ posted over 1,000 comments. All designed to change people=E2=80=99s opinio=
+ns.</p><p>And they killed it. Because the study found that the bots were <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemi=
+nt.com%2Ftechnology%2Ftech-news%2Fai-bots-posed-as-humans-on-reddit-for-a-u=
+niversity-study-you-won-t-believe-what-happened-next-11746466460849.html/1/=
+010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/vbRTERvVDKMySm=
+rlFAsR_UYmVRI=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><u>6 times more</u></a> persuasive t=
+han actual humans.</p><p>But here=E2=80=99s the thing. No one knew it was a=
+n experiment. Not Reddit, not the subreddit moderators and definitely not t=
+he people being argued with. And that=E2=80=99s shocking because the resear=
+chers didn=E2=80=99t just post generic takes. They used AI models to scrape=
+ user histories, infer personal details like age, gender and political orie=
+ntation, and then tailor comments to hit emotional pressure points.</p><p>S=
+o as the news broke, moderators called it a violation. Reddit threatened le=
+gal action. Researchers <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.theatlantic.com%2Ftechnology%2Farchive%2F2025%2F05%2Fre=
+ddit-ai-persuasion-experiment-ethics%2F682676%2F/1/010001970584cd34-1a59f3c=
+f-4ffc-4f85-91f0-0e12fdbafed1-000000/s38Fmqw1AdENho1oG16YHQwD74I=3D427" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>defended themselves</u></a> with, =E2=80=9CWell... it was=
+ for science.=E2=80=9D The university gave a warning and promised tougher r=
+eviews.</p><p>But let=E2=80=99s be honest, this raised every red flag possi=
+ble. Because AI didn=E2=80=99t just blend in. It became us. It convinced, m=
+anipulated and made humans think they were having real conversations.</p><p=
+>So yeah, if bots can change minds about Reddit arguments, what=E2=80=99s s=
+topping them from influencing elections, movements or your next big decisio=
+n?</p><p>The <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fplato.stanford.edu%2Fentries%2Fturing-test%2F/1/010001970584cd34-1a59f=
+3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/unIdE0Xj_BAq63b_b2MDLK6aUJ0=3D427" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>Turing Test</u></a> asked if a machine could fool us in=
+to thinking it=E2=80=99s human. But maybe the real Turing Test today isn=E2=
+=80=99t just whether AI sounds human=E2=80=A6 It=E2=80=99s whether we notic=
+e before we start agreeing with it.</p><p><strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">Here=E2=80=99s a soundtrack to put you in the mood =F0=
+=9F=8E=B5</strong></p><p>'<a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3D7h6-BBL2eyc/1/010001970584c=
+d34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/rytk-rWICSzfft9Prqm7xaXkZpY=
+=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Naiharva</u></a>' by Bindhumalini &amp; Vedant=
+h</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">What caught o=
+ur eye this week =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Salt is getting a health upgrade. But will India bite?<=
+/em></p><p>A few months ago, the World Health Organisation (WHO) made a sal=
+ty announcement.</p><p>For the first time ever, it recommended that regular=
+ table salt be swapped out for <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Ftheprint.in%2Fhealth%2Fswap-table-salt-with-low-sodi=
+um-substitutes-says-who-why-indian-doctors-say-this-can-save-lives%2F246839=
+3%2F/1/010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/toIIWzI=
+8HwFcuETBVL08VJCsSiE=3D427" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>low sodium salt substitute=
+s</u></a> (LSSS). That is, if you=E2=80=99re a healthy adult without kidney=
+ issues.</p><p>Why=E2=80=99s that?</p><p>Because too much sodium can lead t=
+o high blood pressure and a higher risk of heart and kidney diseases. In fa=
+ct, WHO says that out of the 8 million people dying from poor diets each ye=
+ar, nearly 2 million deaths are linked to excessive sodium intake. That=E2=
+=80=99s a big chunk!</p><p>Now, WHO has been warning folks since 2012, aski=
+ng everyone to cut salt to under 5 grams a day and sodium to under 2 grams.=
+ The goal is to have a 30% cut in population-wide sodium intake by 2030.</p=
+><p>But the progress has been=E2=80=A6 well again, salty. The global averag=
+e sodium intake still sits at 4.3 grams a day, which is more than double th=
+e safe limit.</p><p>And in India we=E2=80=99re even higher. On average, Ind=
+ians consume 8 grams of salt daily. So ideally, we should be switching to L=
+SSS.</p><p>But here=E2=80=99s the catch. You won=E2=80=99t find much LSSS o=
+n grocery shelves. This week, <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.thehindu.com%2Fnews%2Fcities%2Fchennai%2Flow-sodi=
+um-salt-substitutes-yet-to-take-off-in-city%2Farticle69611182.ece/1/0100019=
+70584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/mFJoC17IcEmQtNggX9TR3=
+t4-n5E=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>a survey</u></a> in Chennai found out th=
+at 52% of supermarkets stocked it, but only 4% of local kirana stores did.<=
+/p><p>If you=E2=80=99re wondering why, well, for starters, most people know=
+ sugar is bad. You=E2=80=99ll find folks cutting down on sweets, reading la=
+bels, switching to jaggery. But salt? It=E2=80=99s the silent one. You toss=
+ a pinch or two while cooking and forget about it. No one=E2=80=99s scoopin=
+g out spoonfuls of salt into their coffee or chai, right?</p><p>That=E2=80=
+=99s exactly why excess salt doesn=E2=80=99t get the same hate as sugar. An=
+d since it doesn=E2=80=99t feel like a problem, hardly anyone thinks of swi=
+tching to LSSS. Not many people even know of it, let alone why they should =
+switch to it. Turns out, even some doctors don=E2=80=99t bring it up.</p><p=
+>So, if people don=E2=80=99t ask for it, local kirana shops don=E2=80=99t b=
+other stocking it. No demand means no shelf space. Supermarkets and hyperma=
+rkets might have some, sure, but they=E2=80=99re also the places where the =
+more health-conscious folks shop.</p><p>Then there=E2=80=99s the price. LSS=
+S swaps out some of the sodium chloride (regular salt) with potassium chlor=
+ide =E2=80=94 a fancier, pricier cousin. That makes LSSS almost double the =
+cost of your regular table salt. And for many Indian families, especially i=
+n rural areas or low-income urban homes, that difference is enough to stick=
+ with the usual stuff.</p><p>So yeah, awareness is key. People need to know=
+ that excess salt can be just as risky as sugar. And if we really want to c=
+ut our salt habit, we=E2=80=99ll need to spread the word first. And maybe e=
+ven get LSSS into public distribution systems so that everyone, whether ric=
+h or poor, has a shot at better heart health.</p><p>What do you think?</p><=
+p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Infographic =F0=9F=
+=93=8A</strong></p><figure class=3D"kg-card kg-image-card"><img src=3D"http=
+s://lh7-rt.googleusercontent.com/docsz/AD_4nXfHHM6u6wrd43fUQjTAEEVurHdkwgd5=
+zDKkElP2v2OBHO8fpeeLZSS0_mLX0lwLxAtVz0FeExcdql-EgVg8zCqEXiHgPaKx2hDTRpfM2Pv=
+_wsYQgAx-T7IVww8zJQ8uqlrYHY60?key=3D4G3NH9qc_8ycfOjvC6cXMw" class=3D"kg-ima=
+ge" alt=3D"" loading=3D"lazy" width=3D"512" height=3D"auto" style=3D"displa=
+y:block; height:auto; margin:1.5em auto; max-width:700px"></figure><p><stro=
+ng style=3D"color:color(var(--darkgrey) l(-5%))">This Day in Financial Hist=
+ory=F0=9F=93=9C<em style=3D"color:color(var(--darkgrey) l(-5%))"> </em></st=
+rong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">19th May, 200=
+7: BSE Completes Demutualisation</em></p><p>For over 130 years, the Bombay =
+Stock Exchange wasn=E2=80=99t just an exchange but also a tightly-knit club=
+ of brokers. It was founded in <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.bseindia.com%2Fstatic%2Fabout%2FCompany_Overview=
+.html/1/010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/IMyMiG=
+Bovg8fTYlL_06PUJj_zQE=3D427" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>1875</u></a> under a bany=
+an tree and it grew into a formal institution. But until the 2000s, only tr=
+ading members could own it, manage it and use it. and that also meant that =
+these members were making the rules.</p><p>By 2001, there were about <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.telegraphi=
+ndia.com%2Fbusiness%2Fbse-brokers-give-go-ahead-to-corporatisation%2Fcid%2F=
+928192/1/010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/a_dp5=
+lekqzkv7HPnXd5dap87pgs=3D427" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>700</u></a> active membe=
+rs but there was no clear separation between owners and operators, no indep=
+endent directors. And unsurprisingly, that lack of oversight led to cracks.=
+ Then came the Ketan Parekh scam. The stock market was rocked by allegation=
+s of circular trading, price rigging, manipulated scrips and the public tru=
+st eroded.</p><p>So in 2005, SEBI told all stock exchanges in India to <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sebi.gov=
+.in%2Fenforcement%2Forders%2Fmay-2005%2Forder-in-respect-of-bse-corporatisa=
+tion-and-demutualisation-scheme-2005_10748.html/1/010001970584cd34-1a59f3cf=
+-4ffc-4f85-91f0-0e12fdbafed1-000000/1BYL0uVbnhlE8Hf8gO0NgzPEoPA=3D427" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>demutualise</u></a>.</p><p>And what did that mean? Well, d=
+emutualisation is a fancy term for a simple fix: separate the people who ow=
+n the exchange from the people who run it and the ones who trade on it. No =
+more mixing roles.</p><p>And on 19th May 2007, the BSE completed the <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.c=
+om%2FHome-Page%2Fk7A1ZbfF1HJv2k4rZxQCDK%2FCompanies-pick-up-41-stake-in-BSE=
+-from-demutualisation.html/1/010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12f=
+dbafed1-000000/l7Y5HetTdWbJBXzjD6QCE_UUmCo=3D427" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>demu=
+tualisation</u></a>. It sold 51% of broker members=E2=80=99 stake to about =
+20 investors including SBI, LIC and Aditya Birla group. So the exchange tha=
+t once ran on old-school relationships now had a modern corporate board and=
+ added accountability.</p><p>And it showed. BSE launched a bunch of new ind=
+ices. It set up India INX, India=E2=80=99s first international exchange at =
+GIFT City. It rolled out trading in commodities and SME listings. And in 20=
+17, BSE itself listed on the exchange, becoming India=E2=80=99s first liste=
+d bourse.</p><p>Apart from the structure, it was also a change in mindset. =
+The BSE had to start competing, innovating as well as earn investor trust l=
+ike any business.</p><p>Today, BSE=E2=80=99s <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.nseindia.com%2Fget-quotes%2Fequity=
+%3Fsymbol=3DBSE/1/010001970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000=
+000/ezTjISh69660rFUeNLlAL_CfKBw=3D427" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>market cap</u><=
+/a> hovers around one lakh crore, with over 5,500 listed companies=E2=80=94=
+the highest for any exchange in the world.</p><p>So the next time you see t=
+he Sensex flash on your screen, remember that it took more than just bulls =
+and bears to build one of the modern market exchanges. It took a hard reset=
+. And it began on this day in 2007.</p><p><strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p=
+>This week, our reader Brindha Srinivasan recommends reading <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbo=
+ok%2Fshow%2F202468422-there-are-rivers-in-the-sky/1/010001970584cd34-1a59f3=
+cf-4ffc-4f85-91f0-0e12fdbafed1-000000/MLUO5N1p5WyB7GLMmsmlRBPn_hc=3D427" re=
+l=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">There Are Rivers in the Sky</a> by Elif =
+Shafak.</p><p>Brindha tells that the book is so beautifully written. Set at=
+ three different times, it ports us back to different cultures and eras. A =
+must-read!</p><p>Thanks for the rec, Brindha.</p><h3 id=3D"finshots-weekly-=
+quiz-%F0%9F%A7%A9" style=3D"font-size:26px; font-weight:700; margin:0.5em 0=
+ 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">Finshots Week=
+ly Quiz =F0=9F=A7=A9</strong></h3><p>It=E2=80=99s time to announce the winn=
+er of our previous weekly quiz. And the winner is=E2=80=A6=F0=9F=A5=81</p><=
+p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Sanjana Jha!</stron=
+g>=C2=A0Congratulations. Keep an eye on your inbox and we=E2=80=99ll get in=
+ touch with you soon to send over your Finshots merch. And for the rest of =
+you, don=E2=80=99t forget to check out our Weekly Wrapup for the latest qui=
+z. Answer all the questions correctly, and who knows, you might just see yo=
+ur name here next week!</p><p>Until then, send us your book, music, busines=
+s movies, documentaries or podcast recommendations. We=E2=80=99ll feature t=
+hem in the newsletter! Also, don=E2=80=99t forget to tell us what you thoug=
+ht of today's edition. Just hit reply to this email (or if you=E2=80=99re r=
+eading this on the web, drop us a message: <u>morning@finshots.in</u>).</p>=
+<p>We=E2=80=99ll see you next Sunday!</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p>=
+<em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to s=
+hare this edition on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%252=
+0Up%2520edition%2520where%2520we%2520talk%2520about%2520salt%2520and%2520so=
+dium%252C%2520an%2520AI%2520bot%2520experiment%2520on%2520humans%2520and%25=
+20more.%2520https%253A%252F%252Fditto.sh%252Fsec4e5/1/010001970584cd34-1a59=
+f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/Wgii6BtqPkF4d0sHXjd6OS6T1C8=3D427" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsAp=
+p</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fj4c9if/1/0100=
+01970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/T8v8qWdmaymN4_dMq6=
+GN-0jmUSg=3D427" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F089r0t%26vi=
+a=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%252=
+0we%2520talk%2520about%2520salt%2520and%2520sodium%252C%2520an%2520AI%2520b=
+ot%2520experiment%2520on%2520humans%2520and%2520more./1/010001970584cd34-1a=
+59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/Gt0rVZZtUOmBnuXQaElUyKhJ7o0=3D427=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001970584cd34-1a59f3cf-4ffc-4f85-91=
+f0-0e12fdbafed1-000000/AS1mRbDugP7B4D0XtnP8xQvAzfc=3D427" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001970584cd34-1a59f3cf-4ffc-4f8=
+5-91f0-0e12fdbafed1-000000/s_mNijs5F8wxQqTG-eBxnMKrxow=3D427" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019705=
+84cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/eHKxRBtGdHoWmGoxz7k5lUIc=
+w2I=3D427" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F067ee7d2-6cf0-4fc6-b735-02b74ceeb00f%2F/1/010001=
+970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/gnI2xuzvreI8f75Df_ep=
+X4XOsy4=3D427" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+970584cd34-1a59f3cf-4ffc-4f85-91f0-0e12fdbafed1-000000/DDOJojvhPi4qfuI54yB8=
+_bR_WBk=3D427" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8301647722981568834==--

@@ -1,0 +1,517 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:1be1:b0:345:6476:1a15 with SMTP id cv33csp719444pzb;
+        Sat, 1 Nov 2025 20:39:03 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFQaOEA6IHA/dBCe+EFvjGw5nJcKQn1t3L7B5RZ/LJIX9mW0WRUj7nXna+KaRwJ82zeGOsV
+X-Received: by 2002:a05:622a:4015:b0:4ed:247d:3baf with SMTP id d75a77b69052e-4ed247d3e21mr155653151cf.30.1762054743059;
+        Sat, 01 Nov 2025 20:39:03 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1762054743; cv=none;
+        d=google.com; s=arc-20240605;
+        b=V0M+8jLJiXMvja11/TK0zn8OBFsk/VD43e84VfbgaEgjoki5tmK5c2aQotu17OBH5p
+         GHFaAhY1Bfno5S31K0gzUBwftBxWR6C3J9Drf69rgSdhXyAmzz7f9XkCeNEZ/jNhfBjt
+         yxUXPbj+k6X8WoisFqsCu9/XTVyKgGLclKzmtfjMQRx+PmG8H1h6R0FVmbNIIjFaIMIR
+         fhYiUyEis45P+GT+4/dBSrrYKjQh6oYwB4K0JN7ap8WU2/wCbwKrAYiQ6rHaE340iRoe
+         AQCBXRFJ3/JFrtpHRX++hSrbyWLaBDxlXn5Oao246PtJmmHK/GDTTENctR5sIoBiZjJW
+         zP0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=yi7eCO1sIa+ZSi2BPYRgYisrovWtQKVkiDzTQvrIh04=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=JkV8RmPXfMle0PoWa0E2yOe/bCfRJ1qRhahYq8Eyv/zPhp0XRZ40H26gBbmB7730M0
+         LAT1tbEyxgKTlr0S3is8SS+LJeKl7UreHDEty4lJ1wxlvIuVxOjCb/VTJdHa+WEh8glm
+         V7Z71a6orkeGFdP/wwBu++Z3EhW8Y5nTCFNkjDH+1DzhstP7ygTjq6fRGtEOmPOnw4XF
+         pGYCOv6Tx6nNTz72NOJw8q+UP44GZoR+r+Ca3lGhXbaZcjN6VOoAUqA8g3YQw4054WwG
+         APl1WJJnqg8/DjVERYNr67ILBpNfhhPVowkNIhlM5Yws7lsHU93T8j/IIjlAoD9tUq3g
+         OuEA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=PXa8hCnF;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=LObH2WI+;
+       spf=pass (google.com: domain of 0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) smtp.mailfrom=0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@mailer.finshots.in
+Return-Path: <0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@mailer.finshots.in>
+Received: from a10-204.smtp-out.amazonses.com (a10-204.smtp-out.amazonses.com. [54.240.10.204])
+        by mx.google.com with ESMTPS id af79cd13be357-8ac047339afsi195662185a.1497.2025.11.01.20.39.02
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 01 Nov 2025 20:39:03 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) client-ip=54.240.10.204;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=PXa8hCnF;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=LObH2WI+;
+       spf=pass (google.com: domain of 0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) smtp.mailfrom=0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1762054742;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=DTaiwsEh9ODBdEAbYygPfqKZK1WFHCZ+uaY6u5kFb2k=;
+	b=PXa8hCnFZo6ZDcY9y9Faac9O9KAVIf0EkAdxUP8opQi2WWb439JOPxQfPQsm6u2L
+	Dt+Q6EhisOOjroTWFD3JFzBUGC+DlBhdSZI88EWxaJXqPIjm/snsDOB4p1bnd6tWvzk
+	/PrIdLaJsexwNPbQ0rhJwEZ/kuIJCSh7e43qKT/g=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1762054742;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=DTaiwsEh9ODBdEAbYygPfqKZK1WFHCZ+uaY6u5kFb2k=;
+	b=LObH2WI+K56I/N3iZXDOLzWsZ8jhJiKKFCMv0pKlnLvaoDhhgLmiisut6DyIZkd2
+	qNj0UN9PD/pJY1TRogyjsIDCubelrC7pR+wtxLwvqdg4KVd7S+2lHSsGkpy8HDsbn1e
+	1wQ1IbHRf9vbM9fgLJ5sRU2uGu6OZ4dEyAGwNl18=
+Content-Type: multipart/alternative;
+ boundary="===============6961533865460795844=="
+MIME-Version: 1.0
+Subject: =?utf-8?b?8J+NszNJL0FUTEFTLCA2NyBhbmQgbW9yZS4uLg==?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 2 Nov 2025 03:39:02 +0000
+Message-ID: <0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.11.02-54.240.10.204
+
+--===============6961533865460795844==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Not long ago, we wrote about skibidi and delulu making it to the Cambridge English Dictionary, and how various words even make it there in the first place. And you might be thinking, “Why are we writing about this again?” But hear us out, because this one’s a little different.
+
+So the latest word of the year on dictionary.com isn’t even a real word. It’s a number! Or rather, two numbers.
+
+“67”. “Six seven.”
+
+And before you ask, nope, it’s not “sixty-seven.” It’s always said as six seven.
+
+And that’s about as much as even the folks at the dictionary.com seem to know. Because apparently, nobody really knows what ‘six seven’ means. Not the linguists, not the parents who keep hearing it from their kids, and definitely not the Premier of Victoria, Australia, who admitted at a press conference that it “actually means nothing!”
+
+Yet it’s everywhere — in classrooms, TikToks, even memes about a boy now forever known as the “67 Kid.”
+
+So how the heck did these two random numbers go this viral, you ask?
+
+Well, it started with a 2024 song called “Doot Doot (6 7)” by US rapper Skrilla, which somehow found its way into Gen Alpha slang. And since then, searches for “67” have jumped more than sixfold — and unlike other two-digit numbers, none of them saw anything remotely similar.
+
+Add a viral hand gesture (both palms bouncing up and down), a few chaotic basketball edits, and a generation itching to confuse their parents… and you’ve got the perfect recipe for nonsense going mainstream.
+
+Basically, six seven means… whatever you want it to mean. Sometimes it’s “so-so.” Sometimes it’s a punchline. Sometimes it’s just pure confusion. (“How was school today?” “Six seven!”)
+
+Now, this sure is nuts. But that’s also what makes it fascinating. Because it’s not about the definition but about vibe recognition. Like a secret code, a digital shrug and a generational smirk in number form.
+
+Because languages go through transitions. For instance, some studies say how teenage girls lead language innovation and have done so for centuries. And maybe today it isn’t just about clarity, but also about chaos, context, and connection. And when a phrase like six seven rockets around the world in months, it tells you something about how fast in-jokes now become vocabulary.
+
+A full-blown micro‑language that means absolutely nothing — and somehow says everything.
+
+So yeah, six seven might not belong in a spelling bee. But in the age of algorithmic brainrot, it might just be the most accurate word of the year yet.
+
+Might be irritating to some, totally nonsensical to the other, and a way of expression to someone else. Six Seven! 🤷
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Kaanthaa by Masala Coffee
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+What’s 3I/ATLAS Anyway?!
+
+You might’ve wondered if there’s extraterrestrial life out there.
+
+Not Jadoo on a cycle that you might have seen in ‘Koi… Mil Gaya’ type but something subtler, stranger. Like a cosmic traveller, born before our Sun, and now quietly cruising past Earth with absolutely no interest in us.
+
+That’s pretty much what 3I/ATLAS — a comet from another star system – is said to be.
+
+Yep. An actual interstellar object and only the third one humanity’s ever spotted. It doesn’t orbit the Sun. It’s not from “our side of the sky.” It’s just… passing through.
+
+How did we discover it?
+
+Okay, so it was discovered this July by a telescope in Chile, and it immediately raised eyebrows. Because its path was ‘hyperbolic’, meaning it wasn’t looping around anything, just zipping in from one side of the galaxy and back out the other. Like a tourist who doesn’t even stop for photos.
+
+But here’s where things get wild. Scientists don’t just spot it and shrug. They study the glow of gas around it (called its coma) to decode what it’s made of. Think of it as space forensics via light. And what did the light say? That this comet is loaded with carbon dioxide, eight times more than water. And that’s weird since most comets around here are watery snowballs. This one? It’s more like a soda can than slushie.
+
+But wait, why even talk about it, what does all of this have to do with me, you ask?
+
+Nothing major, agreed. But, for starters, it challenges what we thought we knew about how comets form. If this is what space leftovers look like in other star systems, maybe “their” planets, and potential life there, are built from very different ingredients. And maybe Earth is not the cosmic template we assumed it was.
+
+But move beyond this fascination, it’s not just science. It’s also shaking up the business of space.
+
+Telescopes are racing to spot more of these fly-bys. Space agencies are building “Comet Interceptors” or probes that’ll wait in space and chase the next visitor. Even sci-fi writers and game studios are rethinking how to portray “alien arrivals.” Maybe it’s not always dramatic landings and laser beams. Maybe it’s quiet snowballs that remind us how tiny we are.
+
+Because 3I/ATLAS isn’t coming to say hi. It won’t blink or burst into flames. But who knows, it might just shift how we think about life, motion, time… and the silent things still left unexplained.
+
+And the cool thing is that it’s said that we’ll get to know more answers from 3I/ATLAS in the coming month when it inches closer to Earth before it passes by. Yet, the frightening thing is that it doesn’t give us a scare like the movie ‘Don’t Look Up’ where a giant rock finally crushes Earth after all the tomfoolery from millionaires fail to stop it.
+
+Infographic 📊
+
+📺Why “No Cost EMI” is the biggest lie you’ve been sold
+
+In 1985, your grandfather bought a Bajaj scooter for ₹7,000 after saving for 3 years. He used it for 15 years and, when it was time for an upgrade, he sold it for ₹4,000.
+
+But let’s talk about you . You bought a ₹1.5 lakh phone on “No Cost EMI” thinking it was smart. One year later, it’s worth ₹75,000, yet you still owe ₹82,000. Two years later, you’ve paid ₹1.8 lakh in hidden charges, the phone is worth ₹40,000, and you’re trapped.
+
+Meanwhile, over 15 crore Indians are in the same situation, with EMIs on phones, TVs, laptops costing more than what they’re worth. Clearly, we’ve gone from a country of savers to a country of spenders. But how and why did that happen?
+
+We unpack that in this episode of Finshots TV. Click here to check it out.
+
+Readers Recommend 🗒️
+
+This week, our reader, Rahul Sharma recommends listening to The Seen and the Unseen, a podcast by Amit Varma.
+
+“It offers deep and balanced discussions on economics, society, and policy — the kind of thoughtful content that perfectly matches Finshots’ storytelling tone.” they say.
+
+Thanks for the rec, Rahul!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message at morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============6961533865460795844==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/mi07939at14b2VkuPmU9h=
+ohepjc=3D450"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B33I/ATLAS, 67 and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/11/3i-Atlas2.j=
+pg" alt=3D"=F0=9F=8D=B33I/ATLAS, 67 and more... | Finshots Daily Newsletter=
+" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Not long ago,<a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fdisappearing-rain=
+bows-how-dictionaries-work-and-more%2F/1/0100019a42a5a22e-ca5860e4-9813-49b=
+2-9f0a-eff597db1812-000000/qJKiLa7Xc_CAR6jynvj7T6_hwSw=3D450" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"> <u>we wrote about skibidi and delulu</u></a> making it to the Cambrid=
+ge English Dictionary, and how various words even make it there in the firs=
+t place. And you might be thinking, =E2=80=9CWhy are we writing about this =
+again?=E2=80=9D But hear us out, because this one=E2=80=99s a little differ=
+ent.</p><p>So the latest word of the year on dictionary.com isn=E2=80=99t e=
+ven a real word. It=E2=80=99s a number! Or rather, two numbers.</p><p><a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.dictionar=
+y.com%2Fe%2Fword-of-the-year-2025%2F/1/0100019a42a5a22e-ca5860e4-9813-49b2-=
+9f0a-eff597db1812-000000/EoBXlW5mGgJM4UUBas1-ECM7zN4=3D450" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>=E2=80=9C67=E2=80=9D</u></a>. =E2=80=9CSix seven.=E2=80=9D</p><p>And =
+before you ask, nope, it=E2=80=99s not =E2=80=9Csixty-seven.=E2=80=9D It=E2=
+=80=99s always said as six seven.</p><p>And that=E2=80=99s about as much as=
+ even the folks at the dictionary.com seem to know. Because apparently, nob=
+ody really knows what =E2=80=98six seven=E2=80=99 means. Not the linguists,=
+ not the parents who keep hearing it from their kids, and definitely not th=
+e Premier of Victoria, Australia, who admitted at a press conference that i=
+t =E2=80=9Cactually means nothing!=E2=80=9D</p><p>Yet it=E2=80=99s everywhe=
+re =E2=80=94 in classrooms, TikToks, even memes about a boy now forever kno=
+wn as the =E2=80=9C67 Kid.=E2=80=9D</p><p>So how the heck did these two ran=
+dom numbers go this viral, you ask?</p><p>Well, it started with a 2024 song=
+ called =E2=80=9CDoot Doot (6 7)=E2=80=9D by US rapper Skrilla, which someh=
+ow found its way into Gen Alpha slang. And since then, searches for =E2=80=
+=9C67=E2=80=9D have jumped more than sixfold =E2=80=94 and unlike other two=
+-digit numbers, none of them saw anything remotely similar.</p><figure clas=
+s=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D"https://cdn.fins=
+hots.app/images/2025/11/data-src-image-ea51b250-4b6c-47db-96bc-e2fdf807abb2=
+.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"605" height=3D"=
+auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700=
+px"><figcaption style=3D"font-size:0.8em"><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.dictionary.com%2Fe%2Fword-of-the-year=
+-2025%2F/2/0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/PQu=
+nhkf5rHi5CerMTKMzmJyqSGU=3D450"><u><span class=3D"underline" style=3D"white=
+-space: pre-wrap;">Source</span></u></a></figcaption></figure><p>Add a vira=
+l hand gesture (both palms bouncing up and down), a few chaotic basketball =
+edits, and a generation itching to confuse their parents=E2=80=A6 and you=
+=E2=80=99ve got the perfect recipe for nonsense going mainstream.</p><p>Bas=
+ically, six seven means=E2=80=A6 whatever you want it to mean. Sometimes it=
+=E2=80=99s =E2=80=9Cso-so.=E2=80=9D Sometimes it=E2=80=99s a punchline. Som=
+etimes it=E2=80=99s just pure confusion. (=E2=80=9CHow was school today?=E2=
+=80=9D =E2=80=9CSix seven!=E2=80=9D)</p><p>Now, this sure is nuts. But that=
+=E2=80=99s also what makes it fascinating. Because it=E2=80=99s not about t=
+he definition but about vibe recognition. Like a secret code, a digital shr=
+ug and a generational smirk in number form.</p><p>Because <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fcah.ucf.edu%2Fwritingrhet=
+oric%2Fwp-content%2Fuploads%2Fsites%2F27%2F2019%2F10%2FStylus_8_2_Lenkiu.pd=
+f/1/0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/jTtMli0klb=
+4kV_ypqgF9lNYRndU=3D450" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><u>languages go through transiti=
+ons</u></a>. For instance, some studies say how teenage girls lead <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.smithsonian=
+mag.com%2Fsmart-news%2Fteenage-girls-have-been-revolutionizing-language-16t=
+h-century-180956216%2F/1/0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1=
+812-000000/BQnUCXIYhaZjEJsMzs0nvk3svTI=3D450" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>language=
+ innovation</u></a> and have done so for centuries. And maybe today it isn=
+=E2=80=99t just about clarity, but also about chaos, context, and connectio=
+n. And when a phrase like six seven rockets around the world in months, it =
+tells you something about how fast in-jokes now become vocabulary.</p><p>A =
+full-blown micro=E2=80=91language that means absolutely nothing =E2=80=94 a=
+nd somehow says everything.</p><p>So yeah, six seven might not belong in a =
+spelling bee. But in the age of algorithmic brainrot, it might just be the =
+most accurate word of the year yet.</p><p>Might be irritating to some, tota=
+lly nonsensical to the other, and a way of expression to someone else. Six =
+Seven! =F0=9F=A4=B7</p><p><strong style=3D"color:color(var(--darkgrey) l(-5=
+%))">Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=B5</stron=
+g></p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.youtube.com%2Fwatch%3Fv=3DB3hlqsBY0Qk/1/0100019a42a5a22e-ca5860e4-9813=
+-49b2-9f0a-eff597db1812-000000/uOxoV5NOqM5xVxPxIc1PiuovdSo=3D450" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">Kaanthaa</a> by Masala Coffee</p><p>Ready to roll?</p><p><strong s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">What caught our eye this week =
+=F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">What=E2=80=99s 3I/ATLAS Anyway?!</em></p><p>You might=E2=80=99ve wondere=
+d if there=E2=80=99s extraterrestrial life out there.</p><p>Not Jadoo on a =
+cycle that you might have seen in =E2=80=98Koi=E2=80=A6 Mil Gaya=E2=80=99 t=
+ype but something subtler, stranger. Like a cosmic traveller, born before o=
+ur Sun, and now quietly cruising past Earth with absolutely no interest in =
+us.</p><p>That=E2=80=99s pretty much what <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fscience.nasa.gov%2Fblogs%2Fplanetary-defe=
+nse%2F2025%2F07%2F02%2Fnasa-discovers-interstellar-comet-moving-through-sol=
+ar-system%2F/1/0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000=
+/0RJIYOoyGeWGdpl_6NrWzF23Qso=3D450" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>3I/ATLAS</u></a> =
+=E2=80=94 a comet from another star system =E2=80=93 is said to be.</p><p>Y=
+ep. An actual interstellar object and only the third one humanity=E2=80=99s=
+ ever spotted. It doesn=E2=80=99t orbit the Sun. It=E2=80=99s not from =E2=
+=80=9Cour side of the sky.=E2=80=9D It=E2=80=99s just=E2=80=A6 passing thro=
+ugh.</p><p>How did we discover it?</p><p>Okay, so it was discovered this Ju=
+ly by a telescope in Chile, and it immediately raised eyebrows. Because its=
+ path was =E2=80=98hyperbolic=E2=80=99, meaning it wasn=E2=80=99t looping a=
+round anything, just zipping in from one side of the galaxy and back out th=
+e other. Like a tourist who doesn=E2=80=99t even stop for photos.</p><p>But=
+ here=E2=80=99s where things get wild. Scientists don=E2=80=99t just spot i=
+t and shrug. They study the glow of gas around it (called its coma) to deco=
+de what it=E2=80=99s made of. Think of it as space forensics via light. And=
+ what did the light say? That this comet is loaded with carbon dioxide, eig=
+ht times more than water. And that=E2=80=99s weird since most comets around=
+ here are watery snowballs. This one? It=E2=80=99s more like a soda can tha=
+n slushie.</p><p>But wait, why even talk about it, what does all of this ha=
+ve to do with me, you ask?</p><p>Nothing major, agreed. But, for starters, =
+it challenges what we thought we knew about how comets form. If this is wha=
+t space leftovers look like in other star systems, maybe =E2=80=9Ctheir=E2=
+=80=9D planets, and potential life there, are built from very different ing=
+redients. And maybe Earth is not the cosmic template we assumed it was.</p>=
+<p>But move beyond this fascination, it=E2=80=99s not just science. It=E2=
+=80=99s also shaking up the business of space.</p><p>Telescopes are racing =
+to spot more of these fly-bys. Space agencies are building =E2=80=9C<a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.esa.int%2FS=
+cience_Exploration%2FSpace_Science%2FComet_Interceptor/1/0100019a42a5a22e-c=
+a5860e4-9813-49b2-9f0a-eff597db1812-000000/KJ_ouuSFWU6H_dfaTi4Jt3Wumt0=3D45=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none"><u>Comet Interceptors</u></a>=E2=80=9D or probes that=
+=E2=80=99ll wait in space and chase the next visitor. Even sci-fi writers a=
+nd game studios are rethinking how to portray =E2=80=9Calien arrivals.=E2=
+=80=9D Maybe it=E2=80=99s not always dramatic landings and laser beams. May=
+be it=E2=80=99s quiet snowballs that remind us how tiny we are.</p><p>Becau=
+se 3I/ATLAS isn=E2=80=99t coming to say hi. It won=E2=80=99t blink or burst=
+ into flames. But who knows, it might just shift how we think about life, m=
+otion, time=E2=80=A6 and the silent things still left unexplained.</p><p>An=
+d the cool thing is that it=E2=80=99s said that we=E2=80=99ll get to know m=
+ore answers from 3I/ATLAS in the coming month when it inches closer to Eart=
+h before it passes by. Yet, the frightening thing is that it doesn=E2=80=99=
+t give us a scare like the movie =E2=80=98Don=E2=80=99t Look Up=E2=80=99 wh=
+ere a giant rock finally crushes Earth after all the tomfoolery from millio=
+naires fail to stop it.</p><p><strong style=3D"color:color(var(--darkgrey) =
+l(-5%))">Infographic =F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-i=
+mage-card"><img src=3D"https://cdn.finshots.app/images/2025/11/176171366173=
+1.jpg" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1024" height=
+=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px"></figure><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">=
+=F0=9F=93=BAWhy =E2=80=9CNo Cost EMI=E2=80=9D is the biggest lie you=E2=80=
+=99ve been sold</strong></p><p>In 1985, your grandfather bought a Bajaj sco=
+oter for =E2=82=B97,000 after saving for 3 years. He used it for 15 years a=
+nd, when it was time for an upgrade, he sold it for =E2=82=B94,000.</p><p>B=
+ut let=E2=80=99s talk about you=E2=80=8A. You bought a =E2=82=B91.5 lakh ph=
+one on =E2=80=9CNo Cost EMI=E2=80=9D thinking it was smart. One year later,=
+ it=E2=80=99s worth =E2=82=B975,000, yet you still owe =E2=82=B982,000. Two=
+ years later, you=E2=80=99ve paid =E2=82=B91.8 lakh in hidden charges, the =
+phone is worth =E2=82=B940,000, and you=E2=80=99re trapped.</p><p>Meanwhile=
+, over 15 crore Indians are in the same situation, with EMIs on phones, TVs=
+, laptops costing more than what they=E2=80=99re worth. Clearly, we=E2=80=
+=99ve gone from a country of savers to a country of spenders. But how and w=
+hy did that happen?</p><p>We unpack that in this episode of Finshots TV. <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fyoutu.be%2=
+Fm5JUYiVUrGA%3Fsi=3DB2ooMhGvEkMfaXVB/1/0100019a42a5a22e-ca5860e4-9813-49b2-=
+9f0a-eff597db1812-000000/KhbTG_UoNMhWDXXZLg5B3OSZdiM=3D450" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Click here to check it out</a>.</p><p><strong style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>=
+This week, our reader, Rahul Sharma recommends listening to <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fseenunseen.in%2Fabout%2=
+F/1/0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/5YV51eURbt=
+g4KXAkxpy9_eBkfzQ=3D450" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">The Seen and the Unseen</a>, a p=
+odcast by Amit Varma.</p><p>=E2=80=9CIt offers deep and balanced discussion=
+s on economics, society, and policy =E2=80=94 the kind of thoughtful conten=
+t that perfectly matches Finshots=E2=80=99 storytelling tone.=E2=80=9D they=
+ say.</p><p>Thanks for the rec, Rahul!</p><p>That=E2=80=99s it from us this=
+ week. We=E2=80=99ll see you next Sunday!</p><p>Until then, send us your bo=
+ok, music, business movies, documentaries or podcast recommendations. We=E2=
+=80=99ll feature them in the newsletter! Also, don=E2=80=99t forget to tell=
+ us what you thought of today's edition. Just hit reply to this email (or i=
+f you=E2=80=99re reading this on the web, drop us a message at=C2=A0<a href=
+=3D"mailto:morning@finshots.in" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>morning@finshots.in</u=
+></a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Don=E2=80=99t forget to share this edition on=C2=A0</em=
+><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.wha=
+tsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where=
+%2520we%2520talk%2520about%2520what%25203I%252FATLAS%2520is%252C%252067%252=
+C%2520and%2520more...%2520https%253A%252F%252Fditto.sh%252Fm13vif/1/0100019=
+a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/qjZzXuqItZZq7FVKoyOoK=
+U7sSyM=3D450" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(=
+-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.=
+sh%2F7a9d4p/1/0100019a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/=
+YEuKJA96nMZVCO_D4HjKQ3oAOCM=3D450" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:=
+%2F%2Fditto.sh%2Fqrj0fu%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520=
+Up%2520edition%2520where%2520we%2520talk%2520about%2520what%25203I%252FATLA=
+S%2520is%252C%252067%252C%2520and%2520more.../1/0100019a42a5a22e-ca5860e4-9=
+813-49b2-9f0a-eff597db1812-000000/JvAXxLBk96DQbKzTIHqy8f_3Jfs=3D450" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><e=
+m style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019a42a5a22e-ca5860e4-9813-49b2-9f=
+0a-eff597db1812-000000/8MavxrGQLwe1t6dTTXbu8g7AdjA=3D450" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019a42a5a22e-ca5860e4-9813-49b=
+2-9f0a-eff597db1812-000000/u4XUGrfbRAsYZTCYKGnAK04KTn8=3D450" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019a42=
+a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/4bYXy7_GypZp_grdutXT_VGJ=
+jxI=3D450" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F05db5a27-a87b-4a54-a2a1-f9dd7effb499%2F/1/010001=
+9a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/jBnJUBOR2DP_AP1NQbuu=
+v3BTAoY=3D450" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9a42a5a22e-ca5860e4-9813-49b2-9f0a-eff597db1812-000000/vkKmA9GmLyNpzChI0GQp=
+BxyPgFI=3D450" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6961533865460795844==--

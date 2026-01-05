@@ -1,0 +1,627 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:cfa5:b0:1ce:d89e:f2a5 with SMTP id ib37csp1780638pzb;
+        Sat, 30 Nov 2024 21:34:35 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEOEGXBQo2iNOhsERX9uBFgT7XBVFbd+j5aCcWLF5ajDji+9kIRkW4qOEwcbue//tFuRTfN
+X-Received: by 2002:ad4:5b83:0:b0:6d8:850a:4d6a with SMTP id 6a1803df08f44-6d8850a5606mr155334056d6.1.1733031275371;
+        Sat, 30 Nov 2024 21:34:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733031275; cv=none;
+        d=google.com; s=arc-20240605;
+        b=WVgsDinaEcHaT5FgtCiaBR11JTNxq8kh2Auf9FMba7b8sCdvSxxspgQdKET8lwH4m0
+         cJd4VHvNcFcQxwBX79mv6EzLr4UESeKND3rqvIuxBn/TBAYZU8zfflzDHr/pq3mW5Si+
+         nElHqvLst5OlzULmhLYmNkhqrmO/zFl2AR99t7+ORAymiZLBe2BBjrtPDOaMeS5JEWIs
+         PKZdr0A64aam3v8tki28A2P8YchB/oKopCTRhFykvg7oXiIFlUtXdOh+NLULBZLCWIfT
+         B9e8Tm9xqeRvDlmPxKZfPO781TFX72pB4i8RBxNmMU9E9LvPHXm8wo48kaCATKMwOFE+
+         AmkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=pV+Y0YIm/fs+kTHO5g3DXSg4hIIW8TxjrYgZzN8psTM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=CFEJgs7NhqEwyaBHrPKkLD0JN9sO/LYdkgIZovgObixAJ6zY3zf0ePId6sO8OAQPec
+         djJay6OINSz2SVmCb2v2fXxQj15eLtmUC3YO7+uUcebiK/wn+jpi+alLGpJm2qEiWVIB
+         Ptd2eLWlUebHocFJDrgf8z7vYZ0Xq1kXnV28BYHr7N43kaNCXEX6BB0J551ix10juH21
+         rHx/OyBF6tSzMdWvv6bfElXMeIiw/Xo2Wr6me9gBc65tuTsactj8Ucvhz2hyBopnRSo3
+         cVSDgB0NCZdeQp/Izfof6dRRK+HrznKJ5Dvnys3mic0KGwPr92raJi9f4f7cSE0pyN2O
+         Kusw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=lsuGaXlt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=VexW8SDD;
+       spf=pass (google.com: domain of 0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@mailer.finshots.in
+Return-Path: <0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6d8751cd751si95311366d6.116.2024.11.30.21.34.34
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 30 Nov 2024 21:34:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=lsuGaXlt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=VexW8SDD;
+       spf=pass (google.com: domain of 0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1733031274;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=xbvMOQSo8KmcVdmYRvYVYol9O74Z7Kxx43vodzVG5Xg=;
+	b=lsuGaXltkARDiK20jx9MpBIE6Mdvb+u4/taoPx/J+Nxli63r6pQv208bGslAj3/x
+	9bDOXNNgEn2Yjpmc/FJe7FzxRi1zsB93LP3zup4M/+BykIZa1C/50D27VOSVRNG6FOU
+	n17dMlo0PNAFoaBx7gm5CIsalnToVBahwgVD7eQo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1733031274;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=xbvMOQSo8KmcVdmYRvYVYol9O74Z7Kxx43vodzVG5Xg=;
+	b=VexW8SDDDKnoEy9lyfFhac4bMhvxiDUIPv7e2YpKlkqYgy5y/e9AD8nlO0D+GqFJ
+	9rbEMvT2D4uLUhM2a+NkjdinvXa3nHLysCQJxDfLqoR0PRa7nrT7u7OX2DUZUUYCu+X
+	SSbmVlloKdb5SeLZyY3tNudtBy5YUhgAkb1PA7NU=
+Content-Type: multipart/alternative;
+ boundary="===============2531303126536011756=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?b?8J+NsyBDcmVhdG9yc+KAmSBidXNpbmVzcywgcmVhbCBkYXRhIHByaXZhY3kgYW5k?=
+ =?utf-8?b?IG1vcmXigKY=?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 1 Dec 2024 05:34:34 +0000
+Message-ID: <0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.01-23.251.230.211
+
+--===============2531303126536011756==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+They say when you’re young, you have time and health but no money. Middle age?
+Money, but no time. And old age brings time, but no health. This sums it up
+nicely:
+
+Source: Ferraro Roberto (Instagram)
+[https://www.instagram.com/ferraroroberto/p/Cwb0cM2ocPA/]The real dream? Having
+all three at once.
+
+But what if someone bet on your future and gave you the money now, while you’re
+young?
+
+This idea isn’t entirely new. Artists, entrepreneurs and businesses have always
+thrived by making smart use of trends, capital and time. And today, financing is
+reaching places we couldn’t have imagined just a decade ago — like buying rights
+to YouTube videos.
+
+Yup! That’s how the creator economy is evolving, turning passion into business
+and creativity into an investable asset. One of the hottest trends? Licensing
+old videos.
+
+Take Spotter [https://www.spotter.com/], for instance. Amazon recently invested
+[https://variety.com/2024/digital/news/amazon-invests-spotter-digital-creator-economy-1236194916/] 
+in this startup that buys rights to YouTube creators’ older content. Creators
+get upfront cash, while Spotter earns ad revenue on licensed videos. It’s a
+win-win. Creators get a financial boost at the right time, and Spotter bets on
+their continued success.
+
+Since 2019, Spotter has invested nearly $940 million in creators like MrBeast
+and Dude Perfect. And with Amazon’s involvement isn’t just about money, it’s
+about expanding reach and opportunities. Picture YouTube creators extending
+their content to Prime Video, Twitch, or Amazon Live and creating a seamless
+ecosystem.
+
+Spotter even launched Spotter Studio
+[https://aimresearch.co/generative-ai/content-is-king-and-spotter-is-changing-the-game-with-ai-powered-solutions]
+, which gives creators AI tools to help make more hit videos. And today,
+Spotter’s content clocks over 88 billion monthly watch-time minutes (1.4 billion
+hours/month), with 71% of that viewing happening on connected TV platforms.
+
+But there could be some catches. See, the creator economy is all about
+attention, and attention is fickle. So, investing in creativity is a bit like
+betting on trends, and what’s in today might be out tomorrow. Licensing deals
+can also limit a creator’s freedom. What if they want to rebrand or take down
+content? Mixing creativity with contracts can be complicated.
+
+Still, the future looks bright. Turning creativity into business is a bold move.
+Whether it’s a lasting model or a passing fad, it’s reshaping how we think about
+content, investment and creativity.
+
+Here's a soundtrack to put you in the mood 🎵
+
+Mundane [https://www.youtube.com/watch?v=f1UEWDuHIZk] by Mali (Maalavika Manoj)
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+What if Big Tech had to pay you for your data?
+
+Imagine a world where every click, every purchase, every late-night food order
+earns you money. Sounds crazy, right?
+
+But this could soon be a reality, thanks to Tim Berners-Lee — the inventor of
+the modern internet.
+
+Yup! Lee’s working on a new project called Solid
+[https://www.bloomberg.com/opinion/articles/2024-11-18/world-wide-web-inventor-tim-berners-lee-wants-the-internet-back] 
+and it’s about taking back control. He’s building “pods” (personal online data
+stores) to securely store away your data. These pods let you decide who gets
+access. So yeah, no more Big Tech freely dipping into your personal life and
+profiting from it.
+
+And this idea is sort of a throwback to his original dream for the internet — a
+space for sharing knowledge, not a playground for data exploitation.
+
+You see, back in 1989, he created the World Wide Web
+[https://home.cern/science/computing/birth-web/short-history-web#:~:text=Tim%20Berners%2DLee%2C%20a%20British,and%20institutes%20around%20the%20world.] 
+to help scientists share information and communicate. But over time, the
+internet morphed into a data goldmine for tech giants. Today, your preferences,
+habits and even emotions fuel their algorithms and advertising revenues.
+
+But pods can flip the script. If anyone wants to access your data, they’ll have
+to ask for permission. And this simply means that Big Tech might have to pay up.
+Some hospitals in Belgium are already using pods for storing patient data, since
+it also complies with Europe’s GDPR (General Data Protection Regulation) rules.
+
+Here’s the thing though. If pods become mainstream, it could shake up the AI
+(artificial intelligence) world. AI chatbots and algorithms thrive on data. And
+without easy access, training them could get expensive or even stall.
+
+Could this derail Big Tech’s grand AI ambitions? Only time will tell.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+30th of November 1982 – Michael Jackson released “Thriller”
+
+On this day, Michael Jackson released Thriller, an album that’s still the
+best-selling album ever.
+
+To put it simply, Thriller sold over 70 million copies around the world. The
+songs stayed on the Billboard charts for more than 500 weeks. The album also won
+eight Grammy Awards in 1984. It was the kind of success that didn’t just pump up
+Jackson’s career but also established him as the King of Pop.
+
+But what happened after the album came out was just as amazing.
+
+Michael was inspired by John Landis’
+[https://www.washingtoninformer.com/michael-jackson-thriller-album/] 
+horror-comedy movie An American Werewolf in London. He contacted Landis with a
+big idea — to make a music video for the album’s title song. Landis suggested
+they make it even bigger — a short film. Michael loved this idea, and the result
+was a 13-minute short film that changed music videos forever
+[https://www.theguardian.com/music/2013/nov/21/michael-jackson-thriller-changed-music-videos]
+.
+
+Landis set the short film in a haunting world of ghosts and ghouls, with even
+Michael transforming into one of the undead, featuring an unforgettable dance
+sequence. With its mix of uncanny elements, iconic choreography and special
+effects, it’s no wonder the video went on to top all the charts and broke all
+the records.
+
+But it wasn’t cheap to make. The budget was a whopping $900,000, unheard of for
+a music video in the 80s. But its popularity nudged MTV and Showtime to shell
+out big bucks for exclusive rights, covering most of the costs. It didn’t stop
+there. It went on to create a market for VHS (Video Home System) as it sold over
+1,00,000 orders.
+
+Michael and his team even hoped to win an Oscar. To qualify, the short film
+needed to be shown in theatres for at least a week. So, they arranged for it to
+be shown in Westwood, California, along with Disney’s Fantasia. Even though they
+didn’t win an Oscar, Thriller made history in its own way.
+
+Even after forty years, Thriller is still unforgettable
+[https://www.billboard.com/music/music-news/michael-jacksons-thriller-at-30-how-one-album-changed-the-world-473949/]
+. A perfect example of what can happen when creativity, ambition and music come
+together.
+
+Readers Recommend 🗒️
+
+This week, our friend Zahra Ejaz is back with a movie recommendation — Taxi
+Driver, the 1976 classic about Travis Bickle, a disturbed loner suffering from
+insomnia. Taking a job as a New York City taxi driver, he becomes increasingly
+detached from reality and dreams of cleaning up the city’s corruption, imagining
+himself as a real-life superhero.
+
+Thanks for the rec, Zahra!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winners of our last two weekly quizzes. And the
+winners are…🥁
+
+Pranit Raje. Congratulations! Keep an eye on your inbox and we’ll get in touch
+with you soon to send over your Finshots merch. And for the rest of you, we’ve
+moved the quiz to our weekly wrapup. So make sure you answer all the questions
+correctly by 12 noon on December 7, 2024 (Saturday) and tune in here next week
+to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20creators'%20business%2C%20real%20data%20privacy%20and%20Michael%20Jackson.%20https%3A%2F%2Fditto.sh%2Fizyjmp]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/mngth2] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/ch57d5&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20creators'%20business%2C%20real%20data%20privacy%20and%20Michael%20Jackson.]
+.
+
+
+--------------------------------------------------------------------------------
+
+The Tata Group has spent thousands of crores on buying Taiwanese companies, but
+why? 🤔
+Well, it looks like they want to become a critical part of Apple’s supply chain.
+All the companies they are buying are iPhone manufacturers. They spent over
+₹1000 crores on buying Wistron and have also got into a 60-40 joint venture with
+Pegatron.
+
+But why is a company that built its legacy on heavy industries like steel and
+power trying to be a glorified phone assembler?!
+
+Find out in this video of FinshotsTV [https://youtu.be/SlT9Hpmt76A].
+--===============2531303126536011756==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/mwmZLBqVLDNpykoZ1VARp=
+yaoJC8=3D402"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Creators=E2=80=99 business, real data privacy and mo=
+re=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/internet-pr=
+ivacy.jpg" alt=3D"=F0=9F=8D=B3 Creators=E2=80=99 business, real data privac=
+y and more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>They say when you=E2=80=99re young, you have t=
+ime and health but no money. Middle age? Money, but no time. And old age br=
+ings time, but no health. This sums it up nicely:</p><!--kg-card-begin: ima=
+ge--><figure class=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D=
+"https://lh7-rt.googleusercontent.com/docsz/AD_4nXc_q3ZH_MPuJXqnPSskjwJaKi8=
+euAtufgdnBzlIW-0mR-l79-TMreMkbhfkTlQHGZB2x7z-f_ggSmFcCghKbOcGRHv957M4wyQYWt=
+R90RArAlV1uTmIm9n0caUKTk1Ufp38QbTmXg?key=3DSB8JyT4Lj8fx82UjnKnWO-EF" class=
+=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-w=
+idth:700px" height=3D"auto"><figcaption style=3D"font-size:0.8em">Source: <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.insta=
+gram.com%2Fferraroroberto%2Fp%2FCwb0cM2ocPA%2F/1/0100019380b6a89b-dd04703e-=
+5a33-41e6-aef0-87ef173b97d1-000000/5YlNAD_POZm8frfDiJHzd92J8UY=3D402">Ferra=
+ro Roberto (Instagram)</a></figcaption></figure><!--kg-card-end: image--><p=
+>The real dream? Having all three at once.</p><p>But what if someone bet on=
+ your future and gave you the money now, while you=E2=80=99re young?</p><p>=
+This idea isn=E2=80=99t entirely new. Artists, entrepreneurs and businesses=
+ have always thrived by making smart use of trends, capital and time. And t=
+oday, financing is reaching places we couldn=E2=80=99t have imagined just a=
+ decade ago =E2=80=94 like buying rights to YouTube videos.</p><p>Yup! That=
+=E2=80=99s how the creator economy is evolving, turning passion into busine=
+ss and creativity into an investable asset. One of the hottest trends? Lice=
+nsing old videos.</p><p>Take <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.spotter.com%2F/1/0100019380b6a89b-dd04703e-5a33-41=
+e6-aef0-87ef173b97d1-000000/9ABm5lKvT0OdNtyvptyHWSsz2-4=3D402" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">Spotter</a>, for instance. <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fvariety.com%2F2024%2Fdigital%2Fnews%2Famazon-inves=
+ts-spotter-digital-creator-economy-1236194916%2F/1/0100019380b6a89b-dd04703=
+e-5a33-41e6-aef0-87ef173b97d1-000000/4bb1-GP9-ZPI0XM-Vi9bRTcoCOw=3D402" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">Amazon recently invested</a> in this startup that buys right=
+s to YouTube creators=E2=80=99 older content. Creators get upfront cash, wh=
+ile Spotter earns ad revenue on licensed videos. It=E2=80=99s a win-win. Cr=
+eators get a financial boost at the right time, and Spotter bets on their c=
+ontinued success.</p><p>Since 2019, Spotter has invested nearly $940 millio=
+n in creators like MrBeast and Dude Perfect. And with Amazon=E2=80=99s invo=
+lvement isn=E2=80=99t just about money, it=E2=80=99s about expanding reach =
+and opportunities. Picture YouTube creators extending their content to Prim=
+e Video, Twitch, or Amazon Live and creating a seamless ecosystem.</p><p>Sp=
+otter even launched <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Faimresearch.co%2Fgenerative-ai%2Fcontent-is-king-and-spotter-is=
+-changing-the-game-with-ai-powered-solutions/1/0100019380b6a89b-dd04703e-5a=
+33-41e6-aef0-87ef173b97d1-000000/R-ZEKWiMYcfNnrd2lczMEE47TUw=3D402" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">Spotter Studio</a>, which gives creators AI tools to help make=
+ more hit videos. And today, Spotter=E2=80=99s content clocks over 88 billi=
+on monthly watch-time minutes (1.4 billion hours/month), with 71% of that v=
+iewing happening on connected TV platforms.</p><p>But there could be some c=
+atches. See, the creator economy is all about attention, and attention is f=
+ickle. So, investing in creativity is a bit like betting on trends, and wha=
+t=E2=80=99s in today might be out tomorrow. Licensing deals can also limit =
+a creator=E2=80=99s freedom. What if they want to rebrand or take down cont=
+ent? Mixing creativity with contracts can be complicated.</p><p>Still, the =
+future looks bright. Turning creativity into business is a bold move. Wheth=
+er it=E2=80=99s a lasting model or a passing fad, it=E2=80=99s reshaping ho=
+w we think about content, investment and creativity.</p><p><strong>Here's a=
+ soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwa=
+tch%3Fv=3Df1UEWDuHIZk/1/0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97=
+d1-000000/z1mOWI_BFVpudPxajuo3CeGNoiQ=3D402" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">Mundane</a> =
+by Mali (Maalavika Manoj)</p><p>Ready to roll?</p><p><strong>What caught ou=
+r eye this week =F0=9F=91=80</strong></p><p><em>What if Big Tech had to pay=
+ you for your data?</em></p><p>Imagine a world where every click, every pur=
+chase, every late-night food order earns you money. Sounds crazy, right?</p=
+><p>But this could soon be a reality, thanks to Tim Berners-Lee =E2=80=94 t=
+he inventor of the modern internet.</p><p>Yup! Lee=E2=80=99s working on a n=
+ew project called <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.bloomberg.com%2Fopinion%2Farticles%2F2024-11-18%2Fworld-wide-=
+web-inventor-tim-berners-lee-wants-the-internet-back/1/0100019380b6a89b-dd0=
+4703e-5a33-41e6-aef0-87ef173b97d1-000000/XLMpqUKK_7K8QMPDKI0nfEhWkps=3D402"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Solid</a> and it=E2=80=99s about taking back control. He=
+=E2=80=99s building =E2=80=9Cpods=E2=80=9D (personal online data stores) to=
+ securely store away your data. These pods let you decide who gets access. =
+So yeah, no more Big Tech freely dipping into your personal life and profit=
+ing from it.</p><p>And this idea is sort of a throwback to his original dre=
+am for the internet =E2=80=94 a space for sharing knowledge, not a playgrou=
+nd for data exploitation.</p><p>You see, back in 1989, he <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fhome.cern%2Fscience%2Fcom=
+puting%2Fbirth-web%2Fshort-history-web%23:~:text=3DTim%2520Berners%252DLee%=
+252C%2520a%2520British,and%2520institutes%2520around%2520the%2520world./1/0=
+100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/Mr5fy49BIUh-XXL=
+RcxMgTFAfHV8=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">created the World Wide Web</a> to hel=
+p scientists share information and communicate. But over time, the internet=
+ morphed into a data goldmine for tech giants. Today, your preferences, hab=
+its and even emotions fuel their algorithms and advertising revenues.</p><p=
+>But pods can flip the script. If anyone wants to access your data, they=E2=
+=80=99ll have to ask for permission. And this simply means that Big Tech mi=
+ght have to pay up. Some hospitals in Belgium are already using pods for st=
+oring patient data, since it also complies with Europe=E2=80=99s GDPR (Gene=
+ral Data Protection Regulation) rules.</p><p>Here=E2=80=99s the thing thoug=
+h. If pods become mainstream, it could shake up the AI (artificial intellig=
+ence) world. AI chatbots and algorithms thrive on data. And without easy ac=
+cess, training them could get expensive or even stall.</p><p>Could this der=
+ail Big Tech=E2=80=99s grand AI ambitions? Only time will tell.</p><p><stro=
+ng>Infographic =F0=9F=93=8A</strong></p><!--kg-card-begin: image--><figure =
+class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images=
+/2024/11/GDP-V1.png" class=3D"kg-image" style=3D"display:block; height:auto=
+; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-=
+end: image--><p><strong>This Day in Financial History =F0=9F=93=9C</strong>=
+</p><p><em>30th of November 1982 =E2=80=93 Michael Jackson released =E2=80=
+=9CThriller=E2=80=9D</em></p><p>On this day, Michael Jackson released <em>T=
+hriller</em>, an album that=E2=80=99s still the best-selling album ever.</p=
+><p>To put it simply, <em>Thriller</em> sold over 70 million copies around =
+the world. The songs stayed on the Billboard charts for more than 500 weeks=
+. The album also won eight Grammy Awards in 1984. It was the kind of succes=
+s that didn=E2=80=99t just pump up Jackson=E2=80=99s career but also establ=
+ished him as the King of Pop.</p><p>But what happened after the album came =
+out was just as amazing.</p><p>Michael was inspired by <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.washingtoninformer.com%2=
+Fmichael-jackson-thriller-album%2F/1/0100019380b6a89b-dd04703e-5a33-41e6-ae=
+f0-87ef173b97d1-000000/PXpM9jWHSolv5qdWDQBhY8R2HCs=3D402" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>John Landis=E2=80=99</a> horror-comedy movie <em>An American Werewolf in L=
+ondon</em>. He contacted Landis with a big idea =E2=80=94 to make a music v=
+ideo for the album=E2=80=99s title song. Landis suggested they make it even=
+ bigger =E2=80=94 a short film. Michael loved this idea, and the result was=
+ a 13-minute short film that <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.theguardian.com%2Fmusic%2F2013%2Fnov%2F21%2Fmichae=
+l-jackson-thriller-changed-music-videos/1/0100019380b6a89b-dd04703e-5a33-41=
+e6-aef0-87ef173b97d1-000000/dTXk4ahn2x0HZ_rzmG8ORUiYP7A=3D402" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">changed music videos forever</a>.</p><p>Landis set the short film in =
+a haunting world of ghosts and ghouls, with even Michael transforming into =
+one of the undead, featuring an unforgettable dance sequence. With its mix =
+of uncanny elements, iconic choreography and special effects, it=E2=80=99s =
+no wonder the video went on to top all the charts and broke all the records=
+.</p><p>But it wasn=E2=80=99t cheap to make. The budget was a whopping $900=
+,000, unheard of for a music video in the 80s. But its popularity nudged MT=
+V and Showtime to shell out big bucks for exclusive rights, covering most o=
+f the costs. It didn=E2=80=99t stop there. It went on to create a market fo=
+r VHS (Video Home System) as it sold over 1,00,000 orders.</p><p>Michael an=
+d his team even hoped to win an Oscar. To qualify, the short film needed to=
+ be shown in theatres for at least a week. So, they arranged for it to be s=
+hown in Westwood, California, along with Disney=E2=80=99s <em>Fantasia</em>=
+. Even though they didn=E2=80=99t win an Oscar, <em>Thriller</em> made hist=
+ory in its own way.</p><p>Even after forty years, <em>Thriller</em> is stil=
+l <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bi=
+llboard.com%2Fmusic%2Fmusic-news%2Fmichael-jacksons-thriller-at-30-how-one-=
+album-changed-the-world-473949%2F/1/0100019380b6a89b-dd04703e-5a33-41e6-aef=
+0-87ef173b97d1-000000/VETg8avfYDCTTURZUS7o_HLFfFc=3D402" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+unforgettable</a>. A perfect example of what can happen when creativity, am=
+bition and music come together.</p><p><strong>Readers Recommend =F0=9F=97=
+=92=EF=B8=8F</strong></p><p>This week, our friend Zahra Ejaz is back with a=
+ movie recommendation =E2=80=94 <em>Taxi Driver</em>, the 1976 classic abou=
+t Travis Bickle, a disturbed loner suffering from insomnia. Taking a job as=
+ a New York City taxi driver, he becomes increasingly detached from reality=
+ and dreams of cleaning up the city=E2=80=99s corruption, imagining himself=
+ as a real-life superhero.</p><p>Thanks for the rec, Zahra!</p><h3 id=3D"fi=
+nshots-weekly-quiz-" style=3D"font-size:26px; font-weight:700; margin:0.5em=
+ 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</h3><p>It=E2=80=99s time to ann=
+ounce the winners of our last two weekly quizzes. And the winners are=E2=80=
+=A6=F0=9F=A5=81</p><p><strong>Pranit Raje</strong>. Congratulations! Keep a=
+n eye on your inbox and we=E2=80=99ll get in touch with you soon to send ov=
+er your Finshots merch. And for the rest of you, we=E2=80=99ve moved the qu=
+iz to our weekly wrapup. So make sure you answer all the questions correctl=
+y by 12 noon on December 7, 2024 (Saturday) and tune in here next week to c=
+heck if you got lucky.</p><p>Anyway, that=E2=80=99s it from us this week. W=
+e=E2=80=99ll see you next Sunday!</p><p>Until then, don=E2=80=99t forget to=
+ tell us what you thought of today=E2=80=99s newsletter. And send us your b=
+ook, music, business movies, documentaries or podcast recommendations. We=
+=E2=80=99ll feature them in the newsletter! Just hit reply to this email (o=
+r if you=E2=80=99re reading this on the web, drop us a message: <a href=3D"=
+mailto:morning@finshots.in" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">morning@finshots.in</a>).</p>=
+<p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em>Don=E2=80=99t forget to share this ed=
+ition on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2=
+520where%2520we%2520talk%2520about%2520creators'%2520business%252C%2520real=
+%2520data%2520privacy%2520and%2520Michael%2520Jackson.%2520https%253A%252F%=
+252Fditto.sh%252Fizyjmp/1/0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b=
+97d1-000000/DReYZeTxJSOUMJqT9-C8vmIrBE8=3D402" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</=
+a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fmn=
+gth2/1/0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/SkCaZEi=
+_wTMHvDKclPcMgA6IaSc=3D402" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent=
+%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fch57d5%26via=3Dfinshots%26text=3DA%=
+2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2=
+520creators'%2520business%252C%2520real%2520data%2520privacy%2520and%2520Mi=
+chael%2520Jackson./1/0100019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-=
+000000/AkpkkoSEz6ZjklfspwNQsk9CLc0=3D402" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p>=
+<!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed=
+; display:block; height:1px; padding:0; position:relative; width:100%; marg=
+in:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-=
+tata-group-has-spent-thousands-of-crores-on-buying-taiwanese-companies-but-=
+why-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The T=
+ata Group has spent thousands of crores on buying Taiwanese companies, but =
+why? =F0=9F=A4=94</h3><p>Well, it looks like they want to become a critical=
+ part of Apple=E2=80=99s supply chain. All the companies they are buying ar=
+e iPhone manufacturers. They spent over =E2=82=B91000 crores on buying Wist=
+ron and have also got into a 60-40 joint venture with Pegatron.<br><br>But =
+why is a company that built its legacy on heavy industries like steel and p=
+ower trying to be a glorified phone assembler?!<br><br><a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fyoutu.be%2FSlT9Hpmt76A/1/010=
+0019380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/O9s-cG_k_cebIb9gj=
+F_OThIg73o=3D402" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">Find out in this video of FinshotsTV</a=
+>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019380b6a89b-dd04703e-5a33-41e6-ae=
+f0-87ef173b97d1-000000/QIuS_QsZavw-cbUe3CYxo_EV_CI=3D402" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019380b6a89b-dd04703e-5a33-41e=
+6-aef0-87ef173b97d1-000000/Prwu616dUmnPUIJaKs19zCpAJ1M=3D402" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019380=
+b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/juezOk606yPvPAk6rA5j0rWv=
+4a0=3D402" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F579e7e37-909e-4009-9faf-a62c7ff7b47a%2F/1/010001=
+9380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/J6J48RrPTvmfAKnDbkKL=
+W1QRX8Q=3D402" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9380b6a89b-dd04703e-5a33-41e6-aef0-87ef173b97d1-000000/IBKKqPqlRE4Egeuy-ZGs=
+_N_Q9Ds=3D402" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2531303126536011756==--

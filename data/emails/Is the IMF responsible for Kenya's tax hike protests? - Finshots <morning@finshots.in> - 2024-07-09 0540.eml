@@ -1,0 +1,650 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:6e09:0:b0:35f:cf9:1617 with SMTP id h9csp4470467wrz;
+        Mon, 8 Jul 2024 20:40:38 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHL6Aetvtk8ZG0y7byqwXQ/xyM6LwC5gt3A7k9P3a/fTb1CUKVoLdcji9Uq5h2mOBGsDMru
+X-Received: by 2002:a05:620a:45a9:b0:79e:f878:2640 with SMTP id af79cd13be357-79f19a51452mr185088885a.7.1720496438246;
+        Mon, 08 Jul 2024 20:40:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1720496438; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Lxyvj3osnr0pXCV5KoYTAbs/IKDQY4P0AyhHA9ssUkGJBBaaZD0Z4Ks4LMa2zToXYv
+         NooJIEEH+cw+DbBGlciArMIkd22y0ueI6A75yoSfr2R8j3mrkZbC5G3GtoZsHGt4CW0y
+         wzPnxJBjWCw+nnv9PU60gcj3uJY4LfMgsLM4wL2CsGfHuMqCpAEjT+Ae30iB17MIAKqm
+         xpe0nyi6UXZnEdr35M8vKWvRxuzapdLunXk3rYSQOtGWCpllZL5VuNIiORyI66HkFhU9
+         eQ5pJTW8PONWt5WLp5fMKfMe/3Z9cPdSTNw/NiSmIOxo52c9cwGoRjKuOkc34atvt9UB
+         GgEg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=vj1R5isXWm1LOnQTmid3vuUpQQ1N74W4geTAGQN+Kwk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=hKgpGyrbXiLWeD6Tco/rQ77ahYSjRcGVSCdYD7Hi5/wZ41Drw+W68/u6QyzkG055Cj
+         PzctBZgQHJmVRqwuWTgBXJ+O8o9esLQwCa9A1m2fXP/Yah0KMZROajBzvaaM6mr5sDKo
+         faHJDfPj+WKdoPqHvyOSBpY3x6rIQ1LGI03KaqaJp5AvTe95r4++Mj2QQpRvyYWmWP2i
+         EdE4rIV+v3tl34q8vxt7hUqH8A5vO/3OQzL3KTR0yAsXwnNiSG/LNiubIumnWADveuUR
+         h4+CIVFwHH1ObkffxljpHDWZZ/PV+Me8yM/D+NoRFW6BCeyJcuRCwxEl+tNTk65cXl0K
+         qZSA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=X+pVauq3;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="cE/H5cnO";
+       spf=pass (google.com: domain of 0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@mailer.finshots.in
+Return-Path: <0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-79f190d8dc6si121712585a.657.2024.07.08.20.40.38
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 08 Jul 2024 20:40:38 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=X+pVauq3;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="cE/H5cnO";
+       spf=pass (google.com: domain of 0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1720496437;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=k3aCctvBaIK7rb8pZxnKcCAdp7GDNK9rZ3XC67hPK5M=;
+	b=X+pVauq3RnQZ5EN0SNDs8vsUTjvzC4kbqme4efB5LPftGh7QtJw56dI2MB0rGuYp
+	qNbPLcu2wDiOlXNcZJ8Zh97rb3lKEwN8WXFcG+Ph8ngr1UvB7Q/PXXT1poh/iWrnp7B
+	SXwWTPD1TUnoUEsABY6KC9L76/cYywcVHnXjNIAo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1720496437;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=k3aCctvBaIK7rb8pZxnKcCAdp7GDNK9rZ3XC67hPK5M=;
+	b=cE/H5cnOVHSme9Qwy4nOldoq/o39SEszaWqiYVPLcwULaSdjtRrS4cV9d10hA1ZK
+	2HHGxtbvs72pTq6II54wnKikN86+ll9wastM5dhfdmsVdZY4rGHQPZ/i/zBgFNtheCD
+	NpTYvbvnarwJ4yfmCskEfUCBdioHi1RCkfIpTWZQ=
+Content-Type: multipart/alternative;
+ boundary="===============0785234946760113050=="
+MIME-Version: 1.0
+Subject: Is the IMF responsible for Kenya's tax hike protests?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 9 Jul 2024 03:40:37 +0000
+Message-ID: <0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.09-23.251.230.210
+
+--===============0785234946760113050==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Kenyans are protesting against the
+government’s new Finance Bill and what the IMF (International Monetary Fund) has
+to do with it.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Kenya's streets were a hotbed of chaos just a few days ago. What started as
+peaceful protests quickly spiralled into violent clashes and arson, tragically
+claiming hundreds of lives.
+
+The trigger?
+
+A new Finance Bill from the government aiming to collect a hefty $2.7 billion
+[https://scroll.in/article/1069767/why-kenyas-finance-bill-has-sparked-outrage-and-protests] 
+by hiking taxes on everything from cars and digital gadgets to basic essentials
+like bread, cooking oil, sanitary napkins and diapers.
+
+And amidst the turmoil, many are blaming the IMF (International Monetary Fund)
+for Kenya's plight. So, what’s going on, you ask?
+
+Let’s take it from the top.
+
+In 1963, Kenya broke free from British colonial rule. Back then, the average
+annual income per person, or Gross National Income (GNI) per capita, was just
+about $100. And you can imagine how tough life must have been with such little
+income.
+
+To move away from poverty, Kenya needed to boost its GNI per capita to over
+$1,036
+[https://www.theguardian.com/global-development/datablog/2013/dec/12/kenya-how-changed-independence-data#:~:text=East%20Africa's%20largest%20economy%2C%20Kenya,middle%2Dincome%20country%20by%202030.&text=In%201963%2C%20Kenya's%20gross%20national,figure%20was%20estimated%20at%20%24850.]
+, the World Bank's benchmark for lower middle-income status. So, the government
+started pouring money into building the country's infrastructure, agriculture
+and industry, aiming to kickstart the economy and improve living standards.
+
+But, in a struggling economy like Kenya's, this money wouldn’t just appear out
+of thin air. So the government naturally had to borrow to fund these ambitious
+projects.
+
+Initially, things were looking up. With the extra money, the government could
+invest more in improving agricultural productivity, especially in tea and
+horticulture. This led to a boost in exports, which helped Kenya's economy grow
+even more. By the early 2000s, Kenya had achieved some political stability,
+which made investors more confident and attracted foreign money. Its economy
+went from shrinking by 1% in 2002 [https://www.youtube.com/watch?v=F9k4AeAUcBA] 
+to growing by 7% in 2007. It was seen as Kenya's economic miracle, the highest
+growth since 1980.
+
+But here’s the catch. Debt can help a country's economy grow, but only if it's
+used wisely. And that's where Kenya missed the mark.
+
+Its government diverted funds earmarked for public infrastructure, like dams and
+railways, for corrupt purposes, causing these projects to stall. In fact, Edward
+Ouko, Kenya’s former auditor general, suggests that half of Kenya’s debt
+[https://www.theguardian.com/global-development/2023/aug/29/money-down-the-drain-scandal-of-kenyas-failed-dams-reveals-a-country-drowning-in-debt] 
+could be attributed to corruption. But over the years, delays were blamed on
+cost overruns and funding shortages.
+
+Facing a funding crunch, Kenya borrowed heavily from commercial lenders and
+countries like China to finance massive infrastructure projects. And since most
+of these loans were commercial, they came with high interest rates
+[https://www.aljazeera.com/news/2024/7/7/why-are-kenyans-angry-with-the-imf#:~:text=The%20now%2Dwithdrawn%20Finance%20Bill,Eurobond%20that%20matured%20in%20June.]
+. As debt mounted, it also sought assistance from international agencies like
+the IMF and World Bank, deepening its debt burden in a vicious cycle.
+
+But here’s something you should know about monetary aid that comes from
+international agencies like the IMF. Countries facing economic challenges can
+receive aid, sometimes at zero interest rates if they're considered poor.
+
+However, this money comes in instalments and with strings attached
+[https://www.thehindu.com/news/international/imf-overlords-of-the-developing-world/article68349358.ece]
+. In return for the loan, the IMF might slap conditions that could include
+reduced spending and a boost in revenue through tax hikes and other means. It
+then regularly follows up on how well the country is meeting these conditions.
+And only if it's satisfied with the progress, does it release the next
+instalment of funds.
+
+And for a long time, Kenya's government has been trying to tackle its debt to
+please the IMF. It raised taxes, cut subsidies on fuel and electricity, and even
+slashed spending on crucial sectors like education and health.
+
+Despite these efforts, it couldn't escape the debt trap. Most of the extra
+revenue and savings went towards servicing the debt, which only grew worse after
+the pandemic hit.
+
+The pandemic battered Kenya's economy even more, pushing the country to seek
+additional funds from the IMF in 2021.
+
+The deal?
+
+Kenya had to boost its revenue collection to 25% of its GDP
+[https://www.thehindu.com/news/international/imf-overlords-of-the-developing-world/article68349358.ece]
+.
+
+So, when the new government took over in 2022, they raised a bunch of taxes and
+introduced new ones.
+
+But things got worse when the Russia-Ukraine war started. A major problem was
+that a big chunk of Kenya’s loans was in Dollars, not the local currency, the
+Kenyan Shilling.
+
+To put things in perspective, when global events like a pandemic or war occur,
+foreign currency borrowings become more expensive as the local currency weakens.
+For example, if $1 was equal to 120 Kenyan Shillings when Kenya borrowed the
+money, a weakened Shilling could mean that the same $1 is now worth 130
+Shillings. This means Kenya has to pay back more in Shillings for every Dollar
+borrowed.
+
+By 2023, Kenya's debt-to-GDP ratio had ballooned to nearly 70%
+[https://www.deccanherald.com/world/explained-kenyas-finance-bill-why-has-it-triggered-protests-3079617]
+, far above the 55% recommended by the World Bank and IMF. This left its
+government with no choice but to hike taxes again in its new budget, covering
+just about everything.
+
+The end result was that Kenyans who were already struggling to make ends meet,
+took to the streets to protest these steep tax increases. They were frustrated
+at having to give up more of their hard-earned money to a government they
+believed had mismanaged funds in the past. Adding to their frustration was the
+fact that the IMF's conditions were making their lives even harder. And that
+only fuelled their anger further.
+
+So here’s something to think about. While Kenya’s frustration with its
+government is completely understandable, is their anger towards the IMF equally
+justified?
+
+Well, the IMF has a history of favouring richer countries while being stricter
+with economically weaker ones. For instance, the interest rates for loans to
+struggling countries in Africa are often disproportionately higher than those
+for other developing nations. Plus, for every $1 the IMF lends to these
+governments, it demands six times that amount in austerity measures
+[https://www.thehindu.com/news/international/imf-overlords-of-the-developing-world/article68349358.ece]
+, like budget cuts.
+
+What's worse is that these countries have little say in how the IMF is run. The
+IMF doesn’t operate as a one-member-country, one-vote system. Instead, voting
+rights are based on how much each member country contributes. And that means
+that richer countries naturally have more influence. For context, the US alone
+holds nearly 17% of the voting power, and the wealthy G-7 countries together
+command over 40%.
+
+And this might make the IMF seem unfair.
+
+But here’s the thing. The IMF is accountable to its member countries, who fund
+the bailout programs. And to keep doing this, the IMF must ensure that countries
+repay their debts so that the funds can be made available to other member
+countries too.
+
+Besides, the higher interest rates for poorer countries aren't just a punitive
+measure. It’s about risk
+[https://www.aljazeera.com/news/2024/7/7/why-are-kenyans-angry-with-the-imf#:~:text=The%20now%2Dwithdrawn%20Finance%20Bill,Eurobond%20that%20matured%20in%20June.]
+. If a country has a history of defaults, like how Kenya does, lending to them
+is risky, and the IMF has to protect itself against such risks. Hence, loans to
+them become expensive.
+
+The other thing is that the IMF doesn’t have a lot of funds
+[https://scroll.in/article/1070131/kenya-the-imf-is-being-blamed-but-the-real-problem-is-its-decline-in-authority-and-efficacy]
+. When it was created 80 years ago, it was supposed to have resources equal to
+about 3% of the global GDP. But today, it only has about 1% of global GDP, which
+isn’t enough to address all the world's financial problems, especially with
+pressing issues like climate change, digitalisation, governance, gender and
+income inequality.
+
+So, while the IMF might seem like the villain, it’s clear that the Kenyan
+government's mismanagement and corruption are major reasons for its current
+predicament.
+
+How will Kenya pull itself out of this conundrum? Only time will tell.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20whether%20the%20IMF%20(International%20Monetary%20Fund)%20is%20to%20blame%20for%20Kenya's%20tax%20hike%20protests.%20https://finshots.in/archive/is-the-imf-responsible-for-kenyas-tax-hike-protests/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/is-the-imf-responsible-for-kenyas-tax-hike-protests/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/is-the-imf-responsible-for-kenyas-tax-hike-protests/&via=finshots&text=An%20explainer%20on%20whether%20the%20IMF%20(International%20Monetary%20Fund)%20is%20to%20blame%20for%20Kenya's%20tax%20hike%20protests.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============0785234946760113050==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/CcAHplSkmS4WeRf2BFHHb=
+crZl4M=3D381"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is the IMF responsible for Kenya's tax hike protests?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/KenyaProtes=
+t_IMF_Finshots.jpg" alt=3D"Is the IMF responsible for Kenya's tax hike prot=
+ests? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why Kenyans are pr=
+otesting against the government=E2=80=99s new Finance Bill and what the IMF=
+ (International Monetary Fund) has to do with it.</em></p><!--kg-card-begin=
+: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; =
+height:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Keny=
+a's streets were a hotbed of chaos just a few days ago. What started as pea=
+ceful protests quickly spiralled into violent clashes and arson, tragically=
+ claiming hundreds of lives.</p><p>The trigger?</p><p>A new Finance Bill fr=
+om the government aiming to collect a hefty <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fscroll.in%2Farticle%2F1069767%2Fwhy-ken=
+yas-finance-bill-has-sparked-outrage-and-protests/1/0100019095943986-0ac379=
+9b-1e14-494e-afaf-9eb2b413b752-000000/wamzlftoNjBaEHSUwph0jpZFGsU=3D381" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">$2.7 billion</a> by hiking taxes on everything from cars an=
+d digital gadgets to basic essentials like bread, cooking oil, sanitary nap=
+kins and diapers.</p><p>And amidst the turmoil, many are blaming the IMF (I=
+nternational Monetary Fund) for Kenya's plight. So, what=E2=80=99s going on=
+, you ask?</p><p>Let=E2=80=99s take it from the top.</p><p>In 1963, Kenya b=
+roke free from British colonial rule. Back then, the average annual income =
+per person, or Gross National Income (GNI) per capita, was just about $100.=
+ And you can imagine how tough life must have been with such little income.=
+</p><p>To move away from poverty, Kenya needed to boost its GNI per capita =
+to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.t=
+heguardian.com%2Fglobal-development%2Fdatablog%2F2013%2Fdec%2F12%2Fkenya-ho=
+w-changed-independence-data%23:~:text=3DEast%2520Africa's%2520largest%2520e=
+conomy%252C%2520Kenya,middle%252Dincome%2520country%2520by%25202030.%26text=
+=3DIn%25201963%252C%2520Kenya's%2520gross%2520national,figure%2520was%2520e=
+stimated%2520at%2520%2524850./1/0100019095943986-0ac3799b-1e14-494e-afaf-9e=
+b2b413b752-000000/SD14kWIAhjZFVArPiuUVUU8tO0o=3D381" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">over=
+ $1,036</a>, the World Bank's benchmark for lower middle-income status. So,=
+ the government started pouring money into building the country's infrastru=
+cture, agriculture and industry, aiming to kickstart the economy and improv=
+e living standards.</p><p>But, in a struggling economy like Kenya's, this m=
+oney wouldn=E2=80=99t just appear out of thin air. So the government natura=
+lly had to borrow to fund these ambitious projects.</p><p>Initially, things=
+ were looking up. With the extra money, the government could invest more in=
+ improving agricultural productivity, especially in tea and horticulture. T=
+his led to a boost in exports, which helped Kenya's economy grow even more.=
+ By the early 2000s, Kenya had achieved some political stability, which mad=
+e investors more confident and attracted foreign money. Its economy went fr=
+om <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.y=
+outube.com%2Fwatch%3Fv=3DF9k4AeAUcBA/1/0100019095943986-0ac3799b-1e14-494e-=
+afaf-9eb2b413b752-000000/pCaCQg61HWfruzcUNds_gcWRiC4=3D381" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">shrinking by 1% in 2002</a> to growing by 7% in 2007. It was seen as Ken=
+ya's economic miracle, the highest growth since 1980.</p><p>But here=E2=80=
+=99s the catch. Debt can help a country's economy grow, but only if it's us=
+ed wisely. And that's where Kenya missed the mark.</p><p>Its government div=
+erted funds earmarked for public infrastructure, like dams and railways, fo=
+r corrupt purposes, causing these projects to stall. In fact, Edward Ouko, =
+Kenya=E2=80=99s former auditor general, suggests that <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.theguardian.com%2Fglobal-=
+development%2F2023%2Faug%2F29%2Fmoney-down-the-drain-scandal-of-kenyas-fail=
+ed-dams-reveals-a-country-drowning-in-debt/1/0100019095943986-0ac3799b-1e14=
+-494e-afaf-9eb2b413b752-000000/vrET7fpFJS7wS2l81JTkJydvhTM=3D381" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">half of Kenya=E2=80=99s debt</a> could be attributed to corruption=
+. But over the years, delays were blamed on cost overruns and funding short=
+ages.</p><p>Facing a funding crunch, Kenya borrowed heavily from commercial=
+ lenders and countries like China to finance massive infrastructure project=
+s. And since most of these loans were commercial, they came with <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.aljazeera.com%=
+2Fnews%2F2024%2F7%2F7%2Fwhy-are-kenyans-angry-with-the-imf%23:~:text=3DThe%=
+2520now%252Dwithdrawn%2520Finance%2520Bill,Eurobond%2520that%2520matured%25=
+20in%2520June./1/0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-0000=
+00/ld4VpGW0uzloE8IMBJr09okrBJ0=3D381" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">high interest rates=
+</a>. As debt mounted, it also sought assistance from international agencie=
+s like the IMF and World Bank, deepening its debt burden in a vicious cycle=
+.</p><p>But here=E2=80=99s something you should know about monetary aid tha=
+t comes from international agencies like the IMF. Countries facing economic=
+ challenges can receive aid, sometimes at zero interest rates if they're co=
+nsidered poor.</p><p>However, this money comes in instalments and with <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu=
+.com%2Fnews%2Finternational%2Fimf-overlords-of-the-developing-world%2Fartic=
+le68349358.ece/1/0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-0000=
+00/Fk6BOJAwakSwqgtOBEPnYa-Qq8o=3D381" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">strings attached</a=
+>. In return for the loan, the IMF might slap conditions that could include=
+ reduced spending and a boost in revenue through tax hikes and other means.=
+ It then regularly follows up on how well the country is meeting these cond=
+itions. And only if it's satisfied with the progress, does it release the n=
+ext instalment of funds.</p><p>And for a long time, Kenya's government has =
+been trying to tackle its debt to please the IMF. It raised taxes, cut subs=
+idies on fuel and electricity, and even slashed spending on crucial sectors=
+ like education and health.</p><p>Despite these efforts, it couldn't escape=
+ the debt trap. Most of the extra revenue and savings went towards servicin=
+g the debt, which only grew worse after the pandemic hit.</p><p>The pandemi=
+c battered Kenya's economy even more, pushing the country to seek additiona=
+l funds from the IMF in 2021.</p><p>The deal?</p><p>Kenya had to boost its =
+revenue collection to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.thehindu.com%2Fnews%2Finternational%2Fimf-overlords-of-th=
+e-developing-world%2Farticle68349358.ece/2/0100019095943986-0ac3799b-1e14-4=
+94e-afaf-9eb2b413b752-000000/ADAvYlubp4O5X60COPdRcwYmdmA=3D381" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">25% of its GDP</a>.</p><p>So, when the new government took over in 2=
+022, they raised a bunch of taxes and introduced new ones.</p><p>But things=
+ got worse when the Russia-Ukraine war started. A major problem was that a =
+big chunk of Kenya=E2=80=99s loans was in Dollars, not the local currency, =
+the Kenyan Shilling.</p><p>To put things in perspective, when global events=
+ like a pandemic or war occur, foreign currency borrowings become more expe=
+nsive as the local currency weakens. For example, if $1 was equal to 120 Ke=
+nyan Shillings when Kenya borrowed the money, a weakened Shilling could mea=
+n that the same $1 is now worth 130 Shillings. This means Kenya has to pay =
+back more in Shillings for every Dollar borrowed.</p><p>By 2023, Kenya's de=
+bt-to-GDP ratio had ballooned to <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.deccanherald.com%2Fworld%2Fexplained-kenyas-fi=
+nance-bill-why-has-it-triggered-protests-3079617/1/0100019095943986-0ac3799=
+b-1e14-494e-afaf-9eb2b413b752-000000/H1yaNO6IYKtDKJE21IMRux4Q56U=3D381" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">nearly 70%</a>, far above the 55% recommended by the World B=
+ank and IMF. This left its government with no choice but to hike taxes agai=
+n in its new budget, covering just about everything.</p><p>The end result w=
+as that Kenyans who were already struggling to make ends meet, took to the =
+streets to protest these steep tax increases. They were frustrated at havin=
+g to give up more of their hard-earned money to a government they believed =
+had mismanaged funds in the past. Adding to their frustration was the fact =
+that the IMF's conditions were making their lives even harder. And that onl=
+y fuelled their anger further.</p><p>So here=E2=80=99s something to think a=
+bout. While Kenya=E2=80=99s frustration with its government is completely u=
+nderstandable, is their anger towards the IMF equally justified?</p><p>Well=
+, the IMF has a history of favouring richer countries while being stricter =
+with economically weaker ones. For instance, the interest rates for loans t=
+o struggling countries in Africa are often disproportionately higher than t=
+hose for other developing nations. Plus, for every $1 the IMF lends to thes=
+e governments, it demands six times that amount in <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fnews%2Fintern=
+ational%2Fimf-overlords-of-the-developing-world%2Farticle68349358.ece/3/010=
+0019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/5ARG0QzSJJYAdbMjy=
+Lf3gSJV01A=3D381" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">austerity measures</a>, like budget cut=
+s.</p><p>What's worse is that these countries have little say in how the IM=
+F is run. The IMF doesn=E2=80=99t operate as a one-member-country, one-vote=
+ system. Instead, voting rights are based on how much each member country c=
+ontributes. And that means that richer countries naturally have more influe=
+nce. For context, the US alone holds nearly 17% of the voting power, and th=
+e wealthy G-7 countries together command over 40%.</p><p>And this might mak=
+e the IMF seem unfair.</p><p>But here=E2=80=99s the thing. The IMF is accou=
+ntable to its member countries, who fund the bailout programs. And to keep =
+doing this, the IMF must ensure that countries repay their debts so that th=
+e funds can be made available to other member countries too.</p><p>Besides,=
+ the higher interest rates for poorer countries aren't just a punitive meas=
+ure. It=E2=80=99s about <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.aljazeera.com%2Fnews%2F2024%2F7%2F7%2Fwhy-are-kenyans-a=
+ngry-with-the-imf%23:~:text=3DThe%2520now%252Dwithdrawn%2520Finance%2520Bil=
+l,Eurobond%2520that%2520matured%2520in%2520June./2/0100019095943986-0ac3799=
+b-1e14-494e-afaf-9eb2b413b752-000000/l8vu3Yj1bfb27G7tuEAngwPekCw=3D381" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">risk</a>. If a country has a history of defaults, like how K=
+enya does, lending to them is risky, and the IMF has to protect itself agai=
+nst such risks. Hence, loans to them become expensive.</p><p>The other thin=
+g is that the IMF <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fscroll.in%2Farticle%2F1070131%2Fkenya-the-imf-is-being-blamed-but=
+-the-real-problem-is-its-decline-in-authority-and-efficacy/1/01000190959439=
+86-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/_ILCKMCP9e3p_6yV9KbAwRbIox4=
+=3D381" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">doesn=E2=80=99t have a lot of funds</a>. When it =
+was created 80 years ago, it was supposed to have resources equal to about =
+3% of the global GDP. But today, it only has about 1% of global GDP, which =
+isn=E2=80=99t enough to address all the world's financial problems, especia=
+lly with pressing issues like climate change, digitalisation, governance, g=
+ender and income inequality.</p><p>So, while the IMF might seem like the vi=
+llain, it=E2=80=99s clear that the Kenyan government's mismanagement and co=
+rruption are major reasons for its current predicament.</p><p>How will Keny=
+a pull itself out of this conundrum? Only time will tell.</p><p>Until then=
+=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ft=
+ext=3DAn%2520explainer%2520on%2520whether%2520the%2520IMF%2520(Internationa=
+l%2520Monetary%2520Fund)%2520is%2520to%2520blame%2520for%2520Kenya's%2520ta=
+x%2520hike%2520protests.%2520https:%2F%2Ffinshots.in%2Farchive%2Fis-the-imf=
+-responsible-for-kenyas-tax-hike-protests%2F/1/0100019095943986-0ac3799b-1e=
+14-494e-afaf-9eb2b413b752-000000/N2MyEuecOpdlQKHvueBBgbGyfwg=3D381" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fis-the-imf-responsible-for-kenyas-tax-hik=
+e-protests%2F/1/0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-00000=
+0/RPwRHjMrAe1vhITP0TTToEROEa8=3D381" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com=
+%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fis-the-imf-re=
+sponsible-for-kenyas-tax-hike-protests%2F%26via=3Dfinshots%26text=3DAn%2520=
+explainer%2520on%2520whether%2520the%2520IMF%2520(International%2520Monetar=
+y%2520Fund)%2520is%2520to%2520blame%2520for%2520Kenya's%2520tax%2520hike%25=
+20protests./1/0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/=
+VFR05Q9MdKoI27F-ppsKoJOG-a0=3D381" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=
+=9F=93=A2Finshots is also on WhatsApp Channels. Click <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F=
+0029Va8sLgkIiRomBh4Uxs38/1/0100019095943986-0ac3799b-1e14-494e-afaf-9eb2b41=
+3b752-000000/IDWAWt2xe6DleIo6Ua91jrUbVfk=3D381" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">here</a> =
+to follow us and get your daily financial fix in just 3 minutes.</p><!--kg-=
+card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; displ=
+ay:block; height:1px; padding:0; position:relative; width:100%; margin:20px=
+ 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-=
+insurance-prices-are-about-to-increase-" style=3D"font-size:26px; font-weig=
+ht:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices are Ab=
+out to INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg=
+-image-card"><img src=3D"https://cdn.finshots.app/images/2024/07/WhatsApp-I=
+mage-2024-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"display:blo=
+ck; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figu=
+re><!--kg-card-end: image--><p>A prominent insurer is set to raise their te=
+rm insurance rates in the next few weeks. This means if you don=E2=80=99t s=
+ecure a term plan now, your premiums could significantly go up!</p><p>Here=
+=E2=80=99s why this matters: When you purchase a term life insurance policy=
+, you pay a premium or a small fee each year to protect against financial r=
+isks. In the unfortunate event of your passing, the insurance company pays =
+out a substantial sum to your family or loved ones.</p><p>The best part? By=
+ buying early, you can lock in your premiums, ensuring they're not affected=
+ by any future rate hikes.</p><p>If you've been considering a term plan, no=
+w is the perfect time to act. To assist you in the process, our advisory te=
+am at Ditto is here to help. Click on the <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/0100019095943986-0ac3=
+799b-1e14-494e-afaf-9eb2b413b752-000000/JnWDsPUkj2CF4QKqG38sqbtc4dA=3D381" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">link here</a> to book a FREE call with our IRDAI-certifie=
+d advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019095943986-0ac3799b-1e14-494e-af=
+af-9eb2b413b752-000000/uRDPuyp3D5LgGF4uofVvh9o8VLA=3D381" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019095943986-0ac3799b-1e14-494=
+e-afaf-9eb2b413b752-000000/VoFCLA0G69Dlqe_P3h655td-Ewk=3D381" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019095=
+943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/zUdyc2ps9wIZEAgU18MPajDi=
+6D4=3D381" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F3f4b1950-d09f-44df-b0dc-20d44af9f4d8%2F/1/010001=
+9095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/SGcS11yFXZtvGkrLkPQ7=
+TsgOg0w=3D381" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9095943986-0ac3799b-1e14-494e-afaf-9eb2b413b752-000000/NXGxCRR_nRCLN6z6Uz8D=
+wfEw1wo=3D381" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0785234946760113050==--

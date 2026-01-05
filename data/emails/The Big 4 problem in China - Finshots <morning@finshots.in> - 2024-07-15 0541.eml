@@ -1,0 +1,562 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:e349:0:b0:35f:cf9:1617 with SMTP id n9csp1512034wrj;
+        Sun, 14 Jul 2024 20:41:31 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG+4zvQrCaP+x47darOnZEpWtORASGOXtURIHUcMLHzBNP1MNooloJiNDS5S47lGNFTcsku
+X-Received: by 2002:a05:6102:549e:b0:48f:ee1b:5fdb with SMTP id ada2fe7eead31-490321039abmr20641667137.1.1721014890818;
+        Sun, 14 Jul 2024 20:41:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1721014890; cv=none;
+        d=google.com; s=arc-20160816;
+        b=kElNleEwIJptsy0+UCdlTCYj+cIzj5LdbhU7tFdFcxVcnlnSM9BYcW73Q7b0E4Es7u
+         i6eXZTDsoK30Pki3BNFHJapWBv45rEUYu5ZEw0epk+4zVbAat+w+Iy1X9omOXaOHZUWo
+         Z+ArNiW0mvrtB8J5kU+NyIkc2PbTF9rB9ZXqObhdX97Wz2URut3ZyW7TXysoly/L94Yp
+         5otWaB/hx/MDyI1l96b4aUwGuAS5a6bcO/oL3yxjF96AKRADQq23rGpljhySqynj7yOY
+         G7PZhqngCRbvEEaEQScTnLsnC+pnRNjDllDJHiqbtpUBoSAplEkmu6AjLbjnTo3tZmB4
+         ZqOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=FhC4x5vjPxVK67tpBOJ7BlpEOq63/gciGD66mnVwUP0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=DXLf3GrAD2WjmoBYT2lcce2sm3cubmz395L6uZrqeDdLtSmQ6BeK9xnEtb9PI+6Q2m
+         6WEVj9VSK9bztPES3g7uVtWPRRoeiDSnrV7BTwj1diOd48GLABvjfAxgYbfT35RMubVK
+         k4TActY2jn2kgrYa9e0zEWPL0zvISDXklYnGZPLQ/LSoa2ifrr47YfsmGspnbvL7nZ8e
+         70qW69ISKP5lA6XY415EJb+B1JYORiEantTyVVwxbfwYoOk9aMNHjOvF+JR3+X/N+PiZ
+         jAsKXjEpLDvKASjjFooHY//o4+OmIHAH+X+smFk7v91rSOio6gSF1+OQTJLcSGTOGB1i
+         yS2A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="m1X8IS6/";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Dj4JN06J;
+       spf=pass (google.com: domain of 01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@mailer.finshots.in
+Return-Path: <01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6b761a1a728si42852906d6.313.2024.07.14.20.41.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 14 Jul 2024 20:41:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="m1X8IS6/";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Dj4JN06J;
+       spf=pass (google.com: domain of 01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1721014890;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=PC9nXgGk8s0+LRgM8fuon5oIizMHCeRwni/y3OLKxxE=;
+	b=m1X8IS6/aZ9OofQyRdzLhF+dT+6HiOrAXrb041XdRhvJVX3ATdMQ2x81Zvyh0KW0
+	FigPj+rLqxE0z0h7eLeEydchotzYJtN/Z1TkuVE07YMN209+h+yTpMUapP1veGFZILh
+	dG0eP7gngoOfKb+64asqEUDEgEdXiMWZira9H+Z4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1721014890;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=PC9nXgGk8s0+LRgM8fuon5oIizMHCeRwni/y3OLKxxE=;
+	b=Dj4JN06J/i9B+yVtkLaDvINvoeFp33K3XBR09mggrjmPDsFmFDiik8B5XZcJaa+N
+	cXSNzSUar4FZn6n9ho1HnVTSinHAfPAp82UuTpimhjrq7RLELfJrJmza5MAC0Uxyf7O
+	gmZFZdgWVfYfZ/6PMUmVHCw73tHit8rNpUu3kpXM=
+Content-Type: multipart/alternative;
+ boundary="===============3393041220044043257=="
+MIME-Version: 1.0
+Subject: The Big 4 problem in China
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 15 Jul 2024 03:41:30 +0000
+Message-ID: <01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.15-23.251.230.211
+
+--===============3393041220044043257==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots, we see why China is auditing auditing giants like PwC 
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The Big Four auditing giants—Deloitte, PwC (PricewaterhouseCoopers), EY (Ernst &
+Young), and KPMG are in hot waters in China. 
+
+According to a Reuters report
+[https://www.reuters.com/world/china/china-dials-up-scrutiny-big-four-audit-firms-after-evergrande-probe-sources-say-2024-07-10/] 
+published last week, the Chinese Finance Ministry is tightening the noose around
+them. It is concerned about the quality of the work these firms are doing for
+the local Chinese companies that have appointed them as auditors. 
+
+Why is the Chinese government concerned you ask?
+
+Look, the primary responsibility of a financial auditor is to offer an unbiased
+assessment of a company's financial statements. The goal is to catch problems
+like inflated revenues, risky loans, excessive borrowing, and the like early on
+to prevent probable financial misinformation. 
+
+However, the government is now sceptical about whether the Big Four auditing
+firms are genuinely committed to uncovering dubious activities in the companies
+they audit. As a result, the government has been bombarding these firms with a
+barrage of questions and asking them to produce a mountain of documents.
+
+Now, you might be wondering why is the Chinese government acting so paranoid?
+
+Well, because, these efforts are intended to prevent another Evergrande-like
+crisis!
+
+So let’s take it from the top.
+
+In the mid-90s, Hui Ka Yan, the founder of China’s property behemoth,
+Evergrande, embarked on a journey that would make him one of China's wealthiest
+individuals. 
+
+By taking on substantial debt available at dirt-cheap rates, Hui expanded the
+company’s reach with thousands of real estate projects across China. 
+
+Eventually, the company went public in 2009, and by June 2023, it had owned land
+reserves totalling 190 square kilometres. 
+
+It is safe to say that Hui’s ambitious vision and aggressive expansion
+strategies quickly made Evergrande China's second-largest property developer. 
+
+Other than the easily accessible credit, what helped Hui and Evergrande was the
+cash at hand that came from pre-selling homes. For context, in 2021, nearly 90%
+of homes in China were sold before they were built.
+
+So yes, this strategy kept the cash flowing for years, allowing Evergrande to
+purchase new land and start new projects continuously.
+
+Everything was running like clockwork,
+
+But the tide actually turned against Hui and Evergrande in 2020 when the
+government, concerned about the sky-high debt levels in the property sector, 
+clamped down [https://finshots.in/archive/what-is-the-evergrande-crisis/] on
+what it saw as reckless lending. 
+
+In response, it introduced the "three red lines" policy, which limits
+debt-to-asset, debt-to-equity, and cash-to-short-term debt ratios. You don’t
+need to know what these ratios are. But think of them as numbers that measure a
+company's financial health and stability, ensuring they don't take on too much
+debt compared to their assets, equity, and available cash.
+
+And guess what?
+
+Evergrande breached all three red lines. Thereafter, the government and the
+banks closed all the debt taps for the property giant, leaving Evergrande and
+other developers scrambling.
+
+By 2021, Evergrande, which thrived on debt and revenues from pre-sales, could
+not repay interest on its staggering $300 billion debt. 
+
+It formally defaulted in December 2021, marking the start of a liquidity crisis.
+In other words, they had no money at hand. 
+
+And here is a thing about China's property market: It contributes between 20%
+and 30% to China's GDP. 
+
+And therefore, Evergrande’s downfall had a domino effect, threatening to
+destabilise the broader real estate sector and, by extension, the entire Chinese
+economy.
+
+And it’s not over yet. The repercussions of Evergrande's fall are still
+unfolding. For instance, prices for new homes in Chinese cities dropped by 1.3%
+year-on-year in August 2023, reflecting the turbulence in a sector that once
+drove China's growth and prosperity. 
+
+Now here’s the kicker. PwC was Evergrande's official auditor for almost 14 years
+until it resigned in early 2023. Precisely during the period when the company
+was accumulating those massive debts. 
+
+Apart from the mountain of debt, Evergrande, through its subsidiary Hengda,
+engaged in various accounting malpractices to inflate its revenues by
+approximately $78 billion between 2016 and 2020.
+
+And this created a misleading picture of Evergrande's financial stability and
+growth.
+
+Investors believed the company was more profitable and stable than it actually
+was. 
+
+With inflated revenues and assets, Evergrande secured more loans and funding.
+Not only this, the misstatements initially boosted market confidence in
+Evergrande, driving up its stock price. 
+
+Now, as an auditor, PwC was responsible for reviewing Evergrande's financial
+statements and ensuring they accurately represented the company's financial
+health. 
+
+But it never once raised a single concern, and this let Evergrande continue its
+fraudulent activities.
+
+And as a consequence, the Chinese Finance Ministry has held PwC responsible for
+failing to disclose Evergrande's real financial health. 
+
+Not only this, but PwC must also pay a hefty fine. 
+
+Here is an interesting fact: PwC made 400 million yuan from Evergrande and its
+subsidiaries in 14 years and now likely must pay a 1 billion yuan fine! That’s
+over ₹1100 crores 
+
+And do note that this thing with PwC is not an isolated case. 
+
+Here is another instance. 
+
+Deloitte was also fined $30.8 million last year for failing to properly assess
+China Huarong Asset Management's asset quality. And there are other similar
+instances where the Big Four firms didn’t disclose the actual financial health
+of the companies they were auditing in China, causing substantial financial
+fraud and thus harming the Chinese economy.
+
+So it’s no wonder then that the Chinese government is fighting back. 
+
+Chinese companies, especially state-owned enterprises, are now relieving PwC of
+their duties and switching to other auditors.
+
+Also, China's stock market regulator has fined Evergrande Group 4.2 billion yuan
+($333.4 million) for allegedly falsifying its revenue and deceiving its
+investors and lenders about the company's financial health. 
+
+And as you may already know Evergrande is being liquidated in a bid to recoup
+what’s left. But the question remains: Will the Big Four firms be able to regain
+the trust they once wielded in China?
+
+Well, we will have to wait and see.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20the%20Big%204%20is%20in%20hot%20waters%20in%20China%20https://finshots.in/archive/the-big-4-problem-in-china/]
+, LinkedIn [
+https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/the-big-4-problem-in-china/] 
+and X.
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/the-big-4-problem-in-china/&via=finshots&text=An%20explainer%20on%20why%20the%20Big%204%20is%20in%20hot%20waters%20in%20China]
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============3393041220044043257==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000/SNZrPTufdZze8SlAGxIbR=
+MDrRnY=3D382"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Big 4 problem in China</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/auditing-fi=
+rms.jpg" alt=3D"The Big 4 problem in China | Finshots Daily Newsletter" sty=
+le=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots, we see why China is auditing auditing =
+giants like PwC </em></p><!--kg-card-begin: hr--><hr style=3D"border:0; bor=
+der-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:r=
+elative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card=
+-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; m=
+argin:0.5em 0 0.2em">The Story</h3><p>The Big Four auditing giants=E2=80=94=
+Deloitte, PwC (PricewaterhouseCoopers), EY (Ernst &amp; Young), and KPMG ar=
+e in hot waters in China. </p><p>According to a <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fworld%2Fchina%2Fc=
+hina-dials-up-scrutiny-big-four-audit-firms-after-evergrande-probe-sources-=
+say-2024-07-10%2F/1/01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-0=
+00000/MhyqGNu0jXgN1n0r1hcQE2WF7WU=3D382" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Reuters report</=
+a> published last week, the Chinese Finance Ministry is tightening the noos=
+e around them. It is concerned about the quality of the work these firms ar=
+e doing for the local Chinese companies that have appointed them as auditor=
+s. </p><p>Why is the Chinese government concerned you ask?</p><p>Look, the =
+primary responsibility of a financial auditor is to offer an unbiased asses=
+sment of a company's financial statements. The goal is to catch problems li=
+ke inflated revenues, risky loans, excessive borrowing, and the like early =
+on to prevent probable financial misinformation. </p><p>However, the govern=
+ment is now sceptical about whether the Big Four auditing firms are genuine=
+ly committed to uncovering dubious activities in the companies they audit. =
+As a result, the government has been bombarding these firms with a barrage =
+of questions and asking them to produce a mountain of documents.</p><p>Now,=
+ you might be wondering why is the Chinese government acting so paranoid?</=
+p><p>Well, because, these efforts are intended to prevent another Evergrand=
+e-like crisis!</p><p>So let=E2=80=99s take it from the top.</p><p>In the mi=
+d-90s, Hui Ka Yan, the founder of China=E2=80=99s property behemoth, Evergr=
+ande, embarked on a journey that would make him one of China's wealthiest i=
+ndividuals. </p><p>By taking on substantial debt available at dirt-cheap ra=
+tes, Hui expanded the company=E2=80=99s reach with thousands of real estate=
+ projects across China. </p><p>Eventually, the company went public in 2009,=
+ and by June 2023, it had owned land reserves totalling 190 square kilometr=
+es. </p><p>It is safe to say that Hui=E2=80=99s ambitious vision and aggres=
+sive expansion strategies quickly made Evergrande China's second-largest pr=
+operty developer. </p><p>Other than the easily accessible credit, what help=
+ed Hui and Evergrande was the cash at hand that came from pre-selling homes=
+. For context, in 2021, nearly 90% of homes in China were sold before they =
+were built.</p><p>So yes, this strategy kept the cash flowing for years, al=
+lowing Evergrande to purchase new land and start new projects continuously.=
+</p><p>Everything was running like clockwork,</p><p>But the tide actually t=
+urned against Hui and Evergrande in 2020 when the government, concerned abo=
+ut the sky-high debt levels in the property sector, <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhat-is=
+-the-evergrande-crisis%2F/1/01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989=
+c9ea07-000000/UILxf_TF_BSa5xIFrQqvop3tpEk=3D382" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">clamped =
+down</a> on what it saw as reckless lending. </p><p>In response, it introdu=
+ced the "three red lines" policy, which limits debt-to-asset, debt-to-equit=
+y, and cash-to-short-term debt ratios. You don=E2=80=99t need to know what =
+these ratios are. But think of them as numbers that measure a company's fin=
+ancial health and stability, ensuring they don't take on too much debt comp=
+ared to their assets, equity, and available cash.</p><p>And guess what?</p>=
+<p>Evergrande breached all three red lines. Thereafter, the government and =
+the banks closed all the debt taps for the property giant, leaving Evergran=
+de and other developers scrambling.</p><p>By 2021, Evergrande, which thrive=
+d on debt and revenues from pre-sales, could not repay interest on its stag=
+gering $300 billion debt. </p><p>It formally defaulted in December 2021, ma=
+rking the start of a liquidity crisis. In other words, they had no money at=
+ hand. </p><p>And here is a thing about China's property market: It contrib=
+utes between 20% and 30% to China's GDP. </p><p>And therefore, Evergrande=
+=E2=80=99s downfall had a domino effect, threatening to destabilise the bro=
+ader real estate sector and, by extension, the entire Chinese economy.</p><=
+p>And it=E2=80=99s not over yet. The repercussions of Evergrande's fall are=
+ still unfolding. For instance, prices for new homes in Chinese cities drop=
+ped by 1.3% year-on-year in August 2023, reflecting the turbulence in a sec=
+tor that once drove China's growth and prosperity. </p><p>Now here=E2=80=99=
+s the kicker. PwC was Evergrande's official auditor for almost 14 years unt=
+il it resigned in early 2023. Precisely during the period when the company =
+was accumulating those massive debts. </p><p>Apart from the mountain of deb=
+t, Evergrande, through its subsidiary Hengda, engaged in various accounting=
+ malpractices to inflate its revenues by approximately $78 billion between =
+2016 and 2020.</p><p>And this created a misleading picture of Evergrande's =
+financial stability and growth.</p><p>Investors believed the company was mo=
+re profitable and stable than it actually was. <br><br>With inflated revenu=
+es and assets, Evergrande secured more loans and funding. Not only this, th=
+e misstatements initially boosted market confidence in Evergrande, driving =
+up its stock price. </p><p>Now, as an auditor, PwC was responsible for revi=
+ewing Evergrande's financial statements and ensuring they accurately repres=
+ented the company's financial health. </p><p>But it never once raised a sin=
+gle concern, and this let Evergrande continue its fraudulent activities.</p=
+><p>And as a consequence, the Chinese Finance Ministry has held PwC respons=
+ible for failing to disclose Evergrande's real financial health. </p><p>Not=
+ only this, but PwC must also pay a hefty fine. </p><p>Here is an interesti=
+ng fact: PwC made 400 million yuan from Evergrande and its subsidiaries in =
+14 years and now likely must pay a 1 billion yuan fine! That=E2=80=99s over=
+ <strong>=E2=82=B9</strong>1100 crores </p><p>And do note that this thing w=
+ith PwC is not an isolated case. </p><p>Here is another instance. </p><p>De=
+loitte was also fined $30.8 million last year for failing to properly asses=
+s China Huarong Asset Management's asset quality. And there are other simil=
+ar instances where the Big Four firms didn=E2=80=99t disclose the actual fi=
+nancial health of the companies they were auditing in China, causing substa=
+ntial financial fraud and thus harming the Chinese economy.</p><p>So it=E2=
+=80=99s no wonder then that the Chinese government is fighting back. </p><p=
+>Chinese companies, especially state-owned enterprises, are now relieving P=
+wC of their duties and switching to other auditors.</p><p>Also, China's sto=
+ck market regulator has fined Evergrande Group 4.2 billion yuan ($333.4 mil=
+lion) for allegedly falsifying its revenue and deceiving its investors and =
+lenders about the company's financial health. </p><p>And as you may already=
+ know Evergrande is being liquidated in a bid to recoup what=E2=80=99s left=
+. But the question remains: Will the Big Four firms be able to regain the t=
+rust they once wielded in China?</p><p>Well, we will have to wait and see.<=
+/p><p>Until then=E2=80=A6</p><p><em>Don't forget to share this story on <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsap=
+p.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520the%2520Big%25204=
+%2520is%2520in%2520hot%2520waters%2520in%2520China%2520https:%2F%2Ffinshots=
+.in%2Farchive%2Fthe-big-4-problem-in-china%2F/1/01000190b47b2f0f-943c15e1-b=
+3e2-47c7-8147-b2b989c9ea07-000000/vAVMXyl0flCRcfqpRpnDgisnyIo=3D382" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fthe-big-4-problem-in-china%2F/1/01000190b=
+47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000/-GMuz172F_xFSCmzXaEJHrB=
+RsZ8=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fthe-big-4-problem-in-china%2F%26via=
+=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520the%2520Big%25204%=
+2520is%2520in%2520hot%2520waters%2520in%2520China/1/01000190b47b2f0f-943c15=
+e1-b3e2-47c7-8147-b2b989c9ea07-000000/72nRbqmnIjhEf1QEnAqKYgOB3qA=3D382" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">X.</a></em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp =
+Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190b47=
+b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000/woQXebMCk3WgYZzJoKuTf3Fmv=
+ew=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">here</a> to follow us and get your daily financ=
+ial fix in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:0=
+; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posit=
+ion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg=
+-card-end: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to-increase=
+-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=
+=9A=A8Term Life Insurance Prices are About to INCREASE!</h3><!--kg-card-beg=
+in: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn=
+.finshots.app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" =
+class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; =
+max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>A pro=
+minent insurer is set to raise their term insurance rates in the next few w=
+eeks. This means if you don=E2=80=99t secure a term plan now, your premiums=
+ could significantly go up!</p><p>Here=E2=80=99s why this matters: When you=
+ purchase a term life insurance policy, you pay a premium or a small fee ea=
+ch year to protect against financial risks. In the unfortunate event of you=
+r passing, the insurance company pays out a substantial sum to your family =
+or loved ones.</p><p>The best part? By buying early, you can lock in your p=
+remiums, ensuring they're not affected by any future rate hikes.</p><p>If y=
+ou've been considering a term plan, now is the perfect time to act. To assi=
+st you in the process, our advisory team at Ditto is here to help. Click on=
+ the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fdit=
+to.sh%2F6zcpdu/1/01000190b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-0000=
+00/kXLU7M0ica0iHTK-ZKoQtsIMBmQ=3D382" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">link here</a> to bo=
+ok a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190b47b2f0f-943c15e1-b3e2-47c7-81=
+47-b2b989c9ea07-000000/T38LC9r9XJkJ-U35Ttyo8XHr5WY=3D382" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190b47b2f0f-943c15e1-b3e2-47c=
+7-8147-b2b989c9ea07-000000/bP6MGt4KPVqLYpkN0ZTFLNRs3wk=3D382" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190b4=
+7b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000/feiK2Es-s73QHTKkMVEq9w6p=
+77w=3D382" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe860383f-728a-44bb-abe9-852240839ab8%2F/1/010001=
+90b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000/mu_bytRWWt-eBHAuntl_=
+dKgABeg=3D382" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90b47b2f0f-943c15e1-b3e2-47c7-8147-b2b989c9ea07-000000/-h_2AP7uayMlb5tx6iUK=
+B5wYuL4=3D382" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3393041220044043257==--

@@ -1,0 +1,777 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:e349:0:b0:35f:cf9:1617 with SMTP id n9csp452488wrj;
+        Thu, 11 Jul 2024 23:43:39 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGRYbkf9CJnfPJJkl1lhM/VMJyFO8ognsvYhXNkxiC4CPlsUPY23I68/MOK2OdcPmP0p0v6
+X-Received: by 2002:a05:6214:2a49:b0:6b0:90b4:1ca9 with SMTP id 6a1803df08f44-6b61bc836b6mr123009966d6.6.1720766619373;
+        Thu, 11 Jul 2024 23:43:39 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1720766619; cv=none;
+        d=google.com; s=arc-20160816;
+        b=T+yjfrB8hnBhWSVg1sHJB4uaojs37RSqWCWYcYxRLwzK3wpfHjxIEZ0UtbGHXp9KhI
+         KZI6xAREro/vXHtN7JLqNVzfZzsnR0KiTfkltBo8s2wmuHjYcfKaN5OJfUOMm4K+5hX7
+         Uo0OY/zU56nIfJS3L0g0OnU+r9xT1XyHXY8kXR8bYXMgzaaSkD42Ns9JTzYbWwXYzfrN
+         62otjwFVvFj1pwpxXcMxsK2WKf6DT8ui8ptaTEkqqyDcQX+w1uaJ64NmiEaedeKmnU4w
+         4m171B3HnorEHluaJS1Q4NzcwijHpg0FbJ1/6GI0TotqRJqboblKgWFeAHo9XgugQ2cN
+         ZB5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=PmDcRSYkv6MeXaARQmqkaWpz40aEda/l0NICcefTiPw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Hqw94KUQsm8wNVDHWIHM0/zGRiqvOxDUSFe7e2iAbBROjm4xPgeCCNigSDU4LYjdaT
+         aaRWJCjL8I8HQ1qCJquXIxNcrDp1wIGK1x2GscaXgi/jv5oo73IUViHBDOA5Sg3xIkZc
+         5sLd2C5uqWyx26sY1zdh/eX10dJ0l+c3tR8xNjIm++A5/PKTh6lE9ryC3qOOVBhDfQ6k
+         1DKGvbXfJgerv9yixkh03Eb/wFbm6+Lm4LcNoXwbvnbYl/lAPyYcn3v6/wPaw/PKMQvN
+         0ds/5EuJYG692Ip89ogSjdKb5EIlnyb+FtRWx+HMSd25BeCExKwIv3Olk4rfz9ZJrTRY
+         VXiA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bTJyL7wV;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=j2DAEzsI;
+       spf=pass (google.com: domain of 01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@mailer.finshots.in
+Return-Path: <01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6b61baf375esi87227156d6.539.2024.07.11.23.43.39
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 11 Jul 2024 23:43:39 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bTJyL7wV;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=j2DAEzsI;
+       spf=pass (google.com: domain of 01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1720766619;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=0BOi7MF+RpExqcN31ynPcUNKAs47ocpAcfophbipmbI=;
+	b=bTJyL7wVTBccI4MsVu3+4EIFyJSPjio2gcvfZxgdNFxnG5sJMVnU27tpI2WKVIYi
+	Ne5EaD1SRf3IB+OTeU/OrFwiTXwZUbUjQbV2+r2iuK3hlagrd81ZTpOl3XRBKW0NyrZ
+	YNV+XBYBh7roItguuHt7unfQAPq8TZSMKgBGx7Go=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1720766619;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=0BOi7MF+RpExqcN31ynPcUNKAs47ocpAcfophbipmbI=;
+	b=j2DAEzsI0Gon7sjMWGXl8SF+g6fEntO+1fDFv9KcMLmVxGNK9xZGbjHMLab9pxZc
+	jdqSBmg9f8KKtQetDVuNrfL/sDgQg19IoqUKs+Ze+5YEGyz6PUbOCN9bjPAlK7CxuTZ
+	LGd+j73xprVLEvVZs0w51ZumhuUmi11+vvhB2gDo=
+Content-Type: multipart/alternative;
+ boundary="===============6338885670825281832=="
+MIME-Version: 1.0
+Subject: Could SEBI's new proposal unintentionally favour BSE over NSE?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 12 Jul 2024 06:43:38 +0000
+Message-ID: <01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.12-23.251.230.210
+
+--===============6338885670825281832==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots, we tell you about a plausible new SEBI proposal that could
+give BSE an unfair advantage over NSE in the derivatives market.
+
+But before we begin, if you're someone who loves to keep tabs on what's
+happening in the world of business and finance, then hit subscribe
+[https://finshots.in/?utm_source=finshots&utm_medium=newsletter#subscribe] if
+you haven't already. If you’re already a subscriber or you’re reading this on
+the app, you can just go ahead and read the story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+You probably already know this, but the rise of derivatives trading in India has
+market regulator SEBI (Securities and Exchange Board of India) quite worried.
+
+For the uninitiated, a derivative is a financial instrument whose value is
+derived from an underlying asset, such as a stock, commodity or index. Traders
+use derivatives to speculate on price changes or hedge their risk from losses on
+other assets they own. And futures and options (F&O) are the most common types
+of derivatives trading.
+
+Here’s an example.
+
+You believe Stock X, currently at ₹50, will rise. You enter a futures contract
+to buy 100 shares at ₹50 each in three months using leverage, meaning you only
+pay a small upfront margin. If Stock X rises to ₹60, you profit ₹1,000 (100
+shares x ₹10 gain). If it falls to ₹40, you lose ₹1,000, but your initial margin
+amplifies the impact of gains or losses.
+
+And these derivatives have been skyrocketing of late. For context, the 
+derivative turnover has jumped
+[https://www.moneycontrol.com/news/business/markets/mc-exclusive-fo-crackdown-only-one-weekly-options-contract-per-exchange-min-lot-size-rs-20-30-lakh-derivatives-panel-suggests-12765081.html] 
+from ₹210 trillion in FY18 to ₹500 trillion in FY24. The participation has
+skyrocketed too, with F&O segment participation increasing to 9.6 million in
+FY24, which is over 40% more than the previous year.
+
+You may be led to believe that this popularity is a byproduct of consumer
+success. That people who trade futures walk away with loads of money. However, 9
+out of 10 individual traders in equity F&O incur losses, according to a SEBI
+study. In fact, the average loss
+[https://www.business-standard.com/markets/news/is-the-upcoming-sebi-meeting-on-f-o-spooking-the-markets-what-analysts-say-124071000363_1.html] 
+for these traders was a whopping ₹1.1 lakh in FY22.
+
+So, you can imagine why it has got SEBI looking hot and bothered. It’s been
+trying to rein in derivatives trading in India for a while now.
+
+For instance, in the past, SEBI has asked brokers to prominently disclose the
+risks associated with trading derivatives on their websites. It has also cracked
+down on "finfluencers" who contribute to the buzz around derivatives, especially
+among younger investors. While some influencers spread financial education,
+others give unauthorised trading advice, making futures and options a buzzword
+in India.
+
+But now, SEBI is contemplating getting even stricter. It’s concerned that the
+current market conditions may be encouraging small investors to take on more
+risk than they can handle. And that’s exactly why SEBI’s working group
+[https://www.business-standard.com/markets/news/is-the-upcoming-sebi-meeting-on-f-o-spooking-the-markets-what-analysts-say-124071000363_1.html]
+, formed to suggest measures to enhance investor protection and risk management
+in the derivatives segment, will meet on Monday to discuss new proposals.
+
+And the chatter around this upcoming meeting suggests that the proposals
+[https://www.moneycontrol.com/news/business/markets/mc-exclusive-fo-crackdown-only-one-weekly-options-contract-per-exchange-min-lot-size-rs-20-30-lakh-derivatives-panel-suggests-12765081.html] 
+include increasing the lot sizes for option contracts (for stocks) from ₹5 lakh
+to up to ₹30 lakh. For context, buying an option contract is a promise to buy or
+sell an asset like a stock at a predetermined price before an agreed date or the
+expiry. Without getting into the technicalities, let’s just say that increasing
+lot size could make it unaffordable for small traders to trade in the
+derivatives market.
+
+Another proposal on the cards could be to restrict options contracts to one
+contract per stock exchange or one contract expiry per exchange per week. Once
+again, you don’t have to know a lot about expiry, but just know that this will
+offer fewer opportunities for people to trade these instruments.
+
+In summary, this could be a huge volume dampener
+[https://the-ken.com/kaching/the-fo-squeeze-is-on-its-way-many-will-be-hurt/?utm_source=web&utm_medium=homepage&utm_campaign=con_1_unit_1] 
+for Indian derivatives trading, potentially hurting the revenues and profit
+margins of stock brokers, whose profits have soared due to increased derivatives
+trading. It could also be a significant setback for stock exchanges.
+
+But in all this, one party might stand to benefit from SEBI’s new proposals. And
+that folks, is BSE. Over the years, BSE has been trying to increase its market
+share in the Indian derivatives market but has always lagged behind NSE despite
+decades of efforts. To put things in perspective, it just commands a measly 20%
+[https://www.business-standard.com/markets/news/bse-now-corners-a-fifth-of-derivatives-market-share-amid-wider-acceptance-124050100832_1.html] 
+of the derivatives market in terms of average daily trading volume, while the
+rest is NSE’s playfield.
+
+But guess what? SEBI’s rumoured proposal could be BSE's chance to shine.
+
+How’s that, you ask?
+
+Well, before we answer that, there’s another question that needs to be answered.
+And that is ― Despite being over a century older than NSE, how does BSE have
+such a low penetration in the derivatives market?
+
+Well, let’s rewind a bit.
+
+You see, the Bombay Stock Exchange (now BSE) was set up in 1875
+[https://www.cnbctv18.com/market/backstory-the-setting-up-of-the-national-stock-exchange-30-years-ago-12487172.htm] 
+as The Native Share and Stock Brokers Association. And until 1992, it was the
+undisputed centre for stock trading in India, with a powerful set of brokers
+controlling trading. This dominance meant that other regional exchanges played
+minor roles while BSE accounted for 70% of all trading in India.
+
+But the Harshad Mehta scam
+[https://www.cnbctv18.com/market/scam-1992-harshad-mehta-scam-explained-7417101.htm] 
+changed everything. Mehta, a powerful BSE broker, colluded with other brokers
+and several Indian and foreign banks to defraud the stock market of crores of
+Rupees, fuelling a disguised stock market rally. This prompted the government to
+clean up the financial system, even if it meant taking on the powerful broker
+cartel [https://www.thebanker.com/Decade-of-reform-1086130800].
+
+And as American economist Milton Friedman once said, “The concentration of power
+in any one person or group is dangerous”, the government felt that India needed
+another stock exchange to break free from BSE’s hegemony.
+
+So, it roped in a bunch of Indian financial institutions, including LIC, SBI,
+IFCI and IDFC, along with some global ones, to promote a new stock exchange ―
+the National Stock Exchange (NSE). In 1994, NSE was up and running, ready to
+trade.
+
+And what set it apart was its fresh approach. It was India’s first
+computer-driven stock exchange
+[https://www.marketfeed.com/read/en/how-nse-beat-bse-to-become-indias-top-stock-exchange]
+, allowing NSE to set up trading terminals across the country and let traders
+place orders electronically. In contrast, BSE had to wait a few years before
+fully transitioning to electronic trading, which was a key factor in NSE gaining
+a competitive edge. By 1995, NSE became India’s largest stock exchange
+[https://www.business-standard.com/article/specials/india-at-75-20-milestones-for-indian-markets-between-1995-and-2002-122081001557_1.html]
+, surpassing BSE’s trading volumes and demonstrating the success of
+electronic-based trading.
+
+But NSE didn’t stop there. It invested heavily in upgrading its trading systems
+and pioneered several strategic innovations.
+
+For instance, NSE was the first to introduce automated and paperless trading in
+the Indian market. It set up the first depository — the National Securities
+Depository Ltd. (NSDL), which initiated the demat revolution by digitising
+physical share certificates and other securities. This lowered the cost of
+equity ownership and made investing and trading in stock markets highly
+transparent and efficient. NSE also established a clearing corporation (NSE
+Clearing Limited) to reduce trading and settlement risks.
+
+So retail investors were naturally attracted to NSE. And when both stock
+exchanges entered the derivatives market in the year 2000, traders preferred NSE
+over BSE. For one, BSE’s derivatives never became popular among traders because
+of higher lot sizes
+[https://www.samco.in/knowledge-center/articles/the-launch-of-bse-sensex-fno/],
+making it expensive. And two, NSE’s higher trading volume made it easier for
+traders to find buyers and sellers for their shares, providing more liquidity.
+And if traders preferred to trade in the equity segment on one stock exchange,
+it was a given that they’d trade on the same one for derivatives.
+
+So, over the years, it was only natural for NSE to gain an upper hand over BSE,
+not just in the derivatives segment but in all aspects of stock trading.
+
+Now, it’s not as if BSE has not tried to up its game.
+
+In 2011
+[https://economictimes.indiatimes.com/markets/stocks/news/bse-faces-arduous-climb-in-renewed-derivatives-push/articleshow/100289063.cms?from=mdr]
+, BSE tried to relaunch its derivatives segment by incentivising brokers to drum
+up trader interest. But nearly a decade later, it had to wind up this scheme as
+it failed to spur broader participation from retail and institutional traders.
+
+But failure didn’t set it back. Last year, BSE relaunched
+[https://www.livemint.com/market/stock-market-news/bse-relaunches-sensex-bankex-derivative-contracts-with-reduced-lot-size-new-expiry-cycle-11684141397153.html] 
+its SENSEX and BANKEX derivatives contracts. It kept the lot size and
+transaction charges low and ensured that the expiry of its contracts didn’t fall
+on the same day as NSE’s. This helped bring in product differentiation.
+
+BSE also reduced the tick size
+[https://www.cnbctv18.com/market/nse-lowers-tick-size-1-paisa-stocks-below-rs-250-from-june-10-bse-explainer-liquidity-19418016.htm] 
+of its regular stock trading to 1 paisa for stocks costing below ₹100. A tick
+size is the minimum price difference between two consecutive buy and sell
+prices. And a smaller tick size allows for finer price adjustments and
+potentially more precise price discovery, boosting its stock trading volumes and
+indirectly its derivative volumes.
+
+The irony though? All of this was under the leadership of its MD & CEO 
+Sundararaman Ramamurthy
+[https://www.businesstoday.in/magazine/deep-dive/story/bses-shifting-gears-under-md-ceo-sundararaman-ramamurthy-asias-oldest-stock-exchange-is-looking-to-reclaim-lost-ground-424450-2024-04-05]
+, the man who was part of the founding team of NSE, BSE’s nemesis. Under his
+leadership, BSE’s share in the derivatives segment skyrocketed from nearly
+nothing to 20% in just a year!
+
+And now, it has another chance to up its game ― SEBI’s new proposal.
+
+Look, SEBI’s new proposal could mean asking exchanges to choose one derivative
+contract expiry per week. NSE’s NIFTY and Bank NIFTY are its two most actively
+traded contracts. Besides, the equity options segment is an important revenue
+source for NSE, accounting for four-fifths
+[https://the-ken.com/kaching/the-fo-squeeze-is-on-its-way-many-will-be-hurt/?utm_source=web&utm_medium=homepage&utm_campaign=con_1_unit_1] 
+of its transaction revenue. But if NSE is asked to choose between its two most
+important contracts, it won’t be able to offer both contracts on weekly
+expiries. That will significantly shift trading volumes
+[https://www.cnbctv18.com/market/stocks/bse-share-price-may-gain-from-sebi-proposal-to-curb-option-contracts-expiry-19440895.htm] 
+from NSE’s derivatives contracts to BSE’s nascent derivatives contracts, mainly
+the SENSEX derivatives contracts.
+
+In fact, Rajesh Baheti, Managing Director at the Mumbai-based broking firm
+Crosseas Capital Services, told CNBC-TV18 that this could actually give "BSE a
+chance to become 50% of the [derivatives] market and not by a very fair means.”
+
+So yeah, SEBI’s new proposal could be a blessing in disguise for BSE, which has
+been trying to catch up with NSE for decades. But these recommendations still
+need to pass through a handful of discussions and consultations before being
+approved by SEBI.
+
+And we’ll just have to wait and see if this prediction comes true for BSE and if
+luck finally smiles upon it.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20a%20new%20SEBI%20proposal%20might%20unintentionally%20hand%20over%20a%20part%20of%20NSE's%20derivatives%20trading%20market%20share%20to%20BSE.%20https://finshots.in/archive/sebi-proposal-derivatives-f-o-bse-nse-market-share/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/sebi-proposal-derivatives-f-o-bse-nse-market-share/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sebi-proposal-derivatives-f-o-bse-nse-market-share/&via=finshots&text=An%20explainer%20on%20how%20a%20new%20SEBI%20proposal%20might%20unintentionally%20hand%20over%20a%20part%20of%20NSE's%20derivatives%20trading%20market%20share%20to%20BSE.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============6338885670825281832==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/HEWSQYE0LQVb7M0Acu7kz=
+A_nWFc=3D382"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Could SEBI's new proposal unintentionally favour BSE over NSE?</h=
+4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/NSE-vs-BSE.=
+jpg" alt=3D"Could SEBI's new proposal unintentionally favour BSE over NSE? =
+| Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots, we tell you about a plausible new SEBI=
+ proposal that could give BSE an unfair advantage over NSE in the derivativ=
+es market.</em></p><p>But before we begin, if you're someone who loves to k=
+eep tabs on what's happening in the world of business and finance, then <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in=
+%2F%3Futm_source=3Dfinshots%26utm_medium=3Dnewsletter%23subscribe/1/0100019=
+0a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/GJ8ssaTFEIedA82gT8QOp=
+yZF4Qk=3D382" rel=3D"noopener noreferrer" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">hit subscribe</=
+a> if you haven't already. If you=E2=80=99re already a subscriber or you=E2=
+=80=99re reading this on the app, you can just go ahead and read the story.=
+</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3=
+e9ed; display:block; height:1px; padding:0; position:relative; width:100%; =
+margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"=
+the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=
+The Story</h3><p>You probably already know this, but the rise of derivative=
+s trading in India has market regulator SEBI (Securities and Exchange Board=
+ of India) quite worried.</p><p>For the uninitiated, a derivative is a fina=
+ncial instrument whose value is derived from an underlying asset, such as a=
+ stock, commodity or index. Traders use derivatives to speculate on price c=
+hanges or hedge their risk from losses on other assets they own. And future=
+s and options (F&amp;O) are the most common types of derivatives trading.</=
+p><p>Here=E2=80=99s an example.</p><p>You believe Stock X, currently at =E2=
+=82=B950, will rise. You enter a futures contract to buy 100 shares at =E2=
+=82=B950 each in three months using leverage, meaning you only pay a small =
+upfront margin. If Stock X rises to =E2=82=B960, you profit =E2=82=B91,000 =
+(100 shares x =E2=82=B910 gain). If it falls to =E2=82=B940, you lose =E2=
+=82=B91,000, but your initial margin amplifies the impact of gains or losse=
+s.</p><p>And these derivatives have been skyrocketing of late. For context,=
+ the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.moneycontrol.com%2Fnews%2Fbusiness%2Fmarkets%2Fmc-exclusive-fo-crackdown-o=
+nly-one-weekly-options-contract-per-exchange-min-lot-size-rs-20-30-lakh-der=
+ivatives-panel-suggests-12765081.html/1/01000190a5aedd1d-bc972d79-b2df-41af=
+-a496-4fe5385ae2c1-000000/rVJciMCw9CqVb2gvGAMKEv2hkOg=3D382" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">derivative turnover has jumped</a> from =E2=82=B9210 trillion in FY18 t=
+o =E2=82=B9500 trillion in FY24. The participation has skyrocketed too, wit=
+h F&amp;O segment participation increasing to 9.6 million in FY24, which is=
+ over 40% more than the previous year.</p><p>You may be led to believe that=
+ this popularity is a byproduct of consumer success. That people who trade =
+futures walk away with loads of money. However, 9 out of 10 individual trad=
+ers in equity F&amp;O incur losses, according to a SEBI study. In fact, the=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bus=
+iness-standard.com%2Fmarkets%2Fnews%2Fis-the-upcoming-sebi-meeting-on-f-o-s=
+pooking-the-markets-what-analysts-say-124071000363_1.html/1/01000190a5aedd1=
+d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/3vv_z0YK6_iP2q0xN1dBkLihUCQ=
+=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">average loss</a> for these traders was a whopping=
+ =E2=82=B91.1 lakh in FY22.</p><p>So, you can imagine why it has got SEBI l=
+ooking hot and bothered. It=E2=80=99s been trying to rein in derivatives tr=
+ading in India for a while now.</p><p>For instance, in the past, SEBI has a=
+sked brokers to prominently disclose the risks associated with trading deri=
+vatives on their websites. It has also cracked down on "finfluencers" who c=
+ontribute to the buzz around derivatives, especially among younger investor=
+s. While some influencers spread financial education, others give unauthori=
+sed trading advice, making futures and options a buzzword in India.</p><p>B=
+ut now, SEBI is contemplating getting even stricter. It=E2=80=99s concerned=
+ that the current market conditions may be encouraging small investors to t=
+ake on more risk than they can handle. And that=E2=80=99s exactly why <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-=
+standard.com%2Fmarkets%2Fnews%2Fis-the-upcoming-sebi-meeting-on-f-o-spookin=
+g-the-markets-what-analysts-say-124071000363_1.html/2/01000190a5aedd1d-bc97=
+2d79-b2df-41af-a496-4fe5385ae2c1-000000/QmHLwElZu9Zchj0BVGkbpn_rVIY=3D382" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">SEBI=E2=80=99s working group</a>, formed to suggest measu=
+res to enhance investor protection and risk management in the derivatives s=
+egment, will meet on Monday to discuss new proposals.</p><p>And the chatter=
+ around this upcoming meeting suggests that the <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbusin=
+ess%2Fmarkets%2Fmc-exclusive-fo-crackdown-only-one-weekly-options-contract-=
+per-exchange-min-lot-size-rs-20-30-lakh-derivatives-panel-suggests-12765081=
+.html/2/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/nxUGPb=
+CSiyw8ti-EorRqmHQbjg8=3D382" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">proposals</a> include increa=
+sing the lot sizes for option contracts (for stocks) from =E2=82=B95 lakh t=
+o up to =E2=82=B930 lakh. For context, buying an option contract is a promi=
+se to buy or sell an asset like a stock at a predetermined price before an =
+agreed date or the expiry. Without getting into the technicalities, let=E2=
+=80=99s just say that increasing lot size could make it unaffordable for sm=
+all traders to trade in the derivatives market.</p><p>Another proposal on t=
+he cards could be to restrict options contracts to one contract per stock e=
+xchange or one contract expiry per exchange per week. Once again, you don=
+=E2=80=99t have to know a lot about expiry, but just know that this will of=
+fer fewer opportunities for people to trade these instruments.</p><p>In sum=
+mary, this could be a huge <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fthe-ken.com%2Fkaching%2Fthe-fo-squeeze-is-on-its-way-man=
+y-will-be-hurt%2F%3Futm_source=3Dweb%26utm_medium=3Dhomepage%26utm_campaign=
+=3Dcon_1_unit_1/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000=
+000/ps20jyAKiXLyUPmT0nQijW4L5W4=3D382" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">volume dampener</a=
+> for Indian derivatives trading, potentially hurting the revenues and prof=
+it margins of stock brokers, whose profits have soared due to increased der=
+ivatives trading. It could also be a significant setback for stock exchange=
+s.</p><p>But in all this, one party might stand to benefit from SEBI=E2=80=
+=99s new proposals. And that folks, is BSE. Over the years, BSE has been tr=
+ying to increase its market share in the Indian derivatives market but has =
+always lagged behind NSE despite decades of efforts. To put things in persp=
+ective, it just commands <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.business-standard.com%2Fmarkets%2Fnews%2Fbse-now-corne=
+rs-a-fifth-of-derivatives-market-share-amid-wider-acceptance-124050100832_1=
+.html/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/QUTm9a=
+kBiZNIp97JhWMFOC-IhV0=3D382" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">a measly 20%</a> of the deri=
+vatives market in terms of average daily trading volume, while the rest is =
+NSE=E2=80=99s playfield.</p><p>But guess what? SEBI=E2=80=99s rumoured prop=
+osal could be BSE's chance to shine.</p><p>How=E2=80=99s that, you ask?</p>=
+<p>Well, before we answer that, there=E2=80=99s another question that needs=
+ to be answered. And that is =E2=80=95 Despite being over a century older t=
+han NSE, how does BSE have such a low penetration in the derivatives market=
+?</p><p>Well, let=E2=80=99s rewind a bit.</p><p>You see, the Bombay Stock E=
+xchange (now BSE) was <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.cnbctv18.com%2Fmarket%2Fbackstory-the-setting-up-of-the-n=
+ational-stock-exchange-30-years-ago-12487172.htm/1/01000190a5aedd1d-bc972d7=
+9-b2df-41af-a496-4fe5385ae2c1-000000/1-3Cbye8sxtg5gpdkAvPBQn27e4=3D382" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">set up in 1875</a> as The Native Share and Stock Brokers Ass=
+ociation. And until 1992, it was the undisputed centre for stock trading in=
+ India, with a powerful set of brokers controlling trading. This dominance =
+meant that other regional exchanges played minor roles while BSE accounted =
+for 70% of all trading in India.</p><p>But <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2Fmarket%2Fscam-1992-ha=
+rshad-mehta-scam-explained-7417101.htm/1/01000190a5aedd1d-bc972d79-b2df-41a=
+f-a496-4fe5385ae2c1-000000/5wb9cPu6WznxFwrLq-9yCOofc30=3D382" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">the Harshad Mehta scam</a> changed everything. Mehta, a powerful BSE b=
+roker, colluded with other brokers and several Indian and foreign banks to =
+defraud the stock market of crores of Rupees, fuelling a disguised stock ma=
+rket rally. This prompted the government to clean up the financial system, =
+even if it meant taking on the powerful <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.thebanker.com%2FDecade-of-reform-108613=
+0800/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/q_HCcvb=
+Rs34lL5RKC-kiWxHN2jQ=3D382" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">broker cartel</a>.</p><p>And =
+as American economist Milton Friedman once said, =E2=80=9CThe concentration=
+ of power in any one person or group is dangerous=E2=80=9D, the government =
+felt that India needed another stock exchange to break free from BSE=E2=80=
+=99s hegemony.</p><p>So, it roped in a bunch of Indian financial institutio=
+ns, including LIC, SBI, IFCI and IDFC, along with some global ones, to prom=
+ote a new stock exchange =E2=80=95 the National Stock Exchange (NSE). In 19=
+94, NSE was up and running, ready to trade.</p><p>And what set it apart was=
+ its fresh approach. It was India=E2=80=99s <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.marketfeed.com%2Fread%2Fen%2Fhow-ns=
+e-beat-bse-to-become-indias-top-stock-exchange/1/01000190a5aedd1d-bc972d79-=
+b2df-41af-a496-4fe5385ae2c1-000000/pB3ZOH3w9IYj530qzYK74S_D-So=3D382" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">first computer-driven stock exchange</a>, allowing NSE to set =
+up trading terminals across the country and let traders place orders electr=
+onically. In contrast, BSE had to wait a few years before fully transitioni=
+ng to electronic trading, which was a key factor in NSE gaining a competiti=
+ve edge. By 1995, NSE became <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.business-standard.com%2Farticle%2Fspecials%2Findia=
+-at-75-20-milestones-for-indian-markets-between-1995-and-2002-122081001557_=
+1.html/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/yXxnJ=
+ccBK2aMnnuGQqCA72O98u4=3D382" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">India=E2=80=99s largest sto=
+ck exchange</a>, surpassing BSE=E2=80=99s trading volumes and demonstrating=
+ the success of electronic-based trading.</p><p>But NSE didn=E2=80=99t stop=
+ there. It invested heavily in upgrading its trading systems and pioneered =
+several strategic innovations.</p><p>For instance, NSE was the first to int=
+roduce automated and paperless trading in the Indian market. It set up the =
+first depository =E2=80=94 the National Securities Depository Ltd. (NSDL), =
+which initiated the demat revolution by digitising physical share certifica=
+tes and other securities. This lowered the cost of equity ownership and mad=
+e investing and trading in stock markets highly transparent and efficient. =
+NSE also established a clearing corporation (NSE Clearing Limited) to reduc=
+e trading and settlement risks.</p><p>So retail investors were naturally at=
+tracted to NSE. And when both stock exchanges entered the derivatives marke=
+t in the year 2000, traders preferred NSE over BSE. For one, BSE=E2=80=99s =
+derivatives never became popular among traders because of <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.samco.in%2Fknowledge-=
+center%2Farticles%2Fthe-launch-of-bse-sensex-fno%2F/1/01000190a5aedd1d-bc97=
+2d79-b2df-41af-a496-4fe5385ae2c1-000000/y2fALosR08-Z1m-nnXuhJVHcUio=3D382" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">higher lot sizes</a>, making it expensive. And two, NSE=
+=E2=80=99s higher trading volume made it easier for traders to find buyers =
+and sellers for their shares, providing more liquidity. And if traders pref=
+erred to trade in the equity segment on one stock exchange, it was a given =
+that they=E2=80=99d trade on the same one for derivatives.</p><p>So, over t=
+he years, it was only natural for NSE to gain an upper hand over BSE, not j=
+ust in the derivatives segment but in all aspects of stock trading.</p><p>N=
+ow, it=E2=80=99s not as if BSE has not tried to up its game.</p><p>In <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes=
+.indiatimes.com%2Fmarkets%2Fstocks%2Fnews%2Fbse-faces-arduous-climb-in-rene=
+wed-derivatives-push%2Farticleshow%2F100289063.cms%3Ffrom=3Dmdr/1/01000190a=
+5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/K-DUZ1MlIUWpHBda0HRySWR=
+ev7M=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">2011</a>, BSE tried to relaunch its derivativ=
+es segment by incentivising brokers to drum up trader interest. But nearly =
+a decade later, it had to wind up this scheme as it failed to spur broader =
+participation from retail and institutional traders.</p><p>But failure didn=
+=E2=80=99t set it back. Last year, <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fmarket%2Fstock-market-news%2F=
+bse-relaunches-sensex-bankex-derivative-contracts-with-reduced-lot-size-new=
+-expiry-cycle-11684141397153.html/1/01000190a5aedd1d-bc972d79-b2df-41af-a49=
+6-4fe5385ae2c1-000000/Z0V7WjIDzq0NP_CKJmuHA7FTDpY=3D382" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+BSE relaunched</a> its SENSEX and BANKEX derivatives contracts. It kept the=
+ lot size and transaction charges low and ensured that the expiry of its co=
+ntracts didn=E2=80=99t fall on the same day as NSE=E2=80=99s. This helped b=
+ring in product differentiation.</p><p>BSE also <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2Fmarket%2Fnse-low=
+ers-tick-size-1-paisa-stocks-below-rs-250-from-june-10-bse-explainer-liquid=
+ity-19418016.htm/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-00=
+0000/I5LYIvlvGgpkFEtmArqVKTpC0XM=3D382" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">reduced the tick =
+size</a> of its regular stock trading to 1 paisa for stocks costing below =
+=E2=82=B9100. A tick size is the minimum price difference between two conse=
+cutive buy and sell prices. And a smaller tick size allows for finer price =
+adjustments and potentially more precise price discovery, boosting its stoc=
+k trading volumes and indirectly its derivative volumes.</p><p>The irony th=
+ough? All of this was under the leadership of its MD &amp; CEO <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.businesstoday.in=
+%2Fmagazine%2Fdeep-dive%2Fstory%2Fbses-shifting-gears-under-md-ceo-sundarar=
+aman-ramamurthy-asias-oldest-stock-exchange-is-looking-to-reclaim-lost-grou=
+nd-424450-2024-04-05/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c=
+1-000000/8xBpr3eEdtZshlj4-bzsEy1CJ0Y=3D382" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">Sundararaman =
+Ramamurthy</a>, the man who was part of the founding team of NSE, BSE=E2=80=
+=99s nemesis. Under his leadership, BSE=E2=80=99s share in the derivatives =
+segment skyrocketed from nearly nothing to 20% in just a year!</p><p>And no=
+w, it has another chance to up its game =E2=80=95 SEBI=E2=80=99s new propos=
+al.</p><p>Look, SEBI=E2=80=99s new proposal could mean asking exchanges to =
+choose one derivative contract expiry per week. NSE=E2=80=99s NIFTY and Ban=
+k NIFTY are its two most actively traded contracts. Besides, the equity opt=
+ions segment is an important revenue source for NSE, accounting for <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthe-ken.com%2Fk=
+aching%2Fthe-fo-squeeze-is-on-its-way-many-will-be-hurt%2F%3Futm_source=3Dw=
+eb%26utm_medium=3Dhomepage%26utm_campaign=3Dcon_1_unit_1/2/01000190a5aedd1d=
+-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/3EaKyDLPg0HOvxNoANmDLd3WATM=3D=
+382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">four-fifths</a> of its transaction revenue. But if N=
+SE is asked to choose between its two most important contracts, it won=E2=
+=80=99t be able to offer both contracts on weekly expiries. That will signi=
+ficantly <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.cnbctv18.com%2Fmarket%2Fstocks%2Fbse-share-price-may-gain-from-sebi-pr=
+oposal-to-curb-option-contracts-expiry-19440895.htm/1/01000190a5aedd1d-bc97=
+2d79-b2df-41af-a496-4fe5385ae2c1-000000/ssxg7SEo5wHu0VB9FuO-xtt2xF4=3D382" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">shift trading volumes</a> from NSE=E2=80=99s derivatives =
+contracts to BSE=E2=80=99s nascent derivatives contracts, mainly the SENSEX=
+ derivatives contracts.</p><p>In fact, Rajesh Baheti, Managing Director at =
+the Mumbai-based broking firm Crosseas Capital Services, told CNBC-TV18 tha=
+t this could actually give "<em>BSE a chance to become 50% of the </em>[der=
+ivatives]<em> market and not by a very fair means.</em>=E2=80=9D</p><p>So y=
+eah, SEBI=E2=80=99s new proposal could be a blessing in disguise for BSE, w=
+hich has been trying to catch up with NSE for decades. But these recommenda=
+tions still need to pass through a handful of discussions and consultations=
+ before being approved by SEBI.</p><p>And we=E2=80=99ll just have to wait a=
+nd see if this prediction comes true for BSE and if luck finally smiles upo=
+n it.</p><p>Until then=E2=80=A6</p><p><em>Don't forget to share this story =
+on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.w=
+hatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520how%2520a%2520new%2=
+520SEBI%2520proposal%2520might%2520unintentionally%2520hand%2520over%2520a%=
+2520part%2520of%2520NSE's%2520derivatives%2520trading%2520market%2520share%=
+2520to%2520BSE.%2520https:%2F%2Ffinshots.in%2Farchive%2Fsebi-proposal-deriv=
+atives-f-o-bse-nse-market-share%2F/1/01000190a5aedd1d-bc972d79-b2df-41af-a4=
+96-4fe5385ae2c1-000000/36dLqcULyYM3BieuARSwNV79DiE=3D382" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffi=
+nshots.in%2Farchive%2Fsebi-proposal-derivatives-f-o-bse-nse-market-share%2F=
+/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/Pvc2GSsj7FL=
+Gq8ZzwtEEvvqN3sg=3D382" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ft=
+weet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fsebi-proposal-derivatives-=
+f-o-bse-nse-market-share%2F%26via=3Dfinshots%26text=3DAn%2520explainer%2520=
+on%2520how%2520a%2520new%2520SEBI%2520proposal%2520might%2520unintentionall=
+y%2520hand%2520over%2520a%2520part%2520of%2520NSE's%2520derivatives%2520tra=
+ding%2520market%2520share%2520to%2520BSE./1/01000190a5aedd1d-bc972d79-b2df-=
+41af-a496-4fe5385ae2c1-000000/8sIztwd6-vb96UZYr1XvQFXOIUU=3D382" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels=
+. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190a5aedd1d-bc=
+972d79-b2df-41af-a496-4fe5385ae2c1-000000/bGVgHkX-WZJHi5nEOQDx_2Tyn2o=3D382=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">here</a> to follow us and get your daily financial fix =
+in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:0; border=
+-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rela=
+tive; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-en=
+d: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to-increase-" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term=
+ Life Insurance Prices are About to INCREASE!</h3><!--kg-card-begin: image-=
+-><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.=
+app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"k=
+g-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:=
+700px" height=3D"auto"></figure><!--kg-card-end: image--><p>A prominent ins=
+urer is set to raise their term insurance rates in the next few weeks. This=
+ means if you don=E2=80=99t secure a term plan now, your premiums could sig=
+nificantly go up!</p><p>Here=E2=80=99s why this matters: When you purchase =
+a term life insurance policy, you pay a premium or a small fee each year to=
+ protect against financial risks. In the unfortunate event of your passing,=
+ the insurance company pays out a substantial sum to your family or loved o=
+nes.</p><p>The best part? By buying early, you can lock in your premiums, e=
+nsuring they're not affected by any future rate hikes.</p><p>If you've been=
+ considering a term plan, now is the perfect time to act. To assist you in =
+the process, our advisory team at Ditto is here to help. Click on the <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6z=
+cpdu/1/01000190a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/vzX8rFS=
+3pxKPGoDYZdv8kIlKFW8=3D382" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">link here</a> to book a FREE =
+call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190a5aedd1d-bc972d79-b2df-41af-a4=
+96-4fe5385ae2c1-000000/KjzenDDjreVr25Q1JtZX5-ylFX0=3D382" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190a5aedd1d-bc972d79-b2df-41a=
+f-a496-4fe5385ae2c1-000000/I112OvQRPTOkDHuIQbe5J_42vSU=3D382" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190a5=
+aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/eqDe35JmctCG2keZjmJvo_Fc=
+5nY=3D382" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F2bdd8e0f-fa25-4608-a746-136e8d5139c6%2F/1/010001=
+90a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/RpgC9KpKW8jlxUx8z41V=
+3JhG1pw=3D382" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90a5aedd1d-bc972d79-b2df-41af-a496-4fe5385ae2c1-000000/M7Q2pFz4em0x2sQrnMer=
+iTG3plc=3D382" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6338885670825281832==--

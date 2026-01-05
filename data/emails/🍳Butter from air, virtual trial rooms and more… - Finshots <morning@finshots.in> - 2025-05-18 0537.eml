@@ -1,0 +1,598 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:258a:b0:1f3:3336:da71 with SMTP id k10csp3525764pzd;
+        Sat, 17 May 2025 20:37:50 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFfw1FaDO5lhCQUeZsDWZkTl9Yww2c4DuFPJfiwb64ripInGSWjNJHiv1age33tEx+WCsu/
+X-Received: by 2002:a05:620a:44d0:b0:7cd:35:52d0 with SMTP id af79cd13be357-7cd460b921bmr1114343085a.0.1747539470027;
+        Sat, 17 May 2025 20:37:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747539470; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kZpkCCgK0IHcHpjwdt2ufEZO/oGZ5NOnTk06Ydy2euvXFZr9wh+i39wJB8ML7YfwHM
+         RnrONcJ1aLCxcQf0o1s0s189mkAhCgCfGtX+7ENsfJCcPy91FS14fNeEHirL6dgAreDj
+         nKie3tt0PH3YnBPLyqcMp0UDReSFAyOiYC6Amr5Hx+hayZFvIc8076+lv9uNHNg0drjj
+         8gxeBk7CWAXYWhvs2bbKYQGrITJY1CQZlDyaDpqNMG/DXuhWh0kq9Hp9qktcCdLVEhg1
+         hw62nWmg2M9fAnQvONO07SYNttKw0TQPZJbfA106qkrqEPkDqCpfXg+vAi96R4sy1LJY
+         of2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=esGM4ZowVN5YkjumRWxdX7qPZ//8AwLFi2Snt2qR1do=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=lmnbDTMiMD/GlUfpebZAhitLWh5UxXzE/9ThtWcJ8NG+o3IctqkaZqyOkO0Ea2FS7B
+         CLVnyoDDIS6oiT/JRALkQZzF6Fk5stIjTyTkErILquXTzlQi5w0R0ouDUZyJIAyk1sQ8
+         tolf4SIkJVdNxzbpr2KNh4Ve1ZJhDZ8UYseu8PYm5yBZGC3R3HON5Akdmg4GA6M+OqEm
+         p8MwGai4+jMo0siTCA8Ki4TmBiyk+2T6n7zc9EEFgyBgKpkEtr1bg2u1nHUxow0a/1wI
+         heNVcohB6JjSi7SJa5ZcK5GO3IvKEIz0z6MnK0ScvHg7cjZvl1520XtrHqWP5QTYMJex
+         cC+Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PQwtQEUZ;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=o8FucUhU;
+       spf=pass (google.com: domain of 01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@mailer.finshots.in designates 54.240.11.64 as permitted sender) smtp.mailfrom=01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@mailer.finshots.in
+Return-Path: <01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@mailer.finshots.in>
+Received: from a11-64.smtp-out.amazonses.com (a11-64.smtp-out.amazonses.com. [54.240.11.64])
+        by mx.google.com with ESMTPS id af79cd13be357-7cd4688a5f1si544577785a.324.2025.05.17.20.37.49
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 17 May 2025 20:37:49 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@mailer.finshots.in designates 54.240.11.64 as permitted sender) client-ip=54.240.11.64;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PQwtQEUZ;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=o8FucUhU;
+       spf=pass (google.com: domain of 01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@mailer.finshots.in designates 54.240.11.64 as permitted sender) smtp.mailfrom=01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1747539469;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=CRBF41yT2VthWFTjPOGCKKoEWydTkoR0zgmnXYKB0rQ=;
+	b=PQwtQEUZM+Nkm4k4Ae7gsYdb5zd9x9SKhKCu99WHssgtIg9sFG6jG1WCrXrLlwID
+	xldgMdBFbNQzPmqZM8UQNQYd79l7e+qlf9lk/Fl1aYFOEaEMtmEvW9Tmp/GGU3I4KKs
+	DQI/CKghq7EfNcoBC4s3aq7D+RtWcXn0hCD98lqU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1747539469;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=CRBF41yT2VthWFTjPOGCKKoEWydTkoR0zgmnXYKB0rQ=;
+	b=o8FucUhUa741h2XVPqAN4YKpmM61Xvh3ruMG+4IglIwYeRe1ncSDFEhTzmXeCdfM
+	c1/6g1zbYhH61fSV6xz+kdE3r1yqiemo6R/iIPKcOZbSdXwByAKsFkWh7VQLkNZB8Db
+	w8w8axhqBQHOOEYs4C18t2y8mWZpGaOFPy4gQdG4=
+Content-Type: multipart/alternative;
+ boundary="===============0496258891166532250=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Butter_from_air=2C_virtual_trial_rooms_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 18 May 2025 03:37:49 +0000
+Message-ID: <01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.18-54.240.11.64
+
+--===============0496258891166532250==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Ever noticed how walking into a trial room almost guarantees that you’ll end up buying something?
+
+Turns out, shoppers who use trial rooms are over 7 times more likely to make a purchase than those who don’t. But the problem is, many of us might not want to enter them. They could be cramped, poorly lit, have long queues, no staff around to help and sometimes… even raise privacy concerns. (You know, like when women instinctively tap a trial room mirror with a fingernail just to check if it’s not see-through? Yup, that’s a real thing.)
+
+That’s a big problem for retail stores because it could mean fewer conversions and lower sales.
+
+But a Bengaluru based startup might have a fix.
+
+Just a sidebar: We’re not promoting this startup, okay?
+
+Meet Dharpan.ai, a fashion-tech company that’s built six-foot virtual mirrors that could change the way we shop. Think of them as sleek, digital trial rooms that you just stand in front of. No queues and no struggle with trying on denims in stuffy cubicles.
+
+Their mirrors use in-house tech (not third-party AI) to scan your body and let you try out different styles and colours, all virtually, in just 2.5 seconds! That’s way faster than the 5–8 minutes we typically spend inside a trial room.
+
+That’s a game changer, not just for customers, but for lifestyle stores too, because it boosts the chances of a sale.
+
+In fact, some Indian retailers who have introduced older versions of virtual trial rooms about a decade ago have seen sales jump by 15–25%. And although this figure might be outdated, it just goes to show how much revenue is lost when shoppers skip the physical trial room.
+
+Here’s where things get interesting though. A typical trial room in a place like South Mumbai could cost ₹150–275 per sq. ft. in rent. At 25–30 sq. ft., that’s ₹4,000–8,000 per month. Now, virtual trial rooms still need some room — about a quarter of that space for screens and equipment. So you’re not completely eliminating the rent for trial room space, but you could still save a decent chunk. Say, around ₹3,000–6,000 a month.
+
+But here’s the catch. A virtual mirror subscription from someone like Dharpan.ai could cost you ₹25,000–35,000 a month.
+
+Plus, there isn’t much to save on staffing costs either. Traditional trial rooms usually need 1–2 attendants, and virtual ones would still require a couple of tech-savvy folks to help customers and manage the system.
+
+So yeah, it’s not exactly cheap or cost-efficient, which means smaller retailers might not jump in just yet. But if bigger brands lead the way, scale could bring costs down. And maybe one day, even your friendly neighbourhood boutique might have a virtual mirror too.
+
+Do you think you’d try on clothes this way?
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Chürienuo Mevi by Colored Keys
+
+What caught our eye this week 👀
+
+Butter can now be made from air. Wait… what?
+
+Can you imagine spreading butter on a crisp slice of toast — butter that’s not made from milk or even plant-based fats… but from air?
+
+Yup, you read that right.
+
+A California-based startup called Savor has developed a unique way to make butter using nothing but gases from the air. More specifically, from greenhouse gases like carbon dioxide.
+
+Here’s how it works. They take CO₂, combine it with hydrogen from water, and run it through a high-heat, high-pressure process to create fatty acids. Those acids are then turned into butter. The US FDA has already given it the green light. And it’s also backed by none other thanMicrosoft billionaire Bill Gates.
+
+Now, we know this sounds crazy, but the idea of synthetic butter isn’t new. During World War II, the Nazis were rumoured to have experimented with making “coal butter”, when dairy supply chains broke down. They tried converting coal into synthetic fuels and other chemicals, some of which could be used in margarine production.
+
+So Savor’s attempt is more of a modern-day remix with cleaner goals in mind.
+
+You see, regular dairy butter comes with a heavy environmental price. Producing just 1 kg of it releases nearly 17 kg of CO₂ equivalent into the atmosphere, thanks to methane from cows and land-use changes. Savor claims that their process emits less than 0.8 grams per kg. That’s over 95% lower!
+
+And sure, plant-based butter already exists. But many of those rely on palm or coconut oil, which come with their own problems like deforestation. CO₂-derived butter, on the other hand, skips crops entirely. That means less demand for farmland, which is a big deal because agriculture alone accounts for nearly 12% of global emissions.
+
+Freeing up land could also make space for more carbon sinks — natural areas that absorb carbon instead of releasing it.
+
+Plus, this butter uses less than a thousandth of the water that traditional agriculture needs.
+
+Sounds like a win for the planet and a big business opportunity, right?
+
+Well, not so fast.
+
+Savor still has to convince people to actually buy synthetic butter. It has to scale production, keep emissions low and compete in a market dominated by big food giants.
+
+And let’s not forget that biotech like this needs brand-new supply chains, which aren’t cheap.
+
+Some even argue that the same money could instead improve existing agricultural systems like promoting agroforestry or crop diversity that already help trap carbon.
+
+So, will air-butter become a thing?
+
+We’ll have to wait and see.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+16th of May, 1929 — The Oscars begin, but not quite how you think
+
+The Oscars today are a glitzy celebration of movies, money and speeches. But when the first Academy Awards debuted on this day in 1929, it wasn’t quite the Hollywood glamour. There was no red carpet (that came much later in 1961) and no acceptance speeches. Just 270 guests in a ballroom at the Hollywood Roosevelt Hotel, dressed for dinner. The tickets cost just $5, and the ceremony was wrapped up in about 15 minutes.
+
+But here’s the interesting bit. The Oscars weren’t created purely to celebrate great cinema. They were also designed to control it.
+
+See, back in the late 1920s, Hollywood was messy. Labour unions were stirring. Strikes were brewing. And studio heads feared losing their grip over actors, writers and crew.
+
+So the powerful Metro-Goldwyn-Mayer or the MGM studio boss Louis B. Mayer came up with a rather clever fix. He created the Academy of Motion Picture Arts and Sciences in 1927 — a shiny institution with a not-so-shiny purpose.
+
+His logic? “If I got them cups and awards, they’d kill themselves to produce what I wanted.”
+
+That’s a real quote. 
+
+And just like that, the Oscars were born. Not as a celebration of art, but as a brilliant corporate management tool dressed in gold.
+
+That first ceremony handed out 15 awards, including “Best Actor” to Emil Jannings, and “Best Actress” to Janet Gaynor. There was no suspense either as winners were announced months in advance.
+
+And oh, no one called it an “Oscar” back then. So how did the nickname come up?
+
+Well, in true Hollywood fashion, there’s no single origin story. Some say Margaret Herrick, a librarian at the Academy, thought the statue looked like her Uncle Oscar. Others credit columnist Sidney Skolsky, who mockingly used “Oscar” in a report to deflate the ceremony’s growing self-importance. And then there’s Bette Davis, who said that the statuette’s bare butt reminded her of her husband Oscar.
+
+Whatever the truth, the nickname stuck. And by 1939, the Academy had officially adopted it.
+
+Fast forward to today, and the Oscars are no joke for the business side of showbiz. A Best Picture win can significantly spike box office sales and send stock prices of entertainment companies moving.
+
+And what started as a $5 dinner to keep Hollywood in line became a billion-dollar media event, broadcast in over 200 countries, raking in hundreds of millions in sponsorships and ad revenue.
+
+So yeah, the Oscars weren’t just about movies but about power, perception and PR done right.
+
+Readers Recommend 🗒️
+
+This week, our reader Adityakumar Prajapati recommends watching This Giant Beast That Is The Global Economy, a docuseries that dives into some of the more serious (and bizarre) forces shaping today’s world. It unpacks the complexities and often shady sides of the global economy.
+
+Thanks for the rec, Adityakumar!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============0496258891166532250==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/1GPgFMGQduzbcNmkYHZSe=
+lCV_eg=3D426"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Butter from air, virtual trial rooms and more=E2=80=
+=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/butter.jpg"=
+ alt=3D"=F0=9F=8D=B3Butter from air, virtual trial rooms and more=E2=80=A6 =
+| Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Ever noticed how walking into a trial room alm=
+ost guarantees that you=E2=80=99ll end up buying something?</p><p>Turns out=
+, shoppers who use trial rooms are over 7 times more likely to make a purch=
+ase than those who don=E2=80=99t. But the problem is, many of us might not =
+want to enter them. They could be cramped, poorly lit, have long queues, no=
+ staff around to help and sometimes=E2=80=A6 even raise privacy concerns. (=
+You know, like when women instinctively tap a trial room mirror with a fing=
+ernail just to check if it=E2=80=99s not see-through? Yup, that=E2=80=99s a=
+ real thing.)</p><p>That=E2=80=99s a big problem for retail stores because =
+it could mean fewer conversions and lower sales.</p><p>But a Bengaluru base=
+d startup might have a fix.</p><p><em style=3D"color:color(var(--darkgrey) =
+l(-5%))">Just a sidebar: We=E2=80=99re not promoting this startup, okay?</e=
+m></p><p>Meet <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fyourstory.com%2F2025%2F05%2Fdharpanais-smart-mirrors-are-changing-how=
+-india-shops/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000=
+/z1kSriYCxIFRLJuwRIEGl4kZeQI=3D426" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>Dharpan.ai</u></a>=
+, a fashion-tech company that=E2=80=99s built six-foot virtual mirrors that=
+ could change the way we shop. Think of them as sleek, digital trial rooms =
+that you just stand in front of. No queues and no struggle with trying on d=
+enims in stuffy cubicles.</p><p>Their mirrors use in-house tech (not third-=
+party AI) to scan your body and let you try out different styles and colour=
+s, all virtually, in just 2.5 seconds! That=E2=80=99s way faster than the <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Falerttech=
+.net%2Fhow-much-time-do-customers-spend-in-fitting-room%2F/1/01000196e17825=
+27-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/Mh8VTI_1DrTndv9FiSgdNaM72gM=
+=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>5=E2=80=938 minutes</u></a> we typically spend=
+ inside a trial room.</p><p>That=E2=80=99s a game changer, not just for cus=
+tomers, but for lifestyle stores too, because it boosts the chances of a sa=
+le.</p><p>In fact, some Indian retailers who have introduced older versions=
+ of virtual trial rooms about a decade ago have seen sales jump by <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.in=
+diatimes.com%2Fcity%2Fpune%2Ftrial-rooms-creeping-you-out-go-virtual%2Farti=
+cleshow%2F46857563.cms/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3=
+f70-000000/TRefJC3I4T-fu7QSi7akSwNlCH4=3D426" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>15=E2=80=
+=9325%</u></a>. And although this figure might be outdated, it just goes to=
+ show how much revenue is lost when shoppers skip the physical trial room.<=
+/p><p>Here=E2=80=99s where things get interesting though. A typical trial r=
+oom in a place like South Mumbai could cost =E2=82=B9150=E2=80=93275 per sq=
+. ft. in rent. At 25=E2=80=9330 sq. ft., that=E2=80=99s =E2=82=B94,000=E2=
+=80=938,000 per month. Now, virtual trial rooms still need some room =E2=80=
+=94 about a quarter of that space for screens and equipment. So you=E2=80=
+=99re not completely eliminating the rent for trial room space, but you cou=
+ld still save a decent chunk. Say, around =E2=82=B93,000=E2=80=936,000 a mo=
+nth.</p><p>But here=E2=80=99s the catch. A virtual mirror subscription from=
+ someone like Dharpan.ai could cost you =E2=82=B925,000=E2=80=9335,000 a mo=
+nth.</p><p>Plus, there isn=E2=80=99t much to save on staffing costs either.=
+ Traditional trial rooms usually need 1=E2=80=932 attendants, and virtual o=
+nes would still require a couple of tech-savvy folks to help customers and =
+manage the system.</p><p>So yeah, it=E2=80=99s not exactly cheap or cost-ef=
+ficient, which means smaller retailers might not jump in just yet. But if b=
+igger brands lead the way, scale could bring costs down. And maybe one day,=
+ even your friendly neighbourhood boutique might have a virtual mirror too.=
+</p><p>Do you think you=E2=80=99d try on clothes this way?</p><p><strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">Here=E2=80=99s a soundtrack to =
+put you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DVrKiZ=
+nXx2TE/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/0xH0G=
+YHuxELq2mi1QylDTJGCIWA=3D426" rel=3D"noreferrer" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">Ch=C3=BC=
+rienuo Mevi</a> by Colored Keys </p><p><strong style=3D"color:color(var(--d=
+arkgrey) l(-5%))">What caught our eye this week =F0=9F=91=80</strong></p><p=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">Butter can now be made f=
+rom air. Wait=E2=80=A6 what?</em></p><p>Can you imagine spreading butter on=
+ a crisp slice of toast =E2=80=94 butter that=E2=80=99s not made from milk =
+or even plant-based fats=E2=80=A6 but from air?</p><p>Yup, you read that ri=
+ght.</p><p>A California-based startup called <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fthehustle.co%2Fnews%2Fi-cant-believe-i=
+ts-not-butter-from-a-cow/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943d=
+c3f70-000000/5GrHiBv6R1Q1d8gVlOCFk2g2mlw=3D426" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Savor<=
+/u></a> has developed a unique way to make butter using nothing but gases f=
+rom the air. More specifically, from greenhouse gases like carbon dioxide.<=
+/p><p>Here=E2=80=99s how it works. They take CO=E2=82=82, combine it with h=
+ydrogen from water, and run it through a high-heat, high-pressure process t=
+o create fatty acids. Those acids are then turned into butter. The US FDA h=
+as already given it the green light. And it=E2=80=99s also backed by none o=
+ther thanMicrosoft billionaire Bill Gates.</p><p>Now, we know this sounds c=
+razy, but the idea of synthetic butter isn=E2=80=99t new. During World War =
+II, the Nazis were rumoured to have experimented with making =E2=80=9C<a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.motherjon=
+es.com%2Ffood%2F2025%2F05%2Fsavor-butter-emissions-greenhouse-gases-cows-da=
+iry-synthetic%2F/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-00=
+0000/vn3j5Xpmy36UE1zEXxsdSH7Tbj4=3D426" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>coal butter</u=
+></a>=E2=80=9D, when dairy supply chains broke down. They tried converting =
+coal into synthetic fuels and other chemicals, some of which could be used =
+in margarine production.</p><p>So Savor=E2=80=99s attempt is more of a mode=
+rn-day remix with cleaner goals in mind.</p><p>You see, regular dairy butte=
+r comes with a heavy environmental price. Producing just 1 kg of it release=
+s nearly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Feconomictimes.indiatimes.com%2Fnews%2Fnew-updates%2Fbill-gates-backed-star=
+tup-creates-butter-from-thin-air-and-heres-how-it-is-an-eco-friendly-option=
+%2Farticleshow%2F111842426.cms/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0=
+e2943dc3f70-000000/qOLXR8prXpcheEzjVYgdq-HnNH8=3D426" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+17 kg of CO=E2=82=82 equivalent</u></a> into the atmosphere, thanks to meth=
+ane from cows and land-use changes. Savor claims that their process emits l=
+ess than 0.8 grams per kg. That=E2=80=99s over 95% lower!</p><p>And sure, p=
+lant-based butter already exists. But many of those rely on palm or coconut=
+ oil, which come with their own problems like deforestation. CO=E2=82=82-de=
+rived butter, on the other hand, skips crops entirely. That means less dema=
+nd for farmland, which is a big deal because agriculture alone accounts for=
+ nearly 12% of global emissions.</p><p>Freeing up land could also make spac=
+e for more carbon sinks =E2=80=94 natural areas that absorb carbon instead =
+of releasing it.</p><p>Plus, this butter uses <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fnewatlas.com%2Ftechnology%2Fsavor-but=
+ter-bill-gates%2F/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-0=
+00000/StOvia9YP_9x0yv9WR42tRrlsGA=3D426" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>less than a t=
+housandth</u></a> of the water that traditional agriculture needs.</p><p>So=
+unds like a win for the planet and a big business opportunity, right?</p><p=
+>Well, not so fast.</p><p>Savor still has to convince people to actually bu=
+y synthetic butter. It has to scale production, keep emissions low and comp=
+ete in a market dominated by big food giants.</p><p>And let=E2=80=99s not f=
+orget that biotech like this needs brand-new supply chains, which aren=E2=
+=80=99t cheap.</p><p>Some even argue that the same money could instead impr=
+ove existing agricultural systems like promoting agroforestry or crop diver=
+sity that already help trap carbon.</p><p>So, will air-butter become a thin=
+g?</p><p>We=E2=80=99ll have to wait and see.</p><p><strong style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">Infographic =F0=9F=93=8A</strong></p><figure =
+class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images=
+/2025/05/Rentals-in-India.jpg" class=3D"kg-image" alt=3D"" loading=3D"lazy"=
+ width=3D"1080" height=3D"auto" style=3D"display:block; height:auto; margin=
+:1.5em auto; max-width:700px"></figure><p><strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">This Day in Financial History =F0=9F=93=9C</strong></p=
+><p><em style=3D"color:color(var(--darkgrey) l(-5%))">16th of May, 1929 =E2=
+=80=94 The Oscars begin, but not quite how you think</em></p><p><a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchi=
+ve%2Fdid-you-see-what-happened-at-the-oscars%2F/1/01000196e1782527-39a2fb4e=
+-cb45-46a3-bc85-0e2943dc3f70-000000/UZlXcnj01_LiWOsefTOPpd3hIrE=3D426" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>The Oscars</u></a> today are a glitzy celebration of movie=
+s, money and speeches. But when the first Academy Awards debuted on this da=
+y in <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.smithsonianmag.com%2Farts-culture%2Fsubtle-union-busting-roots-original-po=
+pular-oscar-1-180969955%2F/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e294=
+3dc3f70-000000/0Gk8xxXD7lMbKGNap66WWih_leA=3D426" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>1929=
+</u></a>, it wasn=E2=80=99t quite the Hollywood glamour. There was no red c=
+arpet (that came much later in 1961) and no acceptance speeches. Just 270 g=
+uests in a ballroom at the Hollywood Roosevelt Hotel, dressed for dinner. T=
+he tickets cost just $5, and the ceremony was wrapped up in about 15 minute=
+s.</p><p>But here=E2=80=99s the interesting bit. The Oscars weren=E2=80=99t=
+ created purely to celebrate great cinema. They were also designed to contr=
+ol it.</p><p>See, back in the late 1920s, Hollywood was <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.vanityfair.com%2Fhollyw=
+ood%2F2014%2F02%2Fsecret-oscar-history/1/01000196e1782527-39a2fb4e-cb45-46a=
+3-bc85-0e2943dc3f70-000000/3i8aP3-iFPv0ObvuuDMR65hvqxA=3D426" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>messy</u></a>. Labour unions were stirring. Strikes were brewing. A=
+nd studio heads feared losing their grip over actors, writers and crew.</p>=
+<p>So the powerful Metro-Goldwyn-Mayer or the MGM studio boss Louis B. Maye=
+r came up with a rather clever fix. He created the Academy of Motion Pictur=
+e Arts and Sciences in 1927 =E2=80=94 a shiny institution with a not-so-shi=
+ny purpose.</p><p>His logic? <em style=3D"color:color(var(--darkgrey) l(-5%=
+))">=E2=80=9CIf I got them cups and awards, they=E2=80=99d kill themselves =
+to produce what I wanted.=E2=80=9D</em></p><p>That=E2=80=99s a real quote.=
+=C2=A0</p><p>And just like that, the Oscars were born. Not as a celebration=
+ of art, but as a brilliant corporate management tool dressed in gold.</p><=
+p>That first ceremony handed out 15 awards, including =E2=80=9CBest Actor=
+=E2=80=9D to Emil Jannings, and =E2=80=9CBest Actress=E2=80=9D to Janet Gay=
+nor. There was no suspense either as winners were announced months <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.history.com=
+%2Fthis-day-in-history%2Ffebruary-18%2Ffirst-academy-awards-announced/1/010=
+00196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/YbLg65xF7aD1luBY1=
+eaNiPVbWXA=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>in advance</u></a>.</p><p>And oh, no=
+ one called it an =E2=80=9COscar=E2=80=9D back then. So how did the nicknam=
+e come up?</p><p>Well, in true Hollywood fashion, there=E2=80=99s <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.yahoo.com%2=
+Fentertainment%2Farticles%2Fwhy-oscars-called-oscars-academy-032943951.html=
+%3Fguccounter=3D1%26guce_referrer=3DaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8%26guce_=
+referrer_sig=3DAQAAAF7OtCsPz8VnfArrRg-2pLDuE7T4UyI3lJhEBVU0Kym1XHmW7n9TkIJ_=
+mz0tKo4BjnEUw36FOCgnx5qoxRRL_lNB9dSyYgP77EqrSunhJUpCxOmZTyz5IKRL2ig0luKIk9y=
+M7dwgVFzF-oY1I_VwtBGW0_qW5NUXTyYpVfw7KFKs/1/01000196e1782527-39a2fb4e-cb45-=
+46a3-bc85-0e2943dc3f70-000000/2SVdksPo5wyKzZVhcG2M_ZOcOzw=3D426" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>no single origin story</u></a>. Some say Margaret Herrick, a lib=
+rarian at the Academy, thought the statue looked like her Uncle Oscar. Othe=
+rs credit columnist Sidney Skolsky, who mockingly used =E2=80=9COscar=E2=80=
+=9D in a report to deflate the ceremony=E2=80=99s growing self-importance. =
+And then there=E2=80=99s Bette Davis, who said that the statuette=E2=80=99s=
+ bare butt reminded her of her husband Oscar.</p><p>Whatever the truth, the=
+ nickname stuck. And by <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.oscars.org%2Foscars%2Fstatuette%23:~:text=3DThe%2520Aca=
+demy%2520didn't%2520adopt,Hepburn's%2520first%2520Best%2520Actress%2520win.=
+/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/jzyigXBPztm=
+dpjeOkqqARA-7DHc=3D426" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>1939</u></a>, the Academy had =
+officially adopted it.</p><p>Fast forward to today, and the <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2=
+Fwhy-should-the-oscars-matter-to-laapataa-ladies-anyway-aamir-khan-kiran-ra=
+o-academy-awards-all-we-imagine-as-light-jyoti-deshpande-yash-raj-films%2F/=
+1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/VD7tcVbQymTi=
+w6iKnFlIKOxPQlE=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>Oscars are no joke</u></a> for =
+the business side of showbiz. A Best Picture win can significantly spike bo=
+x office sales and send stock prices of entertainment companies moving.</p>=
+<p>And what started as a $5 dinner to keep Hollywood in line became a billi=
+on-dollar media event, broadcast in over 200 countries, raking in hundreds =
+of millions in sponsorships and ad revenue.</p><p>So yeah, the Oscars weren=
+=E2=80=99t just about movies but about power, perception and PR done right.=
+</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Readers Recomm=
+end =F0=9F=97=92=EF=B8=8F</strong></p><p>This week, our reader Adityakumar =
+Prajapati recommends watching <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.primevideo.com%2Fdetail%2FThis-Giant-Beast-That-I=
+s-The-Global-Economy%2F0NHHMJ01DGVZ7A95MNZQ46XLNL/1/01000196e1782527-39a2fb=
+4e-cb45-46a3-bc85-0e2943dc3f70-000000/Nv6dAPKRb-NY2ckIdlIzRFJv5zE=3D426" re=
+l=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">This Giant Beast That Is The Global Econ=
+omy,</a> a docuseries that dives into some of the more serious (and bizarre=
+) forces shaping today=E2=80=99s world. It unpacks the complexities and oft=
+en shady sides of the global economy.</p><p>Thanks for the rec, Adityakumar=
+!</p><p>That=E2=80=99s it from us this week. We=E2=80=99ll see you next Sun=
+day!</p><p>Until then, send us your book, music, business movies, documenta=
+ries or podcast recommendations. We=E2=80=99ll feature them in the newslett=
+er! Also, don=E2=80=99t forget to tell us what you thought of today's editi=
+on. Just hit reply to this email (or if you=E2=80=99re reading this on the =
+web, drop us a message:=C2=A0<a href=3D"mailto:morning@finshots.in" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>morning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=9F=8F=
+=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t f=
+orget to share this edition on=C2=A0</em><a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sun=
+ny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520butt=
+er%2520from%2520greenhouse%2520gases%252C%2520virtual%2520mirror%2520trial%=
+2520rooms%2520and%2520more.%2520https%253A%252F%252Fditto.sh%252Fah093j/1/0=
+1000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/wY1pGkrdyVOanyG=
+koxW16oh6OB8=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgr=
+ey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5=
+%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2Fppphrj/1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-0=
+00000/IYeE4FqOyOQeL-nQNRosDNtWRPI=3D426" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3D=
+https:%2F%2Fditto.sh%2Fq5jke5%26via=3Dfinshots%26text=3DA%2520Sunny%2520Sid=
+e%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520butter%2520fro=
+m%2520greenhouse%2520gases%252C%2520virtual%2520mirror%2520trial%2520rooms%=
+2520and%2520more./1/01000196e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-0=
+00000/JHc6TsEprwXGJXwfF1MhcrqCD8g=3D426" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196e1782527-39a2fb4e-cb45-46a3-bc=
+85-0e2943dc3f70-000000/ciL4pYwcmaMl6tzYCRRqId_A8Fs=3D426" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196e1782527-39a2fb4e-cb45-46a=
+3-bc85-0e2943dc3f70-000000/ozI3jYE7yiJBFLmz8IN7NCwAEYA=3D426" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196e1=
+782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/hE8ET4u3B-hU_63QnhqU_h69=
+hUE=3D426" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc1c4ec25-4e7c-491d-ad38-e724cf5886d3%2F/1/010001=
+96e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/WjI24G8CZnitCeGlsNXX=
+mZW8wzE=3D426" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96e1782527-39a2fb4e-cb45-46a3-bc85-0e2943dc3f70-000000/NxwkpWuWKZERJByi9jEN=
+fjNG1Zw=3D426" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0496258891166532250==--

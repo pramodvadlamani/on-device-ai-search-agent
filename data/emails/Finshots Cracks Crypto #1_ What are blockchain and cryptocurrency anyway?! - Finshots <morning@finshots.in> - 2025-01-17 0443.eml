@@ -1,0 +1,616 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1517:b0:1ce:d89e:f2a5 with SMTP id nq23csp4171127pzb;
+        Thu, 16 Jan 2025 19:43:30 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEUrwA1ISgLtR8gI76islIK1cqtrxy3WoNEbsvoeIRjRQqHemFbhrLSydPh0FQpZld4ngTb
+X-Received: by 2002:a05:620a:2985:b0:7b8:627c:5fc3 with SMTP id af79cd13be357-7be63219d50mr194720585a.5.1737085410513;
+        Thu, 16 Jan 2025 19:43:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1737085410; cv=none;
+        d=google.com; s=arc-20240605;
+        b=MHFfts3QoOLF8g1I3bYCeMoiOimg0ltXc3PFPxKbsrvkzhguuFVjxXxF2XO75wb6IC
+         Ih+/xnYDAZhhlWpOe6UbvH9gBycx/QxKnJ4h0BxKWgsBlNU/HHC4RgOgV2UKNbowUWHn
+         c8SkfQMdOYW35j8KiR+Anv+1YPhsnqkpW8rfRTug4nNxDKYK2EIsfddYlD7N3Bju2VZY
+         piy0OzFDVJXEYDIrL5UGUFAca5SvNQ5TMbCk7RMPb5XDanZ/ojXok+0l1mptzWn1ptEj
+         2tYDcuYk1AQInQI4S+VroRuo+SFZfRwC8Z4P/9RR3bXeQKGgopcXu0X2bPnKm9QPtDBV
+         qxdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=Ros5ZCxzY64yihLOwjbgnP+9e5lp4N3fdJP1pgj85vU=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=iuSHAjTMdX2raM1HPKtl3RkHK5o85KKv3L7lUjtjS5PIsYHxj8kSaL0XY9DyGknk0l
+         iTIT/Gwxcsg60pbD2yUJoH05gBQMXgqkaMJavSxr+aJjNZ7bEm8kG4CoBwnW5IjZ9j00
+         uuXzbhcmqCfQ/OUKOHWtE2w9uwI+5gIk4ocPoxFwIHngmWmWcXI3iEG9ccPbSzztRnOT
+         dN3iPxVtxikQRyojLeTPt5+3Q5wbra185qF9S4FZHfr/yONjO8numc5nAO5+Ua4Ooa4J
+         hBhfaTGkkAnoN6MaXqgpPqBBCS2v/oPAFUrqxuW2KYBD74cqtUUhCfDCHqAgmfNuBvn/
+         P6sQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=ldAe9EDZ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Z5v5Hftq;
+       spf=pass (google.com: domain of 01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@mailer.finshots.in designates 54.240.11.57 as permitted sender) smtp.mailfrom=01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@mailer.finshots.in
+Return-Path: <01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@mailer.finshots.in>
+Received: from a11-57.smtp-out.amazonses.com (a11-57.smtp-out.amazonses.com. [54.240.11.57])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6e1afd06668si15144566d6.384.2025.01.16.19.43.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 16 Jan 2025 19:43:30 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@mailer.finshots.in designates 54.240.11.57 as permitted sender) client-ip=54.240.11.57;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=ldAe9EDZ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Z5v5Hftq;
+       spf=pass (google.com: domain of 01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@mailer.finshots.in designates 54.240.11.57 as permitted sender) smtp.mailfrom=01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1737085410;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=sJK3y3zzYq7a0uVr87VJLsiUWELxfJIlh264bh25gAM=;
+	b=ldAe9EDZE3rHWzXkknGzi2F8Wn8SrWRqaiot0a9iWlnvea0Tb2dbHayN7RlbTYXD
+	KtjVmeQdAwhKif0KC3rdasG29HIaLbmsZby/dv2SjhKXTHUXkE52eIw+JovUZMkTveQ
+	hdmIFleTu0vtJ6bY0x5RSNBEm5iI1rdKY6TbOCW8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1737085410;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=sJK3y3zzYq7a0uVr87VJLsiUWELxfJIlh264bh25gAM=;
+	b=Z5v5HftqFf5g0Lh/VRFSpO5DgZWyhnIH/Na67nQipSU5ZCXi2+kF7bdlTrxBk5ww
+	w3izdn3OWp5ifr8EzFqbsugdXeLJJqtqTC+Yl1aM6xL+R25VwUlnzbR/Z4E4W4ZAuX8
+	IMkGSzoMSjw1wSrprrnj9HvX82f1WIlFGYNZBELA=
+Content-Type: multipart/alternative;
+ boundary="===============7061766182019399921=="
+MIME-Version: 1.0
+Subject: Finshots Cracks Crypto #1: What are blockchain and cryptocurrency
+ anyway?!
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 17 Jan 2025 03:43:30 +0000
+Message-ID: <01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.17-54.240.11.57
+
+--===============7061766182019399921==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we kick off the Finshots Cracks Crypto series and break down the basics of cryptocurrencies, blockchain and Bitcoin!
+
+Just a heads-up though. These stories from the series won’t be your usual short reads. Instead, we’ll dive deep into cryptos and the technology behind them, breaking it down step by step. So, grab a cup of coffee or chai, settle in, and let’s get started.
+
+
+The Story
+
+In the 1860s, Britain had a strange law called the Red Flag Act which said that every car had to move very slowly and have three people with it. A driver. An engineer. And one person walking in front waving a red flag to warn people. Yup, no kidding! Imagine someone walking ahead of your car today with a flag. It sounds nuts. But back then, cars were new, scary, and seen as dangerous as dynamite. And the law was supposed to keep people safe, but instead, it slowed down progress. While Britain stayed stuck, other countries moved ahead, improving cars and changing transportation forever.
+
+The point? Revolutionary ideas often seem scary at first. They’re dismissed as risky fads, but their progress is usually unstoppable.
+
+Doesn’t this remind you of how people talk about Bitcoin and blockchain today? Just like the first cars, they’re new, unfamiliar and mistrusted. Critics call Bitcoin a bubble, blockchain a gimmick and cryptocurrencies a playground for criminals. But could ignoring these technologies mean missing out on something amazing?
+
+Let’s unpack a few things to answer this. And to do that, we’ll start with the foundation: blockchain.
+
+Picture a classroom. The teacher keeps attendance on a single sheet of paper. But what happens if the sheet is lost or someone fudges the entries? Big problem, right? So, the students come up with a better idea: everyone keeps their own attendance sheet. And every time a name is marked, the whole class updates their sheets too. So if someone tried to cheat, it’d be easy to catch because everyone else’s records would expose the discrepancy.
+
+That, in essence, is how blockchain works. It’s a system where everyone has the same copy of a record, and changes are nearly impossible without everyone noticing. Plus, it’s decentralised, meaning no one person or entity owns it. Just like every student in the class had a copy of all the records, the responsibility to check all the data on the blockchain lies with something called nodes. Simply put, these are computers that validate and manage data on the blockchain.
+
+But how does blockchain actually work? 
+
+Well, the magic lies in its structure. Think of blockchain as a digital account that groups transactions (like attendance marks) into “blocks”. And each block is connected to the previous one, forming a continuous chain. (So block + chain = blockchain. Voila!) 
+
+Now, to keep everything secure, each of these blocks has a unique code called a “hash” ― a kind of fingerprint. And this hash is tied to the previous block’s hash, thereby creating a chain that links all the blocks together. So, if someone tries to mess with a block even in the tiniest manner, its hash changes and it breaks the entire chain and sets off alarms to everyone on the blockchain network. So, it’s like a tamper-proof vault that’s constantly being watched by everyone.
+
+Adding new blocks isn’t easy either. It requires solving complex mathematical puzzles through a process called mining.
+
+What’s mining, you ask?
+
+Well, it’s where millions of computers worldwide race to solve a super-complex puzzle (we’ll come back to this in a bit). The first one to crack it gets to add a new block to the chain and earn cryptocurrency (cryptographic currency) as a reward. And here’s where it gets fascinating. The puzzle involves generating a 256-bit hash, a unique digital code. Think of it like a lottery where each guess requires massive computation power. And this whole process, dear reader, is something called a consensus mechanism (something they term as proof-of-work mechanism for Bitcoin and proof-of-stake mechanism for Ethereum) which ensures that the network remains honest. 
+
+But what happens if a node cheats? Well, that’s close to impossible. Because to manipulate a chain a hacker would need more computing power than the rest of the network that’s been previously established, combined. It’s a cost so astronomical it’s not even worth trying and downright unrealistic. This clever design makes blockchain a fortress of security.
+
+In short, it’s like trying to rewrite history while everyone else is watching.
+
+And speaking of history, let’s talk about Bitcoin — the first big use of blockchain technology!
+
+Because well, if we’re talking cryptocurrencies, we can’t ignore bitcoin. Today it’s the reigning champ, commanding over 50% of the total cryptocurrency market with around $1.96 trillion market capitalisation. From humble beginnings, it has climbed to touch the $100,000 mark this year — a staggering achievement for any asset class in such a narrow time and for something once dismissed as a passing fad.
+
+(Quick note: Bitcoin (with a capital B) is when we’re talking about the network or system. And when we say bitcoin (with a lowercase b), we’re referring to the currency itself)
+
+In 2008, someone using the name Satoshi Nakamoto shared an idea for Bitcoin by publishing a groundbreaking whitepaper. It was introduced as a peer-to-peer electronic ledger system, sort of a new kind of money that didn’t need banks or governments. And it emerged during the global financial crisis when trust in traditional financial institutions had hit rock bottom. Bitcoin offered a decentralised alternative ― a currency that didn’t rely on banks or governments to be controlled but on mathematics and code.
+
+And to make this simpler, let’s first understand how this correlates with the blockchain tech and terms we just went through.
+
+Bitcoin is built upon a unique network architecture. It works like a digital ledger that keeps track of who owns what. Think of each bitcoin as a chain of records showing its journey from one owner to the next. When someone sends bitcoin, they sign it with a unique digital signature, like a secure stamp, and link it to the next owner’s digital address. This process adds a new record to the chain, creating a clear and tamper-proof history of ownership.
+
+To give you a visual representation, here’s how the process would flow…
+
+What about trust though? Because in a normal world, we’d depend on a bank to make sure no one spends the same money twice. How do we do it on the Bitcoin blockchain? 
+
+Well, Bitcoin changes all that because it uses a decentralised network where transactions are shared publicly, and everyone agrees on their order. This consensus mechanism removes the risk of double spending. Remember that super-complex puzzle we mentioned earlier? Here’s how it plays out on the Bitcoin network ― Each block bundles transactions, has its own unique hash, and includes a special number called a nonce. Miners adjust the nonce to solve a complex puzzle. And when one of them gets it right, the others validate it, and the block is locked into the chain. And that’s how this clever system makes every transaction transparent and secure.
+
+Now, Bitcoin’s got a few sleek features.
+
+First, it has no central authority. No one can block or reverse your transactions. Because, well, it’s built on the blockchain network. In regular banking, authorities can freeze accounts or stop payments. But Bitcoin’s decentralised system means no single authority has that power because it has peers or nodes validating transactions across networks. This is especially helpful in unstable economies. For example, during Argentina’s 2019 financial crisis, when the peso lost value, many turned to bitcoin to escape from currency swings or inflation. If you have questions on this, don’t worry, we’ll explain more on this in the upcoming chapters. But for now just know that Bitcoin is considered a sort of hedge against inflation.
+
+Then it’s borderless and cost-effective. Usually, remittances to another country costs a lot and that’s how the banking industry makes money off your transactions. But with Bitcoin, it’s with no censorship and cheaper. 
+
+And because blockchain is programmable, cryptocurrencies like bitcoin can be used for things like smart contracts — agreements that automatically complete themselves. Imagine your car paying for its own charging or a fridge ordering and paying for groceries. These ideas could get real, thanks to blockchain.
+
+But Bitcoin isn’t just about technology. It also challenges the very idea of how we think about money. Today, we trust some sort of authority to manage money. Bitcoin asks, what if we trusted math and code instead? By using private and public keys, similar to public usernames and private passwords, it removes the need for any middlemen. These keys let you securely send and receive money directly, without anyone else interfering. Bitcoin puts control back in your hands. 
+
+To top it off, it’s got a fixed supply — only 21 million bitcoins will ever exist, and as we said, it’s controlled by code, not people or central banks or policymakers. This scarcity makes it akin to digital gold. And it’s something that makes it deflationary in today's ever-increasing inflationary environment. 
+
+Of course, Bitcoin isn’t perfect. Its proof-of-work mechanism requires vast computational resources and therefore vast energy, and its volatility makes it less practical as a stable medium of exchange. But these challenges aren’t insurmountable because it’s worth remembering that the early days of the internet were fraught with challenges too. Yet, we persisted, and today, it seems indispensable.
+
+So, to truly appreciate blockchain, let’s revisit a fundamental question: What is money? 
+
+Well, at its core, money is a social construct, a form of communication and a tool to facilitate exchange, store value and measure worth. Over time, money has evolved, from gold coins to paper bills to digital payments. And blockchain could represent the next step in this evolution: a form of money native to the digital age, unbound by geography or politics.
+
+Yet, bitcoin’s true value lies in its ability to democratise finance. In regions where access to banking is limited, Bitcoin can provide an alternative. It’s not just money; it’s a tool for financial inclusion. Anyone with internet can have bitcoin without any service provider. In places where banks aren’t available, it can act as the bank itself!
+
+So to sum it up, what truly sets bitcoin apart are some of these astounding properties. The digital currency isn’t tied to any physical form. It exists only as data, making it incredibly versatile. Store it in a hardware wallet, write it down on a piece of paper, or even encode it into a QR code. Its form adapts to how you choose to handle it! It can move at the speed of the internet, bypassing borders and bureaucracy. And your private key is all you need to access it. You memorize your private key, and your Bitcoin effectively hides in your brain! It’s there but invisible, safe from anyone who doesn’t know the spell (your private key).
+
+Surely a new way to think about ownership, control, and freedom, eh?
+
+So it'd be fair to say that Bitcoin and blockchain are still in their early days. Governments are grappling with how to regulate them. Some are welcoming it, others are banning it, and many don’t know what to do yet. But history shows that resistance to revolutionary ideas is often temporary. Electricity, cars, phones and even the internet all went through this. Maybe Bitcoin and blockchain might follow the same trajectory, or they might fall flat.
+
+But one thing we know for sure is that this technology is something that’s been created and it can’t be undone. Imagine trying to unbake a cake once it’s out of the oven — you simply can’t, right? While its value might ebb and flow, the technology’s potential and its use cases are undeniable. Maybe that’s what we could learn from the Red Flag Act and embrace the possibilities instead of just getting hooked to the price movements.
+
+We’ll end this chapter on that note. 
+
+In the next part of this series, we’ll look at the history of money — how trust, scarcity, politics and innovation have shaped the way we perceive, use and are bound by it in many ways. Because to understand where we’re going with cryptos, we need to know where we’ve been.
+
+Until then…
+
+Do give us a shoutout and share this story on WhatsApp, LinkedIn and X.
+
+
+🚨ATTENTION: FINSHOTS FAMILY
+
+Want to secure your family’s future in 2025?
+
+Our free webinar on life insurance could be your first step!
+
+📅 When? Saturday, 18th January 
+
+⏰ What time? 12:00 noon
+
+We’re hosting an EXCLUSIVE session on one of the most important financial topics out there — LIFE INSURANCE.
+
+Here’s what’s in store:
+✔️ How to protect your wealth
+✔️ The 5 biggest life insurance mistakes to avoid in 2025
+✔️ Expert advice tailored for young Indians
+✔️ Pro tips for creating a long-term financial plan
+✔️ A breakdown of Endowment Plans, ULIPs and Term Insurance — which is better?
+
+Click here to register now. Only 500 spots available! Don’t miss out.
+
+Pro Tip: We’re expecting a big audience of over 400 attendees! Join early to ensure a smooth entry and secure your spot.
+--===============7061766182019399921==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+4725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/tcgAKHbjrKtgZGDbyPQut=
+NwdOjE=3D409"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Finshots Cracks Crypto #1: What are blockchain and cryptocurrency=
+ anyway?!</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/crypto-seri=
+es1.jpg" alt=3D"Finshots Cracks Crypto #1: What are blockchain and cryptocu=
+rrency anyway?! | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we kick off the Finshots Cracks Crypto series and break d=
+own the basics of cryptocurrencies, blockchain and Bitcoin!</em></p><p><em =
+style=3D"color:color(var(--darkgrey) l(-5%))">Just a heads-up though. These=
+ stories from the series won=E2=80=99t be your usual short reads. Instead, =
+we=E2=80=99ll dive deep into cryptos and the technology behind them, breaki=
+ng it down step by step. So, grab a cup of coffee or chai, settle in, and l=
+et=E2=80=99s get started.</em></p><hr style=3D"border:0; border-top:1px sol=
+id #e3e9ed; display:block; height:1px; padding:0; position:relative; width:=
+100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D=
+"color:color(var(--darkgrey) l(-5%))">The Story</strong></h3><p>In the 1860=
+s, Britain had a strange law called the <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Flaw-school.open.ac.uk%2Fblog%2Fred-flag-act=
+/1/01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/XWczKQ5NTTB=
+zW4RTKEEMFpWWvbE=3D409" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>Red Flag Act</u></a> which sai=
+d that every car had to move very slowly and have three people with it. A d=
+river. An engineer. And one person walking in front waving a red flag to wa=
+rn people. Yup, no kidding! Imagine someone walking ahead of your car today=
+ with a flag. It sounds nuts. But back then, cars were new, scary, and seen=
+ as dangerous as dynamite. And the law was supposed to keep people safe, bu=
+t instead, it slowed down progress. While Britain stayed stuck, other count=
+ries moved ahead, improving cars and changing transportation forever.</p><p=
+>The point? Revolutionary ideas often seem scary at first. They=E2=80=99re =
+dismissed as risky fads, but their progress is usually unstoppable.</p><p>D=
+oesn=E2=80=99t this remind you of how people talk about Bitcoin and blockch=
+ain today? Just like the first cars, they=E2=80=99re new, unfamiliar and mi=
+strusted. Critics call Bitcoin a bubble, blockchain a gimmick and cryptocur=
+rencies a playground for criminals. But could ignoring these technologies m=
+ean missing out on something amazing?</p><p>Let=E2=80=99s unpack a few thin=
+gs to answer this. And to do that, we=E2=80=99ll start with the foundation:=
+ <strong style=3D"color:color(var(--darkgrey) l(-5%))">blockchain</strong>.=
+</p><p>Picture a classroom. The teacher keeps attendance on a single sheet =
+of paper. But what happens if the sheet is lost or someone fudges the entri=
+es? Big problem, right? So, the students come up with a better idea: everyo=
+ne keeps their own attendance sheet. And every time a name is marked, the w=
+hole class updates their sheets too. So if someone tried to cheat, it=E2=80=
+=99d be easy to catch because everyone else=E2=80=99s records would expose =
+the discrepancy.</p><p>That, in essence, is how blockchain works. It=E2=80=
+=99s a system where everyone has the same copy of a record, and changes are=
+ nearly impossible without everyone noticing. Plus, it=E2=80=99s decentrali=
+sed, meaning no one person or entity owns it. Just like every student in th=
+e class had a copy of all the records, the responsibility to check all the =
+data on the blockchain lies with something called <strong style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">nodes</strong>. Simply put, these are computer=
+s that validate and manage data on the blockchain.</p><p>But how does block=
+chain actually work?=C2=A0</p><p>Well, the magic lies in its structure. Thi=
+nk of blockchain as a digital account that groups transactions (like attend=
+ance marks) into =E2=80=9C<strong style=3D"color:color(var(--darkgrey) l(-5=
+%))">blocks</strong>=E2=80=9D. And each block is connected to the previous =
+one, forming a continuous <strong style=3D"color:color(var(--darkgrey) l(-5=
+%))">chain</strong>. (So block + chain =3D blockchain. Voila!)=C2=A0</p><p>=
+Now, to keep everything secure, each of these blocks has a unique code call=
+ed a =E2=80=9C<strong style=3D"color:color(var(--darkgrey) l(-5%))">hash</s=
+trong>=E2=80=9D =E2=80=95 a kind of fingerprint. And this hash is tied to t=
+he previous block=E2=80=99s hash, thereby creating a chain that links all t=
+he blocks together. So, if someone tries to mess with a block even in the t=
+iniest manner, its hash changes and it breaks the entire chain and sets off=
+ alarms to everyone on the blockchain network. So, it=E2=80=99s like a tamp=
+er-proof vault that=E2=80=99s constantly being watched by everyone.</p><fig=
+ure class=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleuserco=
+ntent.com/docsz/AD_4nXeTt1y97Dus_9NJwcraORkViEz_u_-gqXjdjEm5yHk_DZUTOktmoHc=
+4ftJ-Ga98gyUQVAD6ADr5mEZzUew0eFslSHPxF_lRlXV7CVan84w5xQlywMbXE-ukGDHqIpxOLy=
+qOj4fA5g?key=3DKVN4qDhvf_Pnng1YDr-lsgT9" class=3D"kg-image" alt=3D"" loadin=
+g=3D"lazy" width=3D"539" height=3D"auto" style=3D"display:block; height:aut=
+o; margin:1.5em auto; max-width:700px"></figure><p>Adding new blocks isn=E2=
+=80=99t easy either. It requires solving complex mathematical puzzles throu=
+gh a process called <strong style=3D"color:color(var(--darkgrey) l(-5%))">m=
+ining</strong>.</p><p>What=E2=80=99s mining, you ask?</p><p>Well, it=E2=80=
+=99s where millions of computers worldwide race to solve a super-complex pu=
+zzle (we=E2=80=99ll come back to this in a bit). The first one to crack it =
+gets to add a new block to the chain and earn cryptocurrency (cryptographic=
+ currency) as a reward. And here=E2=80=99s where it gets fascinating. The p=
+uzzle involves generating a 256-bit hash, a unique digital code. Think of i=
+t like a lottery where each guess requires massive computation power. And t=
+his whole process, dear reader, is something called a <strong style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">consensus mechanism</strong> (something th=
+ey term as proof-of-work mechanism for Bitcoin and proof-of-stake mechanism=
+ for Ethereum) which ensures that the network remains honest.=C2=A0</p><p>B=
+ut what happens if a node cheats? Well, that=E2=80=99s close to impossible.=
+ Because to manipulate a chain a hacker would need more computing power tha=
+n the rest of the network that=E2=80=99s been previously established, combi=
+ned. It=E2=80=99s a cost so astronomical it=E2=80=99s not even worth trying=
+ and downright unrealistic. This clever design makes blockchain a fortress =
+of security.</p><p>In short, it=E2=80=99s like trying to rewrite history wh=
+ile everyone else is watching.</p><p>And speaking of history, let=E2=80=99s=
+ talk about Bitcoin =E2=80=94 the first big use of blockchain technology!</=
+p><p>Because well, if we=E2=80=99re talking cryptocurrencies, we can=E2=80=
+=99t ignore bitcoin. Today it=E2=80=99s the reigning champ, commanding over=
+ 50% of the total cryptocurrency market with around $1.96 trillion market c=
+apitalisation. From humble beginnings, it has climbed to touch the $100,000=
+ mark this year =E2=80=94 a staggering achievement for any asset class in s=
+uch a narrow time and for something once dismissed as a passing fad.</p><fi=
+gure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/i=
+mages/2025/01/Crypto-Timeline-V2.png" class=3D"kg-image" alt=3D"" loading=
+=3D"lazy" width=3D"2160" height=3D"auto" style=3D"display:block; height:aut=
+o; margin:1.5em auto; max-width:700px"></figure><p><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">(Quick note: Bitcoin (with a capital B) is when w=
+e=E2=80=99re talking about the network or system. And when we say bitcoin (=
+with a lowercase b), we=E2=80=99re referring to the currency itself)</em></=
+p><p>In 2008, someone using the name Satoshi Nakamoto shared an idea for Bi=
+tcoin by publishing a groundbreaking <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fnakamotoinstitute.org%2Flibrary%2Fbitcoin%2F/1=
+/01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/TElEQnWUj_nAe=
+P4-D25_qfGDIAo=3D409" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>whitepaper</u></a>. It was intro=
+duced as a peer-to-peer electronic ledger system, sort of a new kind of mon=
+ey that didn=E2=80=99t need banks or governments. And it emerged during the=
+ global financial crisis when trust in traditional financial institutions h=
+ad hit rock bottom. Bitcoin offered a decentralised alternative =E2=80=95 a=
+ currency that didn=E2=80=99t rely on banks or governments to be controlled=
+ but on mathematics and code.</p><p>And to make this simpler, let=E2=80=99s=
+ first understand how this correlates with the blockchain tech and terms we=
+ just went through.</p><p>Bitcoin is built upon a unique network architectu=
+re. It works like a digital ledger that keeps track of who owns what. Think=
+ of each bitcoin as a chain of records showing its journey from one owner t=
+o the next. When someone sends bitcoin, they sign it with a unique digital =
+signature, like a secure stamp, and link it to the next owner=E2=80=99s dig=
+ital address. This process adds a new record to the chain, creating a clear=
+ and tamper-proof history of ownership.</p><p>To give you a visual represen=
+tation, here=E2=80=99s how the process would flow=E2=80=A6</p><figure class=
+=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleusercontent.com=
+/docsz/AD_4nXd-BcmoaJ2Swpb8_5ChG6H4asOZtQp0-FrPGzoNRjL977iLMnM96mJKm5gas7KK=
+RJFcSeaaolLhuHOslbCrTDQjbwZ2wwZiNs9uLSTSwvp6FvdpppQjMrIeK05PiJtfkwq_shumkA?=
+key=3DKVN4qDhvf_Pnng1YDr-lsgT9" class=3D"kg-image" alt=3D"" loading=3D"lazy=
+" width=3D"579" height=3D"auto" style=3D"display:block; height:auto; margin=
+:1.5em auto; max-width:700px"></figure><p>What about trust though? Because =
+in a normal world, we=E2=80=99d depend on a bank to make sure no one spends=
+ the same money twice. How do we do it on the Bitcoin blockchain?=C2=A0</p>=
+<p>Well, Bitcoin changes all that because it uses a decentralised network w=
+here transactions are shared publicly, and everyone agrees on their order. =
+This consensus mechanism removes the risk of double spending. Remember that=
+ super-complex puzzle we mentioned earlier? Here=E2=80=99s how it plays out=
+ on the Bitcoin network =E2=80=95 Each block bundles transactions, has its =
+own unique hash, and includes a special number called a <strong style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">nonce</strong>. Miners adjust the nonce =
+to solve a complex puzzle. And when one of them gets it right, the others v=
+alidate it, and the block is locked into the chain. And that=E2=80=99s how =
+this clever system makes every transaction transparent and secure.</p><figu=
+re class=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleusercon=
+tent.com/docsz/AD_4nXc5Da-PULybVqDQqKt0xczCLORKnuyyrShPKsS3na_ji-bRT2NabuSj=
+zS1mTZ8QX7Vu0Id_7uuOBRXwSm3jzEfq73t23SLyKSzmioiFaYZ9J5TZj_l-Bsq0LI6wTNdQERK=
+_F_KVhQ?key=3DKVN4qDhvf_Pnng1YDr-lsgT9" class=3D"kg-image" alt=3D"" loading=
+=3D"lazy" width=3D"581" height=3D"auto" style=3D"display:block; height:auto=
+; margin:1.5em auto; max-width:700px"></figure><p>Now, Bitcoin=E2=80=99s go=
+t a few sleek features.</p><p>First, it has no central authority. No one ca=
+n block or reverse your transactions. Because, well, it=E2=80=99s built on =
+the blockchain network. In regular banking, authorities can freeze accounts=
+ or stop payments. But Bitcoin=E2=80=99s decentralised system means no sing=
+le authority has that power because it has peers or nodes validating transa=
+ctions across networks. This is especially helpful in unstable economies. F=
+or example, during Argentina=E2=80=99s 2019 financial crisis, when the peso=
+ lost value, many turned to bitcoin to escape from currency swings or infla=
+tion. If you have questions on this, don=E2=80=99t worry, we=E2=80=99ll exp=
+lain more on this in the upcoming chapters. But for now just know that Bitc=
+oin is considered a sort of hedge against inflation.</p><p>Then it=E2=80=99=
+s borderless and cost-effective. Usually, remittances to another country co=
+sts a lot and that=E2=80=99s how the banking industry makes money off your =
+transactions. But with Bitcoin, it=E2=80=99s with no censorship and cheaper=
+.=C2=A0</p><p>And because blockchain is programmable, cryptocurrencies like=
+ bitcoin can be used for things like smart contracts =E2=80=94 agreements t=
+hat automatically complete themselves. Imagine your car paying for its own =
+charging or a fridge ordering and paying for groceries. These ideas could g=
+et real, thanks to blockchain.</p><p>But Bitcoin isn=E2=80=99t just about t=
+echnology. It also challenges the very idea of how we think about money. To=
+day, we trust some sort of authority to manage money. Bitcoin asks, what if=
+ we trusted math and code instead? By using private and public keys, simila=
+r to public usernames and private passwords, it removes the need for any mi=
+ddlemen. These keys let you securely send and receive money directly, witho=
+ut anyone else interfering. Bitcoin puts control back in your hands.=C2=A0<=
+/p><p>To top it off, it=E2=80=99s got a fixed supply =E2=80=94 only <strong=
+ style=3D"color:color(var(--darkgrey) l(-5%))">21 million</strong> bitcoins=
+ will ever exist, and as we said, it=E2=80=99s controlled by code, not peop=
+le or central banks or policymakers. This scarcity makes it akin to digital=
+ gold. And it=E2=80=99s something that makes it deflationary in today's eve=
+r-increasing inflationary environment.=C2=A0</p><p>Of course, Bitcoin isn=
+=E2=80=99t perfect. Its proof-of-work mechanism requires vast computational=
+ resources and therefore vast energy, and its volatility makes it less prac=
+tical as a stable medium of exchange. But these challenges aren=E2=80=99t i=
+nsurmountable because it=E2=80=99s worth remembering that the early days of=
+ the internet were fraught with challenges too. Yet, we persisted, and toda=
+y, it seems indispensable.</p><p>So, to truly appreciate blockchain, let=E2=
+=80=99s revisit a fundamental question: What is money?=C2=A0</p><p>Well, at=
+ its core, money is a social construct, a form of communication and a tool =
+to facilitate exchange, store value and measure worth. Over time, money has=
+ evolved, from gold coins to paper bills to digital payments. And blockchai=
+n could represent the next step in this evolution: a form of money native t=
+o the digital age, unbound by geography or politics.</p><p>Yet, bitcoin=E2=
+=80=99s true value lies in its ability to democratise finance. In regions w=
+here access to banking is limited, Bitcoin can provide an alternative. It=
+=E2=80=99s not just money; it=E2=80=99s a tool for financial inclusion. Any=
+one with internet can have bitcoin without any service provider. In places =
+where banks aren=E2=80=99t available, it can act as the bank itself!</p><p>=
+So to sum it up, what truly sets bitcoin apart are some of these astounding=
+ properties. The digital currency isn=E2=80=99t tied to any physical form. =
+It exists only as data, making it incredibly versatile. Store it in a hardw=
+are wallet, write it down on a piece of paper, or even encode it into a QR =
+code. Its form adapts to how you choose to handle it! It can move at the sp=
+eed of the internet, bypassing borders and bureaucracy. And your <strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">private key</strong> is all you=
+ need to access it. You memorize your private key, and your Bitcoin effecti=
+vely hides in your brain! It=E2=80=99s there but invisible, safe from anyon=
+e who doesn=E2=80=99t know the spell (your private key).</p><p>Surely a new=
+ way to think about ownership, control, and freedom, eh?</p><p>So it'd be f=
+air to say that Bitcoin and blockchain are still in their early days. Gover=
+nments are grappling with how to regulate them. Some are welcoming it, othe=
+rs are banning it, and many don=E2=80=99t know what to do yet. But history =
+shows that resistance to revolutionary ideas is often temporary. Electricit=
+y, cars, phones and even the internet all went through this. Maybe Bitcoin =
+and blockchain might follow the same trajectory, or they might fall flat.</=
+p><p>But one thing we know for sure is that this technology is something th=
+at=E2=80=99s been created and it can=E2=80=99t be undone. Imagine trying to=
+ unbake a cake once it=E2=80=99s out of the oven =E2=80=94 you simply can=
+=E2=80=99t, right? While its value might ebb and flow, the technology=E2=80=
+=99s potential and its use cases are undeniable. Maybe that=E2=80=99s what =
+we could learn from the Red Flag Act and embrace the possibilities instead =
+of just getting hooked to the price movements.</p><p>We=E2=80=99ll end this=
+ chapter on that note.=C2=A0</p><p>In the next part of this series, we=E2=
+=80=99ll look at the history of money =E2=80=94 how trust, scarcity, politi=
+cs and innovation have shaped the way we perceive, use and are bound by it =
+in many ways. Because to understand where we=E2=80=99re going with cryptos,=
+ we need to know where we=E2=80=99ve been.</p><p>Until then=E2=80=A6</p><p>=
+<em style=3D"color:color(var(--darkgrey) l(-5%))">Do give us a shoutout and=
+ share this story on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%25=
+20where%2520we%2520tell%2520you%2520about%2520cryptocurrencies%252C%2520blo=
+ckchain%252C%2520and%2520Bitcoin!%2520https%253A%252F%252Fditto.sh%252F1tbs=
+pb/1/01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/jzojNjQHJ=
+vR8F1CeqdTTuJVnAbY=3D409" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:=
+%2F%2Fditto.sh%2Fbfm6vx/1/01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10c=
+ae56-000000/42d035QHN_Y17nFad5BvsSY80ZI=3D409" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3=
+Furl=3Dhttps:%2F%2Fditto.sh%2Ftx7bq3%26via=3Dfinshots%26text=3DAn%2520expla=
+iner%2520where%2520we%2520tell%2520you%2520about%2520cryptocurrencies%252C%=
+2520blockchain%252C%2520and%2520Bitcoin!/1/01000194725bdb34-65cc5bbf-ef54-4=
+828-a21a-129fd10cae56-000000/gTsS1S0459_3zakwBSuQNNXtZac=3D409" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; =
+border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positio=
+n:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=
+=3D"%F0%9F%9A%A8attention-finshots-family" style=3D"font-size:26px; font-we=
+ight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION: FINSHOTS FAMILY</h3>=
+<figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.ap=
+p/images/2025/01/image.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" wi=
+dth=3D"1200" height=3D"auto" style=3D"display:block; height:auto; margin:1.=
+5em auto; max-width:700px"></figure><p><strong style=3D"color:color(var(--d=
+arkgrey) l(-5%))">Want to secure your family=E2=80=99s future in 2025?</str=
+ong></p><p>Our free webinar on life insurance could be your first step!</p>=
+<p>=F0=9F=93=85 <strong style=3D"color:color(var(--darkgrey) l(-5%))">When?=
+</strong> Saturday, 18th January=C2=A0</p><p>=E2=8F=B0 <strong style=3D"col=
+or:color(var(--darkgrey) l(-5%))">What time?</strong> 12:00 noon</p><p>We=
+=E2=80=99re hosting an EXCLUSIVE session on one of the most important finan=
+cial topics out there =E2=80=94 LIFE INSURANCE.</p><p><strong style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">Here=E2=80=99s what=E2=80=99s in store:</s=
+trong><br>=E2=9C=94=EF=B8=8F How to protect your wealth<br>=E2=9C=94=EF=B8=
+=8F The 5 biggest life insurance mistakes to avoid in 2025<br>=E2=9C=94=EF=
+=B8=8F Expert advice tailored for young Indians<br>=E2=9C=94=EF=B8=8F Pro t=
+ips for creating a long-term financial plan<br>=E2=9C=94=EF=B8=8F A breakdo=
+wn of Endowment Plans, ULIPs and Term Insurance =E2=80=94 which is better?<=
+/p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fbi=
+t.ly%2F42fX8Wp/1/01000194725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-0000=
+00/HQ-BsztkrDOeCBUStCASRStmgYM=3D409" rel=3D"noreferrer" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Click here to register now</a>. Only 500 spots available! Don=E2=80=99t mis=
+s out.</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Pro Tip:</em=
+> We=E2=80=99re expecting a big audience of over 400 attendees! Join early =
+to ensure a smooth entry and secure your spot.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000194725bdb34-65cc5bbf-ef54-4828-a2=
+1a-129fd10cae56-000000/IHGDRdDsHrp0IqaXTBghCW5GkZA=3D409" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000194725bdb34-65cc5bbf-ef54-482=
+8-a21a-129fd10cae56-000000/f4BcDJeyZtH4-Q6fzY0MujBN9JQ=3D409" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019472=
+5bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/jczHXDxsej932SzJHfpBZGeN=
+fys=3D409" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F493764db-fdc8-433b-847c-2f2e09674da5%2F/1/010001=
+94725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/JmM8Tnn-FZW8PLV10ov2=
+dEfVg_A=3D409" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+94725bdb34-65cc5bbf-ef54-4828-a21a-129fd10cae56-000000/fo8eOc-EKxfOLqhpKujP=
+MTXkDP4=3D409" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7061766182019399921==--

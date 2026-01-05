@@ -1,0 +1,519 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12ce:b0:1f3:3336:da71 with SMTP id v14csp4044327pzg;
+        Thu, 24 Apr 2025 20:37:56 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IF5zs+D9eMRqbcDFdOM/NnUfquFWq94N/EF/wDl8+nZJ20MSvubHDXT9H4Xgex2BvLgegPF
+X-Received: by 2002:a05:620a:2891:b0:7c7:b59d:a6f2 with SMTP id af79cd13be357-7c9606ac08amr136938085a.10.1745552276475;
+        Thu, 24 Apr 2025 20:37:56 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1745552276; cv=none;
+        d=google.com; s=arc-20240605;
+        b=AZnLD1zDCuHVCBRoibtrKZRPdJiyJrTSfdJBqep6uCz86UJkmfOcKVVzo8xaNsCVuB
+         VXBw7ufVkR/Qn7cGfE776+ZxG3fmZb7iRfbvY0tZGhpgmWq1o/D0qfy4S2gYFUwS+obw
+         vwRZbcYLe+ZgA9u1J19r92okjgg+wKi0WNL1PmxF/jJUhcsS64FH7lbqkpdG7fYOLW61
+         TbhhXpvy55E9PflUY7lhvShUralD/07y+FJJreLxBQVHnzUGVjS1UlvqkDPcRZQnLb/L
+         +5hyb0PHOaymxPNQ4cCQLP1cm7fSR6wtz4fX0/MVFCPjgEXiBrGmtsI3Hap8PBzAcsvY
+         AbmA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=S0cwn/+kcHyEaYRlqeu8B34Sq4nroqeD7aG25AdPTx0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=WVCkwwgu82ROIi9QpuUXle1OJPeZj7VS/LzmAOyxVeje2+MiW6o2Csi8tCfBtueOvc
+         senGb4NkDqCd0n6ixtYOSC7bcbqSZ8Bm8UvVHfzo4l05fxSnlhwfx8HOfZG8BoXpXCxk
+         k8AjHA+bnt0iwetgI6r3j8wwUYpowOluEoH0J6+o3OrQALoJpYUb5JbS9zPy7WP5jKa2
+         Pc1wxvIYauEwbtcOvkdEq3lBsb/cJwIcKQNZ8iVJTuOFIq+No8Ebenf49ES59Z3BUxO1
+         3SAoOYk2Iu+svFeP8pOUAHcOhdN6588G0pBSFMkAkV5ZiEZRKFTsdTncVpk3wffgpgYH
+         5lKA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hJq3Rz3b;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=eon5w4RW;
+       spf=pass (google.com: domain of 010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@mailer.finshots.in designates 54.240.11.15 as permitted sender) smtp.mailfrom=010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@mailer.finshots.in
+Return-Path: <010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@mailer.finshots.in>
+Received: from a11-15.smtp-out.amazonses.com (a11-15.smtp-out.amazonses.com. [54.240.11.15])
+        by mx.google.com with ESMTPS id af79cd13be357-7c958ec3d97si266944985a.581.2025.04.24.20.37.56
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 24 Apr 2025 20:37:56 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@mailer.finshots.in designates 54.240.11.15 as permitted sender) client-ip=54.240.11.15;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=hJq3Rz3b;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=eon5w4RW;
+       spf=pass (google.com: domain of 010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@mailer.finshots.in designates 54.240.11.15 as permitted sender) smtp.mailfrom=010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1745552276;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Yc0CF4MMlgpVXWIAoual/eifTPgYis/YzA9UIpirqRk=;
+	b=hJq3Rz3bCiEhK/aGfZqp7tVQ+CzIecfKGsV71YMN53JM+hVScyQdL+WCMi7GWSHC
+	bgQWJ+r/6husFBDjhN2sPF+sDsVt+HdghkyONA3NJqf0hRYmzib6++zzhhT20cKTIw5
+	UhFHcWqzCCFay8xf9akID+eZrVyMN/gWo9LEZnpQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1745552276;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Yc0CF4MMlgpVXWIAoual/eifTPgYis/YzA9UIpirqRk=;
+	b=eon5w4RW2X5ulKn0rMBY8sVEptMdK0jrpWbghvkL9OANQIE/DVhgvNiTy/sXHyun
+	EmBHxFuZcDH9UtBXdc+/togFIGy+uz2fIFOUulFvAL8lS9Sioe2pqOq2dIla3hBO25R
+	bnlV/i1wV5fV5pDISTILmqltQVq6tUVMKgkFRvIk=
+Content-Type: multipart/alternative;
+ boundary="===============1809549835325353271=="
+MIME-Version: 1.0
+Subject: How the dinosaur fossil trade is hurting science
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 25 Apr 2025 03:37:56 +0000
+Message-ID: <010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.25-54.240.11.15
+
+--===============1809549835325353271==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about how dinosaur fossils have become luxury collectibles and why that’s a big problem for science. 
+
+
+The Story
+
+In July last year, a dinosaur fossil named Apex made headlines. And it wasn’t just any fossil. It was a 150-million-year-old Stegosaurus skeleton that sold for a record-breaking $44.6 million at a Sotheby’s auction. The buyer? Hedge fund billionaire Kenneth Griffin.
+
+But just five months later, Griffin generously handed it over to the American Museum of Natural History so it could be studied and made available for public viewing for the next four years.
+
+And that’s a huge win for science. Because while it’s at the museum, researchers can study the skeleton up close to learn more about how extinct animals, especially dinosaurs, evolved over time. Or even create a replica in the meantime, so the research can continue long after the original fossil returns to Griffin.
+
+But scientists don’t always get that lucky. Not every billionaire is willing to open their collection to researchers or museums. More often than not, you’ll find these massive ancient skeletons adorning the living rooms of rich folks who bought them at auctions. They’re treated as collectors’ items or even stashed away in storage without proper preservation, just because they’ll rack up millions of dollars more in value over time.
+
+How’s that, you ask?
+
+Well, for starters, collecting dinosaur fossils has turned into a full blown luxury trade, something billionaires chase not just for the thrill, but for the bragging rights. Because let’s be honest, nothing screams status quite like a prehistoric skeleton in your living room.
+
+It all kicked off with Jurassic Park in 1993, which sparked the world’s dino obsession. But the real turning point came in 1997 when Sotheby’s auctioned off a T. rex fossil named Sue. She sold for a whopping $8.4 million, making her the most expensive fossil ever sold at the time.
+
+Until then, fossils were prized mainly for their scientific value and only smaller, often damaged pieces were traded occasionally. But Sue was different, a nearly complete skeleton and her sale changed everything. Collectors and investors suddenly realised that fossils weren’t just old bones. They were big ticket items, no different from fine art or rare antiques. And that’s exactly why Sue’s auction is now seen as the moment the dinosaur fossil market went commercial.
+
+Then came the celebrity era. In 2007, actors Nicolas Cage and Leonardo DiCaprio famously got into a bidding war over a Tarbosaurus skull (which is a cousin of the T. rex). Cage won and paid $276,000 for it. Sure, he eventually returned it when it was found to have been illegally exported from Mongolia. But by then, the fossil hype had already spread among the rich and famous.
+
+Cut to today and the luxury fossil market is worth billions of dollars globally, though no one knows the exact size. And while it may seem like harmless collecting, it’s actually a big headache for science.
+
+Because a recent study in Palaeontologia Electronica, a peer reviewed paleontology journal, found that over half of the 141 scientifically useful T. rex fossils are locked away in private collections. That’s a huge loss for research because in science, if other experts can’t study the same specimen, they can’t verify results. That messes with the whole process of building reliable knowledge. What’s worse is that around 20% of these privately held fossils are juveniles or subadults which are coincidentally the rarest and most valuable for understanding how these giants grew and matured.
+
+So, what’s the solution? Should we just ban private fossil trade altogether? Or declare all dinosaur skeletons national property?
+
+While that may sound neat on paper, it could just make things worse. 
+
+Because you see, the fossil trade already has a shady underground. Fossils are often smuggled and sold illegally, especially in parts of Asia, where they’re ground into fine powder and used in traditional Chinese medicine as “dragon bones”. People believe that they have healing powers, like calming nerves or stopping bleeding. So, a strict ban could just push more of the trade into the black market.
+
+On the flip side, allowing private collectors to buy fossils at auctions can sometimes work out.
+
+You could go back to Sue’s auction for a moment. She was nearly 90% complete and discovered by fossil hunter Sue Hendrickson in 1990. But because there were no clear rules about fossil ownership, the excavation sparked a courtroom battle between the landowner, Maurice Williams, and the researchers from the Black Hills Institute who helped dig it up. In the end, Williams won the rights and decided to auction Sue off at Sotheby’s. And that worried scientists. What if Sue disappeared into a private collection, never to be studied again?
+
+Because the thing is, museums simply can’t afford to buy these mammoth fossils at equally mammoth prices. Most of them run on tight budgets, relying on grants and donations to keep going. So when it comes to bidding wars, they’re no match for the deep pockets of private collectors. 
+
+But it wasn’t always like this. Before Sue came along, private landowners often let scientists dig for fossils for free. But once they realised that these bones could be worth a fortune, researchers often found themselves competing with commercial fossil hunters who could pay landowners big money or even a cut of future profits. And once these hunters unearthed a good find, many of them took it straight to auction houses, just like Sue, where the fossils could fetch far more than any museum could hope to pay.
+
+But then something incredible happened. The Field Museum teamed up with McDonald’s, Walt Disney World Resort and some other private donors to raise enough money to buy Sue, ensuring it would stay accessible to the public and scientists instead of being locked in a private collection.
+
+McDonald’s even wanted to create a T. rex themed Happy Meal to promote awareness, but they soon shifted focus, partnering with Disney to support real science education. It went on to develop educational kits for teachers, sponsored a fossil preparation lab and organised travelling exhibits featuring casts of Sue’s skeleton. Disney on the other hand displayed a replica at Animal Kingdom, expanding access even more. And the original Sue ultimately went to the Field Museum, where it became a major attraction and research resource.
+
+But here’s the catch. Not every fossil gets a Sue-style ending.
+
+There’s no law that forces collectors to share fossils with museums or researchers. And like we’ve mentioned earlier, museums simply don’t have deep enough pockets to win bidding wars.
+
+So yeah, maybe the answer is government regulation.
+
+As of now, different countries have different laws. In the US, fossils found on private land belong to the landowner. But in places like China, Canada, Italy, France, Mongolia and Brazil, they’re considered national treasures, no matter who owns the land. 
+
+But maybe it’s time for global standards to solve this. Like setting common standards for excavation and handling, clarifying who owns a fossil once it’s dug up and making sure specimens are available for study or at least ensuring museums can create replicas.
+
+Because without that, we risk losing millions of years of natural history… to living room decor.
+
+Until then…
+
+Fun fact: Even though we’ve been calling Sue a “she” this whole time, scientists still aren’t sure if Sue was actually male or female. So her true identity is still a mystery.
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Break the Chain!
+
+Taking the step to buy term insurance, especially after experiencing the loss of loved ones, is a powerful decision. By securing your future, you’re not only protecting yourself, but also setting an example for your family and friends.
+
+If you ever need guidance or support, Ditto’s IRDAI-certified advisors are here to listen and help. Click here to book a free call.
+--===============1809549835325353271==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+66b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/SSafIOoqlNwhp9SCA7Xti=
+qbxHiU=3D423"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">How the dinosaur fossil trade is hurting science</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/Artboard-1-=
+copy-2.png" alt=3D"How the dinosaur fossil trade is hurting science | Finsh=
+ots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we talk about how dinosaur fossils have become luxury col=
+lectibles and why that=E2=80=99s a big problem for science.=C2=A0</em></p><=
+hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1=
+px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" w=
+idth=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700=
+; margin:0.5em 0 0.2em">The Story</h3><p>In July last year, a dinosaur foss=
+il named <em style=3D"color:color(var(--darkgrey) l(-5%))">Apex</em> made h=
+eadlines. And it wasn=E2=80=99t just any fossil. It was a 150-million-year-=
+old Stegosaurus skeleton that sold for a <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.ndtv.com%2Foffbeat%2Fworlds-most-expen=
+sive-dinosaur-fossil-apex-returns-to-nyc-museum-7192352/1/010001966b05fa4a-=
+fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/wwnIc3jCfGDb07dvG7YBmc3KYC8=3D4=
+23" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>record-breaking</u></a> $44.6 million at a Sotheby=
+=E2=80=99s auction. The buyer? Hedge fund billionaire Kenneth Griffin.</p><=
+p>But just five months later, Griffin generously handed it over to the Amer=
+ican Museum of Natural History so it could be studied and made available fo=
+r public viewing for the next four years.</p><p>And that=E2=80=99s a huge w=
+in for science. Because while it=E2=80=99s at the museum, researchers can s=
+tudy the skeleton up close to learn more about how extinct animals, especia=
+lly dinosaurs, evolved over time. Or even create a replica in the meantime,=
+ so the research can continue long after the original fossil returns to Gri=
+ffin.</p><p>But scientists don=E2=80=99t always get that lucky. Not every b=
+illionaire is willing to open their collection to researchers or museums. M=
+ore often than not, you=E2=80=99ll find these massive ancient skeletons ado=
+rning the living rooms of rich folks who bought them at auctions. They=E2=
+=80=99re <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fgizmodo.com%2Fwealthy-collectors-are-snatching-up-t-rex-fossils-leaving-sc=
+ientists-behind-2000589633%3F_hsenc=3Dp2ANqtz-_1IFCCjfxRbpn-UJSpXcQDW6f9Xno=
+qyH1T5o_Xtf6qsIZs0lpGV1wH3i4jjF8kHsGNqZJD12kjfmp5VhhWf7EDQOLoWw%26_hsmi=3D3=
+57584010/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/9Gc=
+M0oAfd9hVDweooCBIzkPDqDg=3D423" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>treated as collectors=
+=E2=80=99 items</u></a> or even stashed away in storage without proper pres=
+ervation, just because they=E2=80=99ll rack up millions of dollars more in =
+value over time.</p><p>How=E2=80=99s that, you ask?</p><p>Well, for starter=
+s, collecting dinosaur fossils has turned into a full blown luxury trade, s=
+omething billionaires chase not just for the thrill, but for the bragging r=
+ights. Because let=E2=80=99s be honest, nothing screams status quite like a=
+ prehistoric skeleton in your living room.</p><p>It all kicked off with Jur=
+assic Park in 1993, which sparked the world=E2=80=99s dino obsession. But t=
+he real turning point came in 1997 when Sotheby=E2=80=99s auctioned off a T=
+. rex fossil named <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.nytimes.com%2F1997%2F10%2F05%2Fnyregion%2Ftyrannosaur-skelet=
+on-is-sold-to-a-museum-for-8.36-million.html/1/010001966b05fa4a-fb4b4314-b5=
+cc-435d-9d90-85985d1ac118-000000/kkvzxRv0MQhrJ5zKPQ1XfIR2QRg=3D423" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"><u>Sue</u></=
+em></a>. She sold for a whopping $8.4 million, making her the most expensiv=
+e fossil ever sold at the time.</p><p>Until then, fossils were prized mainl=
+y for their scientific value and <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.artsy.net%2Farticle%2Fartsy-editorial-roaring-=
+market-dinosaur-fossils/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1a=
+c118-000000/JpYTk-6iV_0kjyBw7E0CJf8hQNM=3D423" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>only sm=
+aller</u></a>, often damaged pieces were traded occasionally. But <em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Sue</em> was different, a nearly c=
+omplete skeleton and her sale changed everything. Collectors and investors =
+suddenly realised that fossils weren=E2=80=99t just old bones. They were bi=
+g ticket items, no different from fine art or rare antiques. And that=E2=80=
+=99s exactly why <em style=3D"color:color(var(--darkgrey) l(-5%))">Sue=E2=
+=80=99s</em> auction is now seen as the moment the dinosaur fossil market w=
+ent commercial.</p><p>Then came the <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.wired.com%2Fstory%2Fdinosaur-t-rex-auction-=
+sale-private-fossil-trade%2F/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-859=
+85d1ac118-000000/FXP3yxo8hq9_N0NgZuLVYatpceg=3D423" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>ce=
+lebrity era</u></a>. In 2007, actors Nicolas Cage and Leonardo DiCaprio fam=
+ously got into a bidding war over a Tarbosaurus skull (which is a cousin of=
+ the T. rex). Cage won and paid $276,000 for it. Sure, he eventually return=
+ed it when it was found to have been illegally exported from Mongolia. But =
+by then, the fossil hype had already spread among the rich and famous.</p><=
+p>Cut to today and the luxury fossil market is worth billions of dollars gl=
+obally, though no one knows the exact size. And while it may seem like harm=
+less collecting, it=E2=80=99s actually a big headache for science.</p><p>Be=
+cause a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+gizmodo.com%2Fwealthy-collectors-are-snatching-up-t-rex-fossils-leaving-sci=
+entists-behind-2000589633%3F_hsenc=3Dp2ANqtz-_1IFCCjfxRbpn-UJSpXcQDW6f9Xnoq=
+yH1T5o_Xtf6qsIZs0lpGV1wH3i4jjF8kHsGNqZJD12kjfmp5VhhWf7EDQOLoWw%26_hsmi=3D35=
+7584010/2/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/cML-=
+euUyDTNcOXdoOqZLnklt8F8=3D423" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>recent study</u></a> in=
+ <em style=3D"color:color(var(--darkgrey) l(-5%))">Palaeontologia Electroni=
+ca</em>, a peer reviewed paleontology journal, found that over half of the =
+141 scientifically useful T. rex fossils are locked away in private collect=
+ions. That=E2=80=99s a huge loss for research because in science, if other =
+experts can=E2=80=99t study the same specimen, they can=E2=80=99t verify re=
+sults. That messes with the whole process of building reliable knowledge. W=
+hat=E2=80=99s worse is that around 20% of these privately held fossils are =
+juveniles or subadults which are coincidentally the rarest and most valuabl=
+e for understanding how these giants grew and matured.</p><p>So, what=E2=80=
+=99s the solution? Should we just ban private fossil trade altogether? Or d=
+eclare all dinosaur skeletons national property?</p><p>While that may sound=
+ neat on paper, it could just make things worse.=C2=A0</p><p>Because you se=
+e, the fossil trade already has a shady underground. Fossils are often smug=
+gled and sold illegally, especially in parts of Asia, where they=E2=80=99re=
+ ground into fine powder and used in <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.scmp.com%2Fnews%2Fchina%2Fscience%2Farticl=
+e%2F3234711%2Fdragon-bone-thieves-how-centuries-old-custom-eating-animal-fo=
+ssils-drives-underground-trade/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-8=
+5985d1ac118-000000/o52jw_UGmQJL9IwQz5bLUpbyj0g=3D423" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+traditional Chinese medicine</u></a> as =E2=80=9Cdragon bones=E2=80=9D. Peo=
+ple believe that they have healing powers, like calming nerves or stopping =
+bleeding. So, a strict ban could just push more of the trade into the <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.economist=
+.com%2Fleaders%2F2023%2F05%2F18%2Ftrade-in-dinosaur-fossils-is-good-for-sci=
+ence/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/BYhmQnR=
+8Lffb9HmU_Osuo23Gu9U=3D423" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>black market</u></a>.</p><=
+p>On the flip side, allowing private collectors to buy fossils at auctions =
+can sometimes work out.</p><p>You could go back to <em style=3D"color:color=
+(var(--darkgrey) l(-5%))">Sue=E2=80=99s</em> auction for a moment. She was =
+nearly 90% complete and discovered by fossil hunter Sue Hendrickson in 1990=
+. But because there were no clear rules about fossil ownership, the excavat=
+ion sparked a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.smithsonianmag.com%2Fscience-nature%2Ftwenty-years-of-tyrannosaur=
+us-sue-78393958%2F/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-=
+000000/ds6cZlKkFmeQ1XnZyxBBS9Dc6C8=3D423" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>courtroom ba=
+ttle</u></a> between the landowner, Maurice Williams, and the researchers f=
+rom the Black Hills Institute who helped dig it up. In the end, Williams wo=
+n the rights and decided to auction <em style=3D"color:color(var(--darkgrey=
+) l(-5%))">Sue</em> off at Sotheby=E2=80=99s. And that worried scientists. =
+What if <em style=3D"color:color(var(--darkgrey) l(-5%))">Sue</em> disappea=
+red into a private collection, never to be studied again?</p><p>Because the=
+ thing is, museums simply can=E2=80=99t afford to buy these mammoth fossils=
+ at equally mammoth prices. Most of them run on tight budgets, relying on g=
+rants and donations to keep going. So when it comes to bidding wars, they=
+=E2=80=99re no match for the deep pockets of private collectors.=C2=A0</p><=
+p>But it wasn=E2=80=99t always like this. Before <em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">Sue</em> came along, private landowners often let s=
+cientists dig for fossils <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.sciencenews.org%2Farticle%2Fsale-t-rex-fossil-big-los=
+s-science-dinosaur/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-=
+000000/tWKpXBQ57wc72qCGt5ben4r-cZs=3D423" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>for free</u>=
+</a>. But once they realised that these bones could be worth a fortune, res=
+earchers often found themselves competing with commercial fossil hunters wh=
+o could pay landowners big money or even a cut of future profits. And once =
+these hunters unearthed a good find, many of them took it straight to aucti=
+on houses, just like <em style=3D"color:color(var(--darkgrey) l(-5%))">Sue<=
+/em>, where the fossils could fetch far more than any museum could hope to =
+pay.</p><p>But then something incredible happened. <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.fieldmuseum.org%2Fblog%2Fsue=
+-t-rex/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/72Qdr=
+x9zUVkTu1INJMta-KWFaog=3D423" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>The Field Museum</u></a>=
+ teamed up with McDonald=E2=80=99s, Walt Disney World Resort and some other=
+ private donors to raise enough money to buy <em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">Sue</em>, ensuring it would stay accessible to the publ=
+ic and scientists instead of being locked in a private collection.</p><p>Mc=
+Donald=E2=80=99s even wanted to create a T. rex themed Happy Meal to promot=
+e awareness, but they soon shifted focus, <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.provokemedia.com%2Flatest%2Farticle%2=
+Fthe-mcdonald's-sue-t-rex-sponsorship/1/010001966b05fa4a-fb4b4314-b5cc-435d=
+-9d90-85985d1ac118-000000/a8t9wj0FGjODF9CuTunOt8Zq_Bg=3D423" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>partnering with Disney</u></a> to support real science education. It=
+ went on to develop educational kits for teachers, sponsored a fossil prepa=
+ration lab and organised travelling exhibits featuring casts of <em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Sue=E2=80=99s</em> skeleton. Disne=
+y on the other hand displayed a replica at Animal Kingdom, expanding access=
+ even more. And the original <em style=3D"color:color(var(--darkgrey) l(-5%=
+))">Sue</em> ultimately went to the Field Museum, where it became a major a=
+ttraction and research resource.</p><p>But here=E2=80=99s the catch. Not ev=
+ery fossil gets a <em style=3D"color:color(var(--darkgrey) l(-5%))">Sue</em=
+>-style ending.</p><p>There=E2=80=99s no law that forces collectors to shar=
+e fossils with museums or researchers. And like we=E2=80=99ve mentioned ear=
+lier, museums simply don=E2=80=99t have deep enough pockets to win bidding =
+wars.</p><p>So yeah, maybe the answer is government regulation.</p><p>As of=
+ now, different countries have different laws. In the US, fossils found on =
+private land belong to the landowner. But in places like China, Canada, Ita=
+ly, France, Mongolia and Brazil, they=E2=80=99re considered national treasu=
+res, no matter who owns the land.=C2=A0</p><p>But maybe it=E2=80=99s time f=
+or global standards to solve this. Like setting common standards for excava=
+tion and handling, clarifying who owns a fossil once it=E2=80=99s dug up an=
+d making sure specimens are available for study or at least ensuring museum=
+s can create replicas.</p><p>Because without that, we risk losing millions =
+of years of natural history=E2=80=A6 to living room decor.</p><p>Until then=
+=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Fun fact:=
+</em> Even though we=E2=80=99ve been calling Sue a =E2=80=9Cshe=E2=80=9D th=
+is whole time, scientists still aren=E2=80=99t sure if Sue was actually mal=
+e or female. So her true identity is still a mystery.</p><p><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story=
+ on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520the%2520dinos=
+aur%2520fossil%2520trade.%2520https%253A%252F%252Fditto.sh%252Fgifrea/1/010=
+001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/BYxIB0S3hll5X_d0T=
+ePGoxu0miU=3D423" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.s=
+h%2F1hfhi5/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/5=
+jt8aHldDoiW3Eo3NrsZrlpJ7ag=3D423" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto=
+.sh%2Fwqg2ce%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520the%2520=
+dinosaur%2520fossil%2520trade./1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-8=
+5985d1ac118-000000/Im1FsAfQi_OzdQz7JUVQ9t2mayM=3D423" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><em=
+ style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-top=
+:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relative=
+; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"break-th=
+e-chain" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Br=
+eak the Chain!</h3><figure class=3D"kg-card kg-image-card"><img src=3D"http=
+s://cdn.finshots.app/images/2025/01/Testimonial--Shivani.png" class=3D"kg-i=
+mage" alt=3D"" loading=3D"lazy" width=3D"2000" height=3D"auto" style=3D"dis=
+play:block; height:auto; margin:1.5em auto; max-width:700px"></figure><p>Ta=
+king the step to buy term insurance, especially after experiencing the loss=
+ of loved ones, is a powerful decision. By securing your future, you=E2=80=
+=99re not only protecting yourself, but also setting an example for your fa=
+mily and friends.</p><p>If you ever need guidance or support, Ditto=E2=80=
+=99s IRDAI-certified advisors are here to listen and help.=C2=A0<a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F5qz5nj%3=
+Fref=3Dfinshots.in/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-=
+000000/yeg90mVtETPivqBc6TQ2aYB3pe0=3D423" rel=3D"nofollow" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">Click here to book a free call</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001966b05fa4a-fb4b4314-b5cc-435d-9d=
+90-85985d1ac118-000000/-XJy4y1NOxibY1SaE1q0kqOs1Zc=3D423" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001966b05fa4a-fb4b4314-b5cc-435=
+d-9d90-85985d1ac118-000000/HWj5td5jfcSZiy1EfVMp1coAHhY=3D423" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001966b=
+05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/k0i_XG2AQ6gDFfYFe0q9Omfm=
+Fug=3D423" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F854959f4-91e4-40ff-a629-9c3191522dd8%2F/1/010001=
+966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/lFKweN_QVpdzdNRXnSwC=
+B_sPtgU=3D423" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+966b05fa4a-fb4b4314-b5cc-435d-9d90-85985d1ac118-000000/IVsWO-KsIWcDV5CwIcYs=
+XIUHwWg=3D423" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1809549835325353271==--

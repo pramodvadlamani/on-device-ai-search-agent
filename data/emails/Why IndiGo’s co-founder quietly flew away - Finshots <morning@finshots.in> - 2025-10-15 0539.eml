@@ -1,0 +1,545 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:7284:b0:2da:a698:72cc with SMTP id o4csp4921074pzk;
+        Tue, 14 Oct 2025 20:39:44 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHhrC3UftKs+HR76WBO5TViAHTMYEQLT/aHt6VE3OUuDPY7wQxbyKTmFwjQcUUIyC3a2/hg
+X-Received: by 2002:a05:622a:248d:b0:4df:a3f1:2b41 with SMTP id d75a77b69052e-4e6ead08383mr401954501cf.37.1760499583724;
+        Tue, 14 Oct 2025 20:39:43 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1760499583; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Jlf17FQZGAplZFFvPkwbTVKIe0fNaDPglvBgMTj2X43RzEOiC/3lL8uXMxmFPxyRQ4
+         8Bo9J3pHO3BdGvns2qH4cnhi4O3B4RsinprJKH/xOKEXElBRwsT+CxLeBTwSilRCZbPT
+         x/GpDQiIeDOKqTXXRwrqXNFBR9Z7Rdp4ZwCA7miIA1x8QUnadeAcPW9LsaMzZMRbFquJ
+         6QJbDDgIxJeXJgsEUjtVvey0J3aMJsqqSNklU+pR/Ym6zOr8flaTswzPGi4vMhabwtPx
+         zC+PiPHGMQj+to82K4fWdU6Hc2g+bSo3pxemu3iIrx+P427rdzBpcOisZdOj6BChXcpz
+         KG0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=n3QXqv8DF0xO+Eu+7A1wqjmp9OauJTKKbMONZrR3nZM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Tg7uiQOpQiCknUi6tKS/dMkC14Ni+Bqdl95CFoBKvJez8vUe6ZOu1slUHyLfqylTM7
+         Jql6Dy3gzu+CbpRU2+hTUBtYwwSXN55ozWWSYbPFaM1zZdrJsEq4GlUZaH0hYk/4uj08
+         fh9OLpAkERNuWGFxduz/VsF5wQFTj2IePiCwO058nEkECqoj4PlC2vC36G4ARwjbFO0s
+         bdjKeb3Mn1UCM07BLVRr4Ionq8oYtEUkTX5GAmx9q4JSDrIi3c2iyntFqY8eCIpQtt8g
+         ozwSNnS8HnukPw5V7iTnRN2IOopXnO1MDg4VolbtTq/nQvPNKSxq7WAwMIccQNtOhWcR
+         vjQg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=t1kWvuRm;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=lSVchRfb;
+       spf=pass (google.com: domain of 01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@mailer.finshots.in designates 54.240.11.172 as permitted sender) smtp.mailfrom=01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@mailer.finshots.in
+Return-Path: <01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@mailer.finshots.in>
+Received: from a11-172.smtp-out.amazonses.com (a11-172.smtp-out.amazonses.com. [54.240.11.172])
+        by mx.google.com with ESMTPS id d75a77b69052e-4e88948c0b8si340651cf.1116.2025.10.14.20.39.43
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 14 Oct 2025 20:39:43 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@mailer.finshots.in designates 54.240.11.172 as permitted sender) client-ip=54.240.11.172;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=t1kWvuRm;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=lSVchRfb;
+       spf=pass (google.com: domain of 01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@mailer.finshots.in designates 54.240.11.172 as permitted sender) smtp.mailfrom=01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1760499583;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=LYUg+yYFjMa71/8n5VunRValqXs1yEorpItWzGGQyIg=;
+	b=t1kWvuRmeV+8dAiztOd1+ADJyViIotnXPOmx6HBxnYsm0a2c9ACulUZQqFNhysJE
+	aeqrry7Oon46AfTQ5B9ZD/A2YDwoU8I5dlDkZOJwI2a1AZQQM3CB80adHWUx9FWaN6A
+	zU1rCN89QOWNf1xcCJA9Y/ZyYyqKCIzRZ9b+HYbQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1760499583;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=LYUg+yYFjMa71/8n5VunRValqXs1yEorpItWzGGQyIg=;
+	b=lSVchRfbiBNjDzyV2qXMiUHfhvPk1tK6PMK6MIRvHFfMZMe5UaPVMMpluBJEEYiG
+	hiaeJB7GXx/cvqCQ1CxIHMmOfrzC+FF0vmx1h329drozKcEVi7+k4laOZdKbxB/m2bC
+	nmBoPPwRTaCS3TPG5XrBBTzuyEoqfAKEMO/sFEnI=
+Content-Type: multipart/alternative;
+ boundary="===============3694780094963111710=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?Why_IndiGo=E2=80=99s_co-founder_quietly_flew_away?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 15 Oct 2025 03:39:43 +0000
+Message-ID: <01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.10.15-54.240.11.172
+
+--===============3694780094963111710==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we unpack why Rakesh Gangwal, the man who co-founded India’s most profitable airline, has been quietly selling his stake and heading for the exit.
+
+But before we begin, a quick sidenote: The Insurance Masterclass series starts today!
+
+This evening, we'll break down life insurance in plain English. No jargon, no fine print, just clear and practical advice to help you protect your family without overpaying. And tomorrow, it's all about health insurance and how to avoid costly mistakes that cost people lakhs.
+
+If you have been meaning to sort out your insurance once and for all, now's the time.
+
+Only 6 seats remain. 👉🏽Register for today's session here.
+
+Now, on to today’s story.
+
+
+The Story
+
+India’s aviation industry is often a graveyard of broken ambitions. Kingfisher went bust. Jet Airways stalled on the runway. Air India had to be rescued. And yet, amidst all the turbulence, one airline not only survived but soared. And that airline is IndiGo.
+
+With over 2,200 daily flights and more than 430 aircraft, it holds a market share of over 60%. Its parent company, InterGlobe Aviation, is valued at ₹2.2 lakh crore and clocked over ₹7,250 crore in profits in FY25, while its competition bleeds cash. If there was ever a golden goose in Indian aviation, this was it.
+
+But here’s the thing. One of its co-founders, Rakesh Gangwal, recently exited the company by selling the majority of his stake. Once holding over 35% of IndiGo, Gangwal has steadily sold down since 2022. In May 2025, he offloaded a ₹6,800 crore block. And then in August, another 3.1% for around ₹7,020 crore, bringing his total shareholding down to just under 5%. So if you look at it, his exit had been a methodical unwinding.
+
+Which begs the question: Why is Gangwal walking away?
+
+At first glance, you might think founders often cash out after a long run. But dig deeper, and you’ll find something more complicated. That at the heart of this problem lies a bitter moment between the two founders. And to understand that, let’s take it from the top.
+
+IndiGo’s success story began in 2006 with Gangwal and Rahul Bhatia at the helm. Gangwal, a former United Airlines executive with deep operational experience, handled the back end. Bhatia, who ran InterGlobe Enterprises, focused on strategy and finance. Together, they ran a tight ship: low costs, high discipline, no frills. And by the time IndiGo went public in 2015, it was already India’s largest airline.
+
+But despite their shared success, tensions began to build.
+
+Gangwal accused Bhatia of breaching corporate governance norms. He claimed that Bhatia, through his group company InterGlobe Enterprises, exercised disproportionate control over IndiGo’s affairs. He raised red flags about related-party transactions, which are business dealings between IndiGo and Bhatia-linked firms that were not subject to sufficient board scrutiny, according to Gangwal.
+
+In 2019, Gangwal raised these concerns. He also criticized the lack of independence in board appointments, suggesting that Bhatia could push through decisions without meaningful checks. This included major moves like leasing, vendor contracts, and operational tie-ups, areas where Bhatia’s influence allegedly went unchallenged. According to Gangwal, this was a risk to shareholder value.
+
+Soon, he raised these concerns with SEBI over shareholder rights, making the dispute public. And the allegations centered on financial opacity and concentrated decision-making, which he believed endangered the company’s long-term health.
+
+Unable to reconcile their differences internally, the founders eventually took their battle to the London Court of International Arbitration (LCIA) in 2019. Interestingly, the arbitration was first initiated by Bhatia’s InterGlobe Enterprises, but Gangwal’s group countersued for remedies of its own. And after nearly two years of back-and-forth, the tribunal delivered its final award in September 2021, and this time, Gangwal had reason to feel vindicated.
+
+The tribunal ordered that specific (RoFR) clauses in IndiGo’s Articles of Association (AOA), ones that essentially gave each promoter veto power over the other’s share sale, be removed. These provisions, born from their earlier shareholders’ agreement, had effectively locked both founders into a stalemate, preventing either from diluting or monetizing holdings without the other’s consent. The arbitrators ruled that these restrictions be scrapped, paving the way for a more open and market-aligned structure.
+
+Following the order, IndiGo convened an Extraordinary General Meeting in December 2021, at which shareholders voted to amend the AOA and formally remove those veto clauses. 
+
+And with this change, both founders’ shares became freely tradable.
+
+It was a landmark reform, not just because it allowed Gangwal to sell his shares freely, but because it sent a strong message to investors: no single promoter could ever again hold the company hostage over ownership rights. Yet, even after this structural fix, Gangwal believed that deeper governance issues still lingered, from concentrated control to conflicts of interest. And that’s when he decided to step away.
+
+By February 2022, Gangwal had resigned from the board and announced his intention to gradually exit the company over the next five years.
+
+Since then, his exit has unfolded in stages. Each sale is carefully timed, often through block deals, and mostly routed through the Chinkerpoo Family Trust. The latest sale in August 2025 was executed at ₹5,808 per share (about 4% lower than the market price).
+
+But for Gangwal, it seems the decision wasn’t driven by price. It was principle.
+
+Even with IndiGo flying high, he remained unconvinced that the company’s governance structures were sufficiently reformed. For him, the core issues remained unresolved:
+
+ 1. Centralized control, 
+ 2. Conflicts of interest, and
+ 3. Weak oversight.
+
+In his view, while the arbitration settled ownership disputes, it didn’t fully address the cultural and operational imbalances he had long warned about. The board was larger and more independent, yes, but true independence, he felt, was still lacking.
+
+And when you no longer believe in the pilot, it doesn’t matter how well the plane is flying.
+
+That’s what makes this exit so significant. From holding 36.6% in December 2021, he now has a little less than 5% by mid-2025.
+
+And this wasn’t triggered by poor financials or weak market positioning. It stemmed from a breakdown of trust and alignment at the top. And that’s a lesson that extends far beyond aviation.
+
+Great companies aren’t just built by profits or market share. They’re built by partnerships. And those partnerships are held together not just by equity, but by governance, transparency, and mutual respect.
+
+Gangwal’s exit may seem quiet. But it’s a reminder of how loud silence can be when it comes from the cofounder of India’s most successful airline.
+
+So, here’s the question: If building a great company requires trust, what’s left when even the founders stop believing in each other?
+
+Ponder over that, and until then…
+
+Don’t forget to share this story with your friends, family, or even strangers on WhatsApp, LinkedIn, and X. And ask them to subscribe to Finshots!
+--===============3694780094963111710==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+9e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/SUJ9Fxbjfm_Wv29VdjPvX=
+e-lYzE=3D448"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why IndiGo=E2=80=99s co-founder quietly flew away</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/10/Indigo-Stak=
+es-Finshots.jpg" alt=3D"Why IndiGo=E2=80=99s co-founder quietly flew away |=
+ Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we unpack why Rakesh Gangwal, the man who co-founded Indi=
+a=E2=80=99s most profitable airline, has been quietly selling his stake and=
+ heading for the exit.</em></p><p>But before we begin, a quick sidenote: <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.webi=
+narninja.com%2Fseries-webinars%2F7010%2Fregister%3Fin_tok=3Db13440db-6120-4=
+023-aee5-a911e2fd487a%26ref=3Dfinshots.in/1/01000199e5f3c8fd-df6457e0-bd6c-=
+4404-98ff-7fdab89a7405-000000/kXaI4KHMu3wHSPD7s9yCmofg4iM=3D448" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">The Insurance Masterclass series</a> starts <strong style=3D"color:=
+color(var(--darkgrey) l(-5%))">today</strong>!</p><p>This evening, we'll br=
+eak down <strong style=3D"color:color(var(--darkgrey) l(-5%))">life insuran=
+ce</strong> in plain English. No jargon, no fine print, just clear and prac=
+tical advice to help you protect your family without overpaying. And tomorr=
+ow, it's all about <strong style=3D"color:color(var(--darkgrey) l(-5%))">he=
+alth insurance</strong> and how to avoid costly mistakes that cost people l=
+akhs.</p><p>If you have been meaning to sort out your insurance once and fo=
+r all, now's the time.</p><p>Only 6 seats remain. =F0=9F=91=89=F0=9F=8F=BD<=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.web=
+inarninja.com%2Fseries-webinars%2F7010%2Fregister%3Fin_tok=3Db13440db-6120-=
+4023-aee5-a911e2fd487a%26ref=3Dfinshots.in/2/01000199e5f3c8fd-df6457e0-bd6c=
+-4404-98ff-7fdab89a7405-000000/_SIfCE8uJj9E8DBR-biOozfSS54=3D448" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">Register for today's session here</a>. </p><p><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">Now, on to today=E2=80=99s story.</em></p><hr=
+ style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px=
+; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wid=
+th=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; =
+margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))"=
+>The Story</strong></h3><p>India=E2=80=99s aviation industry is often a gra=
+veyard of broken ambitions. Kingfisher went bust. Jet Airways stalled on th=
+e runway. Air India had to be rescued. And yet, amidst all the turbulence, =
+one airline not only survived but soared. And that airline is IndiGo.</p><p=
+>With over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ftimesofindia.indiatimes.com%2Fbusiness%2Findia-business%2Findigo-expansi=
+on-airline-to-grow-international-network-eyes-40-global-capacity-share-with=
+-new-mro-opportunities%2Farticleshow%2F122937909.cms/1/01000199e5f3c8fd-df6=
+457e0-bd6c-4404-98ff-7fdab89a7405-000000/jVYPUssQrcxeBdXLMg2FuXeQnng=3D448"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>2,200 daily flights</u></a> and more than 430 aircraf=
+t, it holds a market share of over <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.thenationalnews.com%2Fbusiness%2Faviation%2F=
+2025%2F09%2F21%2Findigo-keeping-a-close-eye-on-saudi-arabia-market-amid-rap=
+id-international-expansion%2F/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7f=
+dab89a7405-000000/rOfI6EBAAcyvxrgjO0scIKkkIiw=3D448" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>6=
+0%</u></a>. Its parent company, InterGlobe Aviation, is valued at <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontro=
+l.com%2Findia%2Fstockpricequote%2Ftransportlogistics%2Finterglobeaviation%2=
+FIA04/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/Yt6dKR=
+yWBRIJj3I42RfATKEDL9I=3D448" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B92.2 lakh crore</=
+u></a> and clocked over <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.thehindu.com%2Fbusiness%2FIndustry%2Findigo-posts-highe=
+st-q4-profit-on-strong-air-travel-demand%2Farticle69601715.ece%23:~:text=3D=
+Budget%2520airline%2520IndiGo's%2520parent%2520InterGlobe,net%2520profit%25=
+20declined%2520by%252011%2525./1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7=
+fdab89a7405-000000/LhgMYrRSvxeUTJbC_LL4Fj_B67U=3D448" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+=E2=82=B97,250 crore</u></a> in profits in FY25, while its competition blee=
+ds cash. If there was ever a golden goose in Indian aviation, this was it.<=
+/p><p>But here=E2=80=99s the thing. One of its co-founders, Rakesh Gangwal,=
+ recently exited the company by selling the majority of his stake. Once hol=
+ding over 35% of IndiGo, Gangwal has steadily sold down since 2022. In May =
+2025, he offloaded a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.business-standard.com%2Fcompanies%2Fnews%2Fgangwal-to-sell=
+-3-4-pc-stake-in-indigo-via-block-deal-worth-rs-6800-cr-125052601215_1.html=
+%23:~:text=3DRakesh%2520Gangwal%2520may%2520sell%25203.4,agents%2520for%252=
+0the%2520stake%2520sale/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a=
+7405-000000/XTZ-w3K8cRuoaAhxMaOcS4TzMUM=3D448" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=
+=B96,800 crore</u></a> block. And then in August, another 3.1% for around =
+=E2=82=B97,020 crore, bringing his total shareholding down to just under 5%=
+. So if you look at it, his exit had been a methodical unwinding.</p><p>Whi=
+ch begs the question: Why is Gangwal walking away?</p><p>At first glance, y=
+ou might think founders often cash out after a long run. But dig deeper, an=
+d you=E2=80=99ll find something more complicated. That at the heart of this=
+ problem lies a bitter moment between the two founders. And to understand t=
+hat, let=E2=80=99s take it from the top.</p><p>IndiGo=E2=80=99s success sto=
+ry began in 2006 with Gangwal and Rahul Bhatia at the helm. Gangwal, a form=
+er United Airlines executive with deep operational experience, handled the =
+back end. Bhatia, who ran InterGlobe Enterprises, focused on strategy and f=
+inance. Together, they ran a tight ship: low costs, high discipline, no fri=
+lls. And by the time IndiGo went public in 2015, it was already India=E2=80=
+=99s largest airline.</p><p>But despite their shared success, tensions bega=
+n to build.</p><p>Gangwal accused Bhatia of breaching corporate governance =
+norms. He claimed that Bhatia, through his group company InterGlobe Enterpr=
+ises, exercised disproportionate control over IndiGo=E2=80=99s affairs. He =
+raised red flags about <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ftheprint.in%2Ftheprint-essential%2Fall-about-related-party-t=
+ransactions-that-are-at-the-heart-of-indigo-promoters-spat%2F266333%2F/1/01=
+000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/P455iehG1r3B8jyS=
+w-bOd7gVYWg=3D448" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><u>related-party transactions</u></a>,=
+ which are business dealings between IndiGo and Bhatia-linked firms that we=
+re not subject to sufficient board scrutiny, according to Gangwal.</p><p>In=
+ 2019, Gangwal raised these <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2019-07-09%2Findi=
+go-co-founder-asks-regulator-to-step-in-to-resolve-grievance/1/01000199e5f3=
+c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/4HD19ickhcaYRW4bnN8j6CqdB9=
+0=3D448" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>concerns</u></a>. He also criticized the lack=
+ of independence in <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.livemint.com%2Fcompanies%2Fnews%2Fno-truce-at-indigo-yet-ga=
+ngwal-seeks-more-board-level-changes-1565115173044.html/1/01000199e5f3c8fd-=
+df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/GexIikov147HKW558UHempfzGio=3D4=
+48" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>board appointments</u></a>, suggesting that Bhatia=
+ could push through decisions without meaningful checks. This <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ndtvprofit.com%2F=
+business%2Findigo-promoter-dispute-all-you-need-to-know/1/01000199e5f3c8fd-=
+df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/-6hY5Y7F_N1sDwZuZtbYB7ph_bU=3D4=
+48" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>included</u></a> major moves like leasing, vendor =
+contracts, and operational tie-ups, areas where Bhatia=E2=80=99s influence =
+allegedly went unchallenged. According to Gangwal, this was a risk to share=
+holder value.</p><p>Soon, he raised these concerns with <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thenewsminute.com%2Fmon=
+ey%2Fsebi-finds-indigo-violated-rules-some-related-party-transactions-11896=
+7/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/eRqvbEIuzW=
+GxSMToKRcVVp5bfPQ=3D448" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><u>SEBI</u></a> over shareholder=
+ rights, making the dispute public. And the allegations centered on financi=
+al opacity and concentrated decision-making, which he believed endangered t=
+he company=E2=80=99s long-term health.</p><p>Unable to reconcile their diff=
+erences internally, the founders eventually took their battle to the London=
+ Court of International Arbitration (LCIA) in 2019. Interestingly, the arbi=
+tration was first initiated by Bhatia=E2=80=99s InterGlobe Enterprises, but=
+ Gangwal=E2=80=99s group countersued for remedies of its own. And after nea=
+rly two years of back-and-forth, the tribunal delivered its <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2F=
+news%2Fbusiness%2Findigos-rakesh-gangwal-moves-delhi-hc-seeks-early-enforce=
+ment-of-arbitration-award-report-7555061.html/1/01000199e5f3c8fd-df6457e0-b=
+d6c-4404-98ff-7fdab89a7405-000000/DcCt2XhnS6dEkVAfnDJRhKzskyY=3D448" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>final award</u></a> in September 2021, and this time, Gangw=
+al had reason to feel vindicated.</p><p>The tribunal ordered that specific =
+(<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.the=
+hindu.com%2Fbusiness%2Findigo-gets-shareholder-nod-for-rofr-clause%2Farticl=
+e38074113.ece/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-00000=
+0/VvtiO3Js6DriPpNe7MwUeuOqaWs=3D448" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>RoFR</u></a>) cla=
+uses in IndiGo=E2=80=99s Articles of Association (AOA), ones that essential=
+ly gave each promoter veto power over the other=E2=80=99s share sale, be <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehin=
+dubusinessline.com%2Feconomy%2Flogistics%2Findigo-to-amend-contentious-clau=
+ses-in-articles-of-association%2Farticle38073535.ece%23:~:text=3DAn%2520err=
+or%2520has%2520occurred,many%2520was%2520a%2520possible%2520truce./1/010001=
+99e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/rrT2C64p5DFqjoAQ1cZ_=
+cmMQ2vc=3D448" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"><u>removed</u></a>. These provisions, born=
+ from their earlier shareholders=E2=80=99 agreement, had effectively locked=
+ both founders into a stalemate, preventing either from diluting or monetiz=
+ing holdings without the other=E2=80=99s consent. The arbitrators ruled tha=
+t these restrictions be scrapped, paving the way for a more open and market=
+-aligned structure.</p><p>Following the order, IndiGo convened an Extraordi=
+nary General Meeting in <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Ftransportation%2F=
+airlines-%2F-aviation%2Findigo-egm-feuding-founders-move-to-amend-contentio=
+us-clauses%2Farticleshow%2F88594480.cms%3Ffrom=3Dmdr/1/01000199e5f3c8fd-df6=
+457e0-bd6c-4404-98ff-7fdab89a7405-000000/GExL5YPgrCbEcgEKVqFet3TneSQ=3D448"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>December 2021</u></a>, at which shareholders voted to=
+ amend the AOA and formally remove those veto clauses.=C2=A0</p><p>And with=
+ this change, both founders=E2=80=99 shares became freely tradable.</p><p>I=
+t was a landmark reform, not just because it allowed Gangwal to sell his sh=
+ares freely, but because it sent a strong message to investors: no single p=
+romoter could ever again hold the company hostage over ownership rights. Ye=
+t, even after this structural fix, Gangwal believed that deeper governance =
+issues still lingered, from concentrated control to conflicts of interest. =
+And that=E2=80=99s when he decided to step away.</p><p>By February 2022, Ga=
+ngwal had resigned from the board and announced his intention to gradually =
+exit the company over the next five years.</p><p>Since then, his exit has u=
+nfolded in stages. Each sale is carefully timed, often through block deals,=
+ and mostly routed through the Chinkerpoo Family Trust. The <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2F=
+news%2Fbusiness%2Fmarkets%2Frakesh-gangwal-family-set-to-offload-3-1-percen=
+t-stake-in-indigo-via-block-deals-worth-rs-7-020-crore-13492181.html/1/0100=
+0199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/mn7Mxc2FrfZY9j9j0v=
+FxRxnXwi4=3D448" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>latest sale</u></a> in August 2025 wa=
+s executed at =E2=82=B95,808 per share (about 4% lower than the market pric=
+e).</p><p>But for Gangwal, it seems the decision wasn=E2=80=99t driven by p=
+rice. It was principle.</p><p>Even with IndiGo flying high, he remained unc=
+onvinced that the company=E2=80=99s governance structures were sufficiently=
+ reformed. For him, the core issues remained unresolved:</p><ol><li style=
+=3D"margin-top:0">Centralized control,=C2=A0</li><li>Conflicts of interest,=
+ and</li><li>Weak oversight.</li></ol><p>In his view, while the arbitration=
+ settled ownership disputes, it didn=E2=80=99t fully address the cultural a=
+nd operational imbalances he had long warned about. The board was larger an=
+d more independent, yes, but true independence, he felt, was still lacking.=
+</p><p>And when you no longer believe in the pilot, it doesn=E2=80=99t matt=
+er how well the plane is flying.</p><p>That=E2=80=99s what makes this exit =
+so significant. From holding 36.6% in December 2021, he now has a little <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemi=
+nt.com%2Fcompanies%2Fnews%2Findigo-block-deal-co-founder-rakesh-gangwal-and=
+-family-to-offload-stake-worth-7-028-crore-in-mega-block-deal-report-117562=
+20000769.html/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-00000=
+0/SUrCAQvi-_y5EzQQrFCFAxvxt5c=3D448" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>less than 5%</u><=
+/a> by mid-2025.</p><p>And this wasn=E2=80=99t triggered by poor financials=
+ or weak market positioning. It stemmed from a breakdown of trust and align=
+ment at the top. And that=E2=80=99s a lesson that extends far beyond aviati=
+on.</p><p>Great companies aren=E2=80=99t just built by profits or market sh=
+are. They=E2=80=99re built by partnerships. And those partnerships are held=
+ together not just by equity, but by governance, transparency, and mutual r=
+espect.</p><p>Gangwal=E2=80=99s exit may seem quiet. But it=E2=80=99s a rem=
+inder of how loud silence can be when it comes from the cofounder of India=
+=E2=80=99s most successful airline.</p><p>So, here=E2=80=99s the question: =
+<em style=3D"color:color(var(--darkgrey) l(-5%))">If building a great compa=
+ny requires trust, what=E2=80=99s left when even the founders stop believin=
+g in each other?</em></p><p>Ponder over that, and until then=E2=80=A6</p><p=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to =
+share this story with your friends, family, or even strangers on </em><a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.=
+com%2Fsend%3Ftext=3DA%2520story%2520about%2520why%2520Rakesh%2520Gangwal%25=
+2C%2520co-founder%2520of%2520India%25E2%2580%2599s%2520most%2520profitable%=
+2520airline%252C%2520is%2520selling%2520his%2520stake.%2520https%253A%252F%=
+252Fditto.sh%252Fwbb7si/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a=
+7405-000000/vYD40S1vHOpOeC1BNrDAjIGvPLA=3D448" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtr=
+ue%26url=3Dhttps:%2F%2Fditto.sh%2Fhqjl59/1/01000199e5f3c8fd-df6457e0-bd6c-4=
+404-98ff-7fdab89a7405-000000/27onTKSC4fmIt84chf6dTIEkojQ=3D448" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">, and </em><a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2F=
+tweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F3bcu9r%26via=3Dfinshots%26text=3DA%252=
+0story%2520about%2520why%2520Rakesh%2520Gangwal%252C%2520co-founder%2520of%=
+2520India%25E2%2580%2599s%2520most%2520profitable%2520airline%252C%2520is%2=
+520selling%2520his%2520stake./1/01000199e5f3c8fd-df6457e0-bd6c-4404-98ff-7f=
+dab89a7405-000000/ayQ2JhLiy-kc11wtzIQ0-YlSqLs=3D448" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><em =
+style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">. And ask them to </em><a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F%3Futm_source=
+=3Dfinshots%26utm_medium=3Dnewsletter%23subscribe/1/01000199e5f3c8fd-df6457=
+e0-bd6c-4404-98ff-7fdab89a7405-000000/ryUR_09TJSAWB1YilCY3AsnUh9g=3D448" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">subscribe=
+</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> to Finshots!</e=
+m></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000199e5f3c8fd-df6457e0-bd6c-4404-98=
+ff-7fdab89a7405-000000/yu3sWvF8J_APASGsjXnp34fpmwM=3D448" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000199e5f3c8fd-df6457e0-bd6c-440=
+4-98ff-7fdab89a7405-000000/XzKEqXWwWY5kfEnB_r4xBTQyIM8=3D448" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000199e5=
+f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/S7LdUA37gq466qleMbTy9c0O=
+AiM=3D448" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F86086936-9a2b-44ba-96a6-a3dc8f3d3aff%2F/1/010001=
+99e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/Na1xZjGJT5_EYKWbcGuc=
+b8vh40o=3D448" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+99e5f3c8fd-df6457e0-bd6c-4404-98ff-7fdab89a7405-000000/Fsc8BonY070GX-OkAbxg=
+h8h6lxw=3D448" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3694780094963111710==--

@@ -1,0 +1,582 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:279d:b0:1ce:d89e:f2a5 with SMTP id s29csp1973179pzf;
+        Mon, 7 Oct 2024 22:22:15 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IE4kGlsswbNPGEQdekNhhSsT3QTuj4Qf1T6sUfpfnbw2jQsJFkZ5ldqeJ2jLbzNAqiQA34n
+X-Received: by 2002:a05:620a:24c2:b0:7a9:b80b:814 with SMTP id af79cd13be357-7ae6f4412d7mr2534279285a.26.1728364934824;
+        Mon, 07 Oct 2024 22:22:14 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728364934; cv=none;
+        d=google.com; s=arc-20240605;
+        b=jyOoye5y4CN1+DZOQLrLZDWqJI1+X1+0NnyAhTKmU8zKnZr68etw/O7W1z6R92/ABv
+         FtkdC1keO3H/j7QA0DOKVopC/OhdM1OvgHteoBzqCPey7F42/AZ3gjUf6TYImCjeyNPM
+         6YtAUjZ1dCKC57xN18ClK+MKpwnhBHbqLAD2/05AcUkTUbY3cflcRY/RDzxb9nYU8V5Y
+         Zj4avbhItbyJTJvCEVyP1JJ6ImydEYXk1GHP/qWNmWJmZfzFWp6Ss7VAMK4ddtwETkMi
+         5kVJdlQ6XIYh8v2Tsbktwr8U2XyonMAo0raxj3CufyBeghTBca0GHhjK+sZ4p7LDRewI
+         hQ2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=UEgZgXbudnJj6pHNioC+4fwwtbmBO0j2JewFcEU5PMI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=YRA19byZLAqUjwmklxHDWA9MZXhzWxFSERYqam/99mUhFR4JWPRJsCsZ+fMTlLDkm7
+         D/eOvd0yAnno+qHsSXn34v37MJDTs4mqCoVlHRJbyPvFiPktXtcr5vlJTnYLocxgszs1
+         fZYkhMqHxjkXKlk5B1OfU2yo3p/fIE6kaZCJlghGxPv40jUaDn0qhkNcmBCkgEc4xTXn
+         DPg4iB5tVJr02sc1kgWUTFLI1YOfZ9Gx7T01ToTizER6fK3/5AqmQTsnMrEoXdmsE1DT
+         hx+QweMGgmkZr+W5qKdekiSyKYAu5N9PbSNeITJ0IBA/6RM9/TvxZUTX066/LnQn0zMg
+         KC9A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=WWkniZkO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=JBuz4HmF;
+       spf=pass (google.com: domain of 010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@mailer.finshots.in
+Return-Path: <010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-7ae75779c49si815774385a.768.2024.10.07.22.22.14
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Oct 2024 22:22:14 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=WWkniZkO;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=JBuz4HmF;
+       spf=pass (google.com: domain of 010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728364934;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=x/X0fy8PW8pLU/Ipdcv0+WCGlyGo7PPFbSCQcXlpsyE=;
+	b=WWkniZkOsrBwQ56r43t/hggSQQmlRJhuK/p5yvp7u7Qbm3kIi6/e+t4eZ8SH+mqR
+	odOPjfCpboVrfL3oZNektSbHVIYRJ9PStq0S+VNG3B0iJsxakLy296jAN4SFqnlr5sv
+	55FUaz/QGKmiFUNdf8h7kla4aFoX0Xg8KIExNlKg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728364934;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=x/X0fy8PW8pLU/Ipdcv0+WCGlyGo7PPFbSCQcXlpsyE=;
+	b=JBuz4HmFAtEjSSMQgW1A9Y39lFiwYczQxXmrXvh1K1BUCI75hhEx7QoiVjh39Pnf
+	MS3s2ccQaR0+45hjYOkDnxCmQy1XeZrEsMQGsKQkv8JqMrSjDUq6pq0GOrw5j8RTVEP
+	bNMPyReyIiKn+oE0l2BnzKlv8OGTXBFRzoC2Ctlc=
+Content-Type: multipart/alternative;
+ boundary="===============7205312453890032206=="
+MIME-Version: 1.0
+Subject: Is the Unified Pension Scheme any better?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 8 Oct 2024 05:22:14 +0000
+Message-ID: <010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.08-23.251.230.210
+
+--===============7205312453890032206==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into the newly proposed Unified Pension Scheme
+(UPS) and the tug-of-war it's causing.
+
+Recently, Finance Minister Nirmala Sitharaman stated that the UPS strikes a
+balance between the interests of government employees and taxpayers. Meanwhile,
+government employees are protesting across states for a return to the Old
+Pension Scheme (OPS).
+
+So, we tell you what’s all the fuss about and how it can affect you.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+There are three big reasons why pensions matter to everyone in India.
+
+First, India’s retiree population is growing rapidly. Life expectancy, which was
+just 35 years in 1950, has risen to 67 today, and it’s expected to increase
+further by 2050.1 More retirees mean a heavier pension burden.
+
+Source: ESCAP [https://www.population-trends-asiapacific.org/data/IND]Second,
+government employees are entitled to pensions, and this affects you—the
+taxpayer. Why? Because pensions are funded by the taxes we pay.
+
+In March 2023 alone, there were 6.8 lakh central government retirees receiving
+pensions, along with hundreds of thousands of other pensioners from sectors like
+telecom, postal services, and railways.2 And guess where all that money comes
+from? Our pocket.
+
+Now, you could argue that these pensions aren’t entirely funded by taxes, since
+employees also contribute through salary deductions. And you’re right. But you
+have to remember that those salaries are paid from government coffers or the
+money collected through taxes. So, in the end, the entire pension pool is still
+funded by public money.
+
+Third, India spends a lot on pensions. At least 15% of both central and state
+expenditures go toward pensions, leaving less room for infrastructure
+development and social welfare.
+
+Source: Business Standard
+[https://www.business-standard.com/economy/news/india-spends-more-than-3-of-gdp-on-govt-pensions-states-burden-growing-124083000405_1.html]
+This brings us to the perennial question ― How do we ensure the financial
+security of a growing retiree population while keeping costs low?
+
+Well, the government asked the same question and to solve this it has
+experimented with various pension schemes over the years.
+
+First came the Old Pension Scheme (OPS), where government employees didn’t
+contribute a rupee to their retirement. They received up to 60% of their last
+drawn salary, adjusted for inflation via Dearness Allowance (DA). It was great
+for retirees but terrible for the government’s finances. In fact, an Economic
+Times analysis says that by FY22, over a quarter of state tax revenues went
+towards pension payments under this scheme.3
+
+To fix this, the National Pension System (NPS) was introduced in 2004. This
+market-linked plan required employees to contribute 10% of their salary, with
+the government matching it with 14% contribution. NPS was intended to be a more
+sustainable solution. But many government employees were unhappy because their
+pension payouts under NPS were much lower
+[https://finshots.in/archive/indias-pension-problem/] compared to OPS. Some
+states, like Rajasthan, even reverted to OPS due to political pressure from
+employee unions.
+
+That’s when the government introduced the Unified Pension Scheme (UPS),
+scheduled to launch in April 2025. UPS aims to combine the best features of OPS
+and NPS. The government claims it’s a solution that balances fiscal
+responsibility with social security.
+
+And this is crucial because around 23 lakh central government employees are said
+to be eligible for UPS in 2025.
+
+So, here’s why UPS is said to be a gamechanger…
+
+The UPS aims to offer the best of both worlds. It guarantees a pension like OPS
+but requires employee contributions, similar to NPS. Government employees
+contribute 10% of their basic salary, and the government adds a generous 18.5%.
+
+At retirement, employees receive 50% of their average basic salary drawn over
+the last 12 months before retirement. Plus, UPS offers inflation adjustments, so
+retirees aren’t left at the mercy of market fluctuations. This fixed, guaranteed
+pension is what makes UPS appealing for employees, while the contribution-based
+structure keeps it more sustainable for the government than OPS.
+
+But the UPS isn’t without its critics.
+
+One sticking point is its inflation indexation, which is tied to the ‘All India
+Consumer Price Index for Industrial Workers (AICPI-IW)’. Simply put, this index
+measures the rise in the prices of goods and services to help the government
+determine minimum wages or make necessary pay revisions to account for
+inflation. But many argue that this index doesn’t accurately reflect the real
+cost of living for retirees, especially in terms of healthcare and housing
+costs. A broader inflation index could better ensure that pensions keep up with
+actual expenses.
+
+Another issue is the conflict between the Centre and states. Despite the
+Centre’s push for UPS, some states are hesitant to opt for it. Why? Because the
+OPS, while financially unsustainable, is a political goldmine. Fixed pensions
+are incredibly popular among government employees, and offering them can win
+votes. States like Rajasthan have reverted to OPS, and for them, UPS doesn’t
+seem as attractive.
+
+Plus, states that switch back to OPS can defer financial responsibility. It’s
+because they don’t need to set aside pension funds immediately. They can
+postpone these expenses till the time it actually becomes due, which makes their
+short-term finances look better. UPS, on the other hand, requires setting aside
+a guaranteed reserve fund right away, reducing the money available for other
+expenditures in the short term.
+
+And all this leaves us with the last bit of this puzzle – How do we solve
+India’s pension conundrum?
+
+Well, India could take inspiration from other countries’ successful pension
+schemes.
+
+For example, Germany and Denmark have raised the retirement age to ease the
+strain on their pension systems. New Zealand has a universal pension scheme that
+guarantees every citizen a basic income post-retirement, regardless of their
+employment history. Chile, meanwhile, manages pensions through private funds,
+giving retirees more control over their savings while reducing the government’s
+fiscal burden.
+
+India could do some of these tweaking in the upcoming schemes, and perhaps
+combine public and private sector management of pension funds.
+
+And as we said before, the UPS, while an improvement over NPS, could be further
+enhanced by revisiting its indexation. Basing it on a more accurate consumer
+price index or the income growth in society, as seen in Sweden, would ensure
+retirees are better protected from rising costs.
+
+But for now, UPS remains a work in progress and India remains in a tug-of-war
+between fiscal sustainability and political populism.
+
+We’ll have to wait until 2025 to see the response UPS gets and if it truly
+delivers on its benefits.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20the%20newly%20proposed%20Unified%20Pension%20Scheme%20(UPS)%20and%20the%20tug-of-war%20it's%20causing.%20https%3A%2F%2Fditto.sh%2Ftr6gd8]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/1y6yo8] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/lb7ikq&via=finshots&text=An%20explainer%20on%20the%20newly%20proposed%20Unified%20Pension%20Scheme%20(UPS)%20and%20the%20tug-of-war%20it's%20causing.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Data Commons [1
+[https://datacommons.org/tools/timeline#&place=country/IND&statsVar=LifeExpectancy_Person]
+], Business Standard [2
+[https://www.business-standard.com/economy/news/india-spends-more-than-3-of-gdp-on-govt-pensions-states-burden-growing-124083000405_1.html]
+], Economic Times [3
+[https://economictimes.indiatimes.com/news/economy/finance/reverting-to-old-pension-scheme-to-cost-states-dear-hit-spending/articleshow/98459825.cms]
+]
+
+
+--------------------------------------------------------------------------------
+
+Don't let medical bills break the bank!
+Most Indian families are just one major medical bill away from bankruptcy.
+That’s why having the right health insurance is so important. Whether you’re
+looking for a new plan or want to review your current one, Ditto’s
+IRDAI-certified advisors are here to help.
+
+Click here to book a FREE call [https://ditto.sh/uw20lg] today!
+--===============7205312453890032206==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+26a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/D-2xnvk3VeYb_eF6Dvsr3=
+q45LY0=3D394"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is the Unified Pension Scheme any better?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/UPF_Finshot=
+s.jpg" alt=3D"Is the Unified Pension Scheme any better? | Finshots Daily Ne=
+wsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into the newly propose=
+d Unified Pension Scheme (UPS) and the tug-of-war it's causing.</em></p><p>=
+<em>Recently, Finance Minister Nirmala Sitharaman stated that the UPS strik=
+es a balance between the interests of government employees and taxpayers. M=
+eanwhile, government employees are protesting across states for a return to=
+ the Old Pension Scheme (OPS).</em></p><p><em>So, we tell you what=E2=80=99=
+s all the fuss about and how it can affect you.</em></p><!--kg-card-begin: =
+hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; he=
+ight:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Ther=
+e are three big reasons why pensions matter to everyone in India.</p><p>Fir=
+st, India=E2=80=99s retiree population is growing rapidly. Life expectancy,=
+ which was just 35 years in 1950, has risen to 67 today, and it=E2=80=99s e=
+xpected to increase further by 2050.<sup>1</sup> More retirees mean a heavi=
+er pension burden.</p><!--kg-card-begin: image--><figure class=3D"kg-card k=
+g-image-card kg-card-hascaption"><img src=3D"https://lh7-rt.googleuserconte=
+nt.com/docsz/AD_4nXcrkTAdfeq56tU9d0E3tF2Pa8Ql2z-FnM2QNJn_wHlqiIDHE3nY40ZxkU=
+r-lyE441mfYaGmPnRk1wsdLGsW7c-Ymhronz19_zKh1h5cuXcvoaBH_tCRO_zGKluuGoDJwjZ2L=
+Y-gr9p5F7UBbEioijorhlzB?key=3DugPOeDXKc7nqpejfD_-X8w" class=3D"kg-image" st=
+yle=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" heig=
+ht=3D"auto"><figcaption style=3D"font-size:0.8em">Source: <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.population-trends-asi=
+apacific.org%2Fdata%2FIND/1/010001926a93f445-7d465c99-1e27-4f65-970e-88142a=
+00da4f-000000/KAeMtbzL0iTXgziMit2sCTU9lmg=3D394">ESCAP</a></figcaption></fi=
+gure><!--kg-card-end: image--><p>Second, government employees are entitled =
+to pensions, and this affects you=E2=80=94the taxpayer. Why? Because pensio=
+ns are funded by the taxes we pay.</p><p>In March 2023 alone, there were 6.=
+8 lakh central government retirees receiving pensions, along with hundreds =
+of thousands of other pensioners from sectors like telecom, postal services=
+, and railways.<sup>2</sup> And guess where all that money comes from? Our =
+pocket.</p><p>Now, you could argue that these pensions aren=E2=80=99t entir=
+ely funded by taxes, since employees also contribute through salary deducti=
+ons. And you=E2=80=99re right. But you have to remember that those salaries=
+ are paid from government coffers or the money collected through taxes. So,=
+ in the end, the entire pension pool is still funded by public money.</p><p=
+>Third, India spends a lot on pensions. At least 15% of both central and st=
+ate expenditures go toward pensions, leaving less room for infrastructure d=
+evelopment and social welfare.</p><!--kg-card-begin: image--><figure class=
+=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D"https://lh7-rt.go=
+ogleusercontent.com/docsz/AD_4nXetDyUPSwvFEiEUvaUNLOLjPStfs9e9ef_TSqzU8c_DQ=
+Zz5roWWXJo0SZXZHvnP4MuBF_CBC7SQokyV36mgB8g8yIgo6MqFhrlruzZ2JI3G8dHEkrPzwk4R=
+xr_fgYHxEAsx3XmqleVsVfZMI8ofSc0gmS0?key=3DugPOeDXKc7nqpejfD_-X8w" class=3D"=
+kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px" height=3D"auto"><figcaption style=3D"font-size:0.8em">Source: <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-=
+standard.com%2Feconomy%2Fnews%2Findia-spends-more-than-3-of-gdp-on-govt-pen=
+sions-states-burden-growing-124083000405_1.html/1/010001926a93f445-7d465c99=
+-1e27-4f65-970e-88142a00da4f-000000/kzjhwTe7xj86fx08o_ucnT_DAO0=3D394">Busi=
+ness Standard</a></figcaption></figure><!--kg-card-end: image--><p>This bri=
+ngs us to the perennial question =E2=80=95 How do we ensure the financial s=
+ecurity of a growing retiree population while keeping costs low?</p><p>Well=
+, the government asked the same question and to solve this it has experimen=
+ted with various pension schemes over the years.</p><p>First came the Old P=
+ension Scheme (OPS), where government employees didn=E2=80=99t contribute a=
+ rupee to their retirement. They received up to 60% of their last drawn sal=
+ary, adjusted for inflation via Dearness Allowance (DA). It was great for r=
+etirees but terrible for the government=E2=80=99s finances. In fact, an Eco=
+nomic Times analysis says that by FY22, over a quarter of state tax revenue=
+s went towards pension payments under this scheme.<sup>3</sup></p><p>To fix=
+ this, the National Pension System (NPS) was introduced in 2004. This marke=
+t-linked plan required employees to contribute 10% of their salary, with th=
+e government matching it with 14% contribution. NPS was intended to be a mo=
+re sustainable solution. But many government employees were unhappy because=
+ their pension payouts under NPS were<a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findias-pension-problem=
+%2F/1/010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/keX-GzN2=
+VKHGgiuLGzkXaV4fKpg=3D394" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"> much lower</a> compared to OP=
+S. Some states, like Rajasthan, even reverted to OPS due to political press=
+ure from employee unions.</p><p>That=E2=80=99s when the government introduc=
+ed the Unified Pension Scheme (UPS), scheduled to launch in April 2025. UPS=
+ aims to combine the best features of OPS and NPS. The government claims it=
+=E2=80=99s a solution that balances fiscal responsibility with social secur=
+ity.</p><p>And this is crucial because around 23 lakh central government em=
+ployees are said to be eligible for UPS in 2025.</p><p>So, here=E2=80=99s w=
+hy UPS is said to be a gamechanger=E2=80=A6</p><p>The UPS aims to offer the=
+ best of both worlds. It guarantees a pension like OPS but requires employe=
+e contributions, similar to NPS. Government employees contribute 10% of the=
+ir basic salary, and the government adds a generous 18.5%.</p><p>At retirem=
+ent, employees receive 50% of their average basic salary drawn over the las=
+t 12 months before retirement. Plus, UPS offers inflation adjustments, so r=
+etirees aren=E2=80=99t left at the mercy of market fluctuations. This fixed=
+, guaranteed pension is what makes UPS appealing for employees, while the c=
+ontribution-based structure keeps it more sustainable for the government th=
+an OPS.</p><p>But the UPS isn=E2=80=99t without its critics.</p><p>One stic=
+king point is its inflation indexation, which is tied to the =E2=80=98<em>A=
+ll India Consumer Price Index for Industrial Workers (AICPI-IW)</em>=E2=80=
+=99. Simply put, this index measures the rise in the prices of goods and se=
+rvices to help the government determine minimum wages or make necessary pay=
+ revisions to account for inflation. But many argue that this index doesn=
+=E2=80=99t accurately reflect the real cost of living for retirees, especia=
+lly in terms of healthcare and housing costs. A broader inflation index cou=
+ld better ensure that pensions keep up with actual expenses.</p><p>Another =
+issue is the conflict between the Centre and states. Despite the Centre=E2=
+=80=99s push for UPS, some states are hesitant to opt for it. Why? Because =
+the OPS, while financially unsustainable, is a political goldmine. Fixed pe=
+nsions are incredibly popular among government employees, and offering them=
+ can win votes. States like Rajasthan have reverted to OPS, and for them, U=
+PS doesn=E2=80=99t seem as attractive.</p><p>Plus, states that switch back =
+to OPS can defer financial responsibility. It=E2=80=99s because they don=E2=
+=80=99t need to set aside pension funds immediately. They can postpone thes=
+e expenses till the time it actually becomes due, which makes their short-t=
+erm finances look better. UPS, on the other hand, requires setting aside a =
+guaranteed reserve fund right away, reducing the money available for other =
+expenditures in the short term.</p><p>And all this leaves us with the last =
+bit of this puzzle =E2=80=93 <em>How do we solve India=E2=80=99s pension co=
+nundrum?</em></p><p>Well, India could take inspiration from other countries=
+=E2=80=99 successful pension schemes.</p><p>For example, Germany and Denmar=
+k have raised the retirement age to ease the strain on their pension system=
+s. New Zealand has a universal pension scheme that guarantees every citizen=
+ a basic income post-retirement, regardless of their employment history. Ch=
+ile, meanwhile, manages pensions through private funds, giving retirees mor=
+e control over their savings while reducing the government=E2=80=99s fiscal=
+ burden.</p><p>India could do some of these tweaking in the upcoming scheme=
+s, and perhaps combine public and private sector management of pension fund=
+s.</p><p>And as we said before, the UPS, while an improvement over NPS, cou=
+ld be further enhanced by revisiting its indexation. Basing it on a more ac=
+curate consumer price index or the income growth in society, as seen in Swe=
+den, would ensure retirees are better protected from rising costs.</p><p>Bu=
+t for now, UPS remains a work in progress and India remains in a tug-of-war=
+ between fiscal sustainability and political populism.</p><p>We=E2=80=99ll =
+have to wait until 2025 to see the response UPS gets and if it truly delive=
+rs on its benefits.</p><p>Until then=E2=80=A6</p><p><em>Don't forget to sha=
+re this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520the%2=
+520newly%2520proposed%2520Unified%2520Pension%2520Scheme%2520(UPS)%2520and%=
+2520the%2520tug-of-war%2520it's%2520causing.%2520https%253A%252F%252Fditto.=
+sh%252Ftr6gd8/1/010001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-00000=
+0/Tzhl_CbS22ErG3r4NwKyjcH00qs=3D394" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.c=
+om%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F1y6yo8/1/010=
+001926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/z_dMk5qsDuRvcym8t=
+Eif8uV5UNU=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9=
+wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3=
+Furl=3Dhttps:%2F%2Fditto.sh%2Flb7ikq%26via=3Dfinshots%26text=3DAn%2520expla=
+iner%2520on%2520the%2520newly%2520proposed%2520Unified%2520Pension%2520Sche=
+me%2520(UPS)%2520and%2520the%2520tug-of-war%2520it's%2520causing./1/0100019=
+26a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/aypGt_bwX48-Ifo3TnpD8=
+Ny5Gps=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for ev=
+en more simplified updates? Dive into Finshots TV, our YouTube channel, whe=
+re we break down the latest in business and finance into easy-to-understand=
+ videos =E2=80=94 just like our newsletter, but with visuals!</p><p>Don=E2=
+=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001926a93f445-7d465c99-1=
+e27-4f65-970e-88142a00da4f-000000/tTsk0zwzw8AgebRMyH3Z_g594Ao=3D394" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">here</a> to hit that subscribe button and join the Finshots co=
+mmunity today!</p><p><em>Story Sources: Data Commons [<a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fdatacommons.org%2Ftools%2Ftim=
+eline%23%26place=3Dcountry%2FIND%26statsVar=3DLifeExpectancy_Person/1/01000=
+1926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/mWMXQ2zopgkaclaA1AV=
+ldCp98Hk=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">1</a>], Business Standard [<a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.=
+com%2Feconomy%2Fnews%2Findia-spends-more-than-3-of-gdp-on-govt-pensions-sta=
+tes-burden-growing-124083000405_1.html/2/010001926a93f445-7d465c99-1e27-4f6=
+5-970e-88142a00da4f-000000/_PSB2uUwLZ0auW4nXmYpK369-O4=3D394" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">2</a>], Economic Times [<a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Feconomy%2Ffinanc=
+e%2Freverting-to-old-pension-scheme-to-cost-states-dear-hit-spending%2Farti=
+cleshow%2F98459825.cms/1/010001926a93f445-7d465c99-1e27-4f65-970e-88142a00d=
+a4f-000000/Fz_iE6TO29BaDh4O5eAhm-F_cPU=3D394" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>]</em>=
+</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3=
+e9ed; display:block; height:1px; padding:0; position:relative; width:100%; =
+margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"=
+don-t-let-medical-bills-break-the-bank-" style=3D"font-size:26px; font-weig=
+ht:700; margin:0.5em 0 0.2em">Don't let medical bills break the bank!</h3><=
+!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=
+=3D"https://cdn.finshots.app/images/2024/10/Cost-of-Surgeries.jpg" class=3D=
+"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-widt=
+h:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Most Indian f=
+amilies are just one major medical bill away from bankruptcy. That=E2=80=99=
+s why having the right health insurance is so important. Whether you=E2=80=
+=99re looking for a new plan or want to review your current one, Ditto=E2=
+=80=99s IRDAI-certified advisors are here to help.</p><p><a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Fuw20lg/1/010001=
+926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/3QwzagA6ewE61FvikdEr=
+mpMoiQI=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">Click here to book a FREE call</a> today!<=
+br></p><p><br></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001926a93f445-7d465c99-1e27-4f65-97=
+0e-88142a00da4f-000000/GyTU6uxkn_FEbVyp57AorL7cMU8=3D394" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001926a93f445-7d465c99-1e27-4f6=
+5-970e-88142a00da4f-000000/RZ-saaqyTh7q8WsGjCCKGGslYxo=3D394" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001926a=
+93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/mLc_h3AhvP9TlPmr8PDeLMEY=
+vCc=3D394" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fd61d97f0-0d91-4193-b4d2-38c9e3b9dbd4%2F/1/010001=
+926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/U7Pk8t7AkePb2_GNnKgh=
+U2rzAGI=3D394" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+926a93f445-7d465c99-1e27-4f65-970e-88142a00da4f-000000/R14dZlguRJ6JEMNF3_40=
+TtPhKbI=3D394" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7205312453890032206==--

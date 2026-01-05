@@ -1,0 +1,605 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:144e:b0:1ee:b099:7f1d with SMTP id a14csp47669pzi;
+        Thu, 20 Feb 2025 19:44:06 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEi+pNWshwIcAl4YV8urU26quDKGeoNyisN3KQOxcdfXStKT5QReFR9yfbdssgoPwpCNsn8
+X-Received: by 2002:ac8:58ce:0:b0:472:2c0:d642 with SMTP id d75a77b69052e-472229272e9mr21382971cf.39.1740109446360;
+        Thu, 20 Feb 2025 19:44:06 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1740109446; cv=none;
+        d=google.com; s=arc-20240605;
+        b=XrWvH0AL6hkSMuGslovfAxd/b10/DxRPl141k2LFOHfYxB5QeR2XBoLDbi0FerT5E8
+         UjWyWktXgWxd+WNqdN3vfuLosRTdWdNhmos0huf0es2HFyJMIDOOmz+UIPtdTYZmWvKh
+         QUownw7r6nPtCQSjN9t0NgqiqKbKL16JLiNJCLpA/PV7l14kMMKLicZXu3XCZnKiyh3V
+         tgTHKi3B0abQHNG2pHzBohyQdk7tzDPjtuyajRegc9uY8ZK2UhVVx1a0N4aW0SQCpL6t
+         fRF0z8h25PTl25AnL+fCoo4Bqsa8URo540jMjzE9LRoXPI1TcIPe1HTQS97hd/ikFwE9
+         Vz3g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=vYAdOYdaoWzGuiM1tLbRL+KgmtivAKP2bhy8Hiyh5gg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ZGGQRbvikK5eDc44hi5AGy6cU7bhatGyaknBteUvFtWBaK3/zO3t8ofzFIqtxqryWp
+         gECT0s42tlz40kqHfZCBeeMHlPg3tqKpm/jSKVL7j1VIec56PKAKWozHxeXuzI4ySW2o
+         OGBE1MTZEydRf5Hg2hZ3f0tdfnzS/KSX2NBfIS/tpQFJLQK1eKFEZOdghpmq//WFuOMr
+         YLqKEKJbbLopmMhOGGvJIbiuBN8KN5f/397jw78JAcGgajItDAJ0Jbw18ZayxXtMe0Vq
+         +uaQLUu4+xMCYIEsTFLQcAPfkv4nkzXvJNCYF8f7zMP8UsAshulWwXq5jubWdcRFK9CT
+         BQlQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=O00bg1hV;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=NhzchSfG;
+       spf=pass (google.com: domain of 01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) smtp.mailfrom=01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@mailer.finshots.in
+Return-Path: <01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@mailer.finshots.in>
+Received: from a11-141.smtp-out.amazonses.com (a11-141.smtp-out.amazonses.com. [54.240.11.141])
+        by mx.google.com with ESMTPS id d75a77b69052e-471f3eab768si80874881cf.212.2025.02.20.19.44.06
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 20 Feb 2025 19:44:06 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) client-ip=54.240.11.141;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=O00bg1hV;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=NhzchSfG;
+       spf=pass (google.com: domain of 01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) smtp.mailfrom=01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1740109446;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=K2IlTlzg8Xkr12ebqEmoKBNPW2Y/Ec40zUj1AoBzw64=;
+	b=O00bg1hVwx62kd4u2enlFZAnOIfI4DB3m3sOk3UijvwuKicm+YkYFAGAVrNvgVFR
+	72F1gMKhrOm37043jzJ3txIfgFq07GvRgzRoExSicIjW8Jj1Zv8Qna5jNHAY+M+wWm0
+	gtamFX5Osb36h3ZVXgNYgEpmhIoMPZWJ4rBRD/bY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1740109446;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=K2IlTlzg8Xkr12ebqEmoKBNPW2Y/Ec40zUj1AoBzw64=;
+	b=NhzchSfGZOQJpf6KaIsNcPoXAZvJ2VL/a9u+1dFxHYh7EJRiqDwjOkOuh9v8OtMf
+	0RYl0tYxIAgLRay8XldG5YogSmN/K7tn08Aoe/laCPjSGnf82FsItjDXP/Q7FJJjT7t
+	F4OcYKiLZ76A2KGlFlsnQfQAoT3vM3tTamMxjgRI=
+Content-Type: multipart/alternative;
+ boundary="===============8344052666682318485=="
+MIME-Version: 1.0
+Subject: Finshots Cracks Crypto #6: A simple guide to crypto trading,
+ investing and taxes in India
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 21 Feb 2025 03:44:05 +0000
+Message-ID: <01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.02.21-54.240.11.141
+
+--===============8344052666682318485==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks,
+
+Welcome back to the sixth issue of Finshots Cracks Crypto.
+
+The last story looked at Web3, altcoins and the endless possibilities of crypto beyond just Bitcoin and Ethereum. By now, you know how blockchain works and why it’s revolutionising traditional finance.
+
+But knowing is one thing. What do you do with it? Because let’s be real. You didn’t just learn about crypto to sit on the sidelines, yeah? The real question is: How do you actually buy, sell and trade crypto in India, and that’s what we’re diving into today.
+
+Now, we get it. The idea of getting started with crypto investing might seem daunting. Too technical. Too risky. Too many horror stories of people losing their investments overnight. But the truth is that once you understand a few basic fundamentals and the right way to approach it, it’s just another asset class, like stocks or real estate, with its own set of rules. And to make it easy-peasy, we’re focusing on three things today - the process of crypto buying-selling, how to evaluate crypto assets, and the tax and legal implications that come with it.
+
+So let’s take it from the top, shall we?
+
+Before we get into the ‘how’, let’s take a moment to address the ‘where’—as in, where exactly does crypto stand in India?
+
+The short answer is it’s not illegal, but it’s not money or ‘legal tender’ either. You can’t walk into a kirana store and buy groceries with Bitcoin, but you can trade it, invest in it, just like any other asset. The government labels crypto as a “Virtual Digital Asset” (VDA), which is a fancy term that basically means you can own it, but you’ll pay a hefty tax for doing so. And yet, despite all the regulatory uncertainty, India leads the world in crypto adoption. Yup. In 2024, for the second year in a row, India ranked #1 globally in crypto adoption. And that sure is impressive.
+
+Alright, now that we’ve set the stage, let’s talk about how you actually get your hands on crypto.
+
+If you think of cryptocurrencies like stocks, things start making a lot more sense. Just like you need a Demat account to trade stocks, you need a crypto exchange account to trade digital assets.
+
+Here’s the process, and this could take a few clicks and a few minutes:
+
+#1 - Choose a reliable exchange: This one’s an important step because exchanges are prime targets for hacks, scams and sudden shutdowns. If history has taught us anything, it’s that no exchange is too big to fail. So, choose wisely. Look for solid security measures (2FA, withdrawal whitelists, proof of reserves), high trading volumes (because liquidity = better pricing), KYC verification (which ensures legitimacy) and smooth withdrawals – which is how easily you can get your money out from an exchange. You can even go through the exchange's terms and conditions. 
+
+#2 - Fund your account: This is an easy one where you deposit INR into an exchange using UPI, bank transfer, or payment gateways. And there’s also another way — buying stablecoins directly via peer-to-peer (P2P) trading. Stablecoins act as a bridge between fiat and crypto, making trading smoother without INR conversion delays. So, instead of waiting for INR deposits to clear, you can buy stable coins like USD Tether (USDT) from a verified seller on the exchange by sending INR via UPI. The exchange here acts as an escrow, releasing funds only after confirmation.
+
+#3 – Make your first crypto transaction: Okay so now you’ve got INR or USDT in your account. It’s time to trade. Want Bitcoin? Buy BTC/USDT. Prefer Ethereum? Go for ETH/USDT. Exploring altcoins? Do your homework. Basically, just enter the cryptocurrency name, just as you would any stock name over your stock trading platform. And choose the cryptocurrency that’s paired to Tether. Before transacting, you might also want to check liquidity, volatility and credibility of the coin. A pro tip? Start small. Make your first trade with a tiny amount just to get the hang of things. And use limit orders instead of market buys — because well, they help you avoid bad pricing.
+
+And once you're done buying, take a note of your credentials – login details, private and public key and the amount of crypto funds you have in this wallet.
+
+#4 - Move to a Secure Wallet: Now, if you have been paying close attention to our previous stories in this series, you’ll know that if your crypto is on an exchange, it’s not really yours. Hacks, sudden bankruptcies, frozen withdrawals, it’s all possible. And the only way to truly own your crypto is by transferring it to a private wallet (cold/dark/hard wallet). So…
+
+ * Hot wallets (software-based) = good for convenience, bad for security.
+ * Cold wallets (hardware-based) = best for long-term storage. Offline, untouchable and secure.
+
+And don’t forget the golden rule: “Not your keys, not your coins.” If you don’t control your private keys, someone else does. And that’s a risk you don’t want to take. So, when you buy your first crypto, remember your keys and make a note of them. And since we’re talking about wallets, let’s clear this up once and for all because this is where crypto ownership really matters. So, moving your crypto to a cold wallet puts you back in control. How, you ask? Well, it removes your digital footprint and makes the transaction untraceable on two ends: your identity stays private and your assets stay private. In short, if it’s in an exchange’s wallet, it’s not really yours.
+
+Here’s the thing though. Buying crypto is the easy part. What will you do next?
+
+Let’s break that down to trading, investing and how to think smartly about crypto so you don’t end up making rookie mistakes.
+
+But first, a few warnings. Crypto trading isn’t like stocks. It plays by its own rules. There’s no opening bell, no closing time, no circuit breakers to cool things down. The market runs 24/7, and prices can swing 10% in seconds.
+
+Secondly, know that not all cryptos are created equal. Some are highly liquid and widely adopted, making them easier to trade, while others are volatile, low-ranked and built on shaky fundamentals. So before putting your money in, ask yourself—how liquid is this crypto? What are its real-world use cases? Where does it rank in the market, and how strong is its adoption? A higher market capitalisation and ranking often mean more stability.
+
+Then comes the hard question about allocation. And this could be an important one. Basically, it’s about asking How much should I invest in cryptos? Because cryptocurrencies as an asset class don’t have much history and that’s why they can be volatile and riskier. A few questions that could help are: Am I going heavy on any particular crypto? Why is that so? And how much of my overall portfolio should even be in crypto?
+
+Doing this homework before you trade ensures you’re making decisions based on strategy, not just FOMO.
+
+Okay, so once you’ve got a solid grasp of these basics, it’s time to get clear on your game plan. Are you here to hold crypto as a long-term investment, or are you looking to trade and profit from short-term moves?
+
+Here’s how to break it down.
+
+Trading in crypto, just as in stocks, is all about short-term moves and market timing. Traders thrive on volatility, using technical analysis, price patterns and momentum to buy low and sell high. So you’ll need to consider:
+
+ * Trading pairs: BTC/USDT, ETH/USDT and other major pairs.
+ * Liquidity: How easy is it to buy/sell these pairs of crypto?
+ * Market Cap: Larger market cap cryptos tend to be less volatile.
+ * Technical Analysis: Studying price patterns to make short-term trades.
+
+The most common way to trade? The spot market. Buy, sell, repeat. But if you want to amplify gains (or losses), there’s also the crypto Futures & Options (F&O) trading. Just like in stocks, traders can leverage positions, hedge risks and bet on price swings using various F&O strategies. These are something that you call CFDs (Contracts for Difference) which basically let you speculate on price movements without owning the asset.
+
+Investing, on the other hand, is a long-term game. It’s more about believing in the fundamentals of a cryptocurrency and the technology and holding through the ups and downs. Pick a few strong cryptos, stick with them, and ignore the noise. Some investors take it a step further with crypto Exchange-Traded Funds (ETFs). Many also choose Dollar-Cost Averaging (DCA), which is simply investing a fixed amount regularly, regardless of price (just like an SIP). Instead of worrying about daily price swings, DCA smooths out volatility and builds a strong portfolio over time. And just like in stocks, investing strategies matter. So have a plan and be sure about your investment thesis. Know why you’re buying, when you’ll sell, and how you’ll protect your assets.
+
+But whether it's trading or investing, risk management is everything. In trading, that means stop-loss orders, position sizing and portfolio rebalancing to keep losses in check. In investing, it’s about diversification — spreading bets across cryptos to avoid overexposure.
+
+And then there’s taxes, the silent killer of profits. Whether you’re trading or investing in cryptos, they can make or break your returns.
+
+So, let’s dive into the final piece of the puzzle that is crypto taxation.
+
+In India, the taxman doesn’t just want a piece of your crypto profits. It takes a giant bite. A straight up 30% tax on gains, no deductions, no exemptions, no offsets with any other income or expense. Plus there’s a 1% tax deducted at source (TDS) on every transaction of Virtual Digital Assets exceeding ₹50,000. So it’s fair to say that crypto taxation in India is brutal. And if you are a serious trader or investor, consulting a tax expert could be a good way to stay compliant and avoid surprises.
+
+And while taxes sting, regulations add another layer of complexity. A few major players call the shots in India’s crypto landscape:
+
+ * The Reserve Bank of India (RBI) — worried about financial stability and crypto’s impact on the economy.
+ * The Ministry of Finance — setting tax policies and cracking down on money laundering risks.
+ * The Securities and Exchange Board of India (SEBI) — while not a direct regulator, it has recommended inputs, particularly about the need to regulate crypto-linked financial products.
+
+And the regulatory back-and-forth has also been a bit of a task to track. Back in 2018, the RBI imposed a banking ban on crypto exchanges, making it nearly impossible for Indians to buy or sell crypto legally. The Supreme Court overturned that decision in 2020, but the uncertainty never really went away. Then came the Cryptocurrency and Regulation of Official Digital Currency Bill, 2021, a proposal to restrict private cryptocurrencies while recommending a way for Central Bank Digital Currency (CBDC). What’s the status today? The bill still hasn’t been passed. So as we can read it, it says that India isn’t banning crypto, but it sure wants to control it.
+
+So yeah, that explains why some call crypto a casino, while others see it as the future of finance. The truth probably lies somewhere in between.
+
+Bitcoin’s meteoric rise proves that crypto isn’t just hype. It’s a movement, a new way to think about money, value, and decentralisation. But for every Bitcoin success story, there’s a graveyard of worthless altcoins and market crashes which remind us that scams and speculation runs wild here.
+
+And that begs the question — Is it worth it?
+
+Well, that depends on you. If you understand it, respect the risks and approach it with a plan — not blind greed — crypto could be an asset, not just a gamble. So set a strategy, diversify your portfolio, manage risks, and never invest what you can’t afford to lose. And if all that feels overwhelming, maybe learning first is better than diving in headfirst.
+
+On that note, we’ll end this story.
+
+And in the next one, we’re flipping the script to ask “Is crypto trading really worth it, or is the real future of crypto something entirely different.”
+
+See you next week!
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+📢Finshots College Weekly Programme is now on Whatsapp Channels! Click here to join the Finshots Student Community and get your weekly financial fix.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============8344052666682318485==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/YYu6xArMUAindbDac_Cfr=
+0haNCI=3D414"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Finshots Cracks Crypto #6: A simple guide to crypto trading, inve=
+sting and taxes in India</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/02/crypto-trad=
+ing.jpg" alt=3D"Finshots Cracks Crypto #6: A simple guide to crypto trading=
+, investing and taxes in India | Finshots Daily Newsletter" style=3D"width:=
+90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks,</p><p>Welcome back to the sixth issue of <em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Finshots Cracks Crypto</em>.</p><p=
+>The <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffin=
+shots.in%2Farchive%2Ffinshots-cracks-crypto-5-web3-crypto-and-the-great-int=
+ernet-reset-2%2F/1/01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-00=
+0000/ZlifuP5Z7nJ5W6g2ZzOgJfiGsdg=3D414" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>last story</u>=
+</a> looked at Web3, altcoins and the endless possibilities of crypto beyon=
+d just Bitcoin and Ethereum. By now, you know how blockchain works and why =
+it=E2=80=99s revolutionising traditional finance.</p><p>But knowing is one =
+thing. What do you do with it? Because let=E2=80=99s be real. You didn=E2=
+=80=99t just learn about crypto to sit on the sidelines, yeah? The real que=
+stion is: How do you actually buy, sell and trade crypto in India, and that=
+=E2=80=99s what we=E2=80=99re diving into today.</p><p>Now, we get it. The =
+idea of getting started with crypto investing might seem daunting. Too tech=
+nical. Too risky. Too many horror stories of people losing their investment=
+s overnight. But the truth is that once you understand a few basic fundamen=
+tals and the right way to approach it, it=E2=80=99s just another asset clas=
+s, like stocks or real estate, with its own set of rules. And to make it ea=
+sy-peasy, we=E2=80=99re focusing on three things today - the process of cry=
+pto buying-selling, how to evaluate crypto assets, and the tax and legal im=
+plications that come with it.</p><p>So let=E2=80=99s take it from the top, =
+shall we?</p><p>Before we get into the =E2=80=98how=E2=80=99, let=E2=80=99s=
+ take a moment to address the =E2=80=98where=E2=80=99=E2=80=94as in, where =
+exactly does crypto stand in India?</p><p>The short answer is it=E2=80=99s =
+not illegal, but it=E2=80=99s not money or =E2=80=98legal tender=E2=80=99 e=
+ither. You can=E2=80=99t walk into a kirana store and buy groceries with Bi=
+tcoin, but you can trade it, invest in it, just like any other asset. The g=
+overnment labels crypto as a =E2=80=9C<a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.indiabudget.gov.in%2Fdoc%2FFinance_Bill.p=
+df/1/01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/eBTLi1lHl=
+6dF0a-ZbaFS1DRQarc=3D414" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><u>Virtual Digital Asset</u></a=
+>=E2=80=9D (VDA), which is a fancy term that basically means you can own it=
+, but you=E2=80=99ll pay a hefty tax for doing so. And yet, despite all the=
+ regulatory uncertainty, India leads the world in crypto adoption. Yup. In =
+2024, for the second year in a row, India ranked #1 globally in <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2F=
+sci-tech%2Ftechnology%2Findia-leads-in-crypto-adoption-for-second-straight-=
+year-report%2Farticle68633410.ece%23:~:text=3DIndia%2520led%2520the%2520way=
+%2520in,company%2520Chainalysis%2520showed%2520on%2520Wednesday/1/010001952=
+69afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/6HKFgQM-3tofBJ8_-tNM0Vr=
+e2Lg=3D414" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>crypto adoption</u></a>. And that sure is =
+impressive.</p><p>Alright, now that we=E2=80=99ve set the stage, let=E2=80=
+=99s talk about how you actually get your hands on crypto.</p><p>If you thi=
+nk of cryptocurrencies like stocks, things start making a lot more sense. J=
+ust like you need a Demat account to trade stocks, you need a crypto exchan=
+ge account to trade digital assets.</p><p>Here=E2=80=99s the process, and t=
+his could take a few clicks and a few minutes:</p><p><strong style=3D"color=
+:color(var(--darkgrey) l(-5%))">#1 - Choose a reliable exchange:</strong> T=
+his one=E2=80=99s an important step because exchanges are prime targets for=
+ hacks, scams and sudden shutdowns. If history has taught us anything, it=
+=E2=80=99s that no exchange is too big to fail. So, choose wisely. Look for=
+ solid security measures (2FA, withdrawal whitelists, proof of reserves), h=
+igh trading volumes (because liquidity =3D better pricing), KYC verificatio=
+n (which ensures legitimacy) and smooth withdrawals =E2=80=93 which is how =
+easily you can get your money out from an exchange. You can even go through=
+ the exchange's terms and conditions.=C2=A0</p><p><strong style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">#2 - Fund your account: </strong>This is an ea=
+sy one where you deposit INR into an exchange using UPI, bank transfer, or =
+payment gateways. And there=E2=80=99s also another way =E2=80=94 buying sta=
+blecoins directly via peer-to-peer (P2P) trading. Stablecoins act as a brid=
+ge between fiat and crypto, making trading smoother without INR conversion =
+delays. So, instead of waiting for INR deposits to clear, you can buy stabl=
+e coins like USD Tether (USDT) from a verified seller on the exchange by se=
+nding INR via UPI. The exchange here acts as an escrow, releasing funds onl=
+y after confirmation.</p><p><strong style=3D"color:color(var(--darkgrey) l(=
+-5%))">#3 =E2=80=93 Make your first crypto transaction: </strong>Okay so no=
+w you=E2=80=99ve got INR or USDT in your account. It=E2=80=99s time to trad=
+e. Want Bitcoin? Buy BTC/USDT. Prefer Ethereum? Go for ETH/USDT. Exploring =
+altcoins? Do your homework. Basically, just enter the cryptocurrency name, =
+just as you would any stock name over your stock trading platform. And choo=
+se the cryptocurrency that=E2=80=99s paired to Tether. Before transacting, =
+you might also want to check liquidity, volatility and credibility of the c=
+oin. A pro tip? Start small. Make your first trade with a tiny amount just =
+to get the hang of things. And use limit orders instead of market buys =E2=
+=80=94 because well, they help you avoid bad pricing.</p><p>And once you're=
+ done buying, take a note of your credentials =E2=80=93 login details, priv=
+ate and public key and the amount of crypto funds you have in this wallet.<=
+/p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">#4 </strong>- <=
+strong style=3D"color:color(var(--darkgrey) l(-5%))">Move to a Secure Walle=
+t:</strong> Now, if you have been paying close attention to our previous st=
+ories in this series, you=E2=80=99ll know that if your crypto is on an exch=
+ange, it=E2=80=99s not really yours. Hacks, sudden bankruptcies, frozen wit=
+hdrawals, it=E2=80=99s all possible. And the only way to truly own your cry=
+pto is by transferring it to a private wallet (cold/dark/hard wallet). So=
+=E2=80=A6</p><ul><li style=3D"margin-top:0"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">Hot wallets (software-based) =3D good for convenience, b=
+ad for security.</em></li><li><em style=3D"color:color(var(--darkgrey) l(-5=
+%))">Cold wallets (hardware-based) =3D best for long-term storage. Offline,=
+ untouchable and secure.</em></li></ul><p>And don=E2=80=99t forget the gold=
+en rule: <em style=3D"color:color(var(--darkgrey) l(-5%))">=E2=80=9CNot you=
+r keys, not your coins.=E2=80=9D</em> If you don=E2=80=99t control your pri=
+vate keys, someone else does. And that=E2=80=99s a risk you don=E2=80=99t w=
+ant to take. So, when you buy your first crypto, remember your keys and mak=
+e a note of them. And since we=E2=80=99re talking about wallets, let=E2=80=
+=99s clear this up once and for all because this is where crypto ownership =
+really matters. So, moving your crypto to a cold wallet puts you back in co=
+ntrol. How, you ask? Well, it removes your digital footprint and makes the =
+transaction untraceable on two ends: your identity stays private and your a=
+ssets stay private. In short, if it=E2=80=99s in an exchange=E2=80=99s wall=
+et, it=E2=80=99s not really yours.</p><p>Here=E2=80=99s the thing though. B=
+uying crypto is the easy part. What will you do next?</p><p>Let=E2=80=99s b=
+reak that down to trading, investing and how to think smartly about crypto =
+so you don=E2=80=99t end up making rookie mistakes.</p><p>But first, a few =
+warnings. Crypto trading isn=E2=80=99t like stocks. It plays by its own rul=
+es. There=E2=80=99s no opening bell, no closing time, no circuit breakers t=
+o cool things down. The market runs 24/7, and prices can swing 10% in secon=
+ds.</p><p>Secondly, know that not all cryptos are created equal. Some are h=
+ighly liquid and widely adopted, making them easier to trade, while others =
+are volatile, low-ranked and built on shaky fundamentals. So before putting=
+ your money in, ask yourself=E2=80=94how liquid is this crypto? What are it=
+s real-world use cases? Where does it rank in the market, and how strong is=
+ its adoption? A higher market capitalisation and ranking often mean more s=
+tability.</p><p>Then comes the hard question about allocation. And this cou=
+ld be an important one. Basically, it=E2=80=99s about asking <em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">How much should I invest in cryptos?</e=
+m> Because cryptocurrencies as an asset class don=E2=80=99t have much histo=
+ry and that=E2=80=99s why they can be volatile and riskier. A few questions=
+ that could help are: <em style=3D"color:color(var(--darkgrey) l(-5%))">Am =
+I going heavy on any particular crypto? Why is that so? And how much of my =
+overall portfolio should even be in crypto?</em></p><p>Doing this homework =
+before you trade ensures you=E2=80=99re making decisions based on strategy,=
+ not just FOMO.</p><p>Okay, so once you=E2=80=99ve got a solid grasp of the=
+se basics, it=E2=80=99s time to get clear on your game plan. Are you here t=
+o hold crypto as a long-term investment, or are you looking to trade and pr=
+ofit from short-term moves?</p><p>Here=E2=80=99s how to break it down.</p><=
+p>Trading in crypto, just as in stocks, is all about short-term moves and m=
+arket timing. Traders thrive on volatility, using technical analysis, price=
+ patterns and momentum to buy low and sell high. So you=E2=80=99ll need to =
+consider:</p><ul><li style=3D"margin-top:0"><strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))">Trading pairs:</strong> BTC/USDT, ETH/USDT and other=
+ major pairs.</li><li><strong style=3D"color:color(var(--darkgrey) l(-5%))"=
+>Liquidity:</strong> How easy is it to buy/sell these pairs of crypto?</li>=
+<li><strong style=3D"color:color(var(--darkgrey) l(-5%))">Market Cap:</stro=
+ng> Larger market cap cryptos tend to be less volatile.</li><li><strong sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">Technical Analysis:</strong> Stu=
+dying price patterns to make short-term trades.</li></ul><p>The most common=
+ way to trade? The spot market. Buy, sell, repeat. But if you want to ampli=
+fy gains (or losses), there=E2=80=99s also the crypto Futures &amp; Options=
+ (F&amp;O) trading. Just like in stocks, traders can leverage positions, he=
+dge risks and bet on price swings using various F&amp;O strategies. These a=
+re something that you call CFDs (Contracts for Difference) which basically =
+let you speculate on price movements without owning the asset.</p><p>Invest=
+ing, on the other hand, is a long-term game. It=E2=80=99s more about believ=
+ing in the fundamentals of a cryptocurrency and the technology and holding =
+through the ups and downs. Pick a few strong cryptos, stick with them, and =
+ignore the noise. Some investors take it a step further with crypto Exchang=
+e-Traded Funds (ETFs). Many also choose Dollar-Cost Averaging (DCA), which =
+is simply investing a fixed amount regularly, regardless of price (just lik=
+e an SIP). Instead of worrying about daily price swings, DCA smooths out vo=
+latility and builds a strong portfolio over time. And just like in stocks, =
+investing strategies matter. So have a plan and be sure about your investme=
+nt thesis. Know why you=E2=80=99re buying, when you=E2=80=99ll sell, and ho=
+w you=E2=80=99ll protect your assets.</p><p>But whether it's trading or inv=
+esting, risk management is everything. In trading, that means stop-loss ord=
+ers, position sizing and portfolio rebalancing to keep losses in check. In =
+investing, it=E2=80=99s about diversification =E2=80=94 spreading bets acro=
+ss cryptos to avoid overexposure.</p><p>And then there=E2=80=99s taxes, the=
+ silent killer of profits. Whether you=E2=80=99re trading or investing in c=
+ryptos, they can make or break your returns.</p><p>So, let=E2=80=99s dive i=
+nto the final piece of the puzzle that is <strong style=3D"color:color(var(=
+--darkgrey) l(-5%))">crypto taxation</strong>.</p><p>In India, the taxman d=
+oesn=E2=80=99t just want a piece of your crypto profits. It takes a giant b=
+ite. A straight up 30% tax on gains, no deductions, no exemptions, no offse=
+ts with any other income or expense. Plus there=E2=80=99s a 1% tax deducted=
+ at source (TDS) on every transaction of Virtual Digital Assets exceeding =
+=E2=82=B950,000. So it=E2=80=99s fair to say that crypto taxation in India =
+is brutal. And if you are a serious trader or investor, consulting a tax ex=
+pert could be a good way to stay compliant and avoid surprises.</p><p>And w=
+hile taxes sting, regulations add another layer of complexity. A few major =
+players call the shots in India=E2=80=99s crypto landscape:</p><ul><li styl=
+e=3D"margin-top:0"><em style=3D"color:color(var(--darkgrey) l(-5%))">The Re=
+serve Bank of India (RBI) =E2=80=94 worried about financial stability and c=
+rypto=E2=80=99s impact on the economy.</em></li><li><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">The Ministry of Finance =E2=80=94 setting tax po=
+licies and cracking down on money laundering risks.</em></li><li><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">The Securities and Exchange Board =
+of India (SEBI) =E2=80=94 while not a direct regulator, it has </em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.i=
+ndiatimes.com%2Fmarkets%2Fcryptocurrency%2Fsebi-considers-regulatory-role-i=
+n-crypto-trading-diverging-from-rbis-approach-heres-what-experts-think%2Far=
+ticleshow%2F110201982.cms%3Ffrom=3Dmdr/1/01000195269afacb-6f761d5a-6b5c-423=
+7-bdae-32dd1001167e-000000/8SzG2ubguTTLQfohrKTaDW_Mn0g=3D414" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><em style=3D"color:color(var(--darkgrey) l(-5%))"><u>recommended input=
+s</u></em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, particula=
+rly about the need to regulate crypto-linked financial products.</em></li><=
+/ul><p>And the regulatory back-and-forth has also been a bit of a task to t=
+rack. Back in 2018, the RBI imposed a banking ban on crypto exchanges, maki=
+ng it nearly impossible for Indians to buy or sell crypto legally. The Supr=
+eme Court <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.hindustantimes.com%2Findia-news%2Fsupreme-court-ends-rbi-s-ban-on-ban=
+ks-dealing-in-cryptocurrency%2Fstory-Q99whSgHNG01oGOX7FyTxN.html%23:~:text=
+=3DThe%2520Supreme%2520Court%2520on%2520Wednesday,that%2520had%2520introduc=
+ed%2520the%2520restriction./1/01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd=
+1001167e-000000/BhxtpvYTEYr-VMFxPktjbzJHS4s=3D414" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>ove=
+rturned that decision in 2020</u></a>, but the uncertainty never really wen=
+t away. Then came the Cryptocurrency and Regulation of Official Digital Cur=
+rency Bill, 2021, a proposal to restrict private cryptocurrencies while rec=
+ommending a way for Central Bank Digital Currency (CBDC). What=E2=80=99s th=
+e status today? The bill still hasn=E2=80=99t been passed. So as we can rea=
+d it, it says that India isn=E2=80=99t banning crypto, but it sure wants to=
+ control it.</p><p>So yeah, that explains why some call crypto a casino, wh=
+ile others see it as the future of finance. The truth probably lies somewhe=
+re in between.</p><p>Bitcoin=E2=80=99s meteoric rise proves that crypto isn=
+=E2=80=99t just hype. It=E2=80=99s a movement, a new way to think about mon=
+ey, value, and decentralisation. But for every Bitcoin success story, there=
+=E2=80=99s a graveyard of worthless altcoins and market crashes which remin=
+d us that scams and speculation runs wild here.</p><p>And that begs the que=
+stion =E2=80=94 Is it worth it?</p><p>Well, that depends on you. If you und=
+erstand it, respect the risks and approach it with a plan =E2=80=94 not bli=
+nd greed =E2=80=94 crypto could be an asset, not just a gamble. So set a st=
+rategy, diversify your portfolio, manage risks, and never invest what you c=
+an=E2=80=99t afford to lose. And if all that feels overwhelming, maybe lear=
+ning first is better than diving in headfirst.</p><p>On that note, we=E2=80=
+=99ll end this story.</p><p>And in the next one, we=E2=80=99re flipping the=
+ script to ask <em style=3D"color:color(var(--darkgrey) l(-5%))">=E2=80=9CI=
+s crypto trading really worth it, or is the real future of crypto something=
+ entirely different.=E2=80=9D</em></p><p>See you next week!</p><p>Until the=
+n=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=
+=80=99t forget to share this story on=C2=A0</em><a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DTh=
+e%2520sixth%2520edition%2520of%2520Finshots%2520Cracks%2520Crypto%2520where=
+%2520we%2520break%2520down%2520crypto%2520trading%2520and%2520taxation%2520=
+in%2520India.%2520https%253A%252F%252Fditto.sh%252F16f10v/1/01000195269afac=
+b-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/olh0pW7qWqB9n8TXeG0EYqvdPls=
+=3D414" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0=
+</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fh=
+qo842/1/01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/0pt0vx=
+8agy3JsM-RJH82ndTeaak=3D414" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2F=
+ditto.sh%2Ftccnrw%26via=3Dfinshots%26text=3DThe%2520sixth%2520edition%2520o=
+f%2520Finshots%2520Cracks%2520Crypto%2520where%2520we%2520break%2520down%25=
+20crypto%2520trading%2520and%2520taxation%2520in%2520India./1/01000195269af=
+acb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/aSRy3SwiFNpB3Bvj1PcCwVmhxNw=
+=3D414" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><p>=
+=F0=9F=93=A2Finshots College Weekly Programme is now on Whatsapp Channels!=
+=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwh=
+atsapp.com%2Fchannel%2F0029Vb4T5JeISTkAvRjgqx1O%3Fref=3Dfinshots.in/1/01000=
+195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/TWY-RyOaxru-wxrAzy5=
+3qhXSMgU=3D414" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">Click here</a>=C2=A0to j=
+oin the Finshots Student Community and get your weekly financial fix.</p><h=
+r style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1p=
+x; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wi=
+dth=3D"100%"><h3 id=3D"75-of-indians-are-not-covered-by-life-insurance" sty=
+le=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">75% of Indians=
+ are NOT covered by Life Insurance!</h3><p>Don=E2=80=99t be a part of the h=
+erd =E2=80=94 take the first step and lead the way.</p><p>A term life insur=
+ance plan offers a crucial safety net for your loved ones, ensuring they=E2=
+=80=99ll be financially supported even in your absence.</p><p><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fr=
+ef=3Dfinshots.in/1/01000195269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-00=
+0000/X_qYhd7K7NBxonZAQ7LS7Dvsl5k=3D414" rel=3D"nofollow" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Book a FREE call with Ditto</a>=C2=A0to learn more about term life insuranc=
+e and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195269afacb-6f761d5a-6b5c-4237-bd=
+ae-32dd1001167e-000000/QzY2yvRkSOpv8ChcFI6t4yinPMA=3D414" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195269afacb-6f761d5a-6b5c-423=
+7-bdae-32dd1001167e-000000/7Bbw7HnEAf-vtsG7AdicvmThu-c=3D414" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019526=
+9afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/rwVZedvAWfUmOlYI5FkHBzXa=
+Ip4=3D414" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F1e460e0d-965e-4390-afa9-3607ae54fc82%2F/1/010001=
+95269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/M3ZrNllKnvLNGLM6I8BG=
+xxOmj1s=3D414" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95269afacb-6f761d5a-6b5c-4237-bdae-32dd1001167e-000000/K5EgpTemnVo93hrK5Ron=
+eDvDehE=3D414" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8344052666682318485==--

@@ -1,0 +1,538 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d81b:b0:1f3:3336:da71 with SMTP id iv27csp340864pzb;
+        Sat, 8 Mar 2025 19:41:55 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGqrPCpTLtuC4/IbSaKFVXCiddJDQ2sEYL+kbXWZBmyMaE1HBvMRW3rzLtzzMlRvDcc9LLT
+X-Received: by 2002:a05:620a:4093:b0:7c5:48bc:8c8f with SMTP id af79cd13be357-7c548bc8f54mr334341185a.45.1741491714976;
+        Sat, 08 Mar 2025 19:41:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1741491714; cv=none;
+        d=google.com; s=arc-20240605;
+        b=YSn4loG8R7QDMMIyxKIpZHBXSaAliP+lrnqB6QgS0qQLPOXEo2kuK9atTZV7NZpznF
+         Hqmg5k3XW7fLS4R2v9quNo8kN7XfXVnrrSDfu2Zd6Wm0Gzk6110bXU2EmcX9775zG3qR
+         C5wItlqBwR5CMsMGvvpjNYzG2TtQQKEqOXdCua2kZ1VKEA9EcNCf3Xr6XzPvqEwZf3I9
+         5jVRgJo1VvXH2ZULkrQVwQvatc1mURhLFkhzPg3MAKTPssWIjW5pxJnMyp52m3viifiX
+         2kY4cUKxzsyImESkhGCL2TUKcP+9m3s8sKTCPOQV39ezJSuFFbRcDIlqKhOd/KwiupL9
+         2qxw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=PZlToxh7w0UdEZ3dBpPlPDWwde9Vmlj+hVD6dmEfDFI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=OZXe1Z4BIBNplkPvK9rAApBrqlt7KV54p+6j1avUVGJW81QiHumDOrbTTC4NHyxGi2
+         xaXkRK6Z+YoIq3O+g6QDtzY2/O4TJJldkKwRnIwYtml4nE4JbqfJjGRfCN6eC2fj+MbJ
+         h3pOcOx6FMgDcLHHLrKHXD/xmGT1V1woj185dik5iL24iiBRZwx3qBY+BUM7K2e6r/Xz
+         i1i55byihLhXWyiH5Qg9CZ+MZU3g6/TUIIf1ka+tc/2BMM/eMm/ZnIlvMvWxHjJq7GpA
+         177YKNh/PC4+8knFWkJMr9X6rfR+XGPKboX9RYEUMrv+mMqkvvZeaoKU2DjfEsp/vyai
+         QyGw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=apmh1gJN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Rk+Zxkkv;
+       spf=pass (google.com: domain of 0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) smtp.mailfrom=0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@mailer.finshots.in
+Return-Path: <0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@mailer.finshots.in>
+Received: from a11-141.smtp-out.amazonses.com (a11-141.smtp-out.amazonses.com. [54.240.11.141])
+        by mx.google.com with ESMTPS id d75a77b69052e-4751db1c582si66912931cf.345.2025.03.08.19.41.54
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 08 Mar 2025 19:41:54 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) client-ip=54.240.11.141;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=apmh1gJN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Rk+Zxkkv;
+       spf=pass (google.com: domain of 0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@mailer.finshots.in designates 54.240.11.141 as permitted sender) smtp.mailfrom=0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1741491714;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=aYpTP0AYFi4o30rmCSEOoReT3J/Sh5cRNKAqrKa1Lvc=;
+	b=apmh1gJNNVsturbhhkzXVaI/7FvKQ0ES/LtEjAghn+gUryjCgAyFcT3K9rdPVyOn
+	Rooj6ZAQB09DwFsRN8oH9WPNhKjXRzQp2RiuoU875WUNaSLFk+G28rv0PDIA4OK5dJ1
+	TuB5A7t5o+Qir/iRsFtMu0IGSFGge/5f92iTBnMw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1741491714;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=aYpTP0AYFi4o30rmCSEOoReT3J/Sh5cRNKAqrKa1Lvc=;
+	b=Rk+Zxkkv9LtriQvXkRwGYDp0ZfW/TzTvp5ldBSELQ3qTPl0GAlKuLVfyum6IN2Sb
+	ONpFBuhPUIzDe0aLuiYsZJhB04L/15gWGX+BjXfeHDiFVkhXKs5PcP5ApVdj5fW/sPd
+	tXhEhG7IsO/VQ2XqEn4T9D36sa2JbDEguixwEm9E=
+Content-Type: multipart/alternative;
+ boundary="===============3247589557064029640=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Pok=C3=A9mon_snacks=2C_the_airport_theory_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 9 Mar 2025 03:41:54 +0000
+Message-ID: <0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.09-54.240.11.141
+
+--===============3247589557064029640==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+How many times have you frantically searched for ‘I missed my flight’ online?
+
+Well, maybe a few times or maybe never. On average though, this phrase racks up 63,870 online searches every month. But last month that number spiked by a whopping 645%!
+
+Why?
+
+Blame it on TikTok.
+
+A bizarre new trend called the ‘airport theory’ is challenging passengers to show up at the airport just 15 minutes before their flight takes off and see if they can still make it. Yup, that’s it.
+
+Now, common sense and even airline guidelines tell us to be there at least an hour or two before a domestic flight, and three hours before an international one. But who cares about rules when you can chase a thrill, right?
+
+Nearly 400 million TikTokers are hopping onto this crazy trend, and while a lucky few have managed to pull it off, most end up missing their flights. Some have even started posting warnings, telling people not to try it. And airlines are shaking their heads too.
+
+But here’s a fun little thought. Could this trend actually be helping airlines make more money?
+
+Just think about it. If you miss your flight because you showed up late, you don’t get a refund. That’s a free seat for the airline to resell. And let’s not forget the ‘rich’ influencers attempting this stunt. Many of them likely splurged on Airport Fast Track add-ons to skip lines and zoom through security. And guess what? Those add-ons come at an extra cost.
+
+Now, are airlines secretly behind this trend to cash in? Probably not. The real reason airline revenues are set to cross $1 trillion for the first time in history this year is simple — passenger numbers are soaring to an all-time high of 5 billion.
+
+So no, airlines didn’t start this madness.
+
+But let’s be real. If you’re thinking about trying it, don’t. Travel insurance doesn’t cover stupidity.
+
+And yeah, thank goodness TikTok is banned in India. 😄
+
+Here’s a soundtrack to put you in the mood 🎵
+
+BUSIN JA DHIKA by Babar Mangi and Amjad Mirani.
+
+What caught our eye this week 👀
+
+Cheetos x Pokemon = Cheetozard worth $88K!!!
+
+Did you ever look at a snack and think this could be worth a fortune?
+
+Well, someone did. And they auctioned it for a sweet $88,000. Yup, you read that right — $88,000 for a crunchy, single Flamin’ Hot Cheeto.
+
+How? Well, meet Cheetozard, a Cheeto that (if you squint hard enough) looks like Charizard, the fire-breathing Pokémon. And what started as a random crunchy discovery between 2018 and 2022, turned into a bidding frenzy, with the final hammer at $87,840 on Goldin Auctions platform. That’s more than what most brand-new luxury cars cost!
+
+So what on Earth made this Cheeto so special?
+
+Well, it wasn’t just the shape. The seller mounted the three-inch Cheeto onto a custom Pokémon card, sealed it in a clear display box, making it feel like an actual collector’s item. And if there’s one thing Pokémon fans love, it's rarity. Combine that with the power of social media and hype, and boom! A snack turns into a sensational asset.
+
+And believe it or not, Cheetozard isn’t the first big-ticket Cheeto. Back in 2017, a Harambe-shaped Cheeto (Harambe was a western lowland gorilla who lived at the Cincinnati Zoo) supposedly sold for almost $100,000 on eBay. And other bizarre shaped snack treasures have surfaced too. Like Cheetos resembling Arnold Schwarzenegger, Godzilla and even the Nike swoosh.
+
+In fact, this trend is going so mainstream that snack brands are leaning in. PepsiCo (which owns Cheetos’ parent company Frito-Lay) is encouraging fans to hunt for unique shapes in their snack bags.
+
+So… is this a joke, a marketing trick or a future market? We honestly have no clue (we’re still trying to process the fact that a Cheeto just sold for $88K :p ).
+
+At first glance, paying five figures for a chip sounds outright ridiculous. But one could also argue, is it really that different from non fungible tokens (NFTs), rare trading cards or art pieces? After all, people pay for things that tell a story, hold nostalgia, or feel one-of-a-kind.
+
+And when a banana duct-taped on a wall can fetch upwards of $6 million (for all the wild reasons we spoke about in this story), maybe an $88K Cheeto isn’t that crazy after all.
+
+Which raises an even wilder question — could snack-shaped collectibles become a legit market?
+
+Because if so, maybe it’s time to start checking your chips before you crunch.
+
+Infographic 📊
+
+
+
+This Day in Financial History 📜
+
+5 March 1961: The birth of India's first financial daily
+
+Imagine it's the 1960s. Business news isn’t making front-page headlines. Economic discussions are buried in government reports or scattered across general newspapers. But then, on March 5, 1961, something changes. The Economic Times (ET) hits the stands in Bombay (now Mumbai), marking the birth of financial journalism in India.
+
+Owned and published by Bennett, Coleman & Co. Ltd, ET’s first editor P S Hariharan led a team catering to policymakers, industrialists and financial analysts.
+
+You see, back then, India was deep in Nehruvian socialism. The government controlled industries, set production targets and foreign trade was restricted. The corporate world operated under a rigid licensing regime, and financial news was anything but mainstream. But as India’s economy evolved, so did financial journalism’s influence. ET chronicled stock markets, trade, economic policies and global business, offering masses a front-row seat to India's financial transformation.
+
+Its early editions featured everything from the Mundhra scandal (1958) to the collapse of Palai Central Bank (1960). And by May 18, 1961, the paper launched the ET Index of 51 leading companies, tracking industry giants like Tata Steel and India Cement (some of which are still standing and others are lost to history).
+
+And just like headlines today move markets, ET’s early ads reflected India's shifting business landscape. Its first front-page ad? Bank of India. Others included First National City Bank of New York (now Citibank) and National Bank of Lahore, which highlighted the remnants of a post-Partition India.
+
+Fast forward to today, over 1.1 million readers pick up ET every day, with two-thirds of them under 40. Its digital footprint is massive too. Its website gets 30.5 million unique visitors in India and 5.7 million from the USA (as of January 2024).
+
+So yeah, The Economic Times didn’t just document India’s financial journey, it helped shape it. The next time you check stock updates or read a business column, remember — it all started over six decades ago, and ET was at the heart of it.
+
+Readers Recommend 🗒️
+
+This week, our reader Anuradha Rao recommends The Coming Wave by Mustafa Suleyman. The book explores the global risks of AI and other rapidly advancing technologies and how we can still contain them while we have the chance — all from the perspective of an AI company co-founder.
+
+Thanks for the rec, Anuradha!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today’s edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============3247589557064029640==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/EO21yHKSkJTP_IBDjF_ux=
+R7Qw9w=3D416"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Pok=C3=A9mon snacks, the airport theory and more=E2=
+=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/Cheetos.jpg=
+" alt=3D"=F0=9F=8D=B3 Pok=C3=A9mon snacks, the airport theory and more=E2=
+=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>How many times have you frantically searched f=
+or =E2=80=98I missed my flight=E2=80=99 online?</p><p>Well, maybe a few tim=
+es or maybe never. On average though, this phrase racks up <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.fastcompany.com%2F91=
+289278%2Ftiktoks-airport-theory-dares-you-to-arrive-just-15-minutes-before-=
+your-flight/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/=
+Vx2vpcvgXWRHx8DP0WZesyf1Zuw=3D416" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>63,870 online searc=
+hes</u></a> every month. But last month that number spiked by a whopping 64=
+5%!</p><p>Why?</p><p>Blame it on TikTok.</p><p>A bizarre new trend called t=
+he =E2=80=98airport theory=E2=80=99 is challenging passengers to show up at=
+ the airport just 15 minutes before their flight takes off and see if they =
+can still make it. Yup, that=E2=80=99s it.</p><p>Now, common sense and even=
+ airline guidelines tell us to be there at least an hour or two before a do=
+mestic flight, and three hours before an international one. But who cares a=
+bout rules when you can chase a thrill, right?</p><p>Nearly 400 million Tik=
+Tokers are hopping onto this crazy trend, and while a lucky few have manage=
+d to pull it off, most end up missing their flights. Some have even started=
+ posting warnings, telling people not to try it. And airlines are <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.newsweek.co=
+m%2Fexperts-warn-against-viral-tiktok-airport-theory-last-minute-travel-204=
+0282/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/nR-G7Fz=
+8l_X7NJizeaHYs_TjJLY=3D416" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>shaking their heads</u></a=
+> too.</p><p>But here=E2=80=99s a fun little thought. Could this trend actu=
+ally be helping airlines make more money?</p><p>Just think about it. If you=
+ miss your flight because you showed up late, you don=E2=80=99t get a refun=
+d. That=E2=80=99s a free seat for the airline to resell. And let=E2=80=99s =
+not forget the =E2=80=98rich=E2=80=99 influencers attempting this stunt. Ma=
+ny of them likely splurged on Airport Fast Track add-ons to skip lines and =
+zoom through security. And guess what? Those add-ons come at an extra cost.=
+</p><p>Now, are airlines secretly behind this trend to cash in? Probably no=
+t. The real reason airline revenues are set to <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DU1Pq9z=
+5_JNU/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/oUH9nz=
+Zty1n2jbBwqVxKXe2mtsE=3D416" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>cross $1 trillion</u></a>=
+ for the first time in history this year is simple =E2=80=94 passenger numb=
+ers are soaring to an all-time high of 5 billion.</p><p>So no, airlines did=
+n=E2=80=99t start this madness.</p><p>But let=E2=80=99s be real. If you=E2=
+=80=99re thinking about trying it, don=E2=80=99t. Travel insurance doesn=E2=
+=80=99t cover stupidity.</p><p>And yeah, thank goodness TikTok is banned in=
+ India. =F0=9F=98=84</p><p><strong style=3D"color:color(var(--darkgrey) l(-=
+5%))">Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=B5</stro=
+ng></p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.youtube.com%2Fwatch%3Fv=3DrG3_HaMzGYI/1/0100019578feb9c8-38d30072-b84=
+d-40c9-9c8d-46f4d219fdb4-000000/wfPXk29SHZ5-v-gdehWBPxm3KbI=3D416" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>BUSIN JA DHIKA</u></a> by Babar Mangi and Amjad Mirani.</p><p>=
+<strong style=3D"color:color(var(--darkgrey) l(-5%))">What caught our eye t=
+his week =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--darkgre=
+y) l(-5%))">Cheetos x Pokemon =3D Cheetozard worth $88K!!!</em></p><p>Did y=
+ou ever look at a snack and think this could be worth a fortune?</p><p>Well=
+, someone did. And they auctioned it for a sweet $88,000. Yup, you read tha=
+t right =E2=80=94 $88,000 for a crunchy, single Flamin=E2=80=99 Hot Cheeto.=
+</p><p>How? Well, meet <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.today.com%2Ffood%2Ftrends%2Fcheetozard-pokemon-shaped-ch=
+eeto-sells-at-auction-rcna194921/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d=
+-46f4d219fdb4-000000/w-jsoqu_bZkl-5hGGwhaj4JHxK4=3D416" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>Cheetozard</u></a>, a Cheeto that (if you squint hard enough) looks like =
+Charizard, the fire-breathing Pok=C3=A9mon. And what started as a random cr=
+unchy discovery between 2018 and 2022, turned into a bidding frenzy, with t=
+he final hammer at $87,840 on Goldin Auctions platform. That=E2=80=99s more=
+ than what most brand-new luxury cars cost!</p><p>So what on Earth made thi=
+s Cheeto so special?</p><p>Well, it wasn=E2=80=99t just the shape. The sell=
+er mounted the three-inch Cheeto onto a custom Pok=C3=A9mon card, sealed it=
+ in a clear display box, making it feel like an actual collector=E2=80=99s =
+item. And if there=E2=80=99s one thing Pok=C3=A9mon fans love, it's rarity.=
+ Combine that with the power of social media and hype, and boom! A snack tu=
+rns into a sensational asset.</p><p>And believe it or not, Cheetozard isn=
+=E2=80=99t the first big-ticket Cheeto. Back in 2017, a Harambe-shaped Chee=
+to (Harambe was a western lowland gorilla who lived at the Cincinnati Zoo) =
+supposedly sold for almost <a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.cnbc.com%2F2017%2F02%2F07%2Fharambe-shaped-cheeto-so=
+ld-for-almost-100000.html/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d2=
+19fdb4-000000/280lNFGkAAra2gzANrydWV-1AP0=3D416" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>$100,=
+000 on eBay</u></a>. And other bizarre shaped snack treasures have surfaced=
+ too. Like Cheetos resembling Arnold Schwarzenegger, Godzilla and even the =
+Nike swoosh.</p><p>In fact, this trend is going so mainstream that snack br=
+ands are leaning in. <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fedition.cnn.com%2F2025%2F03%2F06%2Fus%2Fcheeto-pokemon-chariza=
+rd-sale-intl-hnk%2Findex.html/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46=
+f4d219fdb4-000000/7A7ESECai3ILxumnFfJIkA6zjow=3D416" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>P=
+epsiCo</u></a> (which owns Cheetos=E2=80=99 parent company Frito-Lay) is en=
+couraging fans to hunt for unique shapes in their snack bags.</p><p>So=E2=
+=80=A6 is this a joke, a marketing trick or a future market? We honestly ha=
+ve no clue (we=E2=80=99re still trying to process the fact that a Cheeto ju=
+st sold for $88K :p ).</p><p>At first glance, paying five figures for a chi=
+p sounds outright ridiculous. But one could also argue, is it really that d=
+ifferent from non fungible tokens (NFTs), rare trading cards or art pieces?=
+ After all, people pay for things that tell a story, hold nostalgia, or fee=
+l one-of-a-kind.</p><p>And when a banana duct-taped on a wall can fetch upw=
+ards of $6 million (for all the wild reasons we spoke about in <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchiv=
+e%2Fduct-tape-banana-sothebys-comedian-art-basel-miami-beach-maurizio-catte=
+lan-art-money-laundering%2F/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4=
+d219fdb4-000000/WulPOzqjLVxcKdtOAW-pc5ozr8o=3D416" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>thi=
+s story</u></a>), maybe an $88K Cheeto isn=E2=80=99t that crazy after all.<=
+/p><p>Which raises an even wilder question =E2=80=94 could snack-shaped col=
+lectibles become a legit market?</p><p>Because if so, maybe it=E2=80=99s ti=
+me to start checking your chips before you crunch.</p><p><strong style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">Infographic =F0=9F=93=8A</strong></p><f=
+igure class=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleuser=
+content.com/docsz/AD_4nXdTLu34cOixF46l9M-61mCKotzuPjwwh8yO4MAfQJYdjdtB-1S3U=
+ezu2hRPEsBpxXMfhu3vBn7e0L3zaKGigrMLZBKlX5sqWTuCnfgSDs_hXoeuRB_k1uE2X_dL6x5E=
+zfe03OYjWA?key=3DSCJ09C2QWM9gclqGEHtzWZKD" class=3D"kg-image" alt=3D"" load=
+ing=3D"lazy" width=3D"512" height=3D"auto" style=3D"display:block; height:a=
+uto; margin:1.5em auto; max-width:700px"></figure><p></p><p><strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">This Day in Financial History =F0=
+=9F=93=9C</strong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">=
+5 March 1961: The birth of India's first financial daily</em></p><p>Imagine=
+ it's the 1960s. Business news isn=E2=80=99t making front-page headlines. E=
+conomic discussions are buried in government reports or scattered across ge=
+neral newspapers. But then, on March 5, 1961, something changes. The <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.=
+indiatimes.com%2Fnews%2Fcompany%2Fcorporate-trends%2Fet-enters-its-50th-yea=
+r%2Farticleshow%2F5646458.cms%3Ffrom=3Dmdr/1/0100019578feb9c8-38d30072-b84d=
+-40c9-9c8d-46f4d219fdb4-000000/06awDqgC_1pluG-cfb5BwaOB6-Y=3D416" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>Economic Times (ET)</u></a> hits the stands in Bombay (now Mumb=
+ai), marking the birth of financial journalism in India.</p><p>Owned and pu=
+blished by <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fbccl.in%2Fproduct-portfolio%2F/1/0100019578feb9c8-38d30072-b84d-40c9-9c8=
+d-46f4d219fdb4-000000/eH2qsl8Oc4TQWZM1DjGNxT9or5o=3D416" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>Bennett, Coleman &amp; Co. Ltd</u></a>, ET=E2=80=99s first editor <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indianetzo=
+ne.com%2Fthe_economic_times/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4=
+d219fdb4-000000/eCPxdDafCvn9kpSF8L8GKpue7zY=3D416" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>P S=
+ Hariharan</u></a> led a team catering to policymakers, industrialists and =
+financial analysts.</p><p>You see, back then, India was deep in Nehruvian s=
+ocialism. The government controlled industries, set production targets and =
+foreign trade was restricted. The corporate world operated under a rigid li=
+censing regime, and financial news was anything but mainstream. But as Indi=
+a=E2=80=99s economy evolved, so did financial journalism=E2=80=99s influenc=
+e. ET chronicled stock markets, trade, economic policies and global busines=
+s, offering masses a front-row seat to India's financial transformation.</p=
+><p>Its early editions featured everything from the Mundhra scandal (1958) =
+to the collapse of Palai Central Bank (1960). And by May 18, 1961, the pape=
+r launched the ET Index of 51 leading companies, tracking industry giants l=
+ike Tata Steel and India Cement (some of which are still standing and other=
+s are lost to history).</p><p>And just like headlines today move markets, <=
+em style=3D"color:color(var(--darkgrey) l(-5%))">ET=E2=80=99s</em> early ad=
+s reflected India's shifting business landscape. Its first front-page ad? B=
+ank of India. Others included First National City Bank of New York (now Cit=
+ibank) and National Bank of Lahore, which highlighted the remnants of a pos=
+t-Partition India.</p><p>Fast forward to today, over <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fbccl.in%2Fproduct-portfolio%2F=
+/2/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/e2ZnaDZv3J0=
+B5cyNFkqjhg06DUo=3D416" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>1.1 million readers</u></a> pi=
+ck up ET every day, with two-thirds of them under 40. Its digital footprint=
+ is massive too. Its website gets <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Fcompany%2Fc=
+orporate-trends%2Fthe-economic-times-website-is-the-only-leader-in-business=
+-news-period%2Farticleshow%2F107918522.cms%3Ffrom=3Dmdr/1/0100019578feb9c8-=
+38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/VK8MKNjjdcX_avqjVfIdUwBa_hU=3D4=
+16" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>30.5 million</u></a> unique visitors in India and =
+5.7 million from the USA (as of January 2024). </p><p>So yeah, <em style=3D=
+"color:color(var(--darkgrey) l(-5%))">The Economic Times</em> didn=E2=80=99=
+t just document India=E2=80=99s financial journey, it helped shape it. The =
+next time you check stock updates or read a business column, remember =E2=
+=80=94 it all started over six decades ago, and ET was at the heart of it.<=
+/p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Readers Recomme=
+nd =F0=9F=97=92=EF=B8=8F</strong></p><p>This week, our reader Anuradha Rao =
+recommends <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.goodreads.com%2Fbook%2Fshow%2F90590134-the-coming-wave/1/0100019578f=
+eb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/2co9--tBz92OK3YpZW112ggAv=
+to=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)"><u>The Coming Wave</u></em></a> by Mustafa Suleyman. The book explores t=
+he global risks of AI and other rapidly advancing technologies and how we c=
+an still contain them while we have the chance =E2=80=94 all from the persp=
+ective of an AI company co-founder.</p><p>Thanks for the rec, Anuradha!</p>=
+<p>That=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!<=
+/p><p>Until then, send us your book, music, business movies, documentaries =
+or podcast recommendations. We=E2=80=99ll feature them in the newsletter! A=
+lso, don=E2=80=99t forget to tell us what you thought of today=E2=80=99s ed=
+ition. Just hit reply to this email (or if you=E2=80=99re reading this on t=
+he web, drop us a message:=C2=A0<a href=3D"mailto:morning@finshots.in" rel=
+=3D"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>morning@finshots.in</u></a>).</p><p>=F0=
+=9F=96=96=F0=9F=8F=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">Don=E2=80=99t forget to share this edition on </em><a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftex=
+t=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520a=
+bout%2520a%2520%252488K%2520Pokemon-shaped%2520Cheeto%252C%2520the%2520airp=
+ort%2520theory%2520and%2520more.%2520https%253A%252F%252Fditto.sh%252Fjbof3=
+8/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/ogKUrVu-14=
+ra_MjK4Hb-GHMcoBQ=3D416" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2Ffh5u55/1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-0=
+00000/0IpMHkEKdKqY2MDTUy_S2VZ_PgI=3D416" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%=
+2Fditto.sh%2Fvydxdt%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2=
+520edition%2520where%2520we%2520talk%2520about%2520a%2520%252488K%2520Pokem=
+on-shaped%2520Cheeto%252C%2520the%2520airport%2520theory%2520and%2520more./=
+1/0100019578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/NpLBn4SXuQ5a=
+NOXJIp3pONDMLgg=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019578feb9c8-38d30072-b84d-40c9-9c=
+8d-46f4d219fdb4-000000/Zr9c7Hehf4D1vRl6d3DwyPrJzBM=3D416" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019578feb9c8-38d30072-b84d-40c=
+9-9c8d-46f4d219fdb4-000000/opt-xAkHVwDGQJ6lCacvC7k2wqA=3D416" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019578=
+feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/WpE6BIWuEWj-iYM_oqiZ6T3U=
+R3g=3D416" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0736191f-3620-44db-a0e0-d833b1e61fb8%2F/1/010001=
+9578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/U-aQhNFdn9QZnbI-Lgfi=
+8Ng9ato=3D416" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9578feb9c8-38d30072-b84d-40c9-9c8d-46f4d219fdb4-000000/mHuMf66pUc3IUJhgINRn=
+5XW54_8=3D416" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3247589557064029640==--

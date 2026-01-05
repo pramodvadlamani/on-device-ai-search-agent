@@ -1,0 +1,744 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:e349:0:b0:35f:cf9:1617 with SMTP id n9csp1186292wrj;
+        Sat, 13 Jul 2024 20:39:21 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGxyJoOfZURKxethCM0dgjKpI+7OgoZ1q7Gb9Q851eiuD7HcT1O6BjtzPPuaXIljeidqtpP
+X-Received: by 2002:ad4:5c8e:0:b0:6b5:7e70:3537 with SMTP id 6a1803df08f44-6b61c1b2b47mr200559946d6.50.1720928360641;
+        Sat, 13 Jul 2024 20:39:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1720928360; cv=none;
+        d=google.com; s=arc-20160816;
+        b=uIEeqGhQHChFAiIsvglYBU8GHvD73mpGuV3PCKri1+Yy51qT2JZmqiSCDarAuDEM1k
+         bSbx6wTFFsHe3M5jofoMDB8+bNBZNJe5eS1dmTHGiH9TwsNV8Bsnk9xK8i5FNaU8gIiA
+         on4S8CMEV4OyKFugNE0FyN4fgRrn+LQT3tkFACqg43eJkram+ZONIwVYNFBO/XrdlhbR
+         LNbqs/or/dScwRJdrjzurpasGXL8I/Z7uXA60heO3ZZe4Ezh2mqvzN7SxXyIjXb5JkZq
+         iZce5eKU6rc3YiSqcLyb0R79zh97m8gF2l+hZgOW2nK7j8MHZ33PNVjvbclNtqT2nFkD
+         KstQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=W0M88Zngl/vqYkzgq1MUPLa+R2IcbAYrRjvdNRkTYjA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=LNba+fnG8nHyXZs+Cgku6j+LFa5u3b068RNIiPELr/7JhzSNHB3k+jG7yUJvR0ucnq
+         yWV6faRBpiXouYyWLWN6QnNNH8LDyzzuKE3Fmj3+zNjWxSOxHWDsIsf3UxG1PsQuSYaU
+         X/cNfcP0+4BpzmLYzFuNX3g8WWVFhFSkf2CpLv37x3EupQvmhwvSKBJn4Xf0oDTKmwXm
+         OkxDb9GnCPw59tMHASdqXCa5bOghWDAP9KCvX5/lT8HPWZ28SA5ysCU7fwp6BP9faYwo
+         UUHk8Gtn7YhLahrRKzZhka0QXJGN7Qo5FWEQnnBxGvK7ZtPMjlBZq/oNljrxpUZv9fQq
+         maVg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=BnlfRjY8;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=daDqEnrh;
+       spf=pass (google.com: domain of 01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@mailer.finshots.in
+Return-Path: <01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6b761a02ee4si24383786d6.302.2024.07.13.20.39.20
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 13 Jul 2024 20:39:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=BnlfRjY8;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=daDqEnrh;
+       spf=pass (google.com: domain of 01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1720928360;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=EeHl27+tXQjo6m62DV0QRtgxC3w8ME9OGqNltRu9rek=;
+	b=BnlfRjY8unvmXTUaOJhINNNUY/PRbXA8X08IYjbaiyTsXs/nlc+j+fAjAvF9rytf
+	O4RCw5AfyEuMHK/bSDWhIuKi+ULQMY5VyPovUqCMZXAYea90dv5WshqHyo/Z1KBtnr9
+	SREtCi7GBYsQ5h5pLo9IB5ptTg2lANzJJUk82M3U=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1720928360;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=EeHl27+tXQjo6m62DV0QRtgxC3w8ME9OGqNltRu9rek=;
+	b=daDqEnrhBm+1A30LLM2XBpPd0dbjCFkerc0H9UyFpzdFzNluVz0ZoR1ha4xTVpxO
+	wq2mV0UvxXBnhZWm0PZekYhok/xaLe+wnsFEueg6njQ46ZJy690eabgjNtrYFMK/CdX
+	pA4OzbX7oY7v+xhn/3BUALWwezXbACv6YUGzR3n0=
+Content-Type: multipart/alternative;
+ boundary="===============7658381634224426122=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Reliance_wants_to_pull_off_a_Decathlon=2C_lower_popul?=
+ =?utf-8?q?ation-better_economy=3F_=26_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 14 Jul 2024 03:39:20 +0000
+Message-ID: <01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.14-23.251.230.210
+
+--===============7658381634224426122==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Imagine this. In a few years, snagging a doctorate or even a Nobel Prize might
+just get a bit easier. Crazy, right?
+
+But why do we think so?
+
+Well, it’s all thanks to OpenAI and their latest project, codenamed Strawberry
+[https://www.cnbctv18.com/technology/openai-working-on-new-reasoning-technology-under-code-name-strawberry-19442734.htm]
+. This idea, previously known as Q*, came about because the AI (Artificial
+Intelligence) models we have today can’t quite tackle those tricky science and
+maths questions. Their reasoning skills are just not up to par. Plus, they tend
+to hallucinate – and no, not in a psychedelic way!
+
+You see, while these large language models are great at summarising texts,
+crafting beautiful poems and explaining tough concepts faster than we can, they
+struggle with common sense problems that seem obvious to us. Think, recognising
+logical fallacies or playing tic-tac-toe. When faced with these, they often spit
+out completely made-up information.
+
+This happens because AI models are trained on existing data, and if this data is
+incomplete or biassed, they pick up on that and learn the wrong patterns. This
+is why they sometimes make incorrect predictions or, as we like to say,
+hallucinate.
+
+Enter Strawberry. The goal here is to fix these issues. Imagine an AI that,
+after its initial training, can generate its own training data to fine-tune what
+it knows. This would help it improve its reasoning skills and understand the
+world more like we do. With this approach, the AI might stop hallucinating and
+start solving complex research problems that have stumped us for years.
+
+So, brace yourselves! We might soon need more human therapists to keep us sane
+as AI gets smarter and makes us feel dumber by comparison!
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Muskurahat [https://www.youtube.com/watch?v=A6eHr0spgqs] by MITRAZ
+
+Thanks for the rec, Gauri Vaidyanathan!
+
+A couple of things caught our eye this week 👀
+
+Can Reliance beat Decathlon?
+
+Reliance is eyeing a big slice of the sports market pie, and they're aiming to 
+take on giants like Decathlon
+[https://economictimes.indiatimes.com/industry/services/retail/reliance-retails-gearing-up-to-do-a-decathlon/articleshow/111587097.cms]
+!
+
+But can they really pull it off?
+
+Well, here’s the scoop. Reliance is no newbie in the sports world. They’ve owned
+the IPL team Mumbai Indians for over a decade. They jumped into sports streaming
+a few years back, and in 2020, made a bold move by buying out IMG Reliance
+Limited
+[https://www.thehindu.com/business/Industry/reliance-to-buy-out-img-worldwide-from-sports-management-jv/article33417678.ece]
+, rebranding it as RISE
+[https://www.livemint.com/news/india/img-reliance-rebranded-as-rise-worldwide-11611745986955.html] 
+Worldwide Limited. This company is all about creating, managing and
+commercialising sports, fashion and entertainment events in India.
+
+Plus, Reliance Foundation, their nonprofit arm, is hosting the first-ever India
+House
+[https://www.firstpost.com/sports/paris-olympics-2024-india-house-reliance-13769111.html] 
+at the Paris Olympics starting July 26th. These Olympic Hospitality Houses
+[https://www.firstpost.com/sports/india-house-at-paris-olympics-what-is-a-country-house-and-how-can-it-help-boost-the-nations-sporting-ambitions-13786354.html] 
+are all about showcasing a country's culture and giving athletes and fans a
+place to celebrate.
+
+And what’s missing from Reliance’s grand sports plan is an exclusive sports
+retail brand.
+
+With over 73 million sq. ft.
+[https://economictimes.indiatimes.com/industry/services/property-/-cstruction/realty-booms-in-maximum-city-as-tata-group-reliance-industries-keep-on-shopping/articleshow/107923511.cms?from=mdr] 
+of retail space under their belt, housing more than 100 local and global brands
+across India, Reliance’s presence in the retail space is already massive — three
+times that of Tata Group’s! And with Reliance Retail being the conglomerate's 
+fastest-growing business
+[https://www.moneycontrol.com/news/business/announcements/reliance-retail-poised-for-rapid-growth-in-sync-with-indian-economy-mukesh-ambani-11271391.html]
+, this move seems like a smart bet. Considering that global brands like Puma,
+Decathlon, Adidas, Skechers and Asics have grown 35-60% year-on-year from FY21
+to FY23, Reliance wants in on the action.
+
+They also have a competitive edge thanks to India’s FDI
+[https://economictimes.indiatimes.com/industry/services/retail/decathlon-in-talks-with-indian-govt-to-sell-other-brands-barbara-martin-coppola-global-ceo/articleshow/98348141.cms?from=mdr] 
+(foreign direct investment) rules.
+
+See, global brands like Decathlon face restrictions because India allows 100%
+FDI in single-brand retail but not in multi-brand retail. This means different
+products can’t be sold under one brand. Decathlon, which sells everything from
+running shoes to mountaineering gear under its own labels in India, is pushing
+the government to change this because rival brands account for a fifth of
+Decathlon's revenue. And a change could help boost its profits. But while they
+wait, Reliance can swoop in and capitalise on the growing sports and fitness
+craze in India.
+
+And with the government also keen on bidding to host the 2036 Olympics
+[https://www.business-standard.com/india-news/2036-olympics-bid-gujarat-forms-firm-to-build-infra-allocates-rs-6-000-cr-124010901155_1.html]
+, Reliance has plenty of time to gear up.
+
+Who knows? By then, their sports athleisure brand might even be a sponsor,
+spreading their name globally. It’s a big vision, but that’s Reliance for you!
+And it’s proof that Reliance has the might to take on global brands like
+Decathlon. What say you?
+
+***
+
+World Population Day (July 11) Special: Population decline? The economy might
+embrace it
+
+In 1994, Stanford University researchers
+[https://www.bbc.com/future/article/20220905-is-the-world-overpopulated] 
+suggested our ideal population size should be 1.5 to 2 billion. Fast forward to
+today, we’re at over 8 billion and still counting. And by 2058, we might even
+hit 10 billion!
+
+But hold on… There’s a twist.
+
+Experts predict the global population will peak around the 2080s
+[https://www.cnbctv18.com/economy/world-popuation-da-population-control-addressing-climate-concerns-economic-advantages-19441543.htm] 
+and then possibly decline. All thanks to declining fertility rates worldwide.
+From nearly 5 children per woman in 1950, we're down to just 2.2 in 2021. And by
+the end of the century, it could drop further to 1.59 – below the replacement
+level needed for growth.
+
+Does this mean more ageing folks, fewer young workers and potential economic
+challenges?
+
+Well, yeah. But there’s a silver lining.
+
+Klaus Prettner
+[https://www.aljazeera.com/program/counting-the-cost/2024/3/28/how-will-a-shrinking-population-affect-the-global-economy]
+, an economics professor at the Vienna University of Economics and Business,
+suggests that investments in technology and education can help offset population
+declines. With fewer children per family, there's more opportunity to invest in
+quality education. Governments can also ramp up investments in technology and
+robotics to fill gaps in the labour force. (Greece
+[https://www.theguardian.com/world/article/2024/jul/01/greece-introduces-growth-oriented-six-day-working-week] 
+might also be able to scrap its newly introduced six-day workweek, attributing
+it to a shrinking population and a shortage of skilled workers. 😉) Plus, more
+women entering the workforce can help close global gender gaps.
+
+And here’s a kicker. A smaller population could seriously tackle our climate
+crisis by significantly reducing carbon footprints. Research indicates that
+simply having 1 fewer child in developed countries could cut each person's
+carbon emissions by a whopping 58 tonnes annually. That’s 24 times the savings
+from not having a car!
+
+So, balancing population growth with economic and environmental needs could pave
+the way for a brighter future. Embracing these changes and working towards a
+sustainable planet for future generations is our best bet. What do you think?
+
+Jargon of the day ✏️
+
+This Day in Financial History 📜
+
+11th of July, 1893 ― Kokichi Mikimoto succeeded in culturing a semi-spherical
+pearl
+
+On this day, Kokichi Mikimoto
+[https://www.sothebys.com/en/articles/7-things-you-need-to-know-about-kokichi-mikimoto]
+, a humble Japanese man who once sold vegetables and charcoal to make ends meet,
+achieved the unthinkable. He successfully cultured a pearl — a feat deemed
+biologically impossible back then! This groundbreaking moment didn’t just turn
+the jewellery world on its head; it sparked a billion dollar industry.
+
+But there's more to this story.
+
+Mikimoto wasn’t the first [https://www.d4uweb.com/pearls/section6.htm] to
+culture pearls. The Chinese had been at it for centuries. What set him apart was
+that he was the first to create fully round, lustrous pearls – the Akoya pearls
+we adore today.
+
+Born in 1858, Mikimoto’s fascination with pearls was sparked during his
+childhood, when he watched the pearl divers of Japan’s Ise coast unloading their
+treasures at the shore. And as natural pearls grew scarce from overharvesting,
+he saw the potential in cultured pearls.
+
+His journey began at the National Exhibit for the Promotion of Industry, where
+he learned the art of pearl culturing. Inspired, he dove deep into research and
+secured his first patent for cultured pearls.
+
+Mikimoto and his wife Ume started their first pearl farm a few years later. And
+despite facing intense public scepticism for his strange trial and error
+experiments, he succeeded in 1893, creating the first semi-spherical cultured
+pearl. But Mikimoto didn’t stop there. He wanted perfection or perfectly round
+pearls. He achieved this milestone by 1905, revolutionising the pearl industry.
+
+A couple of decades later, Mikimoto's pearls were all the rage worldwide
+[https://incogem.myshopify.com/blogs/news/mikimoto-kokichi-cultured-pearl-creator]
+. Even Thomas Edison famously called them "one of the wonders of the world."
+Mikimoto's vision and perseverance truly paid off, transforming his pearls into
+a global sensation.
+
+The Mikimoto Pearl Store he established didn't just stay in Japan. By 1913,
+there was a store in London, quickly followed by openings in Paris, New York,
+Chicago, Los Angeles, San Francisco, Shanghai and Bombay.
+
+Today, the global pearl jewellery market
+[https://finance.yahoo.com/news/global-pearl-jewelry-market-sparkles-153100494.html] 
+is worth nearly $3 billion, with projections to reach over $40 billion by 2031.
+And while natural pearls remain rare and pricey, cultured pearls dominate the
+market, making these timeless gems accessible and highly sought after.
+
+So, the next time you are in awe of a strand of pearls, remember Kokichi
+Mikimoto’s incredible journey from a small town in Japan to the pinnacle of the
+pearl world! 🦪 
+
+Readers Recommend 🗒️
+
+Last week, one of our readers had recommended reading Black Swan by Nassim
+Nicholas Taleb.
+
+But Gaurav Roy, another reader of ours, suggests that reading Fooled by
+Randomness [https://www.goodreads.com/book/show/38315.Fooled_by_Randomness] by
+the same author (Taleb) would be some great prep to understand the concepts
+dealt with in The Black Swan.
+
+In fact, Gaurav recommends reading these books in this order (all by the same
+author):
+
+ 1. Fooled by Randomness
+ 2. The Black Swan
+ 3. Antifragile [https://www.goodreads.com/book/show/13530973-antifragile]
+ 4. Skin in the Game
+    [https://www.goodreads.com/book/show/36064445-skin-in-the-game]
+
+Thanks for this Gaurav!
+
+Finshots Weekly Quiz 🧩
+
+We’ve moved the quiz to our weekly wrapup. So make sure you answer all the
+questions correctly by 12 noon on July 20, 2024 (Saturday) and tune in here next
+week to check if you got lucky.
+
+That’s it from us this week. We’ll see you next Sunday.
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp, LinkedIn and X.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+--===============7658381634224426122==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/9tgHn9anuSG47OgajQcfD=
+DK85hc=3D382"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Reliance wants to pull off a Decathlon, lower popula=
+tion-better economy? &amp; more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/reliance.jp=
+g" alt=3D"=F0=9F=8D=B3 Reliance wants to pull off a Decathlon, lower popula=
+tion-better economy? &amp; more=E2=80=A6 | Finshots Daily Newsletter" style=
+=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Imagine this. In a few years, snagging a docto=
+rate or even a Nobel Prize might just get a bit easier. Crazy, right?</p><p=
+>But why do we think so?</p><p>Well, it=E2=80=99s all thanks to OpenAI and =
+their latest project, codenamed <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.cnbctv18.com%2Ftechnology%2Fopenai-working-on-n=
+ew-reasoning-technology-under-code-name-strawberry-19442734.htm/1/01000190a=
+f52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/jovcUBNpCVuFBJ1C9Ndpjlu=
+fRjc=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Strawberry</a>. This idea, previously known a=
+s Q*, came about because the AI (Artificial Intelligence) models we have to=
+day can=E2=80=99t quite tackle those tricky science and maths questions. Th=
+eir reasoning skills are just not up to par. Plus, they tend to hallucinate=
+ =E2=80=93 and no, not in a psychedelic way!</p><p>You see, while these lar=
+ge language models are great at summarising texts, crafting beautiful poems=
+ and explaining tough concepts faster than we can, they struggle with commo=
+n sense problems that seem obvious to us. Think, recognising logical fallac=
+ies or playing tic-tac-toe. When faced with these, they often spit out comp=
+letely made-up information.</p><p>This happens because AI models are traine=
+d on existing data, and if this data is incomplete or biassed, they pick up=
+ on that and learn the wrong patterns. This is why they sometimes make inco=
+rrect predictions or, as we like to say, hallucinate.</p><p>Enter Strawberr=
+y. The goal here is to fix these issues. Imagine an AI that, after its init=
+ial training, can generate its own training data to fine-tune what it knows=
+. This would help it improve its reasoning skills and understand the world =
+more like we do. With this approach, the AI might stop hallucinating and st=
+art solving complex research problems that have stumped us for years.</p><p=
+>So, brace yourselves! We might soon need more human therapists to keep us =
+sane as AI gets smarter and makes us feel dumber by comparison!</p><p><stro=
+ng>Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=B5</strong>=
+</p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.youtube.com%2Fwatch%3Fv=3DA6eHr0spgqs/1/01000190af52d65f-5d44cf30-f962-4=
+d25-8c5a-01a804577daf-000000/gSaHhSe7_TiOLSbQCje_0d3MEDU=3D382" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">Muskurahat</a> by MITRAZ</p><p>Thanks for the rec, Gauri Vaidyanatha=
+n!</p><p><strong>A couple of things caught our eye this week =F0=9F=91=80</=
+strong></p><p><em>Can Reliance beat Decathlon?</em></p><p>Reliance is eyein=
+g a big slice of the sports market pie, and they're aiming to <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiati=
+mes.com%2Findustry%2Fservices%2Fretail%2Freliance-retails-gearing-up-to-do-=
+a-decathlon%2Farticleshow%2F111587097.cms/1/01000190af52d65f-5d44cf30-f962-=
+4d25-8c5a-01a804577daf-000000/0sPgeBipOvwUUB7l4mR6yPNm1Uc=3D382" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">take on giants like Decathlon</a>!</p><p>But can they really pull i=
+t off?</p><p>Well, here=E2=80=99s the scoop. Reliance is no newbie in the s=
+ports world. They=E2=80=99ve owned the IPL team Mumbai Indians for over a d=
+ecade. They jumped into sports streaming a few years back, and in 2020, mad=
+e a bold move by buying out <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.thehindu.com%2Fbusiness%2FIndustry%2Freliance-to-bu=
+y-out-img-worldwide-from-sports-management-jv%2Farticle33417678.ece/1/01000=
+190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/jdA0lZxnNE7dTfUoY1f=
+wPGPfSJQ=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">IMG Reliance Limited</a>, rebranding it a=
+s <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.li=
+vemint.com%2Fnews%2Findia%2Fimg-reliance-rebranded-as-rise-worldwide-116117=
+45986955.html/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-00000=
+0/Swx6fZZD3WY4D0HxCrmMWyg2yCc=3D382" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">RISE</a> Worldwide L=
+imited. This company is all about creating, managing and commercialising sp=
+orts, fashion and entertainment events in India.</p><p>Plus, Reliance Found=
+ation, their nonprofit arm, is hosting the <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.firstpost.com%2Fsports%2Fparis-olymp=
+ics-2024-india-house-reliance-13769111.html/1/01000190af52d65f-5d44cf30-f96=
+2-4d25-8c5a-01a804577daf-000000/ErCzijF4m9T-TYa7btOodMk56P0=3D382" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">first-ever India House</a> at the Paris Olympics starting July 26=
+th. These <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.firstpost.com%2Fsports%2Findia-house-at-paris-olympics-what-is-a-coun=
+try-house-and-how-can-it-help-boost-the-nations-sporting-ambitions-13786354=
+.html/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/ncT5MW=
+9ZfGj0pw0p-mKCpffKEsw=3D382" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">Olympic Hospitality Houses</=
+a> are all about showcasing a country's culture and giving athletes and fan=
+s a place to celebrate.</p><p>And what=E2=80=99s missing from Reliance=E2=
+=80=99s grand sports plan is an exclusive sports retail brand.</p><p>With o=
+ver <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fecon=
+omictimes.indiatimes.com%2Findustry%2Fservices%2Fproperty-%2F-cstruction%2F=
+realty-booms-in-maximum-city-as-tata-group-reliance-industries-keep-on-shop=
+ping%2Farticleshow%2F107923511.cms%3Ffrom=3Dmdr/1/01000190af52d65f-5d44cf30=
+-f962-4d25-8c5a-01a804577daf-000000/Y3OA-6CnII7qMJ868b5agg66kys=3D382" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">73 million sq. ft.</a> of retail space under their belt, hous=
+ing more than 100 local and global brands across India, Reliance=E2=80=99s =
+presence in the retail space is already massive =E2=80=94 three times that =
+of Tata Group=E2=80=99s! And with Reliance Retail being the conglomerate's =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mone=
+ycontrol.com%2Fnews%2Fbusiness%2Fannouncements%2Freliance-retail-poised-for=
+-rapid-growth-in-sync-with-indian-economy-mukesh-ambani-11271391.html/1/010=
+00190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/9WXvtzpFxoC1uebOQ=
+09oCx5_AZs=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">fastest-growing business</a>, this move=
+ seems like a smart bet. Considering that global brands like Puma, Decathlo=
+n, Adidas, Skechers and Asics have grown 35-60% year-on-year from FY21 to F=
+Y23, Reliance wants in on the action.</p><p>They also have a competitive ed=
+ge thanks to India=E2=80=99s <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fservices%2Fr=
+etail%2Fdecathlon-in-talks-with-indian-govt-to-sell-other-brands-barbara-ma=
+rtin-coppola-global-ceo%2Farticleshow%2F98348141.cms%3Ffrom=3Dmdr/1/0100019=
+0af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/DVF4cACyG6UovDPFVw8UJ=
+d7Ckdo=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">FDI</a> (foreign direct investment) rules.<=
+/p><p>See, global brands like Decathlon face restrictions because India all=
+ows 100% FDI in single-brand retail but not in multi-brand retail. This mea=
+ns different products can=E2=80=99t be sold under one brand. Decathlon, whi=
+ch sells everything from running shoes to mountaineering gear under its own=
+ labels in India, is pushing the government to change this because rival br=
+ands account for a fifth of Decathlon's revenue. And a change could help bo=
+ost its profits. But while they wait, Reliance can swoop in and capitalise =
+on the growing sports and fitness craze in India.</p><p>And with the govern=
+ment also keen on bidding to <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.business-standard.com%2Findia-news%2F2036-olympics=
+-bid-gujarat-forms-firm-to-build-infra-allocates-rs-6-000-cr-124010901155_1=
+.html/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/DbqKIl=
+KhIhsROO6iwZG1m6mCh60=3D382" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">host the 2036 Olympics</a>, =
+Reliance has plenty of time to gear up.</p><p>Who knows? By then, their spo=
+rts athleisure brand might even be a sponsor, spreading their name globally=
+. It=E2=80=99s a big vision, but that=E2=80=99s Reliance for you! And it=E2=
+=80=99s proof that Reliance has the might to take on global brands like Dec=
+athlon. What say you?</p><p>***</p><p><em>World Population Day (July 11) Sp=
+ecial: Population decline? The economy might embrace it</em></p><p>In 1994,=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc=
+.com%2Ffuture%2Farticle%2F20220905-is-the-world-overpopulated/1/01000190af5=
+2d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/SAtK5E_-BqEkDhiPk5eaEBt0L=
+hE=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">Stanford University researchers</a> suggested o=
+ur ideal population size should be 1.5 to 2 billion. Fast forward to today,=
+ we=E2=80=99re at over 8 billion and still counting. And by 2058, we might =
+even hit 10 billion!</p><p>But hold on=E2=80=A6 There=E2=80=99s a twist.</p=
+><p>Experts predict the global population will <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbctv18.com%2Feconomy%2Fworld-p=
+opuation-da-population-control-addressing-climate-concerns-economic-advanta=
+ges-19441543.htm/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-00=
+0000/kSKUZkxoF2xuh6Pu8CeAr73fXvc=3D382" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">peak around the 2=
+080s</a> and then possibly decline. All thanks to declining fertility rates=
+ worldwide. From nearly 5 children per woman in 1950, we're down to just 2.=
+2 in 2021. And by the end of the century, it could drop further to 1.59 =E2=
+=80=93 below the replacement level needed for growth.</p><p>Does this mean =
+more ageing folks, fewer young workers and potential economic challenges?</=
+p><p>Well, yeah. But there=E2=80=99s a silver lining.</p><p><a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.aljazeera.com%2Fpro=
+gram%2Fcounting-the-cost%2F2024%2F3%2F28%2Fhow-will-a-shrinking-population-=
+affect-the-global-economy/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804=
+577daf-000000/MEQ7Mgi9Ir1UyBEHYtgrdVNuUeI=3D382" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">Klaus Pr=
+ettner</a>, an economics professor at the Vienna University of Economics an=
+d Business, suggests that investments in technology and education can help =
+offset population declines. With fewer children per family, there's more op=
+portunity to invest in quality education. Governments can also ramp up inve=
+stments in technology and robotics to fill gaps in the labour force. (<a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.theguardi=
+an.com%2Fworld%2Farticle%2F2024%2Fjul%2F01%2Fgreece-introduces-growth-orien=
+ted-six-day-working-week/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a8045=
+77daf-000000/6dAeQTi3W1qyetANlajmE8JH2q4=3D382" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">Greece</a=
+> might also be able to scrap its newly introduced six-day workweek, attrib=
+uting it to a shrinking population and a shortage of skilled workers. =F0=
+=9F=98=89) Plus, more women entering the workforce can help close global ge=
+nder gaps.</p><p>And here=E2=80=99s a kicker. A smaller population could se=
+riously tackle our climate crisis by significantly reducing carbon footprin=
+ts. Research indicates that simply having 1 fewer child in developed countr=
+ies could cut each person's carbon emissions by a whopping 58 tonnes annual=
+ly. That=E2=80=99s 24 times the savings from not having a car!</p><p>So, ba=
+lancing population growth with economic and environmental needs could pave =
+the way for a brighter future. Embracing these changes and working towards =
+a sustainable planet for future generations is our best bet. What do you th=
+ink?</p><p><strong>Jargon of the day =E2=9C=8F=EF=B8=8F</strong></p><!--kg-=
+card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"htt=
+ps://cdn.finshots.app/images/2024/07/HHI--1-.png" class=3D"kg-image" style=
+=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" height=
+=3D"auto"></figure><!--kg-card-end: image--><p><strong>This Day in Financia=
+l History =F0=9F=93=9C</strong></p><p><em>11th of July, 1893 =E2=80=95 Koki=
+chi Mikimoto succeeded in culturing a semi-spherical pearl</em></p><p>On th=
+is day, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.sothebys.com%2Fen%2Farticles%2F7-things-you-need-to-know-about-kokichi-=
+mikimoto/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/8G-=
+eisvqcZiZ25cFF6rxi4kXS_E=3D382" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">Kokichi Mikimoto</a>, a h=
+umble Japanese man who once sold vegetables and charcoal to make ends meet,=
+ achieved the unthinkable. He successfully cultured a pearl =E2=80=94 a fea=
+t deemed biologically impossible back then! This groundbreaking moment didn=
+=E2=80=99t just turn the jewellery world on its head; it sparked a billion =
+dollar industry.</p><p>But there's more to this story.</p><p>Mikimoto <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.d4uweb.co=
+m%2Fpearls%2Fsection6.htm/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804=
+577daf-000000/0HehFOVQsIQcwOsWksikpCIXrdA=3D382" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">wasn=E2=
+=80=99t the first</a> to culture pearls. The Chinese had been at it for cen=
+turies. What set him apart was that he was the first to create fully round,=
+ lustrous pearls =E2=80=93 the Akoya pearls we adore today.</p><p>Born in 1=
+858, Mikimoto=E2=80=99s fascination with pearls was sparked during his chil=
+dhood, when he watched the pearl divers of Japan=E2=80=99s Ise coast unload=
+ing their treasures at the shore. And as natural pearls grew scarce from ov=
+erharvesting, he saw the potential in cultured pearls.</p><p>His journey be=
+gan at the National Exhibit for the Promotion of Industry, where he learned=
+ the art of pearl culturing. Inspired, he dove deep into research and secur=
+ed his first patent for cultured pearls.</p><p>Mikimoto and his wife Ume st=
+arted their first pearl farm a few years later. And despite facing intense =
+public scepticism for his strange trial and error experiments, he succeeded=
+ in 1893, creating the first semi-spherical cultured pearl. But Mikimoto di=
+dn=E2=80=99t stop there. He wanted perfection or perfectly round pearls. He=
+ achieved this milestone by 1905, revolutionising the pearl industry.</p><p=
+>A couple of decades later, Mikimoto's pearls were <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fincogem.myshopify.com%2Fblogs%2F=
+news%2Fmikimoto-kokichi-cultured-pearl-creator/1/01000190af52d65f-5d44cf30-=
+f962-4d25-8c5a-01a804577daf-000000/7Vb1qq-4ZSx_eL4r-ZNecSs6zUM=3D382" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">all the rage worldwide</a>. Even Thomas Edison famously called=
+ them "one of the wonders of the world." Mikimoto's vision and perseverance=
+ truly paid off, transforming his pearls into a global sensation.</p><p>The=
+ Mikimoto Pearl Store he established didn't just stay in Japan. By 1913, th=
+ere was a store in London, quickly followed by openings in Paris, New York,=
+ Chicago, Los Angeles, San Francisco, Shanghai and Bombay.</p><p>Today, the=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinance=
+.yahoo.com%2Fnews%2Fglobal-pearl-jewelry-market-sparkles-153100494.html/1/0=
+1000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/X7fshDJd-GrSWdJ=
+E9OitPzGXpEA=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">global pearl jewellery market</a> is =
+worth nearly $3 billion, with projections to reach over $40 billion by 2031=
+. And while natural pearls remain rare and pricey, cultured pearls dominate=
+ the market, making these timeless gems accessible and highly sought after.=
+</p><p>So, the next time you are in awe of a strand of pearls, remember Kok=
+ichi Mikimoto=E2=80=99s incredible journey from a small town in Japan to th=
+e pinnacle of the pearl world! =F0=9F=A6=AA <br><br><strong>Readers Recomme=
+nd =F0=9F=97=92=EF=B8=8F</strong></p><p>Last week, one of our readers had r=
+ecommended reading Black Swan by Nassim Nicholas Taleb.</p><p>But Gaurav Ro=
+y, another reader of ours, suggests that reading <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F=
+38315.Fooled_by_Randomness/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a80=
+4577daf-000000/zExJByRMVO-dWvDSRcIhgTs2oJk=3D382" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">Fooled =
+by Randomness</a> by the same author (Taleb) would be some great prep to un=
+derstand the concepts dealt with in The Black Swan.</p><p>In fact, Gaurav r=
+ecommends reading these books in this order (all by the same author):</p><o=
+l><li style=3D"margin-top:0">Fooled by Randomness</li><li>The Black Swan</l=
+i><li><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.goodreads.com%2Fbook%2Fshow%2F13530973-antifragile/1/01000190af52d65f-5d4=
+4cf30-f962-4d25-8c5a-01a804577daf-000000/cedi5n4wusByX7LTNwf05QXvi4E=3D382"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Antifragile</a></li><li><a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F360644=
+45-skin-in-the-game/1/01000190af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf=
+-000000/2rp91RdX28paAG_4WX0SGHfLLso=3D382" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">Skin in the Ga=
+me</a></li></ol><p>Thanks for this Gaurav!</p><p><strong>Finshots Weekly Qu=
+iz =F0=9F=A7=A9</strong></p><p>We=E2=80=99ve moved the quiz to our weekly w=
+rapup. So make sure you answer all the questions correctly by 12 noon on Ju=
+ly 20, 2024 (Saturday) and tune in here next week to check if you got lucky=
+.</p><p>That=E2=80=99s it from us this week. We=E2=80=99ll see you next Sun=
+day.</p><p>Until then, don=E2=80=99t forget to tell us what you thought of =
+today=E2=80=99s newsletter. And send us your book, music, business movies, =
+documentaries or podcast recommendations. We=E2=80=99ll feature them in the=
+ newsletter! Just hit reply to this email (or if you=E2=80=99re reading thi=
+s on the web, drop us a message: <a href=3D"mailto:morning@finshots.in" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p>=
+<p><em>Don't forget to share this edition on WhatsApp, LinkedIn and X.</em>=
+</p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels. Click <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2F=
+channel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190af52d65f-5d44cf30-f962-4d25-8c=
+5a-01a804577daf-000000/2UVZ-1SeAZcNZd5-P7ujNgkRIhg=3D382" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>here</a> to follow us and get your daily financial fix in just 3 minutes.<=
+/p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190af52d65f-5d44cf30-f962-4d25-8c=
+5a-01a804577daf-000000/ZZouiM0APQnSJkR8_nqhLpred1g=3D382" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190af52d65f-5d44cf30-f962-4d2=
+5-8c5a-01a804577daf-000000/sAmRAPqQXBKEzq9AlLWbbc14Wwk=3D382" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190af=
+52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/yyd7_M1t0LU6plPes3tnjwWK=
+Kxo=3D382" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ff1fbbe17-df01-4293-89ae-41121dcf9e1d%2F/1/010001=
+90af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/5WcUhnRePy5-QdHEvbhc=
+ugnvrUM=3D382" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90af52d65f-5d44cf30-f962-4d25-8c5a-01a804577daf-000000/b1GRLCHuJ-cvP6aFrSTu=
+chjgRRw=3D382" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7658381634224426122==--

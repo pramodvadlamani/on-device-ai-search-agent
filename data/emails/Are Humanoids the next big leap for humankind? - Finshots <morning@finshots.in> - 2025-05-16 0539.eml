@@ -1,0 +1,584 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:258a:b0:1f3:3336:da71 with SMTP id k10csp2388499pzd;
+        Thu, 15 May 2025 20:39:02 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IE1ZfdwVNk0LZjO+FlNPdYUmtZbwKJhvgLw57BKCISgEOrkYpT/MBeJm1bFk7wBARjj0LDD
+X-Received: by 2002:a05:620a:2488:b0:7cd:cd:44f9 with SMTP id af79cd13be357-7cd467805cdmr344388185a.36.1747366742084;
+        Thu, 15 May 2025 20:39:02 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747366742; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Kl8ZErEm5wF587BN2zcqQ+TOZyidTR5j3ZNvAYl+UWPX/MEyZBNj+VDDPa4NzY/1vR
+         NsKLXZiL7h8O2TfqZ1AEOyPT2n8iqqY7Xw7EPvoWwpUANYx96SrYPXH2EmK0emVecOQa
+         /cDX6lz/b888z6Xw2ER0FvpMLQ6JtClv/m55junHHqVphsQcJ/hbhvFNjbXlitP0yTVn
+         s/9I/rVew/nOFPlsgUaoopEOeRHuuibYlK40BtQKw//RFWIwPQoDZ/gpr1JRO5mPNVek
+         aiA76TK4X23LoBpsiC0u6IrSmfuFVGjQxlcQwKUda8h6axnv5zlUOncQ4UpuaLGwIaXK
+         saSg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=BreU3zKlxZyoR4Hnz4zJN5bqOfrkUYNmYN4hJL/o/ZA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=GVPe+odE9UuaDXiAsZNTYC6bM2OdYe6bf2Wwh+YlUYeIaL8QE/+JZi+bzUzK8+vPhN
+         NcUqsgbvP9vLzD8wkNU66tf09EASN6FEIShmxlKnVBU9swz2ESXRKpRn/JUPrGQhQkH1
+         DUpDFlyA32sIOiY5sGBpauB7zJ26D6h2ZCTx/VzYDbTnfFYGY+paJj21yP+ShXuz0oX3
+         F2R1nvDFB4FB2nz879YloOgs6682e72xUwUQtb18He2SROGYlqsYTqYHGbWnsTgxFlru
+         bDVq4BSIUVOd1WGaI1PRxW5gqXw8hj8iROj7Sg6lHlc/fNjp4+UNflDyAzXy8qmMvFUR
+         LFRA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=ItcTn1DX;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=iMYxTvaD;
+       spf=pass (google.com: domain of 01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@mailer.finshots.in designates 54.240.11.44 as permitted sender) smtp.mailfrom=01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@mailer.finshots.in
+Return-Path: <01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@mailer.finshots.in>
+Received: from a11-44.smtp-out.amazonses.com (a11-44.smtp-out.amazonses.com. [54.240.11.44])
+        by mx.google.com with ESMTPS id af79cd13be357-7cd468d8e74si124809785a.575.2025.05.15.20.39.01
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 15 May 2025 20:39:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@mailer.finshots.in designates 54.240.11.44 as permitted sender) client-ip=54.240.11.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=ItcTn1DX;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=iMYxTvaD;
+       spf=pass (google.com: domain of 01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@mailer.finshots.in designates 54.240.11.44 as permitted sender) smtp.mailfrom=01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1747366741;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Pu+3sjJ4J+MYIc8V52pzKDkEpYuMPNOzZly5GM6BDU4=;
+	b=ItcTn1DXto1ZsWaI1f4ABoLpAVf1pVS59wzsMg1Sh8cZmRUaXBNiXnz3IHs81h8J
+	3xpH7pTxD800uJHxrAO4JbQMuDfhBeW9Tvb4BtTXeY5DNS7IOBvUT85228WRYUXQRGQ
+	oa4VW7WBEwyMVaABNw/53nxh0jJzGqEF1dGFv3JI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1747366741;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Pu+3sjJ4J+MYIc8V52pzKDkEpYuMPNOzZly5GM6BDU4=;
+	b=iMYxTvaDk32kR3D1k7gwOtQl3TlLCypYKWEarLCsiRDwWX4GZf26zwVBUpUJ7n+d
+	jgJPG8cnT65YK9ETubUDlLt1Dm6hEupfGVOqBdzA9aP0S2m2R3xOi/QWnbcFyoJGiP+
+	ldjsfuPTkWnGMoez1pqdfNUTApnZBiEZ57c3hxdY=
+Content-Type: multipart/alternative;
+ boundary="===============8135086349271602598=="
+MIME-Version: 1.0
+Subject: Are Humanoids the next big leap for humankind?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 16 May 2025 03:39:01 +0000
+Message-ID: <01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.16-54.240.11.44
+
+--===============8135086349271602598==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots we talk about the global race to build humanoid robots and what it could mean for India’s labour edge.
+
+But before we begin, if you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads. If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+
+The Story
+
+It seems that humanoids are making headlines everywhere these days.
+
+Now, don’t let the name confuse you. Humanoids are essentially machines that look and move more or less like humans. Two legs, two arms, a torso and a friendly face. The idea is straightforward: since our world is designed for humans, robots built like us can do our jobs without needing to redesign existing factories or infrastructure.
+
+But while they may look simple, building a humanoid is anything but. You need 3 things. #1: A brain - made of AI models, simulation software and vision systems (from companies like Meta, Nvidia, Alphabet). #2: A body — packed with sensors, lithium-ion batteries and actuators (sourced from companies like Siemens, Sony, Foxconn). And #3: An integrator to put it all together — or companies like Tesla, BYD, ABB, Unitech to name a few.
+
+So why are we talking about humanoids now, you ask?
+
+Because companies as well as countries want a slice of the humanoid robotics pie. And 2025 could be the year when humanoid robotics reach mass production.
+
+Tesla’s Optimus can already walk unaided and fold laundry. And Musk wants to price it under $20,000. BMW’s using them on the assembly line. And Hyundai has reportedly ordered thousands for its factories.
+
+But it’s China that’s taking the biggest swing. It sees these bots as a way to maintain its manufacturing edge. Since the country faces demographic decline as well as global trade tensions, the government is now pumping billions into research and subsidies and calling it the next industrial revolution.
+
+That’s a leap and it changes things.
+
+If things continue at this pace, we’re suddenly looking at a robot that’s general-purpose. One that can do anything from working in factories to handling groceries. That’s why Goldman Sachs pegs the humanoid robot market at $38 billion by 2035. And Morgan Stanley and Citi Group think it could be hundreds of billions if adoption follows an EV-like trajectory.
+
+But wait a minute. We didn’t write all this just to sing humanoid praises. So it’s worth asking if humanoids are actually viable.
+
+Well, they seem to be getting there and there are a few reasons why.
+
+First up we have the demand pull. Despite being 8 billion strong, the world is short of workers. Japan and South Korea, for example, are ageing rapidly. The US and Europe see fewer people willing to do low wage, high risk jobs. Even China is facing rising labour costs. And by 2050, the population above 60 is set to double to 2 billion. All that makes humanoid assistance a prime market in the coming years.
+
+Second, costs are crashing. A humanoid robot used to cost $100,000 or more. Today, some models go for as low as $35,000 and projections say they could go as low as $13,000. That’s a massive shift and it’s drawing in new players.
+
+Third, investment paybacks seem favourable too. Take something as simple as food preparation. Morgan Stanley says that the payback period for humanoids is now competitive with human labour for this task. And this is especially true in industries with high churn or repetitive tasks.
+
+And finally, there’s government support. For instance, China alone has rolled out $20 billion in subsidies. Its humanoid procurement budget shot up from 4.7 million yuan in 2023 to 214 million yuan in 2024. That’s a 45x jump!
+
+Which makes us ask — If the opportunity is so obvious, why isn’t India all-in?
+
+Because manufacturing humanoids at scale isn’t just about AI. You need strong moats in hardware, logistics, capital and deep supply chains. Think about iPhones. They’re built using parts from over 40 countries. Humanoids will need something similar. And China already dominates that ecosystem, from rare earth minerals to actuators. Even replacing such import dependency would take years for companies.
+
+So if someone’s building millions of robots in the coming years, odds are it’s China.
+
+And that could perhaps make humanoids a commodity game, where building the physical product is as important as the AI. Shifting production elsewhere, like India, will require serious capital, strong policy support and years of planning, plus, societal readiness to accept robots in everyday roles.
+
+So where does that leave us?
+
+India has a large labour force, yes. But our labour force participation is low. And that amplifies the unemployment mess. Plus, our economy still leans heavily on low-cost manpower, from textile mills to migrant jobs abroad. In fact, Indian overseas remittances alone hit around $130 billion last year.
+
+Now add humanoids to the mix and you could see more troubles bubbling. Imagine a Gulf construction firm replacing 1,000 Indian workers with 50 humanoid robots that work 24/7 in desert heat. Multiply that across industries and India’s low-cost labour advantage starts to crumble.
+
+Still, where there’s risk, there’s also opportunity. And India seems to be waking up to it.
+
+Take Reliance. It’s partnered with Addverb, a robotics company and is building an India-made humanoid for industrial use. ISRO is building a half humanoid astronaut called Vyommitra. DRDO recently announced working on defence-use humanoid robots. And startups like Vanar Robotics are prototyping service robots out of cities.
+
+But these are small moves in a game that’s scaling fast.
+
+We still import most of our robotics components. And we rank 7th globally in industrial robot installations (that’s for fixed machines, not humanoids).
+
+The bigger play, though, might not be in building the robot but also in powering its brain. And that’s where India’s $250 billion IT industry can shine. We could become the developers of robotic operating systems, the AI trainers, the remote operators, the cloud platforms that help them function.
+
+And with global companies diversifying out of China, we can position ourselves as an assembly hub too, just like the way we now assemble iPhones. In fact, some global players are already exploring humanoid assembly in Asia to lower costs and reduce their dependency on China.
+
+But for that, we’ll need to move fast with PLI-style subsidies, deeptech capital and strong supply chains.
+
+Because once humanoids get smart and cheap, whoever owns the hardware, platforms and patents wins the race. And if we miss the bus, we might end up playing catch-up like we did during the semiconductor rush and EV boom.
+
+So yeah, humanoids are a threat. But they’re also a fork in the road.
+
+The only question is where do companies, and humanity at large, go with this technology. If you ask Elon, we’ll soon have 10 billion humanoid robots walking among us. And only time can tell if that’s vision or delusion.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============8135086349271602598==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/PvHhgXNsY9_M294S_vM_O=
+540D_U=3D426"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Are Humanoids the next big leap for humankind?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/Humanoid-ro=
+bots.jpg" alt=3D"Are Humanoids the next big leap for humankind? | Finshots =
+Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots we talk about the global race to build humanoid robots and=
+ what it could mean for India=E2=80=99s labour edge.</em></p><p><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">But before we begin, if you love f=
+inance and have a knack for storytelling, this is your chance to join Finsh=
+ots. We simplify business and finance for 5,00,000+ readers every day, and =
+now, we=E2=80=99re looking for someone who can break down market trends, ec=
+onomic policies and business stories into crisp, engaging reads. If this so=
+unds like you, or you know someone who=E2=80=99d be perfect for the role,=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fjoinditto.freshteam.com%2Fjobs%2FQ8NLuVui6Odo%2Ffinancial-writer%3Fref=
+=3Dfinshots.in/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-0000=
+00/B97z5YxPCysMTKRL0bKhMJN-yJQ=3D426" rel=3D"noreferrer" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<em style=3D"color:color(var(--darkgrey) l(-5%))"><u>apply here</u></em></a=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0or share it with t=
+hem.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:b=
+lock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" =
+height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; f=
+ont-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--da=
+rkgrey) l(-5%))">The Story</strong></h3><p>It seems that humanoids are maki=
+ng headlines everywhere these days.</p><figure class=3D"kg-card kg-image-ca=
+rd kg-card-hascaption"><img src=3D"https://lh7-rt.googleusercontent.com/doc=
+sz/AD_4nXdjaAo_VSi3sO1SC9e8fdjDJYOgEL7pU2A0M79GYFwXpAejuN5B-ebWmgbmihJsSTgG=
+INly88Wu2WuYjr6cD4bT7Q8MnSmuykNrqS275Y36KyWKK6EKxaEV9E88oW8KKM4Ctt-jZQ?key=
+=3D4hTc0lB9BrcB6bEDGrQgTA" class=3D"kg-image" alt=3D"" loading=3D"lazy" wid=
+th=3D"620" height=3D"auto" style=3D"display:block; height:auto; margin:1.5e=
+m auto; max-width:700px"><figcaption style=3D"font-size:0.8em"><span style=
+=3D"white-space: pre-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fadvisor.morganstanley.com%2Fjohn.howard%=
+2Fdocuments%2Ffield%2Fj%2Fjo%2Fjohn-howard%2FThe_Humanoid_100_-_Mapping_the=
+_Humanoid_Robot_Value_Chain.pdf/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-=
+0d4ab8d8d618-000000/EVH3gffROCGXO3kgxJ964qfJUSU=3D426"><u><span class=3D"un=
+derline" style=3D"white-space: pre-wrap;">Morgan Stanley</span></u></a></fi=
+gcaption></figure><p>Now, don=E2=80=99t let the name confuse you. Humanoids=
+ are essentially machines that look and move more or less like humans. Two =
+legs, two arms, a torso and a friendly face. The idea is straightforward: s=
+ince our world is designed for humans, robots built like us can do our jobs=
+ without needing to redesign existing factories or infrastructure.</p><p>Bu=
+t while they may look simple, building a humanoid is anything but. You need=
+ 3 things. #1: A brain - made of AI models, simulation software and vision =
+systems (from companies like Meta, Nvidia, Alphabet). #2: A body =E2=80=94 =
+packed with sensors, lithium-ion batteries and actuators (sourced from comp=
+anies like Siemens, Sony, Foxconn). And #3: An integrator to put it all tog=
+ether =E2=80=94 or companies like Tesla, BYD, ABB, Unitech to name a few.</=
+p><p>So why are we talking about humanoids now, you ask?</p><p>Because comp=
+anies as well as countries want a slice of the humanoid robotics pie. And 2=
+025 could be the year when humanoid robotics reach <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.iotworldtoday.com%2Frobotics=
+%2Fhumanoid-robots-near-mass-production-report%23close-modal/1/01000196d72c=
+8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/FfMvxT4ssZTjuCsW1Iqrctyl27=
+o=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>mass production</u></a>.</p><p>Tesla=E2=80=99=
+s Optimus can already walk unaided and fold laundry. And Musk wants to pric=
+e it under $20,000. BMW=E2=80=99s using them on the assembly line. And Hyun=
+dai has reportedly ordered thousands for its factories.</p><p>But it=E2=80=
+=99s China that=E2=80=99s taking the biggest swing. It sees these bots as a=
+ way to maintain its manufacturing edge. Since the country faces demographi=
+c decline as well as global trade tensions, the government is now pumping <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fdig.watch=
+%2Fupdates%2Fchina-bets-big-on-humanoid-robots-to-transform-factories/1/010=
+00196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/N-_aszifpYvAHAWww=
+YWNNdQxbxA=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>billions into research</u></a> and s=
+ubsidies and calling it the next industrial revolution.</p><p>That=E2=80=99=
+s a leap and it changes things.</p><p>If things continue at this pace, we=
+=E2=80=99re suddenly looking at a robot that=E2=80=99s general-purpose. One=
+ that can do anything from working in factories to handling groceries. That=
+=E2=80=99s why Goldman Sachs pegs the humanoid robot market at <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goldmansachs.com=
+%2Finsights%2Farticles%2Fthe-global-market-for-robots-could-reach-38-billio=
+n-by-2035/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/9e=
+d5gLL1HeLwwlAiAYBGiJmzlG0=3D426" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>$38 billion</u></a> b=
+y 2035. And Morgan Stanley and <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.cnbc.com%2F2024%2F12%2F21%2Fai-speeding-developm=
+ent-of-humanoid-robots-but-investors-skeptical.html/1/01000196d72c8635-406b=
+b3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/_7mUO_NPXA6QMgZ7euWKVSpVX_w=3D426" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>Citi Group</u></a> think it could be hundreds of billi=
+ons if adoption follows an EV-like trajectory.</p><p>But wait a minute. We =
+didn=E2=80=99t write all this just to sing humanoid praises. So it=E2=80=99=
+s worth asking if humanoids are actually viable.</p><p>Well, they seem to b=
+e getting there and there are a few reasons why.</p><p>First up we have the=
+ demand pull. Despite being 8 billion strong, the world is short of workers=
+. Japan and South Korea, for example, are ageing rapidly. The US and Europe=
+ see fewer people willing to do low wage, high risk jobs. Even China is fac=
+ing rising labour costs. And by 2050, the population above 60 is set to <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.globalx=
+etfs.com%2Farticles%2Fthe-rise-of-humanoids-explained/1/01000196d72c8635-40=
+6bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/4KRUHzZRPPDxnKahDSbbEhBdJJE=3D426=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>double</u></a> to 2 billion. All that makes humanoid=
+ assistance a prime market in the coming years.</p><p>Second, costs are cra=
+shing. A humanoid robot used to cost $100,000 or more. Today, some models g=
+o for as low as $35,000 and projections say they could go as low as <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.outlookbusi=
+ness.com%2Fstart-up%2Fdeeptech%2Fhumanoid-robots-could-cost-just-13000-by-2=
+035-heres-what-that-means-for-global-ai-race/1/01000196d72c8635-406bb3d1-4f=
+3f-45f2-809f-0d4ab8d8d618-000000/Wtt1FuLN96jDnCXOLuH1BEoFeZk=3D426" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>$13,000</u></a>. That=E2=80=99s a massive shift and it=E2=
+=80=99s drawing in new players.</p><p>Third, investment paybacks seem favou=
+rable too. Take something as simple as food preparation. Morgan Stanley say=
+s that the payback period for humanoids is now competitive with human labou=
+r for this task. And this is especially true in industries with high churn =
+or repetitive tasks.</p><figure class=3D"kg-card kg-image-card kg-card-hasc=
+aption"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXfHr_bp=
+MoRmyITwr6k9zMPFhRtyMfO7Pms6pcVQghd-t6I1uzs5dKxUWIh3az4FFI8pqSYeqnP68vGPCv6=
+STO6apbia7gxw4zbQ80Qd9ScdG6KRLhmq99LUdyQSmg1olVfDaxsc?key=3D4hTc0lB9BrcB6bE=
+DGrQgTA" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"631" height=
+=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px"><figcaption style=3D"font-size:0.8em"><span style=3D"white-space: p=
+re-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.cnbc.com%2F2024%2F12%2F21%2Fai-speeding-development-of=
+-humanoid-robots-but-investors-skeptical.html/2/01000196d72c8635-406bb3d1-4=
+f3f-45f2-809f-0d4ab8d8d618-000000/P5U91wTpzA6D8oijXCDNmpRZQbI=3D426"><u><sp=
+an class=3D"underline" style=3D"white-space: pre-wrap;">CNBC</span></u></a>=
+</figcaption></figure><p>And finally, there=E2=80=99s government support. F=
+or instance, China alone has rolled out $20 billion in subsidies. Its human=
+oid procurement budget shot up from 4.7 million yuan in 2023 to<a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.domain-b.com%2Ft=
+echnology%2Fartificial-intelligence%2Fchina-s-ai-powered-humanoid-robots-se=
+t-sights-on-transforming-global-manufacturing/1/01000196d72c8635-406bb3d1-4=
+f3f-45f2-809f-0d4ab8d8d618-000000/P5gzKpH1CeFrJeRCAorWa4pTGt4=3D426" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"> <u>214 million</u></a> yuan in 2024. That=E2=80=99s a 45x jum=
+p!</p><p>Which makes us ask =E2=80=94 If the opportunity is so obvious, why=
+ isn=E2=80=99t India all-in?</p><p>Because manufacturing humanoids at scale=
+ isn=E2=80=99t just about AI. You need strong moats in hardware, logistics,=
+ capital and deep supply chains. Think about iPhones. They=E2=80=99re built=
+ using parts from over 40 countries. Humanoids will need something similar.=
+ And China already dominates that ecosystem, from rare earth minerals to ac=
+tuators. Even replacing such import dependency would take years for compani=
+es.</p><p>So if someone=E2=80=99s building millions of robots in the coming=
+ years, odds are <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.voronoiapp.com%2Ftechnology%2FNumber-of-humanoid-robot-related=
+-companies-in-the-top-100-by-region--4143/1/01000196d72c8635-406bb3d1-4f3f-=
+45f2-809f-0d4ab8d8d618-000000/YVRbzMdSrLMVTbMdKkYAJTCkMWc=3D426" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>it=E2=80=99s China</u></a>.</p><p>And that could perhaps make hu=
+manoids a commodity game, where building the physical product is as importa=
+nt as the AI. Shifting production elsewhere, like India, will require serio=
+us capital, strong policy support and years of planning, plus, societal rea=
+diness to accept robots in everyday roles.</p><p>So where does that leave u=
+s?</p><p>India has a large labour force, yes. But our labour force <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fworldpopulation=
+review.com%2Fcountry-rankings%2Flabor-force-participation-rate-by-country/1=
+/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/uDLDVGL3RtupC=
+DwZBxVG2WbYt1A=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>participation is low</u></a>. An=
+d that amplifies the unemployment mess. Plus, our economy still leans heavi=
+ly on low-cost manpower, from textile mills to migrant jobs abroad. In fact=
+, Indian overseas remittances alone hit around $130 billion last year.</p><=
+p>Now add humanoids to the mix and you could see more troubles bubbling. Im=
+agine a Gulf construction firm replacing 1,000 Indian workers with 50 human=
+oid robots that work 24/7 in desert heat. Multiply that across industries a=
+nd India=E2=80=99s low-cost labour advantage starts to crumble.</p><p>Still=
+, where there=E2=80=99s risk, there=E2=80=99s also opportunity. And India s=
+eems to be waking up to it.</p><p>Take Reliance. It=E2=80=99s partnered wit=
+h <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.th=
+ehindu.com%2Fsci-tech%2Ftechnology%2Freliance-backed-addverb-to-launch-firs=
+t-humanoid-robot-for-diverse-workflows-by-2025-using-jios-ai-platform%2Fart=
+icle68885480.ece%23:~:text=3DAddverb's%2520first%2520humanoid%2520robot%252=
+0will,to%2520diverse%2520workflows%2520across%2520industries%26text=3DThe%2=
+520homegrown%2520robotics%2520major%252C%2520Addverb,fashion%252C%2520petro=
+chemicals%252C%2520and%2520healthcare./1/01000196d72c8635-406bb3d1-4f3f-45f=
+2-809f-0d4ab8d8d618-000000/ZS0ymfXOPSZ7sP8INaOQOLVoQUY=3D426" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>Addverb</u></a>, a robotics company and is building an India-made h=
+umanoid for industrial use. ISRO is building a half humanoid astronaut call=
+ed Vyommitra. <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fthedefensepost.com%2F2025%2F05%2F12%2Findia-humanoid-robots-frontline=
+%2F/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/8a7QS-J6=
+9wCOGaU4_G62aa4-KsA=3D426" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>DRDO</u></a> recently annou=
+nced working on defence-use humanoid robots. And startups like Vanar Roboti=
+cs are prototyping service robots out of cities.</p><p>But these are small =
+moves in a game that=E2=80=99s scaling fast.</p><p>We still import most of =
+our robotics components. And we rank <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fifr.org%2Fimg%2Fworldrobotics%2FPress_Conferen=
+ce_2024.pdf/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/=
+cLmpysc2LwMCyjrtBEw7QOG5s8c=3D426" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>7th globally</u></a=
+> in industrial robot installations (that=E2=80=99s for fixed machines, not=
+ humanoids).</p><p>The bigger play, though, might not be in building the ro=
+bot but also in powering its brain. And that=E2=80=99s where India=E2=80=99=
+s $250 billion IT industry can shine. We could become the developers of rob=
+otic operating systems, the AI trainers, the remote operators, the cloud pl=
+atforms that help them function.</p><p>And with global companies diversifyi=
+ng out of China, we can position ourselves as an assembly hub too, just lik=
+e the way we now assemble iPhones. In fact, some global players are already=
+ exploring humanoid assembly<a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Farticles%2Fc62jxdxng7do/1/01000196=
+d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/3hWlVBx8Q0nsCnMEFVeqO5=
+WPp4Q=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"> <u>in Asia</u></a> to lower costs and reduc=
+e their dependency on China.</p><p>But for that, we=E2=80=99ll need to move=
+ fast with PLI-style subsidies, deeptech capital and strong supply chains.<=
+/p><p>Because once humanoids get smart and cheap, whoever owns the hardware=
+, platforms and patents wins the race. And if we miss the bus, we might end=
+ up playing catch-up like we did during the semiconductor rush and EV boom.=
+</p><p>So yeah, humanoids are a threat. But they=E2=80=99re also a fork in =
+the road.</p><p>The only question is where do companies, and humanity at la=
+rge, go with this technology. If you ask Elon, we=E2=80=99ll soon have <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.=
+com%2Ftechnology%2Felon-musk-10-billion-humanoid-robots-by-2040-20k-25k-eac=
+h-2024-10-29%2F/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000=
+000/IJOPngtPU1Fefj1gYdpjBqUcVLY=3D426" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>10 billion</u><=
+/a> humanoid robots walking among us. And only time can tell if that=E2=80=
+=99s vision or delusion.</p><p>Until then=E2=80=A6</p><p><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520about%2520the%2520=
+global%2520race%2520to%2520build%2520humanoid%2520robots%2520and%2520what%2=
+520it%2520could%2520mean%2520for%2520India%25E2%2580%2599s%2520labour%2520e=
+dge.%2520https%253A%252F%252Fditto.sh%252Fen6zkt/1/01000196d72c8635-406bb3d=
+1-4f3f-45f2-809f-0d4ab8d8d618-000000/ZpfAzwwGBzZKA1Oz9i5iQHSBFjw=3D426" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</=
+em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.c=
+om%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fbvmsq2/1/010=
+00196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/ZK4O3S6_ilYcAZTJh=
+-N30EUn2hA=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F=
+c0jz4a%26via=3Dfinshots%26text=3DAn%2520explainer%2520about%2520the%2520glo=
+bal%2520race%2520to%2520build%2520humanoid%2520robots%2520and%2520what%2520=
+it%2520could%2520mean%2520for%2520India%25E2%2580%2599s%2520labour%2520edge=
+./1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/IIoZ_gmtCj=
+TFOfcnOYGGcyyoc8g=3D426" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:b=
+lock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" =
+height=3D"1" width=3D"100%"><h3 id=3D"only-17-of-millennials-have-a-term-pl=
+an%E2%9D%97" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em=
+">Only 17% of millennials have a term plan=E2=9D=97</h3><p>Here=E2=80=99s w=
+hy getting a term plan early can do wonders for you &amp; your family:</p><=
+p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Protection=
+</strong>: Simply put, term insurance is where you pay a small amount of mo=
+ney in exchange for a large amount of protection. This protection usually k=
+icks in in the event the policyholder passes away.</p><p>But not just that,=
+ if you ever develop a critical illness (eg. cancer) and have to quit your =
+job, a term plan can give you a lump sum amount to make up for the lost inc=
+ome.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">S=
+ecure Your Parents</strong>: As your parents near retirement, they may star=
+t to rely on your income. And so, a term plan will give you peace knowing t=
+hat they'll be financially supported even in your absence.</p><p>=E2=9C=85<=
+strong style=3D"color:color(var(--darkgrey) l(-5%))">Low Premiums Forever</=
+strong>: A term plan of =E2=82=B91 crore will cost you much lower premiums =
+at 25 years than at 35. You can even get a =E2=82=B91 crore cover for as li=
+ttle as =E2=82=B910,000 a year if you are young and healthy. Plus, once the=
+se premiums are locked in, they remain the same throughout the term!</p><p>=
+So don=E2=80=99t delay it! As they say, =E2=80=9CThe best time to buy term =
+insurance was yesterday; the next best time is today.=E2=80=9D</p><p><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F06j=
+ff6%3Fref=3Dfinshots.in/1/01000196d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8=
+d618-000000/ejMgIy1_NYTth7WRLW0QeAITvoY=3D426" rel=3D"nofollow" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">Click here to book a FREE call</a>=C2=A0with Ditto Insurance=E2=80=
+=99s certified advisors and get your personalised term insurance guidance.<=
+/p><p></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196d72c8635-406bb3d1-4f3f-45f2-80=
+9f-0d4ab8d8d618-000000/b8CyscvBkymWFtUUIvNvSzyMW5Y=3D426" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196d72c8635-406bb3d1-4f3f-45f=
+2-809f-0d4ab8d8d618-000000/V6vBKeTKkE9l3wK4TbC622xDrCA=3D426" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196d7=
+2c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/nkoioc8uxgcbhxBrGZACf6m2=
+S2Y=3D426" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe9d4dbe5-9aea-4085-b6a8-e42068a3f409%2F/1/010001=
+96d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/h5QH_3olPoMugkRDxPSn=
+uVduAnk=3D426" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96d72c8635-406bb3d1-4f3f-45f2-809f-0d4ab8d8d618-000000/eGZFtTgpjiJglyGT_Xxj=
+CzE57HQ=3D426" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8135086349271602598==--

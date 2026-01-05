@@ -1,0 +1,464 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1517:b0:1ce:d89e:f2a5 with SMTP id nq23csp4810782pzb;
+        Fri, 17 Jan 2025 19:42:22 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFFOkjx1QhMb5Y/Zh8VlsmwHVWyPowu+AW1bIlCrgF8auw9Jp8baVvcGV6mEBEDREDh/lzy
+X-Received: by 2002:a05:6214:20a1:b0:6e1:a51d:e968 with SMTP id 6a1803df08f44-6e1b223a781mr71766106d6.42.1737171741968;
+        Fri, 17 Jan 2025 19:42:21 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1737171741; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fyib2VUl51zWl8bsRIhZXaE1uqRf7yOkVAu0q14xqODW5CUJPWjyKEDwcG4xblYDYe
+         ym9+ah6wKZN0vsUMoleTSpqaVu2mLvg1bjV/6+Zf7rlVRKhI7FrFEHctWPGgSWElEt2f
+         cbfFyUsO1f8hBvIm1Riz1/GFM+1ERY6Gn+k9dDAfzeiYGkYn9p9GCPVFTOTPzOJfpThv
+         4ZadOi9Yu9iO9J5ZSyBVfejvS0lbC28ztG6v0kJeBT2On7DCnn5j51PAMOCaVQffnhbT
+         G2qHaYjIgugnN+p8BOUOPtODr67zzyFc3gYXkNKi7ZYOaxzH48QPD66CcfUxX3pvS1Bw
+         1VrA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=irVdHDEiddxaT96OBKl0erwasx+QtudI8eygrvjxbYA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=EhSB4wkaEGNrLJUN1w/CausPcizGZNmJRJcc/O7u5yk2gPy5C2bk2GV7DxACwMvBuc
+         vLFhCGQtrV57nFSI//sas5w60qLUH+T75Kuqfg7T7gUwayLGAyplFua53+AdgOVzxfJo
+         5pozMiYJTtwPmDs/GDDiHdwT39ZMZuB3A/5YkkcvbehyMvBxPIv45/aiRjoxE0rUMwMD
+         G/Tu4ttYPh75Y6XF1QcNcf+uD6XNBjvOmAUbfEU3qH/2CNjp6qSzznwxVUHd+x2Gz4jU
+         ItpvioZgVPPz84HmamYFamcxyWcudwZd1gz0e2VQeKcCJWaijdTMbHrbtxN5vGlQLwEZ
+         P1wQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=nmXCo40M;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=f2CCFh6I;
+       spf=pass (google.com: domain of 0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) smtp.mailfrom=0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@mailer.finshots.in
+Return-Path: <0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@mailer.finshots.in>
+Received: from a8-192.smtp-out.amazonses.com (a8-192.smtp-out.amazonses.com. [54.240.8.192])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6e1afcda49bsi42966416d6.228.2025.01.17.19.42.21
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 17 Jan 2025 19:42:21 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) client-ip=54.240.8.192;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=nmXCo40M;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=f2CCFh6I;
+       spf=pass (google.com: domain of 0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) smtp.mailfrom=0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1737171741;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=jfeV9q3T1Fv9Me3nBb3Ldd9bPVH+ecasgZ5m9cnROAE=;
+	b=nmXCo40MlbOOrciYvsA4kxdmBdHpELmQuLmcPNQeDA+tgxstJIcxpgmqxfqlqcqw
+	BvVud9a/e/jMTwERV19L8GjGg+9GQKQ5r1UAMA99Z+O2q3DilzRrd2cuAnpG4HO2Djo
+	Du+b66Ws3ZA5GVxK9o9r+5n4gMHt18aAwiO6cMI4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1737171741;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=jfeV9q3T1Fv9Me3nBb3Ldd9bPVH+ecasgZ5m9cnROAE=;
+	b=f2CCFh6IVEam67eJWHSz24yDfHhxgRpbK8OCWk4nt9T2kYbrnqEDpdZEZ69THXe5
+	PiuoJWORC1du7lcbmnXHFCARfXvnkP5itDySU1SSc835EbeDjfUHU2wasdYVnT/n1GQ
+	rRX1rUWAjFI6Kafv2NRsfmJVCrI0E6kUuMRBYAB4=
+Content-Type: multipart/alternative;
+ boundary="===============5193144228981054002=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Stallion_India_IPO=2C_Bitcoin_=26_crypto_basics=2C_LSE=E2=80=99s_s?=
+ =?utf-8?q?truggles_and_more=2E=2E=2E?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 18 Jan 2025 03:42:21 +0000
+Message-ID: <0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.18-54.240.8.192
+
+--===============5193144228981054002==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week's wrap-up, we explore the fading relevance of the London Stock Exchange (LSE), Trump’s wild idea to buy Greenland, the economic impact of internet shutdowns, the implications of raising retirement ages, and the basics of blockchain, Bitcoin and cryptocurrency.
+
+And in this week’s markets edition, we give you a simple explainer of the ongoing Stallion India Fluorochemicals IPO.
+
+Click here to read the full markets story.
+
+Now on to the recap of what we wrote over the week...
+
+
+Is the London Stock Exchange losing its relevance?
+
+Just a decade ago, the London Stock Exchange was an IPO powerhouse, attracting global companies and investors worldwide. But today, even smaller markets like Oman’s stock exchange—just 1% the size of the UK’s—are leaving it behind.
+
+So, what changed? 
+
+Well, the UK's economic fundamentals, especially its debt management practices, are scaring off investors. And debt, now over 100% of its GDP, isn’t the only issue because a quarter of it is now linked to inflation. That's the highest among major economies and it means that as inflation rises, the government’s debt obligations balloon.
+
+But that’s not all. Several other factors are also chipping away at the relevance of the LSE and we break it all down in our Monday's story here.
+
+
+Why does Trump want to buy Greenland?
+
+Trump wants to buy the island of Greenland—now, isn’t that a wild idea?
+
+But every bit of it is true.
+
+Trump wants to make Greenland a part of the United States because of a whole lot of geopolitical and financial reasons. Most importantly, it's to keep China at bay as it increases its influence in the Arctic region.
+
+But do you think the Greenlanders would yield to Trump’s demand?
+
+You can find out more in our Tuesday story.
+
+
+The economic costs of internet shutdowns
+
+Governments often cut off internet access during volatile situations like communal riots or political unrest to curb misinformation and control chaos. But these blackouts cost the global economy $7.69 billion in 2024. And India alone contributed nearly $320 million to that figure!
+
+But how do these shutdowns give rise to such colossal losses, you ask?
+
+Just think about it. Industries like IT services, e-commerce and fintech thrive on uninterrupted internet access. And a sudden shutdown could bring their operations to a screeching halt. If such disruptions become frequent, they also create an unpredictable environment for foreign investors eyeing India as their investment destination.
+
+So, what’s being done to address this problem? 
+
+Check out our Wednesday’s newsletter to find out.
+
+
+What raising the retirement age means for the economy
+
+Cognizant just raised the retirement age for its Indian employees from 58 to 60. But that got us thinking—what if other tech companies follow suit? How could it reshape India’s economy?
+
+You see, the idea of raising the retirement age isn’t new. Back in 1998, India increased the official retirement age from 58 to 60. Even countries like the US, Germany, and Japan have raised retirement ages to address workforce challenges.
+
+In fact, the 2018-19 Economic Survey suggested that another hike could help us tap into the “silver dividend.” This simply means that India’s population growth is slowing, and if this continues, fewer young workers will replace the retiring workforce. In such a scenario, older employees could bridge the gap.
+
+But wait… doesn’t this reduce opportunities for younger workers?
+
+You can read our Thursday’s newsletter for all the insights!
+
+
+What are blockchain and cryptocurrency anyway?!
+
+This Friday, we kicked off the Finshots Cracks Crypto series with the basics!
+
+We wrote about how blockchain technology is already shaking up industries with its decentralised, tamper-proof design. Meanwhile, Bitcoin, with its capped supply of 21 million coins, is taking things further by offering a borderless, deflationary alternative to traditional money.
+
+But hey, we want you to decide if this is a groundbreaking innovation. So, we laid out all things basic about blockchain, cryptocurrency, and Bitcoin.
+
+This story cracks open the core of blockchain. And it also dives into the first big use of blockchain tech – Bitcoin – and the features that position it as today’s top cryptocurrency.
+
+It's not your usual short read, but we think you shouldn't miss this one.
+
+Get the complete scoop in our Friday newsletter. 
+
+Liked this wrapup? Don’t forget to share it on WhatsApp, LinkedIn and X.
+
+
+Your ultimate Term Insurance checklist!
+
+Secure the future of your family today!
+
+Click here to book a FREE call with our IRDAI-certified advisors to understand the importance of Term Insurance.
+--===============5193144228981054002==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/rhQNUdtgGI5q6kK3SBfNu=
+ekqmtw=3D409"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Stallion India IPO, Bitcoin &amp; crypto basics, LSE=E2=80=99s st=
+ruggles and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/weekly-wrap=
+up3--2-.jpg" alt=3D"Stallion India IPO, Bitcoin &amp; crypto basics, LSE=E2=
+=80=99s struggles and more... | Finshots Daily Newsletter" style=3D"width:9=
+0%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In this week'=
+s wrap-up, we explore the fading relevance of the London Stock Exchange (LS=
+E), Trump=E2=80=99s wild idea to buy Greenland, the economic impact of inte=
+rnet shutdowns, the implications of raising retirement ages, and the basics=
+ of blockchain, Bitcoin and cryptocurrency.</em></p><p><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">And in this week=E2=80=99s markets edition, w=
+e give you a simple explainer of the ongoing Stallion India Fluorochemicals=
+ IPO.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Click </=
+em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinsh=
+ots.in%2Fmarkets%2Fthe-stallion-india-fluorochemicals-ipo%2F/1/010001947781=
+2ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/nlNvxjLabCBVVb8jchINL8efrp=
+k=3D409" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(=
+--darkgrey) l(-5%))">here</em></a><em style=3D"color:color(var(--darkgrey) =
+l(-5%))"> to read the full markets story.</em></p><p><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">Now on to the recap of what we wrote over the w=
+eek...</em></p><h3 id=3D"is-the-london-stock-exchange-losing-its-relevance"=
+ style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">Is the London Stock Exchange lo=
+sing its relevance?</strong></h3><p>Just a decade ago, the London Stock Exc=
+hange was an IPO powerhouse, attracting global companies and investors worl=
+dwide. But today, even smaller markets like Oman=E2=80=99s stock exchange=
+=E2=80=94just 1% the size of the UK=E2=80=99s=E2=80=94are leaving it behind=
+.</p><p>So, what changed?=C2=A0</p><p>Well, the UK's economic fundamentals,=
+ especially its debt management practices, are scaring off investors. And d=
+ebt, now over 100% of its GDP, isn=E2=80=99t the only issue because a quart=
+er of it is now linked to inflation. That's the highest among major economi=
+es and it means that as inflation rises, the government=E2=80=99s debt obli=
+gations balloon.</p><p>But that=E2=80=99s not all. Several other factors ar=
+e also chipping away at the relevance of the LSE and we break it all down i=
+n our Monday's story <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ffinshots.in%2Farchive%2Fis-the-london-stock-exchange-losing-it=
+s-relevance%2F/1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-0000=
+00/gmw8GxdhlcttIV_znGCewW7FFiI=3D409" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>here</u></a>.</p=
+><h3 id=3D"why-does-trump-want-to-buy-greenland" style=3D"font-size:26px; f=
+ont-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--da=
+rkgrey) l(-5%))">Why does Trump want to buy Greenland?</strong></h3><p>Trum=
+p wants to buy the island of Greenland=E2=80=94now, isn=E2=80=99t that a wi=
+ld idea?</p><p>But every bit of it is true.</p><p>Trump wants to make Green=
+land a part of the United States because of a whole lot of geopolitical and=
+ financial reasons. Most importantly, it's to keep China at bay as it incre=
+ases its influence in the Arctic region.</p><p>But do you think the Greenla=
+nders would yield to Trump=E2=80=99s demand?</p><p>You can find out more in=
+ our<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffins=
+hots.in%2Farchive%2Fwhy-does-trump-want-to-buy-greenland%2F/1/0100019477812=
+ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/bMkYE6M0SqgjmopGbjw88BhVuHY=
+=3D409" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"> <u>Tuesday story</u></a>.</p><h3 id=3D"the-econo=
+mic-costs-of-internet-shutdowns" style=3D"font-size:26px; font-weight:700; =
+margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))"=
+>The economic costs of internet shutdowns</strong></h3><p>Governments often=
+ cut off internet access during volatile situations like communal riots or =
+political unrest to curb misinformation and control chaos. But these blacko=
+uts cost the global economy $7.69 billion in 2024. And India alone contribu=
+ted nearly $320 million to that figure!</p><p>But how do these shutdowns gi=
+ve rise to such colossal losses, you ask?</p><p>Just think about it. Indust=
+ries like IT services, e-commerce and fintech thrive on uninterrupted inter=
+net access. And a sudden shutdown could bring their operations to a screech=
+ing halt. If such disruptions become frequent, they also create an unpredic=
+table environment for foreign investors eyeing India as their investment de=
+stination.</p><p>So, what=E2=80=99s being done to address this problem?=C2=
+=A0</p><p>Check out our<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-economic-costs-of-internet-shutd=
+owns-india-government%2F/1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e=
+32e5d-000000/d127QosU-GGJkDZD8Zki4qmRLFE=3D409" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"> <u>Wedne=
+sday=E2=80=99s newsletter</u></a> to find out.</p><h3 id=3D"what-raising-th=
+e-retirement-age-means-for-the-economy" style=3D"font-size:26px; font-weigh=
+t:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">What raising the retirement age means for the economy</strong></h3>=
+<p>Cognizant just raised the retirement age for its Indian employees from 5=
+8 to 60. But that got us thinking=E2=80=94what if other tech companies foll=
+ow suit? How could it reshape India=E2=80=99s economy?</p><p>You see, the i=
+dea of raising the retirement age isn=E2=80=99t new. Back in 1998, India in=
+creased the official retirement age from 58 to 60. Even countries like the =
+US, Germany, and Japan have raised retirement ages to address workforce cha=
+llenges.</p><p>In fact, the 2018-19 Economic Survey suggested that another =
+hike could help us tap into the =E2=80=9Csilver dividend.=E2=80=9D This sim=
+ply means that India=E2=80=99s population growth is slowing, and if this co=
+ntinues, fewer young workers will replace the retiring workforce. In such a=
+ scenario, older employees could bridge the gap.</p><p>But wait=E2=80=A6 do=
+esn=E2=80=99t this reduce opportunities for younger workers?</p><p>You can =
+read our<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+finshots.in%2Farchive%2Fwhat-raising-the-retirement-age-means-for-the-econo=
+my-cognizant-india%2F/1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e=
+5d-000000/5jqy2-ASBAG-tOSYO6uywZHruho=3D409" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"> <u>Thursday=
+=E2=80=99s newsletter</u></a> for all the insights!</p><h3 id=3D"what-are-b=
+lockchain-and-cryptocurrency-anyway" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5=
+%))">What are blockchain and cryptocurrency anyway?!</strong></h3><p>This F=
+riday, we kicked off the <strong style=3D"color:color(var(--darkgrey) l(-5%=
+))"><em style=3D"color:color(var(--darkgrey) l(-5%))">Finshots Cracks Crypt=
+o</em></strong> series with the basics!</p><p>We wrote about how blockchain=
+ technology is already shaking up industries with its decentralised, tamper=
+-proof design. Meanwhile, Bitcoin, with its capped supply of 21 million coi=
+ns, is taking things further by offering a borderless, deflationary alterna=
+tive to traditional money.</p><p>But hey, we want you to decide if this is =
+a groundbreaking innovation. So, we laid out all things basic about blockch=
+ain, cryptocurrency, and Bitcoin.</p><p>This story cracks open the core of =
+blockchain. And it also dives into the first big use of blockchain tech =E2=
+=80=93 Bitcoin =E2=80=93 and the features that position it as today=E2=80=
+=99s top cryptocurrency.</p><p>It's not your usual short read, but we think=
+ you shouldn't miss this one.</p><p>Get the complete scoop in our<a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Ffinshots-cracks-crypto-1-what-are-blockchain-and-cryptocurrency-anywa=
+y%2F/1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/ihz7eKQ=
+qseZw6x3K-yK0Qtfrags=3D409" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"> <u>Friday newsletter</u></a>=
+.=C2=A0</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Liked this =
+wrapup? Don=E2=80=99t forget to share it on=C2=A0</em><a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftex=
+t=3DThe%2520fading%2520relevance%2520of%2520LSE%252C%2520Trump%25E2%2580%25=
+99s%2520idea%2520to%2520buy%2520Greenland%252C%2520the%2520basics%2520of%25=
+20blockchain%2520and%2520cryptocurrency%2520and%2520more%2520in%2520this%25=
+20week's%2520wrapup.%2520https%253A%252F%252Fditto.sh%252Fj6zolv/1/01000194=
+77812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/CIVhzEniXfGlCmbNhGupdG=
+udYQk=3D409" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(=
+var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--da=
+rkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3D=
+https:%2F%2Fditto.sh%2Fqrstrl/1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5b=
+be85e32e5d-000000/r8-SL24HVhIp857vgykAQ9kaAF0=3D409" rel=3D"noreferrer" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</=
+em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</e=
+m><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitte=
+r.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fuqqb47%26via=3Dfinsho=
+ts%26text=3DThe%2520fading%2520relevance%2520of%2520LSE%252C%2520Trump%25E2=
+%2580%2599s%2520idea%2520to%2520buy%2520Greenland%252C%2520the%2520basics%2=
+520of%2520blockchain%2520and%2520cryptocurrency%2520and%2520more%2520in%252=
+0this%2520week's%2520wrapup./1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5bb=
+e85e32e5d-000000/WzcikvqlbNxRr_h5mp_RXuWnEcg=3D409" rel=3D"noreferrer" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"bor=
+der:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; =
+position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><=
+h3 id=3D"your-ultimate-term-insurance-checklist" style=3D"font-size:26px; f=
+ont-weight:700; margin:0.5em 0 0.2em">Your ultimate Term Insurance checklis=
+t!</h3><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.fins=
+hots.app/images/2024/11/HOW-TO-SELECT-A-TERM-INSURANCE-PLAN-V2-Spet-2024-2.=
+png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"2161" height=3D"=
+auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700=
+px"></figure><p>Secure the future of your family today!</p><p><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Flv04th%3Fr=
+ef=3Dfinshots.in/1/0100019477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-00=
+0000/LNBP_4Gvfir3ygNIYc6MtaGKCeU=3D409" rel=3D"nofollow" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Click here to book a FREE call</a>=C2=A0with our IRDAI-certified advisors t=
+o understand the importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019477812ab5-4170474d-450d-4a6d-a9=
+f6-5bbe85e32e5d-000000/b7bjA3vVxoFDiduz-2JIhERv6Yc=3D409" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019477812ab5-4170474d-450d-4a6=
+d-a9f6-5bbe85e32e5d-000000/GoTvgvkFW4HxTuG-pBYR213wgEw=3D409" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019477=
+812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/cAK5N8tgKVKEOBZoyrF6zh2d=
+4MA=3D409" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F47f31490-7863-4b9f-a3ba-e5f90787d85f%2F/1/010001=
+9477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/hGQPJamsj_KwjCyUDtUl=
+SjD9D_4=3D409" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9477812ab5-4170474d-450d-4a6d-a9f6-5bbe85e32e5d-000000/u5oO7sHSTUMYgCrjIxnT=
+HR1Wm7Y=3D409" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5193144228981054002==--

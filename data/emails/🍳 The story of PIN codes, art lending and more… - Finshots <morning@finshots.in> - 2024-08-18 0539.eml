@@ -1,0 +1,780 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:fe04:0:b0:371:a720:d6b9 with SMTP id n4csp553598wrr;
+        Sat, 17 Aug 2024 20:39:12 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHkqOR5QohBOwjaYfbW6kIXwuwktARmngNTOmBPuIWt9lFm0qppO90mlRDnN36n/phavdqS
+X-Received: by 2002:a05:620a:29d2:b0:79f:d80:5930 with SMTP id af79cd13be357-7a5069d57a6mr857768385a.52.1723952351993;
+        Sat, 17 Aug 2024 20:39:11 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1723952351; cv=none;
+        d=google.com; s=arc-20160816;
+        b=ZP9Pnym7H/YxvlIkorvfaGT/JL+Rz0ncrcKDwKV6WqdHGnZiYOdQt4GTvZBotD814h
+         JKp1eilPC5aEH6edTIRBEZjx0gcfHb5PFo1iUWNtAK8ETy78IQdnp2ohN8dFgjaaHJGz
+         JcitvVybxGKyTYtEEtHhw9sr3rcfsiMU/oNTvKB/sQ9MxVyLodqqNDX1JMqaUTy7XcY2
+         e2Vjn9nmZ7SvvApXJPHrBkE5HCNPenS7wTZ+lYdIeoaezwIDAxJfzpJNUaKboyRuCvnq
+         nBsduADSxwDlJOCSsVFtcKuVX0MQs2GUt5x1IegRKH0t/ZbE5FC7rTemnl5ZG5Ydg01c
+         nJug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=mZe4kaYV1/FGM6r7J/PlvkJ8SUNs+MR6exNVg7I/XIg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=QI7m5kb2q6tcbHFA4FmmxRkqwXs37Mg6rhTakbMw4O0hwn6jxeLC5uWxKFIiTwPDra
+         ZZgWyw6hYpUJvMEIzjfqfhDTs+N3FUkdc0HMgMl/76toWvD9qFVArQf4NGPIeanzWwhE
+         LGHOex1IJCq6Gz0a+3DdXNYhcwqoq6K32HohYCiOCWakL7HzhaGCebkyjpUTNtrSOSBv
+         cYbbRLKBgtipt1hIOSPlslwx98mRt1GhPYRSnmD5ad7ydOFuavAWDLEoh7t2vDbYvL+H
+         STI2sMEZXP1jMU82y96uEDUf45DyMrMnCopmG7GKYBVrexMLOd+zRbLGEsxh4iotZXXu
+         BluQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=cV+DyQYh;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SLQ7Hmr8;
+       spf=pass (google.com: domain of 01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@mailer.finshots.in
+Return-Path: <01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6bf6fdca9c1si77165836d6.59.2024.08.17.20.39.11
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 17 Aug 2024 20:39:11 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=cV+DyQYh;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SLQ7Hmr8;
+       spf=pass (google.com: domain of 01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1723952351;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=VHhpu+thmS0+uZ5CrR93mkY8hhuMMPcZ522fsxyzS5g=;
+	b=cV+DyQYhPIPPX9ey3fvyyqUT0ykVFAP7CsWt5nMprViX6oR4BqPPVZMdeSY8SHf2
+	xaUtt2Ft7U58chjSlAYhaqKcpbZwmrKqDk8zDzZWlyxIju8NQ/5esXjcpAJQvJUEtw5
+	2hSTpJmFK/sCX9l+U+Ex4SjPKFcDKqDtAE0OkGmU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1723952351;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=VHhpu+thmS0+uZ5CrR93mkY8hhuMMPcZ522fsxyzS5g=;
+	b=SLQ7Hmr8IbMyQnlpNeCG9WfJdcJYEEpbS9yOj8gCm9LuCDuPCyONi4C/c5tiXodE
+	U9ohmoHHfm0Jhya3m4LW7jscPJKNRpbbrZrMSpmgc6y5Ld+d2DgNOhFiTKTlENey0/z
+	vNQ8j64a4SdTfQsnVTXByJfl/O1Ev4eR9/kaZQdI=
+Content-Type: multipart/alternative;
+ boundary="===============0252674820835747187=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_The_story_of_PIN_codes=2C_art_lending_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 18 Aug 2024 03:39:11 +0000
+Message-ID: <01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.18-23.251.230.210
+
+--===============0252674820835747187==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Zepto is about to raise $310 million in new funding. And that’s going to push
+its valuation up to nearly 1.5 times what it was just two months ago. Insane! We
+know.
+
+So, what’s behind this surge of cash for the quick commerce star? Is it a game
+changer or just another trend? If you have these questions too, we’ve made a
+video that explains it all. Click 👉🏽 here [https://youtu.be/eSpHtl_W5-U] to
+check it out.
+
+With that out of the way, let’s skip to the rest of the edition.
+
+Can you imagine junk food stepping up to promote the Indian government’s mission
+to boost awareness about millets? Sounds crazy, right?
+
+India has caught onto the magic of superfoods like jowar, bajra and ragi. These
+ancient grains pack a punch with a lower glycemic index than our usual staples
+like rice and wheat. And that’s a big deal since India is known as the diabetes
+capital of the world. In case you’re wondering, the glycemic index measures how
+much a food spikes your blood sugar levels. Plus, millets are eco-friendly too.
+They require just 20% of the water that rice cultivation guzzles down.
+
+With all these perks, it’s no surprise that India even got the UN (United
+Nations) to declare 2023 as the “International Year of Millets
+[https://finshots.in/archive/its-millet-time/]”.
+
+And now, creative minds across the country are finding fun ways to get the
+message out, especially to kids and young folks.
+
+This week for instance, Sharandeep Singh, aka Burger Chachu
+[https://economictimes.indiatimes.com/industry/cons-products/food/burger-chachu-and-grand-mercure-unveil-allegedly-worlds-largest-112-kg-gold-leaf-veggie-burger/articleshow/112516096.cms] 
+(Burger Uncle), teamed up with Agra’s Hotel Grand Mercure to craft the world’s
+largest burger, which is an eye-popping 112 kilos!
+
+But here’s the kicker. This vegetarian burger has its buns made from… you
+guessed it… jowar, bajra and ragi. They didn’t just make a massive burger, they
+made a statement.
+
+And the best part? They handed out slices to 200 kids, showing them that even
+something as “non-traditional” as a burger can be healthy.
+
+We bet the kids relished every bite. After all, it’s not every day you get a
+taste of creativity like that, eh?
+
+Here's a soundtrack to put you in the mood 🎵
+
+Karukara [https://www.youtube.com/watch?v=14eISjhgmLQ] by Avial
+
+Now, let’s get cracking!
+
+What caught our eye this week 👀
+
+Art that pays ― How art is helping rich Americans get big loans
+
+Banks in the US are tapping into a unique lending trend. They’re handing out
+loans against paintings as collateral. Yes, you read that right!
+
+Despite a dip in art prices, art lending
+[https://www.bloomberg.com/news/articles/2024-08-16/the-rich-can-t-sell-their-art-so-they-re-borrowing-against-it] 
+is thriving.
+
+That’s because, during the pandemic, people couldn’t spend money on travel and
+experiences. So at least the rich folks had some extra cash
+[https://www.bloomberg.com/opinion/articles/2022-05-20/art-as-an-investment-still-worthwhile-amid-market-volatility] 
+to spend on stuff like real estate whose prices were down. They invested in new
+homes and needed art to decorate them. And this surge in demand from a small
+subset of affluent folks drove art prices up.
+
+For example, Andy Warhol’s Marilyn Monroe painting
+[https://www.forbes.com/sites/carlieporterfield/2022/05/09/andy-warhols-195-million-portrait-of-marilyn-monroe-breaks-record-for-most-expensive-american-artwork/] 
+sold for a staggering $195 million in 2022, setting a record for the most
+expensive American artwork. And Ernie Barnes’ ‘Sugar Shack
+[https://deadline.com/2022/05/ernie-barnes-sugar-shack-painting-good-times-marvin-gaye-1235023123/]
+’ which featured in Good Times, a 1974 sitcom, fetched $15 million. That’s a
+staggering 76 times what Christie’s auction house had originally expected it to
+sell for!
+
+But things have shifted since the peak of the pandemic. The US Federal Reserve
+has been steadily raising interest rates to cool down inflation, which
+essentially means there’s too much money floating around. This move has made
+loans pricier.
+
+So banks are now turning to the wealthy to attract more business by highlighting
+the perks of art lending. This means that rich folks can use their high-value
+art as collateral to borrow money. It’s a smart way to fund home improvements or
+business ventures. Plus, art lending is a handy tool for estate planning in the
+US. When someone passes away, their estate often faces taxes before assets are
+distributed. And if cash is tight but the estate includes valuable art,
+borrowing against it can help cover those taxes.
+
+Art lending also offers benefits over traditional loans. The interest rates can
+be lower and the value of art tends to be more stable than other volatile assets
+like stocks. So, borrowers can typically secure about 50% of their artwork’s
+value.
+
+That’s why art-backed loans are on the rise. In 2023, the market hit about $32
+billion and is expected to touch the $40 billion
+[https://www.artbasel.com/stories/art-market-loans-2024] mark by 2025, even
+though art prices are dropping. Auction houses like Christie’s, Sotheby’s and
+Phillips in fact, are getting less than half of what they did in 2022 for
+artwork.
+
+So since selling art isn’t as profitable right now, rich folks are opting to use
+their art as collateral for loans. That’s how even in a weak art market, art
+lending is proving to be a smart move, helping the wealthy stay liquid while
+waiting for their art’s value to bounce back.
+
+It’s an interesting win-win strategy that keeps their assets working for them!
+
+Infographic 📊️
+
+This didn’t make the cut ✂️
+
+On Tuesday, we talked about the search engine wars heating up
+[https://finshots.in/archive/search-engine-wars-intensifying-google-monopoly-apple-microsoft-bing-duckduckgo/]
+. Thanks to the latest antitrust lawsuit that might finally take a swing at
+Google’s search engine monopoly. Google has been accused of using some pretty
+shady tactics to keep competitors out of the game, and if the lawsuit goes south
+for the Big Tech giant, it could mean big changes. Maybe even a breakup!
+
+But it’s not just Google itself that could take a hit from this. There’s another
+major casualty in the mix. We’re talking about Mozilla
+[https://www.fastcompany.com/91167564/mozilla-wants-you-to-love-firefox-again].
+
+Mozilla is actually a non-profit foundation
+[https://foundation.mozilla.org/en/who-we-are/] born out of a community-driven
+open-source project in 1998. It was created to give users more choice and
+control online. That’s exactly why its for-profit arm, Mozilla Corporation,
+launched Firefox in 2002 to challenge Microsoft’s Internet Explorer (IE). With
+features like tabbed browsing and pop-up blocking, Firefox quickly became a
+favourite, snatching away nearly a third of the browser market share at its peak
+in 2010, from IE’s 95% dominance
+[https://www.visualcapitalist.com/internet-browser-market-share/] back in 2004.
+
+But as the browser wars intensified and Google Chrome took the lead, Mozilla had
+to look for new revenue streams to survive. They tried things like VPN (Virtual
+Private Network) services and email masking, but those ventures didn’t quite
+take off.
+
+And to stay afloat, Mozilla had to lean heavily on Google. For context, a
+whopping 86% of Mozilla’s 2022 revenue came from a single source — Google. The
+tech giant pays Mozilla to keep Google Search as the default search engine on
+Firefox. In 2022 alone, that amounted to $510 million out of Mozilla’s total
+$593 million
+[https://fortune.com/2024/08/05/mozilla-firefox-biggest-potential-loser-google-antitrust-search-ruling/] 
+in revenue.
+
+Now, if this revenue stream were to vanish because of an unfavourable ruling
+against Google in the antitrust case, Mozilla might have to cosy up to a rival
+like Microsoft’s Bing or scramble to diversify its services.
+
+But diversifying isn’t easy, especially without that massive Google paycheque to
+fund new initiatives. It’s a classic chicken-and-egg dilemma.
+
+Can Mozilla weather the storm? You tell us.
+
+This Day in Financial History 📜
+
+15th of August, 1972 ― The birth of Indian PIN (Postal Index Number) codes
+
+Ever wondered how letters, money and parcels were sent in India before the PIN
+code system? Trust us, it was a real headache.
+
+With over 23,000 post offices in independent India
+[https://indianexpress.com/article/explained/explained-pin-code-history-independence-day-8090323/] 
+and a rapidly growing network, sorting mail was a herculean task. Postal mail
+sorters had to manually remember
+[https://www.hindustantimes.com/india-news/from-the-archives-govt-launches-pin-codes-for-quicker-easier-deliveries-101723833645503.html] 
+every post office, sub-office and area. And if that wasn’t challenging enough,
+some places shared the same name across different states. Take Ashoknagar, for
+example. It exists in both Karnataka’s Mangaluru city and is also a town in West
+Bengal. Incomplete addresses only added to the confusion, leading to delays and
+a higher risk of undelivered mail.
+
+That’s why, on this day, India introduced the PIN code system. This simple
+6-digit code
+[https://economictimes.indiatimes.com/nation-world/here-is-how-your-pin-code-is-decided/untitled-4-png/slideshow/57889805.cms] 
+transformed the postal service. The first digit indicates the region (Northern,
+Eastern, Western, Southern) or the number 9 for the Army Postal Service. The
+second digit points to the sub-region, the third to the sorting district, and
+the last three digits to the specific post office.
+
+The mastermind behind this — Shriram Bhikaji Velankar, was probably inspired by
+similar systems in other countries like Germany, Singapore and the US. He was a
+senior member of the Posts and Telegraphs Board and also held a position in the
+Union Ministry of Communications.
+
+Fun fact: The UK didn’t get its postal codes until 1974
+[https://www.thehindu.com/opinion/op-ed/pin-code-50-years/article65821965.ece],
+two years after India.
+
+The introduction of PIN codes didn’t just speed up the sorting process but also
+slashed the chances of letters going undelivered. The Post Office even started 
+rejecting letters
+[https://timesofindia.indiatimes.com/city/ahmedabad/postage-stamps-cancellation-marks-reveal-history-of-pin-codes/articleshow/94905468.cms] 
+without PIN codes, stamping them with a clear message ― ‘PIN before you post’.
+To spread the word further, it rolled out special postage stamps promoting PIN
+code awareness.
+
+And you could say that this push for PIN codes killed two birds with one stone.
+Not only did it streamline mail delivery, but it also strengthened India’s 
+economic fabric
+[https://frontline.thehindu.com/economy/the-unsung-hero-of-indias-economic-rise-might-surprise-you-post-office/article67877868.ece]
+.
+
+That’s because the Post Office, with its vast network of postmasters, was one of
+the first Indian organisations to encourage the habit of saving among Indians.
+With a more reliable mail system in place, it could easily spread awareness
+about postal savings and life insurance, marketing new savings products through
+postage stamps. A higher rate of successful deliveries also meant a broader
+reach, making PIN codes a crucial tool for both logistics and financial literacy
+in India.
+
+Even today, PIN codes are far from obsolete. Whether it’s India Post or private
+logistics companies, PIN codes make sure that your online orders land at the
+right doorstep.
+
+So yeah, it just goes to show how even after all these years, PIN codes are
+still going strong, keeping India’s economy ticking along!
+
+Readers Recommend 🗒️
+
+This week, our reader Chikki recommends reading Anxious People
+[https://www.goodreads.com/book/show/53799686-anxious-people], a book by Fredrik
+Backman. Well, if you’re not much of a reader you could watch it as a Netflix
+series too.
+
+It’s a story about a bank robbery gone wrong, where the robber escapes from the
+bank, inadvertently taking nine people hostage at an apartment. The situation
+evolves from a botched robbery to a tense hostage scenario, with the story
+exploring the dynamics and interactions among the people involved.
+
+Thanks for the rec, Chikki!
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winner of our previous weekly quiz. And the winner is… 
+🥁
+
+Suraj Sadashiv Serigar! Congratulations. Keep an eye on your inbox and we’ll get
+in touch with you soon to send over your Finshots merch. And for the rest of
+you, we've moved the quiz to our weekly wrapup. So make sure you answer all the
+questions correctly by 12 noon on August 24, 2024 (Saturday) and tune in here
+next week to check if you got lucky.
+
+Anyway, that’s it from us this week.
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20origin%20of%20Indian%20PIN%20codes%2C%20art%20lending%20and%20more.%20https%3A%2F%2Fditto.sh%2Fxpv9o1]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/aii5vp] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/shiaqn&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20origin%20of%20Indian%20PIN%20codes%2C%20art%20lending%20and%20more.]
+.
+--===============0252674820835747187==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/sFfUASRhPtsm7etuXax2X=
+pFliac=3D387"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 The story of PIN codes, art lending and more=E2=80=
+=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/pincode.jpg=
+" alt=3D"=F0=9F=8D=B3 The story of PIN codes, art lending and more=E2=80=A6=
+ | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Zepto is about to raise $310 million in new fu=
+nding. And that=E2=80=99s going to push its valuation up to nearly 1.5 time=
+s what it was just two months ago. Insane! We know.</p><p>So, what=E2=80=99=
+s behind this surge of cash for the quick commerce star? Is it a game chang=
+er or just another trend? If you have these questions too, we=E2=80=99ve ma=
+de a video that explains it all. Click =F0=9F=91=89=F0=9F=8F=BD <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fyoutu.be%2FeSpHtl_W=
+5-U/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/7S5o7fdS=
+NiubCPBBBlcenJvU66c=3D387" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">here</a> to check it out.</p><=
+p>With that out of the way, let=E2=80=99s skip to the rest of the edition.<=
+/p><p>Can you imagine junk food stepping up to promote the Indian governmen=
+t=E2=80=99s mission to boost awareness about millets? Sounds crazy, right?<=
+/p><p>India has caught onto the magic of superfoods like jowar, bajra and r=
+agi. These ancient grains pack a punch with a lower glycemic index than our=
+ usual staples like rice and wheat. And that=E2=80=99s a big deal since Ind=
+ia is known as the diabetes capital of the world. In case you=E2=80=99re wo=
+ndering, the glycemic index measures how much a food spikes your blood suga=
+r levels. Plus, millets are eco-friendly too. They require just 20% of the =
+water that rice cultivation guzzles down.</p><p>With all these perks, it=E2=
+=80=99s no surprise that India even got the UN (United Nations) to declare =
+2023 as the =E2=80=9C<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ffinshots.in%2Farchive%2Fits-millet-time%2F/1/01000191639148af-=
+9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/ZrgSnSGKPyV9AWzxlSI6uTkMr58=3D3=
+87" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">International Year of Millets</a>=E2=80=9D.</p><p>And=
+ now, creative minds across the country are finding fun ways to get the mes=
+sage out, especially to kids and young folks.</p><p>This week for instance,=
+ Sharandeep Singh, aka <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fcons-products%2Ffo=
+od%2Fburger-chachu-and-grand-mercure-unveil-allegedly-worlds-largest-112-kg=
+-gold-leaf-veggie-burger%2Farticleshow%2F112516096.cms/1/01000191639148af-9=
+af65943-0189-48f3-9a6f-38ba76ce0edd-000000/375qo7Rl9HoXGKtvWI2mPSJ68Fw=3D38=
+7" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">Burger Chachu</a> (Burger Uncle), teamed up with Agra=
+=E2=80=99s Hotel Grand Mercure to craft the world=E2=80=99s largest burger,=
+ which is an eye-popping 112 kilos!</p><p>But here=E2=80=99s the kicker. Th=
+is vegetarian burger has its buns made from=E2=80=A6 you guessed it=E2=80=
+=A6 jowar, bajra and ragi. They didn=E2=80=99t just make a massive burger, =
+they made a statement.</p><p>And the best part? They handed out slices to 2=
+00 kids, showing them that even something as =E2=80=9Cnon-traditional=E2=80=
+=9D as a burger can be healthy.</p><p>We bet the kids relished every bite. =
+After all, it=E2=80=99s not every day you get a taste of creativity like th=
+at, eh?</p><p><strong>Here's a soundtrack to put you in the mood =F0=9F=8E=
+=B5</strong></p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3D14eISjhgmLQ/1/01000191639148af-9af=
+65943-0189-48f3-9a6f-38ba76ce0edd-000000/4jvLepsDoZo0TK3INpH7JgZqpfM=3D387"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Karukara</a> by Avial</p><p>Now, let=E2=80=99s get crack=
+ing!</p><p><strong>What caught our eye this week =F0=9F=91=80</strong></p><=
+p><em>Art that pays =E2=80=95 How art is helping rich Americans get big loa=
+ns</em></p><p>Banks in the US are tapping into a unique lending trend. They=
+=E2=80=99re handing out loans against paintings as collateral. Yes, you rea=
+d that right!</p><p>Despite a dip in art prices, <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticle=
+s%2F2024-08-16%2Fthe-rich-can-t-sell-their-art-so-they-re-borrowing-against=
+-it/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/ZvX3U7sl=
+xeShtSIJbykTkL11RaM=3D387" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">art lending</a> is thriving.</=
+p><p>That=E2=80=99s because, during the pandemic, people couldn=E2=80=99t s=
+pend money on travel and experiences. So at least the <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fopinion%2=
+Farticles%2F2022-05-20%2Fart-as-an-investment-still-worthwhile-amid-market-=
+volatility/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/j=
+aa1yW-5tiPDiVywEnQLp2Eg_Y8=3D387" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">rich folks had some ext=
+ra cash</a> to spend on stuff like real estate whose prices were down. They=
+ invested in new homes and needed art to decorate them. And this surge in d=
+emand from a small subset of affluent folks drove art prices up.</p><p>For =
+example, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.forbes.com%2Fsites%2Fcarlieporterfield%2F2022%2F05%2F09%2Fandy-warhols=
+-195-million-portrait-of-marilyn-monroe-breaks-record-for-most-expensive-am=
+erican-artwork%2F/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-0=
+00000/wP7zwprE7bKI-GuQ9Esq7zf74aA=3D387" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Andy Warhol=E2=
+=80=99s Marilyn Monroe painting</a> sold for a staggering $195 million in 2=
+022, setting a record for the most expensive American artwork. And Ernie Ba=
+rnes=E2=80=99 =E2=80=98<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fdeadline.com%2F2022%2F05%2Fernie-barnes-sugar-shack-painting=
+-good-times-marvin-gaye-1235023123%2F/1/01000191639148af-9af65943-0189-48f3=
+-9a6f-38ba76ce0edd-000000/k-f3gEhKB2appfm8TWIogMTdR-g=3D387" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">Sugar Shack</a>=E2=80=99 which featured in Good Times, a 1974 sitcom, f=
+etched $15 million. That=E2=80=99s a staggering 76 times what Christie=E2=
+=80=99s auction house had originally expected it to sell for!</p><p>But thi=
+ngs have shifted since the peak of the pandemic. The US Federal Reserve has=
+ been steadily raising interest rates to cool down inflation, which essenti=
+ally means there=E2=80=99s too much money floating around. This move has ma=
+de loans pricier.</p><p>So banks are now turning to the wealthy to attract =
+more business by highlighting the perks of art lending. This means that ric=
+h folks can use their high-value art as collateral to borrow money. It=E2=
+=80=99s a smart way to fund home improvements or business ventures. Plus, a=
+rt lending is a handy tool for estate planning in the US. When someone pass=
+es away, their estate often faces taxes before assets are distributed. And =
+if cash is tight but the estate includes valuable art, borrowing against it=
+ can help cover those taxes.</p><p>Art lending also offers benefits over tr=
+aditional loans. The interest rates can be lower and the value of art tends=
+ to be more stable than other volatile assets like stocks. So, borrowers ca=
+n typically secure about 50% of their artwork=E2=80=99s value.</p><p>That=
+=E2=80=99s why art-backed loans are on the rise. In 2023, the market hit ab=
+out $32 billion and is expected to touch the <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.artbasel.com%2Fstories%2Fart-marke=
+t-loans-2024/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000=
+/PEyxeA1dqUIvjKhNHnOp42gYpvA=3D387" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">$40 billion</a> mark =
+by 2025, even though art prices are dropping. Auction houses like Christie=
+=E2=80=99s, Sotheby=E2=80=99s and Phillips in fact, are getting less than h=
+alf of what they did in 2022 for artwork.</p><p>So since selling art isn=E2=
+=80=99t as profitable right now, rich folks are opting to use their art as =
+collateral for loans. That=E2=80=99s how even in a weak art market, art len=
+ding is proving to be a smart move, helping the wealthy stay liquid while w=
+aiting for their art=E2=80=99s value to bounce back.</p><p>It=E2=80=99s an =
+interesting win-win strategy that keeps their assets working for them!</p><=
+p><strong>Infographic =F0=9F=93=8A=EF=B8=8F</strong></p><!--kg-card-begin: =
+image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.fin=
+shots.app/images/2024/08/Statewise-GST-Collection-April-24.png" class=3D"kg=
+-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width:7=
+00px" height=3D"auto"></figure><!--kg-card-end: image--><p><strong>This did=
+n=E2=80=99t make the cut =E2=9C=82=EF=B8=8F</strong></p><p>On Tuesday, we t=
+alked about the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Ffinshots.in%2Farchive%2Fsearch-engine-wars-intensifying-google-mono=
+poly-apple-microsoft-bing-duckduckgo%2F/1/01000191639148af-9af65943-0189-48=
+f3-9a6f-38ba76ce0edd-000000/X8LttHm4TcYWY5LTz-LpB9zhp1M=3D387" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">search engine wars heating up</a>. Thanks to the latest antitrust law=
+suit that might finally take a swing at Google=E2=80=99s search engine mono=
+poly. Google has been accused of using some pretty shady tactics to keep co=
+mpetitors out of the game, and if the lawsuit goes south for the Big Tech g=
+iant, it could mean big changes. Maybe even a breakup!</p><p>But it=E2=80=
+=99s not just Google itself that could take a hit from this. There=E2=80=99=
+s another major casualty in the mix. We=E2=80=99re talking about <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.fastcompany.co=
+m%2F91167564%2Fmozilla-wants-you-to-love-firefox-again/1/01000191639148af-9=
+af65943-0189-48f3-9a6f-38ba76ce0edd-000000/PH6_NJCyQ8tEvuP_4an72v313dQ=3D38=
+7" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">Mozilla</a>.</p><p>Mozilla is actually a <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffoundation.mozilla.or=
+g%2Fen%2Fwho-we-are%2F/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0=
+edd-000000/87ikqoDxBo2-kf8BmiU3xF7aj18=3D387" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">non-profit =
+foundation</a> born out of a community-driven open-source project in 1998. =
+It was created to give users more choice and control online. That=E2=80=99s=
+ exactly why its for-profit arm, Mozilla Corporation, launched Firefox in 2=
+002 to challenge Microsoft=E2=80=99s Internet Explorer (IE). With features =
+like tabbed browsing and pop-up blocking, Firefox quickly became a favourit=
+e, snatching away nearly a third of the browser market share at its peak in=
+ 2010, from <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.visualcapitalist.com%2Finternet-browser-market-share%2F/1/010001916=
+39148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/KMZpp06iYSiAijZ6csAeTHR=
+XsQs=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">IE=E2=80=99s 95% dominance</a> back in 2004.<=
+/p><p>But as the browser wars intensified and Google Chrome took the lead, =
+Mozilla had to look for new revenue streams to survive. They tried things l=
+ike VPN (Virtual Private Network) services and email masking, but those ven=
+tures didn=E2=80=99t quite take off.</p><p>And to stay afloat, Mozilla had =
+to lean heavily on Google. For context, a whopping 86% of Mozilla=E2=80=99s=
+ 2022 revenue came from a single source =E2=80=94 Google. The tech giant pa=
+ys Mozilla to keep Google Search as the default search engine on Firefox. I=
+n 2022 alone, that amounted to <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Ffortune.com%2F2024%2F08%2F05%2Fmozilla-firefox-bigge=
+st-potential-loser-google-antitrust-search-ruling%2F/1/01000191639148af-9af=
+65943-0189-48f3-9a6f-38ba76ce0edd-000000/po8YV0M6q732h98lygHU81eAKqk=3D387"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">$510 million out of Mozilla=E2=80=99s total $593 million=
+</a> in revenue.</p><p>Now, if this revenue stream were to vanish because o=
+f an unfavourable ruling against Google in the antitrust case, Mozilla migh=
+t have to cosy up to a rival like Microsoft=E2=80=99s Bing or scramble to d=
+iversify its services.</p><p>But diversifying isn=E2=80=99t easy, especiall=
+y without that massive Google paycheque to fund new initiatives. It=E2=80=
+=99s a classic chicken-and-egg dilemma.</p><p>Can Mozilla weather the storm=
+? You tell us.</p><p><strong>This Day in Financial History =F0=9F=93=9C</st=
+rong></p><p><em>15th of August, 1972 =E2=80=95 The birth of Indian PIN (Pos=
+tal Index Number) codes</em></p><p>Ever wondered how letters, money and par=
+cels were sent in India before the PIN code system? Trust us, it was a real=
+ headache.</p><p>With <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Findianexpress.com%2Farticle%2Fexplained%2Fexplained-pin-code-=
+history-independence-day-8090323%2F/1/01000191639148af-9af65943-0189-48f3-9=
+a6f-38ba76ce0edd-000000/LKSKmAHqw9ozOf03QLGYc_h6irk=3D387" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">over 23,000 post offices in independent India</a> and a rapidly growing n=
+etwork, sorting mail was a herculean task. Postal mail sorters had to <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustan=
+times.com%2Findia-news%2Ffrom-the-archives-govt-launches-pin-codes-for-quic=
+ker-easier-deliveries-101723833645503.html/1/01000191639148af-9af65943-0189=
+-48f3-9a6f-38ba76ce0edd-000000/3BHkDSSmLpmwiUCQD_5pZuKbEzI=3D387" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">manually remember</a> every post office, sub-office and area. And =
+if that wasn=E2=80=99t challenging enough, some places shared the same name=
+ across different states. Take Ashoknagar, for example. It exists in both K=
+arnataka=E2=80=99s Mangaluru city and is also a town in West Bengal. Incomp=
+lete addresses only added to the confusion, leading to delays and a higher =
+risk of undelivered mail.</p><p>That=E2=80=99s why, on this day, India intr=
+oduced the PIN code system. This <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnation-world%2Fhere=
+-is-how-your-pin-code-is-decided%2Funtitled-4-png%2Fslideshow%2F57889805.cm=
+s/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/CmZRk0ctMl=
+RHnDBg-kuVZZogDcs=3D387" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">simple 6-digit code</a> transfor=
+med the postal service. The first digit indicates the region (Northern, Eas=
+tern, Western, Southern) or the number 9 for the Army Postal Service. The s=
+econd digit points to the sub-region, the third to the sorting district, an=
+d the last three digits to the specific post office.</p><p>The mastermind b=
+ehind this =E2=80=94 Shriram Bhikaji Velankar, was probably inspired by sim=
+ilar systems in other countries like Germany, Singapore and the US. He was =
+a senior member of the Posts and Telegraphs Board and also held a position =
+in the Union Ministry of Communications.</p><p><em>Fun fact: The UK didn=E2=
+=80=99t get its postal codes until <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fopinion%2Fop-ed%2Fpin-code-50=
+-years%2Farticle65821965.ece/1/01000191639148af-9af65943-0189-48f3-9a6f-38b=
+a76ce0edd-000000/gNpGVXaoeeWF65X_35wSkygLWGo=3D387" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">1974<=
+/a>, two years after India.</em></p><p>The introduction of PIN codes didn=
+=E2=80=99t just speed up the sorting process but also slashed the chances o=
+f letters going undelivered. The Post Office even started <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.c=
+om%2Fcity%2Fahmedabad%2Fpostage-stamps-cancellation-marks-reveal-history-of=
+-pin-codes%2Farticleshow%2F94905468.cms/1/01000191639148af-9af65943-0189-48=
+f3-9a6f-38ba76ce0edd-000000/QS1uc4HjBEdMrx8UQVc4sxXKN9Y=3D387" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">rejecting letters</a> without PIN codes, stamping them with a clear m=
+essage =E2=80=95 =E2=80=98PIN before you post=E2=80=99. To spread the word =
+further, it rolled out special postage stamps promoting PIN code awareness.=
+</p><p>And you could say that this push for PIN codes killed two birds with=
+ one stone. Not only did it streamline mail delivery, but it also strengthe=
+ned India=E2=80=99s <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Ffrontline.thehindu.com%2Feconomy%2Fthe-unsung-hero-of-indias-ec=
+onomic-rise-might-surprise-you-post-office%2Farticle67877868.ece/1/01000191=
+639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/Z0GTa7PN9kbFDHShLztmzR=
+ca1p0=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">economic fabric</a>.</p><p>That=E2=80=99s be=
+cause the Post Office, with its vast network of postmasters, was one of the=
+ first Indian organisations to encourage the habit of saving among Indians.=
+ With a more reliable mail system in place, it could easily spread awarenes=
+s about postal savings and life insurance, marketing new savings products t=
+hrough postage stamps. A higher rate of successful deliveries also meant a =
+broader reach, making PIN codes a crucial tool for both logistics and finan=
+cial literacy in India.</p><p>Even today, PIN codes are far from obsolete. =
+Whether it=E2=80=99s India Post or private logistics companies, PIN codes m=
+ake sure that your online orders land at the right doorstep.</p><p>So yeah,=
+ it just goes to show how even after all these years, PIN codes are still g=
+oing strong, keeping India=E2=80=99s economy ticking along!</p><p><strong>R=
+eaders Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>This week, our reader=
+ Chikki recommends reading <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F53799686-anxious-peopl=
+e/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/ZaIcBG6F7K=
+yoJnJH6VksehdHxz4=3D387" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">Anxious People</a>, a book by Fr=
+edrik Backman. Well, if you=E2=80=99re not much of a reader you could watch=
+ it as a Netflix series too.</p><p>It=E2=80=99s a story about a bank robber=
+y gone wrong, where the robber escapes from the bank, inadvertently taking =
+nine people hostage at an apartment. The situation evolves from a botched r=
+obbery to a tense hostage scenario, with the story exploring the dynamics a=
+nd interactions among the people involved.</p><p>Thanks for the rec, Chikki=
+!</p><p><strong>Finshots Weekly Quiz =F0=9F=A7=A9</strong></p><p>It=E2=80=
+=99s time to announce the winner of our previous weekly quiz. And the winne=
+r is=E2=80=A6<strong> =F0=9F=A5=81</strong></p><p><strong>Suraj Sadashiv Se=
+rigar!</strong> Congratulations. Keep an eye on your inbox and we=E2=80=99l=
+l get in touch with you soon to send over your Finshots merch. And for the =
+rest of you, we've moved the quiz to our weekly wrapup. So make sure you an=
+swer all the questions correctly by 12 noon on August 24, 2024 (Saturday) a=
+nd tune in here next week to check if you got lucky.</p><p>Anyway, that=E2=
+=80=99s it from us this week.</p><p>Until then, don=E2=80=99t forget to tel=
+l us what you thought of today=E2=80=99s newsletter. And send us your book,=
+ music, business movies, documentaries or podcast recommendations. We=E2=80=
+=99ll feature them in the newsletter! Just hit reply to this email (or if y=
+ou=E2=80=99re reading this on the web, drop us a message: <a href=3D"mailto=
+:morning@finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">morning@finshots.in</a>).</p><p>=F0=
+=9F=96=96=F0=9F=8F=BD</p><p><em>Don't forget to share this edition on <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.=
+com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520w=
+e%2520talk%2520about%2520the%2520origin%2520of%2520Indian%2520PIN%2520codes=
+%252C%2520art%2520lending%2520and%2520more.%2520https%253A%252F%252Fditto.s=
+h%252Fxpv9o1/1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000=
+/g3aeBUe-SfM4GNjqeikWk9qbgx0=3D387" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Faii5vp/1/0100=
+0191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/w1QA7ITWiZeplngcso=
+XBxm6eZSk=3D387" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3F=
+url=3Dhttps:%2F%2Fditto.sh%2Fshiaqn%26via=3Dfinshots%26text=3DA%2520Sunny%2=
+520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520the%2520=
+origin%2520of%2520Indian%2520PIN%2520codes%252C%2520art%2520lending%2520and=
+%2520more./1/01000191639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/z=
+c-pByMdWn05nMCTk-duoKqbR54=3D387" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191639148af-9af65943-0189-48f3-9a=
+6f-38ba76ce0edd-000000/P-izZtShk3nibSyhyWir3TDpdbw=3D387" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191639148af-9af65943-0189-48f=
+3-9a6f-38ba76ce0edd-000000/-5kdOlA5xI-xP5SzhF5O5EVzVw8=3D387" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019163=
+9148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/A7O5NZEMa29MJVlrE-xf8zDn=
+ygc=3D387" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F943ffa6a-c908-4925-8774-6d6776fd5377%2F/1/010001=
+91639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/7Mbwf-mCU0rVKuz83OpL=
+FOKdGxw=3D387" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91639148af-9af65943-0189-48f3-9a6f-38ba76ce0edd-000000/5cA4k2j9qRxPyl6mXH2m=
+RoBHIQ0=3D387" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0252674820835747187==--

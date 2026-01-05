@@ -1,0 +1,608 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp2017088pzb;
+        Sat, 16 Nov 2024 19:41:09 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGVzBm8/0uIlfWqM4B6emee210Lw6xsUIyX+G2xX3baVzyRJzf7h4w1wBL2exen4nEIocgB
+X-Received: by 2002:a05:622a:4186:b0:458:3116:f06d with SMTP id d75a77b69052e-46363e0aeddmr112605211cf.22.1731814868933;
+        Sat, 16 Nov 2024 19:41:08 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1731814868; cv=none;
+        d=google.com; s=arc-20240605;
+        b=I9bU8yE7roAtR6eHU4hS5kRQ+QpypYBZTPZiFM3ObVm+RyTADfazF9+pxniK4ikpGA
+         fwUrbO+XOGfQdqO9p9XdaA3qGXGI7p+iFJOLZDXmQpyjNXK2c+vgCUVuhn+HT7wpaWF9
+         gLj22faWWDx5VLtyQ2UAdOB6Hn/2d+rWarYCygmQeMMAKChnkeP5HnV0fGjr/PEYWQEs
+         qJUqk+or5swdhZYC0DEBJj8Wjbkqb8AkS/A4drd8lAVkdLW+eI1b+zlwvu3nJ0v4vSGM
+         X6EGIi3DTbcfTFG9ZhUQVfakWN9W1xRlWErttIM+nAXu581iti3eJqrWUP3yFzfYkDUV
+         v8vw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=ddBs9topj1vKHAZGhV73N4Hqtro+ceHWdH+/ehG7DRg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=hEfjzd8Q6Jjex708ok1Btsw1cn0CNxa2ygLNc/25WITls+/0icrxzlXwC3bYxHzxWT
+         JaJjlvCkFQOqlA2z9x5FD58we3ljOXKMovYjtDMahpUj3g3ZWCimkzHhtCorUtfScYOS
+         qCppW8NAln4gZ6NzWN1K3rXeQLXJaGjxHXCWgX75X3+Iq7GbE6RSicXhKpM1Hc7Vr+Dc
+         x8j2hy+Aq2ag5f93zF1U7kAcJ27aP4k2xFdQiBmyX8Y+gIIUg5uahePoppxNDRtj8nS7
+         RceJkRGoG/pe2+7uAvytpbhMcbmdPl8VJxAYrP9jOmhZNVQ2lT8wwwrADzTZHt4sUVvO
+         uP6A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SYFVqpdg;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=NB41EDtU;
+       spf=pass (google.com: domain of 010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@mailer.finshots.in
+Return-Path: <010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-4635ab5761esi72710091cf.625.2024.11.16.19.41.08
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 16 Nov 2024 19:41:08 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SYFVqpdg;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=NB41EDtU;
+       spf=pass (google.com: domain of 010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1731814868;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=sL/f27y3EoepIadaQkTLlQ1OoV24VNzIE2/1PKvE2VE=;
+	b=SYFVqpdgAMzMV9yeMRMw5JAR2mUx+9RWxfGVdBq8ffKL2xhj8wYAoiblWK4+yRh+
+	Kb7Xb1w8BsEGbh+5wh+Plab/e8FnD9983I6ixE07KGKr9/CREJS6YasoUCKRyTI7Fj/
+	l774R9ZmxjrSLrWrq9V+2xbU18HtfQAPQXrEzpA4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1731814868;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=sL/f27y3EoepIadaQkTLlQ1OoV24VNzIE2/1PKvE2VE=;
+	b=NB41EDtUpS4zArhx2fj2WmU98YBPqwovphBuQVFjuDSRuBujuYwY9EEdgJvDk+ZZ
+	oTWWuTsq0D/WNoaiNVQRTXelmUqf1ZS7IL/hVwXGVTR3+Uk0G78Kl2bp2arU6v8PDTM
+	x63U7//NbHwvzXmFsDQN12w0k+/9/85Z+fnr+ANg=
+Content-Type: multipart/alternative;
+ boundary="===============1105032492367439208=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Bacterial_computers=2C_buying_air_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 17 Nov 2024 03:41:08 +0000
+Message-ID: <010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.17-23.251.230.210
+
+--===============1105032492367439208==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Forget fridge magnets and postcards from your vacations. What if your next
+souvenir was a literal breath of fresh air?
+
+Well, that’s exactly what a company is offering with its ‘100% authentic air’
+from Italy’s Lake Como, sealed in a can for €9.90 (about ₹900).1
+
+Yup! That’s right.
+
+Lake Como’s scenic allure now comes bottled up for you to inhale back home. It’s
+labelled as a luxurious souvenir, one you would struggle to find.
+
+But let’s pause for a second and think. Is this genius or simply ridiculous?
+
+It’s funny to think of a “souvenir” that’s basically a puff of air. But isn’t
+there something poetic about bottling up fresh air and selling it as a luxury
+when clean air is becoming scarce?
+
+Maybe it’s a subtle commentary on the scarcity of clean air in our world today,
+a nod to the dystopian idea that we might one day need to buy every breath.
+
+While Lake Como’s fresh air might seem like a gimmick, it also makes us wonder
+how this could evolve into something more. Could we soon see Himalayan air in
+cans sold in Delhi markets? A premium product for those tired of smoggy skies?
+
+We know it sounds absurd, but maybe a souvenir could transform into a business
+if our air quality continues to deteriorate. After all, we’re already doing it
+with water ― packing it up in bottles and selling it at a premium.
+
+See, the act of capturing air in a can and labelling it as something worth
+buying says a lot about the nature of souvenirs and nostalgia itself. It’s not
+really about the object, it’s about the memory, the experience, and the feeling
+you want to keep alive. The can is a physical token, sure, but it’s the stories
+around it that make it valuable — “This is air from where George Clooney lives!”
+or “From that gorgeous Italian lakeside… remember?”
+
+Is it silly? Sure, for some.2 But it’s also strangely charming. 
+
+It makes us reflect on how ideas, no matter how simple or absurd, can become
+desirable products. It shows how we monetise experiences and how our consumption
+narratives are evolving. Perhaps that’s what makes this can of air so appealing.
+
+Here's a soundtrack to put you in the mood 🎵
+
+Collage Kolkata [https://www.youtube.com/watch?v=-QhqsdwWKm4] by Drishtikone
+
+Thanks for this lovely and nostalgic rec, Yash Sethi!
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Bacteria are now maths wizards, and the day isn't far off when they'll power
+computers!
+
+Yup, you read that right.
+
+Scientists at Kolkata’s Saha Institute of Nuclear Physics, led by synthetic
+biologist Sangram Bagh have been building smart bacteria that can solve problems
+like determining if a number is prime or if a letter is a vowel!3
+
+And how are they doing this, you ask?
+
+Well, to begin with, they’ve inserted “genetic circuits” into bacteria that work
+like tiny computers. These circuits are triggered by chemical signals, just like
+how computers use electrical signals (think ones and zeroes). By combining
+different bacteria with various circuits, they’ve created bacterial “brains”
+that work together to tackle problems.
+
+For example, to check if 7 is a prime number (a number divisible only by 1 and
+itself), scientists use binary code with chemicals. And they’ve programmed the
+bacteria in such a way that when they ask a question in binary code, the
+bacteria glow green if the answer is "yes" (number is prime), or red if the
+answer is "no" (not prime). When they tested 7, the bacteria lit up green!
+
+And that folks, is called bacterial computing. And it’s not just some quirky
+science experiment. If bacterial computers take off, they could have huge
+potential.
+
+They could recognise early-stage cancer or deliver local treatments before
+tumours even form. Plus, they use way less energy than traditional computers,
+which is a big win considering how much power and resources go into silicon
+chips.
+
+Not just that. Mimicking the brain’s neural networks, these bacteria could help
+us understand how intelligence works and spark new ideas for AI.
+
+So, who knows? In a few decades, bacterial-powered computers might be a real
+thing!
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+17th of November 1869 ― The Suez Canal formally opened for trade
+
+On this day, the Suez Canal opened its waters to the world, changing the way we
+trade forever.
+
+The Suez Canal, a 193-kilometre artificial waterway, connects the Mediterranean
+to the Red Sea, offering the shortest maritime route between the Indian and
+Atlantic Oceans.4 Before its existence, ships had to take a long, costly detour
+around the southern tip of Africa (the Cape of Good Hope), which meant longer
+journeys and higher expenses.
+
+Now, the idea of linking these seas isn’t new. It goes back to the 12th century
+under the Egyptian Pharaohs.5 But it was French diplomat Ferdinand de Lesseps,
+working alongside Sa’id Pasha of the Ottoman Empire (present day Turkey), who
+kickstarted the project in 1859. The massive task involved over 1.5 million
+workers with just hand tools. Construction picked up steam, literally, in the
+final years, with steam-powered machinery speeding things up.
+
+The Canal slashed transit times between Europe and India from 4 months to just
+30 days, making Egypt a bustling hub for global commerce. That attracted
+merchants from all over, including Sindhis from the Bombay Presidency, who used
+Egypt’s free ports to export Indian silks, jewellery and handicrafts, sparking
+an economic boom.
+
+Fast forward to 2019, the Suez Canal hit record traffic, moving over a billion
+tonnes of cargo. India played a huge part in this, with 17% of goods headed for
+Indian ports, and 12% of cargo originating from India.6
+
+The impact doesn’t stop there. Today, the Suez Canal is a crucial lifeline for
+global trade. It handles about 15% of maritime trade, moving everything from oil
+to consumer goods. In 2023, it raked in a record-breaking $9.4 billion in
+revenue for Egypt!
+
+But with so much of the world’s trade relying on it, and global conflicts
+disrupting cargo along this vital route, there are now plans to create new Suez
+Canal-like routes. Let’s see what the future holds. Fingers crossed.
+
+Readers Recommend 🗒️
+
+This week, our reader Seshu C L recommends reading Bad Blood
+[https://www.goodreads.com/book/show/37976541-bad-blood] by John Carreyrou.
+
+It’s a non-fiction inside story about Elizabeth Holmes, the founder and CEO of
+Theranos, whose startup promised to revolutionise the medical industry with a
+machine that would make blood tests faster and easier.
+
+The only problem?
+
+It was all a fraud that misled investors, FDA officials, and even Theranos’ own
+employees! And it’s written by the journalist who first broke the story and
+relentlessly pursued the truth to uncover the mystery behind this farce.
+
+And if you haven’t heard of Theranos and Elizabeth Holmes yet, you can catch up
+with a quick read here
+[https://finshots.in/archive/the-rise-and-fall-of-theranos/], where we’ve
+written about it too.
+
+Thanks for the rec Seshu!
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winners of our last two weekly quizzes. And the
+winners are…🥁
+
+Akash Dixit. Congratulations! Keep an eye on your inbox and we’ll get in touch
+with you soon to send over your Finshots merch. And for the rest of you, we’ve
+moved the quiz to our weekly wrapup. So make sure you answer all the questions
+correctly by 12 noon on November 23, 2024 (Saturday) and tune in here next week
+to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20bacterial%20computers%2C%20buying%20air%20from%20Lake%20Como%20and%20more.%20https%3A%2F%2Fditto.sh%2F4kb0i0]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/fympw8] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/5k8kz4&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20bacterial%20computers%2C%20buying%20air%20from%20Lake%20Como%20and%20more.]
+.
+
+Sources: The Times of India [1
+[https://timesofindia.indiatimes.com/travel/travel-news/lake-como-in-a-can-you-can-now-bring-italys-100-authentic-air-as-souvenir/articleshow/115077634.cms]
+], Express [2
+[https://www.express.co.uk/news/world/1972297/Lake-como-selling-canned-air]],
+The Hindu [3
+[https://www.thehindu.com/sci-tech/science/saha-institute-kolkata-bacteria-solve-maths-problems-bactoneurons-intelligence/article68859080.ece]
+] [6
+[https://www.thehindu.com/data/17-pc-of-cargo-that-sailed-southbound-on-the-suez-canal-in-2019-went-to-indian-ports/article34214528.ece]
+], New Zealand Foreign Affairs & Trade [4
+[https://www.mfat.govt.nz/en/trade/mfat-market-reports/the-importance-of-the-suez-canal-to-global-trade-18-april-2021]
+], Nautilu Shipping [5 [https://www.nautilusshipping.com/suez-canal]]
+--===============1105032492367439208==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+33835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/blDyk_RgO1zXLeNH9r5j7=
+4vLLNE=3D400"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Bacterial computers, buying air and more=E2=80=A6</h=
+4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/Chip-2.png"=
+ alt=3D"=F0=9F=8D=B3 Bacterial computers, buying air and more=E2=80=A6 | Fi=
+nshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Forget fridge magnets and postcards from your =
+vacations. What if your next souvenir was a literal breath of fresh air?</p=
+><p>Well, that=E2=80=99s exactly what a company is offering with its =E2=80=
+=98100% authentic air=E2=80=99 from Italy=E2=80=99s Lake Como, sealed in a =
+can for =E2=82=AC9.90 (about =E2=82=B9900).<sup>1</sup></p><p>Yup! That=E2=
+=80=99s right.</p><p>Lake Como=E2=80=99s scenic allure now comes bottled up=
+ for you to inhale back home. It=E2=80=99s labelled as a luxurious souvenir=
+, one you would struggle to find.</p><p>But let=E2=80=99s pause for a secon=
+d and think. Is this genius or simply ridiculous?</p><p>It=E2=80=99s funny =
+to think of a =E2=80=9Csouvenir=E2=80=9D that=E2=80=99s basically a puff of=
+ air. But isn=E2=80=99t there something poetic about bottling up fresh air =
+and selling it as a luxury when clean air is becoming scarce?</p><p>Maybe i=
+t=E2=80=99s a subtle commentary on the scarcity of clean air in our world t=
+oday, a nod to the dystopian idea that we might one day need to buy every b=
+reath.</p><p>While Lake Como=E2=80=99s fresh air might seem like a gimmick,=
+ it also makes us wonder how this could evolve into something more. Could w=
+e soon see Himalayan air in cans sold in Delhi markets? A premium product f=
+or those tired of smoggy skies?</p><p>We know it sounds absurd, but maybe a=
+ souvenir could transform into a business if our air quality continues to d=
+eteriorate. After all, we=E2=80=99re already doing it with water =E2=80=95 =
+packing it up in bottles and selling it at a premium.</p><p>See, the act of=
+ capturing air in a can and labelling it as something worth buying says a l=
+ot about the nature of souvenirs and nostalgia itself. It=E2=80=99s not rea=
+lly about the object, it=E2=80=99s about the memory, the experience, and th=
+e feeling you want to keep alive. The can is a physical token, sure, but it=
+=E2=80=99s the stories around it that make it valuable =E2=80=94 =E2=80=9CT=
+his is air from where George Clooney lives!=E2=80=9D or =E2=80=9CFrom that =
+gorgeous Italian lakeside=E2=80=A6 remember?=E2=80=9D</p><p>Is it silly? Su=
+re, for some.<sup>2</sup> But it=E2=80=99s also strangely charming. </p><p>=
+It makes us reflect on how ideas, no matter how simple or absurd, can becom=
+e desirable products. It shows how we monetise experiences and how our cons=
+umption narratives are evolving. Perhaps that=E2=80=99s what makes this can=
+ of air so appealing.</p><p><strong>Here's a soundtrack to put you in the m=
+ood =F0=9F=8E=B5</strong></p><p><a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3D-QhqsdwWKm4/1/0100019=
+33835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/nG3TyPE-PqpxsVDpVjo2_=
+5minBw=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Collage Kolkata</a> by Drishtikone</p><p>Th=
+anks for this lovely and nostalgic rec, Yash Sethi!</p><p>Ready to roll?</p=
+><p><strong>What caught our eye this week =F0=9F=91=80</strong></p><p><em>B=
+acteria are now maths wizards, and the day isn't far off when they'll power=
+ computers!</em></p><p>Yup, you read that right.</p><p>Scientists at Kolkat=
+a=E2=80=99s Saha Institute of Nuclear Physics, led by synthetic biologist S=
+angram Bagh have been building smart bacteria that can solve problems like =
+determining if a number is prime or if a letter is a vowel!<sup>3</sup></p>=
+<p>And how are they doing this, you ask?</p><p>Well, to begin with, they=E2=
+=80=99ve inserted =E2=80=9Cgenetic circuits=E2=80=9D into bacteria that wor=
+k like tiny computers. These circuits are triggered by chemical signals, ju=
+st like how computers use electrical signals (think ones and zeroes). By co=
+mbining different bacteria with various circuits, they=E2=80=99ve created b=
+acterial =E2=80=9Cbrains=E2=80=9D that work together to tackle problems.</p=
+><p>For example, to check if 7 is a prime number (a number divisible only b=
+y 1 and itself), scientists use binary code with chemicals. And they=E2=80=
+=99ve programmed the bacteria in such a way that when they ask a question i=
+n binary code, the bacteria glow green if the answer is "yes" (number is pr=
+ime), or red if the answer is "no" (not prime). When they tested 7, the bac=
+teria lit up green!</p><p>And that folks, is called bacterial computing. An=
+d it=E2=80=99s not just some quirky science experiment. If bacterial comput=
+ers take off, they could have huge potential.</p><p>They could recognise ea=
+rly-stage cancer or deliver local treatments before tumours even form. Plus=
+, they use way less energy than traditional computers, which is a big win c=
+onsidering how much power and resources go into silicon chips.</p><p>Not ju=
+st that. Mimicking the brain=E2=80=99s neural networks, these bacteria coul=
+d help us understand how intelligence works and spark new ideas for AI.</p>=
+<p>So, who knows? In a few decades, bacterial-powered computers might be a =
+real thing!</p><p><strong>Infographic =F0=9F=93=8A</strong></p><!--kg-card-=
+begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://=
+cdn.finshots.app/images/2024/11/Zudio_Infographics2V.jpg" class=3D"kg-image=
+" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" =
+height=3D"auto"></figure><!--kg-card-end: image--><p><strong>This Day in Fi=
+nancial History =F0=9F=93=9C</strong></p><p><em>17th of November 1869 =E2=
+=80=95 The Suez Canal formally opened for trade</em></p><p>On this day, the=
+ Suez Canal opened its waters to the world, changing the way we trade forev=
+er.</p><p>The Suez Canal, a 193-kilometre artificial waterway, connects the=
+ Mediterranean to the Red Sea, offering the shortest maritime route between=
+ the Indian and Atlantic Oceans.<sup>4</sup> Before its existence, ships ha=
+d to take a long, costly detour around the southern tip of Africa (the Cape=
+ of Good Hope), which meant longer journeys and higher expenses.</p><p>Now,=
+ the idea of linking these seas isn=E2=80=99t new. It goes back to the 12th=
+ century under the Egyptian Pharaohs.<sup>5</sup> But it was French diploma=
+t Ferdinand de Lesseps, working alongside Sa=E2=80=99id Pasha of the Ottoma=
+n Empire (present day Turkey), who kickstarted the project in 1859. The mas=
+sive task involved over 1.5 million workers with just hand tools. Construct=
+ion picked up steam, literally, in the final years, with steam-powered mach=
+inery speeding things up.</p><p>The Canal slashed transit times between Eur=
+ope and India from 4 months to just 30 days, making Egypt a bustling hub fo=
+r global commerce. That attracted merchants from all over, including Sindhi=
+s from the Bombay Presidency, who used Egypt=E2=80=99s free ports to export=
+ Indian silks, jewellery and handicrafts, sparking an economic boom.</p><p>=
+Fast forward to 2019, the Suez Canal hit record traffic, moving over a bill=
+ion tonnes of cargo. India played a huge part in this, with 17% of goods he=
+aded for Indian ports, and 12% of cargo originating from India.<sup>6</sup>=
+</p><p>The impact doesn=E2=80=99t stop there. Today, the Suez Canal is a cr=
+ucial lifeline for global trade. It handles about 15% of maritime trade, mo=
+ving everything from oil to consumer goods. In 2023, it raked in a record-b=
+reaking $9.4 billion in revenue for Egypt!</p><p>But with so much of the wo=
+rld=E2=80=99s trade relying on it, and global conflicts disrupting cargo al=
+ong this vital route, there are now plans to create new Suez Canal-like rou=
+tes. Let=E2=80=99s see what the future holds. Fingers crossed.</p><p><stron=
+g>Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>This week, our rea=
+der Seshu C L recommends reading <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F37976541-bad-blo=
+od/1/010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/NU1-wAIzD=
+8K1TpdWAk8J6C1un1E=3D400" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">Bad Blood</a> by John Carreyrou=
+.</p><p>It=E2=80=99s a non-fiction inside story about Elizabeth Holmes, the=
+ founder and CEO of Theranos, whose startup promised to revolutionise the m=
+edical industry with a machine that would make blood tests faster and easie=
+r.</p><p>The only problem?</p><p>It was all a fraud that misled investors, =
+FDA officials, and even Theranos=E2=80=99 own employees! And it=E2=80=99s w=
+ritten by the journalist who first broke the story and relentlessly pursued=
+ the truth to uncover the mystery behind this farce.</p><p>And if you haven=
+=E2=80=99t heard of Theranos and Elizabeth Holmes yet, you can catch up wit=
+h a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffins=
+hots.in%2Farchive%2Fthe-rise-and-fall-of-theranos%2F/1/010001933835c514-762=
+10c87-4c34-4718-b1e8-9fd47ea9f116-000000/EmBFybyYqsqotUxt_AqMpz4jUjg=3D400"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">quick read here</a>, where we=E2=80=99ve written about i=
+t too.</p><p>Thanks for the rec Seshu!</p><p><strong>Finshots Weekly Quiz =
+=F0=9F=A7=A9</strong></p><p>It=E2=80=99s time to announce the winners of ou=
+r last two weekly quizzes. And the winners are=E2=80=A6=F0=9F=A5=81</p><p><=
+strong>Akash Dixit</strong>. Congratulations! Keep an eye on your inbox and=
+ we=E2=80=99ll get in touch with you soon to send over your Finshots merch.=
+ And for the rest of you, we=E2=80=99ve moved the quiz to our weekly wrapup=
+. So make sure you answer all the questions correctly by 12 noon on Novembe=
+r 23, 2024 (Saturday) and tune in here next week to check if you got lucky.=
+</p><p>Anyway, that=E2=80=99s it from us this week. We=E2=80=99ll see you n=
+ext Sunday!</p><p>Until then, don=E2=80=99t forget to tell us what you thou=
+ght of today=E2=80=99s newsletter. And send us your book, music, business m=
+ovies, documentaries or podcast recommendations. We=E2=80=99ll feature them=
+ in the newsletter! Just hit reply to this email (or if you=E2=80=99re read=
+ing this on the web, drop us a message: <a href=3D"mailto:morning@finshots.=
+in" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=8F=
+=BD</p><p><em>Don=E2=80=99t forget to share this edition on <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend=
+%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk=
+%2520about%2520bacterial%2520computers%252C%2520buying%2520air%2520from%252=
+0Lake%2520Como%2520and%2520more.%2520https%253A%252F%252Fditto.sh%252F4kb0i=
+0/1/010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/rTrwQngdVR=
+dYKW8dgrL8C7dbbuc=3D400" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareAr=
+ticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ffympw8/1/010001933835c51=
+4-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/AeF7sq4dgwHIHFOb563Nh-xtdsw=
+=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2F5k8kz4%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2=
+520Up%2520edition%2520where%2520we%2520talk%2520about%2520bacterial%2520com=
+puters%252C%2520buying%2520air%2520from%2520Lake%2520Como%2520and%2520more.=
+/1/010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/iqnmZvovGyH=
+ntqf_V1rTLdGHlYo=3D400" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">X</a>.</em></p><p><em>Sources: Th=
+e Times of India [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ftimesofindia.indiatimes.com%2Ftravel%2Ftravel-news%2Flake-como-in=
+-a-can-you-can-now-bring-italys-100-authentic-air-as-souvenir%2Farticleshow=
+%2F115077634.cms/1/010001933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-00=
+0000/M-gEXAn04lnL0UKhVvfDO3X1s3A=3D400" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">1</a>], Express [=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.expr=
+ess.co.uk%2Fnews%2Fworld%2F1972297%2FLake-como-selling-canned-air/1/0100019=
+33835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/DJryHRVQOV7A5oT01hvuU=
+RKZQMA=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">2</a>], The Hindu [<a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fsci-tech%2Fsc=
+ience%2Fsaha-institute-kolkata-bacteria-solve-maths-problems-bactoneurons-i=
+ntelligence%2Farticle68859080.ece/1/010001933835c514-76210c87-4c34-4718-b1e=
+8-9fd47ea9f116-000000/UxDTcoScAoFeX13yqUNeI4yIN6E=3D400" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+3</a>] [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.thehindu.com%2Fdata%2F17-pc-of-cargo-that-sailed-southbound-on-the-suez=
+-canal-in-2019-went-to-indian-ports%2Farticle34214528.ece/1/010001933835c51=
+4-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/6rHOYxxO4GsyZ2QFHYRHiHS98JY=
+=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">6</a>], New Zealand Foreign Affairs &amp; Trade [=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mfat=
+.govt.nz%2Fen%2Ftrade%2Fmfat-market-reports%2Fthe-importance-of-the-suez-ca=
+nal-to-global-trade-18-april-2021/1/010001933835c514-76210c87-4c34-4718-b1e=
+8-9fd47ea9f116-000000/IdPs44sLX3AUM5oiOhWLTBASyso=3D400" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+4</a>], Nautilu Shipping [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.nautilusshipping.com%2Fsuez-canal/1/010001933835c514-=
+76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/gEK52KUcurKrVXGrk5p3-kEQY_Q=3D4=
+00" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">5</a>]</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001933835c514-76210c87-4c34-4718-b1=
+e8-9fd47ea9f116-000000/0LaXb_9i8n5DJAJZ4wn2gUK9ww4=3D400" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001933835c514-76210c87-4c34-471=
+8-b1e8-9fd47ea9f116-000000/NBdJSpU3fk5Lqst2N4-g3MZKDE0=3D400" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019338=
+35c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/iZk5R77DH10BbwxcbDbSLaae=
+2tA=3D400" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F6ec59079-d62e-4ee2-835a-182ca842d993%2F/1/010001=
+933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/izpBslktMNKveO7GTTaK=
+vhIIaG4=3D400" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+933835c514-76210c87-4c34-4718-b1e8-9fd47ea9f116-000000/hkJc-wI0SAljFy61guqZ=
+VqGWsxk=3D400" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1105032492367439208==--

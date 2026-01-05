@@ -1,0 +1,532 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3692:b0:1ce:d89e:f2a5 with SMTP id s18csp4729214pze;
+        Thu, 7 Nov 2024 19:39:23 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IE0Exo7nl2AcxflgJIPdwtFqoz3qFBYW/Y3jJBCoSjs3ac7PVrI2poFFKgP/XPFnjtzXSpn
+X-Received: by 2002:a05:6214:3d97:b0:6cb:cee6:d834 with SMTP id 6a1803df08f44-6d39e1f1e1amr17455366d6.45.1731037163043;
+        Thu, 07 Nov 2024 19:39:23 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1731037163; cv=none;
+        d=google.com; s=arc-20240605;
+        b=aT/00aQdjScNQ6g63Y6FAvnUD9cV2cuF6rS3TkdDD6H6vbVTMwY1bUEScnabrBXM86
+         RtH5DS+KLUxW1W3mT+acEY//Z3bItfUjwxbsRtGjHzKbt7nysZarY1iGazZrHswzSE9m
+         uM4a36Iy6EU6atACnZCej58h0La6T3v5Br4yMeFKc/pCYGsqmu9u7dlw2GBSkW9f2dDe
+         B0HMmhIIM8+9V0GTsvN/2YYOCmyaGFVE0WXxv9GrJ4KmiYuhYOJdIU8TEjVLHQ3MirPB
+         lS8eH3dDionVb83NtmcKEcH8z5uY69+jdmJXVGWywd3ui3D15wHQH5/VmokbHUCp2Zuo
+         7UTA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=kSqJW1B+VTDb8NEsUth6byWo1f7M8tJjyqbsg9hRiBI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=bW4AuYlRGb60CIAUuuJWUgoKNz3WIUjgNkMmtYTIalAcZPA8Uwo13IBt2mFy3InraS
+         NDPXY9euXZ387oyG3iGciFii+w7MwnPu1vOQuMsSJW8QrxwxDMKBv6gTs0W+5c+7gf6I
+         TTayxSIyU7Ehe8AW0008ZJ6ylZKVtkK0LCzs3DGlVmEm+36FvFIPahNiqyLXFd9Xp3Ft
+         wUFCvyMiaITOA5XT3xJXIlK/CsIzLsrpHv45xc0dWX0RdegOt1tMqbMGsfz2LKlITalG
+         9d4rdjEgqhKAvDed5Qob2So8Qjt+e+x5ADatRJAnvCeF2xFOqfT1PflQEKHlp7lQJJYd
+         YViw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=RnnX3w9p;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=D6LIM1qQ;
+       spf=pass (google.com: domain of 0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@mailer.finshots.in
+Return-Path: <0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6d39620f524si31804176d6.13.2024.11.07.19.39.22
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 07 Nov 2024 19:39:23 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=RnnX3w9p;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=D6LIM1qQ;
+       spf=pass (google.com: domain of 0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1731037162;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=04iS6ZzJsqvCjsFRpujaI9J1beWpiyyfhc/divDIVMs=;
+	b=RnnX3w9p51PV+HLBMWzhufWr9mRS5VcxU7haiXyeRvB+i3uG1uxtFrzwN+fc1sOC
+	vNJGsFmuO6DRLq/9pC7e99cQOFpk7WYU/sRMPUBnNF2YKYu8o8pPZ2fau506He7k8EJ
+	ShGV/ymzpKSs+kXN53EShDe/2BggsbgBFQ7NpYjQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1731037162;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=04iS6ZzJsqvCjsFRpujaI9J1beWpiyyfhc/divDIVMs=;
+	b=D6LIM1qQfKODVmyhONlZhlZjegXbVOL9SEeK7hLBGOhp2kWQv8BSJpbEoJKPInat
+	miH0cHujhXmppQIVB8aE5gmm/lhCp7SQeGYydV8IYp3I5TJ6G0iac1aRG/7pDAITA9+
+	lk7+1GDiPHf4arhqmHqGL7L0hk5kyhBs88OgS5wc=
+Content-Type: multipart/alternative;
+ boundary="===============3810035752004078070=="
+MIME-Version: 1.0
+Subject: Why Trump likes tariffs
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 8 Nov 2024 03:39:22 +0000
+Message-ID: <0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.08-23.251.230.209
+
+--===============3810035752004078070==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Donald Trump, the next US president, is
+such a fan of tariffs.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+> “To me, the most beautiful word in the dictionary is ‘tariff.’ It’s my favorite
+word.”
+You’ve probably come across this quote making the rounds in the news. And it’s
+not hard to guess who said it, right? But just in case, it was Donald Trump, the
+soon-to-be President of the United States, in a recent interview with Bloomberg.
+
+And now that he’s won a second term, Trump’s fondness for tariffs — basically,
+extra taxes on goods countries export to the US, has people nervous, especially
+in India.
+
+Think about it. If Indian goods face higher taxes in the US, they’ll cost more
+for Americans. And when prices go up, people tend to buy less, which means
+demand often falls. So, Americans might choose to buy more US-made products
+instead, which would hurt India’s exports. This could slow down manufacturing of
+goods for exports and hit economic growth back home.
+
+So, it’s no wonder that there’s some worry. The recent dips in the Indian stock
+market are a pretty big hint.1
+
+But have you ever wondered why Trump loves tariffs so much?
+
+Actually, it might seem like Trump is all about tariffs. But he doesn’t really
+have a choice. He needs to love them because here’s the thing.
+
+During his campaign, Trump promised a lot to the working class. He vowed to keep
+the tax cuts from the Tax Cuts and Jobs Act (TCJA). This law gave the middle
+class some temporary tax relief, but most of the perks actually went to big
+companies and the wealthy. But since these benefits are set to expire by the end
+of 2025, Trump wants to keep them around.
+
+On top of that, Trump has grand plans for more tax cuts. He wants to give breaks
+to around 93 million Americans by eliminating income tax on things like tips,
+overtime pay and Social Security benefits. He’s also pushing for special
+exemptions for firefighters, police officers, military personnel and veterans.
+And his biggest promise of all? To eliminate federal income tax completely.2
+
+But such heavy tax cuts could mean less money coming in, leading to a bigger
+deficit or a situation where the government spends more money than the country
+earns. So how does Trump plan to close this gap?
+
+You guessed it ― Tariffs!
+
+And that’s exactly why Donald Trump loves tariffs. His idea is simple ― get
+other countries to “pay back” America for everything it’s done over the years by
+slapping a 10-20% tariff on anything and everything imported into the US. And if
+the goods are from China or Mexico, he’s thinking of going as high as 60% or
+even 100%.3 The plan is to use this money to make up for the lower taxes and
+keep his promise of making America “great” yet again.
+
+But will it work, you ask?
+
+Well, sadly, it might not. To see why, you could look at a simple Laffer Curve
+[https://finshots.in/archive/to-cut-income-tax-or-not/#:~:text=%E2%80%9CAll%20the%20Laffer%20curve%20says,uses%20people%20put%20it%20to.] 
+analysis from the Peterson Institute of International Economics (PIIE).4 If
+you’re wondering what that is, it’s a theory by economist Arthur Laffer that
+shows how government revenue changes at different tax rates. The goal is to find
+that “sweet spot” or the tax rate that brings in the most revenue for the
+government.
+
+So, when PIIE applied the Laffer Curve to Trump’s tariff plan, the findings
+weren’t so promising.
+
+You see, in 2023, tariffs on imported goods brought in around $160 billion.5 On
+the other hand, income and corporate taxes (the ones people and businesses pay
+on their earnings) brought in about $2 trillion. Now, if Trump wanted to replace
+all these taxes with tariffs, he’d have to pull in a huge amount of money from
+the much smaller pool of imported goods. To reach $2 trillion, tariffs would
+need to be set incredibly high.
+
+But there’s a catch. If tariffs get too high, imports drop, making it even
+harder to hit that target. In fact, the highest revenue they could make with a
+50% tariff rate would be around $780 billion. And anything higher than that
+could backfire. Because when imported goods get too expensive, Americans would
+buy less, and the negative effects of lower imports would outweigh the extra
+revenue from higher tariffs.
+
+And it doesn’t stop there. You can probably guess what happens next. If America
+starts slapping tariffs on other countries, those countries aren’t going to just
+sit back and relax, right?
+
+Take Europe, for example. If the US imposes tariffs on them, it could deal a
+blow to the economies of the Eurozone, similar to the hit they took during the
+energy crisis after Russia’s invasion of Ukraine in 2022. Not exactly a small
+impact.
+
+And naturally, these countries will hit back with their own tariffs. It’s kind
+of like what happened with the Smoot-Hawley Tariff Act during the Great
+Depression.6 The US raised tariffs, other countries responded with their own
+tariffs, and global trade tanked.
+
+And this time around too, Trump’s tariffs could set off a chain reaction,
+starting a trade war that makes everything more expensive, not just for
+Americans, but for consumers worldwide including you and me.
+
+So yeah, if anything, Trump’s “favourite word” might not exactly help him fulfil
+his election promises. If he somehow proves us wrong, though, we’ll all be
+pretty happy because who wants higher prices, right?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20Donald%20Trump%20is%20such%20a%20fan%20of%20tariffs.%20https%3A%2F%2Fditto.sh%2Fyd0a8s]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/r4bokz] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/kn3s1d&via=finshots&text=An%20explainer%20on%20why%20Donald%20Trump%20is%20such%20a%20fan%20of%20tariffs.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Sources: Hindustan Times [1
+[https://www.hindustantimes.com/education/admissions/certificate-programme-in-data-science-machine-learning-gain-expertise-in-ai-driven-technologies-to-boost-your-career-101728977639281.html]
+], CNN [2
+[https://edition.cnn.com/2024/10/26/politics/trump-income-taxes-tariffs/index.html]
+] [6
+[https://edition.cnn.com/2024/10/24/business/trump-second-presidency-global-economic-impact/index.html?iid=cnn_buildContentRecirc_end_recirc]
+], CNBC [3
+[https://www.cnbc.com/2024/11/06/how-a-trump-presidency-could-affect-your-money.html]
+], PIIE [4
+[https://www.piie.com/blogs/realtime-economics/2024/can-trump-replace-income-taxes-tariffs]
+], US Government Fiscal Data [5
+[https://fiscaldata.treasury.gov/americas-finance-guide/government-revenue/#federal-revenue-overview]
+]
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Health Insurance checklist!
+Having the right health insurance is so important. Whether you’re looking for a
+new plan or want to review your current one, Ditto’s IRDAI-certified advisors
+are here to help. Click here to book a FREE call [https://ditto.sh/svdz96] 
+today!
+--===============3810035752004078070==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/aYhR8O1uFlb8MEwblarpR=
+6O4_Po=3D399"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why Trump likes tariffs</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/Trump.jpg" =
+alt=3D"Why Trump likes tariffs | Finshots Daily Newsletter" style=3D"width:=
+90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why Donald Trump, =
+the next US president, is such a fan of tariffs.</em></p><!--kg-card-begin:=
+ hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; h=
+eight:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><blockq=
+uote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.=
+5em"><em>=E2=80=9CTo me, the most beautiful word in the dictionary is =E2=
+=80=98tariff.=E2=80=99 It=E2=80=99s my favorite word.=E2=80=9D</em></blockq=
+uote><p>You=E2=80=99ve probably come across this quote making the rounds in=
+ the news. And it=E2=80=99s not hard to guess who said it, right? But just =
+in case, it was Donald Trump, the soon-to-be President of the United States=
+, in a recent interview with Bloomberg.</p><p>And now that he=E2=80=99s won=
+ a second term, Trump=E2=80=99s fondness for tariffs =E2=80=94 basically, e=
+xtra taxes on goods countries export to the US, has people nervous, especia=
+lly in India.</p><p>Think about it. If Indian goods face higher taxes in th=
+e US, they=E2=80=99ll cost more for Americans. And when prices go up, peopl=
+e tend to buy less, which means demand often falls. So, Americans might cho=
+ose to buy more US-made products instead, which would hurt India=E2=80=99s =
+exports. This could slow down manufacturing of goods for exports and hit ec=
+onomic growth back home.</p><p>So, it=E2=80=99s no wonder that there=E2=80=
+=99s some worry. The recent dips in the Indian stock market are a pretty bi=
+g hint.<sup>1</sup></p><p>But have you ever wondered why Trump loves tariff=
+s so much?</p><p>Actually, it might seem like Trump is all about tariffs. B=
+ut he doesn=E2=80=99t really have a choice. He needs to love them because h=
+ere=E2=80=99s the thing.</p><p>During his campaign, Trump promised a lot to=
+ the working class. He vowed to keep the tax cuts from the Tax Cuts and Job=
+s Act (TCJA). This law gave the middle class some temporary tax relief, but=
+ most of the perks actually went to big companies and the wealthy. But sinc=
+e these benefits are set to expire by the end of 2025, Trump wants to keep =
+them around.</p><p>On top of that, Trump has grand plans for more tax cuts.=
+ He wants to give breaks to around 93 million Americans by eliminating inco=
+me tax on things like tips, overtime pay and Social Security benefits. He=
+=E2=80=99s also pushing for special exemptions for firefighters, police off=
+icers, military personnel and veterans. And his biggest promise of all? To =
+eliminate federal income tax completely.<sup>2</sup></p><p>But such heavy t=
+ax cuts could mean less money coming in, leading to a bigger deficit or a s=
+ituation where the government spends more money than the country earns. So =
+how does Trump plan to close this gap?</p><p>You guessed it =E2=80=95 Tarif=
+fs!</p><p>And that=E2=80=99s exactly why Donald Trump loves tariffs. His id=
+ea is simple =E2=80=95 get other countries to =E2=80=9Cpay back=E2=80=9D Am=
+erica for everything it=E2=80=99s done over the years by slapping a 10-20% =
+tariff on anything and everything imported into the US. And if the goods ar=
+e from China or Mexico, he=E2=80=99s thinking of going as high as 60% or ev=
+en 100%.<sup>3</sup> The plan is to use this money to make up for the lower=
+ taxes and keep his promise of making America =E2=80=9Cgreat=E2=80=9D yet a=
+gain.</p><p>But will it work, you ask?</p><p>Well, sadly, it might not. To =
+see why, you could look at a simple <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fto-cut-income-tax-or-no=
+t%2F%23:~:text=3D%25E2%2580%259CAll%2520the%2520Laffer%2520curve%2520says,u=
+ses%2520people%2520put%2520it%2520to./1/0100019309daec8e-3bda761c-12d2-4379=
+-b12e-370611787742-000000/fjmrYR86mQ409LKBiEdH9A7UVyU=3D399" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">Laffer Curve</a> analysis from the Peterson Institute of International =
+Economics (PIIE).<sup>4</sup> If you=E2=80=99re wondering what that is, it=
+=E2=80=99s a theory by economist Arthur Laffer that shows how government re=
+venue changes at different tax rates. The goal is to find that =E2=80=9Cswe=
+et spot=E2=80=9D or the tax rate that brings in the most revenue for the go=
+vernment.</p><p>So, when PIIE applied the Laffer Curve to Trump=E2=80=99s t=
+ariff plan, the findings weren=E2=80=99t so promising.</p><p>You see, in 20=
+23, tariffs on imported goods brought in around $160 billion.<sup>5</sup> O=
+n the other hand, income and corporate taxes (the ones people and businesse=
+s pay on their earnings) brought in about $2 trillion. Now, if Trump wanted=
+ to replace all these taxes with tariffs, he=E2=80=99d have to pull in a hu=
+ge amount of money from the much smaller pool of imported goods. To reach $=
+2 trillion, tariffs would need to be set incredibly high.</p><p>But there=
+=E2=80=99s a catch. If tariffs get too high, imports drop, making it even h=
+arder to hit that target. In fact, the highest revenue they could make with=
+ a 50% tariff rate would be around $780 billion. And anything higher than t=
+hat could backfire. Because when imported goods get too expensive, American=
+s would buy less, and the negative effects of lower imports would outweigh =
+the extra revenue from higher tariffs.</p><p>And it doesn=E2=80=99t stop th=
+ere. You can probably guess what happens next. If America starts slapping t=
+ariffs on other countries, those countries aren=E2=80=99t going to just sit=
+ back and relax, right?</p><p>Take Europe, for example. If the US imposes t=
+ariffs on them, it could deal a blow to the economies of the Eurozone, simi=
+lar to the hit they took during the energy crisis after Russia=E2=80=99s in=
+vasion of Ukraine in 2022. Not exactly a small impact.</p><p>And naturally,=
+ these countries will hit back with their own tariffs. It=E2=80=99s kind of=
+ like what happened with the Smoot-Hawley Tariff Act during the Great Depre=
+ssion.<sup>6</sup> The US raised tariffs, other countries responded with th=
+eir own tariffs, and global trade tanked.</p><p>And this time around too, T=
+rump=E2=80=99s tariffs could set off a chain reaction, starting a trade war=
+ that makes everything more expensive, not just for Americans, but for cons=
+umers worldwide including you and me.</p><p>So yeah, if anything, Trump=E2=
+=80=99s =E2=80=9Cfavourite word=E2=80=9D might not exactly help him fulfil =
+his election promises. If he somehow proves us wrong, though, we=E2=80=99ll=
+ all be pretty happy because who wants higher prices, right?</p><p>Until th=
+en=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story on <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520Donald%2520Trump%2520=
+is%2520such%2520a%2520fan%2520of%2520tariffs.%2520https%253A%252F%252Fditto=
+.sh%252Fyd0a8s/1/0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-0000=
+00/CSrBfhR3M2fTb8aiIrt29EblMF0=3D399" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.=
+com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fr4bokz/1/01=
+00019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/oDaxZB-ulqKjdeSv=
+_SusLrnW6sY=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%=
+3Furl=3Dhttps:%2F%2Fditto.sh%2Fkn3s1d%26via=3Dfinshots%26text=3DAn%2520expl=
+ainer%2520on%2520why%2520Donald%2520Trump%2520is%2520such%2520a%2520fan%252=
+0of%2520tariffs./1/0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-00=
+0000/n3N2ZVWCO__tPexKE8H0_UslgsU=3D399" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p=
+>=F0=9F=93=A2 Ready for even more simplified updates? Dive into Finshots TV=
+, our YouTube channel, where we break down the latest in business and finan=
+ce into easy-to-understand videos =E2=80=94 just like our newsletter, but w=
+ith visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/01=
+00019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/p2yO2C1sJTrYgQBV=
+F-hfkVC2SVw=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">here</a> to hit that subscribe button =
+and join the Finshots community today!</p><p><em>Sources: Hindustan Times [=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hind=
+ustantimes.com%2Feducation%2Fadmissions%2Fcertificate-programme-in-data-sci=
+ence-machine-learning-gain-expertise-in-ai-driven-technologies-to-boost-you=
+r-career-101728977639281.html/1/0100019309daec8e-3bda761c-12d2-4379-b12e-37=
+0611787742-000000/hr8wYHSTjmREyTpTNTbcOwWjV9s=3D399" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">1</a=
+>], CNN [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fedition.cnn.com%2F2024%2F10%2F26%2Fpolitics%2Ftrump-income-taxes-tariffs%2=
+Findex.html/1/0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/=
+_8xjfqX7pCvTF_osxxDUX_Vpvr8=3D399" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">2</a>] [<a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fedition.cnn.com%2F2024=
+%2F10%2F24%2Fbusiness%2Ftrump-second-presidency-global-economic-impact%2Fin=
+dex.html%3Fiid=3Dcnn_buildContentRecirc_end_recirc/1/0100019309daec8e-3bda7=
+61c-12d2-4379-b12e-370611787742-000000/k5ut8ORTYs2MvhQcXx9FXQ98-MI=3D399" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">6</a>], CNBC [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.cnbc.com%2F2024%2F11%2F06%2Fhow-a-trump-presiden=
+cy-could-affect-your-money.html/1/0100019309daec8e-3bda761c-12d2-4379-b12e-=
+370611787742-000000/tqOXW56wmnqm50MMqXW09S5Q8RA=3D399" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">3<=
+/a>], PIIE [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.piie.com%2Fblogs%2Frealtime-economics%2F2024%2Fcan-trump-replace-in=
+come-taxes-tariffs/1/0100019309daec8e-3bda761c-12d2-4379-b12e-370611787742-=
+000000/dsz225fOdDAt0L6I1Aom2XY-0yY=3D399" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">4</a>], US Gove=
+rnment Fiscal Data [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Ffiscaldata.treasury.gov%2Famericas-finance-guide%2Fgovernment-r=
+evenue%2F%23federal-revenue-overview/1/0100019309daec8e-3bda761c-12d2-4379-=
+b12e-370611787742-000000/w6KQ2JVmVOwGBGswfJSVrdVafC4=3D399" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">5</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top=
+:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relative=
+; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: h=
+r--><h3 id=3D"your-ultimate-health-insurance-checklist-" style=3D"font-size=
+:26px; font-weight:700; margin:0.5em 0 0.2em">Your ultimate Health Insuranc=
+e checklist!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-ima=
+ge-card"><img src=3D"https://cdn.finshots.app/images/2024/11/Health-Insuran=
+ce-Plan.jpg" class=3D"kg-image" style=3D"display:block; height:auto; margin=
+:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: ima=
+ge--><p>Having the right health insurance is so important. Whether you=E2=
+=80=99re looking for a new plan or want to review your current one, Ditto=
+=E2=80=99s IRDAI-certified advisors are here to help. <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Fsvdz96/1/010001930=
+9daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/GNjdqPQbGJ7JFtVfEqKjwTA=
+G-tc=3D399" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Click here to book a FREE call</a> today!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019309daec8e-3bda761c-12d2-4379-b1=
+2e-370611787742-000000/9IEJMCrinds_9bN2ng0exKbt15o=3D399" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019309daec8e-3bda761c-12d2-437=
+9-b12e-370611787742-000000/8lNKIwEaadq2qLyatOXZ6SEA3_Y=3D399" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019309=
+daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/3-giCAnE6OOg-EHRzCNhuc2T=
+Kg0=3D399" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fb687d57c-cf39-4cd0-921d-6274c97107f8%2F/1/010001=
+9309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/aEEW8zGjuvBEpAkG13I2=
+VUOLgXA=3D399" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9309daec8e-3bda761c-12d2-4379-b12e-370611787742-000000/UL4Wrsvrqw3quBv9V91t=
+aifEhdg=3D399" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3810035752004078070==--

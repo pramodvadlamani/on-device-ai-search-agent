@@ -1,0 +1,568 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f285:0:b0:35f:cf9:1617 with SMTP id k5csp2559849wro;
+        Wed, 24 Jul 2024 20:39:55 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHedcocU/5qL1d93zDVzzIqNb3fquairMRqjaaQR7WxhEde49bvLU58H8lX93M9Ipyfi5c3
+X-Received: by 2002:ac8:5848:0:b0:447:ed6d:db74 with SMTP id d75a77b69052e-44fe31cae5cmr33174501cf.11.1721878794875;
+        Wed, 24 Jul 2024 20:39:54 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1721878794; cv=none;
+        d=google.com; s=arc-20160816;
+        b=wJBNbsIQgJw7+ShJb9moS3ffab7FhGdNWe0sBTi+hWqjvEpjQo82SOSLiOdVusjVFU
+         lnZ7m7IQ9Tp4yxP0Hig+kSwr2pR+oqkznCmnHGvFaEPKRZmbzg7xiSMtgopF4o7yNo1h
+         kEiZ+93qSGVnrXyp5jmydCSA1EdZyzsCQzQNy1OO8AbYtvS428BOrTabF71RUJDrXvS7
+         9pbU5U2qPBE6pfhBBiyepAwS3at7I3xDkbWWe96c8XAMbR0USwZdO3giQXsIY/NvTy0y
+         OaUn7cSQ7nmaYjJDNiOrgl2Oh+RRgwn8gAJAi4Pgq6kaYOwCIdQt3fThhjOqd4TwUEGS
+         VGvg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=2FckzmEoZYoMXi0IZFAeSVPR6vhZ/pLiMqdlrI6es08=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Ov9pSgTdcFF8Oo51TuAeVvslTFxpzd75zGwF8t6W6nDuq1Y2WXkRU83YogaznzBOCo
+         5TI+/RVGC/zVgQ7HfzDJsGjebOwj+rhdqk1LSmiqtb/PCK5GDLQKsD7euRDv5GIIjMc9
+         Hoy9a9Rqmx6YNLnfe1VMJ+8rKBydBrc/jfsUPMzdh+3OamZUzM/g+CykpKTD7jsmBbhf
+         b6imvLU1KhHYoaF8HTtTIfuK8vY6MefoVmy6WGTeujwT3bT/BNVSi6rJWamBcNKK7FkQ
+         /Ve/QFr1GmlmIA8O2nxrdR8DDqP+8oW/MG4B4biEvbgXvH+C7xJCowdzpdRLy/x9JqwW
+         a2ug==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mewmWamD;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="I/OMD/U+";
+       spf=pass (google.com: domain of 01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@mailer.finshots.in
+Return-Path: <01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-44fe815b555si6418061cf.213.2024.07.24.20.39.54
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 24 Jul 2024 20:39:54 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=mewmWamD;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b="I/OMD/U+";
+       spf=pass (google.com: domain of 01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1721878794;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=xcMnJAioS4HtL5Nu1D4z2tX+OKKmkgOjTHikQGtmSxY=;
+	b=mewmWamDG95p5plFVB2EO0rKc1oIHugTKeygWXTwhweKVyets+cq0Uwf6EwUJYIN
+	iW6ZHvrauL+UUOay4iJpDNgsudkjditKbLpjLvwKPHCTXKtsMbBDCNWzhR5ZAB6tEne
+	om65FxP/hFNmJR0moIiZ9/4ql+t+8IL0lmKRnSNU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1721878794;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=xcMnJAioS4HtL5Nu1D4z2tX+OKKmkgOjTHikQGtmSxY=;
+	b=I/OMD/U+T1n18k6OuspsVdM9srI/RTM4nKgLn+Rb3GVPxGFIC+dBxCkxFi3vlVE4
+	Gjevaetw6ArgLTANYS+ADAFuepjVboKOEDL+M2so/jWJe4ZszAfAgT7dL7jxXsaEsuK
+	eDg8JQsfLQN/rCffw8ooj4qEqKf3szrs1Mwhx7t8=
+Content-Type: multipart/alternative;
+ boundary="===============0526914587229466663=="
+MIME-Version: 1.0
+Subject: The escalating K-Pop crisis
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 25 Jul 2024 03:39:54 +0000
+Message-ID: <01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.25-23.251.230.209
+
+--===============0526914587229466663==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into the long-simmering troubles in Korea’s pop
+music scene and explore whether there’s any hope for a turnaround.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Kakao Corp’s founder Kim Beom-soo
+[https://www.independent.co.uk/news/kim-ap-seoul-south-korean-bts-b2584180.html] 
+just got arrested for his involvement in an alleged K-pop agency stock price
+rigging scandal.
+
+For the uninitiated, Kakao is South Korea's most popular social media platform,
+and it's been diving into the entertainment world, by branching into the Korean
+pop music industry or what you popularly call K-pop.
+
+Last year, Kakao made headlines by buying a stake in SM Entertainment, one of
+the major players in the K-pop arena. Talent agencies
+[https://crzheng97.medium.com/analysis-of-kpop-agencies-9a2fd99c891a#:~:text=Introduction,by%20SM%20entertainment%20in%201995.] 
+like SM Entertainment are the heartbeat of K-pop. They’re the ones who turn
+aspiring artists into full-fledged K-pop idols, pick the best trainees to form
+those iconic idol groups and keep the momentum going even after the debut. Right
+now, the K-pop scene is ruled by the Big 4 ― SM Entertainment, YG Entertainment,
+JYP Entertainment and HYBE Corporation.
+
+But Kim has landed in hot water for allegedly teaming up
+[https://koreajoongangdaily.joins.com/news/2023-12-26/business/industry/Kakaos-acquisition-of-SM-Entertainment-leads-to-trouble-REWIND-2023/1939621] 
+with a private equity fund to artificially boost SM Entertainment’s stock prices
+and block its rival, HYBE Corporation, which was also gunning for a controlling
+stake in SM Entertainment.
+
+This isn’t just dragging down Kakao’s stock price
+[https://www.forbes.com/sites/zinnialee/2024/07/23/kakaos-billionaire-founder-kim-beom-su-arrested-for-alleged-stock-rigging-in-k-pop-deal/]
+, but might also throw more fuel on the already raging K-pop crisis. For
+context, over the last year, shares of the Big 4 K-pop agencies have tanked by
+nearly 50%
+[https://www.bloomberg.com/news/articles/2024-04-08/k-pop-stocks-poised-for-new-growth-phase-after-8-billion-rout] 
+from their peak in 2023. That has already wiped out a whopping ₩8 trillion (over
+$5 billion) in market value for some of these companies.
+
+And with a stock price manipulation scandal like this, things could get even
+messier.
+
+But hold on… K-pop is a massive moneymaker
+[https://asiafundmanagers.com/us/kpop-and-economic-impact-on-south-korea/] for
+South Korea. Back in 2021, the K-pop events market was valued at a cool ₩11
+trillion ($8 billion) and is projected to double by the end of the decade. Just
+a few years ago, the South Korean music industry, including K-pop, hit a
+record-breaking sales revenue of around ₩11 trillion, with millions of dollars
+in export potential. So, what changed, you ask?
+
+Well, last year, the Big 4 K-pop agencies saw record-high album sales and
+streaming revenues, hitting close to ₩2 trillion
+[https://www.reuters.com/breakingviews/koreas-music-industry-has-more-than-bts-problem-2024-05-31/#:~:text=Shipments%20evaporated%20in%20June%20last,during%20and%20after%20their%20absence] 
+($1.3 billion). But those numbers took a nosedive pretty quickly.
+
+First off, inflation may have taken a serious bite out of K-pop album sales.
+See, K-pop album success is typically measured by sales in the first week after
+an album drops. And these numbers don’t just come from streaming but from
+old-school CD sales. Yup! In Korea, physical albums still hold a lot of clout.
+Fans rush to grab the latest CD from their favourite idol groups, often buying
+multiple copies as collectibles rather than just for listening. For example,
+last year, 80% of recorded music sales at JYP Entertainment came from these CD
+sales.
+
+But when inflation hits, those extra CD purchases become less of a priority.
+Fans might cut back on buying multiple copies, leading to a dip in those crucial
+first-week sales.
+
+But theories suggest that inflation might not have been the main culprit
+[https://x.com/AsianEAC/status/1797729746115277228] here. South Korea’s
+inflation rate for 2023 was 3.5%, which was actually lower than the 6% from the
+year before. In fact, it dropped even further to 2.25% in the first half of
+2024. Despite this, K-pop stocks kept falling. If inflation were the real issue,
+these stocks wouldn’t have taken such a hit.
+
+So, a major factor could actually be BTS, one of K-pop’s biggest bands, which
+went on hiatus last year due to South Korea’s compulsory military service. This
+service requires physically fit men aged 18 to 35 to enlist, and BTS’ members
+were among those called up.
+
+In 2018, Hyundai Research Institute reported
+[https://fortune.com/2022/10/17/how-much-money-will-south-korea-lose-from-bts-military-service/] 
+that BTS was pumping over ₩4 trillion ($3 billion) into the South Korean economy
+each year. That’s about the same impact as 26 midsize companies combined! They
+were also attracting 1 out of every 13 tourists to South Korea in 2017 and
+raking in an estimated ₩1 trillion ($700 million) from consumer goods exports
+like merchandise and cosmetics in just one year.
+
+So, it’s no surprise that their military enlistment had a serious impact on HYBE
+Corporation’s stock price, the K-pop agency that manages them. The stock
+plummeted to its lowest since the company went public two years earlier. On top
+of that, new bands launched by K-pop agencies haven’t managed to stir up the
+same excitement as their predecessors, falling short of topping South Korean
+music charts.
+
+That’s not all. Another reason for the drop in K-pop sales is the slump in
+exports to China
+[https://www.aljazeera.com/economy/2023/5/1/south-koreas-exports-suffer-longest-losing-streak-in-3-years]
+, a major market for K-pop. China has previously cracked down
+[https://thediplomat.com/2024/04/when-china-banned-korean-boy-bands/#:~:text=K%2Dpop%20is%20big%20in,for%20foreign%20acts%20to%20return.] 
+on K-pop performances and sales due to geopolitical tensions with Korea. On top
+of that, the Chinese economy took a hit during the pandemic, which likely
+contributed to a dip in South Korea’s exports, including K-pop.
+
+In fact, the export volume for K-pop CDs, not just to China but overall, fell
+in
+the first half of 2024
+[https://koreajoongangdaily.joins.com/news/2024-07-16/business/industry/Kpop-CD-exports-decline-for-first-time-in-nine-years/2091204]
+. This decline marks the first downturn in nine years.
+
+And the only way to turn things around for K-pop is to focus on global markets
+where the Hallyu wave is still riding high. If that sounds new, Hallyu is a term
+derived from the Chinese word “hanliu” and refers to the global popularity of
+Korean popular culture, including K-pop music and K-dramas.
+
+See, K-pop’s appeal
+[https://www.koreatimes.co.kr/www/art/2024/07/682_379176.html] isn’t just
+limited to Asia. It’s also making waves in the United States, Europe and Latin
+America. So, in response, agencies like JYP Entertainment and HYBE are launching
+localised music groups in these regions, using the K-pop model but with a twist.
+They’re essentially taking the “K” out of K-pop
+[https://www.japantimes.co.jp/commentary/2024/01/17/world/k-pop-without-korea-just-pop/] 
+by creating bands with few or no Korean members, who will be trained to emulate
+the K-pop style and sound while performing mainly in English.
+
+How well this strategy could fare amid the stock market turmoil for K-pop
+agencies is something we’ll have to wait and see. But if these agencies continue
+to be tainted by scandals like stock rigging, even their global expansion
+efforts might not be enough to stop their stock prices from slipping on the
+Korean stock exchange.
+
+What do you think?
+
+Until next time…
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: YOUNG INDIANS
+We are organising an EXCLUSIVE webinar on one of the most important financial
+topics — LIFE INSURANCE.
+
+Who is it for?
+
+ * Young professionals who know nothing about insurance
+ * Finance & Economics enthusiasts looking to expand their knowledge
+ * Anyone looking to safeguard their wealth and investments
+
+Want to protect your family from financial disaster? Click here
+[https://lu.ma/nl11bvko] to Register NOW! First 300 slots ONLY
+--===============0526914587229466663==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/Pq6Q-XnBhqzOmMz77ociQ=
+pfe9b0=3D384"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The escalating K-Pop crisis</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/kpopcrisisV=
+2.jpg" alt=3D"The escalating K-Pop crisis | Finshots Daily Newsletter" styl=
+e=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into the long-simmerin=
+g troubles in Korea=E2=80=99s pop music scene and explore whether there=E2=
+=80=99s any hope for a turnaround.</em></p><!--kg-card-begin: hr--><hr styl=
+e=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pad=
+ding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D=
+"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; =
+font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Kakao Corp=E2=80=99=
+s founder <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.independent.co.uk%2Fnews%2Fkim-ap-seoul-south-korean-bts-b2584180.htm=
+l/1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/H_fc1hXW0o=
+ObDDIxt_vOOKOgMHE=3D384" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">Kim Beom-soo</a> just got arrest=
+ed for his involvement in an alleged K-pop agency stock price rigging scand=
+al.</p><p>For the uninitiated, Kakao is South Korea's most popular social m=
+edia platform, and it's been diving into the entertainment world, by branch=
+ing into the Korean pop music industry or what you popularly call K-pop.</p=
+><p>Last year, Kakao made headlines by buying a stake in SM Entertainment, =
+one of the major players in the K-pop arena. <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fcrzheng97.medium.com%2Fanalysis-of-kpo=
+p-agencies-9a2fd99c891a%23:~:text=3DIntroduction,by%2520SM%2520entertainmen=
+t%2520in%25201995./1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-=
+000000/uQbRX6z8If25DIplBuzqmPcSOPI=3D384" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">Talent agencies=
+</a> like SM Entertainment are the heartbeat of K-pop. They=E2=80=99re the =
+ones who turn aspiring artists into full-fledged K-pop idols, pick the best=
+ trainees to form those iconic idol groups and keep the momentum going even=
+ after the debut. Right now, the K-pop scene is ruled by the Big 4 =E2=80=
+=95 SM Entertainment, YG Entertainment, JYP Entertainment and HYBE Corporat=
+ion.</p><p>But Kim has landed in hot water for <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fkoreajoongangdaily.joins.com%2Fnews%=
+2F2023-12-26%2Fbusiness%2Findustry%2FKakaos-acquisition-of-SM-Entertainment=
+-leads-to-trouble-REWIND-2023%2F1939621/1/01000190e7f95001-8756bc2d-aad1-48=
+ba-8dfe-d2167b144d10-000000/YBixev1_3nRd1vXg6WxtZv-3iC8=3D384" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">allegedly teaming up</a> with a private equity fund to artificially b=
+oost SM Entertainment=E2=80=99s stock prices and block its rival, HYBE Corp=
+oration, which was also gunning for a controlling stake in SM Entertainment=
+.</p><p>This isn=E2=80=99t just <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.forbes.com%2Fsites%2Fzinnialee%2F2024%2F07%2F23=
+%2Fkakaos-billionaire-founder-kim-beom-su-arrested-for-alleged-stock-riggin=
+g-in-k-pop-deal%2F/1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-=
+000000/7e72zU3okhYiiEz52LpebxZoU-k=3D384" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">dragging down K=
+akao=E2=80=99s stock price</a>, but might also throw more fuel on the alrea=
+dy raging K-pop crisis. For context, over the last year, shares of the Big =
+4 K-pop agencies have <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2024-04-08%2Fk-pop-stoc=
+ks-poised-for-new-growth-phase-after-8-billion-rout/1/01000190e7f95001-8756=
+bc2d-aad1-48ba-8dfe-d2167b144d10-000000/y6wj7rdEBlktaXz_bLhXeUjjWk4=3D384" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">tanked by nearly 50%</a> from their peak in 2023. That ha=
+s already wiped out a whopping =E2=82=A98 trillion (over $5 billion) in mar=
+ket value for some of these companies.</p><p>And with a stock price manipul=
+ation scandal like this, things could get even messier.</p><p>But hold on=
+=E2=80=A6 K-pop is a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fasiafundmanagers.com%2Fus%2Fkpop-and-economic-impact-on-south-=
+korea%2F/1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/CHK=
+XikCJ09UV0mmI0SFj6wdrU94=3D384" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">massive moneymaker</a> fo=
+r South Korea. Back in 2021, the K-pop events market was valued at a cool =
+=E2=82=A911 trillion ($8 billion) and is projected to double by the end of =
+the decade. Just a few years ago, the South Korean music industry, includin=
+g K-pop, hit a record-breaking sales revenue of around =E2=82=A911 trillion=
+, with millions of dollars in export potential. So, what changed, you ask?<=
+/p><p>Well, last year, the Big 4 K-pop agencies saw record-high album sales=
+ and streaming revenues, hitting <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.reuters.com%2Fbreakingviews%2Fkoreas-music-ind=
+ustry-has-more-than-bts-problem-2024-05-31%2F%23:~:text=3DShipments%2520eva=
+porated%2520in%2520June%2520last,during%2520and%2520after%2520their%2520abs=
+ence/1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/WMjOgT8=
+sWWcFcqXRhBOT6nIiG6Q=3D384" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">close to =E2=82=A92 trillion<=
+/a> ($1.3 billion). But those numbers took a nosedive pretty quickly.</p><p=
+>First off, inflation may have taken a serious bite out of K-pop album sale=
+s. See, K-pop album success is typically measured by sales in the first wee=
+k after an album drops. And these numbers don=E2=80=99t just come from stre=
+aming but from old-school CD sales. Yup! In Korea, physical albums still ho=
+ld a lot of clout. Fans rush to grab the latest CD from their favourite ido=
+l groups, often buying multiple copies as collectibles rather than just for=
+ listening. For example, last year, 80% of recorded music sales at JYP Ente=
+rtainment came from these CD sales.</p><p>But when inflation hits, those ex=
+tra CD purchases become less of a priority. Fans might cut back on buying m=
+ultiple copies, leading to a dip in those crucial first-week sales.</p><p>B=
+ut theories suggest that <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fx.com%2FAsianEAC%2Fstatus%2F1797729746115277228/1/01000190=
+e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/a-L_-Eztj8x1MOzO1KmMeF=
+dvhzs=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">inflation might not have been the main culpr=
+it</a> here. South Korea=E2=80=99s inflation rate for 2023 was 3.5%, which =
+was actually lower than the 6% from the year before. In fact, it dropped ev=
+en further to 2.25% in the first half of 2024. Despite this, K-pop stocks k=
+ept falling. If inflation were the real issue, these stocks wouldn=E2=80=99=
+t have taken such a hit.</p><p>So, a major factor could actually be BTS, on=
+e of K-pop=E2=80=99s biggest bands, which went on hiatus last year due to S=
+outh Korea=E2=80=99s compulsory military service. This service requires phy=
+sically fit men aged 18 to 35 to enlist, and BTS=E2=80=99 members were amon=
+g those called up.</p><p>In 2018, <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ffortune.com%2F2022%2F10%2F17%2Fhow-much-money-wil=
+l-south-korea-lose-from-bts-military-service%2F/1/01000190e7f95001-8756bc2d=
+-aad1-48ba-8dfe-d2167b144d10-000000/luSiL3wndRi9l6RtslGBDeYRLTk=3D384" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">Hyundai Research Institute reported</a> that BTS was pumping =
+over =E2=82=A94 trillion ($3 billion) into the South Korean economy each ye=
+ar. That=E2=80=99s about the same impact as 26 midsize companies combined! =
+They were also attracting 1 out of every 13 tourists to South Korea in 2017=
+ and raking in an estimated =E2=82=A91 trillion ($700 million) from consume=
+r goods exports like merchandise and cosmetics in just one year.</p><p>So, =
+it=E2=80=99s no surprise that their military enlistment had a serious impac=
+t on HYBE Corporation=E2=80=99s stock price, the K-pop agency that manages =
+them. The stock plummeted to its lowest since the company went public two y=
+ears earlier. On top of that, new bands launched by K-pop agencies haven=E2=
+=80=99t managed to stir up the same excitement as their predecessors, falli=
+ng short of topping South Korean music charts.</p><p>That=E2=80=99s not all=
+. Another reason for the drop in K-pop sales is the <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.aljazeera.com%2Feconomy%2F2=
+023%2F5%2F1%2Fsouth-koreas-exports-suffer-longest-losing-streak-in-3-years/=
+1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/u_VgMeqy4b1J=
+9OB1lkJGEmLX6sQ=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">slump in exports to China</a>, a m=
+ajor market for K-pop. China has previously <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fthediplomat.com%2F2024%2F04%2Fwhen-chin=
+a-banned-korean-boy-bands%2F%23:~:text=3DK%252Dpop%2520is%2520big%2520in,fo=
+r%2520foreign%2520acts%2520to%2520return./1/01000190e7f95001-8756bc2d-aad1-=
+48ba-8dfe-d2167b144d10-000000/StIWxXNlT_QBbex7yZ94xfQZK3Y=3D384" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">cracked down</a> on K-pop performances and sales due to geopolitica=
+l tensions with Korea. On top of that, the Chinese economy took a hit durin=
+g the pandemic, which likely contributed to a dip in South Korea=E2=80=99s =
+exports, including K-pop.</p><p>In fact, the export volume for K-pop CDs, n=
+ot just to China but overall, <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fkoreajoongangdaily.joins.com%2Fnews%2F2024-07-16%2Fbu=
+siness%2Findustry%2FKpop-CD-exports-decline-for-first-time-in-nine-years%2F=
+2091204/1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/lws0=
+KEQ2lzNsXqYKrhRvM4V2LcM=3D384" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">fell in the first half of =
+2024</a>. This decline marks the first downturn in nine years.</p><p>And th=
+e only way to turn things around for K-pop is to focus on global markets wh=
+ere the Hallyu wave is still riding high. If that sounds new, Hallyu is a t=
+erm derived from the Chinese word =E2=80=9Chanliu=E2=80=9D and refers to th=
+e global popularity of Korean popular culture, including K-pop music and K-=
+dramas.</p><p>See, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.koreatimes.co.kr%2Fwww%2Fart%2F2024%2F07%2F682_379176.html/1=
+/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/PHnFAwOZhykLE=
+V2zVYayIajs1Mk=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">K-pop=E2=80=99s appeal</a> isn=E2=
+=80=99t just limited to Asia. It=E2=80=99s also making waves in the United =
+States, Europe and Latin America. So, in response, agencies like JYP Entert=
+ainment and HYBE are launching localised music groups in these regions, usi=
+ng the K-pop model but with a twist. They=E2=80=99re essentially <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.japantimes.co.=
+jp%2Fcommentary%2F2024%2F01%2F17%2Fworld%2Fk-pop-without-korea-just-pop%2F/=
+1/01000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/ZJFGI-YiTWuj=
+b33S45uYlgT5BRA=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">taking the =E2=80=9CK=E2=80=9D out=
+ of K-pop</a> by creating bands with few or no Korean members, who will be =
+trained to emulate the K-pop style and sound while performing mainly in Eng=
+lish.</p><p>How well this strategy could fare amid the stock market turmoil=
+ for K-pop agencies is something we=E2=80=99ll have to wait and see. But if=
+ these agencies continue to be tainted by scandals like stock rigging, even=
+ their global expansion efforts might not be enough to stop their stock pri=
+ces from slipping on the Korean stock exchange.</p><p>What do you think?</p=
+><p>Until next time=E2=80=A6</p><p>=F0=9F=93=A2Finshots is also on WhatsApp=
+ Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190e7=
+f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/5bkz6pf26JhC_1qNnSU8VDnk=
+NpU=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">here</a> to follow us and get your daily finan=
+cial fix in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:=
+0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posi=
+tion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--k=
+g-card-end: hr--><h3 id=3D"-attention-young-indians" style=3D"font-size:26p=
+x; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION: YOUNG INDI=
+ANS</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card">=
+<img src=3D"https://cdn.finshots.app/images/2024/07/Life-Insurance-101-Webi=
+nar.jpg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5=
+em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--=
+><p>We are organising an EXCLUSIVE webinar on one of the most important fin=
+ancial topics =E2=80=94 LIFE INSURANCE.</p><p>Who is it for?</p><ul><li sty=
+le=3D"margin-top:0">Young professionals who know nothing about insurance</l=
+i><li>Finance &amp; Economics enthusiasts looking to expand their knowledge=
+</li><li>Anyone looking to safeguard their wealth and investments</li></ul>=
+<p>Want to protect your family from financial disaster? Click <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Flu.ma%2Fnl11bvko/1/01=
+000190e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/YN0vJmHZEyDblpV_=
+ePhL_Y--EDI=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">here</a> to Register NOW! First 300 sl=
+ots ONLY</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190e7f95001-8756bc2d-aad1-48ba-8d=
+fe-d2167b144d10-000000/bBHM4EHt-lj5s1iwa_d_GX-HF8M=3D384" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190e7f95001-8756bc2d-aad1-48b=
+a-8dfe-d2167b144d10-000000/Otp7w1yK6FK4Orqh7kCv37JT_ZU=3D384" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190e7=
+f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/OtccFfGkhM0yUFq1tOf3XeY-=
+ZzQ=3D384" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F99db0b09-9c06-4fca-8b94-94832eb8e08a%2F/1/010001=
+90e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/L42d6MML3H3EGJRHTuwX=
+IaCSLj4=3D384" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90e7f95001-8756bc2d-aad1-48ba-8dfe-d2167b144d10-000000/g2WDxZ7t5jfh-x5lVcw9=
+MT6FHk0=3D384" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0526914587229466663==--

@@ -1,0 +1,632 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:3a8d:b0:1f3:3336:da71 with SMTP id zv13csp789427pzb;
+        Fri, 11 Apr 2025 20:45:54 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHWjuIQmZkKZPPQq1E5V+VEnJPumA5lcGBirPH71o8EFP4kkIFTFNL8mPWKtaP+LhrDAigq
+X-Received: by 2002:a05:622a:289:b0:467:6563:8b1d with SMTP id d75a77b69052e-4796ce420cdmr95070561cf.6.1744429553999;
+        Fri, 11 Apr 2025 20:45:53 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1744429553; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Hk3qQ6R62dL/0CQwmpyrV1p67LCOiGG0m5zaHqOGTTDy5Z35VDKAy9TwELHAVDQJ/G
+         nKKvYWS2W3Fy32PCUEMV9/eBg3xPbbYzGkdny/zt0oAIVHqy3HYi/TSHoPuqlbJG3/6v
+         XqAskp152oVBCHsGLcB6Q2RbwUlthwqlZm+9WXek3OumC36/sWwFZOJ7drvwsgVWaQL9
+         k7E1oBehReAqnMAUzfxzHOkndPfcJeuhFe4/9Kv5ptnFcd+kbuwFQq9DtcMMJSDRmDj9
+         m6rsQm9js/2NvpAl+aYSM+Qc3XcdhkW2N9/qXcvXqYQkposDYf4iCSd/Fx5nZ/bwM6Pi
+         PPMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=X+/zE8f5ia2YN1/WrRfF+0D8j8CYaFt7NbsArnZSCJ8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=TlytH6CYPiwMqI7l/FhMK2HtAmyzyto8vxNIVR5biSf2zIKnN4VjmwUNZjZ1L0qEIq
+         03lakG9jXKqgzQfpIqDAR2LRUdsGjv8fyf/oe+nK53KcIfC8KgNAnBw323tFqUAnJ5lm
+         xgwfQIABOww0+JesFiX0wToKjrpRVHQj9GUYl0et61SxouTX4vtkNRY6/Ap9GhS2EEMO
+         sxMldddBf2tUxZ2jXZVB+rUPZ3bZvjhz5pv+LTde6ai91HHbqMKzm6UCggKCfsrYN/JM
+         VuIE9ovZBHZ0uGx/eYswl9dEmH+Nk3P+vJdqejI8bj11T/74LZ4XgYDeefFGtlF/5LgT
+         Jdnw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=jLkndcy9;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=DDMF71KA;
+       spf=pass (google.com: domain of 01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@mailer.finshots.in
+Return-Path: <01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@mailer.finshots.in>
+Received: from a11-56.smtp-out.amazonses.com (a11-56.smtp-out.amazonses.com. [54.240.11.56])
+        by mx.google.com with ESMTPS id d75a77b69052e-4796eb0d489si44408201cf.19.2025.04.11.20.45.53
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Apr 2025 20:45:53 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) client-ip=54.240.11.56;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=jLkndcy9;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=DDMF71KA;
+       spf=pass (google.com: domain of 01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1744429553;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=A2XnprYtGPpnw+0+5v+yMRy8fwXkZ6rtiFNNz75qROE=;
+	b=jLkndcy9OXOcgJnKKpSRDzc8KKAskj/CE9ikk5N08GQXs27+hPiIXVYlEq2O/PUO
+	E8uBkQ0nrnWPjgCXs1Bt0Im6AR0S72Sn3qY+IzbRniym+7DiCaDM9YxQ8C4yhTgtEnE
+	9ABIWM6BI07yQkyjIfj6Y5O9uqsPE+qxQ77jdCG8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1744429553;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=A2XnprYtGPpnw+0+5v+yMRy8fwXkZ6rtiFNNz75qROE=;
+	b=DDMF71KAk5uWdTYwLppWj5ZtSsv8Bw2sKoRL9LOBjU5bwPeZ5vePckI2kmPZH8M8
+	0QBQdScqXVR2LYMnwdrSLe/8B2mtGzpxpPKF0GF8rOPy9jLlYJMHpxiHX4doj289Mhe
+	JPU+NOqghdnHm3xIgNdxQBdSRXtTYn3ArjeMzUpU=
+Content-Type: multipart/alternative;
+ boundary="===============8834504991226813551=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?The_sparkle_in_India=E2=80=99s_listed_jewellers=2C_Buffett?=
+ =?utf-8?q?=E2=80=99s_thriving_portfolio=2C_rise_of_AI_agents_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 12 Apr 2025 03:45:53 +0000
+Message-ID: <01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.12-54.240.11.56
+
+--===============8834504991226813551==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks,
+
+We’re shaking things up a little to make your weekend reading even better.
+
+Instead of saving the Markets story for a weekday, we thought why not slide it into your Saturday wrapups? The markets are shut, and you’ve got time to sip your coffee and read in peace.
+
+So first, here’s a quick recap of what we wrote over the week:
+
+On Monday, we looked at why India’s Commerce Minister is nudging startups to go big on deep tech. Tuesday’s newsletter explored whether AI agents could kill off apps as we know them. Wednesday’s story explained how Warren Buffett’s portfolio is quietly thriving while most billionaires are bleeding red. Thursday’s piece broke down why Trent’s stock has been taking a beating. And our Friday story told you about Trump’s tariffs and what they could mean for global trade.
+
+And with that out of the way, let’s now dive into today’s markets story, shall we?
+
+
+What's driving the sparkle in India's listed jewellers?
+
+In today’s Finshots, we talk about why India’s listed jewellery players are on a roll and whether the shine might last.
+
+
+The Story
+
+Ask your parents about buying gold jewellery back in the day and you’ll probably get a story. It meant walking into a cluster of local jewellers, sifting through dusty catalogues, bargaining hard and maybe even paying in instalments. The jeweller often knew your family. It was all very personal. My parents would take me to Mumbai’s Zaveri Bazaar and the whole thing felt like a day-long event. Full of awe and chaos.
+
+But today? They’re more likely to walk into a gleaming showroom, browse the latest design on an app, and even pay using an EMI plan.
+
+That’s because India’s jewellery business is undergoing a massive shift. A shift that’s now fuelling record-breaking growth for listed players like Titan, Kalyan Jewellers, Senco Gold and others.
+
+And the numbers say it all.
+
+In the latest quarter (Q4FY25), Titan’s jewellery sales jumped 25% year-on-year. Kalyan posted a 39% revenue growth. And Senco recorded its highest-ever Q4 revenue at ₹1,300 crores, with 23% retail growth.
+
+Which makes us ask: What’s driving this surge and can the rally last?
+
+Let’s start with the big transition – the shift to the organised jewellery market.
+
+As per a report put up by Motilal Oswal Financial Services, back in 2000, the unorganised segment controlled 95% of India’s jewellery market. But by 2024, that was down to 65%. And organised players now hold over 35% of the ₹6 lakh crore market. That’s a huge shift in just two decades. And the reason behind this might be trust. People increasingly want hallmarking, purity certificates, transparent pricing and solid return policies. And large jewellery chains offer just that.
+
+Then we have the most talked about headline – Rising gold prices.
+
+They’ve shot up recently and are already sitting over ₹90,000 per 10 grams. But wait. Rising gold prices in theory should scare away buyers, no? Well, it seems they haven’t.
+
+Take the case of the largest listed jeweller – Titan. Even though buyer footfall in its jewellery stores only grew in single digits during Q4FY25, the average ticket size shot up in double digits. Simply put, fewer people may be buying, but those who do are buying more. Even gold coins — often treated as an investment — saw a 65% surge in sales. Kalyan Jewellers, the second largest listed player, reported similar trends. Robust wedding demand and higher-value purchases pushed its sales up by 39%.
+
+Then there are those monthly instalment schemes jewellers love to pitch, that are keeping gold demand very much alive. They’ve become quite the crowd-puller. After all, who wouldn’t want to chip in a little every month and walk away with gold later, without coughing up a big chunk of money all at once?
+
+And jewellers are making these deals even sweeter with discounts on making charges or even a free instalment. It feels like a win-win. For customers, it’s an easy, low-pressure way to save up for gold. For jewellers, it’s a clever way to keep the cash flowing and demand buzzing, even when gold prices are climbing.
+
+Sure, we don’t have the latest numbers just yet, but look at what happened in FY24. Tanishq saw a 10% jump in its monthly deposit schemes. Senco clocked in at 12%. And Reliance Jewels sparkled with a 24% rise. So if that trend is anything to go by, this momentum likely hasn’t lost its shine.
+
+Another reason behind this sales uptick could also be the gold import duty cut from 15% to 6%. Because when gold prices dip, people rush to make purchases. Plus, most of the jewellery demand flows in the last quarter of the year, so most jewellers post a good Q3 and Q4 performance.
+
+
+
+And of course, how can we forget weddings while talking about jewellery. Wedding jewellery makes up nearly 60% of India’s annual jewellery demand. With more auspicious dates in 2024 and 2025, and a post-pandemic boost, jewellery demand is booming. The twist here is that customers are no longer loyal to just their neighbourhood jeweller. They’re going to brands they trust. Which brings us to expansion by organised players.
+
+Titan already has 768 exclusive jewellery stores, adding 16 more in the last quarter alone (4 Tanishq and 12 Mia stores). And apart from India, they’re expanding in the US and UAE too. Kalyan isn’t far behind. They wrapped up FY25 with 278 stores in India and 37 abroad. And for FY26, they’re planning to add 170 more (including 80 Candere stores).
+
+And here’s the secret sauce behind their speed — franchise.
+
+These players follow asset-light models that reduce inventory risk (a big deal in a business where gold prices swing wildly). Titan operates two franchise formats: one where it stocks the inventory, and another where the partner does. In both formats, the franchise runs day-to-day operations. Kalyan follows the FOCO model — short for Franchise Owned, Company Operated. The franchisee puts in the money to set up the store, but Kalyan takes care of everything else from hiring to billing to display. Think of it as the franchisee owning the house, while Kalyan decorates and runs it. Senco, on the other hand, uses a FOFO model — Franchise Owned, Franchise Operated — where both ownership and operations stay with the franchise partner.
+
+These models let them scale fast, reach newer towns, and keep costs under control.
+
+Now, you might be wondering if this kind of breakneck growth leads to cannibalisation. Well, don’t be because you could just look at Kalyan’s numbers. Despite opening dozens of new stores, their same-store-sales are still growing 20%+ year-on-year. That means new stores are bringing in fresh demand, not stealing from old ones.
+
+So by now you know that the organised jewellery sector in India is having the time of its life.
+
+But what about profitability? After all, that’s what investors care about, yeah?
+
+Titan’s jewellery EBIT (earnings before interest and tax) margins hover around 12–13%. Kalyan’s are a bit lower at 7-8%. But both have managed to stay profitable even with volatile gold prices. How? Smart inventory management — like using gold metal loans and gold hedging strategies — and nudging customers toward higher-margin studded jewellery. And scale might be helping them too with improved supplier bargaining and offering consistent customer experiences.
+
+Still, this isn’t a one-horse race.
+
+Unlisted yet organised giant Malabar Gold & Diamonds has the highest market share, 375+ showrooms worldwide and is doubling down on India. Reliance Jewels — part of Reliance Retail — is expanding and is already across 126 Indian cities. And the Aditya Birla Group has launched a ₹5,000 crore retail play brand ‘Indriya’ to enter the jewellery space.
+
+And there are global risks too. Like Trump’s new tariffs. The US has imposed a 10% baseline tariff on all imports. Since the US accounts for 37% of India’s gems and jewellery exports, this could pressure margins for listed exporters in the space.
+
+So sure, the organised pie is growing. But so is the competition. And store experience, design innovation, and pricing will become key differentiators going forward.
+
+So, what’s the verdict?
+
+Listed and organised players have used the booming window in the last few years brilliantly. But the real test lies ahead. Gold prices will remain volatile. New players will crowd the market. And as growth slows, margins might shrink. Especially if organised players start battling it out on pricing.
+
+For investors, that means this sector might offer value in small pockets. And valuations will be something they will have to look more closely at.
+
+Still, the long-term trend looks strong. Organised jewellery retail is here to stay. Customers will get better experiences. And top players with scale, systems, and brand strength will stay in pole position.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============8834504991226813551==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/1Odd4QkKqIi4bw-s72T_b=
+qpyEqU=3D421"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The sparkle in India=E2=80=99s listed jewellers, Buffett=E2=80=99=
+s thriving portfolio, rise of AI agents and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/saturday-wr=
+apup.jpg" alt=3D"The sparkle in India=E2=80=99s listed jewellers, Buffett=
+=E2=80=99s thriving portfolio, rise of AI agents and more=E2=80=A6 | Finsho=
+ts Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks,</p><p>We=E2=80=99re shaking things up a little to ma=
+ke your weekend reading even better.</p><p>Instead of saving the Markets st=
+ory for a weekday, we thought why not slide it into your Saturday wrapups? =
+The markets are shut, and you=E2=80=99ve got time to sip your coffee and re=
+ad in peace. </p><p>So first, here=E2=80=99s a quick recap of what we wrote=
+ over the week:</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Ffinshots.in%2Farchive%2Fchina-did-it-can-india-startup-piyush=
+-goyal-deeptech%2F/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-=
+000000/XVXFNtVr81obogARRRqC8lu03As=3D421" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))"><u>On Monday</u></em></a><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">, we looked at why India=E2=80=99s Comme=
+rce Minister is nudging startups to go big on deep tech. </em><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive=
+%2Fgoodbye-apps-hello-ai-agents-end-apps-satya-nadella-nandan-nilekani%2F/1=
+/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/xOWLYtsjMK4Hm=
+h96QmpI7kIr87k=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><em style=3D"color:color(var(--dark=
+grey) l(-5%))"><u>Tuesday=E2=80=99s newsletter</u></em></a><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))"> explored whether AI agents could kill of=
+f apps as we know them. </em><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwarren-buffett-wanted-you-to-b=
+uy-this-market-dip%2F/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b=
+0c-000000/FkAaAFeg_IZiqRTrHkUjm9hMOfI=3D421" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D=
+"color:color(var(--darkgrey) l(-5%))"><u>Wednesday=E2=80=99s story</u></em>=
+</a><em style=3D"color:color(var(--darkgrey) l(-5%))"> explained how Warren=
+ Buffett=E2=80=99s portfolio is quietly thriving while most billionaires ar=
+e bleeding red. </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ffinshots.in%2Farchive%2Ftata-trent-dream-run-just-hit-a-speed-=
+bump-zudio-westside-reliance-yousta-shein%2F/1/01000196281a9781-e86c610b-e3=
+4c-4b79-a8e4-a25c8f655b0c-000000/6stGL2GGK-mgBLrGNcGPtPbX8-U=3D421" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"><u>Thursday=
+=E2=80=99s piece</u></em></a><em style=3D"color:color(var(--darkgrey) l(-5%=
+))"> broke down why Trent=E2=80=99s stock has been taking a beating. And ou=
+r </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ff=
+inshots.in%2Farchive%2Fa-simple-explainer-on-tariffs-and-the-new-world-orde=
+r%2F/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/RAyO1i5=
+wTFutboSHTd_meZghJvg=3D421" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(=
+--darkgrey) l(-5%))"><u>Friday story</u></em></a><em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))"> told you about Trump=E2=80=99s tariffs and what th=
+ey could mean for global trade.</em></p><p>And with that out of the way, le=
+t=E2=80=99s now dive into today=E2=80=99s markets story, shall we?</p><hr s=
+tyle=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; =
+padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><h2 id=3D"whats-driving-the-sparkle-in-indias-listed-jewellers" s=
+tyle=3D"font-size:1.5rem; font-weight:700; margin:0.5em 0 0.2em"><strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">What's driving the sparkle in I=
+ndia's listed jewellers?</strong></h2><p><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">In today=E2=80=99s Finshots, we talk about why India=E2=80=
+=99s listed jewellery players are on a roll and whether the shine might las=
+t.</em></p><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; m=
+argin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">=
+The Story</strong></h3><p>Ask your parents about buying gold jewellery back=
+ in the day and you=E2=80=99ll probably get a story. It meant walking into =
+a cluster of local jewellers, sifting through dusty catalogues, bargaining =
+hard and maybe even paying in instalments. The jeweller often knew your fam=
+ily. It was all very personal. My parents would take me to Mumbai=E2=80=99s=
+ Zaveri Bazaar and the whole thing felt like a day-long event. Full of awe =
+and chaos.</p><p>But today? They=E2=80=99re more likely to walk into a glea=
+ming showroom, browse the latest design on an app, and even pay using an EM=
+I plan.</p><p>That=E2=80=99s because India=E2=80=99s jewellery business is =
+undergoing a massive shift. A shift that=E2=80=99s now fuelling record-brea=
+king growth for listed players like Titan, Kalyan Jewellers, Senco Gold and=
+ others.</p><p>And the numbers say it all.</p><p>In the latest quarter (Q4F=
+Y25), Titan=E2=80=99s jewellery sales jumped <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.bseindia.com%2Fxml-data%2Fcorpfili=
+ng%2FAttachHis%2Fffcefee0-4a87-41bf-be84-22c4ce2d069c.pdf/1/01000196281a978=
+1-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/ZxLBBgEeFN0-oBlGKoo7I755cVI=
+=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>25%</u></a> year-on-year. Kalyan posted a <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bseindia=
+.com%2Fxml-data%2Fcorpfiling%2FAttachHis%2F0e11e71c-e91d-4b32-ac3b-5a70df06=
+5471.pdf/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/vzy=
+bsMBojgf-tRVz-gmfZXnO6Ts=3D421" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>39%</u></a> revenue gr=
+owth. And Senco recorded its highest-ever Q4 revenue at <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bseindia.com%2Fxml-data=
+%2Fcorpfiling%2FAttachHis%2F15b35742-3de5-4e12-b9c2-93b9e6325edc.pdf/1/0100=
+0196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/i6E81nG1VKDZsScjY8=
+_zIju5Mrg=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>=E2=82=B91,300 crores</u></a>, with 2=
+3% retail growth.</p><p>Which makes us ask: What=E2=80=99s driving this sur=
+ge and can the rally last?</p><p>Let=E2=80=99s start with the big transitio=
+n =E2=80=93 the shift to the organised jewellery market.</p><p>As per a<a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fftp.motilalo=
+swal.com%2Femailer%2FResearch%2FJEWELRY-THEMATIC-20240618-MOSL-SU-PG084.pdf=
+/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/TReHbJBFZks=
+G3SSuQyf5X4GKFM8=3D421" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"> <u>report</u></a> put up by Moti=
+lal Oswal Financial Services, back in 2000, the unorganised segment control=
+led 95% of India=E2=80=99s jewellery market. But by 2024, that was down to =
+65%. And organised players now hold over 35% of the =E2=82=B96 lakh crore m=
+arket. That=E2=80=99s a huge shift in just two decades. And the reason behi=
+nd this might be trust. People increasingly want hallmarking, purity certif=
+icates, transparent pricing and solid return policies. And large jewellery =
+chains offer just that.</p><p>Then we have the most talked about headline =
+=E2=80=93 Rising gold prices.</p><p>They=E2=80=99ve shot up recently and ar=
+e already sitting <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fwhy-warren-buffett-isnt-a-fan-of-gold%2F/=
+1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/e8X38BjvP2Do=
+laJMGprEBMhXmiM=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>over =E2=82=B990,000</u></a> pe=
+r 10 grams. But wait. Rising gold prices in theory should scare away buyers=
+, no? Well, it seems they haven=E2=80=99t.</p><p>Take the case of the large=
+st listed jeweller =E2=80=93 Titan. Even though buyer footfall in its jewel=
+lery stores only grew in single digits during Q4FY25, the average ticket si=
+ze shot up in double digits. Simply put, fewer people may be buying, but th=
+ose who do are buying more. Even gold coins =E2=80=94 often treated as an i=
+nvestment =E2=80=94 saw a 65% surge in sales. Kalyan Jewellers, the second =
+largest listed player, reported similar trends. Robust wedding demand and h=
+igher-value purchases pushed its sales up by 39%.</p><p>Then there are thos=
+e <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconom=
+ictimes.indiatimes.com%2Findustry%2Fcons-products%2Ffashion-%2F-cosmetics-%=
+2F-jewellery%2Fjewellers-monthly-instalment-schemes-sustain-gold-demand-ami=
+d-weak-market%2Farticleshow%2F113634799.cms%3Ffrom=3Dmdr/1/01000196281a9781=
+-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/bkn9R5i4UXqwKf5Xo9L5qbWeq5I=3D=
+421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>monthly instalment schemes</u></a> jewellers love=
+ to pitch, that are keeping gold demand very much alive. They=E2=80=99ve be=
+come quite the crowd-puller. After all, who wouldn=E2=80=99t want to chip i=
+n a little every month and walk away with gold later, without coughing up a=
+ big chunk of money all at once?</p><p>And jewellers are making these deals=
+ even sweeter with discounts on making charges or even a free instalment. I=
+t feels like a win-win. For customers, it=E2=80=99s an easy, low-pressure w=
+ay to save up for gold. For jewellers, it=E2=80=99s a clever way to keep th=
+e cash flowing and demand buzzing, even when gold prices are climbing.</p><=
+p>Sure, we don=E2=80=99t have the latest numbers just yet, but look at what=
+ happened in FY24. Tanishq saw a 10% jump in its monthly deposit schemes. S=
+enco clocked in at 12%. And Reliance Jewels sparkled with a 24% rise. So if=
+ that trend is anything to go by, this momentum likely hasn=E2=80=99t lost =
+its shine.</p><p>Another reason behind this sales uptick could also be the =
+gold import duty cut from 15% to 6%. Because when gold prices dip, people r=
+ush to make purchases. Plus, most of the jewellery demand flows in the last=
+ quarter of the year, so most jewellers post a good Q3 and Q4 performance.<=
+/p><p> </p><figure class=3D"kg-card kg-image-card kg-card-hascaption"><img =
+src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXdv4vtHr9a2NKlBjGkzl=
+NdZUj8lv1bLGzEV6NioFWU1RdNOZMxdVyPQ1xKCH09OYURpw5AiUR9AkQT_jyZ1knB61xyH7kUw=
+Gv0Vfo6nszcSLl3L49G9fIgsBnSDbrorWRo3z5tuuw?key=3DuikTLzpkr-Ld5zjR1Gips0aC" =
+class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"471" height=3D"auto" =
+style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"><f=
+igcaption style=3D"font-size:0.8em"><span style=3D"white-space: pre-wrap;">=
+Source:</span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.gold.org%2Fgoldhub%2Fresearch%2Fjewellery-demand-and-trade-india-=
+gold-market-series%3Futm_source=3Dchatgpt.com%23footnote-5/1/01000196281a97=
+81-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/XPl1wCRGCcbPVVRfT7l1bbcarOY=
+=3D421"> <u><span class=3D"underline" style=3D"white-space: pre-wrap;">Worl=
+d Gold Council</span></u></a></figcaption></figure><p>And of course, how ca=
+n we forget weddings while talking about jewellery. Wedding jewellery makes=
+ up nearly<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.businessworld.in%2Farticle%2Fwedding-season-ignites-a-glittering-sale=
+s-surge-for-jewellery-brands-540408%23:~:text=3DThe%2520Indian%2520wedding%=
+2520jewellery%2520market,stems%2520from%2520wedding%252Drelated%2520purchas=
+es./1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/4ZKqCbU1=
+f5vUV7TiWKGwPy77sO8=3D421" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"> <u>60%</u></a> of India=E2=80=
+=99s annual jewellery demand. With more auspicious dates in 2024 and 2025, =
+and a post-pandemic boost, jewellery demand is booming. The twist here is t=
+hat customers are no longer loyal to just their neighbourhood jeweller. The=
+y=E2=80=99re going to brands they trust. Which brings us to expansion by or=
+ganised players.</p><p>Titan already has 768 exclusive jewellery stores, ad=
+ding 16 more in the last quarter alone (4 Tanishq and 12 Mia stores). And a=
+part from India, they=E2=80=99re expanding in the US and UAE too. Kalyan is=
+n=E2=80=99t far behind. They wrapped up FY25 with 278 stores in India and 3=
+7 abroad. And for FY26, they=E2=80=99re planning to add 170 more (including=
+ 80 Candere stores).</p><p>And here=E2=80=99s the secret sauce behind their=
+ speed =E2=80=94 franchise.</p><p>These players follow <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.smallcase.com%2Fblog%2Fi=
+ndias-tryst-with-jewellery%2F/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a2=
+5c8f655b0c-000000/qrM2OWmHsivX7Uj7fATobsrzzdw=3D421" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>a=
+sset-light models</u></a> that reduce inventory risk (a big deal in a busin=
+ess where gold prices swing wildly). Titan operates two franchise formats: =
+one where it stocks the inventory, and another where the partner does. In b=
+oth formats, the franchise runs day-to-day operations. Kalyan follows the F=
+OCO model =E2=80=94 short for Franchise Owned, Company Operated. The franch=
+isee puts in the money to set up the store, but Kalyan takes care of everyt=
+hing else from hiring to billing to display. Think of it as the franchisee =
+owning the house, while Kalyan decorates and runs it. Senco, on the other h=
+and, uses a FOFO model =E2=80=94 Franchise Owned, Franchise Operated =E2=80=
+=94 where both ownership and operations stay with the franchise partner.</p=
+><p>These models let them scale fast, reach newer towns, and keep costs und=
+er control.</p><p>Now, you might be wondering if this kind of breakneck gro=
+wth leads to cannibalisation. Well, don=E2=80=99t be because you could just=
+ look at Kalyan=E2=80=99s numbers. Despite opening dozens of new stores, th=
+eir same-store-sales are still growing 20%+ year-on-year. That means new st=
+ores are bringing in fresh demand, not stealing from old ones.</p><p>So by =
+now you know that the organised jewellery sector in India is having the tim=
+e of its life.</p><p>But what about profitability? After all, that=E2=80=99=
+s what investors care about, yeah?</p><p>Titan=E2=80=99s jewellery EBIT (ea=
+rnings before interest and tax) margins hover around <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fftp.motilaloswal.com%2Femailer=
+%2FResearch%2FJEWELRY-THEMATIC-20240618-MOSL-SU-PG084.pdf/2/01000196281a978=
+1-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/3-x3cuBgPDTVIZRmGEwag0x8IJ4=
+=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>12=E2=80=9313%</u></a>. Kalyan=E2=80=99s are a=
+ bit lower at 7-8%. But both have managed to stay profitable even with vola=
+tile gold prices. How? Smart inventory management =E2=80=94 like using gold=
+ metal loans and gold hedging strategies =E2=80=94 and nudging customers to=
+ward higher-margin studded jewellery. And scale might be helping them too w=
+ith improved supplier bargaining and offering consistent customer experienc=
+es.</p><p>Still, this isn=E2=80=99t a one-horse race.</p><p>Unlisted yet or=
+ganised giant Malabar Gold &amp; Diamonds has the highest market share, 375=
++ showrooms worldwide and is doubling down on India. Reliance Jewels =E2=80=
+=94 part of Reliance Retail =E2=80=94 is expanding and is already across <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fm.reliance=
+jewels.com%2Fstatic%2Fabout_us2024.mobi%23:~:text=3DToday%252C%2520our%2520=
+branches%2520are%2520spread,in%2520Shop%2520(SIS)%2520outlets./1/0100019628=
+1a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/5oHBz_aheWWZ48Ud00Y2pUdG=
+ii0=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>126</u></a> Indian cities. And the Aditya B=
+irla Group has launched a =E2=82=B95,000 crore retail play brand =E2=80=98<=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.=
+in%2Farchive%2Fthe-jewellery-retail-market-has-a-new-competitor-aditya-birl=
+a-group-novel-jewels-indriya-tanishq-reliance-jewels-senco-kalyan-jewellers=
+-gold%2F/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/O87=
+LeMziKVbkOKM3qshZ6vCTq5I=3D421" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>Indriya</u></a>=E2=80=
+=99 to enter the jewellery space.</p><p>And there are global risks too. Lik=
+e Trump=E2=80=99s new tariffs. The US has imposed a 10% baseline tariff on =
+all imports. Since the US accounts for <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fx.com%2FVismaya9999%2Fstatus%2F1909556516576=
+723079/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/n_wIm=
+CEzBgZW5NC1S27M5pvberw=3D421" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>37%</u></a> of India=E2=
+=80=99s gems and jewellery exports, this could pressure margins for listed =
+exporters in the space.</p><p>So sure, the organised pie is growing. But so=
+ is the competition. And store experience, design innovation, and pricing w=
+ill become key differentiators going forward.</p><p>So, what=E2=80=99s the =
+verdict?</p><p>Listed and organised players have used the booming window in=
+ the last few years brilliantly. But the real test lies ahead. Gold prices =
+will remain volatile. New players will crowd the market. And as growth slow=
+s, margins might shrink. Especially if organised players start battling it =
+out on pricing.</p><p>For investors, that means this sector might offer val=
+ue in small pockets. And valuations will be something they will have to loo=
+k more closely at.</p><p>Still, the long-term trend looks strong. Organised=
+ jewellery retail is here to stay. Customers will get better experiences. A=
+nd top players with scale, systems, and brand strength will stay in pole po=
+sition.</p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--dark=
+grey) l(-5%))">Don=E2=80=99t forget to share this story on </em><a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2F=
+send%3Ftext=3DWhy%2520India's%2520listed%2520jewellery%2520players%2520are%=
+2520on%2520a%2520roll%252C%2520AI%2520agents%2520vs%2520apps%252C%2520and%2=
+520more%2520in%2520our%2520weekly%2520wrapup.%2520https%253A%252F%252Fditto=
+.sh%252Fanwush/1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-0000=
+00/QsvwESdoVXl8u72FXIall_PRH4A=3D421" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(va=
+r(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Fditto.sh%2Ffx982u/1/01000196281a9781-e86c610b-e34c-4b79-a8e4=
+-a25c8f655b0c-000000/_JT2Q7-3ySfYYbGc5cInTOmJPqw=3D421" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=
+=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Fu=
+rl=3Dhttps:%2F%2Fditto.sh%2Fm4bazy%26via=3Dfinshots%26text=3DWhy%2520India'=
+s%2520listed%2520jewellery%2520players%2520are%2520on%2520a%2520roll%252C%2=
+520AI%2520agents%2520vs%2520apps%252C%2520and%2520more%2520in%2520our%2520w=
+eekly%2520wrapup./1/01000196281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-0=
+00000/by_SnX1aFVQJX6BBbqwyv39gkyA=3D421" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e=
+3e9ed; display:block; height:1px; padding:0; position:relative; width:100%;=
+ margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"only-17-of-millennial=
+s-have-a-term-plan%E2%9D%97" style=3D"font-size:26px; font-weight:700; marg=
+in:0.5em 0 0.2em">Only 17% of millennials have a term plan=E2=9D=97</h3><p>=
+Here=E2=80=99s why getting a term plan early can do wonders for you &amp; y=
+our family:</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-=
+5%))">Protection</strong>: Simply put, term insurance is where you pay a sm=
+all amount of money in exchange for a large amount of protection. This prot=
+ection usually kicks in in the event the policyholder passes away.</p><p>Bu=
+t not just that, if you ever develop a critical illness (eg. cancer) and ha=
+ve to quit your job, a term plan can give you a lump sum amount to make up =
+for the lost income.</p><p>=E2=9C=85<strong style=3D"color:color(var(--dark=
+grey) l(-5%))">Secure Your Parents</strong>: As your parents near retiremen=
+t, they may start to rely on your income. And so, a term plan will give you=
+ peace knowing that they'll be financially supported even in your absence.<=
+/p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Low Pr=
+emiums Forever</strong>: A term plan of =E2=82=B91 crore will cost you much=
+ lower premiums at 25 years than at 35. You can even get a =E2=82=B91 crore=
+ cover for as little as =E2=82=B910,000 a year if you are young and healthy=
+. Plus, once these premiums are locked in, they remain the same throughout =
+the term!</p><p>So don=E2=80=99t delay it! As they say, =E2=80=9CThe best t=
+ime to buy term insurance was yesterday; the next best time is today.=E2=80=
+=9D</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fditto.sh%2F06jff6%3Fref=3Dfinshots.in/1/01000196281a9781-e86c610b-e34c-4b=
+79-a8e4-a25c8f655b0c-000000/yp5PfEIH9YS9bRNHYMDV9I6toDs=3D421" rel=3D"nofol=
+low" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">Click here to book a FREE call</a>=C2=A0with Ditto I=
+nsurance=E2=80=99s certified advisors and get your personalised term insura=
+nce guidance.</p><p></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196281a9781-e86c610b-e34c-4b79-a8=
+e4-a25c8f655b0c-000000/VOEBY9T46b1A7OGlziyXAyYSP9w=3D421" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196281a9781-e86c610b-e34c-4b7=
+9-a8e4-a25c8f655b0c-000000/Cvov--FeBsmOAVkgGOfGzekQwWw=3D421" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019628=
+1a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/lhzYFAd8JCQ06uIG4i8uDPR9=
+KVw=3D421" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fcd682062-2339-4a4f-9146-2913c5b3f4ac%2F/1/010001=
+96281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/v6s6g7Bx64oNE70kNZH7=
+gsXB9yI=3D421" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96281a9781-e86c610b-e34c-4b79-a8e4-a25c8f655b0c-000000/U2NjDpvSKg5WKZ1kAxMj=
+NlhMOhk=3D421" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8834504991226813551==--

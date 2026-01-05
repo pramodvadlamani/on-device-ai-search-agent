@@ -1,0 +1,537 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:9017:b0:1f3:3336:da71 with SMTP id tq23csp5537197pzb;
+        Sat, 5 Apr 2025 20:42:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEGnMUzDIjC+ig++ipwJ4Sj/X0588MB2AQCfLeRZqcdV4875l+/E7L6ILjAQSNXzS7DMJNP
+X-Received: by 2002:a05:620a:2a11:b0:7c5:49b7:2372 with SMTP id af79cd13be357-7c774d518edmr1133471085a.18.1743910937250;
+        Sat, 05 Apr 2025 20:42:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1743910937; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fAXHMe/xJucRnWXQZv1xP13IqDaBdieNUBVxqvtwbsVVCdVqwj73LihUpfqoqIVp9e
+         6WtkDLQxTzScfgzZY7t4L0hTSD4QXTbSq4c/JeEyxL859zJwBoF2U1lmbsjmNxQX+AKL
+         hqZnyCb0gOhKdM8GZC/tyN4xS7RSXOr6hkCY/oJHV5fnukevJdCf/KPLxLF6NKa7agKn
+         K8Br7V+MOwWF6fqBte5GZxujly95yzXLqc1arsiYdDVXnqHhUSDYsNLYK9jS/yG2iiKM
+         yZcMbqkjq+EuWP7tGO00fh+Z/efV2j3rQpmKeeLup9I71BJwALB5r5s/6JiCyjy/t4/q
+         stSQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=KpKUioQeCEF9X71+goiGI0eeH7CL6bgf0bsSq2449Jg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ht1kt4NJs/+ExfuTRQmyHn8926hr0mUkgu0VlMzViTIsshYz6mQ9bJ/j8x9azuMm53
+         K5a4kjwxpl9y3qLbmK085SM+gEHQ+HprOHi4KHZBkxBdwOrKUwknlT4MzSoVPZjhg7MR
+         9+bZFsaHUNNBC97NrxiB1farRwx66Lbte9ulULVa1zug5USn9TNtVCVn1TTClnhuRTt9
+         eOiX4JMlMdtzq0a66VvLcB5W9FpfYtp1S3cqYM4Pb4NtfKWkY638Aeu1aB1mnTsUK6fH
+         JzZaIlfnpU2GelpyxvutXjBPNc/tyytB3mjQch9HBYoWtised5DJJJ/0PBFD9oSQNoO/
+         yUgg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=JczOdZ3X;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=AModheGc;
+       spf=pass (google.com: domain of 0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@mailer.finshots.in designates 54.240.8.128 as permitted sender) smtp.mailfrom=0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@mailer.finshots.in
+Return-Path: <0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@mailer.finshots.in>
+Received: from a8-128.smtp-out.amazonses.com (a8-128.smtp-out.amazonses.com. [54.240.8.128])
+        by mx.google.com with ESMTPS id af79cd13be357-7c76e95ce4fsi628965085a.161.2025.04.05.20.42.17
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 05 Apr 2025 20:42:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@mailer.finshots.in designates 54.240.8.128 as permitted sender) client-ip=54.240.8.128;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=JczOdZ3X;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=AModheGc;
+       spf=pass (google.com: domain of 0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@mailer.finshots.in designates 54.240.8.128 as permitted sender) smtp.mailfrom=0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1743910936;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=68X0KuaXY359SToBrlYuzwNNrrYCzT17GqlqE9HvBCI=;
+	b=JczOdZ3XPjjw2NWLYoEfLS0+2tbZM0ZOBNddHfgKssJtI26XJQaHGC37eeIpGx1n
+	qm561N+xwhJYPXrepaC3mxK/D3qR2aNtQjCw/zE2/VHnYLf0LGehrRfnG0J+PlOTtHL
+	bgDsFw8Cf7WW7OKhD2Pb62BbMvi0UbWcnX4myUAY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1743910936;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=68X0KuaXY359SToBrlYuzwNNrrYCzT17GqlqE9HvBCI=;
+	b=AModheGcP5iK9Qzfe3qol+Zmi9l0bOGMEqKw7su1NtEZ7qKtC+E/5yjt1n23cRSc
+	qm430snQWYXhV833ZvhCYmqrbalZnRboHJcMPEC7nW8xCQJ/IKF7Gg5X+imo/VazjNa
+	qVprGbEsUOsO5o3b/CXQ1OT/8jyASw7maAYhRfvQ=
+Content-Type: multipart/alternative;
+ boundary="===============0531673421866593358=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?b?8J+Ns0NvZmZlZSByYXZlcywgRWFydGjigJlzIHBvbGUgY2hhbmdpbmcgYWRkcmVz?=
+ =?utf-8?b?c2VzIGFuZCBtb3Jl4oCm?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 6 Apr 2025 03:42:16 +0000
+Message-ID: <0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.06-54.240.8.128
+
+--===============0531673421866593358==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks,
+
+What if your next wild party didn’t end in a hangover… but with a hot latte?
+
+Yeah, you might be thinking - what are we even talking about? But that’s the world of coffee raves. From Amsterdam and New York to Indian cities, this sober-friendly trend is bubbling up fast. And here’s how it works — DJs spinning sunrise sets in cafés, baristas pulling espresso shots instead of cocktails, and crowds dancing to good vibes, all before breakfast or during sunset.
+
+Now, the idea isn’t entirely new to India. The model popped up briefly back in 2018, probably thanks to expensive nightlife real estate and a rising curiosity around alternative party scenes. But it didn’t quite stick. Maybe the coffee culture hadn’t fully percolated yet, or partygoers weren’t quite ready to trade their tequila shots for caffeine highs. 
+
+Fast forward to now, and Gen Z’s craving for unique, Instagrammable, community-driven experiences has given it a second shot. Artists like DJ Tanishq are touring with More Coffee More Rave. And it’s doing a few good things. Cafés get more footfall. Artists get new gigs and a sober-friendly audience and even teenagers. And for the rest of us, it could be a dopamine hit without the hangover. Especially in dry states like Gujarat, it’s a workaround that comes with no red tape.
+
+Sure, some say it’s just a fad. Not all cafés are built for acoustics, the novelty might wear off, and frequent parties might shoo away regulars who just want a quiet cup of joe.
+
+But even if the format evolves, the appetite for fresh ways to “go out” is real. And India’s coffee market is booming. Event culture is thriving. And for many, going out is no longer about getting drunk, it’s about feeling good.
+
+So whether you're sober-curious, done with clubs, or just want to dance in the daylight — coffee raves might just be your new jam.
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Long time no see by Taimour Baig
+
+You can thank our reader Isha Sharma for this lyrical recommendation!
+
+What caught our eye this week 👀
+
+Earth’s pole is changing addresses
+
+What if we told you your Google Maps works thanks to a giant swirling ocean of molten iron beneath your feet? No, seriously. Because your phone’s compass (and pretty much every GPS system out there) depends on Earth’s magnetic field. And that magnetic field is powered by our planet’s spinning metal core.
+
+But the thing is that this magnetic field isn’t fixed. In fact, the magnetic north pole is drifting, and right now, it's sliding closer to Siberia.
+
+You see, unlike the geographic North Pole, which stays put, magnetic north is a bit of a wanderer. Since it was first discovered in 1831 by British explorer James Clark Ross, it’s travelled thousands of kilometres. From Canada to Russia, and it’s been shifting faster in recent decades, drifting at around 35 kilometres a year!
+
+And if that feels too technical, you can think of Earth’s core like a massive pot of molten soup. As it churns, it creates invisible magnetic lines around the planet. And these lines help everything from birds and whales to ships, planes and yes, your Uber driver, figure out which way the North is.
+
+So if our maps don’t keep up with this magnetic drift, things can go haywire. A few degrees off, and suddenly a plane’s autopilot might think it's flying toward Delhi when it’s supposed to land in Dubai.  A ship might misnavigate a port. Even your food delivery guy might take a few wrong turns.
+
+That’s why scientists constantly update something called the World Magnetic Model (WMM). It’s like the GPS version of refreshing your Google Maps app but for the entire planet. That’s probably why it’s complicated and takes time, money, and a whole lot of data. Last year in December, they rolled out an update which will remain valid until late 2029. And the recent update comes with a super high-res version that’s more detailed, used in aviation, defence, and maritime industries. And over the next few years, companies will need to integrate this into their systems to stay on track.
+
+But here's the wild part. Earth’s magnetic field has actually flipped in the past. Like a full-on reversal, where north becomes south and vice versa. The last one occurred around 780,000 years ago (known as the Brunhes–Matuyama reversal). The planet survived, of course. But humans weren’t around to see what happened to satellites, telecom networks, or marinelife.
+
+Now, we’re not saying a flip is coming tomorrow. But shifts are happening. And while AI-assisted recalibration and self-adjusting magnetometers are being tested, the best fix available right now is regular WMM model updates. Which GPS and tech teams across the world are working on as we speak. Because the longer we wait, the bigger the error in direction.
+
+So next time your cab driver gets you somewhere or your pilot lands smoothly through dense clouds — remember, it’s not just tech. It’s also molten iron magic happening deep below, keeping our modern world on track.
+
+Crazy, yeah?
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+1st of April, 1957 ― India’s coins transitioned to the decimal system
+
+On this day, India decided to give its coinage system a makeover.
+
+Because you see, before 1957, money in India was a bit of a maths puzzle. ₹1 wasn’t just 100 paise. It was split into 16 annas, and each anna into 4 pice. Not exactly easy to split a bill. This system was a colonial hangover and had been around for decades.
+
+So in 1955, India decided to make things simpler. The Coinage Act was amended. And two years later, the decimal system kicked in. The rupee stayed the same, just split into 100 paise. These new coins were called “naye paise” (new paise), just to help people tell them apart from the older ones.
+
+Simple. Or so they thought.
+
+But for a while, both old and new coins were in circulation, and people had to do conversions on the fly. A plate of idlis that earlier cost 4 annas (a quarter rupee) was now 25 naye paise. But many shopkeepers charged 26 paise instead.
+
+If that made you go “why?”, well, it was partly because people were still wrapping their heads around the new system. Others rounded up out of habit or convenience. If something came to 25.25 paise, it was easier to round up to 26 paise. Some even used the confusion to their advantage, knowing most wouldn’t argue over a paisa.
+
+But they were wrong. Arguments still broke out, especially in smaller towns where every paisa mattered. And that was understandable as one paisa could still get you peanuts or a front-row cinema seat back then!
+
+So yeah, it took some time until people got used to the change. And it wasn’t until 1964 that the word “naya” was dropped. People had made peace with paise.
+
+Over the next couple of decades, smaller coins like 1, 2 and 3 paise quietly disappeared as rising prices made them practically worthless.
+
+Fun fact: The quarter anna, a copper coin about the size of today’s ₹1, had a hole in the middle. That design was practically meant for stringing 64 coins together into a ₹1 garland! But when the coin eventually fell out of use, plumbers and mechanics got creative and repurposed them as washers to fix nuts and bolts. Now that’s some real jugaad!
+
+And that’s how India fully embraced its decimal journey.
+
+P.S. If this intrigued you, we recommend reading this beautifully written article, “The Forgotten Anniversary of Decimalisation” by Vikram Doctor in The Economic Times.
+
+Readers Recommend 🗒️
+
+This week, our reader Aashish Nuhani has a book recommendation for us. Coffee Can Investing by Saurabh Mukherjea, Rakshit Ranjan, Pranab Uniyal.
+
+Aashish tells us that this book simplifies personal finance and goal-based investing. Jargons like ETFs and bonds suddenly start making sense. But what really stood out to him was the framework of categorising expenses into necessities, nice-to-haves, and luxuries — and then planning a portfolio of investments accordingly. It pushed him and his wife to rethink their portfolio and realign their financial goals. A must-read, he says, for every professional and couple.
+
+Thanks for the rec, Aashish!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============0531673421866593358==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/H5Po4VSItzR0qpTVseaxq=
+Nw68R0=3D420"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Coffee raves, Earth=E2=80=99s pole changing addresses=
+ and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/earth-s-mag=
+netic-pole.jpg" alt=3D"=F0=9F=8D=B3Coffee raves, Earth=E2=80=99s pole chang=
+ing addresses and more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width=
+:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks,</p><p>What if your next wild party didn=E2=80=99t en=
+d in a hangover=E2=80=A6 but with a hot latte?</p><p>Yeah, you might be thi=
+nking - what are we even talking about? But that=E2=80=99s the world of <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthenodmag.c=
+om%2Fcontent%2Fclubs-are-dead-long-live-the-kitchen-rave/1/0100019609312075=
+-e52281c4-4b72-4034-9acd-0d9175245474-000000/Yd_Aazz3qWq900H_-AALUj5NKzM=3D=
+420" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>coffee raves</u></a>. From Amsterdam and New York=
+ to Indian cities, this sober-friendly trend is bubbling up fast. And here=
+=E2=80=99s how it works =E2=80=94 DJs spinning sunrise sets in caf=C3=A9s, =
+baristas pulling espresso shots instead of cocktails, and crowds dancing to=
+ good vibes, all before breakfast or during sunset.</p><p>Now, the idea isn=
+=E2=80=99t entirely new to India. The model popped up briefly back in <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mid-day.c=
+om%2Fsunday-mid-day%2Farticle%2Fcoffee-and-a-party-on-the-side-23458770/1/0=
+100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/PS-2s1sCKgPSHlB=
+mDNJQKhTRpqc=3D420" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><u>2018</u></a>, probably thanks to e=
+xpensive nightlife real estate and a rising curiosity around alternative pa=
+rty scenes. But it didn=E2=80=99t quite stick. Maybe the coffee culture had=
+n=E2=80=99t fully percolated yet, or partygoers weren=E2=80=99t quite ready=
+ to trade their tequila shots for caffeine highs.=C2=A0</p><p>Fast forward =
+to now, and Gen Z=E2=80=99s craving for unique, Instagrammable, community-d=
+riven experiences has given it a second shot. Artists like DJ Tanishq are t=
+ouring with More Coffee More Rave. And it=E2=80=99s doing a few good things=
+. Caf=C3=A9s get more footfall. Artists get new gigs and a sober-friendly a=
+udience and even teenagers. And for the rest of us, it could be a dopamine =
+hit without the hangover. Especially in dry states like Gujarat, it=E2=80=
+=99s a workaround that comes with no red tape.</p><p>Sure, some say it=E2=
+=80=99s just a fad. Not all caf=C3=A9s are built for acoustics, the novelty=
+ might wear off, and frequent parties might shoo away regulars who just wan=
+t a quiet cup of joe.</p><p>But even if the format evolves, the appetite fo=
+r fresh ways to =E2=80=9Cgo out=E2=80=9D is real. And India=E2=80=99s <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2=
+Farchive%2Fcan-india-fill-the-shoes-of-the-top-coffee-exporting-nations%2F/=
+1/0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/2PA-rSv33uVC=
+yBJWD9kEhmxnEuw=3D420" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>coffee market</u></a> is boomin=
+g. Event culture is thriving. And for many, going out is no longer about ge=
+tting drunk, it=E2=80=99s about feeling good.</p><p>So whether you're sober=
+-curious, done with clubs, or just want to dance in the daylight =E2=80=94 =
+coffee raves might just be your new jam.</p><p><strong style=3D"color:color=
+(var(--darkgrey) l(-5%))">Here=E2=80=99s a soundtrack to put you in the moo=
+d =F0=9F=8E=B5</strong></p><p><a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3D02VlO-J4AqY/1/010001960=
+9312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/lAGm8XdJY1NLIlB-AwkQg-o=
+i7kc=3D420" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>Long time no see</u></a> by Taimour Baig</=
+p><p>You can thank our reader Isha Sharma for this lyrical recommendation!<=
+/p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">What caught our=
+ eye this week =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">Earth=E2=80=99s pole is changing addresses</em></p><p>Wha=
+t if we told you your Google Maps works thanks to a giant swirling ocean of=
+ molten iron beneath your feet? No, seriously. Because your phone=E2=80=99s=
+ compass (and pretty much every GPS system out there) depends on Earth=E2=
+=80=99s magnetic field. And that magnetic field is powered by our planet=E2=
+=80=99s spinning metal core.</p><p>But the thing is that this magnetic fiel=
+d isn=E2=80=99t fixed. In fact, the <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Findiandefencereview.com%2Fearths-magnetic-north=
+-pole-just-shifted-again-scientists-have-officially-updated-its-position%2F=
+/1/0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/VMxpfGfWZJO=
+agrDXphVhgZ2Olzo=3D420" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>magnetic north pole</u></a> is=
+ drifting, and right now, it's sliding closer to Siberia.</p><p>You see, un=
+like the geographic North Pole, which stays put, magnetic north is a bit of=
+ a wanderer. Since it was first discovered in <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.britannica.com%2Fscience%2FNorth-=
+Magnetic-Pole/1/0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-00000=
+0/-71qmU_fzZmMlKB5grdzTlgka3M=3D420" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>1831</u></a> by B=
+ritish explorer James Clark Ross, it=E2=80=99s travelled thousands of kilom=
+etres. From Canada to Russia, and it=E2=80=99s been shifting faster in rece=
+nt decades, drifting at around <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fedition.cnn.com%2F2025%2F01%2F21%2Fscience%2Fmagneti=
+c-north-pole-new-position%2Findex.html%23:~:text=3DBritish%2520explorer%252=
+0Sir%2520James%2520Clark,75%2520miles%2520(120%2520kilometers)./1/010001960=
+9312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/wc80uOQCtCfkxBMZEYV2jan=
+t6r0=3D420" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>35 kilometres</u></a> a year!</p><p>And if=
+ that feels too technical, you can think of Earth=E2=80=99s core like a mas=
+sive pot of molten soup. As it churns, it creates invisible magnetic lines =
+around the planet. And these lines help everything from birds and whales to=
+ ships, planes and yes, your Uber driver, figure out which way the North is=
+.</p><p>So if our maps don=E2=80=99t keep up with this magnetic drift, thin=
+gs can go haywire. A few degrees off, and suddenly a plane=E2=80=99s autopi=
+lot might think it's flying toward Delhi when it=E2=80=99s supposed to land=
+ in Dubai.=C2=A0 A ship might misnavigate a port. Even your food delivery g=
+uy might take a few wrong turns.</p><p>That=E2=80=99s why scientists consta=
+ntly update something called the World Magnetic Model (<a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ncei.noaa.gov%2Fproducts=
+%2Fworld-magnetic-model/1/0100019609312075-e52281c4-4b72-4034-9acd-0d917524=
+5474-000000/6QnnOyKixDfpYuiKN0JcitlnPmw=3D420" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none"><u>WMM</u>=
+</a>). It=E2=80=99s like the GPS version of refreshing your Google Maps app=
+ but for the entire planet. That=E2=80=99s probably why it=E2=80=99s compli=
+cated and takes time, money, and a whole lot of data. Last year in December=
+, they rolled out an update which will remain valid until late 2029. And th=
+e recent update comes with a super high-res version that=E2=80=99s more det=
+ailed, used in aviation, defence, and maritime industries. And over the nex=
+t few years, companies will need to integrate this into their systems to st=
+ay on track.</p><p>But here's the wild part. Earth=E2=80=99s magnetic field=
+ has actually flipped in the past. Like a full-on reversal, where north bec=
+omes south and vice versa. The last one occurred around 780,000 years ago (=
+known as the Brunhes=E2=80=93Matuyama reversal). The planet survived, of co=
+urse. But humans weren=E2=80=99t around to see what happened to satellites,=
+ telecom networks, or marinelife.</p><p>Now, we=E2=80=99re not saying a fli=
+p is coming tomorrow. But shifts are happening. And while AI-assisted recal=
+ibration and self-adjusting magnetometers are being tested, the best fix av=
+ailable right now is regular WMM model updates. Which GPS and tech teams ac=
+ross the world are working on as we speak. Because the longer we wait, the =
+bigger the error in direction.</p><p>So next time your cab driver gets you =
+somewhere or your pilot lands smoothly through dense clouds =E2=80=94 remem=
+ber, it=E2=80=99s not just tech. It=E2=80=99s also molten iron magic happen=
+ing deep below, keeping our modern world on track.</p><p>Crazy, yeah?</p><p=
+><strong style=3D"color:color(var(--darkgrey) l(-5%))">Infographic =F0=9F=
+=93=8A</strong></p><figure class=3D"kg-card kg-image-card"><img src=3D"http=
+s://lh7-rt.googleusercontent.com/docsz/AD_4nXdNkBC7R_UCj5hkgNmveuLC4xKLT576=
+26je2LiNP2NC39C5wnUnHBgao5lTHPa6p1Ww7sdcj8wPxZF-9tlrBKzlZOW2_aQVAa751AzPmJ4=
+29JRPrYsQrpPDFR26wFeQz-btHObN?key=3DCnVEy0KJ2emvMFxkxxlFwX3h" class=3D"kg-i=
+mage" alt=3D"" loading=3D"lazy" width=3D"512" height=3D"auto" style=3D"disp=
+lay:block; height:auto; margin:1.5em auto; max-width:700px"></figure><p><st=
+rong style=3D"color:color(var(--darkgrey) l(-5%))">This Day in Financial Hi=
+story =F0=9F=93=9C</strong></p><p><em style=3D"color:color(var(--darkgrey) =
+l(-5%))">1st of April, 1957 =E2=80=95 India=E2=80=99s coins transitioned to=
+ the decimal system</em></p><p>On this day, India decided to give its coina=
+ge system a makeover.</p><p>Because you see, before 1957, money in India wa=
+s a bit of a maths puzzle. =E2=82=B91 wasn=E2=80=99t just 100 paise. It was=
+ split into 16 annas, and each anna into 4 pice. Not exactly easy to split =
+a bill. This system was a colonial hangover and had been around for decades=
+.</p><p>So in 1955, India decided to make things simpler. <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpib.gov.in%2Fnewsite%2Fer=
+elcontent.aspx%3Frelid=3D26527/1/0100019609312075-e52281c4-4b72-4034-9acd-0=
+d9175245474-000000/5MQnl2Nb7KdlEWkCXmgUx5tJTIU=3D420" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+The Coinage Act</u></a> was amended. And two years later, the decimal syste=
+m kicked in. The rupee stayed the same, just split into 100 paise. These ne=
+w coins were called =E2=80=9Cnaye paise=E2=80=9D (new paise), just to help =
+people tell them apart from the older ones.</p><p>Simple. Or so they though=
+t.</p><p>But for a while, both old and new coins were in circulation, and p=
+eople had to do conversions on the fly. A plate of idlis that earlier cost =
+4 annas (a quarter rupee) was now 25 naye paise. But many shopkeepers charg=
+ed 26 paise instead.</p><p>If that made you go =E2=80=9Cwhy?=E2=80=9D, well=
+, it was partly because people were still wrapping their heads around the n=
+ew system. Others rounded up out of habit or convenience. If something came=
+ to 25.25 paise, it was easier to round up to 26 paise. Some even used the =
+confusion to their advantage, knowing most wouldn=E2=80=99t argue over a pa=
+isa.</p><p>But they were wrong. Arguments still broke out, especially in sm=
+aller towns where every paisa mattered. And that was understandable as one =
+paisa could still get you peanuts or a front-row cinema seat back then!</p>=
+<p>So yeah, it took some time until people got used to the change. And it w=
+asn=E2=80=99t until 1964 that the word =E2=80=9Cnaya=E2=80=9D was dropped. =
+People had made peace with paise.</p><p>Over the next couple of decades, sm=
+aller coins like 1, 2 and 3 paise quietly disappeared as rising prices made=
+ them practically worthless.</p><p>Fun fact: The quarter anna, a copper coi=
+n about the size of today=E2=80=99s =E2=82=B91, had a hole in the middle. T=
+hat design was practically meant for stringing 64 coins together into a =E2=
+=82=B91 garland! But when the coin eventually fell out of use, plumbers and=
+ mechanics got creative and repurposed them as washers to fix nuts and bolt=
+s. Now that=E2=80=99s some real jugaad!</p><p>And that=E2=80=99s how India =
+fully embraced its decimal journey.</p><p>P.S. If this intrigued you, we re=
+commend reading this beautifully written article, =E2=80=9C<a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes=
+.com%2Fnews%2Feconomy%2Ffinance%2Fthe-forgotten-anniversary-of-decimalisati=
+on%2Farticleshow%2F2659901.cms%3Ffrom=3Dmdr/1/0100019609312075-e52281c4-4b7=
+2-4034-9acd-0d9175245474-000000/t47vv1OWQIZ2koerEO-7rJ_8LQY=3D420" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>The Forgotten Anniversary of Decimalisation</u></a>=E2=80=9D b=
+y Vikram Doctor in The Economic Times.</p><p><strong style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p=
+><p>This week, our reader Aashish Nuhani has a book recommendation for us. =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.peng=
+uin.co.in%2Fbook%2Fcoffee-can-investing%2F/1/0100019609312075-e52281c4-4b72=
+-4034-9acd-0d9175245474-000000/viQM2jIbcbdkIP7YGms8yP6xW5s=3D420" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>Coffee Can Investing</u></a> by Saurabh Mukherjea, Rakshit Ranj=
+an, Pranab Uniyal.</p><p>Aashish tells us that this book simplifies persona=
+l finance and goal-based investing. Jargons like ETFs and bonds suddenly st=
+art making sense. But what really stood out to him was the framework of cat=
+egorising expenses into necessities, nice-to-haves, and luxuries =E2=80=94 =
+and then planning a portfolio of investments accordingly. It pushed him and=
+ his wife to rethink their portfolio and realign their financial goals. A m=
+ust-read, he says, for every professional and couple.</p><p>Thanks for the =
+rec, Aashish!</p><p>That=E2=80=99s it from us this week. We=E2=80=99ll see =
+you next Sunday!</p><p>Until then, send us your book, music, business movie=
+s, documentaries or podcast recommendations. We=E2=80=99ll feature them in =
+the newsletter! Also, don=E2=80=99t forget to tell us what you thought of t=
+oday's edition. Just hit reply to this email (or if you=E2=80=99re reading =
+this on the web, drop us a message: <a href=3D"mailto:morning@finshots.in" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>morning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=9F=
+=8F=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99=
+t forget to share this edition on </em><a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny=
+%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520Earth'=
+s%2520shifting%2520magnetic%2520pole%252C%2520the%2520decimalisation%2520of=
+%2520India's%2520coinage%2520and%2520more.%2520https%253A%252F%252Fditto.sh=
+%252Fhfirfg/1/0100019609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/=
+zbV186bMBviTnvSIMnnWCFlw1HY=3D420" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Fditto.sh%2Fp3fiwy/1/0100019609312075-e52281c4-4b72-4034-9acd-0d91=
+75245474-000000/o-wwZQuCL0n6hlcDFpqiTy2fueM=3D420" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3D=
+https:%2F%2Fditto.sh%2Fsfl0gu%26via=3Dfinshots%26text=3DA%2520Sunny%2520Sid=
+e%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520Earth's%2520sh=
+ifting%2520magnetic%2520pole%252C%2520the%2520decimalisation%2520of%2520Ind=
+ia's%2520coinage%2520and%2520more./1/0100019609312075-e52281c4-4b72-4034-9a=
+cd-0d9175245474-000000/4TTLAYcoNG4rsWIFCqVOC9bXjIg=3D420" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019609312075-e52281c4-4b72-4034-9a=
+cd-0d9175245474-000000/zNopDK9x8qSKWeodjn_AdjIx-oI=3D420" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019609312075-e52281c4-4b72-403=
+4-9acd-0d9175245474-000000/SjRFEnBy_ipP1qfzH1-t0cazdN8=3D420" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019609=
+312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/i7RLM1QvSIVcrCVhcGGtUNSx=
+nE0=3D420" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fcefcdf4a-8b2a-4e2a-9029-4509f097286b%2F/1/010001=
+9609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/h0-cUxThHAIeM6thkVqa=
+3iP-mzk=3D420" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9609312075-e52281c4-4b72-4034-9acd-0d9175245474-000000/wKlPW-9VoNP8BjiCMGX3=
+QyUpZ98=3D420" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0531673421866593358==--

@@ -1,0 +1,585 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:6443:0:b0:35f:cf9:1617 with SMTP id d3csp2126858wrw;
+        Tue, 25 Jun 2024 20:40:02 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG0a7N/LmttRz10AN0ImN9qGE1k8r5pXnow3NfEtq7xUxnn150ANo1PmuIsYRCqSXSiQF7C
+X-Received: by 2002:a05:620a:462c:b0:79b:e7ca:daa1 with SMTP id af79cd13be357-79be7cae169mr932476585a.70.1719373202201;
+        Tue, 25 Jun 2024 20:40:02 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1719373202; cv=none;
+        d=google.com; s=arc-20160816;
+        b=b3J9PJse2AMpyk6En1k+H2+LuJfZkdHhhkFx2DbaEtab6drJSbEF54Go/xSh8e46A7
+         Id/eiyfvKnTg8E3O/aj33ofOR7AECboWlB5Zj+Hy+L9/VUVG+abkphcUF462rFIt3A9C
+         IPDvMU6EIXrte9n9rSjDjuc/tyyxZdERP05jXAV7LOfzVOQSe+DcUWauI6SElbRC6RuP
+         GmnSPc1d9rjXddVcV+7tFYA5elf2XRLM4chonjQ9/zKssO5TxRIINIdk7WVpXHOHElrI
+         OcGjHB1RzFeSgayG0/MoBUfTjLdgvvzVaxdh3H5oqqBk5KXVZLkBlEmv/VASLatbf6sr
+         Vh7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=1N13pBS/0qoLD7MYna8G1YFJPJ/jHX+JYS8FV36RAPg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ACi8mFvkiVt1sDcOoJLJtTtD/rlmqtnV8/K30uI09bW59ZLNUCkdjfTR9RFU7trw0k
+         ruUiKKeft7/L2idAjIeqHo5+YwEVnSrRmLd5n/bcRXbt9qGULP13x2Z2BEl5BLjUFLSU
+         jz8mo73El25vXcBFwm4rvp3YkLkRXNmeY3do+rEIhCwJdX7XB33wgVsR6bZxlzzBuVsF
+         x8CSmx9hpOJDKn5D8bLsv2PmM2sS+/Ub6u/ndj7+RQjigfNMJmI0VdYevW/whyAcFF2/
+         +OhyPE8/Bg+ZWiJiX2HvWMB7eb4RCoI7lgjmepV60HiHr0L5gxzzoOOXTJ1wYgt+C8XU
+         ldEw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GU3dBS0Q;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=EyLSN+wX;
+       spf=pass (google.com: domain of 0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@mailer.finshots.in
+Return-Path: <0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-79bce9137f6si1227068785a.335.2024.06.25.20.40.01
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 25 Jun 2024 20:40:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GU3dBS0Q;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=EyLSN+wX;
+       spf=pass (google.com: domain of 0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1719373201;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Cx1xOKO79miPNJTck4WGnzDyPn0luQ0udmQLU1wGdM0=;
+	b=GU3dBS0QCF2Z+cLZizPkrtgFYqSCr2P+c6JybxHZhHoGQ4GC8+CXx5SV3MXNrEVe
+	o57NKbZG2vBkt4+EEB2HNqOPuG9CYSC/Gs73BI/gJDFUKlGStrwSUvlfHtBrItKQSj6
+	oPVOFp49U8iNpbiFfwPtSqxbb6OSfRyTf++lmWMY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1719373201;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Cx1xOKO79miPNJTck4WGnzDyPn0luQ0udmQLU1wGdM0=;
+	b=EyLSN+wXSzQ89JqMsmaI7Ix79Jws7frU2ePz/LL2Vp7AbrgcATl0IgpAI1we/0lk
+	RvMgP/hzV0cZyAfdaEqcrXLbxpoKXx1yiJFrhaUXVbT8MpaEki9hfqr5UMrXvZgSRCd
+	pNgFCzcR4OkBUF6XWrgv0i+3Dg8FXL6xvp/sV4uU=
+Content-Type: multipart/alternative;
+ boundary="===============4104785474094087139=="
+MIME-Version: 1.0
+Subject: Why is this year's spectrum auction a dud?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 26 Jun 2024 03:40:01 +0000
+Message-ID: <0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.06.26-23.251.230.210
+
+--===============4104785474094087139==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why the ongoing telecom spectrum auction
+doesn’t have many takers.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The Indian government just kicked off this year’s telecom spectrum auction
+yesterday. And if it manages to sell all of the airwaves that are up for grabs,
+it could make a whopping ₹96,000 crores
+[https://economictimes.indiatimes.com/industry/telecom/telecom-news/5g-auction-all-you-need-to-know-about-rs-96000-crore-spectrum-battle/articleshow/111245798.cms?from=mdr]
+!
+
+But the government might only be able to rake in ₹12,500 crores this time.
+That’s just about 13% of what the whole thing is worth ― a stark contrast to the
+₹1.5 lakh crores that it earned in 2022.
+
+So, what’s going on, you ask?
+
+Well, before we get there, let’s talk about how telecom spectrum auctions work
+[https://indianexpress.com/article/explained/4g-spectrum-auctions-7137201/] in
+the first place.
+
+Look, every communication device like a phone or a laptop, requires signals to
+connect across networks. These signals are transmitted through radio waves,
+which are sent at specific frequencies. To ensure smooth operation, these
+frequencies are organised into a spectrum. The spectrum is divided into various
+bands, each containing a range of frequencies dedicated to different types of
+communication services.
+
+Now, this spectrum is a public asset that the central government owns. And it
+auctions it to folks like telecom companies (telcos) who have the necessary
+infrastructure to transport signals across different places.
+
+So if telcos want to acquire more customers and accommodate all their
+communication, they simply participate in the auction and place their bids for
+the type of frequency bands they need. A higher bid gives them more potential to
+walk away with the licence to operate airwaves at higher frequency bands, which
+also means better service for their customers. And these licences usually last
+for 20 years, after which telcos have to renew them or bid for new ones.
+
+But here’s the thing. These telecom spectrum auctions don’t happen like
+clockwork every year
+[https://www.thehindubusinessline.com/info-tech/telecom-spectrum-auction-unlikely-this-calendar-year-top-sources-at-dot/article66663901.ece]
+. The government only conducts an auction through the Department of
+Telecommunications (DoT) when it feels that there’s enough demand for this
+stuff. If not, it could skip over.
+
+That’s exactly why India didn’t have a telecom spectrum auction between 2016 and
+2021. Most telcos were strapped for cash
+[https://www.newindianexpress.com/business/2017/Dec/28/telecom-sector-not-ready-for-spectrum-auction-till-2019-coai-1738582.html] 
+and couldn’t afford to buy more spectrum. And this meant that the government had
+to just push the auctions to a later time until telcos were ready to spend
+again.
+
+Something similar is panning out this time around. Telcos don’t need more
+spectrum because they bought most of what they needed during the last auction in
+2022. In fact, they’ve still not utilised a significant portion of it
+[https://www.thehindubusinessline.com/info-tech/government-prepares-to-auction-telecom-spectrum-from-may-20-worth-96318-crore/article67929538.ece] 
+and less than 10% of it requires renewal. So folks like Airtel or Vodafone Idea
+are being cautious about spending too much money on new spectrums since they
+have enough spectrum already and will need just a little more for areas where
+their licences are expiring.
+
+After all, the high prices they agree upon, have to be paid in annual
+instalments over the next 20 years, which also means creating more debt entries
+in their balance sheets. And being judicious about this expense will only help
+them reduce their financial burden and improve cash flows.
+
+But weak demand is not the only reason why the telecom spectrum auctions are a
+damp squib this year. The other culprit is 5G.
+
+You see, when 5G took off in India, telcos jumped for joy. Airtel and Jio
+grabbed the opportunity because they felt that it was the next big thing. They
+even managed to make India the fastest country in the world to roll out 5G
+[https://economictimes.indiatimes.com/industry/telecom/telecom-news/5g-crosses-400000-site-mark-in-under-15-months/articleshow/105883699.cms?from=mdr] 
+services by deploying over 4,00,000 5G stations within just 15 months of getting
+their hands on the licence.
+
+Despite that, 5G hasn’t turned out to be a revenue generator for telcos for two
+big reasons.
+
+5G networks operate on higher frequency bands, which offer greater bandwidth but
+have shorter range and are more easily obstructed by physical barriers like
+buildings and trees. This limitation often results in patchy network coverage,
+causing mobile devices to switch back to 4G networks during transit. As a
+result, users might not experience a significant improvement in speed with 5G
+compared to 4G.
+
+The only way to solve this problem is to add more 5G stations across the country
+as the number of 5G stations in India are less than a fifth
+[https://economictimes.indiatimes.com/industry/telecom/telecom-news/telecom-firms-struggle-to-monetize-amid-incomplete-5g-rollout/articleshow/108738555.cms?from=mdr] 
+of the total number of 4G stations, right now.
+
+But telcos just can’t add stations without more revenue. And 5G doesn’t generate
+significant revenue for them at the moment.
+
+If you’ve noticed, you may not really be paying separately for a 5G plan. It
+probably just comes as a free add on with a 4G mobile internet plan.
+
+This is because 5G has very few use cases
+[https://telecom.economictimes.indiatimes.com/news/industry/airtel-jio-say-no-killer-use-cases-of-5g-yet-in-india/100336309] 
+in India in its current form.
+
+And the demand is restricted to niche industries like gaming and streaming.
+Others can probably get their work done with 4G networks. So even if telcos
+start monetising 5G, which they soon will
+[https://timesofindia.indiatimes.com/gadgets-news/days-of-free-5g-may-soon-be-over-airtel-and-reliance-jio-may-charge-more-for-5g-heres-how/articleshow/106807908.cms]
+, they may not see a major uptick in revenues. And this may not justify the
+obscene amount of money that telcos have already shelled out for 5G spectrums in
+2022.
+
+So yeah, that’s why this year’s telecom spectrum auctions may turn out to be
+underwhelming. 
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20GST%20(Goods%20and%20Services%20Tax)%20on%20fuel%20won't%20make%20it%20cheaper.%20https://finshots.in/archive/muted-telecom-spectrum-auction-india-jio-airtel-vodafone-idea/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/muted-telecom-spectrum-auction-india-jio-airtel-vodafone-idea/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/muted-telecom-spectrum-auction-india-jio-airtel-vodafone-idea/&via=finshots&text=An%20explainer%20on%20why%20GST%20(Goods%20and%20Services%20Tax)%20on%20fuel%20won't%20make%20it%20cheaper.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+Why you MUST buy a term plan in your 20s 👇🏽
+‌The biggest mistake you could make in your 20s is not buying term insurance
+early. Here's why:
+
+1) Low premiums, forever
+
+The same 1Cr term insurance cover will cost you far less at 25 years than at 35
+years. And once these premiums are locked in, they remain the same throughout
+the term!
+
+So if you’re planning on building a robust financial plan, consider buying term
+insurance as early as you can.
+
+2) You might not realise that you still have dependents in your 20s
+
+Maybe your parents are about to retire in the next few years and funding your
+studies didn't allow them to grow their investments — making you their sole
+bread earner once they age.
+
+And although no amount of money can replace you, it sure can give that added
+financial support in your absence.
+
+3) Tax saver benefit
+
+Section 80C of the Income Tax Act helps you cut down your taxable income by the
+  premiums paid. And what's better than saving taxes from early on in your
+career?
+
+So maybe, it's time for you to buy yourself a term   plan. And if you need any
+help on that front, just talk to our IRDAI-certified advisors at Ditto.
+
+With Ditto, you get access to:
+
+ * Spam-free advice guarantee
+ * 100% free consultation from the industry's top insurance experts
+ * 24/7 assistance when filing a claim from our support team
+
+Speak to Ditto's advisors now, by clicking the link here
+[https://joinditto.in/ask-ditto/?utm_source=Finshots&utm_campaign=08-04-2024&utm_medium=Newsletter]
+.
+--===============4104785474094087139==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/bP8cUz6kQyVKtRkm1jrlp=
+S9gYYQ=3D380"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why is this year's spectrum auction a dud?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/06/TelecomSpec=
+trumV2.jpg" alt=3D"Why is this year's spectrum auction a dud? | Finshots Da=
+ily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why the ongoing te=
+lecom spectrum auction doesn=E2=80=99t have many takers.</em></p><!--kg-car=
+d-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:=
+block; height:1px; padding:0; position:relative; width:100%; margin:20px 0"=
+ height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" sty=
+le=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3>=
+<p>The Indian government just kicked off this year=E2=80=99s telecom spectr=
+um auction yesterday. And if it manages to sell all of the airwaves that ar=
+e up for grabs, it could make a whopping <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2F=
+telecom%2Ftelecom-news%2F5g-auction-all-you-need-to-know-about-rs-96000-cro=
+re-spectrum-battle%2Farticleshow%2F111245798.cms%3Ffrom=3Dmdr/1/0100019052a=
+10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/Jf28Y3yvA8E6rMjZqZ1vKpDhn=
+xE=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">=E2=82=B996,000 crores</a>!</p><p>But the gover=
+nment might only be able to rake in =E2=82=B912,500 crores this time. That=
+=E2=80=99s just about 13% of what the whole thing is worth =E2=80=95 a star=
+k contrast to the =E2=82=B91.5 lakh crores that it earned in 2022.</p><p>So=
+, what=E2=80=99s going on, you ask?</p><p>Well, before we get there, let=E2=
+=80=99s talk about <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Findianexpress.com%2Farticle%2Fexplained%2F4g-spectrum-auctions-7=
+137201%2F/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/wU=
+mQPcyOjxk9J4Nws0Avv3LFF8w=3D380" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">how telecom spectrum auc=
+tions work</a> in the first place.</p><p>Look, every communication device l=
+ike a phone or a laptop, requires signals to connect across networks. These=
+ signals are transmitted through radio waves, which are sent at specific fr=
+equencies. To ensure smooth operation, these frequencies are organised into=
+ a spectrum. The spectrum is divided into various bands, each containing a =
+range of frequencies dedicated to different types of communication services=
+.</p><p>Now, this spectrum is a public asset that the central government ow=
+ns. And it auctions it to folks like telecom companies (telcos) who have th=
+e necessary infrastructure to transport signals across different places.</p=
+><p>So if telcos want to acquire more customers and accommodate all their c=
+ommunication, they simply participate in the auction and place their bids f=
+or the type of frequency bands they need. A higher bid gives them more pote=
+ntial to walk away with the licence to operate airwaves at higher frequency=
+ bands, which also means better service for their customers. And these lice=
+nces usually last for 20 years, after which telcos have to renew them or bi=
+d for new ones.</p><p>But here=E2=80=99s the thing. These telecom spectrum =
+auctions don=E2=80=99t happen like clockwork <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Finfo-te=
+ch%2Ftelecom-spectrum-auction-unlikely-this-calendar-year-top-sources-at-do=
+t%2Farticle66663901.ece/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522=
+d8e7-000000/_LnIqx_qgwn04ckmerUfxN-YNO0=3D380" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">every year=
+</a>. The government only conducts an auction through the Department of Tel=
+ecommunications (DoT) when it feels that there=E2=80=99s enough demand for =
+this stuff. If not, it could skip over.</p><p>That=E2=80=99s exactly why In=
+dia didn=E2=80=99t have a telecom spectrum auction between 2016 and 2021. M=
+ost <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+newindianexpress.com%2Fbusiness%2F2017%2FDec%2F28%2Ftelecom-sector-not-read=
+y-for-spectrum-auction-till-2019-coai-1738582.html/1/0100019052a10067-5a9e7=
+e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/3Ylg-j9SB8R6V2kVltz2SYeoq3I=3D380" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">telcos were strapped for cash</a> and couldn=E2=80=99t aff=
+ord to buy more spectrum. And this meant that the government had to just pu=
+sh the auctions to a later time until telcos were ready to spend again.</p>=
+<p>Something similar is panning out this time around. Telcos don=E2=80=99t =
+need more spectrum because they bought most of what they needed during the =
+last auction in 2022. In fact, they=E2=80=99ve still <a href=3D"https://bn9=
+wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2=
+Finfo-tech%2Fgovernment-prepares-to-auction-telecom-spectrum-from-may-20-wo=
+rth-96318-crore%2Farticle67929538.ece/1/0100019052a10067-5a9e7e4a-ae8d-4d9e=
+-853b-4a69d522d8e7-000000/dkpQUQ7bJ_c1DxFXsRHsSDHCoco=3D380" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">not utilised a significant portion of it</a> and less than 10% of it re=
+quires renewal. So folks like Airtel or Vodafone Idea are being cautious ab=
+out spending too much money on new spectrums since they have enough spectru=
+m already and will need just a little more for areas where their licences a=
+re expiring.</p><p>After all, the high prices they agree upon, have to be p=
+aid in annual instalments over the next 20 years, which also means creating=
+ more debt entries in their balance sheets. And being judicious about this =
+expense will only help them reduce their financial burden and improve cash =
+flows.</p><p>But weak demand is not the only reason why the telecom spectru=
+m auctions are a damp squib this year. The other culprit is 5G.</p><p>You s=
+ee, when 5G took off in India, telcos jumped for joy. Airtel and Jio grabbe=
+d the opportunity because they felt that it was the next big thing. They ev=
+en managed to make India <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Ftelecom%2Fteleco=
+m-news%2F5g-crosses-400000-site-mark-in-under-15-months%2Farticleshow%2F105=
+883699.cms%3Ffrom=3Dmdr/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522=
+d8e7-000000/lFJqip0vm0_Ub8mipwl1ALt9A4U=3D380" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">the fastes=
+t country in the world to roll out 5G</a> services by deploying over 4,00,0=
+00 5G stations within just 15 months of getting their hands on the licence.=
+</p><p>Despite that, 5G hasn=E2=80=99t turned out to be a revenue generator=
+ for telcos for two big reasons.</p><p>5G networks operate on higher freque=
+ncy bands, which offer greater bandwidth but have shorter range and are mor=
+e easily obstructed by physical barriers like buildings and trees. This lim=
+itation often results in patchy network coverage, causing mobile devices to=
+ switch back to 4G networks during transit. As a result, users might not ex=
+perience a significant improvement in speed with 5G compared to 4G.</p><p>T=
+he only way to solve this problem is to add more 5G stations across the cou=
+ntry as the number of 5G stations in India are <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findus=
+try%2Ftelecom%2Ftelecom-news%2Ftelecom-firms-struggle-to-monetize-amid-inco=
+mplete-5g-rollout%2Farticleshow%2F108738555.cms%3Ffrom=3Dmdr/1/0100019052a1=
+0067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/HnetfT_-8CDiITww7Wxh4Rpqk-=
+w=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">less than a fifth</a> of the total number of 4G =
+stations, right now.</p><p>But telcos just can=E2=80=99t add stations witho=
+ut more revenue. And 5G doesn=E2=80=99t generate significant revenue for th=
+em at the moment.</p><p>If you=E2=80=99ve noticed, you may not really be pa=
+ying separately for a 5G plan. It probably just comes as a free add on with=
+ a 4G mobile internet plan.</p><p>This is because 5G has <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftelecom.economictimes.indi=
+atimes.com%2Fnews%2Findustry%2Fairtel-jio-say-no-killer-use-cases-of-5g-yet=
+-in-india%2F100336309/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8=
+e7-000000/4yaDxu1vNeS-kB6uR4h9kspi6u8=3D380" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">very few use=
+ cases</a> in India in its current form.</p><p>And the demand is restricted=
+ to niche industries like gaming and streaming. Others can probably get the=
+ir work done with 4G networks. So even if telcos start monetising 5G, which=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesof=
+india.indiatimes.com%2Fgadgets-news%2Fdays-of-free-5g-may-soon-be-over-airt=
+el-and-reliance-jio-may-charge-more-for-5g-heres-how%2Farticleshow%2F106807=
+908.cms/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/gYTn=
+4SIlfY9yLPFyph4tLS_e4Ng=3D380" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">they soon will</a>, they m=
+ay not see a major uptick in revenues. And this may not justify the obscene=
+ amount of money that telcos have already shelled out for 5G spectrums in 2=
+022.</p><p>So yeah, that=E2=80=99s why this year=E2=80=99s telecom spectrum=
+ auctions may turn out to be underwhelming. </p><p>Until then=E2=80=A6</p><=
+p><em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520e=
+xplainer%2520on%2520why%2520GST%2520(Goods%2520and%2520Services%2520Tax)%25=
+20on%2520fuel%2520won't%2520make%2520it%2520cheaper.%2520https:%2F%2Ffinsho=
+ts.in%2Farchive%2Fmuted-telecom-spectrum-auction-india-jio-airtel-vodafone-=
+idea%2F/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/vALZ=
+zTC05_uCY0KHQF6b6kqWty4=3D380" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fs=
+hareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fmuted=
+-telecom-spectrum-auction-india-jio-airtel-vodafone-idea%2F/1/0100019052a10=
+067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/NGK5aycfxc0RLeVlzQUyJ3Q3x0I=
+=3D380" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Ffinshots.in%2Farchive%2Fmuted-telecom-spectrum-auction-india-jio-a=
+irtel-vodafone-idea%2F%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%25=
+20why%2520GST%2520(Goods%2520and%2520Services%2520Tax)%2520on%2520fuel%2520=
+won't%2520make%2520it%2520cheaper./1/0100019052a10067-5a9e7e4a-ae8d-4d9e-85=
+3b-4a69d522d8e7-000000/jtoc1D1UtjdBo_SV7qVpaIA8UGg=3D380" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels. Click=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wha=
+tsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/0100019052a10067-5a9e7e4a-=
+ae8d-4d9e-853b-4a69d522d8e7-000000/UoQp1irdMoxsjC8gFgvXeqf2AVA=3D380" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">here</a> to follow us and get your daily financial fix in just=
+ 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1p=
+x solid #e3e9ed; display:block; height:1px; padding:0; position:relative; w=
+idth:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--=
+><h3 id=3D"why-you-must-buy-a-term-plan-in-your-20s-" style=3D"font-size:26=
+px; font-weight:700; margin:0.5em 0 0.2em">Why you MUST buy a term plan in =
+your 20s =F0=9F=91=87=F0=9F=8F=BD</h3><!--kg-card-begin: image--><figure cl=
+ass=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2=
+024/03/Ditto-Term-Testimonial--March-24--4.png" class=3D"kg-image" style=3D=
+"display:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"=
+auto"></figure><!--kg-card-end: image--><p>=E2=80=8CThe biggest mistake you=
+ could make in your 20s is not buying term insurance early. Here's why:</p>=
+<p><strong>1) Low premiums, forever</strong></p><p>The same 1Cr term insura=
+nce cover will cost you far less at 25 years than at 35 years. And once the=
+se premiums are locked in, they remain the same throughout the term!</p><p>=
+So if you=E2=80=99re planning on building a robust financial plan, consider=
+ buying term insurance as early as you can.</p><p><strong>2) You might not =
+realise that you still have dependents in your 20s</strong></p><p>Maybe you=
+r parents are about to retire in the next few years and funding your studie=
+s didn't allow them to grow their investments =E2=80=94 making you their so=
+le bread earner once they age.</p><p>And although no amount of money can re=
+place you, it sure can give that added financial support in your absence.</=
+p><p><strong>3) Tax saver benefit</strong></p><p>Section 80C of the Income =
+Tax Act helps you cut down your taxable income by the =C2=A0 premiums paid.=
+ And what's better than saving taxes from early on in your career?</p><p>So=
+ maybe, it's time for you to buy yourself a term =C2=A0 plan. And if you ne=
+ed any help on that front, just talk to our IRDAI-certified advisors at Dit=
+to.</p><p>With Ditto, you get access to:</p><ul><li style=3D"margin-top:0">=
+Spam-free advice guarantee</li><li>100% free consultation from the industry=
+'s top insurance experts</li><li>24/7 assistance when filing a claim from o=
+ur support team</li></ul><p>Speak to Ditto's advisors now, by clicking the =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditt=
+o.in%2Fask-ditto%2F%3Futm_source=3DFinshots%26utm_campaign=3D08-04-2024%26u=
+tm_medium=3DNewsletter/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d=
+8e7-000000/zHkUEj_HdC8vw9RwHUHdiyhnSxM=3D380" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">link here</=
+a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019052a10067-5a9e7e4a-ae8d-4d9e-85=
+3b-4a69d522d8e7-000000/1BJsuwxPTrovBsmUyANxIu1TBzQ=3D380" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019052a10067-5a9e7e4a-ae8d-4d9=
+e-853b-4a69d522d8e7-000000/LyMIaAU8GgrYEpOBm17HFEEFsOM=3D380" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019052=
+a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/B6oomDzclZ8_09GzmK3Dpz5p=
+Lr0=3D380" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F3fddc172-42f4-4089-ab1e-5a8d7f6973a7%2F/1/010001=
+9052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/e70O6frsVCaawym5cdey=
+Ky-qYjc=3D380" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9052a10067-5a9e7e4a-ae8d-4d9e-853b-4a69d522d8e7-000000/jHn09AJ8AVxUyLoDRmtW=
+GspnpaQ=3D380" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4104785474094087139==--

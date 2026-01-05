@@ -1,0 +1,606 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f8cb:0:b0:35f:cf9:1617 with SMTP id f11csp804437wrq;
+        Sat, 27 Jul 2024 20:39:40 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFDc65noTcXTnP7xy4tHjCsHWDQQOCHca4m9Obm6NQcsCSNpC9VHeQeBTdjnaSg7jPoc00G
+X-Received: by 2002:a05:6214:3019:b0:6b5:6c27:642e with SMTP id 6a1803df08f44-6bb55a06b49mr51199136d6.14.1722137980310;
+        Sat, 27 Jul 2024 20:39:40 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1722137980; cv=none;
+        d=google.com; s=arc-20160816;
+        b=oesxFBoqyA+Nny9OkWpCn7YKUuE3lo9KQUHYsPRkzvWDg+1JdwaapSXoh70Hp6+LnK
+         r5r7wVSbuijZDGI28bguvAomC6WJnbADAYYZiN/RX5qYFJ4GW+SgD9Ki/F1PjTU/pJTu
+         QNXB4FWsrjyrfwsoKeV28+FTKhLB5+C6aCv/2EEWFFEMDJO05Tu42FQyJsvk51HJBB7i
+         YE2i7Om8wLkt9pi6QnUSeY7xbEukrQ/pJG3vs0VayqiAdq1P2IQ7We+QEl0gJW5pE5na
+         hyKql8hJC2mMKq1fdMGLig1gXbq941eh8kiAypyBRxm1O4Ty06wa+9qt8ukIcuKJwDOl
+         vypA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=0Vo1I5IgfR0lKsb2/WBuuBsT8YHLvEk9D/5cGl0y1js=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Afhk5mh7r8Ig9FVi4FsNxShjfJQVqLz/gqWmkPmd9dooos7ZLA0GGFRsV1p26gZchh
+         PmrF9m5rM8IV1mP+g2tMoOWM0aR7Jy7fgIssMv6LXvK1TR2tvyRGDi5/qU5P+4EJnxf9
+         9p25a/7YvMvVSiGDsEiZzjXiUfXXaxiCP37pvZ3QZRFryQWDKydH8T7NLC9Pg8jnghqh
+         Fe/1Z67wPYJEPiS6rcvIZOqhuPtAcmTtjMvzMlocNHGpQf4FnB7oTEp/GZhtulOd6Xmd
+         7PJ8WJ7gLf6y63M3sKyLff9cwGRHwhkc0K5iypvQD+Bk4xcf0X/73RdjX36ppA5nLmOf
+         XAuQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=lm+gicoF;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=dAk3Susc;
+       spf=pass (google.com: domain of 01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@mailer.finshots.in
+Return-Path: <01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6bb3fa874b2si76158756d6.264.2024.07.27.20.39.40
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 27 Jul 2024 20:39:40 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=lm+gicoF;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=dAk3Susc;
+       spf=pass (google.com: domain of 01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1722137979;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=mLjzrtPK0ZYms/V/CjSlcYJcPFqUo8zOJpN4zWFMrUg=;
+	b=lm+gicoFKJzyLaFNCjnJB6u6fpT9k0TYMyzOgqIbcwD8XBXL++4mw4lMCw/tBJWA
+	mbVp81tGlppLx25cRmR15wb4K0S+lGCrI+R0gh0pWf3Vok8q7ndpSy0r3xdCM10u7pu
+	qxjXRbOSgB0cspkcMzfmW2OoVCAvJwD+T4kF0YdI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1722137979;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=mLjzrtPK0ZYms/V/CjSlcYJcPFqUo8zOJpN4zWFMrUg=;
+	b=dAk3Susc5ggDNzqsq99q1BGX6TpQ+9jR/KPuN1UGul7ig5MtuZv1hpJLmKFyEKG0
+	hMIgotEMZaRaaeQR06XoySQtagm9/eaQJ3lbcmfI+w4clinI0DVzcVqBV4XDXMLwezB
+	WPfuHRVX7Pkf2ErHS/FDTjQDvfuCipPLpTcXaBuI=
+Content-Type: multipart/alternative;
+ boundary="===============8158795720866430605=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Will_the_CrowdStrike_outage_hurt_insurance_companies_?=
+ =?utf-8?q?and_more=2E=2E=2E?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 28 Jul 2024 03:39:39 +0000
+Message-ID: <01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.28-23.251.230.211
+
+--===============8158795720866430605==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Bengaluru, the sixth most congested city in the world, just can’t seem to escape
+its infamous traffic jams. Its roads are a mess during rush hours.
+
+But here’s a glimmer of hope. An entrepreneur from the city just shared a cool
+idea on X (formerly Twitter) that he picked up from Beijing, that might just
+help Bengalurueans navigate these traffic nightmares.
+
+Apparently, in Beijing you can actually pay $60 to get a “traffic rescue”.
+Essentially, someone shows up on a motorbike to whisk you away while another
+person drives your car to your destination. Sounds like a dream, right?
+
+But it does make us wonder—will this idea fly in Bengaluru? What if the rescuer
+ends up stuck in traffic too? 😂
+
+Here's a soundtrack to put you in the mood 🎵
+
+Simple Kind of Love [https://www.youtube.com/watch?v=wzKdGxq3huY] by Nikhil
+D'souza
+
+Ready to roll?
+
+A couple of things caught our eye this week 👀
+
+Will the global IT outage hurt insurance companies?
+
+Last week, we told you about the infamous CrowdStrike update
+[https://finshots.in/archive/sunny-side-up-crowdstrike-microsoft-windows-outage-wazirx-crypto-hack-india-paris-olympics-economy-first-parking-metre-neutral-natural-interest-rate/] 
+that didn’t play nice with Windows computers, causing a global tech headache.
+
+And well, we're diving back in again because insurance companies are feeling the
+heat with claims potentially reaching billions of dollars!
+
+In fact, at Berkshire Hathaway’s annual investor meeting
+[https://www.cnbc.com/2024/07/24/crowdstrike-biggest-test-yet-for-cyber-insurance-buffett-warned-about.html] 
+earlier this year, Warren Buffett and his top insurance executive Ajit Jain had
+warned about the big risks in cyber insurance. And it looks like that's becoming
+a reality.
+
+But don't panic just yet. Fitch Ratings
+[https://www.fitchratings.com/research/insurance/re-insurers-could-withstand-preliminary-loss-estimates-from-crowdstrike-chaos-22-07-2024] 
+is here with some calming news.
+
+They believe that the insurance and reinsurance market can weather the storm
+caused by the CrowdStrike glitch. So, what's keeping things from spiralling out
+of control, you ask?
+
+For starters, while the outage was a big deal, affecting around 8.5 million
+Windows computers, it’s actually less than 1% of all Windows computers
+worldwide. Still a big number, but not as catastrophic as it might sound.
+
+And then there's this thing called reinsurance. Think of it as insurance for
+insurers. Basically, it helps spread the risk when things go south. So, even if
+the outage caused a potential $5 billion
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:3254ce25-668d-4d22-aa95-d4a2df88e883] 
+hit to Fortune 500 companies (500 of the largest US companies) except Microsoft,
+insurers aren’t too worried.
+
+In this case though, primary insurers might handle most of the claims on their
+own because cyber insurance policies have certain conditions that help keep
+their losses in check. They might not even have to knock on the reinsurers’
+doors.
+
+One big factor is something called “time element periods
+[https://insuranceasia.com/insurance/news/crowdstrike-incident-unlikely-impact-global-insurer-finances]
+”. This means that businesses need to be out of action for a certain amount of
+time, say 8 to 12 hours, before insurance kicks in. If they were back up and
+running quicker, their losses may not be covered.
+
+Plus, pesky high deductibles mean that businesses have to first pay up a certain
+amount of money to cover a chunk of their losses themselves before the insurance
+company covers it. This softens the blow for insurance companies.
+
+And finally, the outage hit places like Australia and the Pacific Asia region
+during work hours, but in the US, it happened overnight. This meant that a lot
+of businesses got back online before their day even started. And now,
+CrowdStrike’s CEO George Kurtz says that over 97%
+[https://www.cnbc.com/2024/07/26/crowdstrike-ceo-says-97percent-of-windows-sensors-back-online-after-outage.html] 
+of Windows sensors are back online.
+
+So, the bulk of the claims are likely to come from hospitals and airlines that
+needed to stay up and running 24/7.
+
+But hey, this is just an early look at how the outage might affect the insurance
+world. And we’ll only have to wait and see what the full impact turns out to be.
+
+***
+
+Amazon wants to join the quick commerce party
+
+Amazon is eyeing a buyout of Instamart
+[https://www.businesstoday.in/latest/corporate/story/amazon-india-approaches-swiggy-for-stake-in-instamart-report-438049-2024-07-22]
+, Swiggy’s quick commerce arm. But none of these quick commerce businesses in
+India are raking in profits just yet. So why’s Amazon so keen on diving into
+this space?
+
+Well, Amazon’s move might not be about directly competing with quick commerce
+giants like Zepto or Blinkit. Instead, it’s all about the bigger picture.
+
+These quick commerce players are expanding their product range to include
+higher-margin items like electronics
+[https://thearcweb.com/article/amazon-swiggy-quick-commerce-food-delivery-Pk6WWWz9mgCywlV4]
+. This strategy boosts their revenue and helps cover costs, inching them closer
+to profitability.
+
+So even if you might not want a hair dryer or a pair of earphones in under 30
+minutes
+[https://www.livemint.com/companies/news/flipkart-has-fomo-zepto-and-blinkit-are-changing-the-e-commerce-giant-11716291053374.html]
+, you might still snag these from a quick commerce store if they’re cheaper. And
+if you're already shopping for groceries, adding these items to your cart won’t
+hurt. This could potentially take a bite out of Amazon and Flipkart
+[https://www.ndtv.com/india-news/how-10-minute-delivery-apps-swiggy-blinkit-zepto-are-challenging-amazon-flipkart-in-e-commerce-5864057]
+’s business.
+
+In fact, Flipkart’s already planning to get on the quick commerce bandwagon with
+its new Flipkart Minutes
+[https://www.moneycontrol.com/news/business/flipkart-goes-big-on-quick-commerce-plans-100-dark-stores-ahead-of-big-billion-days-sale-report-12769060.html]
+, even after shutting down its previous quick commerce venture, Flipkart Quick
+[https://the-ken.com/the-nutgraf/cant-flipkart-just-copy-blinkit/?refapp=1], due
+to sustainability issues.
+
+With Flipkart stepping up its game, Amazon feels the pressure to act fast. And
+since Amazon is already late to the party, setting up a new quick commerce
+operation from scratch might be too slow. So, buying an established player like
+Instamart might make sense.
+
+But there’s a catch. Instamart isn’t an independent app like Zepto or Blinkit.
+So its customer data and supply chain is integrated with Swiggy’s, which could
+make splitting it off tricky. Besides, Flipkart tried a similar move earlier
+this year and stumbled, ultimately deciding to resume things on its own.
+
+Will Amazon manage to pull off the deal? You tell us.
+
+Infographic 📊️
+
+Readers Recommend 🗒️
+
+This week our buddy Harshit Nayyar is back with another recommendation. This
+time he wants us to watch Cinema Marte Dum Tak
+[https://www.primevideo.com/detail/Cinema-Marte-Dum-Tak/0S860CH31CZ7VI25LP35TB855I]
+, a documentary that takes us back to the golden age of pulp movies and dives
+into the production and economics of low budget movies back in 90s.
+
+Thanks for the rec, Harshit!
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winner of our previous weekly quiz. And the winner
+is...🥁
+
+Harsh Murugesan! Congratulations. Keep an eye on your inbox and we’ll get in
+touch with you soon to send over your Finshots merch. And for the rest of you,
+we've moved the quiz to our weekly wrapup. So make sure you answer all the
+questions correctly by 12 noon on August 3, 2024 (Saturday) and tune in here
+next week to check if you got lucky.
+
+Anyway, that's it from us this week. We'll see you next Sunday.
+
+Until then, don't forget to tell us what you thought of today's newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We'll feature them in the newsletter! Just hit reply to this
+email (or if you're reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+ Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20CrowdStrike%20again%2C%20Amazon's%20quick%20commerce%20ambitions%20and%20more.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-crowdstrike-global-it-outage-insurance-amazon-quick-commerce-swiggy-instamart-bengaluru-traffic-byju-downfall]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/n24c3d] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/ajvawp&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20CrowdStrike%20again%2C%20Amazon's%20quick%20commerce%20ambitions%20and%20more.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+--===============8158795720866430605==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/foV5WPJ_By61V5ml3jPV3=
+451Jpc=3D384"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Will the CrowdStrike outage hurt insurance companies=
+ and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/CROWDSTRIKE=
+.jpg" alt=3D"=F0=9F=8D=B3 Will the CrowdStrike outage hurt insurance compan=
+ies and more... | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Bengaluru, the sixth most congested city in th=
+e world, just can=E2=80=99t seem to escape its infamous traffic jams. Its r=
+oads are a mess during rush hours.</p><p>But here=E2=80=99s a glimmer of ho=
+pe. An entrepreneur from the city just shared a cool idea on X (formerly Tw=
+itter) that he picked up from Beijing, that might just help Bengalurueans n=
+avigate these traffic nightmares.</p><p>Apparently, in Beijing you can actu=
+ally pay $60 to get a =E2=80=9Ctraffic rescue=E2=80=9D. Essentially, someon=
+e shows up on a motorbike to whisk you away while another person drives you=
+r car to your destination. Sounds like a dream, right?</p><p>But it does ma=
+ke us wonder=E2=80=94will this idea fly in Bengaluru? What if the rescuer e=
+nds up stuck in traffic too? <strong>=F0=9F=98=82</strong></p><p><strong>He=
+re's a soundtrack to put you in the mood =F0=9F=8E=B5</strong></p><p><a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.co=
+m%2Fwatch%3Fv=3DwzKdGxq3huY/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938=
+f5a121e2-000000/NEIVKvKpw2tvsT3UIpdJraRy0lo=3D384" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">Simple=
+ Kind of Love</a> by Nikhil D'souza</p><p>Ready to roll?</p><p><strong>A co=
+uple of things caught our eye this week =F0=9F=91=80</strong></p><p><em>Wil=
+l the global IT outage hurt insurance companies?</em></p><p>Last week, we t=
+old you about the infamous <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-crowdstrike-micros=
+oft-windows-outage-wazirx-crypto-hack-india-paris-olympics-economy-first-pa=
+rking-metre-neutral-natural-interest-rate%2F/1/01000190f76c2b2f-5c85342d-d0=
+8e-4eac-bd1d-6938f5a121e2-000000/XjL_Sm_WbkFDEWaFqU6mJCs1Kvk=3D384" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">CrowdStrike update</a> that didn=E2=80=99t play nice with Wind=
+ows computers, causing a global tech headache.</p><p>And well, we're diving=
+ back in again because insurance companies are feeling the heat with claims=
+ potentially reaching billions of dollars!</p><p>In fact, at <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2F2024%2F=
+07%2F24%2Fcrowdstrike-biggest-test-yet-for-cyber-insurance-buffett-warned-a=
+bout.html/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/wv=
+O-DJwvCbJvb-1cfwCAxvmv9RI=3D384" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">Berkshire Hathaway=E2=80=
+=99s annual investor meeting</a> earlier this year, Warren Buffett and his =
+top insurance executive Ajit Jain had warned about the big risks in cyber i=
+nsurance. And it looks like that's becoming a reality.</p><p>But don't pani=
+c just yet. <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.fitchratings.com%2Fresearch%2Finsurance%2Fre-insurers-could-withsta=
+nd-preliminary-loss-estimates-from-crowdstrike-chaos-22-07-2024/1/01000190f=
+76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/PCA9WIzyV_rSdx_urnusvwJ=
+FJWc=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Fitch Ratings</a> is here with some calming n=
+ews.</p><p>They believe that the insurance and reinsurance market can weath=
+er the storm caused by the CrowdStrike glitch. So, what's keeping things fr=
+om spiralling out of control, you ask?</p><p>For starters, while the outage=
+ was a big deal, affecting around 8.5 million Windows computers, it=E2=80=
+=99s actually less than 1% of all Windows computers worldwide. Still a big =
+number, but not as catastrophic as it might sound.</p><p>And then there's t=
+his thing called reinsurance. Think of it as insurance for insurers. Basica=
+lly, it helps spread the risk when things go south. So, even if the outage =
+caused a potential <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:AP:3254ce25-668d-4d22-aa95-=
+d4a2df88e883/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000=
+/8YI5QC3TGJwn7XjUtwT4wXyOu1U=3D384" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">$5 billion</a> hit to=
+ Fortune 500 companies (500 of the largest US companies) except Microsoft, =
+insurers aren=E2=80=99t too worried.</p><p>In this case though, primary ins=
+urers might handle most of the claims on their own because cyber insurance =
+policies have certain conditions that help keep their losses in check. They=
+ might not even have to knock on the reinsurers=E2=80=99 doors.</p><p>One b=
+ig factor is something called =E2=80=9C<a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Finsuranceasia.com%2Finsurance%2Fnews%2Fcrowd=
+strike-incident-unlikely-impact-global-insurer-finances/1/01000190f76c2b2f-=
+5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/C44A0tuPrLgU-aKVmP2IxnMUBBI=3D3=
+84" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">time element periods</a>=E2=80=9D. This means that bu=
+sinesses need to be out of action for a certain amount of time, say 8 to 12=
+ hours, before insurance kicks in. If they were back up and running quicker=
+, their losses may not be covered.</p><p>Plus, pesky high deductibles mean =
+that businesses have to first pay up a certain amount of money to cover a c=
+hunk of their losses themselves before the insurance company covers it. Thi=
+s softens the blow for insurance companies.</p><p>And finally, the outage h=
+it places like Australia and the Pacific Asia region during work hours, but=
+ in the US, it happened overnight. This meant that a lot of businesses got =
+back online before their day even started. And now, CrowdStrike=E2=80=99s C=
+EO George Kurtz says that over <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.cnbc.com%2F2024%2F07%2F26%2Fcrowdstrike-ceo-says=
+-97percent-of-windows-sensors-back-online-after-outage.html/1/01000190f76c2=
+b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/ri-daGvvwG9sdNMpzyy0aKKfTac=
+=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">97%</a> of Windows sensors are back online.</p><p=
+>So, the bulk of the claims are likely to come from hospitals and airlines =
+that needed to stay up and running 24/7.</p><p>But hey, this is just an ear=
+ly look at how the outage might affect the insurance world. And we=E2=80=99=
+ll only have to wait and see what the full impact turns out to be.</p><p>**=
+*</p><p><em>Amazon wants to join the quick commerce party</em></p><p>Amazon=
+ is eyeing a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.businesstoday.in%2Flatest%2Fcorporate%2Fstory%2Famazon-india-appro=
+aches-swiggy-for-stake-in-instamart-report-438049-2024-07-22/1/01000190f76c=
+2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/EFhRKLo4fbqCUYhoYkCfi5D11z=
+w=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">buyout of Instamart</a>, Swiggy=E2=80=99s quick =
+commerce arm. But none of these quick commerce businesses in India are raki=
+ng in profits just yet. So why=E2=80=99s Amazon so keen on diving into this=
+ space?</p><p>Well, Amazon=E2=80=99s move might not be about directly compe=
+ting with quick commerce giants like Zepto or Blinkit. Instead, it=E2=80=99=
+s all about the bigger picture.</p><p>These quick commerce players are expa=
+nding their product range to include higher-margin items like <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthearcweb.com%2Fartic=
+le%2Famazon-swiggy-quick-commerce-food-delivery-Pk6WWWz9mgCywlV4/1/01000190=
+f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/dZPG4Ggidg7D0ZwlnGpify=
+EdatY=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">electronics</a>. This strategy boosts their =
+revenue and helps cover costs, inching them closer to profitability.</p><p>=
+So even if you might not want a hair dryer or a pair of earphones <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.co=
+m%2Fcompanies%2Fnews%2Fflipkart-has-fomo-zepto-and-blinkit-are-changing-the=
+-e-commerce-giant-11716291053374.html/1/01000190f76c2b2f-5c85342d-d08e-4eac=
+-bd1d-6938f5a121e2-000000/W6hgc0yPR3KR6AW2lpKH8mlBDZY=3D384" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">in under 30 minutes</a>, you might still snag these from a quick commer=
+ce store if they=E2=80=99re cheaper. And if you're already shopping for gro=
+ceries, adding these items to your cart won=E2=80=99t hurt. This could pote=
+ntially take <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.ndtv.com%2Findia-news%2Fhow-10-minute-delivery-apps-swiggy-blinkit=
+-zepto-are-challenging-amazon-flipkart-in-e-commerce-5864057/1/01000190f76c=
+2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/6uOvkIrW2wsKvzs4COYto2rert=
+I=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">a bite out of Amazon and Flipkart</a>=E2=80=99s =
+business.</p><p>In fact, Flipkart=E2=80=99s already planning to get on the =
+quick commerce bandwagon with its new <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbusiness%2Fflip=
+kart-goes-big-on-quick-commerce-plans-100-dark-stores-ahead-of-big-billion-=
+days-sale-report-12769060.html/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6=
+938f5a121e2-000000/bvBGbki5K0ofCucTahMpAFqoZmA=3D384" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Fli=
+pkart Minutes</a>, even after shutting down its previous quick commerce ven=
+ture, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fth=
+e-ken.com%2Fthe-nutgraf%2Fcant-flipkart-just-copy-blinkit%2F%3Frefapp=3D1/1=
+/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/NIeAlzPL4Sl1z=
+ZihO9AKOFpniGo=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">Flipkart Quick</a>, due to sustaina=
+bility issues.</p><p>With Flipkart stepping up its game, Amazon feels the p=
+ressure to act fast. And since Amazon is already late to the party, setting=
+ up a new quick commerce operation from scratch might be too slow. So, buyi=
+ng an established player like Instamart might make sense.</p><p>But there=
+=E2=80=99s a catch. Instamart isn=E2=80=99t an independent app like Zepto o=
+r Blinkit. So its customer data and supply chain is integrated with Swiggy=
+=E2=80=99s, which could make splitting it off tricky. Besides, Flipkart tri=
+ed a similar move earlier this year and stumbled, ultimately deciding to re=
+sume things on its own.</p><p>Will Amazon manage to pull off the deal? You =
+tell us.</p><p><strong>Infographic =F0=9F=93=8A=EF=B8=8F</strong></p><!--kg=
+-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"ht=
+tps://cdn.finshots.app/images/2024/07/Byjus_Rise-Fall_Finshots--1-.png" cla=
+ss=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max=
+-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p><strong>=
+Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p><p>This week our buddy =
+Harshit Nayyar is back with another recommendation. This time he wants us t=
+o watch <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.primevideo.com%2Fdetail%2FCinema-Marte-Dum-Tak%2F0S860CH31CZ7VI25LP35TB=
+855I/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/JpaDcSM=
+BaSzVii2C1wrEcLyeAIU=3D384" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">Cinema Marte Dum Tak</a>, a d=
+ocumentary that takes us back to the golden age of pulp movies and dives in=
+to the production and economics of low budget movies back in 90s.</p><p>Tha=
+nks for the rec, Harshit!</p><p><strong>Finshots Weekly Quiz =F0=9F=A7=A9</=
+strong></p><p>It=E2=80=99s time to announce the winner of our previous week=
+ly quiz. And the winner is...<strong>=F0=9F=A5=81</strong></p><p><strong>Ha=
+rsh Murugesan!</strong> Congratulations. Keep an eye on your inbox and we=
+=E2=80=99ll get in touch with you soon to send over your Finshots merch. An=
+d for the rest of you, we've moved the quiz to our weekly wrapup. So make s=
+ure you answer all the questions correctly by 12 noon on August 3, 2024 (Sa=
+turday) and tune in here next week to check if you got lucky.</p><p>Anyway,=
+ that's it from us this week. We'll see you next Sunday.</p><p>Until then, =
+don't forget to tell us what you thought of today's newsletter. And send us=
+ your book, music, business movies, documentaries or podcast recommendation=
+s. We'll feature them in the newsletter! Just hit reply to this email (or i=
+f you're reading this on the web, drop us a message: <a href=3D"mailto:morn=
+ing@finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">morning@finshots.in</a>).</p><p>=F0=9F=
+=96=96=F0=9F=8F=BD</p><p> <em>Don't forget to share this edition on <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%=
+2520talk%2520about%2520CrowdStrike%2520again%252C%2520Amazon's%2520quick%25=
+20commerce%2520ambitions%2520and%2520more.%2520https%253A%252F%252Ffinshots=
+.in%252Farchive%252Fsunny-side-up-crowdstrike-global-it-outage-insurance-am=
+azon-quick-commerce-swiggy-instamart-bengaluru-traffic-byju-downfall/1/0100=
+0190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/GWbCDaQvk6v_V0hOjV=
+ZOwA_iLj8=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3F=
+mini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fn24c3d/1/01000190f76c2b2f-5c8534=
+2d-d08e-4eac-bd1d-6938f5a121e2-000000/1ot9_PHhslOYWl0OtjuqDzOq_dA=3D384" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fd=
+itto.sh%2Fajvawp%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520=
+edition%2520where%2520we%2520talk%2520about%2520CrowdStrike%2520again%252C%=
+2520Amazon's%2520quick%2520commerce%2520ambitions%2520and%2520more./1/01000=
+190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/6K5r4jH3G0zRVLXMU6Z=
+BK66GmLc=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is=
+ also on WhatsApp Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4U=
+xs38/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/KvhPRUN=
+sdH1ip__Rs1OqzrUKh4o=3D384" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">here</a> to follow us and get=
+ your daily financial fix in just 3 minutes.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190f76c2b2f-5c85342d-d08e-4eac-bd=
+1d-6938f5a121e2-000000/mYgnduSXRRHlEgbf_du97k83xFg=3D384" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190f76c2b2f-5c85342d-d08e-4ea=
+c-bd1d-6938f5a121e2-000000/V-VJySZ6XIws0I58muVc2Ct9iNo=3D384" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190f7=
+6c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/AFKqfoXU6xGr_5EfoP53nvXl=
+IJo=3D384" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F54fe8812-a094-45b1-8f20-8972b95e4424%2F/1/010001=
+90f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/E0n6c0u74NrUHQ-1AH4n=
+-RA35QQ=3D384" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90f76c2b2f-5c85342d-d08e-4eac-bd1d-6938f5a121e2-000000/j_Vi5ncOefemRIDw99VG=
+FJAMtjA=3D384" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8158795720866430605==--

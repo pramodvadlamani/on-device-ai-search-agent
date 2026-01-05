@@ -1,0 +1,455 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:7313:b0:1f3:3336:da71 with SMTP id xe19csp1279888pzb;
+        Wed, 5 Mar 2025 19:41:43 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHFYaFBEFMggfgVM91FCcVmW+dCBAwvL8ehXq5PRSIWp93rjeaE/blXIAxdPW+tVXq59imG
+X-Received: by 2002:ad4:5eca:0:b0:6e8:92c6:9396 with SMTP id 6a1803df08f44-6e8e6cecd90mr80920806d6.27.1741232503719;
+        Wed, 05 Mar 2025 19:41:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1741232503; cv=none;
+        d=google.com; s=arc-20240605;
+        b=X0zqIMFA9Wvq/dmsiz8kfmKcJ8OGWTW99IwW4oiuAZguU6TjU5gcQS9WOc7tmKvrSa
+         7LvWUTb4jGjPpC8PnEIdpCKvEh0gmEjxJVW21BXhrA9ghMmeKOL7C2vCC0vEREKvxEck
+         FzDXju37wjyR/5hiyPps2+9slOJdT1Ugwkl/AyQyQ1gYb3oqxuDSbT5JSylAzdfOlIkS
+         GUX/J1YnJCfeqSqcoY/pflxaIQV1kq54m4nvJUCVNiL6gUNbbzMfxS+pcVMnvC2Zx0eN
+         PZEPIQZb9ozl0TpJE0ViPLqBpQMmXtp4+qSKQYr0EbY7EiD9iN1yuTJmSo47HlIgrf/d
+         LkTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=jdBf81zupv7MF557o2GrBDNkKUecVbZ4ULYlPV+ghe0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=GAj9UOs5uSVtEyFkqapFd/paNfwdj1fB59NWNQobFdUt6goA2bY7SSkvVOLPNhJGK/
+         5GZbFowOqVhqmT4VZngxgWwDlc/AZ9XXW2yebpgojQRUmX0rsdTtEgTC0vzZIqmwxqQx
+         dVx+HK8K86ieQ+ibBITObLITKUb0iyxSrcAvwNlS+2tFtB0xMRvZFlI+WcLAsq4EY3Yt
+         Z2VqqqBiRDTVm/pXaMf8ptXG3BhpoWLOkKc+m6cPe4He80kvaQzJwoicymWTNIZRvMHQ
+         JJZLwahA7lWMA3CDWaspVTt9GxpaJaHI8fMc5/AIuzrXpuEjPEUmoPxBGTa2QBhK9XQc
+         UZCw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bJQoFng8;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=hJV04f8C;
+       spf=pass (google.com: domain of 01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) smtp.mailfrom=01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@mailer.finshots.in
+Return-Path: <01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@mailer.finshots.in>
+Received: from a11-168.smtp-out.amazonses.com (a11-168.smtp-out.amazonses.com. [54.240.11.168])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6e8f7466d31si3983366d6.389.2025.03.05.19.41.43
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 05 Mar 2025 19:41:43 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) client-ip=54.240.11.168;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bJQoFng8;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=hJV04f8C;
+       spf=pass (google.com: domain of 01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) smtp.mailfrom=01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1741232503;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=/mTkILa4ubiNAhK0S8Rns+luCnX0ayOQWpNvV5C8Fz8=;
+	b=bJQoFng8pcjCcO0ybKgavkRIiyCK61CZjCv0JSMLrMif7ddL+eLobKcOke9f1zG2
+	f/TEEjcOjasCot73QaD0rbpZp9TxRJo2ySZApuD/8TGLxumkzLEwEuWhL2fEbl3YJVt
+	S7hvNBfAARmDy0eHYeBF+Es4wPWcZmypHiTn+5yk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1741232503;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=/mTkILa4ubiNAhK0S8Rns+luCnX0ayOQWpNvV5C8Fz8=;
+	b=hJV04f8Cvq4KN3DPD3Dm/8h8E7oDcTxFey6Zy3+ywl55RxiS7dc5Cn35JW15WBi5
+	z62TX45TirtEJKgHT9o+PE90ch+61x2ot/Q1abPRCd4wpB0oMgYjguqqTKOo7F6tkhM
+	Qgn5Wqe/AjpUxfrGmVhGbmQEJhJrC0NVgMQTMOrM=
+Content-Type: multipart/alternative;
+ boundary="===============4933650041337337758=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Are_Coca_Cola=2C_Nestle=2C_L=27Or=C3=A9al_fueling_a_war_economy=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 6 Mar 2025 03:41:43 +0000
+Message-ID: <01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.06-54.240.11.168
+
+--===============4933650041337337758==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explore the critical role of Gum Arabic and how the ongoing conflict in Sudan is disrupting its supply.
+
+But before we begin… We're on the lookout for a Financial Writer!
+
+If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads.
+
+If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+Now, on to today's story.
+
+
+The Story 
+
+If the title led you to expect something scandalous, let’s assure you, there is nothing like it. Today's story is about a little-known but essential ingredient that keeps some of your favourite products together, quite literally.
+
+Think about Coca-Cola, Nestle pet food, L’Oréal cosmetics, and even pharmaceutical tablets. What’s the common link between them all? It’s Gum Arabic, also known as Acacia Gum — a natural resin extracted from Acacia trees. And when you crush and mix it with water, it transforms into a smooth, gel-like solution, almost like runny glue or thin honey. This unique property makes it an irreplaceable stabiliser, thickener, emulsifier, and binding agent across industries.
+
+In soft drinks, it prevents essential components from separating, preserving flavour. In chocolates and candies, it stops sugar from crystallising. In pharmaceuticals, it helps encapsulate pills and bind tablets. Even your lipstick and mascara owe their smooth application to this versatile ingredient. And the list goes far and wide, from finding utility in cigarette rolling papers, pet food, textile printing and dyeing – Gum Arabic plays a crucial role.
+
+Today, upwards of 80% of the world’s Gum Arabic comes from Sudanese Acacia trees. Sudan has historically dominated its production and export. And for global billion-dollar consumer companies, uninterrupted access to this key ingredient is non-negotiable.
+
+The only problem? Sudan seems to be in a turmoil today. And to understand why, let’s take it from the top.
+
+You see, the Sudanese government primarily controlled the Gum Arabic trade. But after 2009, as international pressures to liberalise the trade increased, private entities also entered the picture. And things were going great until April 2023, when Sudan got embroiled in a brutal conflict between the Sudanese Armed Forces (SAF) and the Rapid Support Forces (RSF), a powerful paramilitary group. And unfortunately, the RSF gained extensive control of the trade in Acacia gum-producing regions. 
+
+RSF’s control made it challenging to maintain regular harvesting and production activities of Gum Arabic. To add to it, the conflict also caused significant disruptions in transportation networks, making it ever more tricky to move it from production sites to export points.
+
+Now, on paper this looks like RSF has a monopoly over the trade and they have control over all the exports of Gum Arabic. But instead of facilitating exports through formal channels, they’re letting traders smuggle it across borders to neighbouring countries like Chad, Nigeria and South Sudan. 
+
+Why is that, you ask?
+
+For starters, smuggling keeps profits off the books. And that lets RSF impose its own informal taxes or fees on traders sneaking Gum Arabic into neighbouring countries. So compared to regulated exports, this shadow economy funds their war effort while keeping them outside the reach of government oversight.
+
+Next, it weakens Sudan’s formal economy. Gum Arabic has long been the Sudanese government's primary foreign exchange earner. And by cutting off exports, RSF is depriving the Sudanese government of a crucial revenue stream.
+
+And finally, controlling gum Arabic means controlling traders. By dictating prices, imposing levies, and deciding who gets access to supplies, RSF ensures that local businesses stay dependent on them and not the Sudanese state.
+
+So, the interesting thing for us to check could be if global internationals are still buying it? And that’s where the trade gets tricky.
+
+If RSF formally controlled it, countries and companies would shun the supply because it fuels the war economy. But RSF-controlled Gum Arabic is still finding its way to global consumer companies – just indirectly through Sudan’s neighbouring countries. And it is coming at a cheaper price, too. The only thing missing in this trade is the necessary certification that ensures these global buyers that a supplier of Gum Arabic is meeting sustainable and ethical standards.
+
+And that effectively means that while multinational brands may not be sourcing from Sudan directly, they’re still fueling an economy controlled by militia forces. The same economy that the Sudanese government is fighting against.
+
+So what’s the solution to this?
+
+Well, some companies, like Ingredion (a US-based supplier of food ingredients) claim to have switched their sourcing of Gum Arabic to Cameroon (a country in Central Africa). 
+
+But this won’t weed out the problem altogether. Because as we saw, Sudan dominates the supply of Gum Arabic, and completely replacing it is easier said than done.
+
+Nevertheless, there’s hope as companies are working with a few potential and emerging alternatives that can be used as emulsifiers. A study from Malaysia suggests that replacing Gum Arabic with low levels of pectin could act as an emulsifying agent. And the US Department of Agriculture is also studying the potential of gum produced from corn to be used as an emulsifier.
+
+There’s no denying that this is good news as diversifying supply sources is generally a smart economic move. But Gum Arabic is a naturally produced substance with unique properties that make it an excellent choice for a range of industries. And finding a perfect substitute for all its functions could be extremely difficult to say the least. 
+
+But until the civil and political unrest in Sudan continues and military groups control the gum supply, the corporates and the gum industry do have a choice. They can push for, or even impose, stricter certification processes, greater transparency, and possibly increased investment in alternative sources to fix the issue. 
+
+But till that happens, consumers may unknowingly be purchasing products tied to a war-torn economy.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============4933650041337337758==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/0X7NTSVGcvoHoXKOlimaA=
+Hmu40o=3D416"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Are Coca Cola, Nestle, L'Or=C3=A9al fueling a war economy?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/War-Economy=
+V2.jpg" alt=3D"Are Coca Cola, Nestle, L'Or=C3=A9al fueling a war economy? |=
+ Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we explore the critical role of Gum Arabic and how the on=
+going conflict in Sudan is disrupting its supply.</em></p><p>But before we =
+begin=E2=80=A6 We're on the lookout for a Financial Writer!</p><p>If you lo=
+ve finance and have a knack for storytelling, this is your chance to join F=
+inshots. We simplify business and finance for 5,00,000+ readers every day, =
+and now, we=E2=80=99re looking for someone who can break down market trends=
+, economic policies and business stories into crisp, engaging reads.</p><p>=
+If this sounds like you, or you know someone who=E2=80=99d be perfect for t=
+he role,<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+joinditto.freshteam.com%2Fjobs%2FQ8NLuVui6Odo%2Ffinancial-writer/1/01000195=
+698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/ThBSBqmEnjw8dSSw4ygkyv=
+hT41A=3D416" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"> <u>apply here</u></a> or share it with them=
+.</p><p>Now, on to today's story.</p><hr style=3D"border:0; border-top:1px =
+solid #e3e9ed; display:block; height:1px; padding:0; position:relative; wid=
+th:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" st=
+yle=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story=C2=
+=A0</h3><p>If the title led you to expect something scandalous, let=E2=80=
+=99s assure you, there is nothing like it.=C2=A0Today's story is about a li=
+ttle-known but essential ingredient that keeps some of your favourite produ=
+cts together, quite literally.</p><p>Think about <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.arabnews.jp%2Fen%2Fmiddle-east=
+%2Farticle_96238%2F/1/01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822=
+-000000/0FuANjcnaO65j_G4-P1KBn0mnu0=3D416" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>Coca-Cola</=
+u></a>, Nestle pet food, L=E2=80=99Or=C3=A9al cosmetics, and even pharmaceu=
+tical tablets. What=E2=80=99s the common link between them all? It=E2=80=99=
+s Gum Arabic, also known as Acacia Gum =E2=80=94 a natural resin extracted =
+from Acacia trees. And when you crush and mix it with water, it transforms =
+into a smooth, gel-like solution, almost like runny glue or thin honey. Thi=
+s unique property makes it an irreplaceable stabiliser, thickener, emulsifi=
+er, and binding agent <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.downtoearth.org.in%2Fafrica%2Fgum-arabic-from-africa-s-ac=
+acia-trees-in-the-sahel-is-used-in-hundreds-of-products-what-s-worth-knowin=
+g-95907/1/01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/wexc=
+7V2uIjYTorfqUFu53oNCqHQ=3D416" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>across industries</u></=
+a>.</p><p>In soft drinks, it prevents essential components from separating,=
+ preserving flavour. In chocolates and candies, it stops sugar from crystal=
+lising. In pharmaceuticals, it helps encapsulate pills and bind tablets. Ev=
+en your lipstick and mascara owe their smooth application to this versatile=
+ ingredient. And the list goes far and wide, from finding utility in cigare=
+tte rolling papers, pet food, textile printing and dyeing =E2=80=93 Gum Ara=
+bic plays a crucial role.</p><p>Today, upwards of <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fworld%2Fafrica%=
+2Fhow-key-ingredient-coca-cola-mms-is-smuggled-war-torn-sudan-2025-03-04%2F=
+/1/01000195698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/IpRfHqhtTMd=
+IUoEzewdMWjtsmN8=3D416" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>80% of the world=E2=80=99s Gum=
+ Arabic</u></a> comes from Sudanese Acacia trees. Sudan has historically do=
+minated its production and export. And for global billion-dollar consumer c=
+ompanies, uninterrupted access to this key ingredient is non-negotiable.</p=
+><p>The only problem? Sudan seems to be in a turmoil today. And to understa=
+nd why, let=E2=80=99s take it from the top.</p><p>You see, the Sudanese gov=
+ernment primarily controlled the Gum Arabic trade. But after 2009, as inter=
+national pressures to liberalise the trade increased, private entities also=
+ entered the picture. And things were going great until April 2023, when Su=
+dan got embroiled in a brutal conflict between the Sudanese Armed Forces (S=
+AF) and the Rapid Support Forces (RSF), a powerful paramilitary group. And =
+unfortunately, the RSF gained extensive control of the trade in Acacia gum-=
+producing regions.=C2=A0</p><p>RSF=E2=80=99s control made it challenging to=
+ maintain regular harvesting and production activities of Gum Arabic. To ad=
+d to it, the conflict also caused significant disruptions in transportation=
+ networks, making it ever more tricky to move it from production sites to e=
+xport points.</p><p>Now, on paper this looks like RSF has a monopoly over t=
+he trade and they have control over all the exports of Gum Arabic. But inst=
+ead of facilitating exports through formal channels, they=E2=80=99re lettin=
+g traders smuggle it across borders to neighbouring countries like Chad, Ni=
+geria and South Sudan.=C2=A0</p><p>Why is that, you ask?</p><p>For starters=
+, smuggling keeps profits off the books. And that lets RSF impose its own i=
+nformal taxes or fees on traders sneaking Gum Arabic into neighbouring coun=
+tries. So compared to regulated exports, this shadow economy funds their wa=
+r effort while keeping them outside the reach of government oversight.</p><=
+p>Next, it weakens Sudan=E2=80=99s formal economy. Gum Arabic has long been=
+ the Sudanese government's primary foreign exchange earner. And by cutting =
+off exports, RSF is depriving the Sudanese government of a crucial revenue =
+stream.</p><p>And finally, controlling gum Arabic means controlling traders=
+. By dictating prices, imposing levies, and deciding who gets access to sup=
+plies, RSF ensures that local businesses stay dependent on them and not the=
+ Sudanese state.</p><p>So, the interesting thing for us to check could be i=
+f global internationals are still buying it? And that=E2=80=99s where the t=
+rade gets tricky.</p><p>If RSF formally controlled it, countries and compan=
+ies would shun the supply because it fuels the war economy. But RSF-control=
+led Gum Arabic is still finding its way to global consumer companies =E2=80=
+=93 just indirectly through Sudan=E2=80=99s neighbouring countries. And it =
+is coming at a cheaper price, too. The only thing missing in this trade is =
+the necessary certification that ensures these global buyers that a supplie=
+r of Gum Arabic is meeting sustainable and ethical standards.</p><p>And tha=
+t effectively means that while multinational brands may not be sourcing fro=
+m Sudan directly, they=E2=80=99re still fueling an economy controlled by mi=
+litia forces. The same economy that the Sudanese government is fighting aga=
+inst.</p><p>So what=E2=80=99s the solution to this?</p><p>Well, some compan=
+ies, like Ingredion (a US-based supplier of food ingredients) claim to have=
+ switched their sourcing of Gum Arabic to Cameroon (a country in Central Af=
+rica).=C2=A0</p><p>But this won=E2=80=99t weed out the problem altogether. =
+Because as we saw, Sudan dominates the supply of Gum Arabic, and completely=
+ replacing it is easier said than done.</p><p>Nevertheless, there=E2=80=99s=
+ hope as companies are working with a few potential and emerging alternativ=
+es that can be used as emulsifiers. A <a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.beveragedaily.com%2FArticle%2F2008%2F07%2=
+F08%2Fnew-emulsifier-an-alternative-to-gum-arabic%2F/1/01000195698b79a9-537=
+82622-15a2-419c-9b64-7a32d70f5822-000000/mVVbXMNc8rxoVLefY8KTZBZ9Qa8=3D416"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>study from Malaysia</u></a> suggests that replacing G=
+um Arabic with low levels of pectin could act as an emulsifying agent. And =
+the US Department of Agriculture is also studying the potential of gum prod=
+uced from corn to be used as an emulsifier.</p><p>There=E2=80=99s no denyin=
+g that this is good news as diversifying supply sources is generally a smar=
+t economic move. But Gum Arabic is a naturally produced substance with uniq=
+ue properties that make it an excellent choice for a range of industries. A=
+nd finding a perfect substitute for all its functions could be extremely di=
+fficult to say the least.=C2=A0</p><p>But until the civil and political unr=
+est in Sudan continues and military groups control the gum supply, the corp=
+orates and the gum industry do have a choice. They can push for, or even im=
+pose, stricter certification processes, greater transparency, and possibly =
+increased investment in alternative sources to fix the issue.=C2=A0</p><p>B=
+ut till that happens, consumers may unknowingly be purchasing products tied=
+ to a war-torn economy.</p><p>Until then=E2=80=A6</p><p><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520where%2520we%2520explor=
+e%2520the%2520critical%2520role%2520of%2520Gum%2520Arabic%2520and%2520how%2=
+520the%2520ongoing%2520conflict%2520in%2520Sudan%2520is%2520disrupting%2520=
+its%2520supply.%2520https%253A%252F%252Fditto.sh%252Fli8k78/1/01000195698b7=
+9a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/huEoA8SRRoF6DSJzjS6MliWonnI=
+=3D416" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgre=
+y) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps=
+:%2F%2Fditto.sh%2F8rzkof/1/01000195698b79a9-53782622-15a2-419c-9b64-7a32d70=
+f5822-000000/_-Pj9vEj96IcCaeeA3FgDJk_BFQ=3D416" rel=3D"noreferrer" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></=
+a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com=
+%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fwk0sh0%26via=3Dfinshots%26=
+text=3DA%2520story%2520where%2520we%2520explore%2520the%2520critical%2520ro=
+le%2520of%2520Gum%2520Arabic%2520and%2520how%2520the%2520ongoing%2520confli=
+ct%2520in%2520Sudan%2520is%2520disrupting%2520its%2520supply./1/01000195698=
+b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/H1_WmvZE1WXLD2EVlv0ZV-gyK=
+PQ=3D416" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(=
+-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; displ=
+ay:block; height:1px; padding:0; position:relative; width:100%; margin:20px=
+ 0" height=3D"1" width=3D"100%"><h3 id=3D"75-of-indians-are-not-covered-by-=
+life-insurance" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.=
+2em">75% of Indians are NOT covered by Life Insurance!</h3><p>Don=E2=80=99t=
+ be a part of the herd =E2=80=94 take the first step and lead the way.</p><=
+p>A term life insurance plan offers a crucial safety net for your loved one=
+s, ensuring they=E2=80=99ll be financially supported even in your absence.<=
+/p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fdi=
+tto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/01000195698b79a9-53782622-15a2-419c-9=
+b64-7a32d70f5822-000000/tzgbYBT0wk2oGiZs9paO8ZOXF68=3D416" rel=3D"nofollow"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Book a FREE call with Ditto</a>=C2=A0to learn more about=
+ term life insurance and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195698b79a9-53782622-15a2-419c-9b=
+64-7a32d70f5822-000000/txH0sVf1rl4cbVwo0S-hLPtrVug=3D416" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195698b79a9-53782622-15a2-419=
+c-9b64-7a32d70f5822-000000/6z4Fa5XU7fO_mm5jUjUvi6hsxUw=3D416" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019569=
+8b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/LtcQrVTk-yO2yitaXxP8Uf6h=
+s6k=3D416" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fdeed30b7-6897-4430-bccc-4d5406e12cff%2F/1/010001=
+95698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/gWL_I9zSQJT4XGK5icMQ=
+NYTXmuk=3D416" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95698b79a9-53782622-15a2-419c-9b64-7a32d70f5822-000000/12k8vMRb_My2PlvttG1y=
+oUNhm_U=3D416" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4933650041337337758==--

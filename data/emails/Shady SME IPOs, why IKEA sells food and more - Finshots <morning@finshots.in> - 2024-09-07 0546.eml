@@ -1,0 +1,509 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a2d9:0:b0:374:b720:f0c6 with SMTP id t25csp350897wra;
+        Fri, 6 Sep 2024 20:46:03 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG5hOr4I9bQPYzcw6OOycLc04GpuIkfxako+TVwSI4pzIvzV/hscYVXM5BVYfmhdoD8KX4w
+X-Received: by 2002:ad4:5742:0:b0:6c3:7064:8175 with SMTP id 6a1803df08f44-6c519221b6fmr224155296d6.18.1725680762979;
+        Fri, 06 Sep 2024 20:46:02 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725680762; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ZBzVzHuzpf9VD1eRzj1l0KP91/seAj8T1qsKWtfjWEz0muRhBw8+ISfXhHbu7GpWZ2
+         Ph6507M/CCRw2r2JruYR1E+1+3TJwVltttOz7UWZmc4nUK99FRNPEe+NklHL5Bl3vKfx
+         iRRZlaqvLp+GC3/ai8YgH5Bak7pN1AvR70aS3qgmRi6cn5FH8MN/cHJ+k1+LPQkqPzF9
+         +s1vWOHFXIHiL01WCvUykVGFPOP/hkmV2mRbpBav9ocbNf/hnn0EjL5v/sTFFSDWyu3L
+         WQwAK8cNut5Al6iq+JRx7Ci0zt1xLgqPup6mXON9RobnFzLMx1c9umTuH/iaJNxeKmog
+         Vobg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=8sh4EGORca9NpVHjq6DV5sPK4YgvBgMeruN49nAsUZQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ef3Mm+NgFH8PAVUbhjNXjl0AGAPwUe6hVp2Qct4PHXwvnZsq7N8s4oyBhw9Rb8Xtcv
+         rEZCf54c/qd6ObPz7pvD1HE5ZxoaF/wECapBQgZgoBu3REv2NB1gdlqekkFbVFXz8Cug
+         c+9Op9TP2WTN/5V8gCFnw7jeWJUvD53tlWJxwnaPTJB5rLQ0mMEZtYT3vZnmycJWLF+i
+         5PF6/961xwQyx/vJnXengWxh/vduP5Q2qPtGwwt6PxlWAsUwLMnx9LeWAzaLa33Sx0cD
+         YyeUFVyJvatklQKidlY9+kKxsQYpWBEdRLRl/vH1gBik7wEG0DFTPeiqOwT7wm0iDr6l
+         h2hA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=MLtVY6S8;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ERwsmLnr;
+       spf=pass (google.com: domain of 01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@mailer.finshots.in
+Return-Path: <01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6c53478349esi3960046d6.379.2024.09.06.20.46.02
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 06 Sep 2024 20:46:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=MLtVY6S8;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ERwsmLnr;
+       spf=pass (google.com: domain of 01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725680762;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Qe0MTUlgIMnb/hBTKAf7K5gguo33OE7ulEXDZYg3jjs=;
+	b=MLtVY6S8oaNkewjDxPQnVi4+PgZd28w1AUmq/CVBEIXpUKifvlowK4oXl8VlLW1V
+	ZaoZG6d4H/p0zPeI3EpKmrcUnknrd7RIoyF2PFg+nW06/9+lbir2ZTyOM5Okn7YhMiC
+	I4nc7/wXM+M6TlIs0biSe5urtcjQBXK41F4+UtMg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725680762;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Qe0MTUlgIMnb/hBTKAf7K5gguo33OE7ulEXDZYg3jjs=;
+	b=ERwsmLnrULfxTgVCEtBC7vdUwWB3ASAFyEeKRWuL0W3AVSO/zx9wqP2kJG8wj4y9
+	7M4IGHmZqLOuelH30kmeo4UwfvYOrC2Yb8EDHJnzo7DvTgmAZI5WJAQTvYgQm7pC6hZ
+	6xVEpD+YXkvi0NxkOADRZADMyEIFXm9AT62YlR8w=
+Content-Type: multipart/alternative;
+ boundary="===============0028091168495033566=="
+MIME-Version: 1.0
+Subject: Shady SME IPOs, why IKEA sells food and more
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 7 Sep 2024 03:46:02 +0000
+Message-ID: <01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.07-23.251.230.210
+
+--===============0028091168495033566==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrapup, we talk about NSE’s stringent rules for SME IPOs, the
+Care Economy boosting the female labour force participation rate, the role of
+Silver in the EV batteries, nuances of America’s blood plasma trade and last but
+not the least, IKEA doubling down on food sales in India.
+
+But before we dive into the recap, here’s the link
+[https://docs.google.com/forms/d/e/1FAIpQLSdrFu0Pom15DY8fVFZOfzjEDdH-q1Ma2poWpoPcChvV4_GRUA/viewform] 
+to a quick survey we’re conducting to understand your experience with Finshots.
+Your feedback will help us improve our content and bring you new services. So
+please take a moment to fill it out. Thanks a bunch, in advance!
+
+
+--------------------------------------------------------------------------------
+
+NSE cracks down on shady SME IPOs
+SME IPOs are getting oversubscribed by over 100 times every other week!
+
+What’s wrong with that, you ask?
+
+Well, many of these companies often have little to show for themselves,
+sometimes even posting negative cash flows. So, our capital market regulator and
+stock exchanges are cracking down with stricter rules to stop shady SMEs from
+duping investors.
+
+Catch our Monday newsletter
+[https://finshots.in/archive/nse-cracks-down-on-shady-sme-ipos/] to see if these
+new regulations can finally bring some transparency to the SME markets.
+
+Can the Care Economy boost women’s workforce participation?
+The economic value of women’s unpaid domestic and care work in India is
+estimated at around 17% of the GDP. That’s quite a lot, right?
+
+But there’s also some good news.
+
+The International Labour Organisation (ILO) says that our care economy could
+create millions of new jobs with the right public investments. And over
+two-thirds of these jobs could go to women!
+
+That’s why, on Tuesday we wrote about the care economy and whether it truly has
+the potential to boost women’s workforce participation. You can read it here
+[https://finshots.in/archive/can-indias-care-economy-boost-womens-workforce-participation/]
+.
+
+Can new battery tech boost silver’s fortunes?
+Ever thought of buying an electric scooter or car, only to be instantly put off
+by the idea of spending too much time charging it?
+
+You’re not alone.
+
+But if Samsung's latest battery promises are anything to go by, you might be
+able to top up your battery in just 9 minutes. And for that, you can thank
+Silver.
+
+Curious much? Head over to our Wednesday newsletter
+[https://finshots.in/archive/can-new-battery-tech-boost-silvers-fortunes/] where
+we tell you everything about it.
+
+Why is America's blood plasma trade rising?
+Ever wonder why doctors are quick to order blood tests when you’re feeling sick?
+It’s because your blood holds thousands of molecules, and one part of it,
+plasma, is more than just life-saving. It’s powering economies and driving
+global trade!
+
+And the US is the world’s largest plasma exporter, raking in billions from this
+yellowish liquid.
+
+But with rising demand and ethical concerns surrounding paid plasma donations,
+things are getting complicated.
+
+Curious to know how the US became the world’s plasma powerhouse?
+
+Check out our Thursday newsletter
+[https://finshots.in/archive/why-is-america-us-blood-plasma-trade-rising/] to
+find out.
+
+Why does IKEA sell food?
+Have you ever tried the food at an IKEA store?
+
+If you have, you probably noticed that it wasn’t too pricey. You might have even
+considered going back just for the food!
+
+And guess what?
+
+IKEA knows this and now wants to double its food sales in India.
+
+But a furniture giant focusing on food sales sounds strange, doesn’t it?
+
+Well, there’s a method to this madness.
+
+Dive into our Friday newsletter here
+[https://finshots.in/archive/why-does-ikea-sell-food-swedish-meatballs-flatpack-furniture/] 
+for the full scoop.
+
+Finshots Weekly Quiz 🧩
+Here’s your chance to win some exclusive Finshots merch. All you have to do is
+click on this 👉🏽 link [https://forms.gle/SWraJPGGRTLgvc2E9], answer all the
+questions correctly by 12 noon on September 14, 2024 (Saturday) and tune in to
+our Sunday newsletter aka Sunny Side Up next week to check if you got lucky.
+
+That’s it from us this week. Have a great weekend!
+
+Liked this wrapup? Don’t forget to share it on WhatsApp
+[https://api.whatsapp.com/send?text=NSE's%20rules%20for%20SME%20IPOs%2C%20Care%20Economy%2C%20Silver%20in%20EV%20batteries%2C%20America's%20blood%20plasma%20trade%2C%20IKEA's%20food%20sales%20in%20India%20and%20more%0Ain%20this%20week%E2%80%99s%20wrapup.%20https%3A%2F%2Fditto.sh%2Fsvbnvk]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/ipewld] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/36cdpz&via=finshots&text=NSE's%20rules%20for%20SME%20IPOs%2C%20Care%20Economy%2C%20Silver%20in%20EV%20batteries%2C%20America's%20blood%20plasma%20trade%2C%20IKEA's%20food%20sales%20in%20India%20and%20more%0Ain%20this%20week%E2%80%99s%20wrapup.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We are organising a FREE and EXCLUSIVE Q&A Session on one of the most important
+topics — HEALTH INSURANCE. Send in your Health Insurance questions and join the
+session for answers.
+
+No questions? Register to learn from others!
+
+Who is it for?
+
+ * First-time buyers who are navigating through Health Insurance
+ * Individuals looking to avoid blunders with health insurance
+ * Already familiar with Health Insurance? There’s always more to discover!
+ * Getting married or having kids? Find out if your cover is sufficient!
+
+LIMITED SLOTS AVAILABLE! Click here [https://lu.ma/nmymfwv4] to Register Now!
+--===============0028091168495033566==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/_kxAzWkQbiX9SyISFSv2V=
+LW5_Ms=3D390"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Shady SME IPOs, why IKEA sells food and more</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/weekly-wrap=
+up1.jpg" alt=3D"Shady SME IPOs, why IKEA sells food and more | Finshots Dai=
+ly Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In this week=E2=80=99s wrapup, we talk about NSE=E2=80=99s =
+stringent rules for SME IPOs, the Care Economy boosting the female labour f=
+orce participation rate, the role of Silver in the EV batteries, nuances of=
+ America=E2=80=99s blood plasma trade and last but not the least, IKEA doub=
+ling down on food sales in India.</em></p><p><em><em>But </em>before we div=
+e into the recap, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLSdrFu0Pom15DY8fVFZOfzjED=
+dH-q1Ma2poWpoPcChvV4_GRUA%2Fviewform/1/01000191ca96be1a-ca5d7609-417d-416f-=
+b046-5b7dc6b4781b-000000/xKTlmvCAvqTmU0P7H-neaGnW4kY=3D390" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">here=E2=80=99s the link</a> to a quick survey we=E2=80=99re conducting t=
+o understand your experience with Finshots. Your feedback will help us impr=
+ove our content and bring you new services. So please take a moment to fill=
+ it out. Thanks a bunch, in advance!</em></p><!--kg-card-begin: hr--><hr st=
+yle=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; p=
+adding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><!--kg-card-end: hr--><h3 id=3D"nse-cracks-down-on-shady-sme-ipos=
+" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">NSE crack=
+s down on shady SME IPOs</h3><p>SME IPOs are getting oversubscribed by over=
+ 100 times every other week!</p><p>What=E2=80=99s wrong with that, you ask?=
+</p><p>Well, many of these companies often have little to show for themselv=
+es, sometimes even posting negative cash flows. So, our capital market regu=
+lator and stock exchanges are cracking down with stricter rules to stop sha=
+dy SMEs from duping investors.</p><p>Catch our <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fnse-cracks-d=
+own-on-shady-sme-ipos%2F/1/01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b=
+4781b-000000/wOyEfAgK3kLIwL9Is8d8Awemwqg=3D390" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">Monday ne=
+wsletter</a> to see if these new regulations can finally bring some transpa=
+rency to the SME markets.</p><h3 id=3D"can-the-care-economy-boost-women-s-w=
+orkforce-participation" style=3D"font-size:26px; font-weight:700; margin:0.=
+5em 0 0.2em">Can the Care Economy boost women=E2=80=99s workforce participa=
+tion?</h3><p>The economic value of women=E2=80=99s unpaid domestic and care=
+ work in India is estimated at around 17% of the GDP. That=E2=80=99s quite =
+a lot, right?</p><p>But there=E2=80=99s also some good news.</p><p>The Inte=
+rnational Labour Organisation (ILO) says that our care economy could create=
+ millions of new jobs with the right public investments. And over two-third=
+s of these jobs could go to women!</p><p>That=E2=80=99s why, on Tuesday we =
+wrote about the care economy and whether it truly has the potential to boos=
+t women=E2=80=99s workforce participation. You can read it <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2F=
+can-indias-care-economy-boost-womens-workforce-participation%2F/1/01000191c=
+a96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/_y7JUfi-0fan0pH_uPA7qFR=
+CqRo=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">here</a>.</p><h3 id=3D"can-new-battery-tech-b=
+oost-silver-s-fortunes" style=3D"font-size:26px; font-weight:700; margin:0.=
+5em 0 0.2em">Can new battery tech boost silver=E2=80=99s fortunes?</h3><p>E=
+ver thought of buying an electric scooter or car, only to be instantly put =
+off by the idea of spending too much time charging it?</p><p>You=E2=80=99re=
+ not alone.</p><p>But if Samsung's latest battery promises are anything to =
+go by, you might be able to top up your battery in just 9 minutes. And for =
+that, you can thank Silver.</p><p>Curious much? Head over to our <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Fcan-new-battery-tech-boost-silvers-fortunes%2F/1/01000191ca96be1a-ca5=
+d7609-417d-416f-b046-5b7dc6b4781b-000000/e4FMO66AIm0BGFbx9PoaqzUsJwQ=3D390"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">Wednesday newsletter</a> where we tell you everything ab=
+out it.</p><h3 id=3D"why-is-america-s-blood-plasma-trade-rising" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">Why is America's bloo=
+d plasma trade rising?</h3><p>Ever wonder why doctors are quick to order bl=
+ood tests when you=E2=80=99re feeling sick? It=E2=80=99s because your blood=
+ holds thousands of molecules, and one part of it, plasma, is more than jus=
+t life-saving. It=E2=80=99s powering economies and driving global trade!</p=
+><p>And the US is the world=E2=80=99s largest plasma exporter, raking in bi=
+llions from this yellowish liquid.</p><p>But with rising demand and ethical=
+ concerns surrounding paid plasma donations, things are getting complicated=
+.</p><p>Curious to know how the US became the world=E2=80=99s plasma powerh=
+ouse?</p><p>Check out our <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-is-america-us-blood-plasma-tr=
+ade-rising%2F/1/01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-00000=
+0/Lp2MwAi-JYO1H3hNW-lb31fI9dI=3D390" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">Thursday newsletter<=
+/a> to find out.</p><h3 id=3D"why-does-ikea-sell-food" style=3D"font-size:2=
+6px; font-weight:700; margin:0.5em 0 0.2em">Why does IKEA sell food?</h3><p=
+>Have you ever tried the food at an IKEA store?</p><p>If you have, you prob=
+ably noticed that it wasn=E2=80=99t too pricey. You might have even conside=
+red going back just for the food!</p><p>And guess what?</p><p>IKEA knows th=
+is and now wants to double its food sales in India.</p><p>But a furniture g=
+iant focusing on food sales sounds strange, doesn=E2=80=99t it?</p><p>Well,=
+ there=E2=80=99s a method to this madness.</p><p>Dive into our Friday newsl=
+etter <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffi=
+nshots.in%2Farchive%2Fwhy-does-ikea-sell-food-swedish-meatballs-flatpack-fu=
+rniture%2F/1/01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/e=
+eTcDSo6jI91dcAhb172fnEWFg8=3D390" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">here</a> for the full s=
+coop.</p><h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:26px; font-wei=
+ght:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</h3><p>Her=
+e=E2=80=99s your chance to win some exclusive Finshots merch. All you have =
+to do is click on this =F0=9F=91=89=F0=9F=8F=BD <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fforms.gle%2FSWraJPGGRTLgvc2E9/1/010=
+00191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/neqmNlnfbCqf2EDji=
+KNib4y_PtY=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">link</a>, answer all the questions corr=
+ectly by 12 noon on September 14, 2024 (Saturday) and tune in to our Sunday=
+ newsletter aka Sunny Side Up next week to check if you got lucky.</p><p>Th=
+at=E2=80=99s it from us this week. Have a great weekend!</p><p><em>Liked th=
+is wrapup? Don=E2=80=99t forget to share it on <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DNSE=
+'s%2520rules%2520for%2520SME%2520IPOs%252C%2520Care%2520Economy%252C%2520Si=
+lver%2520in%2520EV%2520batteries%252C%2520America's%2520blood%2520plasma%25=
+20trade%252C%2520IKEA's%2520food%2520sales%2520in%2520India%2520and%2520mor=
+e%250Ain%2520this%2520week%25E2%2580%2599s%2520wrapup.%2520https%253A%252F%=
+252Fditto.sh%252Fsvbnvk/1/01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4=
+781b-000000/ahEGkBXopM5B3jm6zU1Kjo4VlV4=3D390" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</=
+a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fip=
+ewld/1/01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/A1J0rq5=
+5DxBNQq47a9e0gm5HjyU=3D390" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent=
+%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F36cdpz%26via=3Dfinshots%26text=3DNS=
+E's%2520rules%2520for%2520SME%2520IPOs%252C%2520Care%2520Economy%252C%2520S=
+ilver%2520in%2520EV%2520batteries%252C%2520America's%2520blood%2520plasma%2=
+520trade%252C%2520IKEA's%2520food%2520sales%2520in%2520India%2520and%2520mo=
+re%250Ain%2520this%2520week%25E2%2580%2599s%2520wrapup./1/01000191ca96be1a-=
+ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/OvFWmDIo09jKYqQ3BE4DsFjQ5OA=3D3=
+90" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more si=
+mplified updates? Dive into Finshots TV, our YouTube channel, where we brea=
+k down the latest in business and finance into easy-to-understand videos =
+=E2=80=94 just like our newsletter, but with visuals!</p><p>Don=E2=80=99t m=
+iss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191ca96be1a-ca5d7609-417d-416f-=
+b046-5b7dc6b4781b-000000/9u_bqSi6yqI3jmJCd4h38FFe9-8=3D390" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">here</a> to hit that subscribe button and join the Finshots community to=
+day!</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid=
+ #e3e9ed; display:block; height:1px; padding:0; position:relative; width:10=
+0%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"-attention-finshots-family" style=3D"font-size:26px; font-weight:700; m=
+argin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION: FINSHOTS FAMILY</h3><!--kg-card=
+-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https:/=
+/cdn.finshots.app/images/2024/09/health-Q-A-banner-1.jpg" class=3D"kg-image=
+" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" =
+height=3D"auto"></figure><!--kg-card-end: image--><p>We are organising a FR=
+EE and EXCLUSIVE Q&amp;A Session on one of the most important topics =E2=80=
+=94 HEALTH INSURANCE. Send in your Health Insurance questions and join the =
+session for answers.</p><p>No questions? Register to learn from others!</p>=
+<p>Who is it for?</p><ul><li style=3D"margin-top:0">First-time buyers who a=
+re navigating through Health Insurance</li><li>Individuals looking to avoid=
+ blunders with health insurance</li><li>Already familiar with Health Insura=
+nce? There=E2=80=99s always more to discover!</li><li>Getting married or ha=
+ving kids? Find out if your cover is sufficient!</li></ul><p>LIMITED SLOTS =
+AVAILABLE! Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Flu.ma%2Fnmymfwv4/1/01000191ca96be1a-ca5d7609-417d-416f-b046-5b7dc6=
+b4781b-000000/Ewn2KeJHwliawcj7PjDXXlBiwgs=3D390" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">here</a>=
+ to Register Now!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191ca96be1a-ca5d7609-417d-416f-b0=
+46-5b7dc6b4781b-000000/ajn8WLsKUhpx-sgNxSM7AKa6X68=3D390" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191ca96be1a-ca5d7609-417d-416=
+f-b046-5b7dc6b4781b-000000/u8d0wCRA4yHtS-FcMMF7SMaIdvw=3D390" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191ca=
+96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/1yZOz_fmkNw8YHFEU0SmhuWY=
+H60=3D390" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F49231a20-8a7a-46cd-9a58-7715525407bc%2F/1/010001=
+91ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/_BYwUgvrB4NfLTBbNWxU=
+wJwKGy4=3D390" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91ca96be1a-ca5d7609-417d-416f-b046-5b7dc6b4781b-000000/7GBqb_t7_-rhz3LQZDuA=
+JkU55is=3D390" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0028091168495033566==--

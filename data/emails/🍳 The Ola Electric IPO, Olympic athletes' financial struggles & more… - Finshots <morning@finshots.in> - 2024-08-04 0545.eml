@@ -1,0 +1,648 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a3c4:0:b0:35f:cf9:1617 with SMTP id m4csp518068wrb;
+        Sat, 3 Aug 2024 20:45:12 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IH9GLbjfCJlgcRu+E3Y0m2rSEXoJJCAsqefRYbkMKoYKwFVQcH2S/1gP4ln0TSsHFV6PGB2
+X-Received: by 2002:a05:620a:454b:b0:79f:15ca:b782 with SMTP id af79cd13be357-7a34ef5236emr881262585a.35.1722743112473;
+        Sat, 03 Aug 2024 20:45:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1722743112; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Ug9qqoi3AL2DE6kb783fQzhnL0gCG1BfUJGt5nvWCOp3v9ar7MVR2FVGVcHm3ktyXX
+         /J65ZLZGY6X9ym+9Ey+VDD/+URReDhyz4obI8IIb/G3k5OFCCeCKX/qXy4UDWqEaMXbg
+         wuMJFgpp7wqINH6LwpZQajY1GY9iN5ICp3r8zLSGb2YwsNEsNSHhu1DJXNoH6HAV9qcX
+         /fll98nYlst+EkBpYgNX3+sWQuSaU2zwirrnhuizuK9v3WkjSbJyZN7DyzoIXJ8abrqo
+         sRCR2/72fkqQDzPR75rsiLOVJ0oP/PFkJ5g/WcOhg2J0YNzqmNPuhXtNRrk+bD+0aLs0
+         NJoA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=aSvQfja8Lp1yb5bZ7P7H0EyO1MUg1gllGMwGqr11LeQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=RmxFG2bxkfOt4KXP62hfOBFy/NBIENg9b+Edllp6pDq2mCmdH7ubRzzKWHoJVEDxUW
+         lw7TiyoiDeMQW5DB8Vlf4cjnCyG+hSqAI0Dy0vN0pyi/3NSGalS3Pmk6Vc3gA213CgcL
+         xlvYhVZS6Bnw427ZV63Wyg1h4xNRS5/WNchfdm5OhqRLdcyHn1jCpCVhPY+vTMX3tm6w
+         sMYuZg3wiUzqOmckjUZu2mctKatIKYvqq4+dwhckvmTJRyQ8QQBkiKZ65DZDUT4YAqN1
+         ndjNDzNeHWjyVDVIwBzmGzRuL7KHOs1v9V6nc2fhisVlEgbzC8hyy54WD0TMB1DzLtnX
+         32zQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=pe57haEN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=AmuhMFdi;
+       spf=pass (google.com: domain of 010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@mailer.finshots.in
+Return-Path: <010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7a34f74b370si651840685a.339.2024.08.03.20.45.12
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 03 Aug 2024 20:45:12 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=pe57haEN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=AmuhMFdi;
+       spf=pass (google.com: domain of 010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1722743112;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=3TvatgDEGrIWE/rPY0KIXV20gCe+DcTFRiA2LVDKhDM=;
+	b=pe57haENDA5HzKXeWV6GSFJqACr8FjOqbad0mJvXKYt08e5SO1WFffi/e9gBmLSR
+	+GPB8HGMSmD4QzxP0osO+yoSJcQEw0MJt5YGo85Gc/neJ6jcGldI6E68QvZgOVW92S7
+	dXnesPVKvSw6EP3HZFy/KNWmS4eNIdmyUmJBRVMw=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1722743112;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=3TvatgDEGrIWE/rPY0KIXV20gCe+DcTFRiA2LVDKhDM=;
+	b=AmuhMFdiXzFnz3hQ+7MdXgjc6BgfHEPY0qemB5mGkBY90EXSh6veEZcI+n6x67WD
+	ReTzuBqyKgH4PGAgKKGLt+uALji3SvVH7ZL0iSF8SIxDgCqryTbK6SUGMvs+eqFyRU5
+	YS5wObHyg0OJTIcHvJb2nmRuhWVUZLlQzjQPBxE4=
+Content-Type: multipart/alternative;
+ boundary="===============8332438743471819000=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_The_Ola_Electric_IPO=2C_Olympic_athletes=27_financial?=
+ =?utf-8?q?_struggles_=26_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 4 Aug 2024 03:45:11 +0000
+Message-ID: <010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.04-23.251.230.211
+
+--===============8332438743471819000==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+We’re back with a fresh edition of Sunny Side Up, and we’re kicking things off
+with the hottest topic right now — the Ola Electric IPO! We know many of you are
+curious about the ins and outs of investing in this one and whether it’s worth
+your cash. So, we put together a video to break it all down for you. Click here
+[https://www.youtube.com/watch?v=9b5vW-NF_Ks] to see our take on whether you
+should jump in!
+
+With that out of the way, let’s dive into the rest of the edition.
+
+Ever felt completely burnt out at work?
+
+You’re not alone.
+
+It turns out that over 60% of Indian employees are experiencing burnout. That’s
+three times higher than the global average of 20%! The main culprits being work
+stress, remote work challenges and a lousy work-life balance.
+
+Now, Zoom seems to have noticed this global burnout trend, and it’s stepping up
+with a cool solution. It has recently filed a patent for something called
+“remote management of work-life balance scheduling”.
+
+The idea is to introduce a nifty tool that uses machine learning to figure out
+your schedule and then nudge you to take breaks, go for a walk, grab a snack or
+just step away from the screen. The best part? It learns what works best for you
+over time, offering more personalised recommendations and schedules.
+
+Sounds pretty neat, right?
+
+But with more folks heading back to the office in India, it’s unclear how this
+Zoom feature will help everyone here. Maybe Indian employers should take a hint
+from Zoom and start doing more to prevent burnout in the workplace. What do you
+think?
+
+Here's a soundtrack to put you in the mood 🎵
+
+Ocean Tide [https://www.youtube.com/watch?v=krMnoUMLRaM] by When Chai Met Toast
+
+Now, let’s get cracking!
+
+What caught our eye this week 👀
+
+Why do Olympic athletes struggle to pay bills?
+
+A couple of days ago, Veronica Fraley
+[https://www.moneycontrol.com/news/trends/olympic-athlete-veronica-fraley-shares-post-about-struggling-to-pay-rent-reddit-co-founder-alexis-ohanian-us-rapper-flavor-flav-help-12785202.html]
+, a 24-year-old American discus thrower, took to social media with a heartfelt
+vent. She revealed that while she was gearing up to compete in the Olympic Games
+the very next day, she didn’t even have enough money to pay her rent.
+
+And that got us thinking — why are Olympic athletes, who we assume are sponsored
+and supported, struggling to pay basic bills?
+
+Now, you’d think that companies or national Olympic associations would cover
+their expenses, right?
+
+Well, the reality is quite different. And it may have a lot to do with Olympic
+history [https://www.youtube.com/watch?v=vcqfbT1WPTg].
+
+Back in the day, the Greeks believed that the Games were created by the gods. It
+was an endeavour, requiring a lot of hard work and investment. And this meant
+that only the wealthy could afford the time and money to participate in it. This
+idea stuck around even when the modern Olympics kicked off at Athens in 1896.
+The rules were clear. Athletes had to be dedicated amateurs, which meant no
+sponsorships allowed.
+
+You could look at James Thorpe, for example. In the 1912 Stockholm Games, he won
+gold in both the decathlon and pentathlon, becoming the first native American to
+secure an Olympic gold medal for the US. But later, IOC (International Olympic
+Committee) officials found out that he had been paid $25 a week to play
+minor-league baseball, violating the strict amateurism rules. In 1913, they
+stripped him of his medals, and his victories were erased from the Olympic
+records. These records were only reinstated in 2022
+[https://www.smithsonianmag.com/smart-news/jim-thorpe-olympic-gold-medals-reinstated-180980444/]
+.
+
+So yeah, money was a strict no-no for Olympic athletes until the 1970s and 1980s
+when brands like Adidas and Puma had already begun secretly paying athletes to
+wear their shoes during competitions. Eventually, even the IOC realised that
+they couldn’t keep hosting the Olympics without allowing brand sponsorships. And
+so, sponsorships were finally allowed.
+
+Cut to today, even though things have gotten better, there’s still a huge gap in
+how Olympic athletes are financially supported. Sure, some get scholarships or
+stipends, but the amount often hinges on how popular their sport is, their
+social media buzz or their medal prospects.
+
+And believe it or not, over 90% of Olympians
+[https://www.aljazeera.com/economy/2024/5/13/one-of-the-biggest-hurdles-for-athletes-on-the-olympic-path-money] 
+shell out more than $20,000 just in competition fees and membership dues leading
+up to the Games. To cover these costs, many athletes juggle multiple jobs just
+to scrape by. Many rely on GoFundMe (a global online fundraiser) campaigns and
+private sponsors to keep their dreams alive.
+
+Even in the US, which sends the most athletes to the Games (over 590 this year),
+the government doesn’t fund them directly. Instead, the US Olympic and
+Paralympic Committee and governing bodies that manage Olympic teams dole out
+stipends, sometimes as low as a few hundred dollars
+[https://www.youtube.com/watch?v=ZatBRfMnxUE] a month. Take American rower
+Meghan Musnicki, a two-time gold medalist, who got just $2,000 a month. Or
+Monica Aksamit, a bronze medalist in fencing from 2016, who received a mere $300
+a month.
+
+About half of all Olympic hopefuls have never received any compensation
+[https://thehustle.co/originals/why-the-worlds-greatest-athletes-at-the-olympics-dont-get-paid-like-it] 
+for their sport, with many earning less than $15,000 a year. And while that
+might sound like a lot when converted to Indian Rupees, it’s actually right at
+the US federal poverty line for 2024.
+
+So, yeah, being an Olympic athlete isn’t all glitz and glam. Despite their
+dedication and hard work, many struggle financially due to the deeply ingrained
+history of amateurism in the Games. Isn’t it time we rethought how we support
+these incredible athletes?
+
+Jargon of the day ✏️
+
+This Day in Financial History 📜
+
+30th of July, 1932 ― Walt Disney’s Flowers and Trees, the first cartoon to use
+Technicolor premiers in theatres
+
+In 1932, life was tough in America with the Great Depression hitting hard. Jobs
+and food were scarce. But while most folks were struggling, Walt Disney, the
+pioneer of animated cartoon films and of course the Walt Disney Company itself,
+wanted to pour in boatloads of money into adding a splash of colour to his
+films. Even though sound had already shaken up the movie world, most films were
+still in black-and-white.
+
+And Disney believed that colour was the next big thing for animation. He had
+tried colour before, but earlier technologies had a blurry, less impressive
+quality. But when he stumbled upon a groundbreaking technology called
+three-strip Technicolor, he was all in.
+
+Disney went all out to transform Flowers and Trees
+[https://www.waltdisney.org/blog/flowers-and-trees-first-color-movie], a cartoon
+already made in black and white, into a vibrant, full colour masterpiece. And
+this was no small feat since the studio’s Ink & Paint team had to repaint every
+single frame in Technicolor. It turned out to be a pricey endeavour too. United
+Artists, Disney’s new financial backer, started to get nervous about the costs.
+Even Roy O Disney, Disney’s brother and co-founder of the Walt Disney Company,
+wasn’t entirely convinced it would be a hit or whether it would even impress
+audiences.
+
+And you could say that they were definitely proven wrong when the colour version
+of Flowers and Trees premiered in theatres on the 30th of July, 1932 and kept
+playing across the country in the months that followed. By November, it even
+made history as the first cartoon to win an Academy Award for animated short
+subjects. What Disney called “the greatest campaign of persuasion in my life”
+finally seemed to pay off in a big way.
+
+Over 90 years later, it’s crazy to imagine what audiences felt seeing colour for
+the first time. And it’s hard to picture movies without it! Thanks to Disney’s
+bold leap into Technicolor, we learned that a splash of colour could truly
+transform everything!
+
+Readers Recommend 🗒️
+
+This week our reader Anish D’Souza recommends reading Sapiens by Yuval Noah
+Harari [https://www.goodreads.com/book/show/23692271-sapiens].
+
+Now, chances are that many of you have already read it. But if you haven’t,
+you’re in for a treat. This book is a game-changer, diving into how biology and
+history have shaped us and deepened our understanding of what it means to be
+human.
+
+Anish also goes on to say that this book completely shifted his perspective on
+many things in society. So if you haven’t picked it up yet, now might be the
+perfect time to dive in.
+
+Thanks for the rec, Anish!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winner of our previous weekly quiz. And the winner
+is…🥁
+
+Aman Garg! Congratulations. Keep an eye on your inbox and we’ll get in touch
+with you soon to send over your Finshots merch. And for the rest of you, we’ve
+moved the quiz to our weekly wrapup. So make sure you answer all the questions
+correctly by 12 noon on August 10, 2024 (Saturday) and tune in here next week to
+check if you got lucky.
+
+Anyway, that’s it from us this week. But before we wrap up, we hope you have a
+blast celebrating Friendship Day with your buddies! We’ll see you next Sunday!
+
+Until then, don't forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20Ola%20Electric%20IPO%2C%20Olympic%20athletes%20struggling%20to%20pay%20bills%20and%20more.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-ola-electric-ipo-olympics-struggling-to-pay-bills-zoom-work-life-balance-patent-jargon-simple-moving-average-disney-first-colour-cartoon-flowers-and-trees]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/sunny-side-up-ola-electric-ipo-olympics-struggling-to-pay-bills-zoom-work-life-balance-patent-jargon-simple-moving-average-disney-first-colour-cartoon-flowers-and-trees] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sunny-side-up-ola-electric-ipo-olympics-struggling-to-pay-bills-zoom-work-life-balance-patent-jargon-simple-moving-average-disney-first-colour-cartoon-flowers-and-trees&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20Ola%20Electric%20IPO%2C%20Olympic%20athletes%20struggling%20to%20pay%20bills%20and%20more.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+--===============8332438743471819000==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+11b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/2MibOeGS6ibFiB6dAbfeK=
+rcztT8=3D385"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 The Ola Electric IPO, Olympic athletes' financial st=
+ruggles &amp; more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/Olympic-ath=
+letes.jpg" alt=3D"=F0=9F=8D=B3 The Ola Electric IPO, Olympic athletes' fina=
+ncial struggles &amp; more=E2=80=A6 | Finshots Daily Newsletter" style=3D"w=
+idth:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>We=E2=80=99re back with a fresh edition of Sun=
+ny Side Up, and we=E2=80=99re kicking things off with the hottest topic rig=
+ht now =E2=80=94 the Ola Electric IPO! We know many of you are curious abou=
+t the ins and outs of investing in this one and whether it=E2=80=99s worth =
+your cash. So, we put together a video to break it all down for you. Click =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.yout=
+ube.com%2Fwatch%3Fv=3D9b5vW-NF_Ks/1/010001911b7dc125-c5ee2326-4b67-4698-93b=
+2-575ce4b62382-000000/uRCM-WmuJxg3DG50CWwTsVr-ibo=3D385" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+here</a> to see our take on whether you should jump in!</p><p>With that out=
+ of the way, let=E2=80=99s dive into the rest of the edition.</p><p>Ever fe=
+lt completely burnt out at work?</p><p>You=E2=80=99re not alone.</p><p>It t=
+urns out that over 60% of Indian employees are experiencing burnout. That=
+=E2=80=99s three times higher than the global average of 20%! The main culp=
+rits being work stress, remote work challenges and a lousy work-life balanc=
+e.</p><p>Now, Zoom seems to have noticed this global burnout trend, and it=
+=E2=80=99s stepping up with a cool solution. It has recently filed a patent=
+ for something called =E2=80=9Cremote management of work-life balance sched=
+uling=E2=80=9D.</p><p>The idea is to introduce a nifty tool that uses machi=
+ne learning to figure out your schedule and then nudge you to take breaks, =
+go for a walk, grab a snack or just step away from the screen. The best par=
+t? It learns what works best for you over time, offering more personalised =
+recommendations and schedules.</p><p>Sounds pretty neat, right?</p><p>But w=
+ith more folks heading back to the office in India, it=E2=80=99s unclear ho=
+w this Zoom feature will help everyone here. Maybe Indian employers should =
+take a hint from Zoom and start doing more to prevent burnout in the workpl=
+ace. What do you think?</p><p><strong>Here's a soundtrack to put you in the=
+ mood =F0=9F=8E=B5</strong></p><p><a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DkrMnoUMLRaM/1/01000=
+1911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/-85B5ck93vv3as_7jFM=
+o0x_3XDo=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">Ocean Tide</a> by When Chai Met Toast</p>=
+<p>Now, let=E2=80=99s get cracking!</p><p><strong>What caught our eye this =
+week =F0=9F=91=80</strong></p><p><em>Why do Olympic athletes struggle to pa=
+y bills?</em></p><p>A couple of days ago, <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Ftrends%2Fol=
+ympic-athlete-veronica-fraley-shares-post-about-struggling-to-pay-rent-redd=
+it-co-founder-alexis-ohanian-us-rapper-flavor-flav-help-12785202.html/1/010=
+001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/RkncP83kJMdRMLTGB=
+fv7xVWdAK0=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">Veronica Fraley</a>, a 24-year-old Amer=
+ican discus thrower, took to social media with a heartfelt vent. She reveal=
+ed that while she was gearing up to compete in the Olympic Games the very n=
+ext day, she didn=E2=80=99t even have enough money to pay her rent.</p><p>A=
+nd that got us thinking =E2=80=94 why are Olympic athletes, who we assume a=
+re sponsored and supported, struggling to pay basic bills?</p><p>Now, you=
+=E2=80=99d think that companies or national Olympic associations would cove=
+r their expenses, right?</p><p>Well, the reality is quite different. And it=
+ may have a lot to do with <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DvcqfbT1WPTg/1/010001911b7d=
+c125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/kP-tqqYB-vlGFezA3Dd9fp7OHd=
+8=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">Olympic history</a>.</p><p>Back in the day, the =
+Greeks believed that the Games were created by the gods. It was an endeavou=
+r, requiring a lot of hard work and investment. And this meant that only th=
+e wealthy could afford the time and money to participate in it. This idea s=
+tuck around even when the modern Olympics kicked off at Athens in 1896. The=
+ rules were clear. Athletes had to be dedicated amateurs, which meant no sp=
+onsorships allowed.</p><p>You could look at James Thorpe, for example. In t=
+he 1912 Stockholm Games, he won gold in both the decathlon and pentathlon, =
+becoming the first native American to secure an Olympic gold medal for the =
+US. But later, IOC (International Olympic Committee) officials found out th=
+at he had been paid $25 a week to play minor-league baseball, violating the=
+ strict amateurism rules. In 1913, they stripped him of his medals, and his=
+ victories were erased from the Olympic records. These records were only <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.smiths=
+onianmag.com%2Fsmart-news%2Fjim-thorpe-olympic-gold-medals-reinstated-18098=
+0444%2F/1/010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/17u2=
+POkUs_fhuwZguNEarTxDbz0=3D385" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">reinstated in 2022</a>.</p=
+><p>So yeah, money was a strict no-no for Olympic athletes until the 1970s =
+and 1980s when brands like Adidas and Puma had already begun secretly payin=
+g athletes to wear their shoes during competitions. Eventually, even the IO=
+C realised that they couldn=E2=80=99t keep hosting the Olympics without all=
+owing brand sponsorships. And so, sponsorships were finally allowed.</p><p>=
+Cut to today, even though things have gotten better, there=E2=80=99s still =
+a huge gap in how Olympic athletes are financially supported. Sure, some ge=
+t scholarships or stipends, but the amount often hinges on how popular thei=
+r sport is, their social media buzz or their medal prospects.</p><p>And bel=
+ieve it or not, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.aljazeera.com%2Feconomy%2F2024%2F5%2F13%2Fone-of-the-biggest-hu=
+rdles-for-athletes-on-the-olympic-path-money/1/010001911b7dc125-c5ee2326-4b=
+67-4698-93b2-575ce4b62382-000000/tlomT3ITH6tVSIdhu7gSAe3IhRk=3D385" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">over 90% of Olympians</a> shell out more than $20,000 just in =
+competition fees and membership dues leading up to the Games. To cover thes=
+e costs, many athletes juggle multiple jobs just to scrape by. Many rely on=
+ GoFundMe (a global online fundraiser) campaigns and private sponsors to ke=
+ep their dreams alive.</p><p>Even in the US, which sends the most athletes =
+to the Games (over 590 this year), the government doesn=E2=80=99t fund them=
+ directly. Instead, the US Olympic and Paralympic Committee and governing b=
+odies that manage Olympic teams dole out stipends, sometimes as low as <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.=
+com%2Fwatch%3Fv=3DZatBRfMnxUE/1/010001911b7dc125-c5ee2326-4b67-4698-93b2-57=
+5ce4b62382-000000/nVd5h1GP6ux3RwaQmWAovQqbyUA=3D385" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">a fe=
+w hundred dollars</a> a month. Take American rower Meghan Musnicki, a two-t=
+ime gold medalist, who got just $2,000 a month. Or Monica Aksamit, a bronze=
+ medalist in fencing from 2016, who received a mere $300 a month.</p><p>Abo=
+ut half of all Olympic hopefuls have <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fthehustle.co%2Foriginals%2Fwhy-the-worlds-grea=
+test-athletes-at-the-olympics-dont-get-paid-like-it/1/010001911b7dc125-c5ee=
+2326-4b67-4698-93b2-575ce4b62382-000000/pzGdiNGMFx1oZ6Aer9bZeRuPNoE=3D385" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">never received any compensation</a> for their sport, with=
+ many earning less than $15,000 a year. And while that might sound like a l=
+ot when converted to Indian Rupees, it=E2=80=99s actually right at the US f=
+ederal poverty line for 2024.</p><p>So, yeah, being an Olympic athlete isn=
+=E2=80=99t all glitz and glam. Despite their dedication and hard work, many=
+ struggle financially due to the deeply ingrained history of amateurism in =
+the Games. Isn=E2=80=99t it time we rethought how we support these incredib=
+le athletes?</p><p><strong>Jargon of the day =E2=9C=8F=EF=B8=8F</strong></p=
+><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img sr=
+c=3D"https://cdn.finshots.app/images/2024/08/SMA.png" class=3D"kg-image" st=
+yle=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" heig=
+ht=3D"auto"></figure><!--kg-card-end: image--><p><strong>This Day in Financ=
+ial History =F0=9F=93=9C</strong></p><p><em>30th of July, 1932 =E2=80=95 Wa=
+lt Disney=E2=80=99s Flowers and Trees, the first cartoon to use Technicolor=
+ premiers in theatres</em></p><p>In 1932, life was tough in America with th=
+e Great Depression hitting hard. Jobs and food were scarce. But while most =
+folks were struggling, Walt Disney, the pioneer of animated cartoon films a=
+nd of course the Walt Disney Company itself, wanted to pour in boatloads of=
+ money into adding a splash of colour to his films. Even though sound had a=
+lready shaken up the movie world, most films were still in black-and-white.=
+</p><p>And Disney believed that colour was the next big thing for animation=
+. He had tried colour before, but earlier technologies had a blurry, less i=
+mpressive quality. But when he stumbled upon a groundbreaking technology ca=
+lled three-strip Technicolor, he was all in.</p><p>Disney went all out to t=
+ransform <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.waltdisney.org%2Fblog%2Fflowers-and-trees-first-color-movie/1/01000191=
+1b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/NLvG-sSPjJMR3ZNgZh6uvf=
+TzSfw=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">Flowers and Trees</a>, a cartoon already mad=
+e in black and white, into a vibrant, full colour masterpiece. And this was=
+ no small feat since the studio=E2=80=99s Ink &amp; Paint team had to repai=
+nt every single frame in Technicolor. It turned out to be a pricey endeavou=
+r too. United Artists, Disney=E2=80=99s new financial backer, started to ge=
+t nervous about the costs. Even Roy O Disney, Disney=E2=80=99s brother and =
+co-founder of the Walt Disney Company, wasn=E2=80=99t entirely convinced it=
+ would be a hit or whether it would even impress audiences.</p><p>And you c=
+ould say that they were definitely proven wrong when the colour version of =
+Flowers and Trees premiered in theatres on the 30th of July, 1932 and kept =
+playing across the country in the months that followed. By November, it eve=
+n made history as the first cartoon to win an Academy Award for animated sh=
+ort subjects. What Disney called =E2=80=9Cthe greatest campaign of persuasi=
+on in my life=E2=80=9D finally seemed to pay off in a big way.</p><p>Over 9=
+0 years later, it=E2=80=99s crazy to imagine what audiences felt seeing col=
+our for the first time. And it=E2=80=99s hard to picture movies without it!=
+ Thanks to Disney=E2=80=99s bold leap into Technicolor, we learned that a s=
+plash of colour could truly transform everything!</p><p><strong>Readers Rec=
+ommend =F0=9F=97=92=EF=B8=8F</strong></p><p>This week our reader Anish D=E2=
+=80=99Souza recommends reading <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F23692271-sapiens/1=
+/010001911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/fBQtc101BPy2T=
+jRKUdEeH18Ji_E=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">Sapiens by Yuval Noah Harari</a>.</=
+p><p>Now, chances are that many of you have already read it. But if you hav=
+en=E2=80=99t, you=E2=80=99re in for a treat. This book is a game-changer, d=
+iving into how biology and history have shaped us and deepened our understa=
+nding of what it means to be human.</p><p>Anish also goes on to say that th=
+is book completely shifted his perspective on many things in society. So if=
+ you haven=E2=80=99t picked it up yet, now might be the perfect time to div=
+e in.</p><p>Thanks for the rec, Anish!</p><h3 id=3D"finshots-weekly-quiz-" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Finshots We=
+ekly Quiz =F0=9F=A7=A9</h3><p>It=E2=80=99s time to announce the winner of o=
+ur previous weekly quiz. And the winner is=E2=80=A6=F0=9F=A5=81</p><p><stro=
+ng>Aman Garg!</strong> Congratulations. Keep an eye on your inbox and we=E2=
+=80=99ll get in touch with you soon to send over your Finshots merch. And f=
+or the rest of you, we=E2=80=99ve moved the quiz to our weekly wrapup. So m=
+ake sure you answer all the questions correctly by 12 noon on August 10, 20=
+24 (Saturday) and tune in here next week to check if you got lucky.</p><p>A=
+nyway, that=E2=80=99s it from us this week. But before we wrap up, we hope =
+you have a blast celebrating Friendship Day with your buddies! We=E2=80=99l=
+l see you next Sunday!</p><p>Until then, don't forget to tell us what you t=
+hought of today=E2=80=99s newsletter. And send us your book, music, busines=
+s movies, documentaries or podcast recommendations. We=E2=80=99ll feature t=
+hem in the newsletter! Just hit reply to this email (or if you=E2=80=99re r=
+eading this on the web, drop us a message: <a href=3D"mailto:morning@finsho=
+ts.in" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:50=
+0; text-decoration:none">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=
+=8F=BD</p><p><em>Don't forget to share this edition on <a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Fte=
+xt=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520=
+about%2520the%2520Ola%2520Electric%2520IPO%252C%2520Olympic%2520athletes%25=
+20struggling%2520to%2520pay%2520bills%2520and%2520more.%2520https%253A%252F=
+%252Ffinshots.in%252Farchive%252Fsunny-side-up-ola-electric-ipo-olympics-st=
+ruggling-to-pay-bills-zoom-work-life-balance-patent-jargon-simple-moving-av=
+erage-disney-first-colour-cartoon-flowers-and-trees/1/010001911b7dc125-c5ee=
+2326-4b67-4698-93b2-575ce4b62382-000000/3WTq5HrrjIK6kCx5R9j838AZUvw=3D385" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-ola-electric-ipo-olymp=
+ics-struggling-to-pay-bills-zoom-work-life-balance-patent-jargon-simple-mov=
+ing-average-disney-first-colour-cartoon-flowers-and-trees/1/010001911b7dc12=
+5-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/S4C9LS9Jem-4IknrrHlqfuNkAZQ=
+=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-ola-electric-ipo-olympics-st=
+ruggling-to-pay-bills-zoom-work-life-balance-patent-jargon-simple-moving-av=
+erage-disney-first-colour-cartoon-flowers-and-trees%26via=3Dfinshots%26text=
+=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520ab=
+out%2520the%2520Ola%2520Electric%2520IPO%252C%2520Olympic%2520athletes%2520=
+struggling%2520to%2520pay%2520bills%2520and%2520more./1/010001911b7dc125-c5=
+ee2326-4b67-4698-93b2-575ce4b62382-000000/Hw-jj2K0Ryzyarx7SkHgkTLMisE=3D385=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on Whats=
+App Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/0100019=
+11b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/8YPP93b1PdDI7KyYPTkew=
+fa-XhU=3D385" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">here</a> to follow us and get your daily fi=
+nancial fix in just 3 minutes.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001911b7dc125-c5ee2326-4b67-4698-93=
+b2-575ce4b62382-000000/o6Xm06mQHyj11KpECLFipHl-Wg0=3D385" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001911b7dc125-c5ee2326-4b67-469=
+8-93b2-575ce4b62382-000000/UKPN6SZ4kh_gLSNzQzRojMxJcUU=3D385" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001911b=
+7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/573Fb3z0qQwSbXlPo2rW_0Gs=
+CaY=3D385" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Feaabcf58-9fb7-4b65-95ef-4067749bf3fe%2F/1/010001=
+911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/25n_c6kRwqSk96ogfsDC=
+5Wc4GTw=3D385" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+911b7dc125-c5ee2326-4b67-4698-93b2-575ce4b62382-000000/pV4tVxzexUa6q_4IYKaS=
+-Au4tQg=3D385" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8332438743471819000==--

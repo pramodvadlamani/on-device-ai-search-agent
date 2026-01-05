@@ -1,0 +1,648 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:4cd1:0:b0:35f:cf9:1617 with SMTP id c17csp190274wrt;
+        Tue, 30 Jul 2024 20:41:05 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IErTOM4VtiKnVdspYswHqEMHR7Gf0G0vZUxXj4eNGmPDT2K9DuKwLI5v9saRdbvqf5aopVS
+X-Received: by 2002:a05:622a:28b:b0:444:a34d:900b with SMTP id d75a77b69052e-45004d6b57cmr157297951cf.1.1722397264950;
+        Tue, 30 Jul 2024 20:41:04 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1722397264; cv=none;
+        d=google.com; s=arc-20160816;
+        b=XpebkSDgs5QrupVVBAkq03Iprp8BHEf1TOiwrfT7LtGuwsRwfxL+N2WVHDgefMq9ap
+         5asm6/ncCBFhHsNtlHD7ncSmJqn+u3TsUshR20mzevh0iKRkvVYhwVz/RSjmg00cuN52
+         y+a34dLS85q0L6da93eX1By9V0S2Flb1U5kl6SVOIa7lfBwXHtWIDI4GIaHdB6AUhvhC
+         j1uOYhbDQKkpmufwWZPN8GW1mSFtHFuiX8znC79Ea/L2fLOKHW8ptzL0S1uotF79UHCa
+         uXWxRDbBaLwqhvB/MlTyxQX/W87A/9m70ILUfAxhVKy+lBiCzY4uoqwGgw+61CvW5Eer
+         wIqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=GJsEmuR5Ks0XSqtqQi6+Z57TuJPwPEVfYmLkpBEogDg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=wb4tKkWd13kUa87Z06qnngAU8AJo0xxqxKc3VbrQhY7pf3Wg/Aev/LbQitwwKP9Y1a
+         0lnEZHyH1cmoLJlG9uhKEiHCSWocRrBXYpKfsT6JNj2IsQEO0pQXX0iqghzXbPb1e4qH
+         JMGaoEnecnwHuflPbA6rx7Nw0dUCDolnuKbGt3s+qvmEpF+KCT8VVXQ0GVLgYyFiTzOF
+         Ala5UipTK9dw9gBHDdWkZBze4jZ97ct3JDc96M0GmNm/5TDZmKCIhIGxaV611l7sFYOI
+         Qey7tisnYsh6J9Z+npb3XIOgmSFIWJvmO+mkfJfDrwA/IFgMAuA3drD1peX3wbRnqcqb
+         COlw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=oO0RzB2e;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=qOZONxcj;
+       spf=pass (google.com: domain of 0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@mailer.finshots.in
+Return-Path: <0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-4503907e322si25777351cf.80.2024.07.30.20.41.04
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 30 Jul 2024 20:41:04 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=oO0RzB2e;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=qOZONxcj;
+       spf=pass (google.com: domain of 0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1722397264;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=trT4WAdhzpJlH5ZtOQ6i/davGWz7ZHIVrbMBRR9mgGU=;
+	b=oO0RzB2ejTd8sqrR4scya8LUr3ukIodRwLA/jYrAIW8FYMfVDp5b8d9pWY/EPmAx
+	Kz0Q/9gS9KTejBZdHQ7vMXOVv3dWJ/xg13GqYcpHPI+y5OsbEmJnzqYEaV2aRsgkiSG
+	6AtfLuxDMUn9zvPraeJjIaAJc6/clkbmAsjmJENc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1722397264;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=trT4WAdhzpJlH5ZtOQ6i/davGWz7ZHIVrbMBRR9mgGU=;
+	b=qOZONxcjALkTMLXmt710UqIeim045xjxwbIpM50mqZw2eqZ1MVxLWhrB7LLLzW2i
+	X58g70ivi0XLdwMMN3iZ+QeKVyI7T0qygGDzUJRcz9yHGHd9t3S9lWpl3UW3u2ascT+
+	PGlh7kJ93yDca1mTrpgCYeMkFIjibjuhiBlCxRmk=
+Content-Type: multipart/alternative;
+ boundary="===============9007033357098366487=="
+MIME-Version: 1.0
+Subject: The jewellery retail market has a new competitor
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 31 Jul 2024 03:41:04 +0000
+Message-ID: <0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.31-23.251.230.209
+
+--===============9007033357098366487==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about Aditya Birla Group’s foray into the jewellery
+retail space.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Last week, the Aditya Birla Group
+[https://www.cnbctv18.com/business/companies/aditya-birla-group-enters-jewellery-market-with-indriya-19450114.htm] 
+made a dazzling entry into the Indian jewellery market with the launch of its
+new brand, Indriya. This shiny new venture will be part of the Novel Jewels
+family. And it’s not holding back. It’s investing a whopping ₹5,000 crores to
+tap into India’s sparkling jewellery market, which is valued at over ₹6 lakh
+crores.
+
+And here’s the ambitious twist. It aims to be one of the top three jewellery
+retailers in the country within the next five years.
+
+But can it really pull this off?
+
+To understand that we’ll have to peek behind the curtain a bit and see why the
+Aditya Birla Group is diving into the jewellery business, in the first place.
+
+For starters (and there’s no prize for guessing this one), jewellery is a
+“natural extension” for a group that’s been in the fashion retail and lifestyle
+industry for over two decades. The Aditya Birla Group already rakes in about 20%
+of its revenue from consumer businesses
+[https://www.livemint.com/companies/news/aditya-birla-group-25-bn-revenue-consumer-business-paints-jewellery-11722003141970.html]
+, which include everything from lifestyle retail to financial services and
+telecom. In FY24 alone, these sectors brought in a hefty ₹1 lakh crore ($13
+billion). And they want to double this number over the next five years. That’s
+also why they dipped their toes into the decorative paints market a few months
+back. So, stepping into the jewellery business is just another piece of the
+puzzle.
+
+And why not?
+
+The jewellery sector has seen a major shift towards formalisation
+[https://economictimes.indiatimes.com/industry/cons-products/fashion-/-cosmetics-/-jewellery/jewellery-business-shift-to-organised-market-whats-the-way-to-do-it/articleshow/111107792.cms?from=mdr]
+. Gone are the days when buying jewellery meant visiting your trusted local
+jeweller. Nowadays, people are gravitating towards the organised market.
+
+A big part of this shift is thanks to Tanishq
+[https://buildd.co/product/tanishq-business-strategy], Titan’s crown jewel,
+which entered the scene in the early 2000s and revolutionised how people shopped
+for jewellery by building trust.
+
+Tanishq noticed that India’s jewellery market was mostly unorganised — about
+95%, to be exact. Local jewellers were seen as the go-to experts, and customers
+relied heavily on their knowledge and taste. However, there was no easy way for
+customers to compare products, prices or quality standards. Tanishq aimed to
+change that by introducing the Karatmeter
+[https://www.moneycontrol.com/news/business/stocks/bling-it-on-should-titan-worry-about-aditya-birla-groups-novel-jewels-10769131.html] 
+in its stores. This nifty device allowed customers to verify if the jewellery
+they bought from their local jeweller was truly 22-carat gold or not. For
+context, the karat rating indicates gold’s purity, with 24 karats being the
+purest at 99.99% purity. And since pure gold is too soft to be used in jewellery
+on its own, it’s mixed with other metals like copper to create a more durable
+alloy. That’s why 22 karats is the go-to standard for high-quality jewellery
+pieces.
+
+This move by Tanishq, subtly pointed out that not all local jewellers could be
+trusted to deliver on quality. The strategy worked, and more people began
+trusting organised jewellers.
+
+Fast forward two decades, and the organised market now accounts for over 35% of
+the total jewellery market. This growth
+[https://economictimes.indiatimes.com/industry/cons-products/fashion-/-cosmetics-/-jewellery/one-sector-where-tata-birla-and-ambani-will-slug-it-out/articleshow/112113772.cms?from=mdr] 
+has been impressive especially over the last five years, climbing from about 20%
+in FY19 to 35% today. Plus, the jewellery market’s revenue has been growing at a
+compounded annual growth rate of 8% over the same period.
+
+And these revenues are only expected to shine brighter, with a projected growth
+of nearly 20% in FY25.
+
+There are a couple of reasons for this. First, jewellery storefronts in malls
+[https://economictimes.indiatimes.com/industry/services/property-/-cstruction/jewellery-chains-take-a-shine-to-malls-as-buyers-go-for-brands/articleshow/109322652.cms?from=mdr] 
+are becoming quite the crowd-pullers, boosting revenues. These stores now take
+up nearly 5% of total mall space, a significant jump from just 1% two years ago.
+But they account for a fifth of the mall revenues. This trend has organised
+players like Tanishq, Reliance Jewels, Kalyan Jewellers and others expanding
+their presence in malls.
+
+Then there’s the government’s recent cut in import duty on gold, making it
+cheaper. With the festive season around the corner, this price drop could lead
+to a surge in demand for gold, further driving up revenues.
+
+And the Aditya Birla Group is pulling out all the stops to dazzle its way into
+the jewellery market. It’s got a grand plan to open stores in over 10 cities
+within the next six months, each sprawling over 7,000 square feet. That’s about
+30%-35% larger than your average national brand store! This extra space will let
+them showcase an impressive array of 15,000 curated pieces, including over 5,000
+exclusive designs, with new collections dropping every 45 days.
+
+But it’s not just banking on size. It’s also taking a page out of a Motilal
+Oswal report
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:adaed4b5-8794-4c41-aa62-0cb8f3595729] 
+on the jewellery sector, which highlights the importance of effective inventory
+management and enhancing customer experiences. And that’s exactly what Indriya
+plans to do. It’ll offer customisation services with in-store stylists and
+expert jewellery consultants to create a top-notch customer experience.
+
+But of course, it’s not all glitter and gold. There are challenges ahead.
+
+Jewellery buying is all about trust. Once you’ve started buying from a jeweller
+you trust, switching to someone else isn’t easy. It’s not like the QSR (Quick
+Service Restaurant) sector where you can hop around and try new things, thanks
+to deals or discounts. This concept, known as substitution risk
+[https://acrobat.adobe.com/id/urn:aaid:sc:ap:adaed4b5-8794-4c41-aa62-0cb8f3595729]
+, doesn’t really apply here. In the jewellery sector, customers tend to stick
+with their trusted brands, making it tough for new players like Indriya to break
+in and build a loyal customer base.
+
+Then there’s the part about Aditya Birla Group’s somewhat rocky history in
+retail. Nearly two decades ago, it went all-in on Trinethra, a supermarket chain
+it rebranded as More. It quickly expanded, opening more stores than Reliance had
+at the time. But this growth came at a cost. It was fuelled by heavy borrowing
+and wasn’t turning a profit. And we all know how that story ended. More was
+eventually sold to Amazon and Samara Capital, a private equity firm.
+
+And it’s not just grocery stores we’re talking about. Take Pantaloons, for
+instance. The group acquired it from Future Group, which was also struggling
+with debt. A few years later, it merged Pantaloons with its other apparel brands
+like Louis Philippe, Allen Solly and Van Heusen, creating Aditya Birla Fashion
+and Retail (ABFRL)*.
+
+But ABFRL hasn’t quite made the splash in the retail world like Tata-owned
+Trent’s Zudio has. As The Ken
+[https://the-ken.com/tradetricks/kumar-birla-takes-yet-another-shot-at-fixing-his-spotty-record-in-retail/?utm_source=web&utm_medium=homepage&utm_campaign=con_1_unit_3] 
+puts it,
+
+> The retailer has been made to look more and more ordinary by Tata-owned Trent’s
+growth in recent years, thanks mostly to the value-fashion chain Zudio.
+
+In the past five years, Trent shares have surged over 12X. ABFRL has not even
+doubled in value.
+And there’s a real risk that this fast-paced growth, at the expense of
+profitability, could repeat itself with Aditya Birla’s jewellery venture. That’s
+because jewellery businesses typically have a payback period
+[https://acrobat.adobe.com/id/urn:aaid:sc:ap:adaed4b5-8794-4c41-aa62-0cb8f3595729] 
+of 3-5 years. This means that Aditya Birla Group might only be able to recoup
+its ₹5,000 crore investment within the next five years — the same period it aims
+to become one of the top three jewellery retailers in the organised space. So,
+capturing a significant market share and turning a profit will take more time.
+
+Even Tanishq, which is one of the top jewellery brands in the organised sector,
+took two decades to capture just about 7% of the entire jewellery market and a
+fifth of the organised market, all while building trust.
+
+How the Aditya Birla Group will defy that trend is anyone’s guess. For now,
+we’ll only have to wait and see how it all unfolds.
+
+Until then…
+
+*Recently, ABFRL decided to split up its lifestyle brands into a separate entity
+[https://www.livemint.com/companies/news/abrfl-board-approves-demerger-of-madura-to-aditya-birla-lifestyle-brands-11713530093283.html] 
+again and list it to unlock more value.
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20Aditya%20Birla%20Group%E2%80%99s%20foray%20into%20the%20jewellery%20retail%20space.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fthe-jewellery-retail-market-has-a-new-competitor-aditya-birla-group-novel-jewels-indriya-tanishq-reliance-jewels-senco-kalyan-jewellers-gold]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/the-jewellery-retail-market-has-a-new-competitor-aditya-birla-group-novel-jewels-indriya-tanishq-reliance-jewels-senco-kalyan-jewellers-gold] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/the-jewellery-retail-market-has-a-new-competitor-aditya-birla-group-novel-jewels-indriya-tanishq-reliance-jewels-senco-kalyan-jewellers-gold&via=finshots&text=A%20story%20that%20dives%20into%20Aditya%20Birla%20Group%E2%80%99s%20foray%20into%20the%20jewellery%20retail%20space.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============9007033357098366487==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/8fRfJoF6j2ypZLoMWEQFa=
+q2FPsc=3D384"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The jewellery retail market has a new competitor</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/ABG_GJ.jpg"=
+ alt=3D"The jewellery retail market has a new competitor | Finshots Daily N=
+ewsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about Aditya Birla Gro=
+up=E2=80=99s foray into the jewellery retail space.</em></p><!--kg-card-beg=
+in: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block=
+; height:1px; padding:0; position:relative; width:100%; margin:20px 0" heig=
+ht=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D=
+"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>La=
+st week, the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.cnbctv18.com%2Fbusiness%2Fcompanies%2Faditya-birla-group-enters-je=
+wellery-market-with-indriya-19450114.htm/1/0100019106e089ff-88c192a9-6cbf-4=
+e7a-8f66-cf292ff83796-000000/MFIq0pr7FXbGQ5kAjh2HG2c65zU=3D384" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">Aditya Birla Group</a> made a dazzling entry into the Indian jewelle=
+ry market with the launch of its new brand, Indriya. This shiny new venture=
+ will be part of the Novel Jewels family. And it=E2=80=99s not holding back=
+. It=E2=80=99s investing a whopping =E2=82=B95,000 crores to tap into India=
+=E2=80=99s sparkling jewellery market, which is valued at over =E2=82=B96 l=
+akh crores.</p><p>And here=E2=80=99s the ambitious twist. It aims to be one=
+ of the top three jewellery retailers in the country within the next five y=
+ears.</p><p>But can it really pull this off?</p><p>To understand that we=E2=
+=80=99ll have to peek behind the curtain a bit and see why the Aditya Birla=
+ Group is diving into the jewellery business, in the first place.</p><p>For=
+ starters (and there=E2=80=99s no prize for guessing this one), jewellery i=
+s a =E2=80=9Cnatural extension=E2=80=9D for a group that=E2=80=99s been in =
+the fashion retail and lifestyle industry for over two decades. The Aditya =
+Birla Group already rakes in about 20% of its revenue from <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fcompa=
+nies%2Fnews%2Faditya-birla-group-25-bn-revenue-consumer-business-paints-jew=
+ellery-11722003141970.html/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292=
+ff83796-000000/g6dLDAZawPWVQzv36qZae4jFegc=3D384" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">consume=
+r businesses</a>, which include everything from lifestyle retail to financi=
+al services and telecom. In FY24 alone, these sectors brought in a hefty =
+=E2=82=B91 lakh crore ($13 billion). And they want to double this number ov=
+er the next five years. That=E2=80=99s also why they dipped their toes into=
+ the decorative paints market a few months back. So, stepping into the jewe=
+llery business is just another piece of the puzzle.</p><p>And why not?</p><=
+p>The jewellery sector has seen a major <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fc=
+ons-products%2Ffashion-%2F-cosmetics-%2F-jewellery%2Fjewellery-business-shi=
+ft-to-organised-market-whats-the-way-to-do-it%2Farticleshow%2F111107792.cms=
+%3Ffrom=3Dmdr/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-00000=
+0/wBKXwwabste2j8RLB6GIHfbKg-g=3D384" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">shift towards formal=
+isation</a>. Gone are the days when buying jewellery meant visiting your tr=
+usted local jeweller. Nowadays, people are gravitating towards the organise=
+d market.</p><p>A big part of this shift is thanks to <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fbuildd.co%2Fproduct%2Ftanishq=
+-business-strategy/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-=
+000000/g83JV-4I9pubkK_yx1K3OHX6j78=3D384" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">Tanishq</a>, Ti=
+tan=E2=80=99s crown jewel, which entered the scene in the early 2000s and r=
+evolutionised how people shopped for jewellery by building trust.</p><p>Tan=
+ishq noticed that India=E2=80=99s jewellery market was mostly unorganised =
+=E2=80=94 about 95%, to be exact. Local jewellers were seen as the go-to ex=
+perts, and customers relied heavily on their knowledge and taste. However, =
+there was no easy way for customers to compare products, prices or quality =
+standards. Tanishq aimed to change that by introducing the <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fn=
+ews%2Fbusiness%2Fstocks%2Fbling-it-on-should-titan-worry-about-aditya-birla=
+-groups-novel-jewels-10769131.html/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f=
+66-cf292ff83796-000000/RcgeAKX9bxQ69M2W-MpaLs8LNmE=3D384" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>Karatmeter</a> in its stores. This nifty device allowed customers to verif=
+y if the jewellery they bought from their local jeweller was truly 22-carat=
+ gold or not. For context, the karat rating indicates gold=E2=80=99s purity=
+, with 24 karats being the purest at 99.99% purity. And since pure gold is =
+too soft to be used in jewellery on its own, it=E2=80=99s mixed with other =
+metals like copper to create a more durable alloy. That=E2=80=99s why 22 ka=
+rats is the go-to standard for high-quality jewellery pieces.</p><p>This mo=
+ve by Tanishq, subtly pointed out that not all local jewellers could be tru=
+sted to deliver on quality. The strategy worked, and more people began trus=
+ting organised jewellers.</p><p>Fast forward two decades, and the organised=
+ market now accounts for over 35% of the total jewellery market. This <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes=
+.indiatimes.com%2Findustry%2Fcons-products%2Ffashion-%2F-cosmetics-%2F-jewe=
+llery%2Fone-sector-where-tata-birla-and-ambani-will-slug-it-out%2Farticlesh=
+ow%2F112113772.cms%3Ffrom=3Dmdr/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-=
+cf292ff83796-000000/swyUZ8m5faD2vWBRYWvLDSpW4zA=3D384" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">gr=
+owth</a> has been impressive especially over the last five years, climbing =
+from about 20% in FY19 to 35% today. Plus, the jewellery market=E2=80=99s r=
+evenue has been growing at a compounded annual growth rate of 8% over the s=
+ame period.</p><p>And these revenues are only expected to shine brighter, w=
+ith a projected growth of nearly 20% in FY25.</p><p>There are a couple of r=
+easons for this. First,<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fservices%2Fpropert=
+y-%2F-cstruction%2Fjewellery-chains-take-a-shine-to-malls-as-buyers-go-for-=
+brands%2Farticleshow%2F109322652.cms%3Ffrom=3Dmdr/1/0100019106e089ff-88c192=
+a9-6cbf-4e7a-8f66-cf292ff83796-000000/scC4kQIZLoDdmJFlcNcFYFgc0pA=3D384" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"> jewellery storefronts in malls</a> are becoming quite the =
+crowd-pullers, boosting revenues. These stores now take up nearly 5% of tot=
+al mall space, a significant jump from just 1% two years ago. But they acco=
+unt for a fifth of the mall revenues. This trend has organised players like=
+ Tanishq, Reliance Jewels, Kalyan Jewellers and others expanding their pres=
+ence in malls.</p><p>Then there=E2=80=99s the government=E2=80=99s recent c=
+ut in import duty on gold, making it cheaper. With the festive season aroun=
+d the corner, this price drop could lead to a surge in demand for gold, fur=
+ther driving up revenues.</p><p>And the Aditya Birla Group is pulling out a=
+ll the stops to dazzle its way into the jewellery market. It=E2=80=99s got =
+a grand plan to open stores in over 10 cities within the next six months, e=
+ach sprawling over 7,000 square feet. That=E2=80=99s about 30%-35% larger t=
+han your average national brand store! This extra space will let them showc=
+ase an impressive array of 15,000 curated pieces, including over 5,000 excl=
+usive designs, with new collections dropping every 45 days.</p><p>But it=E2=
+=80=99s not just banking on size. It=E2=80=99s also taking a page out of a =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.=
+adobe.com%2Fid%2Furn:aaid:sc:AP:adaed4b5-8794-4c41-aa62-0cb8f3595729/1/0100=
+019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/QJS6AGg-MsgfzfMPJW=
+NaLUjp_y8=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">Motilal Oswal report</a> on the jeweller=
+y sector, which highlights the importance of effective inventory management=
+ and enhancing customer experiences. And that=E2=80=99s exactly what Indriy=
+a plans to do. It=E2=80=99ll offer customisation services with in-store sty=
+lists and expert jewellery consultants to create a top-notch customer exper=
+ience.</p><p>But of course, it=E2=80=99s not all glitter and gold. There ar=
+e challenges ahead.</p><p>Jewellery buying is all about trust. Once you=E2=
+=80=99ve started buying from a jeweller you trust, switching to someone els=
+e isn=E2=80=99t easy. It=E2=80=99s not like the QSR (Quick Service Restaura=
+nt) sector where you can hop around and try new things, thanks to deals or =
+discounts. This concept, known as <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:ap:adaed4b5-=
+8794-4c41-aa62-0cb8f3595729/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf29=
+2ff83796-000000/xXb5SEZ-FINRU2DTAnSxDgGjVyw=3D384" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">substi=
+tution risk</a>, doesn=E2=80=99t really apply here. In the jewellery sector=
+, customers tend to stick with their trusted brands, making it tough for ne=
+w players like Indriya to break in and build a loyal customer base.</p><p>T=
+hen there=E2=80=99s the part about Aditya Birla Group=E2=80=99s somewhat ro=
+cky history in retail. Nearly two decades ago, it went all-in on Trinethra,=
+ a supermarket chain it rebranded as More. It quickly expanded, opening mor=
+e stores than Reliance had at the time. But this growth came at a cost. It =
+was fuelled by heavy borrowing and wasn=E2=80=99t turning a profit. And we =
+all know how that story ended. More was eventually sold to Amazon and Samar=
+a Capital, a private equity firm.</p><p>And it=E2=80=99s not just grocery s=
+tores we=E2=80=99re talking about. Take Pantaloons, for instance. The group=
+ acquired it from Future Group, which was also struggling with debt. A few =
+years later, it merged Pantaloons with its other apparel brands like Louis =
+Philippe, Allen Solly and Van Heusen, creating Aditya Birla Fashion and Ret=
+ail (ABFRL)*.</p><p>But ABFRL hasn=E2=80=99t quite made the splash in the r=
+etail world like Tata-owned Trent=E2=80=99s Zudio has. As <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthe-ken.com%2Ftradetricks=
+%2Fkumar-birla-takes-yet-another-shot-at-fixing-his-spotty-record-in-retail=
+%2F%3Futm_source=3Dweb%26utm_medium=3Dhomepage%26utm_campaign=3Dcon_1_unit_=
+3/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/QpkaDuYVIA=
+2yS4FDDyqbAhaqG14=3D384" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">The Ken</a> puts it,</p><blockqu=
+ote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.5=
+em"><em>The retailer has been made to look more and more ordinary by Tata-o=
+wned Trent=E2=80=99s growth in recent years, thanks mostly to the value-fas=
+hion chain Zudio.<br><br>In the past five years, Trent shares have surged o=
+ver 12X. ABFRL has not even doubled in value.</em></blockquote><p>And there=
+=E2=80=99s a real risk that this fast-paced growth, at the expense of profi=
+tability, could repeat itself with Aditya Birla=E2=80=99s jewellery venture=
+. That=E2=80=99s because jewellery businesses typically have a <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.adobe.com%2F=
+id%2Furn:aaid:sc:ap:adaed4b5-8794-4c41-aa62-0cb8f3595729/2/0100019106e089ff=
+-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/rfR3a5KOucxU6eCcPeMkK97lHu4=3D=
+384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">payback period</a> of 3-5 years. This means that Adi=
+tya Birla Group might only be able to recoup its =E2=82=B95,000 crore inves=
+tment within the next five years =E2=80=94 the same period it aims to becom=
+e one of the top three jewellery retailers in the organised space. So, capt=
+uring a significant market share and turning a profit will take more time.<=
+/p><p>Even Tanishq, which is one of the top jewellery brands in the organis=
+ed sector, took two decades to capture just about 7% of the entire jeweller=
+y market and a fifth of the organised market, all while building trust.</p>=
+<p>How the Aditya Birla Group will defy that trend is anyone=E2=80=99s gues=
+s. For now, we=E2=80=99ll only have to wait and see how it all unfolds.</p>=
+<p>Until then=E2=80=A6</p><p>*Recently, ABFRL decided to split up its lifes=
+tyle brands into a <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.livemint.com%2Fcompanies%2Fnews%2Fabrfl-board-approves-demer=
+ger-of-madura-to-aditya-birla-lifestyle-brands-11713530093283.html/1/010001=
+9106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/cfQdfUI062RaS488Q0w_=
+JDmH8Oo=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">separate entity</a> again and list it to u=
+nlock more value.</p><p><em>Don't forget to share this story on <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2F=
+send%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520Aditya%2520Birla%=
+2520Group%25E2%2580%2599s%2520foray%2520into%2520the%2520jewellery%2520reta=
+il%2520space.%2520https%253A%252F%252Ffinshots.in%252Farchive%252Fthe-jewel=
+lery-retail-market-has-a-new-competitor-aditya-birla-group-novel-jewels-ind=
+riya-tanishq-reliance-jewels-senco-kalyan-jewellers-gold/1/0100019106e089ff=
+-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/a69DzU_FVEASoeqaaGccaBLIuU4=3D=
+384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%=
+26url=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fthe-jewellery-retail-market-has=
+-a-new-competitor-aditya-birla-group-novel-jewels-indriya-tanishq-reliance-=
+jewels-senco-kalyan-jewellers-gold/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f=
+66-cf292ff83796-000000/EklRcWaFMstJSCU5WnOYRcIdzhU=3D384" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Far=
+chive%2Fthe-jewellery-retail-market-has-a-new-competitor-aditya-birla-group=
+-novel-jewels-indriya-tanishq-reliance-jewels-senco-kalyan-jewellers-gold%2=
+6via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520into%2520Aditya=
+%2520Birla%2520Group%25E2%2580%2599s%2520foray%2520into%2520the%2520jewelle=
+ry%2520retail%2520space./1/0100019106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff=
+83796-000000/n7W_G6ISC7a8oRBespQeflfjtTw=3D384" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</e=
+m></p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channels. Click <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.co=
+m%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/0100019106e089ff-88c192a9-6cbf-4e7=
+a-8f66-cf292ff83796-000000/lWE4nbZHhMCKU7FhGPyVWTNW3Eg=3D384" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">here</a> to follow us and get your daily financial fix in just 3 minut=
+es.</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid =
+#e3e9ed; display:block; height:1px; padding:0; position:relative; width:100=
+%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"-term-life-insurance-prices-are-about-to-increase-" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insuranc=
+e Prices are About to INCREASE!</h3><!--kg-card-begin: image--><figure clas=
+s=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/202=
+4/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=
+=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" height=
+=3D"auto"></figure><!--kg-card-end: image--><p>A prominent insurer is set t=
+o raise their term insurance rates in the next few weeks. This means if you=
+ don=E2=80=99t secure a term plan now, your premiums could significantly go=
+ up!</p><p>Here=E2=80=99s why this matters: When you purchase a term life i=
+nsurance policy, you pay a premium or a small fee each year to protect agai=
+nst financial risks. In the unfortunate event of your passing, the insuranc=
+e company pays out a substantial sum to your family or loved ones.</p><p>Th=
+e best part? By buying early, you can lock in your premiums, ensuring they'=
+re not affected by any future rate hikes.</p><p>If you've been considering =
+a term plan, now is the perfect time to act. To assist you in the process, =
+our advisory team at Ditto is here to help. Click on the <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/010001=
+9106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/rCUmYecQaCQ4bLb-rSeB=
+GbdKnlA=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">link here</a> to book a FREE call with our=
+ IRDAI-certified advisors.<br></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019106e089ff-88c192a9-6cbf-4e7a-8f=
+66-cf292ff83796-000000/uVSRR2cXDSdzOKYPzHTljly2KrM=3D384" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019106e089ff-88c192a9-6cbf-4e7=
+a-8f66-cf292ff83796-000000/i_lVShMFO_E5v9m9Hi5nb4sOb3s=3D384" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019106=
+e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/qd8tfYeQSVvOY-3sYbGERBeS=
+hC0=3D384" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fa4d83d17-3e08-47c8-acb7-7ead8ecce790%2F/1/010001=
+9106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/gSH9a2Ovlw3TWP0Nxx3n=
+99fACPM=3D384" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9106e089ff-88c192a9-6cbf-4e7a-8f66-cf292ff83796-000000/EA9ohxNHJvegWVfC_9pw=
+85-V9as=3D384" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============9007033357098366487==--

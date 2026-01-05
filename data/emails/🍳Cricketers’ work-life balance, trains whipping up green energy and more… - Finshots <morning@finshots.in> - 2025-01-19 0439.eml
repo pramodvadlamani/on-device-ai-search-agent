@@ -1,0 +1,536 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1517:b0:1ce:d89e:f2a5 with SMTP id nq23csp5284093pzb;
+        Sat, 18 Jan 2025 19:39:32 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEWq8L/BOCuArQfIDSFAJj92snmOgFsaVF5Ln9V7oiOUY/C3tEVOYsOBs7iitx33Fe3zAhO
+X-Received: by 2002:a05:620a:24c8:b0:7b6:eab3:cdd1 with SMTP id af79cd13be357-7be6325dc77mr1496215085a.49.1737257972497;
+        Sat, 18 Jan 2025 19:39:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1737257972; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fy8iyXMcCadVOHYlm9zTzLbd27exTxpbKMTAMsnt8nPHyQMKm6tYUyaga06SGT079z
+         SfuIB1RkzXP0vaP4klhs5DqWz+jepPGvxiVGqdFGCPasQsMADwYkatcGFT7F9thyCLG0
+         WF03lO1oCiSEQ5l8zOdykLtvauZ5HQZ+5eAO/szvJ0ufZVsDPCAITofqBDfa/Rh2f3Q5
+         gJks6QbsurYamZJtExanl6MSsRy3gjyq3OUGBo3q8UEdYA8m+JCGUT3yLSF+Fjl4gFyd
+         hXYZxeZYwHf3HFtPQbNLMpkZ2gK4SNlhMg9NgidFa09Ec+0pT3Yn1OmzWfZvIhdjOr7c
+         MWQQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=2VUVztAAQqJpw4uHM4t2iGkhxfs2butO2EH2OTMPpro=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=JIWWqiTirDDUBg+oMgbNSHN6OUEHLbJtXQPYaQlj1RniFc0Xa4SLv8l9RmOJBR062H
+         S4L+/seqWLsN64LXc+PwFPu1JvGdhugh1r/EHGFG4bReceJCO9fzlSrxqrYZzT9FS8v0
+         61Eugvi7hkrW/F9oj7x+jg33eCELPjq+E0Ga/M4ifKTX4DdazshlN107O2iKwyTuBroI
+         /Skm3tbM0b0Z5Q92bDgzXFg4RHGvmwRB1JGwlpsoBTFKBC3vF5kO9TGFvZEg6pOVNonu
+         Ie1qRQvu2GU+8LQ8jPDgaLg/BB4NTK/QBPOBq+qcl6PT18uSiVKO28+7AVcjhGHvY4t4
+         A4hg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NiedDXZL;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=bAmbcPCj;
+       spf=pass (google.com: domain of 010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) smtp.mailfrom=010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@mailer.finshots.in
+Return-Path: <010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@mailer.finshots.in>
+Received: from a11-55.smtp-out.amazonses.com (a11-55.smtp-out.amazonses.com. [54.240.11.55])
+        by mx.google.com with ESMTPS id af79cd13be357-7be614f63a2si676320985a.617.2025.01.18.19.39.32
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 18 Jan 2025 19:39:32 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) client-ip=54.240.11.55;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NiedDXZL;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=bAmbcPCj;
+       spf=pass (google.com: domain of 010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@mailer.finshots.in designates 54.240.11.55 as permitted sender) smtp.mailfrom=010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1737257972;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=esHp/bmRzU8vm3Mv7iwUkjzIRYj2uqdtiPG83O/1atI=;
+	b=NiedDXZL7uLEN5AMt98G1VtKJKQpzj2w7LQqus4bi6bdBvFPpnZUe5k7+U5dfEpJ
+	6xK9EOVoJeK18+ABwyXsYxJgQkBQZF59cTX2wvpqg7t/+myuTQO9fd1mYz82D0ApLEw
+	+0En+pMBsGW+2mCiX3mQ3gZAdDKnTafrGUThGaR0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1737257972;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=esHp/bmRzU8vm3Mv7iwUkjzIRYj2uqdtiPG83O/1atI=;
+	b=bAmbcPCjl8NYKBt7vyFsSbWP04gGScilpXuKAftJgPeMoeEPV23YCLzTHs8epI7a
+	pvzyvAaLzivIJNMxNis6zInlkXv18zx5l6XLjk6iYpXc3SbhKKbOQyW1HbKgp/0vgSd
+	vGmDdpIROWv7/3zqjFX3/CKr123L4GD0IqTFuQSM=
+Content-Type: multipart/alternative;
+ boundary="===============0839291887303371307=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3Cricketers=E2=80=99_work-life_balance=2C_trains_whippi?=
+ =?utf-8?q?ng_up_green_energy_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 19 Jan 2025 03:39:31 +0000
+Message-ID: <010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.19-54.240.11.55
+
+--===============0839291887303371307==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+What makes a team win? Skill? Talent? Hard work? Of course! But according to the BCCI, it might also have to do with cutting down on family time for players. Yep, the Board of Control for Cricket in India (BCCI) wants to limit how long players’ families can join them on tours. The new rule could allow just 14 days for long tours and only a week for shorter ones. The goal? Better teamwork and improved performance.
+
+Sure, teamwork is key in cricket. Because it’s not just about one player but the entire Indian team representing the nation.
+
+But this got us thinking… Does this rule sound a bit like companies that expect employees to work extra hours and skip personal time? Remember recently when L&T Chairman SN Subrahmanyan advocated for a 90-hour work week and said something like "How long can you stare at your wife? Come to the office on Sunday." It sparked outrage because it highlighted how companies often blur the lines between dedication and exploitation.
+
+Now sure, cricketers may earn in crores, but does that mean they should compromise family moments? After all, wasn’t it during relaxed family policies under Virat Kohli and Ravi Shastri’s leadership that Indian cricket thrived?
+
+Then the rules also say that players will need to travel together on team buses—no personal transport or personal staff allowed. Plus, players who skip domestic tournaments might lose their match fees. So yeah, all of this might seem too much control or the BCCI could be genuinely onto something.
+
+Will restricting family time really help players focus, or could it harm morale? You tell us!
+
+But here’s a thought we want to leave you with: Where do you draw the line between professional commitment and personal well-being? Reflecting on this might just help you understand how it plays out—not just for you, but also within a team, for each individual, their families, and the delicate balance between success and satisfaction.
+
+For now, we could hope that the BCCI’s new playbook hits the sweet balance and brings out the best in players.
+
+Here’s a soundtrack to put you in the mood 🎵
+
+SHIKAYAT by AUR - Raffey x Usama x Ahad
+
+You can thank our reader, Shiwangi Agrawal, for this rec!
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Winds of change for Indian Railways?
+
+Indian Railways wants to go green and reach net zero carbon emissions by 2030. And it’s already saving in crores annually with renewable energy projects. But now, they might have an exciting new idea, thanks to a Gujarat-based resident’s suggestion. It’s mini wind turbines! The idea is that these turbines would be placed beside railway tracks and create energy every time a train whizzes past at high speeds. Cool, right?
+
+Here’s how it all started. The 81-year-old suggested the idea to the Prime Minister’s Office. The PMO liked it and asked the Railways Ministry for a feasibility study. And at first, it sounded impossible. But in 2023, Western Railway tested it as a pilot project. They set up vertical turbines along the tracks, and…yes…it worked! These turbines can make 1-10 kilowatts of electricity. Basically, when the trains are running , the wind they create spins the vertical turbine blades and drives a rotor connected to a generator. The generator then converts this kinetic energy into usable electricity—all in real time.
+
+But making this idea work everywhere isn’t so simple.
+
+Experts from Indian Railways say there are problems. For example, many train tracks don’t have strong or steady winds, which turbines need to work well. Also, setting up and maintaining turbines along tracks is tricky and expensive. Plus, if something goes wrong, like a turbine part breaking, it could be dangerous for trains and passengers. And instead, the suggestion is that investing in proven technologies like solar farms on railway land or large-scale offshore wind farms (by partnering with companies) could yield better results.
+
+But the idea of using train motion to create green energy is still pretty exciting.
+
+Indian Railways has always been a symbol of progress in India, from old steam engines to the upcoming bullet train. Could wind turbines along tracks be the next big thing? And even if this idea doesn’t become huge, it makes us think: Could we use similar setups on highways or metros to create energy? Imagine using movement itself to power the future. Now that’s something worth dreaming about.
+
+So the next time you hear a train roaring by, imagine the potential energy it leaves in its wake.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+18th of January 1903 – Marconi transmits first radio message from the US to England
+
+On this day, Guglielmo Marconi, an Italian inventor, achieved something incredible. He sent the first-ever radio message across the Atlantic Ocean. The message was from US President Theodore Roosevelt to King Edward VII of England.
+
+When we say across the Atlantic, we mean between North America and Europe.
+
+At that time, long-distance communication already existed, thanks to telegraphs. These used wires running above the ground and under the sea to send messages. 
+
+But there was a problem: it was very expensive to set up and maintain these wires. This meant sending a message through telegraph wasn’t cheap either.
+
+That’s where Marconi stepped in with his bold idea: Why not use radio waves to send messages without any wires? And he made it happen! With his invention, he changed the world and the way we communicate. Today, radio waves power everything from mobile phones and Wi-Fi to GPS, radio, and television. Even planes, ships, and navigation systems depend on them. 
+
+By making wireless communication possible, Marconi made it cheaper and faster to send messages. Ships quickly started using his wireless systems. By 1910, approximately 1,500 merchant ships were equipped with wireless telegraphy systems. And when the Titanic sank in 1912, it was Marconi’s radios that helped save many lives.
+
+Wireless systems were also much cheaper to install than undersea cables. A transatlantic wireless setup cost around $200,000, which was far less than cables. Plus, it was much faster. Messages that used to take hours with cables could now be sent in just minutes.
+
+And hey - this speed changed everything for financial markets as well. Stock exchanges in New York and London could now share information almost instantly. It made trade faster and more efficient. By 1915, most of the financial institutions in New York were using wireless communication to stay connected with the rest of the world. This was the start of modern global trading and the financial systems we know today.
+
+Interesting much?
+
+Readers Recommend 🗒️
+
+This week, Atul Sharma recommends reading Nuclear War - A Scenario by Annie Jacobsen.
+
+“Once nuclear armageddon begins, how quickly everything unravels.”, he mentions. 
+
+Thanks for the rec, Atul!
+
+Finshots Weekly Quiz 🧩
+
+It’s time to announce the winner from our last quiz. And the winner is…🥁
+
+Sedhu. Congratulations! Keep an eye on your inbox and we’ll get in touch with you soon to send over your Finshots merch.
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============0839291887303371307==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+47ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/SozbU8G8W0BX6Xv2S4t6d=
+zTgBKI=3D409"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Cricketers=E2=80=99 work-life balance, trains whippin=
+g up green energy and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/Train-windm=
+ill2.jpg" alt=3D"=F0=9F=8D=B3Cricketers=E2=80=99 work-life balance, trains =
+whipping up green energy and more=E2=80=A6 | Finshots Daily Newsletter" sty=
+le=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>What makes a team win? Skill? Talent? Hard wor=
+k? Of course! But according to the BCCI, it might also have to do with cutt=
+ing down on family time for players. Yep, the Board of Control for Cricket =
+in India (BCCI) wants to limit how long players=E2=80=99 families can join =
+them on tours. The new rule could allow just <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustantimes.com%2Fcricket%2Fbcc=
+i-cracks-down-on-indiscipline-new-rules-on-family-stay-personal-staff-domes=
+tic-cricket-participation-source-101737026179765.html/1/010001947ca4f0cd-38=
+dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/cdmwODdop85cOmRIgRN7A_OpVqs=3D409=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>14 days</u></a> for long tours and only a week for s=
+horter ones. The goal? Better teamwork and improved performance.</p><p>Sure=
+, teamwork is key in cricket. Because it=E2=80=99s not just about one playe=
+r but the entire Indian team representing the nation.</p><p>But this got us=
+ thinking=E2=80=A6 Does this rule sound a bit like companies that expect em=
+ployees to work extra hours and skip personal time? Remember recently when =
+L&amp;T Chairman SN Subrahmanyan advocated for a <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnew=
+s%2Findia%2F90-hour-work-weeks-pm-narendra-modis-top-advisor-sanjeev-sanyal=
+-says-its-a-game-for-the-very-senior-managers%2Farticleshow%2F117167267.cms=
+%3Ffrom=3Dmdr/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-00000=
+0/e_nFkgel1auJ3Tn_UUPbkNd4uAA=3D409" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>90-hour</u></a> w=
+ork week and said something like "How long can you stare at your wife? Come=
+ to the office on Sunday." It sparked outrage because it highlighted how co=
+mpanies often blur the lines between dedication and exploitation.</p><p>Now=
+ sure, cricketers may earn in crores, but does that mean they should compro=
+mise family moments? After all, wasn=E2=80=99t it during <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hindustantimes.com%2Fc=
+ricket%2Fis-family-time-eating-affecting-team-bonding-on-tours-101736870084=
+769.html/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/N-9=
+sp5i2W2UC22uvngRmyBTXI90=3D409" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>relaxed family policie=
+s</u></a> under Virat Kohli and Ravi Shastri=E2=80=99s leadership that Indi=
+an cricket thrived?</p><p>Then the rules also say that players will need to=
+ travel together on team buses=E2=80=94no personal transport or personal st=
+aff allowed. Plus, players who skip domestic tournaments might lose their m=
+atch fees. So yeah, all of this might seem too much control or the BCCI cou=
+ld be genuinely onto something.</p><p>Will restricting family time really h=
+elp players focus, or could it harm morale? You tell us!</p><p>But here=E2=
+=80=99s a thought we want to leave you with: Where do you draw the line bet=
+ween professional commitment and personal well-being? Reflecting on this mi=
+ght just help you understand how it plays out=E2=80=94not just for you, but=
+ also within a team, for each individual, their families, and the delicate =
+balance between success and satisfaction.</p><p>For now, we could hope that=
+ the BCCI=E2=80=99s new playbook hits the sweet balance and brings out the =
+best in players.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))=
+">Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=B5</strong><=
+/p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.youtube.com%2Fwatch%3Fv=3DQxddU3sjVRY/1/010001947ca4f0cd-38dcbbcc-3581-47=
+61-8d9d-e1fcabe6f91f-000000/fFPKIv9s3J45izsUx4pgOWBowsI=3D409" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>SHIKAYAT</u></a> by AUR - Raffey x Usama x Ahad</p><p>You can than=
+k our reader, Shiwangi Agrawal, for this rec!</p><p>Ready to roll?</p><p><s=
+trong style=3D"color:color(var(--darkgrey) l(-5%))">What caught our eye thi=
+s week =F0=9F=91=80</strong></p><p><strong style=3D"color:color(var(--darkg=
+rey) l(-5%))"><em style=3D"color:color(var(--darkgrey) l(-5%))">Winds of ch=
+ange for Indian Railways?</em></strong></p><p>Indian Railways wants to go g=
+reen and reach net zero carbon emissions by 2030. And it=E2=80=99s already =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hind=
+ustantimes.com%2Fcities%2Fmumbai-news%2Fmumbais-western-railway-installs-mi=
+ni-windmills-to-generate-green-energy-and-reduce-carbon-footprint-101684437=
+073138.html/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/=
+xTdtzHSynvjuaFyGDFG3U_v4bbs=3D409" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>saving in crores</u=
+></a> annually with renewable energy projects. But now, they might have an =
+exciting new idea, thanks to a Gujarat-based <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Findia%2F=
+india-others%2Fcan-wind-from-moving-train-generate-power-pmos-curious-query=
+-to-railways%2F/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000=
+000/lD96H0DViInpq2lhE9EJ2XliWbA=3D409" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>resident=E2=80=
+=99s suggestion</u></a>. It=E2=80=99s mini wind turbines! The idea is that =
+these turbines would be placed beside railway tracks and create energy ever=
+y time a train whizzes past at high speeds. Cool, right?</p><p>Here=E2=80=
+=99s how it all started. The 81-year-old suggested the idea to the Prime Mi=
+nister=E2=80=99s Office. The PMO liked it and asked the Railways Ministry f=
+or a feasibility study. And at first, it sounded impossible. But in 2023, W=
+estern Railway tested it as a pilot project. They set up vertical turbines =
+along the tracks, and=E2=80=A6yes=E2=80=A6it worked! These turbines can mak=
+e <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hi=
+ndustantimes.com%2Fcities%2Fmumbai-news%2Fmumbais-western-railway-installs-=
+mini-windmills-to-generate-green-energy-and-reduce-carbon-footprint-1016844=
+37073138.html/2/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-00000=
+0/IF0B5WF66eiatzbctHyY-5EZrGk=3D409" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>1-10 kilowatts</u=
+></a> of electricity. Basically, when the trains are running , the wind the=
+y create spins the vertical turbine blades and drives a rotor connected to =
+a generator. The generator then converts this kinetic energy into usable el=
+ectricity=E2=80=94all in real time.</p><p>But making this idea work everywh=
+ere isn=E2=80=99t so simple.</p><p><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Findia-news%2Fseizing=
+-winds-of-opportunity-railways-explores-turbines-along-tracks-125011401029_=
+1.html/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/cG3FZ=
+hSpsPZkoofJ0C_Wpec59h0=3D409" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>Experts</u></a> from Ind=
+ian Railways say there are problems. For example, many train tracks don=E2=
+=80=99t have strong or steady winds, which turbines need to work well. Also=
+, setting up and maintaining turbines along tracks is tricky and expensive.=
+ Plus, if something goes wrong, like a turbine part breaking, it could be d=
+angerous for trains and passengers. And instead, the suggestion is that inv=
+esting in proven technologies like solar farms on railway land or large-sca=
+le offshore wind farms (by partnering with companies) could yield better re=
+sults.</p><p>But the idea of using train motion to create green energy is s=
+till pretty exciting.</p><p>Indian Railways has always been a symbol of pro=
+gress in India, from old steam engines to the upcoming bullet train. Could =
+wind turbines along tracks be the next big thing? And even if this idea doe=
+sn=E2=80=99t become huge, it makes us think: Could we use similar setups on=
+ highways or metros to create energy? Imagine using movement itself to powe=
+r the future. Now that=E2=80=99s something worth dreaming about.</p><p>So t=
+he next time you hear a train roaring by, imagine the potential energy it l=
+eaves in its wake.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%=
+))">Infographic =F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-image-=
+card"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXddoeM_e-=
+LLiK1o1G_KIbHY7oXgKTcbrn-21_fzid5m4LISeT2B8uJLxdeaXc5a7oJA35SGwLl7r4Jv4KLmK=
+4spw0oot5P8C8DbgfmV8Ca3eXHBJiCSmJmiL0uyiShQN8g9cFdc?key=3Di5k5pFN_E60e8Q95i=
+cBxH-FL" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"512" height=
+=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px"></figure><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">T=
+his Day in Financial History =F0=9F=93=9C</strong></p><p><strong style=3D"c=
+olor:color(var(--darkgrey) l(-5%))"><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">18th of January 1903 =E2=80=93 Marconi transmits first radio mes=
+sage from the US to England</em></strong></p><p>On this day, Guglielmo Marc=
+oni, an Italian inventor, achieved something incredible. He sent the <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fen.wikipedia.o=
+rg%2Fwiki%2FGuglielmo_Marconi/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1=
+fcabe6f91f-000000/70lrAj7mOvKPoExU6_ISGMm6eUw=3D409" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>f=
+irst-ever radio message</u></a> across the Atlantic Ocean. The message was =
+from US President Theodore Roosevelt to King Edward VII of England.</p><p>W=
+hen we say across the Atlantic, we mean between North America and Europe.</=
+p><p>At that time, long-distance communication already existed, thanks to t=
+elegraphs. These used wires running above the ground and under the sea to s=
+end messages.=C2=A0</p><p>But there was a problem: it was very expensive to=
+ set up and maintain these wires. This meant sending a message through tele=
+graph wasn=E2=80=99t cheap either.</p><p>That=E2=80=99s where Marconi stepp=
+ed in with his bold idea: Why not use radio waves to send messages without =
+any wires? And he made it happen! With his invention, he changed the world =
+and the way we communicate. Today, radio waves power everything from mobile=
+ phones and Wi-Fi to GPS, radio, and television. Even planes, ships, and na=
+vigation systems depend on them.=C2=A0</p><p>By making wireless communicati=
+on possible, Marconi made it cheaper and faster to send messages. Ships qui=
+ckly started using his wireless systems. By 1910, approximately <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.usni.org%2Fmaga=
+zines%2Fproceedings%2F1951%2Ffebruary%2Fwireless-warfare-1885-1914/1/010001=
+947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/9VczvVDzuXBHxYQ3tXoI=
+AP3sy58=3D409" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"><u>1,500 merchant ships</u></a> were equip=
+ped with wireless telegraphy systems. And when the <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.massmoments.org%2Fmoment-det=
+ails%2Fmarconi-transmits-radio-message.html/1/010001947ca4f0cd-38dcbbcc-358=
+1-4761-8d9d-e1fcabe6f91f-000000/kXjSq0P9wEvm0iimc3Nd9h0-p1g=3D409" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>Titanic sank in 1912</u></a>, it was Marconi=E2=80=99s radios =
+that helped save many lives.</p><p>Wireless systems were also much cheaper =
+to install than undersea cables. A transatlantic wireless setup <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fearlyradiohistory.u=
+s%2F1903marc.htm%3F/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f=
+-000000/MzQ_HeaG9j8-4WgaRpN6wBJYVpE=3D409" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>cost around=
+ $200,000</u></a>, which was far less than cables. Plus, it was much faster=
+. Messages that used to take hours with cables could now be sent in just mi=
+nutes.</p><p>And hey - this speed changed everything for financial markets =
+as well. Stock exchanges in New York and London could now share information=
+ almost instantly. It made trade faster and more efficient. By 1915, most o=
+f the financial institutions in New York were using wireless communication =
+to stay connected with the rest of the world. This was the start of modern =
+global trading and the financial systems we know today.</p><p>Interesting m=
+uch?</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Readers Re=
+commend =F0=9F=97=92=EF=B8=8F</strong></p><p>This week, Atul Sharma recomme=
+nds reading <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.goodreads.com%2Fbook%2Fshow%2F182733784-nuclear-war/1/010001947ca4f=
+0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/HQu2-Uyl2n1sPt3TSf75TRCoooA=
+=3D409" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Nuclear War - A Scenario</u></a> by Annie Jaco=
+bsen.</p><p>=E2=80=9COnce nuclear armageddon begins, how quickly everything=
+ unravels.=E2=80=9D, he mentions.=C2=A0</p><p>Thanks for the rec, Atul!</p>=
+<p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Finshots Weekly Qu=
+iz =F0=9F=A7=A9</strong></p><p>It=E2=80=99s time to announce the winner fro=
+m our last quiz. And the winner is=E2=80=A6=F0=9F=A5=81</p><p><strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">Sedhu</strong>. Congratulations! K=
+eep an eye on your inbox and we=E2=80=99ll get in touch with you soon to se=
+nd over your Finshots merch.</p><p>That=E2=80=99s it from us this week. We=
+=E2=80=99ll see you next Sunday!</p><p>Until then, send us your book, music=
+, business movies, documentaries or podcast recommendations. We=E2=80=99ll =
+feature them in the newsletter! Also, don=E2=80=99t forget to tell us what =
+you thought of today's edition. Just hit reply to this email (or if you=E2=
+=80=99re reading this on the web, drop us a message: <a href=3D"mailto:morn=
+ing@finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>morning@finshots.in</u></a>).</p><p>=
+=F0=9F=96=96=F0=9F=8F=BD</p><p><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">Don=E2=80=99t forget to share this edition on </em><a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3F=
+text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%25=
+20about%2520BCCI's%2520new%2520work-life%2520rules%2520for%2520cricketers%2=
+52C%2520Indian%2520Railway's%2520wind%2520energy%2520experiment%2520and%252=
+0more.%2520https%253A%252F%252Fditto.sh%252Fgl2w3a/1/010001947ca4f0cd-38dcb=
+bcc-3581-4761-8d9d-e1fcabe6f91f-000000/UtytC5WrMzGjco3SwBMpHvg8FfY=3D409" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp=
+</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fyla8bw/1/0100=
+01947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/mBFixeRcOHsdj7KYsh=
+meEAS3-hQ=3D409" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fgbwuqn%26vi=
+a=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%252=
+0we%2520talk%2520about%2520BCCI's%2520new%2520work-life%2520rules%2520for%2=
+520cricketers%252C%2520Indian%2520Railway's%2520wind%2520energy%2520experim=
+ent%2520and%2520more./1/010001947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f9=
+1f-000000/C3gq5V5MKv8jQfI-8HMKyZvQhx4=3D409" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D=
+"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(va=
+r(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001947ca4f0cd-38dcbbcc-3581-4761-8d=
+9d-e1fcabe6f91f-000000/QURzM0Sm9VuJF5a-pGlHKzXXTxg=3D409" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001947ca4f0cd-38dcbbcc-3581-476=
+1-8d9d-e1fcabe6f91f-000000/L5RQJXRP-6QUZne1oR5n0ARlUbg=3D409" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001947c=
+a4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/tWnFPnXurzVdFOJf1Wv7_O58=
+3Kw=3D409" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F8256f2fe-144b-4b50-bb21-990ab0a6c425%2F/1/010001=
+947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/o3b9MLxaqxvvmWJ124CI=
+FZmk1II=3D409" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+947ca4f0cd-38dcbbcc-3581-4761-8d9d-e1fcabe6f91f-000000/Id2XwWNODgVgRhvK8nYV=
+kZPF4ck=3D409" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0839291887303371307==--

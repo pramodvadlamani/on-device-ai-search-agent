@@ -1,0 +1,609 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:279d:b0:1ce:d89e:f2a5 with SMTP id s29csp1381166pzf;
+        Sun, 6 Oct 2024 20:41:11 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFIB9P1hrmU4DIBkCHtALk2xvC5HX+ipmlNpdIXq7z7ghh0HQA14wuFF6yrvbXdBoC4hkzM
+X-Received: by 2002:a05:620a:4511:b0:79d:79cb:2a5f with SMTP id af79cd13be357-7ae6f4a83a0mr1696133485a.63.1728272470799;
+        Sun, 06 Oct 2024 20:41:10 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728272470; cv=none;
+        d=google.com; s=arc-20240605;
+        b=it5Izoxk/Zc9rybWiRZ18Xncl0dIpI4W+D6KBBtreLlT+ZAiCNb9fyRj/xDhMos9wO
+         pytXPEGzHMIpAImBezdsX/fqeawRQt35Kcxd4DbbEWfOEpzvyLuRQWApHyB6eiLCD04L
+         XdqAdRa0XzvCDa4VaxqNHIghHoZS+CoNxtsGTGfBHKNw/XXssiuFct0W3JzJGYFd0zce
+         az23lZyBIauDkRo3/kPZBDCtie5XAh38EcJr9i2uPB6U/uYWBfedITkQz7Ifqlq+ufvq
+         GLpptxm0kVGjECkjXDAbjdlh34qcScfz0cCt8YIzKoBh9ZJ66MYS4BgAm01IqHlSwEbN
+         7iWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=R5jAs8Je3G/cfqjBtNdgLkFMvXPp0FHPlxa/9WYmKtI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=jCM+W6hM9zrx6WuNwwZ7vOJEOyI1ci3eGqM/+LCrsoyLG5XSHOv7qh7OOV2MuNLFLD
+         0V8kJ2SMpht38q/f25aoyRzsDHnMjd3xYpDO/gHS3QzlIFcxQ1+jFE8ob75QrdN3f5Q6
+         6lTeQqtUXrzjm8w4D8Cf2XvfdziEwFcw+K9y7v/uxCCwwzI9+Z/N2kSy3A3FNiY0pGIF
+         ovp4YFo64BRGRUMotQU6vKCVys+Io4eGMvrZilye2GkwcLs874+2B6Nn/Qe3fSoEpf4F
+         C4QWjwLHinFuE07F8GxZ+3jhjo6xLMvm6bV+N3ArqUkFmiFW5z35EQs/euBxYwZq+jhs
+         jzWw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=ltGTtUNr;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=h74Hxhm3;
+       spf=pass (google.com: domain of 01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@mailer.finshots.in
+Return-Path: <01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-45da76411afsi55360591cf.504.2024.10.06.20.41.10
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 06 Oct 2024 20:41:10 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=ltGTtUNr;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=h74Hxhm3;
+       spf=pass (google.com: domain of 01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728272470;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=MIee7UYzrVgbACcZ8lcG6pF01YZksTF6r5MrSNAjBkA=;
+	b=ltGTtUNreRlHTXPRC33KcuTUKa234QWelwsg2aW55XbJ9FARkabnJlctUab+2Yly
+	c10icFDsxvMQiV+RapQmkNUQlgBnL2KRMY0YVbGD37MVDTksWbmGOENBohTwy/L1tdB
+	pcmhPURkWnuspAIMC7lNSyHXyoM9ccHL7UE4hoGI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728272470;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=MIee7UYzrVgbACcZ8lcG6pF01YZksTF6r5MrSNAjBkA=;
+	b=h74Hxhm3gqGmTRQbenw5qI3zFsSFSJy+9K0C9gkTDQeYkqxjh8+XgL/EyG8Xf4Yb
+	tRMkmimj/Q7azT5YhhdKGSJwKXMmPyvQuuPt6Wec/vfhSNlGh2aSnQnmhm9cu70uK+P
+	r+TAXU4BsMjKZmkE722iPXE8jWXlx8SqqVzA7llI=
+Content-Type: multipart/alternative;
+ boundary="===============2123662285635033106=="
+MIME-Version: 1.0
+Subject: Why is the RBI cracking down on gold loans?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 7 Oct 2024 03:41:10 +0000
+Message-ID: <01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.07-23.251.230.210
+
+--===============2123662285635033106==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explain what’s wrong with gold loan practices and why
+the RBI is cracking down on lenders.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Something strange happened last year at a few Bank of Baroda (BoB) branches.
+Gold loans, those supposed to be backed by actual, physical gold, were being
+disbursed without any gold! Yup, you heard that right. No gold at all.
+
+Sounds crazy, doesn’t it?
+
+Here’s what happened.
+
+Some BoB employees, eager to hit their loan targets, devised a pretty shady
+workaround.1 They teamed up with a few customers and disbursed loans without any
+gold as collateral. Then, they blocked the customers from accessing the funds
+and later changed the repayment dates to make everything look legit.
+
+But no real money was being moved around. The employees simply inflated their
+loan figures. And when it came to processing fees, they used the branch’s own
+internal expense account to cover it up.
+
+It wasn’t until BoB’s internal audit team started snooping around that they
+realised something was off. A lot of gold loan accounts were being closed on the
+same day they were opened!
+
+Clearly, this wasn’t normal.
+
+But it turns out that this wasn’t just a BoB issue. Earlier this year, the RBI
+temporarily barred IIFL Finance, another big player in the gold loan market,
+from disbursing gold loans.2
+
+Why? Well, they were cutting corners, too. They were under-assessing the value
+of gold, handing out cash loans over the permissible limits… and basically
+ignoring a bunch of important rules.
+
+Eventually, both BoB and IIFL admitted that there were issues and promised to
+fix them. But by then, the RBI had its suspicions. So, it decided to dig deeper
+and look at gold loan practices across the board.
+
+And here’s what it found out a few days ago.
+
+First, the RBI noticed that many banks were outsourcing their gold loan
+processes to third parties, mostly fintech companies.3 Fintechs are great at
+making things faster and more convenient. But they were skipping some key steps.
+For example, many were valuing the gold without the customer even being there!
+
+Then, there was the problem with the loan-to-value ratio or LTV. LTV is the
+percentage of the loan amount compared to the value of the gold you’re pledging.
+For example, if you have gold worth ₹1 lakh and the LTV is 75%, you can borrow
+up to ₹75,000.
+
+But here’s the catch. If the price of gold drops, the value of the collateral
+(your gold) also drops, and the LTV ratio rises. Let’s say your gold’s value
+falls to ₹80,000. Suddenly, that ₹75,000 loan is now covered by less valuable
+gold, making it riskier for the bank. And that’s not a good thing because it can
+sometimes end up in situations where the borrower owes more than the gold’s
+worth, increasing the risk of defaults.
+
+To avoid this, banks are supposed to monitor the LTV ratio closely. But some
+weren’t doing that properly either, and that’s when things started to get even
+riskier.
+
+And then there was evergreening. This happens when lenders keep fictitiously
+renewing a loan for a long time without really trying to recover the money. It’s
+basically keeping the loan alive just to make things look better on paper, but
+it actually increases the risk of default.
+
+But we’re not done yet.
+
+When borrowers can’t repay their loans, banks usually auction off the gold to
+recover the money. It’s a last resort, but it happens. However, the RBI found
+that some customers weren’t always informed about how their gold was being sold
+or what price it fetched at the auction. Lenders were even almost stealing from
+customers by not returning the leftover money after auctioning all the gold.
+Because remember, they could only lend up to the LTV ratio or say, 75% of the
+gold’s value. So, if they auctioned off the entire gold, they were supposed to
+return the remaining 25% of what they earned to the customer.
+
+On top of that, there was an odd trend. Many gold loan accounts were being
+closed right after they were sanctioned. Why would someone take out a loan and
+close it so quickly?
+
+Suspicious, right?
+
+And then, the RBI found that some people were taking out multiple gold loans
+under the same PAN (Permanent Account Number) in a single year. It looked like
+some borrowers were gaming the system.
+
+Yet another big issue RBI uncovered was the valuation of gold. Ideally, when you
+pledge gold, it’s supposed to be assessed for its weight and purity, and then
+the loan is advanced based on that assessment. But what if a 20-carat gold
+ornament is incorrectly valued as 22-carat? That would inflate the value, and
+the loan amount would be higher than it should be.
+
+For example, IIFL Finance had over 1.9 million gold loan customers, and when it
+was time to auction off some of these loans, the RBI found that 67% of the cases
+had discrepancies between the gold’s value and the loan amount.
+
+That’s a huge problem because when the borrower defaults and the gold is
+auctioned, the buyer will only pay for the actual value, say, 20 carats, not the
+inflated 22 carats. So, the lender ends up losing money.
+
+Well, the RBI isn’t sitting idly by.
+
+It has given banks and NBFCs (non-banking financial companies) three months to
+clean up their act. They’ve been told to review their gold loan policies, fix
+the gaps and monitor their third-party services closely.
+
+But how did we even get here, you ask?
+
+See, gold loans have become a lifeline for many people who need quick cash.
+Borrowers, often typically borrow between ₹60,000 and ₹1 lakh in urgent
+situations, and they’re usually not in a position to negotiate much.4 They just
+take whatever terms are offered.
+
+This informality in the sector became especially problematic after the COVID-19
+crisis. Back in August 2020, the RBI raised the maximum LTV ratio from 75% to
+90% to help people in financial trouble. But even though this grace period ended
+in March 2021, many lenders just kept operating at this higher LTV ratio, and
+things spiralled from there.
+
+Also, you see, the gold loan market is now worth ₹6 lakh crore, three times what
+it was a decade ago. Besides, in the last three years itself, the gold loan
+market has grown at an annual rate of a whopping 23%! Gold prices have shot
+through the roof too. In April 2024, gold hit an all-time high of ₹73,000 per 10
+grams, a 21% increase in just one year and currently, it is at close to ₹78,000.
+When gold prices rise, people are more likely to use their gold to secure larger
+loans at better LTV ratios.
+
+Plus, since gold loans are secured, they are often cheaper than personal loans.
+The process is simple too. There’s less paperwork, and some lenders even offer
+to come to your doorstep to finalise the loan.
+
+But with this boom came intense competition.
+
+Once dominated by NBFCs, the gold loan market is now seeing banks fight for a
+bigger share. Banks jumped in when the RBI raised the LTV cap to 90% for retail
+gold loans. That’s because they have an edge in agricultural gold loans, where
+they can lend up to 85-90% of the gold’s value. They can also offer lower
+interest rates, around 9% to 17%, while NBFCs often charge between 20% and 26%
+because of their higher borrowing costs. This is partly because NBFCs usually
+borrow from banks themselves, which raises their expenses.
+
+However, NBFCs can move faster, thanks to internal gold valuations. On the other
+hand, banks rely on external, government-certified valuers, slowing down their
+process.
+
+The end result was that this cut throat competition, combined with rising gold
+prices, translated into riskier lending behaviour. Lenders came under pressure
+to capture market share and meet their targets. And that drove some of the
+frauds and irregularities we’re seeing today.
+
+So yeah, the gold loan market is at a turning point as competition heats up and
+the RBI steps in. But the question lingers ― will lenders clean up their act and
+prioritise ethical practices?
+
+Only time will tell.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20gold%20loans%20have%20been%20under%20the%20scanner%20of%20late.%20https%3A%2F%2Fditto.sh%2Fzfghh6]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/mtxhvv] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/th9n29&via=finshots&text=An%20explainer%20on%20why%20gold%20loans%20have%20been%20under%20the%20scanner%20of%20late.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Livemint [1
+[https://www.livemint.com/news/gold-loans-without-gold-bizarre-but-true-at-bob-11707145917058.html]
+], Business Today [2
+[https://www.businesstoday.in/magazine/cover-story/story/unveiling-the-shadowy-side-of-surging-gold-loans-will-the-rbi-move-to-protect-customers-435602-2024-07-12]
+], The Economic Times [3
+[https://economictimes.indiatimes.com/industry/banking/finance/yellow-fever-warning-why-rbi-is-so-worried-about-a-record-growth/articleshow/113901961.cms?from=mdr]
+], Businessline [4
+[https://www.thehindubusinessline.com/economy/gold-loans-to-go-in-slow-lane-as-focus-shifts-to-compliance-say-bankers/article68706451.ece]
+]
+
+
+--------------------------------------------------------------------------------
+
+Don't let medical bills break the bank!
+Most Indian families are just one major medical bill away from bankruptcy.
+That’s why having the right health insurance is so important. Whether you’re
+looking for a new plan or want to review your current one, Ditto’s
+IRDAI-certified advisors are here to help.
+
+Click here to book a FREE call [https://ditto.sh/uw20lg] today!
+--===============2123662285635033106==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/H3cx9AvmNbbeG74Nd800F=
+jT3L7I=3D394"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why is the RBI cracking down on gold loans?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/shady-gold-=
+loan2.jpg" alt=3D"Why is the RBI cracking down on gold loans? | Finshots Da=
+ily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we explain what=E2=80=99s wron=
+g with gold loan practices and why the RBI is cracking down on lenders.</em=
+></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e=
+3e9ed; display:block; height:1px; padding:0; position:relative; width:100%;=
+ margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D=
+"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"=
+>The Story</h3><p>Something strange happened last year at a few Bank of Bar=
+oda (BoB) branches. Gold loans, those supposed to be backed by actual, phys=
+ical gold, were being disbursed without any gold! Yup, you heard that right=
+. No gold at all.</p><p>Sounds crazy, doesn=E2=80=99t it?</p><p>Here=E2=80=
+=99s what happened.</p><p>Some BoB employees, eager to hit their loan targe=
+ts, devised a pretty shady workaround.<sup>1</sup> They teamed up with a fe=
+w customers and disbursed loans without any gold as collateral. Then, they =
+blocked the customers from accessing the funds and later changed the repaym=
+ent dates to make everything look legit.</p><p>But no real money was being =
+moved around. The employees simply inflated their loan figures. And when it=
+ came to processing fees, they used the branch=E2=80=99s own internal expen=
+se account to cover it up.</p><p>It wasn=E2=80=99t until BoB=E2=80=99s inte=
+rnal audit team started snooping around that they realised something was of=
+f. A lot of gold loan accounts were being closed on the same day they were =
+opened!</p><p>Clearly, this wasn=E2=80=99t normal.</p><p>But it turns out t=
+hat this wasn=E2=80=99t just a BoB issue. Earlier this year, the RBI tempor=
+arily barred IIFL Finance, another big player in the gold loan market, from=
+ disbursing gold loans.<sup>2</sup></p><p>Why? Well, they were cutting corn=
+ers, too. They were under-assessing the value of gold, handing out cash loa=
+ns over the permissible limits=E2=80=A6 and basically ignoring a bunch of i=
+mportant rules.</p><p>Eventually, both BoB and IIFL admitted that there wer=
+e issues and promised to fix them. But by then, the RBI had its suspicions.=
+ So, it decided to dig deeper and look at gold loan practices across the bo=
+ard.</p><p>And here=E2=80=99s what it found out a few days ago.</p><p>First=
+, the RBI noticed that many banks were outsourcing their gold loan processe=
+s to third parties, mostly fintech companies.<sup>3</sup> Fintechs are grea=
+t at making things faster and more convenient. But they were skipping some =
+key steps. For example, many were valuing the gold without the customer eve=
+n being there!</p><p>Then, there was the problem with the loan-to-value rat=
+io or LTV. LTV is the percentage of the loan amount compared to the value o=
+f the gold you=E2=80=99re pledging. For example, if you have gold worth =E2=
+=82=B91 lakh and the LTV is 75%, you can borrow up to =E2=82=B975,000.</p><=
+p>But here=E2=80=99s the catch. If the price of gold drops, the value of th=
+e collateral (your gold) also drops, and the LTV ratio rises. Let=E2=80=99s=
+ say your gold=E2=80=99s value falls to =E2=82=B980,000. Suddenly, that =E2=
+=82=B975,000 loan is now covered by less valuable gold, making it riskier f=
+or the bank. And that=E2=80=99s not a good thing because it can sometimes e=
+nd up in situations where the borrower owes more than the gold=E2=80=99s wo=
+rth, increasing the risk of defaults.</p><p>To avoid this, banks are suppos=
+ed to monitor the LTV ratio closely. But some weren=E2=80=99t doing that pr=
+operly either, and that=E2=80=99s when things started to get even riskier.<=
+/p><p>And then there was evergreening. This happens when lenders keep ficti=
+tiously renewing a loan for a long time without really trying to recover th=
+e money. It=E2=80=99s basically keeping the loan alive just to make things =
+look better on paper, but it actually increases the risk of default.</p><p>=
+But we=E2=80=99re not done yet.</p><p>When borrowers can=E2=80=99t repay th=
+eir loans, banks usually auction off the gold to recover the money. It=E2=
+=80=99s a last resort, but it happens. However, the RBI found that some cus=
+tomers weren=E2=80=99t always informed about how their gold was being sold =
+or what price it fetched at the auction. Lenders were even almost stealing =
+from customers by not returning the leftover money after auctioning all the=
+ gold. Because remember, they could only lend up to the LTV ratio or say, 7=
+5% of the gold=E2=80=99s value. So, if they auctioned off the entire gold, =
+they were supposed to return the remaining 25% of what they earned to the c=
+ustomer.</p><p>On top of that, there was an odd trend. Many gold loan accou=
+nts were being closed right after they were sanctioned. Why would someone t=
+ake out a loan and close it so quickly?</p><p>Suspicious, right?</p><p>And =
+then, the RBI found that some people were taking out multiple gold loans un=
+der the same PAN (Permanent Account Number) in a single year. It looked lik=
+e some borrowers were gaming the system.</p><p>Yet another big issue RBI un=
+covered was the valuation of gold. Ideally, when you pledge gold, it=E2=80=
+=99s supposed to be assessed for its weight and purity, and then the loan i=
+s advanced based on that assessment. But what if a 20-carat gold ornament i=
+s incorrectly valued as 22-carat? That would inflate the value, and the loa=
+n amount would be higher than it should be.</p><p>For example, IIFL Finance=
+ had over 1.9 million gold loan customers, and when it was time to auction =
+off some of these loans, the RBI found that 67% of the cases had discrepanc=
+ies between the gold=E2=80=99s value and the loan amount.</p><p>That=E2=80=
+=99s a huge problem because when the borrower defaults and the gold is auct=
+ioned, the buyer will only pay for the actual value, say, 20 carats, not th=
+e inflated 22 carats. So, the lender ends up losing money.</p><p>Well, the =
+RBI isn=E2=80=99t sitting idly by.</p><p>It has given banks and NBFCs (non-=
+banking financial companies) three months to clean up their act. They=E2=80=
+=99ve been told to review their gold loan policies, fix the gaps and monito=
+r their third-party services closely.</p><p>But how did we even get here, y=
+ou ask?</p><p>See, gold loans have become a lifeline for many people who ne=
+ed quick cash. Borrowers, often typically borrow between =E2=82=B960,000 an=
+d =E2=82=B91 lakh in urgent situations, and they=E2=80=99re usually not in =
+a position to negotiate much.<sup>4</sup> They just take whatever terms are=
+ offered.</p><p>This informality in the sector became especially problemati=
+c after the COVID-19 crisis. Back in August 2020, the RBI raised the maximu=
+m LTV ratio from 75% to 90% to help people in financial trouble. But even t=
+hough this grace period ended in March 2021, many lenders just kept operati=
+ng at this higher LTV ratio, and things spiralled from there.</p><p>Also, y=
+ou see, the gold loan market is now worth =E2=82=B96 lakh crore, three time=
+s what it was a decade ago. Besides, in the last three years itself, the go=
+ld loan market has grown at an annual rate of a whopping 23%! Gold prices h=
+ave shot through the roof too. In April 2024, gold hit an all-time high of =
+=E2=82=B973,000 per 10 grams, a 21% increase in just one year and currently=
+, it is at close to =E2=82=B978,000. When gold prices rise, people are more=
+ likely to use their gold to secure larger loans at better LTV ratios.</p><=
+p>Plus, since gold loans are secured, they are often cheaper than personal =
+loans. The process is simple too. There=E2=80=99s less paperwork, and some =
+lenders even offer to come to your doorstep to finalise the loan.</p><p>But=
+ with this boom came intense competition.</p><p>Once dominated by NBFCs, th=
+e gold loan market is now seeing banks fight for a bigger share. Banks jump=
+ed in when the RBI raised the LTV cap to 90% for retail gold loans. That=E2=
+=80=99s because they have an edge in agricultural gold loans, where they ca=
+n lend up to 85-90% of the gold=E2=80=99s value. They can also offer lower =
+interest rates, around 9% to 17%, while NBFCs often charge between 20% and =
+26% because of their higher borrowing costs. This is partly because NBFCs u=
+sually borrow from banks themselves, which raises their expenses.</p><p>How=
+ever, NBFCs can move faster, thanks to internal gold valuations. On the oth=
+er hand, banks rely on external, government-certified valuers, slowing down=
+ their process.</p><p>The end result was that this cut throat competition, =
+combined with rising gold prices, translated into riskier lending behaviour=
+. Lenders came under pressure to capture market share and meet their target=
+s. And that drove some of the frauds and irregularities we=E2=80=99re seein=
+g today.</p><p>So yeah, the gold loan market is at a turning point as compe=
+tition heats up and the RBI steps in. But the question lingers =E2=80=95 wi=
+ll lenders clean up their act and prioritise ethical practices?</p><p>Only =
+time will tell.</p><p>Until then=E2=80=A6</p><p><em>Don't forget to share t=
+his story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520g=
+old%2520loans%2520have%2520been%2520under%2520the%2520scanner%2520of%2520la=
+te.%2520https%253A%252F%252Fditto.sh%252Fzfghh6/1/01000192651110b8-6f484b4e=
+-a7ee-4cf4-b6f0-f001d89af503-000000/lJFtsStzGhPCwTO63kxlsMSg_Is=3D394" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dh=
+ttps:%2F%2Fditto.sh%2Fmtxhvv/1/01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f00=
+1d89af503-000000/o_DCD4fniH1irKDwnn2TPVUyjNA=3D394" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">Linke=
+dIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fth9n29%26vi=
+a=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520gold%2520loans%25=
+20have%2520been%2520under%2520the%2520scanner%2520of%2520late./1/0100019265=
+1110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/7rriGV4E9Cwap2XhbV5Z7imA=
+RZE=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even =
+more simplified updates? Dive into Finshots TV, our YouTube channel, where =
+we break down the latest in business and finance into easy-to-understand vi=
+deos =E2=80=94 just like our newsletter, but with visuals!</p><p>Don=E2=80=
+=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000192651110b8-6f484b4e-a7ee=
+-4cf4-b6f0-f001d89af503-000000/t_1WhJjVLzRr83vsYFPQABqcz1w=3D394" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">here</a> to hit that subscribe button and join the Finshots commun=
+ity today!</p><p><em>Story Sources: Livemint [<a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fnews%2Fgold-loans-=
+without-gold-bizarre-but-true-at-bob-11707145917058.html/1/01000192651110b8=
+-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/9xfafAy1LRD4dGpwEn5eRV86YZc=3D=
+394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">1</a>], Business Today [<a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.businesstoday.in%2Fmagazine%2Fco=
+ver-story%2Fstory%2Funveiling-the-shadowy-side-of-surging-gold-loans-will-t=
+he-rbi-move-to-protect-customers-435602-2024-07-12/1/01000192651110b8-6f484=
+b4e-a7ee-4cf4-b6f0-f001d89af503-000000/BmXR1d6AXJRm9x6yKgJ8FAdQ_Xs=3D394" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">2</a>], The Economic Times [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustr=
+y%2Fbanking%2Ffinance%2Fyellow-fever-warning-why-rbi-is-so-worried-about-a-=
+record-growth%2Farticleshow%2F113901961.cms%3Ffrom=3Dmdr/1/01000192651110b8=
+-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/95dhmp4SsxG7UHtgCQi195cHCI0=3D=
+394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">3</a>], Businessline [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Feconomy=
+%2Fgold-loans-to-go-in-slow-lane-as-focus-shifts-to-compliance-say-bankers%=
+2Farticle68706451.ece/1/01000192651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af5=
+03-000000/iixB_XbsQtkOtwmMUKY8pzFqNJM=3D394" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">4</a>]</em><=
+/p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e=
+9ed; display:block; height:1px; padding:0; position:relative; width:100%; m=
+argin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"d=
+on-t-let-medical-bills-break-the-bank-" style=3D"font-size:26px; font-weigh=
+t:700; margin:0.5em 0 0.2em">Don't let medical bills break the bank!</h3><!=
+--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=
+=3D"https://cdn.finshots.app/images/2024/10/Cost-of-Surgeries.jpg" class=3D=
+"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-widt=
+h:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Most Indian f=
+amilies are just one major medical bill away from bankruptcy. That=E2=80=99=
+s why having the right health insurance is so important. Whether you=E2=80=
+=99re looking for a new plan or want to review your current one, Ditto=E2=
+=80=99s IRDAI-certified advisors are here to help.</p><p><a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Fuw20lg/1/010001=
+92651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/ZAvcWGDbGB_w817qdwO-=
+Qlp4F08=3D394" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">Click here to book a FREE call</a> today!<=
+/p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192651110b8-6f484b4e-a7ee-4cf4-b6=
+f0-f001d89af503-000000/DxIDULVPyFJRIclszA_9mab2j6g=3D394" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192651110b8-6f484b4e-a7ee-4cf=
+4-b6f0-f001d89af503-000000/rGhwWq0zpSQHeO0hpPECLmfIySo=3D394" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019265=
+1110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/WaByPq06LXNnnKjhXu9QcL72=
+JfU=3D394" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7511dc22-12e3-49e0-8abb-a85aecc2ab1c%2F/1/010001=
+92651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/YGrGzl4hgkuBP39tpfWe=
+bBUDdNQ=3D394" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92651110b8-6f484b4e-a7ee-4cf4-b6f0-f001d89af503-000000/hELzf1bth34CVRJNcq2I=
+Kw49Mao=3D394" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2123662285635033106==--

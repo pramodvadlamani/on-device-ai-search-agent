@@ -1,0 +1,602 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:b21a:b0:1ce:d89e:f2a5 with SMTP id eh26csp88567pzb;
+        Tue, 22 Oct 2024 20:38:58 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFKcHoaVV0YSZLmJ1/mGIDLcQMuQuR7FF/sF6W783BIyWB69xHG1YlWKtw+5fDm54rTDafa
+X-Received: by 2002:a05:6214:3a8a:b0:6cc:2f3:e637 with SMTP id 6a1803df08f44-6ce34386499mr22257966d6.26.1729654738126;
+        Tue, 22 Oct 2024 20:38:58 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1729654738; cv=none;
+        d=google.com; s=arc-20240605;
+        b=YnNoCtqJPEEL+4K/n9uoNPsYtUWmwuLimoEg8OB4LXqSMcnsmO3U/B+20tTTgZAkL+
+         B9ssH+S2rq4jp5et1vOTCKnVDBvY/QdK8O0KX/MmmODKeaxhP8phos73ZuOl7N0US3Zv
+         LTe19xKmN5351b6YyUgPNUU9sRlq/wjHEbYzA1YmTwjzUHvy1hzcx2Kme300XLus/SHs
+         RrYhwwSattWe1oPTu6bXQZuLrLjHt1WKKAnd3bC9aLxq8exqrGU4KEbsvHaQPQrRM+aX
+         BhDW0BB5KrKbjo1UyfjH2ur89MrEk7+zHUg2DCqfkVZWwrJVATEfoT3+tMkSXIvRGeIc
+         rzLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=ypBvvLu2V15wKM2P6+htiBkXKOjmfwhu7YimgLMGNZ8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=k4tUPDb2VUc8aKRWupenw+kx4djsi+z0Po6GrSQt7c4pzuRlnCgKZ0uQ0xedNJgd+E
+         GYG9Wo8Fmh9hA7ToqUPMn4qELhdJb7FrQnaXVVMLF3KqqQgJ8aL0tsm1n3d9+VPdOnAi
+         rJfsDhA7O440dG2QMBWgs3gwSoYpw3pZ2eb7HJQE9v2X1X79AXvWLBjIQcGZKEFXzyvF
+         043INAIAhCo6gtW7+VcnFqEJvMIXWCXiJ8Wsk7dUPFSMI30BAedp0kY3992aNRifenKq
+         UZXn+boqeWkK+3YX7SqkuEvly9LkiAXXnT6wzPZtKqHBbUREdmcMTGy7sog2/XdZA/2E
+         bF0w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Lv0IH4rv;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=hTn56qoM;
+       spf=pass (google.com: domain of 01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@mailer.finshots.in
+Return-Path: <01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6ce0089e434si82322406d6.13.2024.10.22.20.38.57
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Oct 2024 20:38:58 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Lv0IH4rv;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=hTn56qoM;
+       spf=pass (google.com: domain of 01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1729654737;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=tnL3SjYl2j/IXJzB1p10BgY1gqSwx4a+sOMTzCTTuSU=;
+	b=Lv0IH4rvgFlEnrJQ8eZSzam+C4KHr65SYUlzq7Y4Q0GbNznRlJaB7vjZZpCyc1CL
+	5Xu3yAC3Rda5l0XqHg7wK6/tqO3wzMQhjNK/QrbBAI8geUUfgfyExGP0i0t7TI1NEMQ
+	IHn5FXsqqUR1UGqETOywcMHpk4dcobeFbMu1fjTI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1729654737;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=tnL3SjYl2j/IXJzB1p10BgY1gqSwx4a+sOMTzCTTuSU=;
+	b=hTn56qoMClFXKaq29SRlij25IMQoFnoy+7/yckVePAKSpqQUEK6FZeqZHKeTQC6U
+	UEvheE4e3S3DoIghs+fT9mHw0eRkopkBXgqGfrzSzwuMEd+k8/YPy+rB2Oj4pFkfFMR
+	vQ5c+v6tTULpMCmPKjzeM+tq9FZys2jB4jWT4jPQ=
+Content-Type: multipart/alternative;
+ boundary="===============3570695592787926892=="
+MIME-Version: 1.0
+Subject: Is the Global Hunger Index flawed?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 23 Oct 2024 03:38:57 +0000
+Message-ID: <01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.23-23.251.230.211
+
+--===============3570695592787926892==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about the Global Hunger Index (GHI) and whether
+it’s really a reliable measure of hunger in India.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Hunger isn’t just an empty stomach. It’s the empty plates, the frail bodies and
+the desperate eyes of those who go without food. It’s a hard thing to put into
+words, let alone measure. But every year, two organisations — Concern Worldwide,
+based in Ireland and Welthungerhilfe, a German non-profit organisation, try to
+put a number on it.
+
+They release the Global Hunger Index (GHI), a report that scores hunger levels
+across the world using a simple 100-point scale.
+
+If a country scores below 20, hunger is considered low to moderate. But as the
+score inches above 20 and climbs towards 50, it signals serious to alarming
+levels of hunger. Anything over 50 means hunger has reached extreme levels. And
+this year, India clocked in at 27.3.1 It’s a slight improvement from last year's
+28.7, but it still puts India in the ‘serious’ hunger category.
+
+And it doesn’t get better when you compare us to our neighbours. India is just
+slightly ahead of Afghanistan and Pakistan, and far behind China, which boasts
+low hunger levels. Bangladesh, Nepal, Myanmar and Sri Lanka all score better,
+sitting in the moderate range. With a rank of 105 out of 127 countries, India
+has improved slightly from 111th place last year. But again, it’s not much to
+cheer about.
+
+Now, if you’ve been paying attention, you probably know that the Indian
+government isn’t exactly a fan of this report. For the past two years, it has
+slammed the GHI for being flawed and not accurately capturing India’s situation.
+2 And while there hasn’t been an official statement this year, the criticisms
+still hold water because the way the GHI is calculated hasn't changed after all.
+
+So, it makes you wonder… Just how reliable is the GHI?
+
+To answer that, we need to understand how the GHI actually works. Sure, it’s
+supposed to measure hunger, but what does that exactly mean?
+
+See, hunger here isn’t about those mid-meal cravings or the growl in your
+stomach before dinner. It’s about a chronic lack of calories, the kind of
+deprivation that leads to serious health issues. And according to the Food and
+Agriculture Organization (FAO), hunger is when someone doesn’t get enough
+calories to live a healthy life.
+
+Now, the GHI uses four key indicators to put a number on hunger. First, there’s
+undernourishment or how many people in a population don’t get enough calories to
+meet basic needs. Then there’s child stunting, which tracks children under five
+who are too short for their age due to malnutrition. Next is child wasting which
+looks at kids who are too thin for their height, again because of severe
+malnutrition. And finally, there’s child mortality, or the percentage of
+children who don’t make it past their fifth birthday.
+
+These indicators don’t just show whether people have enough to eat. They also
+reflect the broader health and living conditions. But even without us pointing
+it out, here’s something you might notice. Three out of four indicators —
+stunting, wasting and mortality, focus only on children under five. Only
+undernourishment looks at the entire population.
+
+And that might make it seem like the GHI leans a little too heavily on
+child-focused indicators.3
+
+Well, that’s the government’s argument too. And it’s not alone. Experts from the
+National Academy of Agricultural Sciences (NAAS) have pointed out that these
+metrics might not always apply to a country like India without some adjustments.
+4
+
+To put things in perspective, children and adults in India often have smaller
+body frames compared to global standards, meaning classifications for height and
+weight should differ. In fact, across Asia, the cut-off measures for height and
+weight are generally lower. So if the GHI uses these metrics without adjusting
+for regional differences, it might wrongly label children as malnourished just
+because they don’t fit a global average.
+
+Another issue is calorie requirements. The GHI uses a global benchmark of 1,800
+kilocalories (kcal) to measure hunger. But Indians typically tend to have a
+lower Basal Metabolic Rate (BMR), which is the energy we use while resting, and
+lower Physical Activity Levels (PAL). So for many Indians, a realistic figure
+might be closer to 1,500 kcal. And that means the GHI could be again
+overshooting the hunger problem by using a one-size-fits-all calorie
+requirement.
+
+These criticisms make sense when you consider the broader context. Because the
+Indian government has been actively working to improve food security, and it's
+important to take these efforts into account to get a complete picture of the
+situation.
+
+Take the Pradhan Mantri Garib Kalyan Anna Yojana (PMGKAY), for example, one of
+the world’s largest food security programs. It provides free grains to over 80
+crore people. That’s 50% more beneficiaries than nearly a decade ago. Even
+during the pandemic, the government ramped up its support by increasing
+foodgrain allocations. Then there’s the Poshan Tracker, launched in 2021 to
+boost nutrition for children, pregnant women and lactating mothers. Recognized
+by UNICEF and WHO (World Health Organization), the app now supports over 10
+crore people.
+
+All of this shows that India is making progress in tackling hunger and
+malnutrition.
+
+But there’s a key question you might be missing. Why does a global report on
+hunger focus so heavily on children under five in the first place?
+
+Well, the answer lies in the United Nations' Sustainable Development Goals
+(SDGs). These global goals aim to address challenges like poverty, inequality
+and hunger by 2030. And the GHI indicators align closely with the SDGs, which
+specifically target hunger and malnutrition, especially in young children. This
+is because children under five are in a crucial growth phase, and poor nutrition
+can lead to lifelong health issues. Metrics like stunting, wasting and child
+mortality offer a clearer picture of whether a country is nurturing its youngest
+and most vulnerable.5 Adults, on the other hand, are in a more stable phase.
+They need food to stay healthy, not to grow.
+
+So, while the GHI might not perfectly represent the entire population, it
+provides a snapshot of how a country fares in taking care of that part of its
+population that is most at risk. And that, in itself, is telling.
+
+But despite India's efforts, the data still shows troubling trends. Child
+wasting remains stubbornly high at 18% in 2024 compared to 17% in 1999. Even the
+FAO's data shows a disconnect. Hunger rates fell slightly from 14% during the
+pandemic to 13.7% in 2021-23, but that’s still above the pre-pandemic level of
+10% in 2014-16. This means millions more people have been struggling with
+chronic hunger in recent years.
+
+So, the issue here isn’t just hunger. It’s also the quality and timing of data.
+And this disconnect is something the government might need to address. But, how
+can it do that, you ask?
+
+One way is to make sure that data reporting gets a makeover and stays on
+schedule.
+
+The government runs multiple surveys to track food consumption, labour and
+health metrics, like the Household Consumption Expenditure Survey and the
+National Family Health Survey. But these surveys rely on samples, and to verify
+their accuracy, a full census
+[https://finshots.in/archive/why-india-cant-afford-a-delayed-census-anymore/],
+which hasn’t been conducted in 13 years, is crucial. Because a comprehensive
+census can help double-check the information, making sure that we have an
+accurate picture of hunger and poverty in the country.
+
+And that’s likely the way to put an end to this GHI fallacy problem once and for
+all. Otherwise, we’ll only be left with an incomplete view, relying on press
+releases and sample surveys, which may not be the best way to confidently
+challenge global metrics like the GHI. What do you think?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20unpacks%20the%20Global%20Hunger%20Index%20(GHI)%20and%20its%20reliability%20as%20an%20indicator.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fis-the-global-hunger-index-ghi-flawed-concern-worldwide-ireland-welthungerhilfe-germany-poverty-malnourishment-children-india]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/h0vvw6] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/is-the-global-hunger-index-ghi-flawed-concern-worldwide-ireland-welthungerhilfe-germany-poverty-malnourishment-children-india&via=finshots&text=A%20story%20that%20unpacks%20the%20Global%20Hunger%20Index%20(GHI)%20and%20its%20reliability%20as%20an%20indicator.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Global Hunger Index [1
+[https://www.globalhungerindex.org/india.html]], Press Information Bureau [2],
+Moneycontrol [3
+[https://www.moneycontrol.com/news/opinion/why-we-should-disregard-the-global-hunger-index-12846243.html]
+], NAAS Report on Limitations of GHI and Way Forward [4
+[https://naas.org.in/policy%20briefs/Policy%20Brief%2012%20-%20Limitations%20of%20Global%20Hunger%20Index.pdf]
+], The Hindu [5
+[https://www.thehindu.com/news/national/explained-understanding-the-global-hunger-index/article66019051.ece]
+]
+
+
+--------------------------------------------------------------------------------
+
+Don't let medical bills break the bank!
+Most Indian families are just one major medical bill away from bankruptcy.
+That’s why having the right health insurance is so important. Whether you’re
+looking for a new plan or want to review your current one, Ditto’s
+IRDAI-certified advisors are here to help.
+
+Click here to book a FREE call [https://ditto.sh/uw20lg] today!
+--===============3570695592787926892==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/1BtEidP40Ycj5dTNYQCTm=
+QFaLz8=3D397"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is the Global Hunger Index flawed?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/GHI_Finshot=
+sV2.jpg" alt=3D"Is the Global Hunger Index flawed? | Finshots Daily Newslet=
+ter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about the Global Hunge=
+r Index (GHI) and whether it=E2=80=99s really a reliable measure of hunger =
+in India.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top=
+:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relative=
+; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: h=
+r--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0=
+.5em 0 0.2em">The Story</h3><p>Hunger isn=E2=80=99t just an empty stomach. =
+It=E2=80=99s the empty plates, the frail bodies and the desperate eyes of t=
+hose who go without food. It=E2=80=99s a hard thing to put into words, let =
+alone measure. But every year, two organisations =E2=80=94 Concern Worldwid=
+e, based in Ireland and Welthungerhilfe, a German non-profit organisation, =
+try to put a number on it.</p><p>They release the Global Hunger Index (GHI)=
+, a report that scores hunger levels across the world using a simple 100-po=
+int scale.</p><p>If a country scores below 20, hunger is considered low to =
+moderate. But as the score inches above 20 and climbs towards 50, it signal=
+s serious to alarming levels of hunger. Anything over 50 means hunger has r=
+eached extreme levels. And this year, India clocked in at 27.3.<sup>1</sup>=
+ It=E2=80=99s a slight improvement from last year's 28.7, but it still puts=
+ India in the =E2=80=98serious=E2=80=99 hunger category.</p><p>And it doesn=
+=E2=80=99t get better when you compare us to our neighbours. India is just =
+slightly ahead of Afghanistan and Pakistan, and far behind China, which boa=
+sts low hunger levels. Bangladesh, Nepal, Myanmar and Sri Lanka all score b=
+etter, sitting in the moderate range. With a rank of 105 out of 127 countri=
+es, India has improved slightly from 111th place last year. But again, it=
+=E2=80=99s not much to cheer about.</p><p>Now, if you=E2=80=99ve been payin=
+g attention, you probably know that the Indian government isn=E2=80=99t exa=
+ctly a fan of this report. For the past two years, it has slammed the GHI f=
+or being flawed and not accurately capturing India=E2=80=99s situation.<sup=
+>2</sup> And while there hasn=E2=80=99t been an official statement this yea=
+r, the criticisms still hold water because the way the GHI is calculated ha=
+sn't changed after all.</p><p>So, it makes you wonder=E2=80=A6 Just how rel=
+iable is the GHI?</p><p>To answer that, we need to understand how the GHI a=
+ctually works. Sure, it=E2=80=99s supposed to measure hunger, but what does=
+ that exactly mean?</p><p>See, hunger here isn=E2=80=99t about those mid-me=
+al cravings or the growl in your stomach before dinner. It=E2=80=99s about =
+a chronic lack of calories, the kind of deprivation that leads to serious h=
+ealth issues. And according to the Food and Agriculture Organization (FAO),=
+ hunger is when someone doesn=E2=80=99t get enough calories to live a healt=
+hy life.</p><p>Now, the GHI uses four key indicators to put a number on hun=
+ger. First, there=E2=80=99s undernourishment or how many people in a popula=
+tion don=E2=80=99t get enough calories to meet basic needs. Then there=E2=
+=80=99s child stunting, which tracks children under five who are too short =
+for their age due to malnutrition. Next is child wasting which looks at kid=
+s who are too thin for their height, again because of severe malnutrition. =
+And finally, there=E2=80=99s child mortality, or the percentage of children=
+ who don=E2=80=99t make it past their fifth birthday.</p><!--kg-card-begin:=
+ image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.fi=
+nshots.app/images/2024/10/GHI_Infogs.jpg" class=3D"kg-image" style=3D"displ=
+ay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto">=
+</figure><!--kg-card-end: image--><p>These indicators don=E2=80=99t just sh=
+ow whether people have enough to eat. They also reflect the broader health =
+and living conditions. But even without us pointing it out, here=E2=80=99s =
+something you might notice. Three out of four indicators =E2=80=94 stunting=
+, wasting and mortality, focus only on children under five. Only undernouri=
+shment looks at the entire population.</p><p>And that might make it seem li=
+ke the GHI leans a little too heavily on child-focused indicators.<sup>3</s=
+up></p><p>Well, that=E2=80=99s the government=E2=80=99s argument too. And i=
+t=E2=80=99s not alone. Experts from the National Academy of Agricultural Sc=
+iences (NAAS) have pointed out that these metrics might not always apply to=
+ a country like India without some adjustments.<sup>4</sup></p><p>To put th=
+ings in perspective, children and adults in India often have smaller body f=
+rames compared to global standards, meaning classifications for height and =
+weight should differ. In fact, across Asia, the cut-off measures for height=
+ and weight are generally lower. So if the GHI uses these metrics without a=
+djusting for regional differences, it might wrongly label children as malno=
+urished just because they don=E2=80=99t fit a global average.</p><p>Another=
+ issue is calorie requirements. The GHI uses a global benchmark of 1,800 ki=
+localories (kcal) to measure hunger. But Indians typically tend to have a l=
+ower Basal Metabolic Rate (BMR), which is the energy we use while resting, =
+and lower Physical Activity Levels (PAL). So for many Indians, a realistic =
+figure might be closer to 1,500 kcal. And that means the GHI could be again=
+ overshooting the hunger problem by using a one-size-fits-all calorie requi=
+rement.</p><p>These criticisms make sense when you consider the broader con=
+text. Because the Indian government has been actively working to improve fo=
+od security, and it's important to take these efforts into account to get a=
+ complete picture of the situation.</p><p>Take the Pradhan Mantri Garib Kal=
+yan Anna Yojana (PMGKAY), for example, one of the world=E2=80=99s largest f=
+ood security programs. It provides free grains to over 80 crore people. Tha=
+t=E2=80=99s 50% more beneficiaries than nearly a decade ago. Even during th=
+e pandemic, the government ramped up its support by increasing foodgrain al=
+locations. Then there=E2=80=99s the Poshan Tracker, launched in 2021 to boo=
+st nutrition for children, pregnant women and lactating mothers. Recognized=
+ by UNICEF and WHO (World Health Organization), the app now supports over 1=
+0 crore people.</p><p>All of this shows that India is making progress in ta=
+ckling hunger and malnutrition.</p><p>But there=E2=80=99s a key question yo=
+u might be missing. Why does a global report on hunger focus so heavily on =
+children under five in the first place?</p><p>Well, the answer lies in the =
+United Nations' Sustainable Development Goals (SDGs). These global goals ai=
+m to address challenges like poverty, inequality and hunger by 2030. And th=
+e GHI indicators align closely with the SDGs, which specifically target hun=
+ger and malnutrition, especially in young children. This is because childre=
+n under five are in a crucial growth phase, and poor nutrition can lead to =
+lifelong health issues. Metrics like stunting, wasting and child mortality =
+offer a clearer picture of whether a country is nurturing its youngest and =
+most vulnerable.<sup>5</sup> Adults, on the other hand, are in a more stabl=
+e phase. They need food to stay healthy, not to grow.</p><p>So, while the G=
+HI might not perfectly represent the entire population, it provides a snaps=
+hot of how a country fares in taking care of that part of its population th=
+at is most at risk. And that, in itself, is telling.</p><p>But despite Indi=
+a's efforts, the data still shows troubling trends. Child wasting remains s=
+tubbornly high at 18% in 2024 compared to 17% in 1999. Even the FAO's data =
+shows a disconnect. Hunger rates fell slightly from 14% during the pandemic=
+ to 13.7% in 2021-23, but that=E2=80=99s still above the pre-pandemic level=
+ of 10% in 2014-16. This means millions more people have been struggling wi=
+th chronic hunger in recent years.</p><p>So, the issue here isn=E2=80=99t j=
+ust hunger. It=E2=80=99s also the quality and timing of data. And this disc=
+onnect is something the government might need to address. But, how can it d=
+o that, you ask?</p><p>One way is to make sure that data reporting gets a m=
+akeover and stays on schedule.</p><p>The government runs multiple surveys t=
+o track food consumption, labour and health metrics, like the Household Con=
+sumption Expenditure Survey and the National Family Health Survey. But thes=
+e surveys rely on samples, and to verify their accuracy, <a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwh=
+y-india-cant-afford-a-delayed-census-anymore%2F/1/01000192b774ca5e-9379cfc9=
+-9d8c-46df-a3e4-5a040fda0989-000000/Jpn0MNpvnv26HCu5BMNjKL1Y-DA=3D397" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">a full census</a>, which hasn=E2=80=99t been conducted in 13 =
+years, is crucial. Because a comprehensive census can help double-check the=
+ information, making sure that we have an accurate picture of hunger and po=
+verty in the country.</p><p>And that=E2=80=99s likely the way to put an end=
+ to this GHI fallacy problem once and for all. Otherwise, we=E2=80=99ll onl=
+y be left with an incomplete view, relying on press releases and sample sur=
+veys, which may not be the best way to confidently challenge global metrics=
+ like the GHI. What do you think?</p><p>Until then=E2=80=A6</p><p><em>Don=
+=E2=80=99t forget to share this story on <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520sto=
+ry%2520that%2520unpacks%2520the%2520Global%2520Hunger%2520Index%2520(GHI)%2=
+520and%2520its%2520reliability%2520as%2520an%2520indicator.%2520https%253A%=
+252F%252Ffinshots.in%252Farchive%252Fis-the-global-hunger-index-ghi-flawed-=
+concern-worldwide-ireland-welthungerhilfe-germany-poverty-malnourishment-ch=
+ildren-india/1/01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000=
+/SDxJHwJb36nZuPHnIS5rS4DrV7E=3D397" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fh0vvw6/1/0100=
+0192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/amWzRm19sUf8Xb3DM3=
+6AazaiqTE=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3F=
+url=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fis-the-global-hunger-index-ghi-fl=
+awed-concern-worldwide-ireland-welthungerhilfe-germany-poverty-malnourishme=
+nt-children-india%26via=3Dfinshots%26text=3DA%2520story%2520that%2520unpack=
+s%2520the%2520Global%2520Hunger%2520Index%2520(GHI)%2520and%2520its%2520rel=
+iability%2520as%2520an%2520indicator./1/01000192b774ca5e-9379cfc9-9d8c-46df=
+-a3e4-5a040fda0989-000000/TINPnChWlD1otdQH87eKAVvw4TM=3D397" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified updates? =
+Dive into Finshots TV, our YouTube channel, where we break down the latest =
+in business and finance into easy-to-understand videos =E2=80=94 just like =
+our newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.c=
+om%2F@finshotstv/1/01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-00=
+0000/zZUSe3arPnPDAn0WbCDAwz6FTRM=3D397" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">here</a> to hit t=
+hat subscribe button and join the Finshots community today!</p><p><em>Story=
+ Sources: Global Hunger Index [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.globalhungerindex.org%2Findia.html/1/01000192b77=
+4ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/FB-Hl8oIM-Hm8JySu65VZ-Qq0=
+To=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">1</a>], Press Information Bureau [2], Moneycont=
+rol [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.moneycontrol.com%2Fnews%2Fopinion%2Fwhy-we-should-disregard-the-global-hun=
+ger-index-12846243.html/1/01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda=
+0989-000000/YcD_tRjJNflaEwGeXGX6T7WXE4Y=3D397" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>], NA=
+AS Report on Limitations of GHI and Way Forward [<a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fnaas.org.in%2Fpolicy%2520briefs%2F=
+Policy%2520Brief%252012%2520-%2520Limitations%2520of%2520Global%2520Hunger%=
+2520Index.pdf/1/01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-00000=
+0/xrKkSgDlUAHvVkX7cPE5Wajypsg=3D397" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">4</a>], The Hindu [<=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehi=
+ndu.com%2Fnews%2Fnational%2Fexplained-understanding-the-global-hunger-index=
+%2Farticle66019051.ece/1/01000192b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0=
+989-000000/k9vedxliq0vDb674W6q9_AZNOJw=3D397" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">5</a>]</em>=
+</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3=
+e9ed; display:block; height:1px; padding:0; position:relative; width:100%; =
+margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"=
+don-t-let-medical-bills-break-the-bank-" style=3D"font-size:26px; font-weig=
+ht:700; margin:0.5em 0 0.2em">Don't let medical bills break the bank!</h3><=
+!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=
+=3D"https://cdn.finshots.app/images/2024/10/Cost-of-Surgeries.jpg" class=3D=
+"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-widt=
+h:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Most Indian f=
+amilies are just one major medical bill away from bankruptcy. That=E2=80=99=
+s why having the right health insurance is so important. Whether you=E2=80=
+=99re looking for a new plan or want to review your current one, Ditto=E2=
+=80=99s IRDAI-certified advisors are here to help.</p><p><a href=3D"https:/=
+/bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Fuw20lg/1/010001=
+92b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/KRVS_kbYDXD66kDQIEcD=
+4XN6__U=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none">Click here to book a FREE call</a> today!<=
+/p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192b774ca5e-9379cfc9-9d8c-46df-a3=
+e4-5a040fda0989-000000/Tyxd_oqYFxnvi7216nQpD-5Jd4U=3D397" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192b774ca5e-9379cfc9-9d8c-46d=
+f-a3e4-5a040fda0989-000000/lzzMHQJBLnEegDrHBQypeqr_fu8=3D397" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000192b7=
+74ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/BKDb0I4bK7u2jckpmYO8iW2i=
+xgk=3D397" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc6004301-1c65-4248-911b-1af400a3305e%2F/1/010001=
+92b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/50TG7Ojcxu5C08APrJOO=
+VYCc55A=3D397" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92b774ca5e-9379cfc9-9d8c-46df-a3e4-5a040fda0989-000000/2rOCzIUMwKuEK598HUNl=
+CioqBfw=3D397" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3570695592787926892==--

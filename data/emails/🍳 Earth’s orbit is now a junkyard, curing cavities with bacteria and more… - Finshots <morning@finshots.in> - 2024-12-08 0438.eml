@@ -1,0 +1,638 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d526:b0:1ce:d89e:f2a5 with SMTP id ih38csp1308728pzb;
+        Sat, 7 Dec 2024 19:38:12 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFS/afXh+cRnYLLOJ5TIzE550eeZ5eb8IVij8j+dLKTqqedTuG/lcUgAQTHHFSRTXzSDqZE
+X-Received: by 2002:ac8:7f56:0:b0:467:54b3:2704 with SMTP id d75a77b69052e-46754b3315dmr42616781cf.16.1733629091956;
+        Sat, 07 Dec 2024 19:38:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733629091; cv=none;
+        d=google.com; s=arc-20240605;
+        b=J5l7j6FH85GePC83z3v8f06PxRLPNqulua5s1RpKy6Mtmi8Hr4l3ShHuI8qRcAiCOx
+         gr1lpBEGchLaKZi4WoopGyScmMP8Kd1fEeFiKcZX2c5CqAaNtx9eYYYe4zWurk0htv9f
+         j1V/lysS9YbpODXdJgMYcBQDMMGZHVURGKex6sKTnQgHdSJEcqenssu4nPynSl+YiBTk
+         ClbiwVt+Gla5JDiorDW0CkNVSndEw0jQkTM5R9LlP8xyzV5vzaoz2rlrWhqNbY3J7kIL
+         kYy7fyboLFxHoP6mrdIMoqHvYDu75K7Z5hmYM9E9wC/u6Buo3VirxYOCBhz5wXKTXn15
+         TujA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=U8nLiws+qhVAk93lkhzV3FCxxl48L+baA8awKnISSIo=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=M4SYJZDgWriuFJiKPjSVZvZP5VYg4fWnM7ST7veShwJblUm4cVoMKzd19kWGKv11r6
+         4mPd3r5IRs39mzcdqsEcgG05NmF7G+8ZnK57v0yUJwX8g/S/KeNiXWiSnWoyUk4XAds1
+         t69/DCMiK8rr7ZjF1ZMkwsmnCsvymuYvT5OSMirC7Q7UXWpGxBlir8Kc+p5SR5Zu+FZm
+         QrCtdtCWCwqoCdVQLxu9TNUNzSjnBiBJn1T0WmmFlvH+br8yDQ+QraKmVAd0evDcbS9i
+         Z7TVoXSOPm1+15Ho80BDvQRtSkmWNe/81GdY0MI6CrVZUWcNgl3pfwT42F2JSxBrrnup
+         3Ijw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GufffLEs;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Df1jPOZH;
+       spf=pass (google.com: domain of 01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@mailer.finshots.in
+Return-Path: <01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id d75a77b69052e-46748f73394si32291221cf.485.2024.12.07.19.38.11
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 07 Dec 2024 19:38:11 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=GufffLEs;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Df1jPOZH;
+       spf=pass (google.com: domain of 01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1733629091;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=pLX0RHf06QeJMsBbOxwAxHrQ8ZV7CVrOTHIvxLpYc3Q=;
+	b=GufffLEsgb/f1TJS6whQ8UrVuB3zQFlNPtkTVmj4iCIdWeAuSoBV/oCDhq0PP8OH
+	3JH7fY387NOU0VRgRDyvjpbO4hCBANQYUfXFTWwJAjmFfiiku8UjYx7D1aA5bn6VJ1V
+	fLDcXrYr3EbB9fzmoCmw/5gsCEv0FYQr/uvaq0to=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1733629091;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=pLX0RHf06QeJMsBbOxwAxHrQ8ZV7CVrOTHIvxLpYc3Q=;
+	b=Df1jPOZHWTbKD5N/mCe91aQlHa5BFRllJhzURvrsfp8xiJeCqSP1vDMdgJB23bGv
+	YrCB9+kuQePL39BfUSHKP1z3iTOIAh2K1SEeZ2+i4V+lm5FmLO0aOeWHF/PQZW4RPtO
+	Xc6UUu+zu/GuLzeWVIUi7WJikQarZyCtfb05HN9w=
+Content-Type: multipart/alternative;
+ boundary="===============3621782388461131780=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Earth=E2=80=99s_orbit_is_now_a_junkyard=2C_curing_cav?=
+ =?utf-8?q?ities_with_bacteria_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 8 Dec 2024 03:38:11 +0000
+Message-ID: <01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.08-23.251.230.211
+
+--===============3621782388461131780==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+It seems humans are done littering the Earth because now we’re busy littering
+space! Yup, the Earth’s orbit is turning into a cosmic junkyard.
+
+It all started in 1957
+[https://www.nhm.ac.uk/discover/what-is-space-junk-and-why-is-it-a-problem.html] 
+when the Soviet Union launched Sputnik 1, the first-ever satellite. Since then,
+we’ve sent thousands of rockets and satellites into orbit.
+
+But here’s the thing. Many of these missions leave behind debris. Failed
+launches, fragments from collisions and even intentionally destroyed satellites
+all add to the clutter. For instance, in 2022, India tested an anti-satellite
+missile (Mission Shakti
+[https://www.space.com/india-anti-satellite-test-significance.html]) in low
+Earth orbit, creating more debris. This sure made us the fourth country capable
+of destroying enemy satellites, after the US, Russia and China. But at what
+cost?
+
+These fragments can be a huge problem as debris can collide and generate even
+more debris, creating a domino effect. And it’s not just big chunks of metal;
+even tiny flecks of paint shed by rockets contribute to the mess. While some
+debris in lower orbits eventually burns up in the atmosphere, others can orbit
+Earth for years together, multiplying the clutter. And with nearly 10,000
+satellites in space, including 3,000 dead ones, and predictions of 20,000 by the
+end of the decade, the risks are skyrocketing.
+
+And it’s not just a safety issue, it’s an economic one too. Space’s orbit is
+vital for communication, navigation and scientific discovery. If it becomes
+unusable, collisions could result in financial damages of over $550 million over
+the next five years.
+
+Companies like SpaceX’s Starlink
+[https://www.moneycontrol.com/science/earths-orbit-may-soon-be-a-danger-zone-know-why-article-12880845.html] 
+are already feeling the heat. Starlink performed nearly 50,000
+collision-avoidance maneuvers in just the first half of 2024, a record high.
+
+That’s exactly why the UN wants governments, space agencies and private
+companies to co-operate with each other and transparently share orbital data
+such as satellite locations, to avoid disasters. But ironically, concerns over
+national security and commercial secrecy are keeping everyone tight-lipped.
+
+So yeah, it looks like we’re great at littering space, but not so great at
+cleaning up. And if this trend continues, future innovations might just hit a
+wall of junk. Literally.
+
+Here's a soundtrack to put you in the mood 🎵
+
+Bending Blinders [https://soundcloud.com/fatyellowmoon/bending-blinders] by Fat
+Yellow Moon (Abhishek Chandran)
+
+Ready to roll?
+
+What caught our eye this week 👀
+
+Will you cure your cavities with bacteria?
+
+How awesome would it be if you could shoo your cavities with a simple mouth
+rinse, right? That’s the promise of a new do-it-yourself (DIY) drug
+[https://optimise.mfm.au/research/genetically-modified-bacteria-prevents-tooth-decay/#:~:text=Lantern%20Bioworks%20has%20developed%20Lumina,aims%20to%20make%20cavities%20obsolete.] 
+that’s making waves. The idea? Replace the cavity-causing bacteria in your mouth
+with a genetically modified version that eats the bad cavities.
+
+And how does that work, you ask?
+
+See, the key culprit behind cavities is Streptococcus mutans, a bacterium that
+produces acid and erodes your enamel and creates cavities. And scientists have
+engineered a version of it that produces alcohol instead of acid. This can
+neutralise the decay process. Once introduced, this engineered bacterium fights
+the harmful ones and claims your mouth as its permanent home. One application,
+and you’re set.
+
+But here’s where things could get tricky
+[https://www.mcgill.ca/oss/article/medical-critical-thinking-technology/reports-death-dental-cavities-are-greatly-exaggerated]
+. This innovation isn’t US Food and Drug Administration (FDA)-approved and
+experts worry about unintended consequences. What happens when these engineered
+microbes migrate to your gut
+[https://undark.org/2024/04/17/brushing-with-bacteria-lumina/?utm_source=chatgpt.com] 
+(a haven for bacteria) and mess with the other bacteria, viruses and fungi in
+there? Could they trigger unforeseen health issues?
+
+We can’t tell for sure. But DIY medicines like these have reignited interest in
+these innovations.
+
+And despite the risks, the drug is gaining popularity among those looking to
+avoid the drill-and-fill dentist routine. Companies and startups are exploring
+ways to bring genetically engineered bacteria directly to consumers, often
+bypassing regulatory pathways by marketing their products as cosmetics
+[https://www.asbmb.org/asbmb-today/science/060924/brushing-w-bacteria-debate-over-gmo-tooth-microbe]
+. It’s a tempting proposition: cure your cavities at home, skip the
+anxiety-inducing dental chair, and call it a day. Even dentists see a silver
+lining, viewing it as a way to tackle one of their least liked tasks.
+
+But let’s think bigger. This isn’t just about healthcare; it could very well be
+about control. In a world dominated by quick fixes, this drug fits neatly into
+the DIY medicine trend, where people want to take their health into their own
+hands. The question always remains at what cost, though? Because
+self-administered treatments often bypass rigorous testing, and could leave
+users as unwitting test subjects.
+
+And there’s a broader question. Could this shift how we think about healthcare
+entirely? If popping a pill can fix a problem, will we devalue preventive
+care—like regular checkups — that catches bigger issues early? Will dentists
+become obsolete, or will their role evolve into something unrecognisable?
+
+You tell us. Would you trust a genetically engineered bacterium to save your
+teeth?
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+December 7, 1909 — Leo Baekeland obtained a patent for the world’s first fully
+synthetic plastic
+
+On this day, Belgian chemist Leo Baekeland secured a patent for Bakelite from
+the United States Patent and Trademark Office
+[https://blog.sciencemuseum.org.uk/bakelite-the-first-synthetic-plastic/]. For
+context, Bakelite was the first-ever 100% man-made plastic.
+
+Some people are born to change the world, and Baekeland was one of them. His
+goal was simple: to find a synthetic alternative to Shellac, a natural product
+widely used in mouldable items
+[https://www.thechemicalengineer.com/features/cewctw-leo-hendrik-baekeland-modern-times/]
+. However, it was costly and labour-intensive to obtain it. Baekeland believed a
+mass-producible alternative, easy to make and synthetic, could be a
+game-changer.
+
+And his vision and experiments worked like magic.
+
+The result was Bakelite, a robust, insoluble and infusible (that which cannot be
+melted) material that could be shaped into just about anything. It could be 
+even
+coloured in various shades
+[https://www.thechemicalengineer.com/features/cewctw-leo-hendrik-baekeland-modern-times/]
+. Plus, it was heat-resistant and non-conductor of electricity, making it
+perfect as an electric insulator. It was durable and was resistant to moisture.
+
+Soon, Bakelite was everywhere. It found application
+[https://www.plasticsnews.com/article/20070809/NEWS/308099999/100-years-later-bakelite-shines]
+s in jewellery, buttons, ashtrays, cutlery handles, doorknobs and most famously,
+radios and telephones. It replaced materials like rubber and Shellac in
+countless products. And by 1944, deservedly earned the nickname “the material of
+a thousand uses”.
+
+But despite its massive success, Bakelite had one drawback. While it could be
+coloured, the fillers made the colours somewhat lacklustre and soupy. And by the
+1940s, brighter, more versatile synthetic polymers began taking over.
+
+Eventually, in 1939, Baekeland sold the Bakelite trademark to Union Carbide
+[https://www.thechemicalengineer.com/features/cewctw-leo-hendrik-baekeland-modern-times/]
+, an American chemical company.
+
+While advanced polymers eventually replaced it, Bakelite will forever be
+remembered as the frontrunner of the plastics industry.
+
+Fun fact: Interestingly, before Bakelite, Baekeland had already made waves with
+another invention — Velox photographic paper
+[https://www.thechemicalengineer.com/features/cewctw-leo-hendrik-baekeland-modern-times/]
+. This invention caught the eye of George Eastman of Eastman Kodak. You remember
+Kodak cameras, right? Baekeland sold the rights for his paper for around one
+million dollars [https://www.britannica.com/biography/Leo-Baekeland], a massive
+fortune at the time.
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winners of our last two weekly quizzes. And the
+winners are…🥁
+
+Mayank Jha. Congratulations! Keep an eye on your inbox and we’ll get in touch
+with you soon to send over your Finshots merch. And for the rest of you, we’ve
+moved the quiz to our weekly wrapup. So make sure you answer all the questions
+correctly by 12 noon on December 14, 2024 (Saturday) and tune in here next week
+to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday! Until then,
+don’t forget to tell us what you thought of today’s newsletter.
+
+📢And yeah, if you’ve noticed, we didn’t have a readers’ recommendation today.
+That’s because, folks, we’ve run out of them. So send us your book, music,
+business movies, documentaries or podcast recommendations. We’ll feature them in
+the newsletter! Just hit reply to this email (or if you’re reading this on the
+web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20earth's%20cluttered%20orbit%2C%20engineered%20bacteria%20fighting%20cavities%20and%20more.%20https%3A%2F%2Fditto.sh%2Fqltflw]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/149hw8] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/s6v21j&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20the%20earth's%20cluttered%20orbit%2C%20engineered%20bacteria%20fighting%20cavities%20and%20more.]
+.
+--===============3621782388461131780==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/HckQ1igk8c9PE16eNz8M2=
+iQOLIk=3D403"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Earth=E2=80=99s orbit is now a junkyard, curing cavi=
+ties with bacteria and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/Cavity-bact=
+eria.jpg" alt=3D"=F0=9F=8D=B3 Earth=E2=80=99s orbit is now a junkyard, curi=
+ng cavities with bacteria and more=E2=80=A6 | Finshots Daily Newsletter" st=
+yle=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>It seems humans are done littering the Earth b=
+ecause now we=E2=80=99re busy littering space! Yup, the Earth=E2=80=99s orb=
+it is turning into a cosmic junkyard.</p><p>It all <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nhm.ac.uk%2Fdiscover%2Fwhat-=
+is-space-junk-and-why-is-it-a-problem.html/1/01000193a4589d8a-f801e9f5-81c1=
+-4a8b-b200-969bbe81561e-000000/p1K-Da0X14PKlLM244n-RKmoCjw=3D403" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">started in 1957</a> when the Soviet Union launched Sputnik 1, the =
+first-ever satellite. Since then, we=E2=80=99ve sent thousands of rockets a=
+nd satellites into orbit.</p><p>But here=E2=80=99s the thing. Many of these=
+ missions leave behind debris. Failed launches, fragments from collisions a=
+nd even intentionally destroyed satellites all add to the clutter. For inst=
+ance, in 2022, India tested an anti-satellite missile (<a href=3D"https://b=
+n9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.space.com%2Findia-anti-s=
+atellite-test-significance.html/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-=
+969bbe81561e-000000/LEY6mYA4l11vzQ1dPQL60yLsvIc=3D403" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Mi=
+ssion Shakti</a>) in low Earth orbit, creating more debris. This sure made =
+us the fourth country capable of destroying enemy satellites, after the US,=
+ Russia and China. But at what cost?</p><p>These fragments can be a huge pr=
+oblem as debris can collide and generate even more debris, creating a domin=
+o effect. And it=E2=80=99s not just big chunks of metal; even tiny flecks o=
+f paint shed by rockets contribute to the mess. While some debris in lower =
+orbits eventually burns up in the atmosphere, others can orbit Earth for ye=
+ars together, multiplying the clutter. And with nearly 10,000 satellites in=
+ space, including 3,000 dead ones, and predictions of 20,000 by the end of =
+the decade, the risks are skyrocketing.</p><p>And it=E2=80=99s not just a s=
+afety issue, it=E2=80=99s an economic one too. Space=E2=80=99s orbit is vit=
+al for communication, navigation and scientific discovery. If it becomes un=
+usable, collisions could result in financial damages of over $550 million o=
+ver the next five years.</p><p>Companies like <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fscience%2Feart=
+hs-orbit-may-soon-be-a-danger-zone-know-why-article-12880845.html/1/0100019=
+3a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/TLg9JjwEjNlqNzyGsFjo0=
+tZyeEY=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">SpaceX=E2=80=99s Starlink</a> are already f=
+eeling the heat. Starlink performed nearly 50,000 collision-avoidance maneu=
+vers in just the first half of 2024, a record high.</p><p>That=E2=80=99s ex=
+actly why the UN wants governments, space agencies and private companies to=
+ co-operate with each other and transparently share orbital data such as sa=
+tellite locations, to avoid disasters. But ironically, concerns over nation=
+al security and commercial secrecy are keeping everyone tight-lipped.</p><p=
+>So yeah, it looks like we=E2=80=99re great at littering space, but not so =
+great at cleaning up. And if this trend continues, future innovations might=
+ just hit a wall of junk. Literally.</p><p><strong>Here's a soundtrack to p=
+ut you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fsoundcloud.com%2Ffatyellowmoon%2Fben=
+ding-blinders/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-00000=
+0/jhwPDCBu9BxYFgQ29JXiCepAg5k=3D403" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">Bending Blinders</a>=
+ by Fat Yellow Moon (Abhishek Chandran)</p><p>Ready to roll?</p><p><strong>=
+What caught our eye this week =F0=9F=91=80</strong></p><p><em>Will you cure=
+ your cavities with bacteria?</em></p><p>How awesome would it be if you cou=
+ld shoo your cavities with a simple mouth rinse, right? That=E2=80=99s the =
+promise of a new <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Foptimise.mfm.au%2Fresearch%2Fgenetically-modified-bacteria-prevent=
+s-tooth-decay%2F%23:~:text=3DLantern%2520Bioworks%2520has%2520developed%252=
+0Lumina,aims%2520to%2520make%2520cavities%2520obsolete./1/01000193a4589d8a-=
+f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/T7WCDW2PPt0uVZYbiUpSjE_dFhM=3D4=
+03" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">do-it-yourself (DIY) drug</a> that=E2=80=99s making w=
+aves. The idea? Replace the cavity-causing bacteria in your mouth with a ge=
+netically modified version that eats the bad cavities.</p><p>And how does t=
+hat work, you ask?</p><p>See, the key culprit behind cavities is Streptococ=
+cus mutans, a bacterium that produces acid and erodes your enamel and creat=
+es cavities. And scientists have engineered a version of it that produces a=
+lcohol instead of acid. This can neutralise the decay process. Once introdu=
+ced, this engineered bacterium fights the harmful ones and claims your mout=
+h as its permanent home. One application, and you=E2=80=99re set.</p><p>But=
+ here=E2=80=99s where things could get <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.mcgill.ca%2Foss%2Farticle%2Fmedical-crit=
+ical-thinking-technology%2Freports-death-dental-cavities-are-greatly-exagge=
+rated/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/jM0qZK=
+YopnnIxfJ0Uk65jXt98SM=3D403" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">tricky</a>. This innovation =
+isn=E2=80=99t US Food and Drug Administration (FDA)-approved and experts wo=
+rry about unintended consequences. What happens when these engineered micro=
+bes migrate to your <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fundark.org%2F2024%2F04%2F17%2Fbrushing-with-bacteria-lumina%2F%=
+3Futm_source=3Dchatgpt.com/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bb=
+e81561e-000000/gBzDHiiEE4urT3tE_sRBnZa2RqY=3D403" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">gut</a>=
+ (a haven for bacteria) and mess with the other bacteria, viruses and fungi=
+ in there? Could they trigger unforeseen health issues?</p><p>We can=E2=80=
+=99t tell for sure. But DIY medicines like these have reignited interest in=
+ these innovations.</p><p>And despite the risks, the drug is gaining popula=
+rity among those looking to avoid the drill-and-fill dentist routine. Compa=
+nies and startups are exploring ways to bring genetically engineered bacter=
+ia directly to consumers, often bypassing regulatory pathways by marketing =
+their products <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.asbmb.org%2Fasbmb-today%2Fscience%2F060924%2Fbrushing-w-bacteria=
+-debate-over-gmo-tooth-microbe/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-9=
+69bbe81561e-000000/VFy3hPPjsTjRL5_ihYmoytbNjC4=3D403" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">as =
+cosmetics</a>. It=E2=80=99s a tempting proposition: cure your cavities at h=
+ome, skip the anxiety-inducing dental chair, and call it a day. Even dentis=
+ts see a silver lining, viewing it as a way to tackle one of their least li=
+ked tasks.</p><p>But let=E2=80=99s think bigger. This isn=E2=80=99t just ab=
+out healthcare; it could very well be about control. In a world dominated b=
+y quick fixes, this drug fits neatly into the DIY medicine trend, where peo=
+ple want to take their health into their own hands. The question always rem=
+ains at what cost, though? Because self-administered treatments often bypas=
+s rigorous testing, and could leave users as unwitting test subjects.</p><p=
+>And there=E2=80=99s a broader question. Could this shift how we think abou=
+t healthcare entirely? If popping a pill can fix a problem, will we devalue=
+ preventive care=E2=80=94like regular checkups =E2=80=94 that catches bigge=
+r issues early? Will dentists become obsolete, or will their role evolve in=
+to something unrecognisable?</p><p>You tell us. Would you trust a genetical=
+ly engineered bacterium to save your teeth?</p><p><strong>Infographic =F0=
+=9F=93=8A</strong></p><!--kg-card-begin: image--><figure class=3D"kg-card k=
+g-image-card"><img src=3D"https://cdn.finshots.app/images/2024/12/UPI.png" =
+class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; =
+max-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p><stro=
+ng>This Day in Financial History =F0=9F=93=9C</strong></p><p><em>December 7=
+, 1909 </em><strong>=E2=80=94 </strong><em>Leo Baekeland obtained a patent =
+for the world=E2=80=99s first fully synthetic plastic</em></p><p>On this da=
+y, Belgian chemist Leo Baekeland secured a patent for Bakelite from the <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fblog.scienc=
+emuseum.org.uk%2Fbakelite-the-first-synthetic-plastic%2F/1/01000193a4589d8a=
+-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/E2VIkWEve6JzSkzynhztKzjjrc0=3D=
+403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">United States Patent and Trademark Office</a>. For c=
+ontext, Bakelite was the first-ever 100% man-made plastic.</p><p>Some peopl=
+e are born to change the world, and Baekeland was one of them. His goal was=
+ simple: to find a synthetic alternative to Shellac, a natural product wide=
+ly used in <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.thechemicalengineer.com%2Ffeatures%2Fcewctw-leo-hendrik-baekeland-mo=
+dern-times%2F/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-00000=
+0/IKzKhwwdWXPtvTtYdwFFB8ndKto=3D403" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">mouldable items</a>.=
+ However, it was costly and labour-intensive to obtain it. Baekeland believ=
+ed a mass-producible alternative, easy to make and synthetic, could be a ga=
+me-changer.</p><p>And his vision and experiments worked like magic.</p><p>T=
+he result was Bakelite, a robust, insoluble and infusible (that which canno=
+t be melted) material that could be shaped into just about anything. It cou=
+ld be <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.thechemicalengineer.com%2Ffeatures%2Fcewctw-leo-hendrik-baekeland-modern-=
+times%2F/2/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/nQ9=
+5nZY9FltzQaldwJJUTxTP334=3D403" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">even coloured in various =
+shades</a>. Plus, it was heat-resistant and non-conductor of electricity, m=
+aking it perfect as an electric insulator. It was durable and was resistant=
+ to moisture.</p><p>Soon, Bakelite was everywhere. It <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.plasticsnews.com%2Farticl=
+e%2F20070809%2FNEWS%2F308099999%2F100-years-later-bakelite-shines/1/0100019=
+3a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/R9GHYv7C5pP9vrYZQSVXY=
+brl6xs=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">found application</a>s in jewellery, button=
+s, ashtrays, cutlery handles, doorknobs and most famously, radios and telep=
+hones. It replaced materials like rubber and Shellac in countless products.=
+ And by 1944, deservedly earned the nickname =E2=80=9Cthe material of a tho=
+usand uses=E2=80=9D.</p><p>But despite its massive success, Bakelite had on=
+e drawback. While it could be coloured, the fillers made the colours somewh=
+at lacklustre and soupy. And by the 1940s, brighter, more versatile synthet=
+ic polymers began taking over.</p><p>Eventually, in 1939, <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thechemicalengineer.c=
+om%2Ffeatures%2Fcewctw-leo-hendrik-baekeland-modern-times%2F/3/01000193a458=
+9d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/6WcTWsfou4bgjtz25oGJqy9kzb=
+o=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">Baekeland sold the Bakelite trademark to Union C=
+arbide</a>, an American chemical company.</p><p>While advanced polymers eve=
+ntually replaced it, Bakelite will forever be remembered as the frontrunner=
+ of the plastics industry.</p><p><em>Fun fact:</em> Interestingly, before B=
+akelite, Baekeland had already made waves with another invention =E2=80=94 =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thec=
+hemicalengineer.com%2Ffeatures%2Fcewctw-leo-hendrik-baekeland-modern-times%=
+2F/4/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/vO3dNZHCU=
+lI8U1b4MDzUguYSi8U=3D403" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">Velox photographic paper</a>. T=
+his invention caught the eye of George Eastman of Eastman Kodak. You rememb=
+er Kodak cameras, right? Baekeland <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.britannica.com%2Fbiography%2FLeo-Baekeland/1=
+/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/dGq4qTvQ6WvqL=
+FUguXwJTcP_pfQ=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">sold the rights for his paper for a=
+round one million dollars</a>, a massive fortune at the time.</p><h3 id=3D"=
+finshots-weekly-quiz-" style=3D"font-size:26px; font-weight:700; margin:0.5=
+em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</h3><p>It=E2=80=99s time to a=
+nnounce the winners of our last two weekly quizzes. And the winners are=E2=
+=80=A6=F0=9F=A5=81</p><p><strong>Mayank Jha</strong>. Congratulations! Keep=
+ an eye on your inbox and we=E2=80=99ll get in touch with you soon to send =
+over your Finshots merch. And for the rest of you, we=E2=80=99ve moved the =
+quiz to our weekly wrapup. So make sure you answer all the questions correc=
+tly by 12 noon on December 14, 2024 (Saturday) and tune in here next week t=
+o check if you got lucky.</p><p>Anyway, that=E2=80=99s it from us this week=
+. We=E2=80=99ll see you next Sunday! Until then, don=E2=80=99t forget to te=
+ll us what you thought of today=E2=80=99s newsletter.</p><p>=F0=9F=93=A2<st=
+rong>And yeah, if you=E2=80=99ve noticed, we didn=E2=80=99t have a readers=
+=E2=80=99 recommendation today. That=E2=80=99s because, folks, we=E2=80=99v=
+e run out of them.</strong> So send us your book, music, business movies, d=
+ocumentaries or podcast recommendations. We=E2=80=99ll feature them in the =
+newsletter! Just hit reply to this email (or if you=E2=80=99re reading this=
+ on the web, drop us a message: <a href=3D"mailto:morning@finshots.in" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">morning@finshots.in</a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><=
+p><em>Don=E2=80=99t forget to share this edition on <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=
+=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520ab=
+out%2520the%2520earth's%2520cluttered%2520orbit%252C%2520engineered%2520bac=
+teria%2520fighting%2520cavities%2520and%2520more.%2520https%253A%252F%252Fd=
+itto.sh%252Fqltflw/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-=
+000000/EyM_j2DN2rCM_CowjPl7F2WdtdE=3D403" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <=
+a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linke=
+din.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F149hw8/=
+1/01000193a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/61PrKq7KWWOc=
+jqz6DOZQtlC7QNk=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftw=
+eet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fs6v21j%26via=3Dfinshots%26text=3DA%2520S=
+unny%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520th=
+e%2520earth's%2520cluttered%2520orbit%252C%2520engineered%2520bacteria%2520=
+fighting%2520cavities%2520and%2520more./1/01000193a4589d8a-f801e9f5-81c1-4a=
+8b-b200-969bbe81561e-000000/dZzR6PUyq2zF2D4zhlNyT-Tajfk=3D403" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">X</a>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193a4589d8a-f801e9f5-81c1-4a8b-b2=
+00-969bbe81561e-000000/KdV8nhPreyP1DYXdgEB-nbr07mc=3D403" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193a4589d8a-f801e9f5-81c1-4a8=
+b-b200-969bbe81561e-000000/7RucHppUFUaU-ldT-b3z7movwtU=3D403" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193a4=
+589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/9R-yrxF7eatfRa9zF3w6D4RA=
+hp8=3D403" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fbbbfcf2d-fa7f-4082-af7d-ad6d5b03ecc6%2F/1/010001=
+93a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/1xCBacg0uudCRwQC-dLc=
+nRBrzTA=3D403" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+93a4589d8a-f801e9f5-81c1-4a8b-b200-969bbe81561e-000000/ib7JVWTFdIC8yjhzwb11=
+KYC6xBY=3D403" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3621782388461131780==--

@@ -1,0 +1,570 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3216:b0:218:386f:fb9d with SMTP id hl22csp2353140pzc;
+        Tue, 5 Aug 2025 20:36:54 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHsNpUaJn9LzJy9rX8pALfMlVF8+L3AOKLlBYqSkN24089GQXyfd+oQCf5pLIIhtqSBqVcA
+X-Received: by 2002:a05:6214:230c:b0:707:43cd:4a63 with SMTP id 6a1803df08f44-7097ae6387emr13719436d6.18.1754451414348;
+        Tue, 05 Aug 2025 20:36:54 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1754451414; cv=none;
+        d=google.com; s=arc-20240605;
+        b=MuXVRZgBsCZs+L1i9Fj+O6ONmOb3LDWc9pv0aIQ0bNN64a/ju7hux90jQVkiKGvGDB
+         8nP49PLbR+wyHP3pzWBSPvlmjkGFTF9vyG4vw5U9L8jbOqyeo9A8roVKxFxl2lop+jxa
+         7C83vAcbKBvGR65q6HmqC0DLkiiDXinAKFFDSHs+P7wHyyJ3/Mv/TQnTRzoP2a8kkzvq
+         x6s8APYOJ0XHa8KsV+GJX5h+qy93y3tKD4d2xr8rirrIFfuSNtdrrAFNnUOHsVddgiQw
+         qXRLRnYzfc9lBXHDeTe2TtDwMxYBGMKbRxUIoR1dLTR7apYtCzq045JWEx/353fAPrai
+         Gfeg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=iWhKhvlQm5H8afaMQ7CG/maEDpWMEoPAB1QwKc3Cbeo=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=YDLHXC9zscGKq1sOMYi+8Vj+quPbXeO72GaH5HCBXwwFWaIQvcd+UewwuJ+E3I2hSr
+         lozksd3S3BATq6ybI19kZ0MXj1GTns20xLEur9ZniRc1xB+/LS8I7jqYgWUSr4ofhUDr
+         60bSD1f3lstnkPhoRVmviExb/3qujroyL8PfbVGu1wtftKBm/VDuQADXfAZ/4YKfhaBX
+         YLHCBS7R7VukyA2kSo+rYX/Tj6gy0rtUFKf5rVHPudRKo397SzJzfedm3fF8lEdBXuAx
+         SuOWiGiPFK7N+H96nDuO8mXr76M8LMhx5Z82JAqf9a/+5ZAMw1zONJ8vKPxUXMOB3AKr
+         baRA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=uNfkbbs7;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=BxGHThic;
+       spf=pass (google.com: domain of 010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@mailer.finshots.in designates 54.240.11.8 as permitted sender) smtp.mailfrom=010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@mailer.finshots.in
+Return-Path: <010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@mailer.finshots.in>
+Received: from a11-8.smtp-out.amazonses.com (a11-8.smtp-out.amazonses.com. [54.240.11.8])
+        by mx.google.com with ESMTPS id 6a1803df08f44-70976c87e70si8392226d6.899.2025.08.05.20.36.54
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 05 Aug 2025 20:36:54 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@mailer.finshots.in designates 54.240.11.8 as permitted sender) client-ip=54.240.11.8;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=uNfkbbs7;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=BxGHThic;
+       spf=pass (google.com: domain of 010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@mailer.finshots.in designates 54.240.11.8 as permitted sender) smtp.mailfrom=010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1754451413;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=jXxMjdBWlKOYeu8ya5oC03pdwmddfA/g0vtx+XhougU=;
+	b=uNfkbbs7BIvN71uDAYlwf7XxrrCf1frgwK73plRJgbHpX61DavNJHTDvw5eLFzg/
+	wvd4q59ID0qwvd81p2U1u6YNWtukpCiRjQIYkVL/JqywUDpMJ0ISfD6MhGHan1Pt4Av
+	f7Ut6csjgPIPOmS+AA3pCCssn6ehtEByX23Qj0Ps=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1754451413;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=jXxMjdBWlKOYeu8ya5oC03pdwmddfA/g0vtx+XhougU=;
+	b=BxGHThic3sUt5SZdp5onLnWsuGDY+VCokIvqVdEQCpwA5DYhllkJod2INWk3Va00
+	YjumgG58q+aybIr+9ErN5caxCQKtTY/kjJ+Rr/ldEIYoNr43gnDV4OstKk9XZB23Nnk
+	5aaCrdyXnJetlKXfvo+h13vxFpST4A8hW+hK8BEI=
+Content-Type: multipart/alternative;
+ boundary="===============5913340908560489090=="
+MIME-Version: 1.0
+Subject: The JSW Cement IPO. Can going green cement the gains?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 6 Aug 2025 03:36:53 +0000
+Message-ID: <010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.08.06-54.240.11.8
+
+--===============5913340908560489090==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots we take a look at the JSW Cement IPO which opens for subscription tomorrow and closes on 11th August.
+
+
+The Story
+
+If you ask investors to name sectors they’re bullish on, you’ll hear the usual suspects. Tech, EVs, infra, maybe even green energy.
+
+Cement is not usually at the top of the list. But it probably should be because nothing quite captures India’s growth story like cement. Every skyscraper, highway, bridge or metro line begins with it. It’s the base layer of the industrial boom we’re witnessing.
+
+And that’s why Sajjan Jindal, the man behind the JSW empire, started quietly laying the groundwork for his cement play back in 2006 with JSW Cement. Demand for housing and road construction was booming; global players were entering the space and local majors were partnering. And the timing may not have looked like a headline-grabber, but it gave JSW a headstart in building a low-cost, backward-integrated supply chain.
+
+Come back to today and JSW Cement is headed for the public markets. It’s raising ₹3,600 crores through its IPO. Of this, ₹1,600 crores will go into JSW Cement itself to fund expansion and repay debt. The remaining ₹2,000 crores is early investors like Apollo Global and SBI selling their stake through an Offer for Sale (OFS).
+
+But before we get into the IPO, let’s take a look at why cement is a capital-heavy, commodity business.
+
+It starts with digging. You need mines to extract limestone. This raw material is then crushed and fired in massive tankers called kilns at 1,400℃ to form hard stones called clinkers. Then the clinkers are cooled, blended with gypsum and ground into the fine grey powder we call cement.
+
+Now think about that entire process and you’ll know that the biggest cost drivers could be fuel (about 30%) freight (25%) and raw materials (20%).
+
+And since cement is bulky, it’s highly regional and expensive to transport. Plants are usually set up near limestone mines. And once cement is produced, it has to be sold within a 200–300 km radius to stay profitable. That’s why cement companies don’t just scale nationwide overnight. They do it cluster by cluster, in a hub-and-spoke model. And that’s also why most players are dominant in specific zones.
+
+Then there’s pricing. If demand softens (it does as cement is also seasonal) or a new plant dumps excess supply in your region, prices tank. And without pricing power, if one company slashes rates, everyone follows. Customers don’t care who made the cement, just what it costs.
+
+So slice it anyway, but if the costs shoot up, margins shrink fast. And since building a new cement plant can cost thousands of crores, returns take years to show up.
+
+That’s the kind of tough business JSW Cement is in.
+
+It’s still a young but mid-sized player, with around 21 million tonnes per annum (mtpa) of cement grinding capacity across South, East, and West India. That’s nearly one-tenth the size of UltraTech (the largest Indian cement player) and about 3% of the total industry size. A tiny share, for sure. But it wants to double that to around 42 mtpa by FY27 and become a pan-India force.
+
+How? By betting big on what it calls “green cement”.
+
+You see, cement production is one of the dirtiest businesses in the world. In India, it’s responsible for 7-9% of total CO₂ emissions.
+
+And here’s something we didn’t tell you earlier. Cement comes in different forms, thanks to its blending process. These are variants like PSC (Portland Slag Cement), PPC (Pozzolana), PCC (Composite) and GGBS (Ground Granulated Blast Furnace Slag). That last one — GGBS, is a big deal. It’s made using steel and iron plant waste (slag) instead of limestone. And thanks to its group company JSW Steel, JSW Cement has easy access to this raw material.
+
+In fact, it’s India’s largest GGBS producer with an 84% market share and green variants form about 70% of its total cement volumes.
+
+That’s a big win. Because it lowers emissions, cuts raw material costs, and positions the company for future demand from green-conscious buyers. And this tilt is what the company believes sets it apart.
+
+It also claims the lowest CO₂ intensity among all players. And that’s important since India’s cement regulations are evolving. Sustainability won’t be a choice in a few years but the default. And JSW Cement wants to build that reputation early.
+
+But you see, green doesn’t always mean profitable.
+
+The company’s FY25 results show a clear crack. It posted a loss of ₹164 crores, down from a profit of ₹131 crores in the previous year. Revenues have stayed flat since FY23 at around ₹6,000 crores and profit margins have shrunk.
+
+If you’re wondering why, well, to begin with, most of its operations are concentrated in the South and West, where it’s still trying to grab market share from entrenched giants like UltraTech and Adani’s Ambuja–ACC.
+
+It doesn’t have national pricing power yet (which it is trying to capture by expanding in the North). In FY25, its realisation of ₹225 per 50 kg cement bag sold was lower than the Indian-average of about ₹263 per bag. So when input costs spiked last year, especially fuel and freight, it couldn’t pass them on to consumers. And cement demand in the region where it’s present didn’t grow as expected, so realisations dropped.
+
+Plus, all this happened just as the company is doubling down on expansion. It’s setting up plants, entering new regions, and building logistics networks. These are upfront capital expenditures, or the costs where benefits come later.
+
+One big chunk of the IPO proceeds — ₹800 crore, will go toward building a new plant in Nagaur, Rajasthan, its first foray into North India. But that money will only be used in FY26 and FY27. So, to keep construction on schedule, JSW Cement has already borrowed ₹2,100 crores from Axis and Union Bank (at nearly 8.8% interest cost).
+
+Which means even after IPO repayments, debt will remain elevated. And that’s a concern since the company already has ₹6,122 crores in total debt. So, if demand doesn’t pick up fast enough, or margins stay tight, interest burdens could pinch further.
+
+Also, JSW Cement’s Return on Equity (RoE) is barely above 2%. Lower than peers and also low compared to its interest costs.
+
+In other words, you’re paying a premium for future potential, not current performance.
+
+So, is that a good bet?
+
+Well, that depends on your outlook.
+
+JSW Cement has grown volumes and capacity faster than most peers over the past decade. It has access to captive raw materials and ports. It has built credibility in ESG-focused circles. And it’s entering large, high-demand markets like UP, MP, Punjab and Rajasthan, which are seeing a surge in real estate and public works.
+
+Valuation wise, it’s hard to value a cement company that has posted losses. So instead of profits, let’s look at EV/EBITDA — a ratio that compares a company’s enterprise value (EV) to its operating profits before interest and depreciation. 
+
+Think of Enterprise Value as the true cost to buy the whole company. It’s like asking: “What would it cost to take over this business completely, liabilities and all?” It’s a cleaner way to compare capital-heavy businesses like cement, because it focuses on cash operating profits before accounting complexities kick in. At the upper price band of ₹147/share, the IPO values the company at roughly 20,000 crores. That’s about 23x its EBITDA — same as the industry average, but at a premium when you account for its peers’ higher margins and scale.
+
+Meanwhile, recent share acquisitions by the promoter group were done at a significantly lesser price just a few months ago.
+
+Besides, we haven’t talked about the assets yet. Another way to judge a company like this is to check how efficiently it’s using the capacity it already has. Think of it like a restaurant. If your kitchen can make 100 meals a day but you’re only serving 60, you’re not sweating the asset enough. For JSW Cement, grinding capacity utilisation has dropped to 63% in FY25, down from 67% last year. That’s also lower than the Indian cement industry average of 72%.
+
+So what should you make of it?
+
+This IPO is a story of ambition. Of building something big, green and durable in one of India’s toughest sectors. Of going from regional player to national force. But it’s also a story where a lot depends on timing, execution, indebtedness and market discipline.
+
+If JSW Cement pulls it off, it could become a powerful, ESG-friendly compounder in India’s next growth phase. If it doesn’t, the weight of debt and competition could drag down returns.
+
+So if you’re betting on India’s infra growth and green push, it’s a fair proxy worth taking a closer look at. But don’t expect instant gains. This isn’t a fast mover. It’s a slow, cyclical compounder where execution, not hype, drives returns.
+
+And only time will tell if the company can change that significantly.
+
+Until then…
+
+If this story helped you understand the cement sector or JSW Cement's business better, share it with your friends, family or even strangers on WhatsApp, LinkedIn and X, so they can decode it too.
+
+
+🔊Introducing Pitch Perfect 2025!
+
+If you've been following us for a while, you know our story didn't begin in a corporate boardroom. It started in a college dorm room with 3 broke students who chose to skip placements and chase something bigger.
+
+That something was Finshots.
+
+Today, Finshots reaches over 500,000 readers, and through Ditto, we've empowered 800,000+ Indians to make smarter insurance decisions.
+
+Now, we're looking for the next game-changing idea to back.
+
+Introducing Pitch Perfect 2025 – a flagship startup pitch challenge powered by Zerodha.
+
+So, if you've got a BIG idea that could help Indians get better with money, pitch it to us!
+
+What's at stake:
+
+✅₹10,00,000 in prizes
+✅Potential funding from Zerodha Rainmatter
+✅All-expenses-paid trip to Bangalore to pitch directly to Nithin Kamath and industry veterans
+
+Ready? 👉Apply Now!
+--===============5913340908560489090==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+87d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/c41SzQOaJgMgKC1QCc6NL=
+dH4fRA=3D437"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The JSW Cement IPO. Can going green cement the gains?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/08/JSW-IPOV2.j=
+pg" alt=3D"The JSW Cement IPO. Can going green cement the gains? | Finshots=
+ Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots we take a look at </em><a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.jswcement.in%2Fpdf%2Foffer-documents%2F=
+JSW%2520Cement%2520-%2520Red%2520Herring%2520Prospectus.pdf/1/010001987d740=
+b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/j3d51VmHL0za81CN0PWe1tC_1go=
+=3D437" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+><u>the JSW Cement IPO</u></em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))"> which opens for subscription tomorrow and closes on 11<sup>th</s=
+up> August.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; di=
+splay:block; height:1px; padding:0; position:relative; width:100%; margin:2=
+0px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:=
+26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">The Story</strong></h3><p>If you ask investors to n=
+ame sectors they=E2=80=99re bullish on, you=E2=80=99ll hear the usual suspe=
+cts. Tech, EVs, infra, maybe even green energy.</p><p>Cement is not usually=
+ at the top of the list. But it probably should be because nothing quite ca=
+ptures India=E2=80=99s growth story like cement. Every skyscraper, highway,=
+ bridge or metro line begins with it. It=E2=80=99s the base layer of the in=
+dustrial boom we=E2=80=99re witnessing.</p><p>And that=E2=80=99s why Sajjan=
+ Jindal, the man behind the JSW empire, started quietly laying the groundwo=
+rk for his cement play back in 2006 with JSW Cement. Demand for housing and=
+ road construction was booming; global players were entering the space and =
+local majors were partnering. And the timing may not have looked like a hea=
+dline-grabber, but it gave JSW a headstart in building a low-cost, backward=
+-integrated supply chain.</p><p>Come back to today and JSW Cement is headed=
+ for the public markets. It=E2=80=99s raising <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fzerodha.com%2Fipo%2F396844%2Fjsw-ceme=
+nt%2F/1/010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/tkocgN=
+KdpmEo2HPE9i0RStGdl2w=3D437" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B93,600 crores</u>=
+</a> through its IPO. Of this, =E2=82=B91,600 crores will go into JSW Cemen=
+t itself to fund expansion and repay debt. The remaining =E2=82=B92,000 cro=
+res is early investors like Apollo Global and SBI selling their stake throu=
+gh an Offer for Sale (OFS).</p><p>But before we get into the IPO, let=E2=80=
+=99s take a look at why cement is a capital-heavy, commodity business.</p><=
+p>It starts with digging. You need mines to extract limestone. This raw mat=
+erial is then crushed and fired in massive tankers called kilns at 1,400=E2=
+=84=83 to form hard stones called clinkers. Then the clinkers are cooled, b=
+lended with gypsum and ground into the fine grey powder we call cement.</p>=
+<p>Now think about that entire process and you=E2=80=99ll know that the big=
+gest cost drivers could be fuel (about 30%) freight (25%) and raw materials=
+ (20%).</p><p>And since cement is bulky, it=E2=80=99s highly regional and e=
+xpensive to transport. Plants are usually set up near limestone mines. And =
+once cement is produced, it has to be sold within a 200=E2=80=93300 km radi=
+us to stay profitable. That=E2=80=99s why cement companies don=E2=80=99t ju=
+st scale nationwide overnight. They do it cluster by cluster, in a hub-and-=
+spoke model. And that=E2=80=99s also why most players are dominant in speci=
+fic zones.</p><p>Then there=E2=80=99s pricing. If demand softens (it does a=
+s cement is also seasonal) or a new plant dumps excess supply in your regio=
+n, prices tank. And without pricing power, if one company slashes rates, ev=
+eryone follows. Customers don=E2=80=99t care who made the cement, just what=
+ it costs.</p><p>So slice it anyway, but if the costs shoot up, margins shr=
+ink fast. And since building a new cement plant can cost thousands of crore=
+s, returns take years to show up.</p><p>That=E2=80=99s the kind of tough bu=
+siness JSW Cement is in.</p><p>It=E2=80=99s still a young but mid-sized pla=
+yer, with around 21 million tonnes per annum (mtpa) of cement grinding capa=
+city across South, East, and West India. That=E2=80=99s nearly one-tenth th=
+e size of UltraTech (the largest Indian cement player) and about 3% of the =
+total industry size. A tiny share, for sure. But it wants to double that to=
+ around 42 mtpa by FY27 and become a pan-India force.</p><p>How? By betting=
+ big on what it calls =E2=80=9Cgreen cement=E2=80=9D.</p><p>You see, cement=
+ production is one of the dirtiest businesses in the world. In India, it=E2=
+=80=99s responsible for 7-9% of total CO=E2=82=82 emissions.</p><p>And here=
+=E2=80=99s something we didn=E2=80=99t tell you earlier. Cement comes in di=
+fferent forms, thanks to its blending process. These are variants like PSC =
+(Portland Slag Cement), PPC (Pozzolana), PCC (Composite) and GGBS (Ground G=
+ranulated Blast Furnace Slag). That last one =E2=80=94 GGBS, is a big deal.=
+ It=E2=80=99s <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.jswcement.in%2Fpdf%2Fuse-of-ggbs-as-green-building-materials-blog=
+-engineers.pdf/1/010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-0000=
+00/DCH1yNJ_v3jguuvNNIDZ_dK9Wfs=3D437" rel=3D"noreferrer" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+made using steel and iron plant waste</a> (slag) instead of limestone. And =
+thanks to its group company JSW Steel, JSW Cement has easy access to this r=
+aw material.</p><figure class=3D"kg-card kg-image-card kg-card-hascaption">=
+<img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXfPoQT2Luw5Z2Gq=
+_rkQms2rtDuhTrIEteYuomeV4Ifuxb-ghoIWaaFtvRZ_V92sLU-zDn4xxXgoLsGVFnt3JfSb5Ja=
+GTgTSLiVkcWl8ua8dASa24RwyDjBgAL6vYKJRIVTPXMcQJw?key=3DiLSsu3rZHwUWWj0XW-FS9=
+A" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"603" height=3D"aut=
+o" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"=
+><figcaption style=3D"font-size:0.8em"><span style=3D"white-space: pre-wrap=
+;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.jswcement.in%2Fpdf%2Foffer-documents%2FJSW%2520Cement%2520-%2=
+520Red%2520Herring%2520Prospectus.pdf/2/010001987d740b18-4dce4b3d-7be6-4089=
+-898e-eda3cf2cba91-000000/BKks0QOkdU0SAaFElvVlqpmIEsk=3D437"><u><span class=
+=3D"underline" style=3D"white-space: pre-wrap;">Company RHP</span></u></a><=
+/figcaption></figure><p>In fact, it=E2=80=99s India=E2=80=99s largest GGBS =
+producer with an 84% market share and green variants form about 70% of its =
+total cement volumes.</p><p>That=E2=80=99s a big win. Because it lowers emi=
+ssions, cuts raw material costs, and positions the company for future deman=
+d from green-conscious buyers. And this tilt is what the company believes s=
+ets it apart.</p><p>It also claims the lowest CO=E2=82=82 intensity among a=
+ll players. And that=E2=80=99s important since India=E2=80=99s cement regul=
+ations are evolving. Sustainability won=E2=80=99t be a choice in a few year=
+s but the default. And JSW Cement wants to build that reputation early.</p>=
+<p>But you see, green doesn=E2=80=99t always mean profitable.</p><p>The com=
+pany=E2=80=99s FY25 results show a clear crack. It posted a loss of =E2=82=
+=B9164 crores, down from a profit of =E2=82=B9131 crores in the previous ye=
+ar. Revenues have stayed flat since FY23 at around =E2=82=B96,000 crores an=
+d profit margins have shrunk.</p><p>If you=E2=80=99re wondering why, well, =
+to begin with, most of its operations are concentrated in the South and Wes=
+t, where it=E2=80=99s still trying to grab market share from entrenched gia=
+nts like UltraTech and Adani=E2=80=99s Ambuja=E2=80=93ACC.</p><p>It doesn=
+=E2=80=99t have national pricing power yet (which it is trying to capture b=
+y expanding in the North). In FY25, its realisation of =E2=82=B9225 per 50 =
+kg cement bag sold was lower than the Indian-average of about =E2=82=B9263 =
+per bag. So when input costs spiked last year, especially fuel and freight,=
+ it couldn=E2=80=99t pass them on to consumers. And cement demand in the re=
+gion where it=E2=80=99s present didn=E2=80=99t grow as expected, so realisa=
+tions dropped.</p><p>Plus, all this happened just as the company is doublin=
+g down on expansion. It=E2=80=99s setting up plants, entering new regions, =
+and building logistics networks. These are upfront capital expenditures, or=
+ the costs where benefits come later.</p><figure class=3D"kg-card kg-image-=
+card kg-card-hascaption"><img src=3D"https://lh7-rt.googleusercontent.com/d=
+ocsz/AD_4nXcozj8OyepiZ8-IKTGJxWlutQnmP9WQnuQ8ISlb3IGb-omtlrzWWQUxY-6wLfncA8=
+9OeecwxMh5Xh1tJzKNGe3zrbMgf8fHDXAGWGBKmR0UYiC_3sJmHdMm77pfIlVPSqYutzZW?key=
+=3DiLSsu3rZHwUWWj0XW-FS9A" class=3D"kg-image" alt=3D"" loading=3D"lazy" wid=
+th=3D"603" height=3D"auto" style=3D"display:block; height:auto; margin:1.5e=
+m auto; max-width:700px"><figcaption style=3D"font-size:0.8em"><span style=
+=3D"white-space: pre-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.jswcement.in%2Fpdf%2Foffer-documents=
+%2FJSW%2520Cement%2520-%2520Red%2520Herring%2520Prospectus.pdf/3/010001987d=
+740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/EZbk8wyqptw0RW33yDZgcQp4=
+I9E=3D437"><u><span class=3D"underline" style=3D"white-space: pre-wrap;">Co=
+mpany RHP</span></u></a></figcaption></figure><p>One big chunk of the IPO p=
+roceeds =E2=80=94 =E2=82=B9800 crore, will go toward building a new plant i=
+n Nagaur, Rajasthan, its first foray into North India. But that money will =
+only be used in FY26 and FY27. So, to keep construction on schedule, JSW Ce=
+ment has already borrowed =E2=82=B92,100 crores from Axis and Union Bank (a=
+t nearly 8.8% interest cost).</p><p>Which means even after IPO repayments, =
+debt will remain elevated. And that=E2=80=99s a concern since the company a=
+lready has =E2=82=B96,122 crores in total debt. So, if demand doesn=E2=80=
+=99t pick up fast enough, or margins stay tight, interest burdens could pin=
+ch further.</p><p>Also, JSW Cement=E2=80=99s Return on Equity (RoE) is bare=
+ly above 2%. Lower than peers and also low compared to its interest costs.<=
+/p><p>In other words, you=E2=80=99re paying a premium for future potential,=
+ not current performance.</p><p>So, is that a good bet?</p><p>Well, that de=
+pends on your outlook.</p><p>JSW Cement has grown volumes and capacity fast=
+er than most peers over the past decade. It has access to captive raw mater=
+ials and ports. It has built credibility in ESG-focused circles. And it=E2=
+=80=99s entering large, high-demand markets like UP, MP, Punjab and Rajasth=
+an, which are seeing a surge in real estate and public works.</p><p>Valuati=
+on wise, it=E2=80=99s hard to value a cement company that has posted losses=
+. So instead of profits, let=E2=80=99s look at EV/EBITDA =E2=80=94 a ratio =
+that compares a company=E2=80=99s enterprise value (EV) to its operating pr=
+ofits before interest and depreciation.=C2=A0</p><p>Think of Enterprise Val=
+ue as the true cost to buy the whole company. It=E2=80=99s like asking: =E2=
+=80=9CWhat would it cost to take over this business completely, liabilities=
+ and all?=E2=80=9D It=E2=80=99s a cleaner way to compare capital-heavy busi=
+nesses like cement, because it focuses on cash operating profits before acc=
+ounting complexities kick in. At the upper price band of =E2=82=B9147/share=
+, the IPO values the company at roughly <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusiness%2Fin=
+dia-business%2Fjsw-cement-gears-up-for-rs-3600cr-d-st-debut%2Farticleshow%2=
+F123107118.cms/1/010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-0000=
+00/YsK1_Iyb3QL6zga3CPmlnKsqrCA=3D437" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>20,000 crores</u=
+></a>. That=E2=80=99s about 23x its EBITDA =E2=80=94 same as the industry a=
+verage, but at a premium when you account for its peers=E2=80=99 higher mar=
+gins and scale.</p><p>Meanwhile, recent share acquisitions by the promoter =
+group were done at a significantly lesser price just a few months ago.</p><=
+p>Besides, we haven=E2=80=99t talked about the assets yet. Another way to j=
+udge a company like this is to check how efficiently it=E2=80=99s using the=
+ capacity it already has. Think of it like a restaurant. If your kitchen ca=
+n make 100 meals a day but you=E2=80=99re only serving 60, you=E2=80=99re n=
+ot sweating the asset enough. For JSW Cement, grinding capacity utilisation=
+ has dropped to 63% in FY25, down from 67% last year. That=E2=80=99s also l=
+ower than the Indian cement industry average of 72%.</p><p>So what should y=
+ou make of it?</p><p>This IPO is a story of ambition. Of building something=
+ big, green and durable in one of India=E2=80=99s toughest sectors. Of goin=
+g from regional player to national force. But it=E2=80=99s also a story whe=
+re a lot depends on timing, execution, indebtedness and market discipline.<=
+/p><p>If JSW Cement pulls it off, it could become a powerful, ESG-friendly =
+compounder in India=E2=80=99s next growth phase. If it doesn=E2=80=99t, the=
+ weight of debt and competition could drag down returns.</p><p>So if you=E2=
+=80=99re betting on India=E2=80=99s infra growth and green push, it=E2=80=
+=99s a fair proxy worth taking a closer look at. But don=E2=80=99t expect i=
+nstant gains. This isn=E2=80=99t a fast mover. It=E2=80=99s a slow, cyclica=
+l compounder where execution, not hype, drives returns.</p><p>And only time=
+ will tell if the company can change that significantly.</p><p>Until then=
+=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">If this s=
+tory helped you understand the cement sector or JSW Cement's business bette=
+r, share it with your friends, family or even strangers on </em><a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2F=
+send%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520the%2520JSW%2520C=
+ement%2520IPO.%2520https%253A%252F%252Fditto.sh%252Fge163a/1/010001987d740b=
+18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/5s2Ucqqr9xGem3ib34n0vcdQLHs=
+=3D437" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em>=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.link=
+edin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fvvl7pw=
+/1/010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/kDJ3DJ1RTOY=
+4O8LkSrQRDoPWixU=3D437" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--da=
+rkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) =
+l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F72s2=
+p9%26via=3Dfinshots%26text=3DA%2520story%2520that%2520dives%2520into%2520th=
+e%2520JSW%2520Cement%2520IPO./1/010001987d740b18-4dce4b3d-7be6-4089-898e-ed=
+a3cf2cba91-000000/h0QzTJd0JY-HzH2J6a43E9uO-WM=3D437" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><em =
+style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">, so they can decode it too.</em></p><hr sty=
+le=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pa=
+dding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><h3 id=3D"%F0%9F%94%8Aintroducing-pitch-perfect-2025" style=3D"fo=
+nt-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=94=8A<strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">Introducing Pitch Perfect 2025!=
+</strong></h3><figure class=3D"kg-card kg-image-card"><a href=3D"http://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/http:%2F%2Fbit.ly%2F4o6iTR1%3Fref=3Dfinsho=
+ts.in/1/010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/6Imr4f=
+EC5O25NAUZsh3rFkR4vso=3D437"><img src=3D"https://cdn.finshots.app/images/20=
+25/07/Finshots-Newsletter-Banner.png" class=3D"kg-image" alt=3D"" loading=
+=3D"lazy" width=3D"2401" height=3D"auto" style=3D"display:block; height:aut=
+o; margin:1.5em auto; max-width:700px"></a></figure><p>If you've been follo=
+wing us for a while, you know our story didn't begin in a corporate boardro=
+om. It started in a college dorm room with 3 broke students who chose to sk=
+ip placements and chase something bigger.</p><p>That something was Finshots=
+.</p><p>Today, Finshots reaches over 500,000 readers, and through Ditto, we=
+'ve empowered 800,000+ Indians to make smarter insurance decisions.</p><p>N=
+ow, we're looking for the next game-changing idea to back.</p><p>Introducin=
+g Pitch Perfect 2025 =E2=80=93 a flagship startup pitch challenge powered b=
+y Zerodha.</p><p>So, if you've got a BIG idea that could help Indians get b=
+etter with money, pitch it to us!</p><p>What's at stake:</p><p>=E2=9C=85=E2=
+=82=B910,00,000 in prizes<br>=E2=9C=85Potential funding from Zerodha Rainma=
+tter<br>=E2=9C=85All-expenses-paid trip to Bangalore to pitch directly to N=
+ithin Kamath and industry veterans</p><p>Ready?=C2=A0<a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpitch-perfect.joinditto.in%2F%=
+3Fref=3Dfinshots.in/1/010001987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91=
+-000000/GjT66t9P3peCZzUMlp4-Dkkb1Jg=3D437" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">=F0=9F=91=89<s=
+trong style=3D"color:color(var(--darkgrey) l(-5%))">Apply Now!</strong></a>=
+</p><p></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001987d740b18-4dce4b3d-7be6-4089-89=
+8e-eda3cf2cba91-000000/jk7e9gMydBBjruDGAMi_byaz1Pw=3D437" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001987d740b18-4dce4b3d-7be6-408=
+9-898e-eda3cf2cba91-000000/IwivyHNEi-lWXgMGGr7O9ynF110=3D437" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001987d=
+740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/2IwdcmFaIR3U8IuL6xXQD1at=
+vBo=3D437" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F4a1d52f5-70e1-4f3a-9487-e34801223178%2F/1/010001=
+987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/GYXPzjoFICM3EFuRX7FT=
+0He-Ng8=3D437" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+987d740b18-4dce4b3d-7be6-4089-898e-eda3cf2cba91-000000/Y_PDOrkCRT-SCTAaU9dA=
+KkyRlRA=3D437" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5913340908560489090==--

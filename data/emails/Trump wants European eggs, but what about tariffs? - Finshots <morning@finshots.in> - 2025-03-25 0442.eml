@@ -1,0 +1,508 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:c8f:b0:1f3:3336:da71 with SMTP id lk15csp2348002pzb;
+        Mon, 24 Mar 2025 20:42:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGSYrMxAp5/vbpimvLFw4POQLIYsdGztkMSN/ShXniqnz9oqEZYwXyw2iQgEqyZO/EmZHlM
+X-Received: by 2002:a05:620a:1a0b:b0:7c5:3d08:97cc with SMTP id af79cd13be357-7c5ba1dee73mr2086924785a.42.1742874137177;
+        Mon, 24 Mar 2025 20:42:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1742874137; cv=none;
+        d=google.com; s=arc-20240605;
+        b=EaSXj7rhLDhwv9UBU7Dcx7ezdve0vX3IKX0KKMVtIsMNGvr9Jm26m1VoQi2WW7C+zh
+         qIezIr5/pKiaNzguX9d25nst5YofkoG7S7mT6GRP2Q5hg7o54cr0AVBO2F/cBcGV8Oq1
+         /GNZI9e0Iv/o5VZzo4o4qvKX+Cn+elzX5YJX/yNkO8x+7zHL5xhvR5Tyg0F/WdkNlZie
+         dQnO+D1xkBDLAOfxT8X0qs1Dx5CsRH1dZHOnUMBpnu6BoxmLJtNvwi/NMRX/ORYmSsjT
+         2mNvQpIC8BQIAgPQ2aZIE9IwOFzxflKn8LXaUpo3f36M1hzr33XzewliKmpIyl9HA/f4
+         vY9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=jrMcMRLU+xbJP0tezEcdpeY9v6hzEN+YZbEO8leNEh8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=TQv5jqY21OSxV9CvTsetGOM76CqGIJSBti12Dl4hkXVAL1/ByYtTfBq+Pwk4UwR8GX
+         1g4n2yJa6hqdb/84tV8vJtAQrFWVCWWqzms2VLO1T2XmcidzUbG4AxjDn7Ya4P7NtMDG
+         P73/KvbXvaOoJJwv+A5FGtx98InLf9III47GaQ6Vh/PfCuiJjW/x3BIIKxEK1CU4VQwe
+         ejgZN6DvjyxATEvD+ZCXcYqhDXL75yKtN7C3RH4KbXNHQXIeS2B+SuqsCtR8sid82LK6
+         aHjG9tBylEJMiNIabfXWonKkNgNxGPNZXikn+hqVOsaS/tSf+mmNPvm+5kwBRwpUDzpt
+         U/0Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PRNBF7op;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tBYHiigI;
+       spf=pass (google.com: domain of 01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) smtp.mailfrom=01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@mailer.finshots.in
+Return-Path: <01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@mailer.finshots.in>
+Received: from a11-60.smtp-out.amazonses.com (a11-60.smtp-out.amazonses.com. [54.240.11.60])
+        by mx.google.com with ESMTPS id af79cd13be357-7c5b9362938si880945485a.540.2025.03.24.20.42.17
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 24 Mar 2025 20:42:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) client-ip=54.240.11.60;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=PRNBF7op;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tBYHiigI;
+       spf=pass (google.com: domain of 01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) smtp.mailfrom=01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1742874136;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Cc5l6CmlXIglng3JSsNILDY7xQ/HnlhM+gBJ7SMuxCk=;
+	b=PRNBF7opqRZlS3mjwW+ilrDd7ds+vlasSNWtvrE/hSqrf9q/+eQ2oaYnuyxlcKz3
+	z7toILw+72d27KG6w4MKP+l2irUFxFyRjFa7yfGNV8Nq4FeCvrQRZVi8WoED6jgEiXb
+	4+nxpxvjfaJgNiKTa9f4+TJaiw/J37is9j12gQwk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1742874136;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Cc5l6CmlXIglng3JSsNILDY7xQ/HnlhM+gBJ7SMuxCk=;
+	b=tBYHiigIScrBTXP8I7H2m4EctJ4vAzMZr6b6qGC48qi63gdQp+lPmgCnNIgKxSyY
+	Riayjm4CpeO6wUveNuO/WUYm2c51FPXPGG5mHQtYnj0j7gSvWx9N0oVi83UKFn06GNu
+	85gZ/G7EXUDy0RvqVmm8cjPgTsEgrsOSX9MF0f/U=
+Content-Type: multipart/alternative;
+ boundary="===============5843119597963996242=="
+MIME-Version: 1.0
+Subject: Trump wants European eggs, but what about tariffs?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 25 Mar 2025 03:42:16 +0000
+Message-ID: <01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.25-54.240.11.60
+
+--===============5843119597963996242==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive deep into the side-effects or rather long-term effects of tariffs.
+
+But before we begin… We’re on the lookout for a Financial Writer!
+
+If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads.
+
+If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them. 
+
+
+The Story 
+
+You must be aware that soon after taking office, Trump did what he loves the most: imposing tariffs. He proudly announced a 25% tariff on all steel and aluminium imports from around the world. And he didn’t stop there. He also threatened to slap an extra 25% tariff on imported copper. 
+
+Naturally, this didn’t sit well with America’s major trading partners. And in response, the EU, Canada and China slapped retaliatory tariffs on US imports. But, Trump wasn’t ready to throw in the towel just yet, so he made it clear that the US would slap reciprocal tariffs on any trading partner that would mirror the tariffs on US products. 
+
+But before we go further, here’s a quick breakdown of what tariffs are and how they work.
+
+Tariffs are essentially taxes on imported goods. The companies that bring foreign goods into the country pay a percentage of a product’s value as tax to the government. For example, a 25% tariff on European goods means a product worth $10 has an additional $2.5 charge, now costing $12.5 for US consumers. Now essentially, tariffs are an economic tool meant to protect domestic industries from cheaper imports. Because firms may choose to pass on some or all of the cost of tariffs to customers. This makes imported goods expensive and forces customers to opt for cheaper domestically manufactured alternatives.
+
+But then there can be a flip side to this too. The imported product may be more functional than the homemade one because manufacturing for it hasn’t taken off very efficiently. And something similar is playing out in the US right now.
+
+Trump’s new tariffs could drive up consumer prices in the US and around the globe. And that’s exactly what’s giving economists sleepless nights. 
+
+So then why is he so hell-bent on imposing them, you ask?
+
+Well, for Trump, tariffs are a way to boost US manufacturing and protect jobs, raise tax revenue and grow the domestic economy. With tariffs in place, Trump also intends to restore America’s trade balance with its foreign partners. And he’s particularly focused on the EU, where the US had a $213 billion trade deficit in 2024, something he once called “an atrocity”.
+
+But last week, something ironic happened.
+
+The US Department of Agriculture requested certain EU nations — Denmark, Sweden, Finland, the Netherlands and Lithuania, to export eggs to the US. That’s because bird flu has wiped out millions of hens, causing a massive egg shortage and soaring prices in the US. And that has sort of given the European social media a field day, mocking Trump and terming his request “door-to-door begging”.
+
+Seems like Trump is having to eat humble pie, no?
+
+Just a few days ago he was threatening the EU with tariffs and now the US needs European eggs. However, the bigger takeaway here is that we live in a deeply interconnected world where trade between countries and continents is indispensable.
+
+And that’s where tariffs come in. They may seem like a protective shield, but they often come with hidden costs.
+
+Take Trump’s proposed 25% tariff on copper. It is already causing ripples in the market. The London Metal Exchange (LME), a key commodities exchange for industrial metals, has seen copper prices surge past $10,000 per tonne. Meanwhile, traders in New York are scrambling to secure copper supplies, pushing up prices on the Commodity Exchange (Comex), the primary futures and options market for metals in the US. The price gap between LME and Comex copper futures has hit a record $1,254 per tonne.
+
+What does this mean?
+
+See, Copper is a critical raw material used in technology, construction and renewable energy. A price spike means higher costs for everything from electric vehicles to power grids, making the US domestic industries less competitive. Plus, US manufacturers importing copper will have to bear the extra cost or pass it on to consumers — the very people Trump intends to protect.
+
+But that’s not all. While Comex warehouse stocks have risen, LME warehouse stocks are depleting. That suggests traders are already moving metal out of London into the US to avoid future tariffs. So in the short run, Trump’s trade policy is incentivising a rush to stockpile copper before levies hit. And in the long run, this could choke off supply and create an artificial shortage, driving prices even higher.
+
+And let’s not forget history. 
+
+Back in 2018, when Trump imposed tariffs on steel and aluminium, it did a little bit to boost manufacturing jobs. For instance, tariffs on washing machines created an estimated 1,800 jobs at firms like Samsung, according to a study in the American Economic Review. But this also came at a significant cost to the economy. These tariffs also raised costs for US businesses, disrupted supply chains, and invited retaliation from trading partners like China and the EU, which in turn raised the washing machine prices for consumers. Consumers ended up paying $1.5 billion more every year for washing machines. Or to put it another way, each new job cost the economy over $800,000 on average due to higher prices.
+
+Copper could meet a similar fate, hurting US manufacturers more than helping them.
+
+There are other instances in the past as well where tariffs had unintended consequences. Take the infamous Chicken Tax. 
+
+Back in the early 1960s, American poultry farmers had embraced industrial-scale production, slashing costs and therefore flooding European markets with cheap chicken. This didn’t sit well with European farmers, particularly in France and Germany, who struggled to compete. So, in a bid to protect their domestic poultry industry, they slapped hefty tariffs on American chicken imports.
+
+Furious at what it saw as an unfair trade barrier, the US imposed a 25% tariff on light trucks, and a few other items exported by the same European nations to the US. The truck tariff, in particular, hit the EU hard, especially Germany’s Volkswagen, whose pickup trucks were gaining popularity in the US. And just like that, a dispute over chicken escalated into what became known as the Chicken War.
+
+At the time, the goal was to protect American automakers from the surge of small, fuel-efficient European vehicles. But decades later, the Chicken Tax ended up distorting the US auto market in ways no one anticipated. For one, it made foreign trucks significantly more expensive, giving domestic manufacturers like Ford, General Motors and Stellantis a near-monopoly on the segment. And while that may sound like a win for the US auto industry, it also removed competitive pressure, which could have led to better innovation and pricing.
+
+Also, to combat tariff barriers, some foreign automakers even resorted to bizarre loopholes, like shipping their trucks as passenger vehicles and modifying them upon arrival to the US to avoid the tariff.
+
+The end results were higher costs, inefficiencies and a market that evolved not based on consumer demand but on artificial government intervention.
+
+So, while tariffs may seem like a powerful economic tool in the short run, history has shown that they often come with unintended costs. And as Trump looks to tighten trade restrictions while simultaneously seeking European eggs, the irony couldn’t be more obvious. Tariffs may look like a shield for domestic industries, but they could also often turn into self-inflicted wounds.
+
+What are your thoughts?
+
+Until next time…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============5843119597963996242==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/ieAlCWnqPtwDHLX-xJzF1=
+sD_U7c=3D418"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Trump wants European eggs, but what about tariffs?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/EU-eggs.jpg=
+" alt=3D"Trump wants European eggs, but what about tariffs? | Finshots Dail=
+y Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we dive deep into the side-effects or rather long-term ef=
+fects of tariffs.</em></p><p>But before we begin=E2=80=A6 We=E2=80=99re on =
+the lookout for a Financial Writer!</p><p>If you love finance and have a kn=
+ack for storytelling, this is your chance to join Finshots. We simplify bus=
+iness and finance for 5,00,000+ readers every day, and now, we=E2=80=99re l=
+ooking for someone who can break down market trends, economic policies and =
+business stories into crisp, engaging reads.</p><p>If this sounds like you,=
+ or you know someone who=E2=80=99d be perfect for the role,=C2=A0<a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshtea=
+m.com%2Fjobs%2FQ8NLuVui6Odo%2Ffinancial-writer%3Fref=3Dfinshots.in/1/010001=
+95cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/r2G_Km6AelVPnrMisCEX=
+m8VccLQ=3D418" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>apply here</u></a>=C2=
+=A0or share it with them.=C2=A0</p><hr style=3D"border:0; border-top:1px so=
+lid #e3e9ed; display:block; height:1px; padding:0; position:relative; width=
+:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" styl=
+e=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story=C2=A0=
+</h3><p>You must be aware that soon after taking office, Trump did what he =
+loves the most: imposing tariffs. He proudly announced a <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Fartic=
+les%2Fcn93e12rypgo/1/01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-=
+000000/rEMH6_3pLmqVlf6WMoqFoN07gsU=3D418" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>25% tariff o=
+n all steel and aluminium</u></a> imports from around the world. And he did=
+n=E2=80=99t stop there. He also threatened to slap an extra <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Feconomy%2=
+Ftrade%2Ftrump-tariffs-list-products-canada-mexico-china-b41351df/1/0100019=
+5cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/G1Qo-EzYDZLXPu1knQB5m=
+Ov77rE=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>25% tariff on imported copper</u></a>.=
+=C2=A0</p><p>Naturally, this didn=E2=80=99t sit well with America=E2=80=99s=
+ major trading partners. And in response, the EU, Canada and China slapped =
+retaliatory tariffs on US imports. But, Trump wasn=E2=80=99t ready to throw=
+ in the towel just yet, so he made it clear that the US would slap reciproc=
+al tariffs on any trading partner that would mirror the tariffs on US produ=
+cts.=C2=A0</p><p>But before we go further, here=E2=80=99s a quick breakdown=
+ of what tariffs are and how they work.</p><p>Tariffs are essentially taxes=
+ on imported goods. The companies that bring foreign goods into the country=
+ pay a percentage of a product=E2=80=99s value as tax to the government. Fo=
+r example, a 25% tariff on European goods means a product worth $10 has an =
+additional $2.5 charge, now costing $12.5 for US consumers. Now essentially=
+, tariffs are an economic tool meant to protect domestic industries from ch=
+eaper imports. Because firms may choose to pass on some or all of the cost =
+of tariffs to customers. This makes imported goods expensive and forces cus=
+tomers to opt for cheaper domestically manufactured alternatives.</p><p>But=
+ then there can be a flip side to this too. The imported product may be mor=
+e functional than the homemade one because manufacturing for it hasn=E2=80=
+=99t taken off very efficiently. And something similar is playing out in th=
+e US right now.</p><p>Trump=E2=80=99s new tariffs could drive up consumer p=
+rices in the US and around the globe. And that=E2=80=99s exactly what=E2=80=
+=99s giving economists sleepless nights.=C2=A0</p><p>So then why is he so h=
+ell-bent on imposing them, you ask?</p><p>Well, for Trump, <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2F=
+why-trump-sent-canada-and-mexico-into-a-tariff-panic%2F/1/01000195cb64d073-=
+0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/jIJ6G09LJx3-XZ4SrLBQRuH6Bno=3D4=
+18" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>tariffs</u></a> are a way to boost US manufacturin=
+g and protect jobs, raise tax revenue and grow the domestic economy. With t=
+ariffs in place, Trump also intends to restore America=E2=80=99s trade bala=
+nce with its foreign partners. And he=E2=80=99s particularly focused on the=
+ EU, where the US had a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Farticles%2Fcn93e12rypgo/2/01000195cb64=
+d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/KhABhCcuazEpz03ZaKqsiYXejs=
+8=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>$213 billion trade deficit</u></a> in 2024, s=
+omething he once called =E2=80=9Can atrocity=E2=80=9D.</p><p>But last week,=
+ something ironic happened.</p><p>The US Department of Agriculture requeste=
+d certain EU nations =E2=80=94 Denmark, Sweden, Finland, the Netherlands an=
+d Lithuania, to export eggs to the US. That=E2=80=99s because bird flu has =
+wiped out millions of hens, causing a massive egg shortage and soaring pric=
+es in the US. And that has sort of given the European social media a field =
+day, mocking Trump and terming his request =E2=80=9Cdoor-to-door begging=E2=
+=80=9D.</p><p>Seems like Trump is having to eat humble pie, no?</p><p>Just =
+a few days ago he was threatening the EU with tariffs and now the US needs =
+European eggs. However, the bigger takeaway here is that we live in a deepl=
+y interconnected world where trade between countries and continents is indi=
+spensable.</p><p>And that=E2=80=99s where tariffs come in. They may seem li=
+ke a protective shield, but they often come with hidden costs.</p><p>Take T=
+rump=E2=80=99s proposed 25% tariff on copper. It is already causing ripples=
+ in the market. The London Metal Exchange (LME), a key commodities exchange=
+ for industrial metals, has seen copper prices surge past <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ft.com%2Fcontent%2Fc6=
+eb77e4-252e-424c-8708-909be483e138/1/01000195cb64d073-0e0cd7c5-0130-4808-9d=
+46-ef431b15b548-000000/aRrSxeaT9IYfZwS3ndMtMOgs670=3D418" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><u>$10,000 per tonne</u></a>. Meanwhile, traders in New York are scramblin=
+g to secure copper supplies, pushing up prices on the Commodity Exchange (C=
+omex), the primary futures and options market for metals in the US. The pri=
+ce gap between LME and Comex copper futures has hit a record $1,254 per ton=
+ne.</p><p>What does this mean?</p><p>See, Copper is a critical raw material=
+ used in technology, construction and renewable energy. A price spike means=
+ higher costs for everything from electric vehicles to power grids, making =
+the US domestic industries less competitive. Plus, US manufacturers importi=
+ng copper will have to bear the extra cost or pass it on to consumers =E2=
+=80=94 the very people Trump intends to protect.</p><p>But that=E2=80=99s n=
+ot all. While Comex warehouse stocks have risen, LME warehouse stocks are d=
+epleting. That suggests traders are already moving metal out of London into=
+ the US to avoid future tariffs. So in the short run, Trump=E2=80=99s trade=
+ policy is incentivising a rush to stockpile copper before levies hit. And =
+in the long run, this could choke off supply and create an artificial short=
+age, driving prices even higher.</p><p>And let=E2=80=99s not forget history=
+.=C2=A0</p><p>Back in 2018, when Trump imposed tariffs on steel and alumini=
+um, it did a little bit to boost manufacturing jobs. For instance, tariffs =
+on washing machines created an estimated <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Feconomy%2Ftrade%2Ftrump-tari=
+ffs-trade-war-long-term-effects-795f9226/1/01000195cb64d073-0e0cd7c5-0130-4=
+808-9d46-ef431b15b548-000000/gcO9QSq_cm6Aw-wblPE--8yICVw=3D418" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><u>1,800 jobs</u></a> at firms like Samsung, according to a study in=
+ the American Economic Review. But this also came at a significant cost to =
+the economy. These tariffs also raised costs for US businesses, disrupted s=
+upply chains, and invited retaliation from trading partners like China and =
+the EU, which in turn raised the washing machine prices for consumers. Cons=
+umers ended up paying $1.5 billion more every year for washing machines. Or=
+ to put it another way, each new job cost the economy over $800,000 on aver=
+age due to higher prices.</p><p>Copper could meet a similar fate, hurting U=
+S manufacturers more than helping them.</p><p>There are other instances in =
+the past as well where tariffs had unintended consequences. Take the infamo=
+us Chicken Tax.=C2=A0</p><p>Back in the early 1960s, American poultry farme=
+rs had embraced industrial-scale production, slashing costs and therefore f=
+looding European markets with cheap chicken. This didn=E2=80=99t sit well w=
+ith European farmers, particularly in France and Germany, who struggled to =
+compete. So, in a bid to protect their domestic poultry industry, they slap=
+ped hefty tariffs on American chicken imports.</p><p>Furious at what it saw=
+ as an unfair trade barrier, the US imposed a 25% tariff on light trucks, a=
+nd a few other items exported by the same European nations to the US. The t=
+ruck tariff, in particular, hit the EU hard, especially <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Feconomy%2Ftra=
+de%2Ftrump-tariffs-trade-war-long-term-effects-795f9226/2/01000195cb64d073-=
+0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/4s-XajbUv26NGWzaxPCQr8D_XBo=3D4=
+18" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>Germany=E2=80=99s Volkswagen</u></a>, whose <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2F=
+economy%2Ftrade%2Fthe-1960s-chicken-tax-shows-the-lasting-impact-of-tariffs=
+-aad04b6a/1/01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/n0=
+KDXOiSClc2g-FqXtfqIoVQ0Po=3D418" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>pickup trucks</u></a>=
+ were gaining popularity in the US. And just like that, a dispute over chic=
+ken escalated into what became known as the<em style=3D"color:color(var(--d=
+arkgrey) l(-5%))"> Chicken War</em>.</p><p>At the time, the goal was to pro=
+tect American automakers from the surge of small, fuel-efficient European v=
+ehicles. But decades later, the Chicken Tax ended up distorting the US auto=
+ market in ways no one anticipated. For one, it made foreign trucks signifi=
+cantly more expensive, giving domestic manufacturers like <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.wsj.com%2Feconomy%2Ft=
+rade%2Fthe-1960s-chicken-tax-shows-the-lasting-impact-of-tariffs-aad04b6a/2=
+/01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/jtR1gx5Qtjuqf=
+I0IALDm46rJstk=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>Ford, General Motors and Stellan=
+tis</u></a> a near-monopoly on the segment. And while that may sound like a=
+ win for the US auto industry, it also removed competitive pressure, which =
+could have led to better innovation and pricing.</p><p>Also, to combat tari=
+ff barriers, some foreign automakers even resorted to bizarre loopholes, li=
+ke shipping their trucks as passenger vehicles and modifying them upon arri=
+val to the US to avoid the tariff.</p><p>The end results were higher costs,=
+ inefficiencies and a market that evolved not based on consumer demand but =
+on artificial government intervention.</p><p>So, while tariffs may seem lik=
+e a powerful economic tool in the short run, history has shown that they of=
+ten come with unintended costs. And as Trump looks to tighten trade restric=
+tions while simultaneously seeking European eggs, the irony couldn=E2=80=99=
+t be more obvious. Tariffs may look like a shield for domestic industries, =
+but they could also often turn into self-inflicted wounds.</p><p>What are y=
+our thoughts?</p><p>Until next time=E2=80=A6</p><p><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on=C2=A0=
+</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi=
+.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520where%2520we%2520dive%2520dee=
+p%2520into%2520the%2520side-effects%2520or%2520rather%2520long-term%2520eff=
+ects%2520of%2520tariffs.%2520https%253A%252F%252Fditto.sh%252Fka25yr/1/0100=
+0195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/ycCVwB_KLLFxom9KyU=
+OLZvh8nbY=3D418" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(=
+--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26ur=
+l=3Dhttps:%2F%2Fditto.sh%2Fju3azb/1/01000195cb64d073-0e0cd7c5-0130-4808-9d4=
+6-ef431b15b548-000000/lhlnoe_6rqEoGN2_2n1kZnzp5Is=3D418" rel=3D"noreferrer"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">Linked=
+In</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=
+=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+twitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F5kjrda%26via=3D=
+finshots%26text=3DA%2520story%2520where%2520we%2520dive%2520deep%2520into%2=
+520the%2520side-effects%2520or%2520rather%2520long-term%2520effects%2520of%=
+2520tariffs./1/01000195cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000=
+/u8L7OPkij81VcOPnTzLgNKCDYto=3D418" rel=3D"noreferrer" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><e=
+m style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-to=
+p:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relativ=
+e; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"75-of-i=
+ndians-are-not-covered-by-life-insurance" style=3D"font-size:26px; font-wei=
+ght:700; margin:0.5em 0 0.2em">75% of Indians are NOT covered by Life Insur=
+ance!</h3><p>Don=E2=80=99t be a part of the herd =E2=80=94 take the first s=
+tep and lead the way.</p><p>A term life insurance plan offers a crucial saf=
+ety net for your loved ones, ensuring they=E2=80=99ll be financially suppor=
+ted even in your absence.</p><p><a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/01000195cb6=
+4d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/xH7a0cLODK0qwqRJ-8dxOSXxZ=
+kQ=3D418" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">Book a FREE call with Ditto</a=
+>=C2=A0to learn more about term life insurance and find the best plan for y=
+ou and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195cb64d073-0e0cd7c5-0130-4808-9d=
+46-ef431b15b548-000000/HLXUDvSiDjbk7rpf7CvbHF3M5Ls=3D418" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195cb64d073-0e0cd7c5-0130-480=
+8-9d46-ef431b15b548-000000/45F1akRxylw1dHrWrxTFRsjlDRs=3D418" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000195cb=
+64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/r6wv5DDs_Yt38olZiBJnqjIc=
+CZI=3D418" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fdd6d00d0-c8fd-481b-b2e3-197641b0f6eb%2F/1/010001=
+95cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/Xt4rOBcLzCjroKqCkXB-=
+hcINJzo=3D418" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95cb64d073-0e0cd7c5-0130-4808-9d46-ef431b15b548-000000/4gvH4zQuPIT8kHcnBOAs=
+pODba34=3D418" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5843119597963996242==--

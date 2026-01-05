@@ -1,0 +1,642 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:a91:b0:240:9cd4:c078 with SMTP id jx17csp2268174pzc;
+        Tue, 9 Sep 2025 20:38:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFhkpBRjWJtUcFzIKbnz+ZlQiQbOBmc3/y1PibiCak0f6mDRi1cXsONJCABU0kmG2YoGoEO
+X-Received: by 2002:a05:6214:c2f:b0:70d:a712:617e with SMTP id 6a1803df08f44-739451c7edcmr156567086d6.66.1757475497282;
+        Tue, 09 Sep 2025 20:38:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1757475497; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Cad9k+0R56SD45z8f2zQgancZnEbMEBDnnJcsUrTpV4jwSbCsexikfcFXyR9Dp5z/1
+         UxEW3F+8P3DTCvWDRyCXgkC1BdH+1pEE1szhyPuDI9NwG4w7h7gWXU5Avivd28FK60C6
+         DgENEO+byRt8WIzjYlp7Fvkqedp1pVzFrajx0PUHA/T4kdnYtVCHzqZNhoaVqNNW+B1l
+         5bzTU7D2b5ltdAwBSQA7VOYCVHDh0s4nyl3ik4aMl9JpzuLxHyJhwNdSw2mutQciU4XD
+         5XwEFe2/9Xyco6F2R1+P0axLRSKx8uUYLptziMTboEXoHqTfxtkxkhHTIFjE6qm97I84
+         8dIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=8vR6QoSEWUlXGkkig0ecxGtU3OtfC3tbvCvIvCC7vMc=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=AmA0QTKOVqbrZafGzs+3oUm880Nk6Tz5bUI+mP/C5VGXQ4T+7w18QJtCxH7dcxzFQj
+         zhfPRpeChsgKBBoAoY9YNMPH3QaoFumBzV1GvRYAedvsRpDlU2i4rAcIP383B56Vimus
+         d2M1BpVPsUfcjchFub0939KhQEWjMPI1rPKmLz3pEnqSLueqP7riHtciiFqx+p9bJfR6
+         fKOVe4GjbP8U6/dQ0HmCvHiSxGH1IwG4k9f9o9ueqctx3XV+z9qvyjvkqwjysehblbJD
+         G3fHrtbQUNVRyxkO8N9UJ2gcuuwUEPJiq2dTem9YV7EzD2IO+l3+qg3O0hwhI2s3uFfM
+         HpJQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=ONBKmPPd;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tDKHhMz+;
+       spf=pass (google.com: domain of 0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@mailer.finshots.in designates 54.240.11.166 as permitted sender) smtp.mailfrom=0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@mailer.finshots.in
+Return-Path: <0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@mailer.finshots.in>
+Received: from a11-166.smtp-out.amazonses.com (a11-166.smtp-out.amazonses.com. [54.240.11.166])
+        by mx.google.com with ESMTPS id 6a1803df08f44-720ac264298si75062396d6.185.2025.09.09.20.38.17
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 09 Sep 2025 20:38:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@mailer.finshots.in designates 54.240.11.166 as permitted sender) client-ip=54.240.11.166;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=ONBKmPPd;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tDKHhMz+;
+       spf=pass (google.com: domain of 0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@mailer.finshots.in designates 54.240.11.166 as permitted sender) smtp.mailfrom=0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1757475496;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=8+v6VLpwxAfjLRHyFx8Wna+TCA+iht8l6oWye9Zl9L8=;
+	b=ONBKmPPdAvzHyW7UnAkHAgrgZFfcn1QzT5p9CsFJwpmv0KJ4UvjxGgRd/eVgLhhm
+	Su/Qf/7eOLPVutgrxHZYP4egObHoOy/T0uDIljZtfR8xoK7gLP5uEH0qa2r0OFSGR4K
+	gonyIGLWnJsWyFuEGDuK039zq4+WWJiAKkWWrXkE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1757475496;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=8+v6VLpwxAfjLRHyFx8Wna+TCA+iht8l6oWye9Zl9L8=;
+	b=tDKHhMz+a0Sa6/GZeqWDukvdRtrD/6XucUbSBnsfuljeFDP4JJAqdi6lvSQyEb4/
+	doJ+wQIcF1C5V41+tmp9n4LMaPcYVgfX7sohK+woScjZm2+fXCAONwrHfC4E77MbmaS
+	JRZc4ZJNbrBySnhmBW7yyHA4oXDcwIftmhA361r4=
+Content-Type: multipart/alternative;
+ boundary="===============0658486209065847149=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Could_tempered_glass_be_India=E2=80=99s_next_billion-dollar_market?=
+ =?utf-8?q?=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 10 Sep 2025 03:38:16 +0000
+Message-ID: <0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.09.10-54.240.11.166
+
+--===============0658486209065847149==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you about the hidden business of tempered glass and why India might finally have a shot at turning it into a serious industry.
+
+But just a heads up before we dive in. The Urban Company IPO opens today, and we actually wrote a explainer story about it yesterday. But thanks to a tech glitch the email never reached you. No worries though, you can catch the full story here.
+
+Also, here’s a quick, exciting announcement:
+
+Catch Nithin Kamath (Zerodha & Rainmatter), Vaibhav Domkundwar (Better Capital), and Shrehith Karkera (Ditto and Finshots) live this Saturday at the Grand Finale of Pitch Perfect 2025!
+
+Save the date: Saturday, Sept 13 | 2-5 PM | Bengaluru
+
+They'll be talking all things startups, where the fintech industry is headed, and what it takes to build and back some of India's most trusted startups.
+
+We're offering 10 exclusive passes for Finshots readers! Secure your spot today.🎟️
+
+And with that out of the way, let's get onto today’s story, shall we?
+
+
+The Story
+
+The tale begins around 1660 with “Prince Rupert’s drops”.
+
+These teardrop-shaped glass beads, made by dripping molten glass into cold water, were oddities of their time. The fat end could take hammer blows without shattering. But if you so much as nicked the thin tail, the whole thing exploded into dust. Nobody knew why they behaved that way, but they hinted at something extraordinary — cool glass fast enough, and you could trap invisible stresses inside it that made it absurdly strong and shockingly fragile.
+
+Centuries later, those experiments found a new life. When Apple was designing the first iPhone, Steve Jobs hated the plastic screens. So he went to Corning, the glassmaker that had once experimented with “chemically strengthened glass” and then shelved it. Apple pushed them to revive it. And out came Gorilla Glass we know today. Suddenly, tempered glass wasn’t just a curiosity — it became the invisible window of the digital age.
+
+Now, if you’ve read this far, you’re probably wondering — how is tempered glass actually made today? 
+
+Well, the key step is chemical strengthening. Dipping the glass in molten potassium salt replaces smaller sodium ions with larger potassium ones at the surface. That creates compressive stress and makes the glass resistant to cracks. Add coatings and adhesives, and you get protectors that can last almost like Gorilla Glass itself. But if done poorly, you get soda-lime knockoffs that chip and peel in weeks.
+
+So yeah, the science behind it is elegant. But the business of tempered glass in India is not so much. In fact, it barely exists.
+
+“Wait, then what’s that screen protector on my phone?”, you ask. Well, odds are it was imported or pushed through the grey market.
+
+As the Confederation of All India Traders (CAIT) points out, India, the world’s second-largest smartphone market, will need nearly 40 crore tempered glass protectors annually by 2025, worth about ₹20,000 crores. But over 90% of this demand is met by low-cost imports, leaving the domestic industry unorganised and inconsistent in quality. That’s a massive missed opportunity.
+
+And then there’s the grey market we spoke of. On paper, India imported ₹7,300 crore worth of “glass and glassware” in FY24. But buried in customs data are small shipments under “HS codes” meant for mirrors or other glass. These parcels, sometimes worth just a few thousand rupees, aren’t declared as “screen protectors”. They’re cut in backrooms, dressed up with stickers and sold at kiosks.
+
+A 2019 customs alert even flagged that tempered glass consignments from China and Hong Kong were routinely misclassified and undervalued. It’s a neat way to dodge duties. So the government loses revenue, legitimate brands lose share, and the grey bazaar thrives. The alert added that “similar goods are being imported from various ports and the aforesaid undervaluation is resulting into loss of revenue to the Government exchequer.”
+
+So while the official imports of tempered glass sourced from China rose from ₹2,200 crores in January 2024 to ₹4,000 crores as of January 2025, the real number is likely far higher once you count all the misdeclared shipments.
+
+And at the end of this chain sit the kiosks. They buy these screens at ₹15–₹30 a piece, sell at ₹99–₹149, and pocket good margins. They control the installation, the upsell and the consumer’s trust.
+
+Globally though, the business looks very different. By 2024, screen protectors were a $55 billion market on track to hit $95 billion by 2030. And while tempered glass was the top growing category, it wasn’t dominated by kiosks but by organized, branded players. Just look at Belkin, an American consumer electronics company. It turned a $2 sheet into a $39.95 Apple Store service, where the real value wasn’t just the glass, but bubble-free installation jigs and Apple’s trust.
+
+In short, while India’s tempered glass story is still stuck in kiosks and grey markets, elsewhere it has already been transformed into a premium service business. Which makes you wonder, “Why isn’t India playing the same game?”
+
+Because until this year, there wasn’t even a rulebook.
+
+Those flashy “9H hardness” stickers you see on cover packaging? They come from a crude pencil test. Scratch glass with a 9H pencil (a hard grade of graphite), and if no mark appears, voilà, “9H certified!” In other words, it sounded scientific, but it meant nothing. A kiosk’s word was all you had, and grey channels were faster, cheaper, and more liquid than any formal brand.
+
+But that’s changed, thanks to the Bureau of Indian Standards (BIS).
+
+In March, it published “IS 19348:2025”, or the world’s first dedicated standard for screen protectors. It lays down tests for optical clarity, surface stress, adhesion, edge finishing. It even demands fog-marking (the maker’s ID etched on the glass) and a license you can verify on the BIS CARE app.
+
+And supply is waking up too. Just days ago, India inaugurated its first tempered-glass factory in Noida — a ₹870-crore collaboration between Optiemus and Corning under the RhinoTech brand. Sure it’s not the whole mountain — tens of millions of pieces a year by FY27 against outgrowing demand — but it’s the first time standards and domestic capacity showed up together.
+
+But before we get too excited, there are a few heavy odds.
+
+SKU chaos is brutal. In Q2 2025 alone, India shipped nearly 4 crore phones across dozens of models, each needing unique cutouts. Miss the timing or lose even 10% in yields, and margins vanish. Working capital is another trap. In the US, retailers like Best Buy or Apple pay brands in 60–70 days. In India, kiosks deal only in cash-and-carry. Fast, liquid, and nearly impossible to dislodge.
+
+Enforcement is shaky as well. Unless “IS 19348” is backed by a Quality Control Order (QCO) at ports, uncertified imports will keep slipping through. And kiosks? They earn their fattest cut on cheap sheets. Unless certified glass pays them more and reduces complaints, they have no reason to switch.
+
+And finally, there’s consumer behaviour. Most buyers still see protectors as something to replace every couple of months or years. Convincing them to pay a premium could be an uphill task. Especially since you can’t control the scale as setting up a proper tempering line can cost ₹200–₹300 crore. For smaller players, importing and branding remains cheaper, but again, that market is already crowded.
+
+So what’s the way out?
+
+For starters, the opportunity is real and the market is too big to ignore. Add the export potential, customs duty as well as GST, and it’s a genuine billion-dollar play.
+
+But it’ll take more than one factory or one standard to unlock it. The government must enforce BIS rules at ports. Brands need to step up with warranties, recycling, and consumer education. Kiosks must be incentivized to recommend certified glass. Do that, and the transformation could look a lot like ISI marks for helmets or hallmarks for gold. Once consumers learn to trust a fog-mark, it becomes shorthand for safety.
+
+And the global playbook shows it can work. Consumers abroad already pay 20–30x the base cost when they trust the brand and installation. If India builds that same mix of trust, supply, and scale, the ₹20,000 crore could grow far beyond regional markets.
+
+So yeah, now you know the story of the glass that guards your screens. And the irony is that tempered glass is made to shatter under stress… but maybe that very fragility could be India’s strongest business opportunity yet.
+
+Until then…
+
+If this story helped you understand how the tempered glass and screen protector business works, don’t forget to share it with your friends, family or even strangers on WhatsApp, LinkedIn and X.
+
+
+🚨 ATTENTION: FINSHOTS FAMILY 🚨
+
+Insurance Masterclass Series: No More GST on Your Premiums
+
+Yes, you read that right - from 22nd September, GST will no longer be applied to insurance premiums.
+
+What does this mean for you?
+
+ 1. A big shift in how insurance is priced and purchased.
+ 2. An opportunity to make a more informed decision - if you wait.
+
+That’s why our advice is simple:
+
+🚫 Don’t buy insurance before 22nd September.
+
+✅ Instead, use this time to understand which plan truly fits your family’s needs so you’re ready to act smart when GST is gone.
+
+To guide you, we’ve designed this exclusive 2-day masterclass series:
+
+Registering will give you access to both Masterclasses:
+
+1️⃣ Health Insurance Masterclass
+
+📅 Saturday, 13th September
+
+⏰ Time: 11:00 AM - 12:30 PM
+
+✔️ How to choose health insurance that truly protects your family
+
+✔️ Smart strategies for handling medical costs
+
+✔️ Mistakes to avoid when buying health insurance
+
+✔️ Getting maximum value from your policy
+
+2️⃣ Life Insurance Masterclass
+
+📅 Date: Sunday, 14th September
+
+⏰ Time: 11:00 AM - 12:30 PM
+
+✔️ How to secure your family’s future without overspending
+
+✔️ Term, ULIP, or Endowment - what works best for you?
+
+✔️ Why timing matters when you buy insurance
+
+✔️ The costly traps of mixing insurance with investments﻿﻿
+
+Live Q&A - Get Your Questions Answered by an Expert in both webinars.
+
+Limited slots: only 300 seats for this series! Secure your spot today and prepare to make your move after GST is removed!
+
+🔗 [REGISTER HERE]
+--===============0658486209065847149==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/qJOixILt8CK-3tFJKT-rd=
+e0UpSk=3D443"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Could tempered glass be India=E2=80=99s next billion-dollar marke=
+t?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/09/Line-of-Pro=
+tectors-Finshots.jpg" alt=3D"Could tempered glass be India=E2=80=99s next b=
+illion-dollar market? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you about the hidden business of tempered glass a=
+nd why India might finally have a shot at turning it into a serious industr=
+y.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">But just a =
+heads up before we dive in. The Urban Company IPO opens today, and we actua=
+lly wrote a explainer story about it yesterday. But thanks to a tech glitch=
+ the email never reached you. No worries though, you can </em><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive=
+%2Fthe-urban-company-ipo-explained-urban-clap-ipo-uc-ipo%2F/1/0100019931b3e=
+355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/jXuz4aK73EtLN-r8gZK_NPcoWC4=
+=3D443" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>catch the full story here</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">.</em></p><p>Also, here=E2=80=99s a quick, exciting announcement:=
+ </p><p>Catch Nithin Kamath (Zerodha &amp; Rainmatter), Vaibhav Domkundwar =
+(Better Capital), and Shrehith Karkera (Ditto and Finshots) live this Satur=
+day at the Grand Finale of Pitch Perfect 2025!<br><br>Save the date: <stron=
+g style=3D"color:color(var(--darkgrey) l(-5%))">Saturday, Sept 13 | 2-5 PM =
+| Bengaluru</strong><br><br>They'll be talking all things startups, where t=
+he fintech industry is headed, and what it takes to build and back some of =
+India's most trusted startups.<br><br>We're offering 10 exclusive passes fo=
+r Finshots readers!<strong style=3D"color:color(var(--darkgrey) l(-5%))"> <=
+/strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+luma.com%2Fab3cqodb/1/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93=
+-000000/89bsSm2n43bK3_p8i5vge2FXMMc=3D443" rel=3D"noopener nofollow norefer=
+rer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><strong style=3D"color:color(var(--darkgrey) l(-5%))=
+">Secure your spot today.</strong></a><strong style=3D"color:color(var(--da=
+rkgrey) l(-5%))">=F0=9F=8E=9F=EF=B8=8F</strong></p><p><em style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">And with that out of the way, let's get onto t=
+oday=E2=80=99s story, shall we?</em></p><hr style=3D"border:0; border-top:1=
+px solid #e3e9ed; display:block; height:1px; padding:0; position:relative; =
+width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story"=
+ style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong></h3><p>The t=
+ale begins around 1660 with =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3Dlt-zvsGvtqg%26t=
+=3D31s/1/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/a0zoy=
+lgHh5Z2gByC5CGR6__V19c=3D443" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>Prince Rupert=E2=80=99s =
+drops</u></a>=E2=80=9D.</p><p>These teardrop-shaped glass beads, made by dr=
+ipping molten glass into cold water, were oddities of their time. The fat e=
+nd could take hammer blows without shattering. But if you so much as nicked=
+ the thin tail, the whole thing exploded into dust. Nobody knew why they be=
+haved that way, but they hinted at something extraordinary =E2=80=94 cool g=
+lass fast enough, and you could trap invisible stresses inside it that made=
+ it absurdly strong and shockingly fragile.</p><p>Centuries later, those ex=
+periments found a new life. When Apple was designing the first iPhone, Stev=
+e Jobs hated the plastic screens. So he went to <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fphysicsworld.com%2Fa%2Fgorilla-glas=
+s-the-unsung-hero-of-the-smartphone%2F%23:~:text=3DThe%2520Gorilla%2520Glas=
+s%2520that%2520protects,%25E2%2580%2593%2520eventually%2520%25E2%2580%2593%=
+2520Gorilla%2520Glass%2520itself./1/0100019931b3e355-b900eae2-43d9-412b-9c8=
+9-1218bdacdd93-000000/xqMtzMmd849Dd0ydKa0kIbyrIuM=3D443" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>Corning</u></a>, the glassmaker that had once experimented with =E2=80=
+=9Cchemically strengthened glass=E2=80=9D and then shelved it. Apple pushed=
+ them to revive it. And out came Gorilla Glass we know today. Suddenly, tem=
+pered glass wasn=E2=80=99t just a curiosity =E2=80=94 it became the invisib=
+le window of the digital age.</p><p>Now, if you=E2=80=99ve read this far, y=
+ou=E2=80=99re probably wondering =E2=80=94 how is tempered glass actually m=
+ade today?=C2=A0</p><p>Well, the key step is chemical strengthening. Dippin=
+g the glass in molten potassium salt replaces smaller sodium ions with larg=
+er potassium ones at the surface. That creates compressive stress and makes=
+ the glass resistant to cracks. Add coatings and adhesives, and you get pro=
+tectors that can last almost like Gorilla Glass itself. But if done poorly,=
+ you get soda-lime knockoffs that chip and peel in weeks.</p><figure class=
+=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D"https://cdn.finsh=
+ots.app/images/2025/09/data-src-image-782e8b54-0ccc-4c25-8cd0-1721aa312623.=
+png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"885" height=3D"a=
+uto" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700p=
+x"><figcaption style=3D"font-size:0.8em"><span style=3D"white-space: pre-wr=
+ap;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Ficea.org.in%2Fwp-content%2Fuploads%2F2024%2F11%2F8.-Building-a-=
+Large-Tempered-Glass-Screen-Protectors-Industry-in-India_compressed.pdf/1/0=
+100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/JohSFoxOm00VKPQ=
+75MGuN5rYPRY=3D443"><u><span class=3D"underline" style=3D"white-space: pre-=
+wrap;">ICEA</span></u></a></figcaption></figure><p>So yeah, the science beh=
+ind it is elegant. But the business of tempered glass in India is not so mu=
+ch. In fact, it barely exists.</p><p>=E2=80=9CWait, then what=E2=80=99s tha=
+t screen protector on my phone?=E2=80=9D, you ask. Well, odds are it was im=
+ported or pushed through the grey market.</p><p>As the Confederation of All=
+ India Traders (CAIT) <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fcait.in%2Fkhandelwal-launches-worlds-first-bis-certified-scre=
+en-protector-tempered-glass-for-mobiles-a-made-in-india-innovation-in-colla=
+boration-with-corning%2F/1/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bda=
+cdd93-000000/zWcZ0uxF2kdbZKHNhl4YuIzA-LM=3D443" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>points=
+ out</u></a>, India, the world=E2=80=99s second-largest smartphone market, =
+will need nearly 40 crore tempered glass protectors annually by 2025, worth=
+ about =E2=82=B920,000 crores. But over 90% of this demand is met by low-co=
+st imports, leaving the domestic industry unorganised and inconsistent in q=
+uality. That=E2=80=99s a massive missed opportunity.</p><p>And then there=
+=E2=80=99s the grey market we spoke of. On paper, India imported =E2=82=B97=
+,300 crore worth of =E2=80=9Cglass and glassware=E2=80=9D in FY24. But buri=
+ed in customs data are small shipments under =E2=80=9CHS codes=E2=80=9D mea=
+nt for mirrors or other glass. These parcels, sometimes worth just a few th=
+ousand rupees, aren=E2=80=99t declared as =E2=80=9Cscreen protectors=E2=80=
+=9D. They=E2=80=99re cut in backrooms, dressed up with stickers and sold at=
+ kiosks.</p><p>A <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fjawaharcustoms.gov.in%2Fpdf%2FAlert%252001-2019.pdf/1/0100019931b3=
+e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/l6tfoE2BwJkpIPAido3lN5QZZZ=
+w=3D443" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>2019 customs alert</u></a> even flagged that =
+tempered glass consignments from China and Hong Kong were routinely misclas=
+sified and undervalued. It=E2=80=99s a neat way to dodge duties. So the gov=
+ernment loses revenue, legitimate brands lose share, and the grey bazaar th=
+rives. The alert added that =E2=80=9C<em style=3D"color:color(var(--darkgre=
+y) l(-5%))">similar goods are being imported from various ports and the afo=
+resaid undervaluation is resulting into loss of revenue to the Government e=
+xchequer.</em>=E2=80=9D</p><p>So while the official <a href=3D"https://rn61=
+9dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2F=
+economy%2Flack-of-standardisation-leads-to-continuous-dependency-on-china-f=
+or-mobile-tempered-glasses%2Farticle69587378.ece/1/0100019931b3e355-b900eae=
+2-43d9-412b-9c89-1218bdacdd93-000000/gGXUjWm5CvS9oobjiqKw3co4gTI=3D443" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>imports of tempered glass</u></a> sourced from China rose=
+ from =E2=82=B92,200 crores in January 2024 to =E2=82=B94,000 crores as of =
+January 2025, the real number is likely far higher once you count all the m=
+isdeclared shipments.</p><p>And at the end of this chain sit the kiosks. Th=
+ey buy these screens at =E2=82=B915=E2=80=93=E2=82=B930 a piece, sell at =
+=E2=82=B999=E2=80=93=E2=82=B9149, and pocket good margins. They control the=
+ installation, the upsell and the consumer=E2=80=99s trust.</p><p>Globally =
+though, the business looks very different. By 2024, screen protectors were =
+a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.sk=
+yquestt.com%2Freport%2Fsmartphone-screen-protector-market%23:~:text=3DSmart=
+phone%2520Screen%2520Protector%2520Market%2520Insights,foldable%2520display=
+s%2520in%2520upcoming%2520smartphones./1/0100019931b3e355-b900eae2-43d9-412=
+b-9c89-1218bdacdd93-000000/3Fr38QZvsDrzTyUZZRvW4hkNIvk=3D443" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><u>$55 billion market</u></a> on track to hit $95 billion by 2030. And=
+ while tempered glass was the top growing category, it wasn=E2=80=99t domin=
+ated by kiosks but by organized, branded players. Just look at <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.belkin.com%2Fin%=
+2Fpr-belkin-introduces-ultraglass-2-screen-protectors-for-iphone15.html%23:=
+~:text=3DFor%2520more%2520Belkin%2520screen%2520protection,About%2520Belkin=
+/1/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/eu3dLWlwAEJ=
+iGihlCDUiDTLdYrU=3D443" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>Belkin</u></a>, an American co=
+nsumer electronics company. It turned a $2 sheet into a $39.95 Apple Store =
+service, where the real value wasn=E2=80=99t just the glass, but bubble-fre=
+e installation jigs and Apple=E2=80=99s trust.</p><p>In short, while India=
+=E2=80=99s tempered glass story is still stuck in kiosks and grey markets, =
+elsewhere it has already been transformed into a premium service business. =
+Which makes you wonder, =E2=80=9CWhy isn=E2=80=99t India playing the same g=
+ame?=E2=80=9D</p><p>Because until this year, there wasn=E2=80=99t even a ru=
+lebook.</p><p>Those flashy =E2=80=9C9H hardness=E2=80=9D stickers you see o=
+n cover packaging? They come from a crude pencil test. Scratch glass with a=
+ 9H pencil (a hard grade of graphite), and if no mark appears, voil=C3=A0, =
+=E2=80=9C9H certified!=E2=80=9D In other words, it sounded scientific, but =
+it meant nothing. A kiosk=E2=80=99s word was all you had, and grey channels=
+ were faster, cheaper, and more liquid than any formal brand.</p><p>But tha=
+t=E2=80=99s changed, thanks to the Bureau of Indian Standards (BIS).</p><p>=
+In March, it published =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Falephindia.in%2Fisi-product%2Fbis-certification-for=
+-glass-screen-protectors.php%23:~:text=3DBIS%2520certification%2520under%25=
+20IS%252019348,device%2520longevity%2520and%2520consumer%2520safety./1/0100=
+019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/QevC3geEWa5ywbZLmL=
+oKjq4PvIU=3D443" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>IS 19348:2025</u></a>=E2=80=9D, or th=
+e world=E2=80=99s first dedicated standard for screen protectors. It lays d=
+own tests for optical clarity, surface stress, adhesion, edge finishing. It=
+ even demands fog-marking (the maker=E2=80=99s ID etched on the glass) and =
+a license you can verify on the BIS CARE app.</p><p>And supply is waking up=
+ too. Just days ago, India inaugurated its first tempered-glass factory in =
+Noida =E2=80=94 a =E2=82=B9870-crore collaboration between Optiemus and Cor=
+ning under the RhinoTech brand. Sure it=E2=80=99s not the whole mountain =
+=E2=80=94 tens of millions of pieces a year by FY27 against outgrowing dema=
+nd =E2=80=94 but it=E2=80=99s the first time standards and domestic capacit=
+y showed up together.</p><p>But before we get too excited, there are a few =
+heavy odds.</p><p>SKU chaos is brutal. In Q2 2025 alone, India shipped near=
+ly 4 crore phones across dozens of models, each needing unique cutouts. Mis=
+s the timing or lose even 10% in yields, and margins vanish. Working capita=
+l is another trap. In the US, retailers like Best Buy or Apple pay brands i=
+n 60=E2=80=9370 days. In India, kiosks deal only in cash-and-carry. Fast, l=
+iquid, and nearly impossible to dislodge.</p><p>Enforcement is shaky as wel=
+l. Unless =E2=80=9CIS 19348=E2=80=9D is backed by a Quality Control Order (=
+QCO) at ports, uncertified imports will keep slipping through. And kiosks? =
+They earn their fattest cut on cheap sheets. Unless certified glass pays th=
+em more and reduces complaints, they have no reason to switch.</p><p>And fi=
+nally, there=E2=80=99s consumer behaviour. Most buyers still see protectors=
+ as something to replace every couple of months or years. Convincing them t=
+o pay a premium could be an uphill task. Especially since you can=E2=80=99t=
+ control the scale as setting up a proper tempering line can cost =E2=82=B9=
+200=E2=80=93=E2=82=B9300 crore. For smaller players, importing and branding=
+ remains cheaper, but again, that market is already crowded.</p><p>So what=
+=E2=80=99s the way out?</p><p>For starters, the opportunity is real and the=
+ market is too big to ignore. Add the export potential, customs duty as wel=
+l as GST, and it=E2=80=99s a genuine billion-dollar play.</p><p>But it=E2=
+=80=99ll take more than one factory or one standard to unlock it. The gover=
+nment must enforce BIS rules at ports. Brands need to step up with warranti=
+es, recycling, and consumer education. Kiosks must be incentivized to recom=
+mend certified glass. Do that, and the transformation could look a lot like=
+ ISI marks for helmets or hallmarks for gold. Once consumers learn to trust=
+ a fog-mark, it becomes shorthand for safety.</p><p>And the global playbook=
+ shows it can work. Consumers abroad already pay 20=E2=80=9330x the base co=
+st when they trust the brand and installation. If India builds that same mi=
+x of trust, supply, and scale, the =E2=82=B920,000 crore could grow far bey=
+ond regional markets.</p><p>So yeah, now you know the story of the glass th=
+at guards your screens. And the irony is that tempered glass is made to sha=
+tter under stress=E2=80=A6 but maybe that very fragility could be India=E2=
+=80=99s strongest business opportunity yet.</p><p>Until then=E2=80=A6</p><p=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">If this story helped you=
+ understand how the tempered glass and screen protector business works, don=
+=E2=80=99t forget to share it with your friends, family or even strangers o=
+n </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fa=
+pi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520about%2520the%2520hidden%25=
+20business%2520of%2520tempered%2520glass%2520and%2520why%2520India%2520migh=
+t%2520finally%2520have%2520a%2520shot%2520at%2520turning%2520it%2520into%25=
+20a%2520serious%2520industry.%2520https%253A%252F%252Fditto.sh%252Fj9bel6/1=
+/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/fQ2Aeicho3vcT=
+bnqaVEfrfLVMIA=3D443" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><em style=3D"color:color(var(--dark=
+grey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(=
+-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fdit=
+to.sh%2Fycb2ky/1/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-0000=
+00/aAx3UU7CYnrxalxbNlR5ZtliBe4=3D443" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(va=
+r(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fd=
+itto.sh%2Fac8n8h%26via=3Dfinshots%26text=3DA%2520story%2520about%2520the%25=
+20hidden%2520business%2520of%2520tempered%2520glass%2520and%2520why%2520Ind=
+ia%2520might%2520finally%2520have%2520a%2520shot%2520at%2520turning%2520it%=
+2520into%2520a%2520serious%2520industry./1/0100019931b3e355-b900eae2-43d9-4=
+12b-9c89-1218bdacdd93-000000/GGgdGMm_WFzXgEPxG21Qh0ZpUP8=3D443" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; =
+border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positio=
+n:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=
+=3D"%F0%9F%9A%A8-attention-finshots-family-%F0%9F%9A%A8" style=3D"font-size=
+:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(=
+var(--darkgrey) l(-5%))">=F0=9F=9A=A8 ATTENTION: FINSHOTS FAMILY =F0=9F=9A=
+=A8</strong></h3><figure class=3D"kg-card kg-image-card"><a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.webinarninja.com%2Fs=
+eries-webinars%2F6913%2Fregister%3Fin_tok=3Dd1ea7662-d817-4d84-afab-3b48057=
+3349c/1/0100019931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/ubH-4i=
+PwcqJK0s2wpJrN2akEzrQ=3D443"><img src=3D"https://cdn.finshots.app/images/20=
+25/09/unnamed.webp" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1=
+200" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto=
+; max-width:700px"></a></figure><p><strong style=3D"color:color(var(--darkg=
+rey) l(-5%))">Insurance Masterclass Series: No More GST on Your Premiums</s=
+trong></p><p>Yes, you read that right - from 22nd September, GST will no lo=
+nger be applied to insurance premiums.</p><p>What does this mean for you?</=
+p><ol><li style=3D"margin-top:0">A big shift in how insurance is priced and=
+ purchased.</li><li>An opportunity to make a more informed decision - if yo=
+u wait.</li></ol><p>That=E2=80=99s why our advice is simple:</p><p>=F0=9F=
+=9A=AB Don=E2=80=99t buy insurance before 22nd September.</p><p>=E2=9C=85 I=
+nstead, use this time to understand which plan truly fits your family=E2=80=
+=99s needs so you=E2=80=99re ready to act smart when GST is gone.</p><p>To =
+guide you, we=E2=80=99ve designed this exclusive 2-day masterclass series:<=
+/p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Registering wil=
+l give you access to both Masterclasses:</strong></p><p>1=EF=B8=8F=E2=83=A3=
+ <strong style=3D"color:color(var(--darkgrey) l(-5%))">Health Insurance Mas=
+terclass</strong> </p><p>=F0=9F=93=85 Saturday, 13th September </p><p>=E2=
+=8F=B0 Time: 11:00 AM - 12:30 PM</p><p>=E2=9C=94=EF=B8=8F How to choose hea=
+lth insurance that truly protects your family</p><p>=E2=9C=94=EF=B8=8F Smar=
+t strategies for handling medical costs</p><p>=E2=9C=94=EF=B8=8F Mistakes t=
+o avoid when buying health insurance</p><p>=E2=9C=94=EF=B8=8F Getting maxim=
+um value from your policy</p><p>2=EF=B8=8F=E2=83=A3 <strong style=3D"color:=
+color(var(--darkgrey) l(-5%))">Life Insurance Masterclass</strong> </p><p>=
+=F0=9F=93=85 Date: Sunday, 14th September </p><p>=E2=8F=B0 Time: 11:00 AM -=
+ 12:30 PM</p><p>=E2=9C=94=EF=B8=8F How to secure your family=E2=80=99s futu=
+re without overspending</p><p>=E2=9C=94=EF=B8=8F Term, ULIP, or Endowment -=
+ what works best for you?</p><p>=E2=9C=94=EF=B8=8F Why timing matters when =
+you buy insurance</p><p>=E2=9C=94=EF=B8=8F The costly traps of mixing insur=
+ance with investments=EF=BB=BF=EF=BB=BF</p><p>Live Q&amp;A - Get Your Quest=
+ions Answered by an Expert in both webinars.</p><p>Limited slots: only <str=
+ong style=3D"color:color(var(--darkgrey) l(-5%))">300 seats</strong> for th=
+is series! Secure your spot today and prepare to make your move after GST i=
+s removed!</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fditto.webinarninja.com%2Fseries-webinars%2F6913%2Fregister%3Fin_to=
+k=3Dd1ea7662-d817-4d84-afab-3b480573349c/2/0100019931b3e355-b900eae2-43d9-4=
+12b-9c89-1218bdacdd93-000000/Au2CkyagKJxcnVtxD8WhESp6rpc=3D443" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><strong style=3D"color:color(var(--darkgrey) l(-5%))">=F0=9F=94=97 [=
+REGISTER HERE]</strong></a></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019931b3e355-b900eae2-43d9-412b-9c=
+89-1218bdacdd93-000000/v994gXynR3B6LINthesYnujJHN8=3D443" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019931b3e355-b900eae2-43d9-412=
+b-9c89-1218bdacdd93-000000/T_1BJzXd5fPuiKAoLazw4EE2-o0=3D443" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019931=
+b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/EX7NxcGXTJfs5Jc9kL67Pf4y=
+ZqE=3D443" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F72558b79-9dcd-439d-b500-2fe5e7c0f2c9%2F/1/010001=
+9931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/ZvK3dPP5faIdJYzpjxQl=
+fEwGk3I=3D443" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9931b3e355-b900eae2-43d9-412b-9c89-1218bdacdd93-000000/YFkcb8RZ0EBBnoKAhU0g=
+4zkEnDs=3D443" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0658486209065847149==--

@@ -1,0 +1,510 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:8b1e:0:b0:371:a720:d6b9 with SMTP id n30csp508302wra;
+        Fri, 23 Aug 2024 20:44:27 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGoPH/FNRtAGG+i/hUU/XAmHWNPbJkj+TJQi1NClSEW0kF28YczWaS6RqiaAmF04Euw8I8e
+X-Received: by 2002:a05:620a:4116:b0:7a1:da1a:d747 with SMTP id af79cd13be357-7a689763e9fmr519241585a.50.1724471067645;
+        Fri, 23 Aug 2024 20:44:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1724471067; cv=none;
+        d=google.com; s=arc-20160816;
+        b=tc4V7RxTv3U8Eq9Yr8KgtEftYX1U6LNHkQAaQ6ykTwRqbPJsx1gxcGw4VsqplBG1iB
+         1wqyIBbQ6wOrM6n/EPoV9u9hsdKU5ZNoimXMzXfuhO2uc7sX6Ec1CauLR0sGk1eESgn3
+         PV0fM+MqbXJw9lMI+CovLmhhsSxZM9XnS5vOrTwfp0dgF0Kvs2wYtda/8zdCbc2Nvs18
+         QOyjIJ4N7gmZ5QB5DHFg765NNtO1BuxLkutdR4QSayAlD3+yiDvKoFPL9wen9fZJOcoe
+         1zTt1EeRIsrNUAFrEUrznEXdmqEnlAs8m9fVv0FDxDxdg9RFrvV8P6Xj/8EVqgSrCXWU
+         FqWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=JcoA/PlvgfJcz7DInHhWQFfAtG8k9euRipPAixtElrs=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=PrZS6qN3nGsvp8cDZEP0urO35iESffgZLpPu9xw9DOIo3cr2UDJmy/Pbbts2rxq/jg
+         O+NFZv12qzGUIkiZZcoTRnYJP1mQwFOP1lYU4dc6Imt2jnC9YufPIts2B+Y4Tpu1IKHe
+         5PYzTue6Wxmw7bvA5Jna6+mC0kUW0wjP7hFx7mQJVzjB+F55f8wpUuVFZHkkE7qYnxRv
+         CE3TtCoxhKhCRCg2Po2h6crx0PK9BifiIMnwgy6DzEMTG7NYEmx57XIy8F2aWum1SNwn
+         ezfxflq7TdEXM3QCXlNDDDcz2iIezpeyvHOZYB0i42f8rXt/bESmbHqsudh2tm2GmA02
+         aFLA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="ePP/F64U";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=NS+7Evki;
+       spf=pass (google.com: domain of 01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@mailer.finshots.in
+Return-Path: <01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7a67f347ebasi605181985a.186.2024.08.23.20.44.27
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 23 Aug 2024 20:44:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="ePP/F64U";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=NS+7Evki;
+       spf=pass (google.com: domain of 01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1724471067;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=hvipgTgLA5kD6rWHBkFLNJMXl6i8WZEvLvYctQvr1EQ=;
+	b=ePP/F64UMIdGt5r/cJvZo0o39lIkfJEvfa1rIk/Ewrap5xxgiPEngaLcyjLKY3Qa
+	kJyh5RQLAUlavvdM7DxwUGNMeiOruAzaP8FhYo5DrHUCz4rqxElGzunh1tzylzPYAJK
+	HTmzUIozFgRrKbDSKWgZkE+2ErMr4jZ2r342w1Dg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1724471067;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=hvipgTgLA5kD6rWHBkFLNJMXl6i8WZEvLvYctQvr1EQ=;
+	b=NS+7EvkiEW16Q3AStN19aI69O+IEHmw0QbA5zrJBbxtv+QQWUW49NJlxLhbqPXjp
+	PeSctcCUVS0Wl0pyhL/abfLP85moFGgtBJ9dAFxGyqE7SdTHyT9FObOmAo4x1xDA6oi
+	VBHcaur0f/Tmfb3P803cZgELxvyD8+S1G5QPWsyE=
+Content-Type: multipart/alternative;
+ boundary="===============5056624599261111416=="
+MIME-Version: 1.0
+Subject: Monkey business, SGBs scream trouble and more...
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 24 Aug 2024 03:44:26 +0000
+Message-ID: <01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.24-23.251.230.209
+
+--===============5056624599261111416==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrapup, we talk about monkey trade, why companies are rushing for
+buybacks before October, why SGBs are giving the government a headache, how the
+world’s oldest creatures are hurting the fish economy and inflation.
+
+Here’s a recap.
+
+But before that, here’s a quick sidenote. We’re on the lookout for enthusiastic
+Insurance Advisors to join our team at Ditto Insurance! No finance or insurance
+background? No worries. We’ll train you from the ground up. Click here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+to apply.
+
+
+--------------------------------------------------------------------------------
+
+Monkey Business - A short explainer
+Ever heard of IUDs (intrauterine devices) for monkeys?
+
+A recent report reveals that Sri Lankan researchers are testing them on macaques
+to control their exploding population. This unconventional move aims to tackle a
+serious problem — these monkeys wreaking havoc on local agriculture and costing
+millions.
+
+But there’s a lot more to this story, from the global monkey trade to ethical
+dilemmas in animal research. Curious much? Click here
+[https://finshots.in/archive/sri-lankas-monkey-business/] to dive into this wild
+and thought-provoking story that we covered in Monday’s newsletter!
+
+Why are companies rushing for buybacks before October?
+Companies are scrambling to complete their share buybacks before October. And
+it’s all about new tax rules shaking things up!
+
+Right now, companies foot the bill for buyback taxes, but come October,
+shareholders will get that tax hit directly. But if companies can save up on
+taxes after October, then what’s driving this rush?
+
+Find out in Tuesday’s newsletter here
+[https://finshots.in/archive/why-are-companies-rushing-for-buybacks-before-october/]
+.
+
+Why are SGBs giving the government second thoughts?
+Gold has always been a favourite investment in India. And this means that India
+imports more gold than it produces. But that puts a strain on government
+finances.
+
+To tackle this, the RBI and the government introduced Sovereign Gold Bonds
+(SGBs) in 2015, aiming to reduce gold imports and offer a low-risk investment.
+
+But it turns out that this plan might be costing them more than expected. Could
+the SGBs be facing the chop soon? Find out what went wrong and why in this
+week’s newsletter. Click here
+[https://finshots.in/archive/why-are-sgb-sovereign-gold-bond-giving-the-government-second-thoughts/] 
+to dive in!
+
+Why climate change might hamper your fish consumption
+When you think of the ocean, you might picture colourful fish and vibrant coral
+reefs. But lurking beneath the waves are microscopic Prokaryotes — tiny bacteria
+that could soon become ocean’s biggest troublemakers.
+
+A new report from the UN’s FAO reveals that rising temperatures and ocean
+acidification are shifting the balance, making Prokaryotes more dominant and
+disrupting fish populations. And that could mean that fish stocks are dwindling.
+
+Curious about how this unfolds? Click here
+[https://finshots.in/archive/why-climate-change-might-hamper-your-fish-consumption/] 
+to get the full scoop.
+
+How to tackle stubborn inflation
+Ever felt the sting of rising prices when buying your weekly groceries?
+
+Well, it’s not just hitting your wallet. It’s a big headache for the RBI and the
+government too. Inflation is a tricky beast, and despite their efforts, the RBI
+is struggling to control it.
+
+And one wild idea being tossed around is to just remove food from the inflation
+equation entirely! Sounds crazy, right?
+
+But there’s more to it. Curious? Click here
+[https://finshots.in/archive/how-to-tackle-stubborn-inflation-rbi-government-shaktikanta-das/] 
+to find out why this might actually be a smart move or just another
+head-scratcher in our latest newsletter.
+
+Finshots Weekly Quiz 🧩
+Here’s your chance to win some exclusive Finshots merch. All you have to do is
+click on this 👉🏽 link
+[https://docs.google.com/forms/d/e/1FAIpQLScRFKzpcIFVvFNzm8o-zF6VySiXIJmxZwL9tewWN5VG5-BPOg/viewform?usp=pp_url]
+, answer all the questions correctly by 12 noon on August 31, 2024 (Saturday)
+and tune in to our Sunday newsletter aka Sunny Side Up next week to check if you
+got lucky.
+
+Also, just a heads-up. We won’t be publishing tomorrow. But don’t worry, we’ll
+announce last week’s quiz winners in the next Sunny Side Up edition.
+
+That’s it from us this week. Have a great weekend!
+
+Liked this wrapup? Don’t forget to share it on WhatsApp
+[https://api.whatsapp.com/send?text=Monkey%20trade%2C%20why%20companies%20are%20rushing%20for%20buybacks%20before%20October%20and%20more%20in%20this%20week's%20wrapup.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fweekly-wrapup-monkey-trade-sri-lanka-company-buyback-october-sovereign-gold-bond-sgb-expensive-rbi-government-prokaryotes-fish-climate-change-inflation-food]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/weekly-wrapup-monkey-trade-sri-lanka-company-buyback-october-sovereign-gold-bond-sgb-expensive-rbi-government-prokaryotes-fish-climate-change-inflation-food] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/weekly-wrapup-monkey-trade-sri-lanka-company-buyback-october-sovereign-gold-bond-sgb-expensive-rbi-government-prokaryotes-fish-climate-change-inflation-food&via=finshots&text=Monkey%20trade%2C%20why%20companies%20are%20rushing%20for%20buybacks%20before%20October%20and%20more%20in%20this%20week's%20wrapup.]
+.
+
+📢 Ready to simplify business and finance even further? Dive into Finshots TV,
+our YouTube channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals! Don’t
+miss out. Click 👉🏽here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We are organising an EXCLUSIVE webinar on one of the most important financial
+topics — LIFE INSURANCE.
+
+Who is it for?
+
+ * First-time buyers navigating through life insurance.
+ * Starting a new job? Discover the best life insurance plan for your needs.
+ * Wondering if it’s too late to get term life insurance? We’ve got answers.
+ * Getting married or expecting kids? Learn how to protect your loved ones.
+
+LIMITED SLOTS AVAILABLE! Click here [https://lu.ma/uiecbfi5] to register now.
+--===============5056624599261111416==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/X4f-fjD6rVU5MvWgJ6yFO=
+ZJwaG8=3D388"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Monkey business, SGBs scream trouble and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/weekly-wrap=
+up2-1.jpg" alt=3D"Monkey business, SGBs scream trouble and more... | Finsho=
+ts Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em><em>In this week=E2=80=99s wrapup, we talk about </em>monke=
+y trade, why companies are rushing for buybacks before October, why SGBs ar=
+e giving the government a headache, how the world<em>=E2=80=99</em>s oldest=
+ creatures are hurting the fish economy and inflation.</em></p><p><em><em>H=
+ere=E2=80=99s a recap.</em></em></p><p><em>But before that, here=E2=80=99s =
+a quick sidenote. We=E2=80=99re on the lookout for enthusiastic Insurance A=
+dvisors to join our team at Ditto Insurance! No finance or insurance backgr=
+ound? No worries. We=E2=80=99ll train you from the ground up. Click <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.fresh=
+team.com%2Fjobs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft_source=3DFi=
+nshots%2520Newsletter_5000790830%26ft_medium=3DFinshots%2520Newsletter_5000=
+706447/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/sHwrq=
+756d6rLH87wIrwwkE6IlEQ=3D388" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">here</a> to apply.</em></p>=
+<!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed=
+; display:block; height:1px; padding:0; position:relative; width:100%; marg=
+in:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"monk=
+ey-business-a-short-explainer" style=3D"font-size:26px; font-weight:700; ma=
+rgin:0.5em 0 0.2em">Monkey Business - A short explainer</h3><p>Ever heard o=
+f IUDs (intrauterine devices) for monkeys?</p><p>A recent report reveals th=
+at Sri Lankan researchers are testing them on macaques to control their exp=
+loding population. This unconventional move aims to tackle a serious proble=
+m =E2=80=94 these monkeys wreaking havoc on local agriculture and costing m=
+illions.</p><p>But there=E2=80=99s a lot more to this story, from the globa=
+l monkey trade to ethical dilemmas in animal research. Curious much? Click =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots=
+.in%2Farchive%2Fsri-lankas-monkey-business%2F/1/01000191827c4154-8510a776-9=
+170-425a-8a40-4740f0187772-000000/diq2b2SDPTKeRoRWY_fK1v0NuvY=3D388" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">here</a> to dive into this wild and thought-provoking story th=
+at we covered in Monday=E2=80=99s newsletter!</p><h3 id=3D"why-are-companie=
+s-rushing-for-buybacks-before-october" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">Why are companies rushing for buybacks before O=
+ctober?</h3><p>Companies are scrambling to complete their share buybacks be=
+fore October. And it=E2=80=99s all about new tax rules shaking things up!</=
+p><p>Right now, companies foot the bill for buyback taxes, but come October=
+, shareholders will get that tax hit directly. But if companies can save up=
+ on taxes after October, then what=E2=80=99s driving this rush?</p><p>Find =
+out in Tuesday=E2=80=99s newsletter <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-are-companies-rushi=
+ng-for-buybacks-before-october%2F/1/01000191827c4154-8510a776-9170-425a-8a4=
+0-4740f0187772-000000/idRDlHb6QgKRCPJII5J43bzWgfo=3D388" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+here</a>.</p><h3 id=3D"why-are-sgbs-giving-the-government-second-thoughts" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Why are SGB=
+s giving the government second thoughts?</h3><p>Gold has always been a favo=
+urite investment in India. And this means that India imports more gold than=
+ it produces. But that puts a strain on government finances.</p><p>To tackl=
+e this, the RBI and the government introduced Sovereign Gold Bonds (SGBs) i=
+n 2015, aiming to reduce gold imports and offer a low-risk investment.</p><=
+p>But it turns out that this plan might be costing them more than expected.=
+ Could the SGBs be facing the chop soon? Find out what went wrong and why i=
+n this week=E2=80=99s newsletter. Click <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-are-sgb-soverei=
+gn-gold-bond-giving-the-government-second-thoughts%2F/1/01000191827c4154-85=
+10a776-9170-425a-8a40-4740f0187772-000000/5cjPnJtdGQ7efRIR2gtCPgnKEc0=3D388=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">here</a> to dive in!</p><h3 id=3D"why-climate-change-mi=
+ght-hamper-your-fish-consumption" style=3D"font-size:26px; font-weight:700;=
+ margin:0.5em 0 0.2em">Why climate change might hamper your fish consumptio=
+n</h3><p>When you think of the ocean, you might picture colourful fish and =
+vibrant coral reefs. But lurking beneath the waves are microscopic Prokaryo=
+tes =E2=80=94 tiny bacteria that could soon become ocean=E2=80=99s biggest =
+troublemakers.</p><p>A new report from the UN=E2=80=99s FAO reveals that ri=
+sing temperatures and ocean acidification are shifting the balance, making =
+Prokaryotes more dominant and disrupting fish populations. And that could m=
+ean that fish stocks are dwindling.</p><p>Curious about how this unfolds? C=
+lick <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffin=
+shots.in%2Farchive%2Fwhy-climate-change-might-hamper-your-fish-consumption%=
+2F/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/7aoZssxSV=
+BGypGM1cvWYtd6Kg5U=3D388" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">here</a> to get the full scoop.=
+</p><h3 id=3D"how-to-tackle-stubborn-inflation" style=3D"font-size:26px; fo=
+nt-weight:700; margin:0.5em 0 0.2em">How to tackle stubborn inflation</h3><=
+p>Ever felt the sting of rising prices when buying your weekly groceries?</=
+p><p>Well, it=E2=80=99s not just hitting your wallet. It=E2=80=99s a big he=
+adache for the RBI and the government too. Inflation is a tricky beast, and=
+ despite their efforts, the RBI is struggling to control it.</p><p>And one =
+wild idea being tossed around is to just remove food from the inflation equ=
+ation entirely! Sounds crazy, right?</p><p>But there=E2=80=99s more to it. =
+Curious? Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Ffinshots.in%2Farchive%2Fhow-to-tackle-stubborn-inflation-rbi-governm=
+ent-shaktikanta-das%2F/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0187=
+772-000000/9uDMID5gbNsPU_TNyqe_beBsEB8=3D388" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">here</a> to=
+ find out why this might actually be a smart move or just another head-scra=
+tcher in our latest newsletter.</p><h3 id=3D"finshots-weekly-quiz-" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong>Finshots=
+ Weekly Quiz =F0=9F=A7=A9</strong></h3><p>Here=E2=80=99s your chance to win=
+ some exclusive Finshots merch. All you have to do is click on this =F0=9F=
+=91=89=F0=9F=8F=BD <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLScRFKzpcIFVvFNzm8o-zF6V=
+ySiXIJmxZwL9tewWN5VG5-BPOg%2Fviewform%3Fusp=3Dpp_url/1/01000191827c4154-851=
+0a776-9170-425a-8a40-4740f0187772-000000/cv5FZISG2mWSCPzoCxwGd6YPRq8=3D388"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">link</a>, answer all the questions correctly by 12 noon =
+on August 31, 2024 (Saturday) and tune in to our Sunday newsletter aka Sunn=
+y Side Up next week to check if you got lucky.</p><p>Also, just a heads-up.=
+ We won=E2=80=99t be publishing tomorrow. But don=E2=80=99t worry, we=E2=80=
+=99ll announce last week=E2=80=99s quiz winners in the next Sunny Side Up e=
+dition.</p><p>That=E2=80=99s it from us this week. Have a great weekend!</p=
+><p><em>Liked this wrapup? Don=E2=80=99t forget to share it on <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fs=
+end%3Ftext=3DMonkey%2520trade%252C%2520why%2520companies%2520are%2520rushin=
+g%2520for%2520buybacks%2520before%2520October%2520and%2520more%2520in%2520t=
+his%2520week's%2520wrapup.%2520https%253A%252F%252Ffinshots.in%252Farchive%=
+252Fweekly-wrapup-monkey-trade-sri-lanka-company-buyback-october-sovereign-=
+gold-bond-sgb-expensive-rbi-government-prokaryotes-fish-climate-change-infl=
+ation-food/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/k=
+QGTglJzIml2Vj2YVdw8sSerzJ4=3D388" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots.in%2Farchive%2F=
+weekly-wrapup-monkey-trade-sri-lanka-company-buyback-october-sovereign-gold=
+-bond-sgb-expensive-rbi-government-prokaryotes-fish-climate-change-inflatio=
+n-food/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/gQtR6=
+--WPw4CMqhYIx_Q4LoE8rI=3D388" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Finte=
+nt%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fweekly-wrapup-monkey=
+-trade-sri-lanka-company-buyback-october-sovereign-gold-bond-sgb-expensive-=
+rbi-government-prokaryotes-fish-climate-change-inflation-food%26via=3Dfinsh=
+ots%26text=3DMonkey%2520trade%252C%2520why%2520companies%2520are%2520rushin=
+g%2520for%2520buybacks%2520before%2520October%2520and%2520more%2520in%2520t=
+his%2520week's%2520wrapup./1/01000191827c4154-8510a776-9170-425a-8a40-4740f=
+0187772-000000/aexQJ20kugHymgRBMqABLKMgKIE=3D388" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.<=
+/em></p><p>=F0=9F=93=A2 Ready to simplify business and finance even further=
+? Dive into Finshots TV, our YouTube channel, where we break down the lates=
+t in business and finance into easy-to-understand videos =E2=80=94 just lik=
+e our newsletter, but with visuals! Don=E2=80=99t miss out. Click <strong><=
+strong><strong><strong><strong><strong><strong><strong><strong><strong><str=
+ong><strong><strong><strong><strong><strong>=F0=9F=91=89=F0=9F=8F=BD</stron=
+g></strong></strong></strong></strong></strong></strong></strong></strong><=
+/strong></strong></strong></strong></strong></strong></strong><a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@fi=
+nshotstv/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/_Lw=
+4Bx9M84lV4cf9v1A0qd7cwAY=3D388" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">here</a> to hit that subs=
+cribe button and join the Finshots community today!</p><!--kg-card-begin: h=
+r--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; hei=
+ght:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D=
+"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-attention-finshots-fami=
+ly" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=
+=9A=A8ATTENTION: FINSHOTS FAMILY</h3><!--kg-card-begin: image--><figure cla=
+ss=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/20=
+24/08/Term-Session.jpg" class=3D"kg-image" style=3D"display:block; height:a=
+uto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-ca=
+rd-end: image--><p>We are organising an EXCLUSIVE webinar on one of the mos=
+t important financial topics =E2=80=94 LIFE INSURANCE.</p><p>Who is it for?=
+</p><ul><li style=3D"margin-top:0">First-time buyers navigating through lif=
+e insurance.</li><li>Starting a new job? Discover the best life insurance p=
+lan for your needs.</li><li>Wondering if it=E2=80=99s too late to get term =
+life insurance? We=E2=80=99ve got answers.</li><li>Getting married or expec=
+ting kids? Learn how to protect your loved ones.</li></ul><p>LIMITED SLOTS =
+AVAILABLE! Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Flu.ma%2Fuiecbfi5/1/01000191827c4154-8510a776-9170-425a-8a40-4740f0=
+187772-000000/zl7TSVa9OTDMyFYsGFOmQ1pJJNM=3D388" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">here</a>=
+ to register now.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191827c4154-8510a776-9170-425a-8a=
+40-4740f0187772-000000/VLkGWcu08eg2d8LNHmSNXreoEr0=3D388" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191827c4154-8510a776-9170-425=
+a-8a40-4740f0187772-000000/yQIMMDiB0KSJzg6HwdlZNJS9UbI=3D388" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019182=
+7c4154-8510a776-9170-425a-8a40-4740f0187772-000000/BCg05VfTGi2tteyM1QvbnNxn=
+v3c=3D388" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe2fd75e9-17ef-4e52-a6d2-f63669d85d46%2F/1/010001=
+91827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/HzScF1Vz0kD0PtNJLFvq=
+s2937VA=3D388" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91827c4154-8510a776-9170-425a-8a40-4740f0187772-000000/ScZr8KuvDrmxvZZWJAPf=
+4zZbRig=3D388" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5056624599261111416==--

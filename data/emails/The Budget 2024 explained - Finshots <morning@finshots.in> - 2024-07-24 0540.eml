@@ -1,0 +1,641 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f285:0:b0:35f:cf9:1617 with SMTP id k5csp2143922wro;
+        Tue, 23 Jul 2024 20:40:39 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG4CSLn0K7RTFE/0+3ESnez7UliM5aLE8FUSHwcVa0uQ3qz8bzhxbnGf3btZwpVJXa/KcTZ
+X-Received: by 2002:a05:620a:29cb:b0:79d:76c3:5300 with SMTP id af79cd13be357-7a1a133362fmr1521674985a.15.1721792438734;
+        Tue, 23 Jul 2024 20:40:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1721792438; cv=none;
+        d=google.com; s=arc-20160816;
+        b=C8iOGGniS8UyxGBuYTRZ0Hb23e9zLFDFJQu7P7wtJ0fz0YiCNRaOr3ZpotDmifNIcP
+         E2hK84012ou3wljIPIGwzVNTzIAJEhHu85HhYBMKTrUo6bjTVU7o8ZlRlmXhgLF1MOlc
+         HVUdAiveFGVySXVsTIoBUlSzeo/cR+RHmNrW/rUnENhV45khPdC2uSjuFzjuKCFkf4xB
+         0xX+csVCQhN8+k0akKylD5pWBzjzl6gVL5dJcEM/GjkTfxdbIMqcC5B8jbKEMMGzJExc
+         WGKkMReJGwsmqNzmP2ezMM34uRnAkGZ3fdMOr4eCu4lW5TX0VSags6fmJ+TRCKzN86XI
+         XeaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=Ve3Mi2CkS9TORJdt9C56bgdqplMPgkYVySmctQW22Aw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=FRe0qx9GwtoT8VHpOvgZ9IBhUpLnfHS/HwmKDm7R+yhg5UEW1kOULNjza/mOsatu8F
+         dbLaLEMgoBlm/EXtYYJIfmRGfi3n3wOn4Plj7x5dqyI4GyIF86lX5AuufQ3NaCFVz50Y
+         z8Tezb6FdrPA5AKTSA0kj9SltaltcsIH8xXnq0jB1nkq9dA2bO3zbjSqDiwflsJR1smz
+         IZB5oJQTBfLdPE3P4HYPkMAtRg8ntq4t4QJxbkHZMyzeHTFbmfAyMJBilS/zVum5HCsG
+         Hsr0wj4EbLK1r4gxM85i2ubtUW5xmNLKILw4zWdQZLPZH5mZxCvxlFXm3/x06Tn8H+EC
+         oNew==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=O7zw2Z4M;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ZVfhNAYW;
+       spf=pass (google.com: domain of 01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@mailer.finshots.in
+Return-Path: <01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7a19908f4c6si1134223385a.541.2024.07.23.20.40.38
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 23 Jul 2024 20:40:38 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=O7zw2Z4M;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=ZVfhNAYW;
+       spf=pass (google.com: domain of 01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1721792438;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=6FeNBmAYo4+CcjZt69iXuSEjGiRx0jqiLdpBq2PeAbw=;
+	b=O7zw2Z4M4yIA9aegqD+8T/eWOpcIvmR4A0EFiz1cJ+hTp+AnDBPcP8F4tfJLN8GR
+	seaGW+B2R2q5u0I6oKrecAVtIdCasboNUSWjSpk9q1SJbTZNoQhr+srf7gUBcAWLo4u
+	XzaZh0ZkT6ShWwbjE/trADO8Ajc1916iXDrke/pM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1721792438;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=6FeNBmAYo4+CcjZt69iXuSEjGiRx0jqiLdpBq2PeAbw=;
+	b=ZVfhNAYW7Wm4D+A6ZyS3+SuWk5rnqDD3zVQSwA+sXxcyR1xn/mNNPrtFzHoQtTwF
+	6XNVwKnDm4NZa7Qw95o3YHGqa/vC4R/I6JsqpE7G/GmOGvauZ63CtwpYHTX9F7lDSvh
+	o9fKi+WLMkFmsvhzwTuxPyURyso/FixughObPB54=
+Content-Type: multipart/alternative;
+ boundary="===============2183631794673082490=="
+MIME-Version: 1.0
+Subject: The Budget 2024 explained
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 24 Jul 2024 03:40:38 +0000
+Message-ID: <01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.24-23.251.230.209
+
+--===============2183631794673082490==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we’re breaking down the major highlights of the Budget for
+you.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The sequel to February’s Interim Budget has finally arrived. The Interim Budget
+was just a placeholder, keeping things steady until a new government took
+charge. And now that the old crew is back, albeit through a coalition, the Full
+Budget
+[https://acrobat.adobe.com/id/urn:aaid:sc:ap:a7365dce-4c38-4679-901f-0bfc156f195e] 
+for FY25 is here to lay out the financial roadmap.
+
+So, what’s new in this edition, you ask?
+
+Well, there are quite a few things. But let's focus on the highlights that
+really matter.
+
+Let’s begin with the government’s efforts towards encouraging employment.
+
+See, India’s employment scene
+[https://thewire.in/economy/indias-job-market-a-statistical-conundrum-with-underlying-concerns] 
+is a mixed bag. While the number of employed people has gone up by 3% over the
+past seven years, the unemployed crowd has grown by 12%. The main issue? Job
+creation hasn't kept pace with the rising number of job seekers.
+
+So, the government stepped in with three new employment-linked incentive schemes
+aimed at both employers and employees.
+
+The plan is to pay newly employed folks registered under the Employees’
+Provident Fund (EPF) their first month's salary, up to ₹15,000, if they earn up
+to ₹1 lakh a month. Plus, employers get reimbursed up to ₹3,000 per month for
+two years for EPF contributions for each new hire. There’s also a similar deal
+for the manufacturing sector with slightly different rules.
+
+This approach isn't just about creating 50 lakh more jobs, but also about
+encouraging the youth to upskill through government training programs, making
+them eligible for that extra first month's pay. And if you’re wondering how
+that’s going to happen, the government has a plan for that too. It intends to
+skill 20 lakh youth through 1,000 upgraded Industrial Training Institutes over
+the next five years. And there’s a government-backed loan scheme to help 25,000
+students with financial assistance for these programs.
+
+And it hasn’t forgotten about women in the workforce. Post-COVID, female
+employment in India took a nosedive, dropping by 9% in 2022
+[https://www.livemint.com/budget/budget-2024-agri-stack-dpi-agritech-startups-budget-farmer-data-11721734148564.html]
+. That was like being on the same footing as war hit Yemen. Sure, women’s
+participation in the workforce has improved from 23% to 37% between FY18 and
+FY23. But it's still far from ideal. So the government’s solution is to set up
+working women's hostels and creches to help them balance work and home duties,
+ensuring that this upward trend continues.
+
+Next up, let’s talk about the government’s goodies for companies and the startup
+ecosystem. It has slashed corporate tax rates on foreign companies from 40% to
+35%.
+
+But the big highlight? The changes to the angel tax.
+
+For the uninitiated, in the 2012 Budget, the Finance Minister introduced a new
+tax to crack down on shady transactions disguised as investments in private
+companies. If domestic investors bought shares in unlisted companies at prices
+higher than their fair market value, those companies had to pay tax on the
+excess amount.
+
+This move was aimed at widening the tax base and tackling black money but ended
+up hurting startups. These fledgling companies, already struggling to find
+investors, had to reserve a big chunk of their initial funding for hefty tax
+bills, limiting their operational capital.
+
+Over time, the government introduced exemptions to ease the burden. But last
+year, Finance Minister Nirmala Sitharaman dropped a bombshell in her Budget
+speech. The government removed the angel tax exemption on foreign investments,
+effective April 1st, 2023. So, startups receiving funds from individual foreign
+investors had to pay an angel tax if shares were issued above fair market value.
+
+This change had startups in a frenzy, not just because of the potential tax hit
+but also due to valuation confusion. Valuations under the Foreign Exchange
+Management Act and the Income Tax Act could be different, making the tax
+implications even murkier.
+
+This, combined with the existing startup winter, caused funding to plummet to
+just $11 billion
+[https://www.businesstoday.in/technology/news/story/budget-2024-angel-tax-abolished-for-all-tax-classes-by-finance-minister-nirmala-sitharaman-438331-2024-07-23]
+, which was a whopping 70% lower than FY22. Seeing the dire situation, the
+government stepped in and rolled back the angel tax for all types of investors.
+Hopefully, this move will help more startups get the funding support they need
+going forward.
+
+Then there’s also something for India’s diamond cutting and polishing industry. 
+14 out of 15 diamonds [https://finshots.in/archive/indias-diamond-problems/] set
+in jewellery worldwide are cut and polished in India. And that makes us a world
+leader. This means that the sector employs a vast number of skilled workers who
+turn rough diamonds into dazzling gems.
+
+But there was a snag ― unpredictable tax rates for foreign mining companies
+selling raw diamonds here. To fix this, the Finance Minister introduced safe
+harbour rates.
+
+Let’s break it down. Imagine that Glow, a foreign mining company, sells raw
+diamonds to Sparkle, an Indian firm. Normally, without safe harbour rates, the
+tax authorities would scrutinise the deal to ensure that the price of the raw
+diamonds is fair and not manipulated to avoid taxes. This process could be
+lengthy and complex, involving potential disputes over the fair market value of
+the diamonds.
+
+But now, the government says “Let’s introduce safe harbour rates.” So it sets a
+safe harbour rate, specifying that raw diamonds sold by foreign companies to
+Indian companies will be taxed at a predetermined rate, say 10%. So if Glow
+sells diamonds to Sparkle for ₹10 lakh, it applies the 10% safe harbour rate,
+paying ₹1 lakh in taxes. This predictability means no more lengthy audits or
+disputes for Glow.
+
+For India, it attracts more raw diamond imports
+[https://www.business-standard.com/budget/news/budget-2024-india-promises-safe-harbour-rates-for-diamond-industry-124072301279_1.html]
+, supports local craftsmen and fosters a stable business environment. It’s a
+win-win for everyone! But yeah, that 10% rate was just an example. The actual
+rate slabs are yet to be announced.
+
+And finally, the part you’ve probably been waiting for ― What's in it for folks
+like you and me in terms of personal income taxes?
+
+There’s nothing new for those sticking with the old tax regime. But for those
+opting for the new tax regime, there are a few tweaks.
+
+First, if you're salaried, the standard deduction or the tax break you get to
+reduce your taxable income has increased from ₹50,000 to ₹75,000 (or from
+₹15,000 to ₹25,000 for pensioners). According to the Finance Minister, this will
+benefit 4 crore salaried taxpayers and pensioners.
+
+Second, the tax rates have been adjusted. Previously, there was no tax on income
+up to ₹3 lakhs, 5% on income between ₹3 lakhs and ₹6 lakhs, 10% on income
+between ₹6 lakhs and ₹9 lakhs and 15% on income between ₹9 lakhs and ₹12 lakhs.
+Now, the 5% rate applies to income between ₹3 lakhs and ₹7 lakhs, the 10% rate
+covers ₹7 lakhs to ₹10 lakhs and the 15% rate starts at ₹10 lakhs and goes up to
+₹12 lakhs. The rest remains the same.
+
+Third, you can save taxes by claiming deductions on the contribution your
+employer makes on your behalf to the National Pension Scheme
+[https://economictimes.indiatimes.com/wealth/save/nps-contribution-deduction-limit-for-employer-in-private-sector-raised-from-10-to-14-of-the-employees-basic-salary/articleshow/111951845.cms?from=mdr] 
+(NPS). Previously, employees working for central or state government companies
+could claim a deduction of up to 10% of their salary for these contributions.
+But now that has been bumped up to 14%, whether you work in the private or
+public sector.
+
+And all these benefits come with a few trade-offs. First, capital gains taxes
+have gone up. If you sell listed stocks or equity mutual funds within a year,
+you'll now pay 20% instead of 15%. For similar investments held longer than a
+year, the tax is now 12.5%, up from 10%. The indexation benefit on Real Estate
+investments is gone. This means you cannot adjust your purchase price based on
+inflation while calculating the capital gains you made. However, the long term
+tax rate has come down from 20% to 12.5%.
+
+Second, if a company buys back its shares and you participate, you'll now pay
+the tax on the gain yourself at the applicable tax rates. Previously, the
+company took care of this tax.
+
+Lastly, trading in futures and options just got a bit pricier, as the government
+has bumped up the transaction tax rates here too.
+
+So yeah, this Budget might not seem super exciting. But to reduce the gap
+between its receipts and expenditure, the government needs to do a balancing
+act. It has already aimed to bring the fiscal deficit down to 4.9% of GDP (Gross
+Domestic Product) from the 5.1% expected for FY25 and it's targeting 4.5% by
+FY26
+[https://www.moneycontrol.com/news/business/budget/fm-further-lowers-fiscal-deficit-target-to-4-9-for-fy25-in-full-budget-12768049.html]
+. This is probably the best it can do to keep both taxpayers and itself happy.
+
+What do you think?
+
+Don't forget to share this story on WhatsApp [
+https://api.whatsapp.com/send?text=An%20explainer%20on.%20the%20Budget%202024%20https://finshots.in/archive/the-budget-explained-2024-25-nirmala-sitharaman/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/the-budget-explained-2024-25-nirmala-sitharaman/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/the-budget-explained-2024-25-nirmala-sitharaman/&via=finshots&text=An%20explainer%20on.%20the%20Budget%202024]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============2183631794673082490==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+0e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/t-RXi8MrM0ApuiAGSmZ2s=
+4MPi1c=3D384"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Budget 2024 explained</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/BudgetNewsl=
+tterBOFM.jpg" alt=3D"The Budget 2024 explained | Finshots Daily Newsletter"=
+ style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we=E2=80=99re breaking down th=
+e major highlights of the Budget for you.</em></p><!--kg-card-begin: hr--><=
+hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1=
+px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" w=
+idth=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size=
+:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>The sequel t=
+o February=E2=80=99s Interim Budget has finally arrived. The Interim Budget=
+ was just a placeholder, keeping things steady until a new government took =
+charge. And now that the old crew is back, albeit through a coalition, the =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.=
+adobe.com%2Fid%2Furn:aaid:sc:ap:a7365dce-4c38-4679-901f-0bfc156f195e/1/0100=
+0190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/kYsQ8kZw-XxnHLLLkP=
+ZpcDAE-EA=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">Full Budget</a> for FY25 is here to lay =
+out the financial roadmap.</p><p>So, what=E2=80=99s new in this edition, yo=
+u ask?</p><p>Well, there are quite a few things. But let's focus on the hig=
+hlights that really matter.</p><p>Let=E2=80=99s begin with the <strong>gove=
+rnment=E2=80=99s efforts towards encouraging employment</strong>.</p><p>See=
+, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthewir=
+e.in%2Feconomy%2Findias-job-market-a-statistical-conundrum-with-underlying-=
+concerns/1/01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/jgU=
+XW0RyQkl7WCVXhJ5Yorpg5lE=3D384" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">India=E2=80=99s employmen=
+t scene</a> is a mixed bag. While the number of employed people has gone up=
+ by 3% over the past seven years, the unemployed crowd has grown by 12%. Th=
+e main issue? Job creation hasn't kept pace with the rising number of job s=
+eekers.</p><p>So, the government stepped in with three new employment-linke=
+d incentive schemes aimed at both employers and employees.</p><p>The plan i=
+s to pay newly employed folks registered under the Employees=E2=80=99 Provi=
+dent Fund (EPF) their first month's salary, up to =E2=82=B915,000, if they =
+earn up to =E2=82=B91 lakh a month. Plus, employers get reimbursed up to =
+=E2=82=B93,000 per month for two years for EPF contributions for each new h=
+ire. There=E2=80=99s also a similar deal for the manufacturing sector with =
+slightly different rules.</p><p>This approach isn't just about creating 50 =
+lakh more jobs, but also about encouraging the youth to upskill through gov=
+ernment training programs, making them eligible for that extra first month'=
+s pay. And if you=E2=80=99re wondering how that=E2=80=99s going to happen, =
+the government has a plan for that too. It intends to skill 20 lakh youth t=
+hrough 1,000 upgraded Industrial Training Institutes over the next five yea=
+rs. And there=E2=80=99s a government-backed loan scheme to help 25,000 stud=
+ents with financial assistance for these programs.</p><p>And it hasn=E2=80=
+=99t forgotten about women in the workforce. Post-COVID, female employment =
+in India took a nosedive, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.livemint.com%2Fbudget%2Fbudget-2024-agri-stack-dpi-ag=
+ritech-startups-budget-farmer-data-11721734148564.html/1/01000190e2d39f52-8=
+2722313-2840-472a-9ed7-2d660b22725a-000000/vuqqK_CJWg1tgonhC99eWmsM6PE=3D38=
+4" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">dropping by 9% in 2022</a>. That was like being on the=
+ same footing as war hit Yemen. Sure, women=E2=80=99s participation in the =
+workforce has improved from 23% to 37% between FY18 and FY23. But it's stil=
+l far from ideal. So the government=E2=80=99s solution is to set up working=
+ women's hostels and creches to help them balance work and home duties, ens=
+uring that this upward trend continues.</p><p>Next up, let=E2=80=99s talk a=
+bout the <strong>government=E2=80=99s goodies for companies and the startup=
+ ecosystem</strong>. It has slashed corporate tax rates on foreign companie=
+s from 40% to 35%.</p><p>But the big highlight? The changes to the angel ta=
+x.</p><p>For the uninitiated, in the 2012 Budget, the Finance Minister intr=
+oduced a new tax to crack down on shady transactions disguised as investmen=
+ts in private companies. If domestic investors bought shares in unlisted co=
+mpanies at prices higher than their fair market value, those companies had =
+to pay tax on the excess amount.</p><p>This move was aimed at widening the =
+tax base and tackling black money but ended up hurting startups. These fled=
+gling companies, already struggling to find investors, had to reserve a big=
+ chunk of their initial funding for hefty tax bills, limiting their operati=
+onal capital.</p><p>Over time, the government introduced exemptions to ease=
+ the burden. But last year, Finance Minister Nirmala Sitharaman dropped a b=
+ombshell in her Budget speech. The government removed the angel tax exempti=
+on on foreign investments, effective April 1st, 2023. So, startups receivin=
+g funds from individual foreign investors had to pay an angel tax if shares=
+ were issued above fair market value.</p><p>This change had startups in a f=
+renzy, not just because of the potential tax hit but also due to valuation =
+confusion. Valuations under the Foreign Exchange Management Act and the Inc=
+ome Tax Act could be different, making the tax implications even murkier.</=
+p><p>This, combined with the existing startup winter, caused funding to plu=
+mmet to just <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.businesstoday.in%2Ftechnology%2Fnews%2Fstory%2Fbudget-2024-angel-t=
+ax-abolished-for-all-tax-classes-by-finance-minister-nirmala-sitharaman-438=
+331-2024-07-23/1/01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-0000=
+00/y2mJJlb90ZKYAbUsAoXPAE1xME0=3D384" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">$11 billion</a>, wh=
+ich was a whopping 70% lower than FY22. Seeing the dire situation, the gove=
+rnment stepped in and rolled back the angel tax for all types of investors.=
+ Hopefully, this move will help more startups get the funding support they =
+need going forward.</p><p>Then there=E2=80=99s also something for India=E2=
+=80=99s diamond cutting and polishing industry. <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findias-diam=
+ond-problems%2F/1/01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000=
+000/IYz8sUhGRKi-bJKjPfmsa3E3V1E=3D384" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">14 out of 15 diamo=
+nds</a> set in jewellery worldwide are cut and polished in India. And that =
+makes us a world leader. This means that the sector employs a vast number o=
+f skilled workers who turn rough diamonds into dazzling gems.</p><p>But the=
+re was a snag =E2=80=95 unpredictable tax rates for foreign mining companie=
+s selling raw diamonds here. To fix this, the Finance Minister introduced s=
+afe harbour rates.</p><p>Let=E2=80=99s break it down. Imagine that Glow, a =
+foreign mining company, sells raw diamonds to Sparkle, an Indian firm. Norm=
+ally, without safe harbour rates, the tax authorities would scrutinise the =
+deal to ensure that the price of the raw diamonds is fair and not manipulat=
+ed to avoid taxes. This process could be lengthy and complex, involving pot=
+ential disputes over the fair market value of the diamonds.</p><p>But now, =
+the government says =E2=80=9CLet=E2=80=99s introduce safe harbour rates.=E2=
+=80=9D So it sets a safe harbour rate, specifying that raw diamonds sold by=
+ foreign companies to Indian companies will be taxed at a predetermined rat=
+e, say 10%. So if Glow sells diamonds to Sparkle for =E2=82=B910 lakh, it a=
+pplies the 10% safe harbour rate, paying =E2=82=B91 lakh in taxes. This pre=
+dictability means no more lengthy audits or disputes for Glow.</p><p>For In=
+dia, it <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.business-standard.com%2Fbudget%2Fnews%2Fbudget-2024-india-promises-safe=
+-harbour-rates-for-diamond-industry-124072301279_1.html/1/01000190e2d39f52-=
+82722313-2840-472a-9ed7-2d660b22725a-000000/xsgj21Eb-fFsX_p4Nq8QvBqe-YQ=3D3=
+84" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">attracts more raw diamond imports</a>, supports local=
+ craftsmen and fosters a stable business environment. It=E2=80=99s a win-wi=
+n for everyone! But yeah, that 10% rate was just an example. The actual rat=
+e slabs are yet to be announced.</p><p>And finally, the part you=E2=80=99ve=
+ probably been waiting for =E2=80=95 What's in it for folks like you and me=
+ in terms of <strong>personal income taxes</strong>?</p><p>There=E2=80=99s =
+nothing new for those sticking with the old tax regime. But for those optin=
+g for the new tax regime, there are a few tweaks.</p><p>First, if you're sa=
+laried, the standard deduction or the tax break you get to reduce your taxa=
+ble income has increased from =E2=82=B950,000 to =E2=82=B975,000 (or from =
+=E2=82=B915,000 to =E2=82=B925,000 for pensioners). According to the Financ=
+e Minister, this will benefit 4 crore salaried taxpayers and pensioners.</p=
+><p>Second, the tax rates have been adjusted. Previously, there was no tax =
+on income up to =E2=82=B93 lakhs, 5% on income between =E2=82=B93 lakhs and=
+ =E2=82=B96 lakhs, 10% on income between =E2=82=B96 lakhs and =E2=82=B99 la=
+khs and 15% on income between =E2=82=B99 lakhs and =E2=82=B912 lakhs. Now, =
+the 5% rate applies to income between =E2=82=B93 lakhs and =E2=82=B97 lakhs=
+, the 10% rate covers =E2=82=B97 lakhs to =E2=82=B910 lakhs and the 15% rat=
+e starts at =E2=82=B910 lakhs and goes up to =E2=82=B912 lakhs. The rest re=
+mains the same.</p><p>Third, you can save taxes by claiming deductions on t=
+he contribution your employer makes on your behalf to the <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.=
+com%2Fwealth%2Fsave%2Fnps-contribution-deduction-limit-for-employer-in-priv=
+ate-sector-raised-from-10-to-14-of-the-employees-basic-salary%2Farticleshow=
+%2F111951845.cms%3Ffrom=3Dmdr/1/01000190e2d39f52-82722313-2840-472a-9ed7-2d=
+660b22725a-000000/18fdKtGcJZbhDfap-oKqt74iWdk=3D384" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Nati=
+onal Pension Scheme</a> (NPS). Previously, employees working for central or=
+ state government companies could claim a deduction of up to 10% of their s=
+alary for these contributions. But now that has been bumped up to 14%, whet=
+her you work in the private or public sector.</p><p>And all these benefits =
+come with a few trade-offs. First, capital gains taxes have gone up. If you=
+ sell listed stocks or equity mutual funds within a year, you'll now pay 20=
+% instead of 15%. For similar investments held longer than a year, the tax =
+is now 12.5%, up from 10%. The indexation benefit on Real Estate investment=
+s is gone. This means you cannot adjust your purchase price based on inflat=
+ion while calculating the capital gains you made. However, the long term ta=
+x rate has come down from 20% to 12.5%.</p><p>Second, if a company buys bac=
+k its shares and you participate, you'll now pay the tax on the gain yourse=
+lf at the applicable tax rates. Previously, the company took care of this t=
+ax.</p><p>Lastly, trading in futures and options just got a bit pricier, as=
+ the government has bumped up the transaction tax rates here too.</p><p>So =
+yeah, this Budget might not seem super exciting. But to reduce the gap betw=
+een its receipts and expenditure, the government needs to do a balancing ac=
+t. It has already aimed to bring the fiscal deficit down to 4.9% of GDP (Gr=
+oss Domestic Product) from the 5.1% expected for FY25 and it's targeting <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneyc=
+ontrol.com%2Fnews%2Fbusiness%2Fbudget%2Ffm-further-lowers-fiscal-deficit-ta=
+rget-to-4-9-for-fy25-in-full-budget-12768049.html/1/01000190e2d39f52-827223=
+13-2840-472a-9ed7-2d660b22725a-000000/-4p5TXpbgGEdFA38n5aKDWHAgdM=3D384" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">4.5% by FY26</a>. This is probably the best it can do to ke=
+ep both taxpayers and itself happy.</p><p>What do you think?</p><p><em>Don'=
+t forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2=
+520on.%2520the%2520Budget%25202024%2520https:%2F%2Ffinshots.in%2Farchive%2F=
+the-budget-explained-2024-25-nirmala-sitharaman%2F/1/01000190e2d39f52-82722=
+313-2840-472a-9ed7-2d660b22725a-000000/H3aEEntHVCuDKzu8BB0grS3lxmo=3D384" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fthe-budget-explained-2024-25-nirmala=
+-sitharaman%2F/1/01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-0000=
+00/drvoyJh3TOp82yXOIEsLOLtS1_I=3D384" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.co=
+m%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fthe-budget-e=
+xplained-2024-25-nirmala-sitharaman%2F%26via=3Dfinshots%26text=3DAn%2520exp=
+lainer%2520on.%2520the%2520Budget%25202024/1/01000190e2d39f52-82722313-2840=
+-472a-9ed7-2d660b22725a-000000/fOh-y4yz4jNQQ9RYznrXuD4fwJg=3D384" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also on WhatsApp Channel=
+s. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/01000190e2d39f52-8=
+2722313-2840-472a-9ed7-2d660b22725a-000000/j5OH7uaOIwj6r2u0Jx38oJuNJJU=3D38=
+4" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">here</a> to follow us and get your daily financial fix=
+ in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=3D"border:0; borde=
+r-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rel=
+ative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-e=
+nd: hr--><h3 id=3D"-term-life-insurance-prices-are-about-to-increase-" styl=
+e=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Ter=
+m Life Insurance Prices are About to INCREASE!</h3><!--kg-card-begin: image=
+--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots=
+.app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"=
+kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>A prominent in=
+surer is set to raise their term insurance rates in the next few weeks. Thi=
+s means if you don=E2=80=99t secure a term plan now, your premiums could si=
+gnificantly go up!</p><p>Here=E2=80=99s why this matters: When you purchase=
+ a term life insurance policy, you pay a premium or a small fee each year t=
+o protect against financial risks. In the unfortunate event of your passing=
+, the insurance company pays out a substantial sum to your family or loved =
+ones.</p><p>The best part? By buying early, you can lock in your premiums, =
+ensuring they're not affected by any future rate hikes.</p><p>If you've bee=
+n considering a term plan, now is the perfect time to act. To assist you in=
+ the process, our advisory team at Ditto is here to help. Click on the <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6=
+zcpdu/1/01000190e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/8qsPUw=
+PqytvG5bDzcXuEgyjxlog=3D384" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">link here</a> to book a FREE=
+ call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000190e2d39f52-82722313-2840-472a-9e=
+d7-2d660b22725a-000000/gj8WaDhlu7VcGD9K9Pfi5IiIW0U=3D384" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000190e2d39f52-82722313-2840-472=
+a-9ed7-2d660b22725a-000000/pAV5KZuJdp6Bb1_K-zHdrASUz8w=3D384" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000190e2=
+d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/JvM-blCSqbeEEYNblO8aqD1o=
+eJg=3D384" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F370af118-08ca-41f0-bfc8-a27ae4a1e05c%2F/1/010001=
+90e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/NWf3OouUeWrbg5NFttH2=
+Z7pJ8Tw=3D384" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+90e2d39f52-82722313-2840-472a-9ed7-2d660b22725a-000000/pSLwAH_7hoEFzqAQBZjO=
+y3f7DIA=3D384" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2183631794673082490==--

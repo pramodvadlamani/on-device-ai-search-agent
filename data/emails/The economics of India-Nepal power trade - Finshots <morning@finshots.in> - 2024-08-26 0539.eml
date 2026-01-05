@@ -1,0 +1,646 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:8b1e:0:b0:371:a720:d6b9 with SMTP id n30csp1151588wra;
+        Sun, 25 Aug 2024 20:39:14 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG/8PxW8EMdcwD4gzRseiBWJglOZMR2cwCxYXseON+QoU3xYyWrkfA2WbqZWN9H8/CN31co
+X-Received: by 2002:a05:690c:ec8:b0:631:78a1:baf with SMTP id 00721157ae682-6c624fb6b9emr98060117b3.6.1724643554332;
+        Sun, 25 Aug 2024 20:39:14 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1724643554; cv=none;
+        d=google.com; s=arc-20160816;
+        b=DvZOTVie0DlbUgb3AXgmeNr2Vo2vyPT7FAiXLL9DQEbJIrt1cU1gaZJJng8MQeP6oK
+         /CGvdg2igyZ0WoUvtAiFfSCYRJgx04MSx8fJWlnssDZhCBSDh3gy8GX1BaTPHySJNVOJ
+         EKWJ4z4Kpi2MNUPBha9DuYfN3U6CHWdsK5x6DuW1PRmU/eJYqAWXg0YbCE6+DUwAUNFe
+         nNsOscsVhS6Ej5tIjTsmzAXVAnx4LT8ezfamp6W8zPsWof8keLi2Zzq8xkJIu2Xs91/4
+         JTO5+uM5zDWfP/fASq15Ub3w9MmASaolcZEVF0F7eKB2pI6lrvFB3ZqW/luzpQzXdQa2
+         JMLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=5AKXJtLRaWwEIswYcb6eSR0wcd1bcRfmQ3P8M9gKGh4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=U4efBuaUQzk0CfYlFJo+c0B1006+P85m519yC/g/Vd/X4Lv2T1aHqxT9J/18UL4Yn3
+         CBnd/ZOoTiox1XuB4vzIjG2kJQgK6/gE0HeSoRquxO0OD5XuFtw8pcCCBvv9RaB07Vkq
+         rlbHIX0U1z0MyamBelqWQ9N+i93jBUbdHBMM8KB3suf1ViODz+ThPXK/NIIX8lAYgO/S
+         XXmQeUIIOu0RUbWnKwArutJIzJs9IlBLABj4U76GW8cJuNrdD90NX3aahjKUUKpypmsz
+         45P4cI1zU/dQf1NHKHL3BPLSYVqPVNL/iFrQOFB25LSgGnKj8m6FFn+K8i31dTksJ47z
+         Jkig==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=X99DT7nQ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=HQker9vc;
+       spf=pass (google.com: domain of 010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@mailer.finshots.in
+Return-Path: <010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7a67f3c3f6csi1025927685a.313.2024.08.25.20.39.14
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 25 Aug 2024 20:39:14 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=X99DT7nQ;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=HQker9vc;
+       spf=pass (google.com: domain of 010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1724643553;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=l7ZkLgLZdSvRfZ1CBz35oaz4OwIKeQz4fUE26H2n89M=;
+	b=X99DT7nQe/FOXAAmOuBlMMyIfAfdd/zmopFFTQrwvhd2Wex2MHFEk7R/AcnL1UR3
+	gOM9/j/pH1+gwIp09hcmwNuK56PHmibhAVeAAH2ouD4yyG3nLjuyr5nokIzDchOU/jW
+	+15+WOhB9+KLQoBTkVyaKYkc55vG/w+BvxBZDMgA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1724643553;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=l7ZkLgLZdSvRfZ1CBz35oaz4OwIKeQz4fUE26H2n89M=;
+	b=HQker9vco/WSWwlvfzIBEKk3RY3gnmRQIxoQtZUEA6v4Tf1Uc0quJitsSTr6OuEi
+	pddRUp7I43VS8zXimwFQcgNRx/Al6mmrXpY0oWDRz63irx2DBqkSt0gncJNKdd3yMjr
+	6bWI4oVdUUAH3RfNicNNTYVYjT6azPRhDRMpljYg=
+Content-Type: multipart/alternative;
+ boundary="===============0924629210454818905=="
+MIME-Version: 1.0
+Subject: The economics of India-Nepal power trade
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 26 Aug 2024 03:39:13 +0000
+Message-ID: <010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.26-23.251.230.209
+
+--===============0924629210454818905==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about how India trades power with its neighbouring
+Himalayan country Nepal, and whether it makes economic sense to do so.
+
+But here’s a quick sidenote before we begin. We’re on the lookout for
+enthusiastic Insurance Advisors to join our team at Ditto Insurance! No finance
+or insurance background? No worries. We’ll train you from the ground up. Click 
+here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+to apply.
+
+With that out of the way, let’s get on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Imagine this: Nepal, a country once grappling with blackouts, flips the switch
+and becomes a key electricity exporter to its neighbour, India.
+
+Sounds like a plot twist, right? Well, it’s happening right now!
+
+The Himalayan country is going to supply an additional 251 megawatts
+[https://www.newsonair.gov.in/india-approves-additional-251-mw-power-exports-from-nepal/] 
+(MW) of power to India, particularly through Bihar, thanks to a medium-term
+sales agreement involving 12 hydropower projects. This is expected to bring
+Nepal’s total power exports to India to an impressive 941 MW. To put that in
+perspective, one megawatt can power roughly 750 to 1,000 homes for a year. So,
+when Nepal exports 251 megawatts, it’s sending enough electricity to keep nearly
+190,000 homes fully powered for an entire year.
+
+That's impressive and this isn’t just some new development. The groundwork for
+this was laid back in 2014 when India and Nepal signed a Power Trading
+Agreement. This agreement set the rules for how these two nations exchange
+electricity, enabling Nepal to sell its surplus power to India through platforms
+like the Indian Energy Exchange (IEX) [https://www.iexindia.com/] – which is a
+real-time marketplace for buying and selling electricity. And it allowed Nepal
+to tap into India's growing appetite for clean energy.
+
+So how did Nepal, once heavily reliant on India for electricity during peak
+times, achieve this remarkable turnaround?
+
+The secret lies in its strategic generation and use of hydropower.
+
+Nestled in the Himalayas, Nepal is blessed with a subtropical monsoon climate
+and is crisscrossed by rivers that are perfect for hydropower generation. But
+having the capacity for hydropower generation doesn’t just mean that you can
+spin off power from water overnight. The costs of building the necessary
+infrastructure are sky-high, and navigating bureaucratic hurdles can feel like
+running a marathon. Plus, managing electricity production and distribution can
+be tricky.
+
+So for years, these challenges kept Nepal’s hydropower potential largely
+untapped. It even led to power shortages and a heavy reliance on power imports.
+In fact, during peak demand in 2019, Nepal relied on India for more than half of
+its electricity needs.
+
+But fast forward to today, the story is dramatically different. A wave of
+strategic investments and major hydropower projects has transformed Nepal’s
+energy landscape. And the government’s bold move to attract foreign direct
+investment (FDI) in hydropower was a big catalyst for this shift. 
+
+It introduced a 100% tax exemption on income from hydroelectricity projects for
+the first 15 years, slashed the customs duties and taxes on imports of
+hydropower machinery, and streamlined the licensing process through a
+“one-window policy”. Today it even promotes public-private partnerships (PPPs)
+in the energy sector, which allow companies to build, own and operate
+transmission lines and power distribution networks.
+
+And the efforts paid off handsomely. Between 2018 and 2023, Nepal attracted
+nearly $2 billion in foreign investment for its hydropower sector. India and
+China were the first set of investors, and Indian companies like Satluj Jal
+Vidyut Nigam Limited (SJVN) and the GMR (India) Group poured resources into
+these hydropower projects.
+
+However, the real game changer was the launch of the 456 MW Upper Tamakoshi
+Hydropower Project in 2021. This project boosted Nepal’s generation capacity,
+especially during the monsoon season when river flows are strongest. And as a
+result, power exports from Nepal to India skyrocketed from a modest 39 MW in
+2021 to nearly 1,000 MW by mid-2024.
+
+That’s a 25-fold increase in 3 years, and surely a leap hard to ignore!
+
+But while all this sounds promising, you might wonder: Why is Nepal exporting
+power to India instead of saving it for the dry season? And why is India – a
+country that exports power to other nations – importing electricity from Nepal?
+
+The answer is simple: Countries trade energy to make the most of their available
+resources. And no country can balance their energy supply just enough to match
+their demand at all times. Seasonal changes, variations in industrial activity,
+and regional demands create surpluses in some areas and deficits in others.
+
+So for Nepal, the monsoon season brings a significant surplus when rivers are
+full and generation is at its peak. But during the dry season, river levels
+drop, and hydroelectric capacity takes a hit. And storing all that excess energy
+isn’t feasible either, as managing a large surplus can be a challenge without
+adequate storage facilities or immediate demand.
+
+So, instead of letting all that surplus power go to waste, Nepal exports it to
+India. With a border stretching over 1,850 kilometres and sharing ties with five
+Indian states—Sikkim, West Bengal, Bihar, Uttar Pradesh, and Uttarakhand—this
+trade seems logical. 
+
+And hey, by exporting electricity, Nepal not only prevents waste but also
+generates significant revenue that can be reinvested further into expanding its
+hydropower capacity. Last fiscal, it earned the title of ‘net electricity
+exporter’, and exported electricity worth Rs 16.93 billion
+[https://economictimes.indiatimes.com/news/international/business/nepal-becomes-net-electricity-exporter-for-the-first-time-in-fy-2023-24/articleshow/112111507.cms] 
+to India.
+
+Now, let’s turn to India. Importing power, especially from a renewable source
+like Nepal’s hydropower, helps India with its sustainability efforts. Also,
+while India has substantial generation capacity, it also faces regional
+imbalances and peak demand periods that can strain its power grid. So, by
+bringing in electricity from Nepal, India can tackle shortfalls in certain
+regions, reduce its reliance on fossil fuels, and work more swiftly towards its
+renewable energy targets.
+
+But here’s the last bit of the puzzle: Does this energy trade make economic
+sense for both countries?
+
+Well, let's look at the costs and benefits involved.
+
+See, the cost of power varies by region due to factors like energy sources and
+infrastructure efficiency. For example, areas with less efficient infrastructure
+or higher power transmission losses often face higher costs.
+
+Nepal’s hydropower generation is particularly cost-effective during the monsoon,
+averaging around ₹2.5 to ₹3.1 per unit
+[https://kathmandupost.com/national/2023/09/04/bill-proposes-competitive-bidding-mandatory-for-electricity-purchases] 
+(in Indian rupees). When exported to India, the electricity is sold at ₹8.40
+per
+unit
+[https://kathmandupost.com/national/2023/09/04/bill-proposes-competitive-bidding-mandatory-for-electricity-purchases]
+, which is competitive compared to India’s domestic generation costs, especially
+for coal-fired power. To put this in perspective, the average cost of
+electricity supplied in India is around ₹7 to ₹8
+[https://blog.solarclue.com/blog/1kw-solar-price-india/#:~:text=The%20average%20cost%20of%201,significantly%20based%20on%20various%20factors.] 
+per kilowatt-hour (kWh), with Bihar facing even higher rates of about ₹8 to ₹9
+per unit for electricity imports. In fact, during the winter season, the average
+price of imported electricity in India is over ₹9 per unit.
+
+So this pricing could be a win for India, as it often falls below the cost of
+generating power from more expensive and less environmentally friendly sources.
+In fact, it could be a boon as India strives for carbon neutrality by 2070 and
+importing clean hydropower from Nepal could be a step in the right direction.
+Plus, this partnership comes at a crucial point, as India witnesses rising coal
+prices and increasing energy demands post-pandemic. So, tapping into Nepal’s
+hydropower not only diversifies India’s energy sources but also helps reduce its
+carbon footprint.
+
+Granted, the final price for electricity in India is shaped by more than just
+the initial cost of import. Transmission and distribution expenses, state-level
+taxes, and subsidies all play a significant role. And while imported electricity
+might start off cheaper, the final cost to consumers can vary widely, especially
+in regions like Bihar, where the infrastructure may not be as robust.
+
+But it's still a good start. 
+
+And with both countries having recently signed a 10-year agreement to supply
+10,000 MW from Nepal to India, we will have a front-row seat to see how this
+energy saga unfolds and whether this will translate to meaningful savings for
+the consumers.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20India%20is%20importing%20power%20from%20its%20neighbouring%20Himalayan%20country%20-%20Nepal%20-%20and%20whether%20it%20makes%20economic%20sense%20to%20do%20so.%20https%3A%2F%2Fditto.sh%2Fwo67gs]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/cf19hc] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/ehmvem&via=finshots&text=An%20explainer%20on%20why%20India%20is%20importing%20power%20from%20its%20neighbouring%20Himalayan%20country%20-%20Nepal%20-%20and%20whether%20it%20makes%20economic%20sense%20to%20do%20so.]
+.
+
+📢 Ready to simplify business and finance even further? Dive into Finshots TV,
+our YouTube channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals! 
+
+Don’t miss out. Click 👉🏽 here [https://www.youtube.com/@finshotstv] to hit
+that subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============0924629210454818905==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+18cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/9DxolFBlUMXW9SViwq9Lw=
+hX7RDg=3D388"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The economics of India-Nepal power trade</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/hydropower.=
+jpg" alt=3D"The economics of India-Nepal power trade | Finshots Daily Newsl=
+etter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about how India trades=
+ power with its neighbouring Himalayan country Nepal, and whether it makes =
+economic sense to do so.</em></p><p><em>But here=E2=80=99s a quick sidenote=
+ before we begin. We=E2=80=99re on the lookout for enthusiastic Insurance A=
+dvisors to join our team at Ditto Insurance! No finance or insurance backgr=
+ound? No worries. We=E2=80=99ll train you from the ground up. Click <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.fresh=
+team.com%2Fjobs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft_source=3DFi=
+nshots%2520Newsletter_5000790830%26ft_medium=3DFinshots%2520Newsletter_5000=
+706447/1/010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/JBMdS=
+-sU4t5VmY44zN_J4kc8Mb4=3D388" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">here</a> to apply.</em></p>=
+<p><em>With that out of the way, let=E2=80=99s get on to today=E2=80=99s st=
+ory.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px =
+solid #e3e9ed; display:block; height:1px; padding:0; position:relative; wid=
+th:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><=
+h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em =
+0 0.2em">The Story</h3><p>Imagine this: Nepal, a country once grappling wit=
+h blackouts, flips the switch and becomes a key electricity exporter to its=
+ neighbour, India.</p><p>Sounds like a plot twist, right? Well, it=E2=80=99=
+s happening right now!</p><p>The Himalayan country is going to supply an ad=
+ditional<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.newsonair.gov.in%2Findia-approves-additional-251-mw-power-exports-from-=
+nepal%2F/1/010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/PjK=
+ULhgZWb5I97EkkFe-fwBxm6U=3D388" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"> 251 megawatts</a> (MW) o=
+f power to India, particularly through Bihar, thanks to a medium-term sales=
+ agreement involving 12 hydropower projects. This is expected to bring Nepa=
+l=E2=80=99s total power exports to India to an impressive 941 MW. To put th=
+at in perspective, one megawatt can power roughly 750 to 1,000 homes for a =
+year. So, when Nepal exports 251 megawatts, it=E2=80=99s sending enough ele=
+ctricity to keep nearly 190,000 homes fully powered for an entire year.</p>=
+<p>That's impressive and this isn=E2=80=99t just some new development. The =
+groundwork for this was laid back in 2014 when India and Nepal signed a Pow=
+er Trading Agreement. This agreement set the rules for how these two nation=
+s exchange electricity, enabling Nepal to sell its surplus power to India t=
+hrough platforms like the<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.iexindia.com%2F/1/010001918cc43180-31c6dfb9-10db-48c9-=
+9ed7-39f99a7bb1b7-000000/ecAfFPPAyzfXBpZb9hBXFWY0lZE=3D388" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"> Indian Energy Exchange (IEX)</a> =E2=80=93 which is a real-time marketp=
+lace for buying and selling electricity. And it allowed Nepal to tap into I=
+ndia's growing appetite for clean energy.</p><p>So how did Nepal, once heav=
+ily reliant on India for electricity during peak times, achieve this remark=
+able turnaround?</p><p>The secret lies in its strategic generation and use =
+of hydropower.</p><p>Nestled in the Himalayas, Nepal is blessed with a subt=
+ropical monsoon climate and is crisscrossed by rivers that are perfect for =
+hydropower generation. But having the capacity for hydropower generation do=
+esn=E2=80=99t just mean that you can spin off power from water overnight. T=
+he costs of building the necessary infrastructure are sky-high, and navigat=
+ing bureaucratic hurdles can feel like running a marathon. Plus, managing e=
+lectricity production and distribution can be tricky.</p><p>So for years, t=
+hese challenges kept Nepal=E2=80=99s hydropower potential largely untapped.=
+ It even led to power shortages and a heavy reliance on power imports. In f=
+act, during peak demand in 2019, Nepal relied on India for more than half o=
+f its electricity needs.</p><p>But fast forward to today, the story is dram=
+atically different. A wave of strategic investments and major hydropower pr=
+ojects has transformed Nepal=E2=80=99s energy landscape. And the government=
+=E2=80=99s bold move to attract foreign direct investment (FDI) in hydropow=
+er was a big catalyst for this shift. </p><p>It introduced a 100% tax exemp=
+tion on income from hydroelectricity projects for the first 15 years, slash=
+ed the customs duties and taxes on imports of hydropower machinery, and str=
+eamlined the licensing process through a =E2=80=9Cone-window policy=E2=80=
+=9D. Today it even promotes public-private partnerships (PPPs) in the energ=
+y sector, which allow companies to build, own and operate transmission line=
+s and power distribution networks.</p><p>And the efforts paid off handsomel=
+y. Between 2018 and 2023, Nepal attracted nearly $2 billion in foreign inve=
+stment for its hydropower sector. India and China were the first set of inv=
+estors, and Indian companies like Satluj Jal Vidyut Nigam Limited (SJVN) an=
+d the GMR (India) Group poured resources into these hydropower projects.</p=
+><p>However, the real game changer was the launch of the 456 MW Upper Tamak=
+oshi Hydropower Project in 2021. This project boosted Nepal=E2=80=99s gener=
+ation capacity, especially during the monsoon season when river flows are s=
+trongest. And as a result, power exports from Nepal to India skyrocketed fr=
+om a modest 39 MW in 2021 to nearly 1,000 MW by mid-2024.</p><p>That=E2=80=
+=99s a 25-fold increase in 3 years, and surely a leap hard to ignore!</p><p=
+>But while all this sounds promising, you might wonder: Why is Nepal export=
+ing power to India instead of saving it for the dry season? And why is Indi=
+a =E2=80=93 a country that exports power to other nations =E2=80=93 importi=
+ng electricity from Nepal?</p><p>The answer is simple: Countries trade ener=
+gy to make the most of their available resources. And no country can balanc=
+e their energy supply just enough to match their demand at all times. Seaso=
+nal changes, variations in industrial activity, and regional demands create=
+ surpluses in some areas and deficits in others.</p><p>So for Nepal, the mo=
+nsoon season brings a significant surplus when rivers are full and generati=
+on is at its peak. But during the dry season, river levels drop, and hydroe=
+lectric capacity takes a hit. And storing all that excess energy isn=E2=80=
+=99t feasible either, as managing a large surplus can be a challenge withou=
+t adequate storage facilities or immediate demand.</p><p>So, instead of let=
+ting all that surplus power go to waste, Nepal exports it to India. With a =
+border stretching over 1,850 kilometres and sharing ties with five Indian s=
+tates=E2=80=94Sikkim, West Bengal, Bihar, Uttar Pradesh, and Uttarakhand=E2=
+=80=94this trade seems logical. </p><p>And hey, by exporting electricity, N=
+epal not only prevents waste but also generates significant revenue that ca=
+n be reinvested further into expanding its hydropower capacity. Last fiscal=
+, it earned the title of =E2=80=98net electricity exporter=E2=80=99, and ex=
+ported electricity worth <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Finternational%2Fbusi=
+ness%2Fnepal-becomes-net-electricity-exporter-for-the-first-time-in-fy-2023=
+-24%2Farticleshow%2F112111507.cms/1/010001918cc43180-31c6dfb9-10db-48c9-9ed=
+7-39f99a7bb1b7-000000/X2eO7Y9sj2P1VSZbahome3u0R60=3D388" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Rs 16.93 billion</a> to India.</p><p>Now, let=E2=80=99s turn to India. Impo=
+rting power, especially from a renewable source like Nepal=E2=80=99s hydrop=
+ower, helps India with its sustainability efforts. Also, while India has su=
+bstantial generation capacity, it also faces regional imbalances and peak d=
+emand periods that can strain its power grid. So, by bringing in electricit=
+y from Nepal, India can tackle shortfalls in certain regions, reduce its re=
+liance on fossil fuels, and work more swiftly towards its renewable energy =
+targets.</p><p>But here=E2=80=99s the last bit of the puzzle: Does this ene=
+rgy trade make economic sense for both countries?</p><p>Well, let's look at=
+ the costs and benefits involved.</p><p>See, the cost of power varies by re=
+gion due to factors like energy sources and infrastructure efficiency. For =
+example, areas with less efficient infrastructure or higher power transmiss=
+ion losses often face higher costs.</p><p>Nepal=E2=80=99s hydropower genera=
+tion is particularly cost-effective during the monsoon, averaging around <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fkathmandup=
+ost.com%2Fnational%2F2023%2F09%2F04%2Fbill-proposes-competitive-bidding-man=
+datory-for-electricity-purchases/1/010001918cc43180-31c6dfb9-10db-48c9-9ed7=
+-39f99a7bb1b7-000000/431KadNR9-iEVZdoVS9CNv8Mhqo=3D388" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+=E2=82=B92.5 to =E2=82=B93.1 per unit</a> (in Indian rupees). When exported=
+ to India, the electricity is sold at <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fkathmandupost.com%2Fnational%2F2023%2F09%2F04=
+%2Fbill-proposes-competitive-bidding-mandatory-for-electricity-purchases/2/=
+010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/i8iw9p8ETOSkp8=
+ReUAfXS_XNAPg=3D388" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">=E2=82=B98.40 per unit</a>, which is=
+ competitive compared to India=E2=80=99s domestic generation costs, especia=
+lly for coal-fired power. To put this in perspective, the average cost of e=
+lectricity supplied in India is <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fblog.solarclue.com%2Fblog%2F1kw-solar-price-india%2=
+F%23:~:text=3DThe%2520average%2520cost%2520of%25201,significantly%2520based=
+%2520on%2520various%2520factors./1/010001918cc43180-31c6dfb9-10db-48c9-9ed7=
+-39f99a7bb1b7-000000/S6WkK3EQZ_qKUTXgHmWbhajaPAA=3D388" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">a=
+round =E2=82=B97 to =E2=82=B98</a> per kilowatt-hour (kWh), with Bihar faci=
+ng even higher rates of about =E2=82=B98 to =E2=82=B99 per unit for electri=
+city imports. In fact, during the winter season, the average price of impor=
+ted electricity in India is over =E2=82=B99 per unit.</p><p>So this pricing=
+ could be a win for India, as it often falls below the cost of generating p=
+ower from more expensive and less environmentally friendly sources. In fact=
+, it could be a boon as India strives for carbon neutrality by 2070 and imp=
+orting clean hydropower from Nepal could be a step in the right direction. =
+Plus, this partnership comes at a crucial point, as India witnesses rising =
+coal prices and increasing energy demands post-pandemic. So, tapping into N=
+epal=E2=80=99s hydropower not only diversifies India=E2=80=99s energy sourc=
+es but also helps reduce its carbon footprint.</p><p>Granted, the final pri=
+ce for electricity in India is shaped by more than just the initial cost of=
+ import. Transmission and distribution expenses, state-level taxes, and sub=
+sidies all play a significant role. And while imported electricity might st=
+art off cheaper, the final cost to consumers can vary widely, especially in=
+ regions like Bihar, where the infrastructure may not be as robust.</p><p>B=
+ut it's still a good start. </p><p>And with both countries having recently =
+signed a 10-year agreement to supply 10,000 MW from Nepal to India, we will=
+ have a front-row seat to see how this energy saga unfolds and whether this=
+ will translate to meaningful savings for the consumers.</p><p>Until then=
+=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D"https://=
+bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ft=
+ext=3DAn%2520explainer%2520on%2520why%2520India%2520is%2520importing%2520po=
+wer%2520from%2520its%2520neighbouring%2520Himalayan%2520country%2520-%2520N=
+epal%2520-%2520and%2520whether%2520it%2520makes%2520economic%2520sense%2520=
+to%2520do%2520so.%2520https%253A%252F%252Fditto.sh%252Fwo67gs/1/010001918cc=
+43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/hrI2wI10CxKB3iQ9xDaaxfYe9=
+go=3D388" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3D=
+true%26url=3Dhttps:%2F%2Fditto.sh%2Fcf19hc/1/010001918cc43180-31c6dfb9-10db=
+-48c9-9ed7-39f99a7bb1b7-000000/tbrWLhf41hydA3T2UigGO-YRZtQ=3D388" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh=
+%2Fehmvem%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520Ind=
+ia%2520is%2520importing%2520power%2520from%2520its%2520neighbouring%2520Him=
+alayan%2520country%2520-%2520Nepal%2520-%2520and%2520whether%2520it%2520mak=
+es%2520economic%2520sense%2520to%2520do%2520so./1/010001918cc43180-31c6dfb9=
+-10db-48c9-9ed7-39f99a7bb1b7-000000/YajitrweHTLT-ab31mHnFuwcTL8=3D388" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready to simplify business and=
+ finance even further? Dive into Finshots TV, our YouTube channel, where we=
+ break down the latest in business and finance into easy-to-understand vide=
+os =E2=80=94 just like our newsletter, but with visuals! </p><p>Don=E2=80=
+=99t miss out. Click <strong><strong><strong><strong><strong><strong><stron=
+g><strong><strong><strong><strong><strong><strong><strong><strong><strong><=
+strong><strong><strong><strong><strong><strong><strong><strong><strong><str=
+ong><strong><strong><strong><strong><strong><strong>=F0=9F=91=89=F0=9F=8F=
+=BD</strong></strong></strong></strong></strong></strong></strong></strong>=
+</strong></strong></strong></strong></strong></strong></strong></strong></s=
+trong></strong></strong></strong></strong></strong></strong></strong></stro=
+ng></strong></strong></strong></strong></strong></strong></strong> <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com=
+%2F@finshotstv/1/010001918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-0000=
+00/eXaKr9lnymljLz7UhDBGcNnkkjE=3D388" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">here</a> to hit tha=
+t subscribe button and join the Finshots community today!</p><!--kg-card-be=
+gin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:bloc=
+k; height:1px; padding:0; position:relative; width:100%; margin:20px 0" hei=
+ght=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insuran=
+ce-prices-are-about-to-increase-" style=3D"font-size:26px; font-weight:700;=
+ margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices are About to =
+INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-=
+card"><img src=3D"https://cdn.finshots.app/images/2024/07/WhatsApp-Image-20=
+24-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"display:block; hei=
+ght:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--=
+kg-card-end: image--><p>A prominent insurer is set to raise their term insu=
+rance rates in the next few weeks. This means if you don=E2=80=99t secure a=
+ term plan now, your premiums could significantly go up!</p><p>Here=E2=80=
+=99s why this matters: When you purchase a term life insurance policy, you =
+pay a premium or a small fee each year to protect against financial risks. =
+In the unfortunate event of your passing, the insurance company pays out a =
+substantial sum to your family or loved ones.</p><p>The best part? By buyin=
+g early, you can lock in your premiums, ensuring they're not affected by an=
+y future rate hikes.</p><p>If you've been considering a term plan, now is t=
+he perfect time to act. To assist you in the process, our advisory team at =
+Ditto is here to help. Click on the <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/010001918cc43180-31c6dfb9-1=
+0db-48c9-9ed7-39f99a7bb1b7-000000/9DppnlLZXsVeG4MwxsXEX4g-2J0=3D388" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">link here</a> to book a FREE call with our IRDAI-certified adv=
+isors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001918cc43180-31c6dfb9-10db-48c9-9e=
+d7-39f99a7bb1b7-000000/JCLLop1bE0-oHaABSYaH79tyRh8=3D388" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001918cc43180-31c6dfb9-10db-48c=
+9-9ed7-39f99a7bb1b7-000000/DZJRQ5k0lCk2l3a98zDIJ7rKSRI=3D388" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001918c=
+c43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/1FPZ96UCAjqY5iAkmciRcxy2=
+9m8=3D388" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe2f861e4-5153-4e3a-b56b-818e3401d7a6%2F/1/010001=
+918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/sGPiB2RMxFhtgxVq9WaW=
+SzMol-M=3D388" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+918cc43180-31c6dfb9-10db-48c9-9ed7-39f99a7bb1b7-000000/PrO9d47rxSnxOaTkVIsU=
+BEhbJwo=3D388" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0924629210454818905==--

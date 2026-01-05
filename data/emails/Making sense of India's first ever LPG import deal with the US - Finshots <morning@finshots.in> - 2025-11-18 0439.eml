@@ -1,0 +1,563 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:b82:b0:345:6476:1a15 with SMTP id ls2csp3419648pzb;
+        Mon, 17 Nov 2025 19:39:24 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGqgSIcRCM+HTCu/m465fVfIWXt9jhPwjte2w0eg9zwYG/fLzHpI3Lizwkboi04zB7yAGAW
+X-Received: by 2002:a05:620a:5636:b0:8b2:e666:4ae5 with SMTP id af79cd13be357-8b2e6664c0dmr745768985a.4.1763437164404;
+        Mon, 17 Nov 2025 19:39:24 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1763437164; cv=none;
+        d=google.com; s=arc-20240605;
+        b=QRcU30XhSm5HXYxgq4VgYbdXpFytEQYQuEVyl5yAP29kK2UhLNvKAUFdrWog5cMuT0
+         9PE3SGh9ZPaN69RpUwe9GgC7TESwxhB4zJAnMqWt1wNCHWiWRZU/Vp4IJDJ6b5bJMlZz
+         XQjPdYgjr5E6Q5AeykWCkmN0NqI73ZcL9nYFvx0CcfU35KI2+mGU/oI6IO2R1zjl+fxM
+         2kG//h91X6wrBcsgPosB80H2xpgQXc35m3CY8b6dO8TWBzFCrWTHz25v++kTVybOTDiN
+         +u30TG6Vo+ycBps1KWmFLziIrGRHW57ln5r1jX5jbouTd23oFNGKsTiXFSCQ86BXAvLd
+         2+Cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=64sLWGJZDMUFQSZedJC95NvqUi/NROXCDOay6+9hUm4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=NBHhb/bw+EvUeuF4ev6NUMU8ZhgpzzOvP34o/2f6WEP66HhDPdoeyuY++p2fqZoVoU
+         tK1uDJwgCLMCWzcrFhqbTtpv2f+SsBiJAA1H6gsXGG+8PFlRzcnelXZ/7uN4BZRvJGab
+         XB0mfOJyMddAMUgkFCZmapt7vBmFej5Sni84p6jufLNdfvc0OhwD71UOD/VwMaHYnO/9
+         RlFUTLbtMrnnf++Sq7pAJsHRnhc5pANq1e653q0W8S75gF9ZCmzuAK0Q9TCPdTwOsklj
+         ZbZ2NrE+5Gm0g1JsWYFlbr5Z06sXbQfcOi5vwlhQ1oATNAuyC5ctau91oOKMJXlOHdlH
+         ZgdQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=OYJCG8Ms;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="pDMjC/KI";
+       spf=pass (google.com: domain of 0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) smtp.mailfrom=0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@mailer.finshots.in
+Return-Path: <0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@mailer.finshots.in>
+Received: from a8-94.smtp-out.amazonses.com (a8-94.smtp-out.amazonses.com. [54.240.8.94])
+        by mx.google.com with ESMTPS id af79cd13be357-8b2e3231624si214221385a.1388.2025.11.17.19.39.24
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 17 Nov 2025 19:39:24 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) client-ip=54.240.8.94;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=OYJCG8Ms;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="pDMjC/KI";
+       spf=pass (google.com: domain of 0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@mailer.finshots.in designates 54.240.8.94 as permitted sender) smtp.mailfrom=0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1763437164;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=ofHcQhL4v/neg5eQ10CBWBNJil8D5AYni3rQS47zNW8=;
+	b=OYJCG8MsL7iPG1G1HrycyoSyNRiFUZ5Am6bgNjHqpH2OUFlmfq8MPDwcJMmIENdB
+	TsSuxDdRl4hPHORbmNnH4eQokC7FwisQXlcmPQQSu6QI94WWEaSVpXzr18WSJPdcHPu
+	u+bJa6EEnvNfGsh6EEFEuOs+djn1T4iHioICGcBI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1763437164;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=ofHcQhL4v/neg5eQ10CBWBNJil8D5AYni3rQS47zNW8=;
+	b=pDMjC/KISDjhH6LccMpEQSerr2B+GjGgOPVNwK4Y8UyAtmaTj/GMJXQhcfy9F67L
+	Tio/W3ekHaq8EbRtNlOg9TG9Y7mm6vldQJW+2FbzPm5664ppkDNqXpNClz3DJoa8TXp
+	Bhc/qQXPxeLrSpWYq2xd3Ijv9qlXyT/P6ggZVg7g=
+Content-Type: multipart/alternative;
+ boundary="===============0248862663461642360=="
+MIME-Version: 1.0
+Subject: Making sense of India's first ever LPG import deal with the US
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 18 Nov 2025 03:39:24 +0000
+Message-ID: <0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.11.18-54.240.8.94
+
+--===============0248862663461642360==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down India’s first-ever structured, long-term contract to source 10% of its LPG from the US, and what it means for you.
+
+But here’s a quick sidenote before we begin. Insurance actually matters only in one moment — when your family needs to make a claim. Most people never hear real claim stories until it’s too late.
+
+But choosing the right plan is just as important. Many people buy policies that don’t fit their needs, miss key features, or overlook small details that cause trouble later.
+
+So this weekend, we’re hosting a free 2-day Insurance Masterclass built around real cases we’ve handled and simple rules for shortlisting the right plan.
+
+📅 Saturday, 22 Nov ⏰at 10 AM: Life Insurance
+How to protect your family, pick the right cover, and understand what truly matters during a life claim.
+
+📅 Sunday, 23 Nov ⏰at 10 AM: Health Insurance
+How hospitals process claims, common deductions, the mistakes buyers usually make, and how to choose a plan that actually works.
+
+If you want clarity, real-world insights, and simple steps you can apply immediately. This free masterclass series will help.
+
+👉🏽 Click here to register while seats last.
+
+Now, on to today’s story.
+
+
+The Story
+
+When you wake up in the morning, the first thing you probably do is make yourself a cup of chai (sorry coffee lovers). And that chai is probably made on a stove that lit up because of an LPG (liquefied petroleum gas) cylinder. We’re assuming that because most of India or about 62% of all households, uses LPG as their primary cooking fuel.
+
+Now, LPG is composed mainly of two flammable hydrocarbons: propane and butane. And LPG used for cooking in India specifically needs to be more butane heavy. That’s because propane vaporises at very low temperatures, meaning it produces high pressure even in cold climates. That’s great if you live in a country like Canada, but not so much in a tropical country like India, where most regions are warm or hot. A propane-dominant cylinder would build too much pressure in India’s heat.
+
+Butane, on the other hand, vaporises at higher temperatures, gives a steady flame, and packs more energy per unit of volume, which is perfect for cooking in a country like ours.
+
+But why are we telling you all this?
+
+Because this butane-heavy preference is exactly why India is so heavily dependent on the Middle East for LPG. We source about 90% of our imports from there, despite the US being the world’s largest LPG producer.
+
+The reason is simple.
+
+Middle Eastern LPG mostly comes from oil refineries. And refinery-grade LPG naturally ends up with more butane because of how crude oil breaks down during refining. So Middle Eastern LPG is butane-rich by default. Basically, a byproduct of turning crude into petrol, diesel, and jet fuel.
+
+On the flip side, the US produces most of its LPG from natural gas processing, not refining. Natural gas streams contain far more propane than butane, which is why US LPG is propane dominant.
+
+Naturally, this doesn’t suit India’s domestic cooking needs. And of course, freight costs from the Middle East to India have always been much lower simply because it’s closer. So the Middle East enjoyed a natural cost and product-fit advantage.
+
+But just yesterday, the Union Minister for Petroleum and Natural Gas, Hardeep Singh Puri, announced India’s first structured, long-term contract to source LPG from the US. Think of it as a formal, predictable supply deal.
+
+Specifically, India’s three OMCs — IOCL, BPCL, and HPCL, will purchase 2.2 MTPA (million tonnes per annum) from the US. That’s roughly 10% of India’s annual LPG imports.
+
+Before this, India mostly relied on spot market purchases or one-off cargoes negotiated depending on price and availability. Sure, we had recurring Middle Eastern suppliers, but those weren’t fixed long-term structured contracts.
+
+But now India has gone ahead and decided to source a significant chunk of its LPG from the US. And you’re probably thinking, “Wait… didn’t Finshots just tell me that US LPG is propane-heavy and way farther away? So why on earth are we buying from them?”
+
+Well, you can partly blame or maybe even thank the US–China trade war.
+
+You see, China was normally the single largest buyer of US LPG. But when the Trump administration imposed huge tariffs on Chinese goods a few months ago, China retaliated by slowing down LPG imports from the US. Suddenly, US producers were sitting on extra propane-heavy LPG they needed to send somewhere. And the price softened.
+
+At the same time, the Iran–Israel conflict and tensions around the Strait of Hormuz pushed Middle Eastern freight costs higher due to war premiums and risk insurance. Since 20% of the world’s oil and LPG passes through Hormuz, any threat of disruption makes shipping more expensive.
+
+And for the first time ever, the price of US LPG to India became competitive with Middle Eastern supplies.
+
+So India stepped in, bought some discounted US LPG shipments, and then decided to lock in that advantage through a one-year structured contract beginning 2026.
+
+The deal comes with some other benefits too.
+
+For starters, by reducing Middle Eastern dependence by 10%, India gains some insulation from geopolitical shocks around the Strait of Hormuz. For context, a few months ago, India had backup LPG storage for only about 16 days of consumption. That’s not ideal if you’re trying to keep Indian kitchens running. So in a situation like this, diversifying supply sources strengthens energy security.
+
+This diversification also means India now gets to work with two different pricing benchmarks. Think of them as two separate “reference prices” that the world uses to trade LPG.
+
+Middle Eastern suppliers follow the Saudi Aramco Contract Price, which is basically the global benchmark for LPG coming out of that region. For years, India has been tied almost entirely to this number. If Aramco’s price went up, India simply had to swallow it.
+
+But with US imports in the mix, Indian OMCs can also buy using the Mont Belvieu benchmark, the pricing standard on the US Gulf Coast.
+
+And here’s why that matters. When you have two benchmarks instead of one, you suddenly have options, and this gives Indian OMCs some leverage. If Aramco’s prices spike, Mont Belvieu might still be cheaper. And if the US gets too expensive, the Middle East could be the better deal. This competition between suppliers could eventually lead to more favourable pricing across the board.
+
+In fact, Middle Eastern suppliers know this and don’t want to lose India — their biggest LPG customer. So they’ve already started lowering prices to stay competitive.
+
+And finally, there’s also a diplomatic angle. As you know, the US recently slapped a 50% tariff on some Indian goods because it feels that India sells more to America than it buys and keeps import duties on US goods high. So by picking up more US energy, India is basically trying to balance the trade relationship a little and make future negotiations a bit easier.
+
+But there are downsides too.
+
+US LPG is still propane-heavy, which isn’t ideal for India’s cooking mix. This means OMCs will need to blend incoming US LPG with butane or adjust infrastructure in some parts of the supply chain.
+
+And yes, the US is much farther than the Middle East, so freight will always be costlier. The only reason US supplies became competitive this time is because China reduced imports, temporarily depressing US prices. But if China resumes normal buying, that price advantage may vanish.
+
+But the biggest thing is that this cheaper sourcing may not automatically mean cheaper cylinder prices for consumers like us. That’s because the price you pay for a cylinder today isn’t the real price, even if you’ve given up your LPG subsidy. OMCs buy LPG at global benchmark prices, after adding freight, insurance, port charges and everything in between, and then still sell it to you at a standard rate of around ₹853 (in Delhi for a 14.2 kg cylinder). In many cases, their buying price is actually higher than what you pay.
+
+And that gap widens even more under the Pradhan Mantri Ujjwala Yojana (PMUY), where OMCs supply subsidised cylinders to women from low-income households at prices that can be roughly ₹300 lower.
+
+Put all of this together and OMCs end up with something called under-recovery. Basically, the loss between what it costs them to buy LPG and what they’re allowed to charge you.
+
+In FY25, this worked out to about ₹220 per cylinder, adding up to a massive ₹41,270 crore in total under-recoveries for the three PSU OMCs. This did improve by around 35% in Q1 FY26 (April to June 2025), partly after a small ₹50 price hike that the government allowed.
+
+But with cheaper US LPG coming in, and Middle Eastern suppliers lowering prices thanks to competition, OMCs could trim these losses by another 37%.
+
+Now sure, the government does compensate OMCs for these under-recoveries. But lower under-recoveries simply mean that the government has to set aside less from its budget for this support. And that budget is ultimately funded by, well… taxpayers like you and me.
+
+So yeah, if you were hoping this new US deal would directly bring down your LPG cylinder price, that’s not how this plays out.
+
+And that’s the long and short of it.
+
+Until next time…
+
+If this story made the India–US LPG deal easier to understand, do us a favour and share it with your friends, family, colleagues, or even strangers on WhatsApp, LinkedIn, or X. Good stories deserve to travel, no?
+--===============0248862663461642360==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/p-GFLl8RKRtf9J8xICnHS=
+_821xc=3D452"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Making sense of India's first ever LPG import deal with the US</h=
+4>
+            <img src=3D"https://cdn.finshots.app/images/2025/11/LPG-Import-=
+Deal.jpg" alt=3D"Making sense of India's first ever LPG import deal with th=
+e US | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down India=E2=80=99s first-ever structured, long=
+-term contract to source 10% of its LPG from the US, and what it means for =
+you.</em></p><p>But here=E2=80=99s a quick sidenote before we begin. Insura=
+nce actually matters only in one moment =E2=80=94 when your family needs to=
+ make a claim. Most people never hear real claim stories until it=E2=80=99s=
+ too late.</p><p>But choosing the right plan is just as important. Many peo=
+ple buy policies that don=E2=80=99t fit their needs, miss key features, or =
+overlook small details that cause trouble later.</p><p>So this weekend, we=
+=E2=80=99re hosting a free 2-day Insurance Masterclass built around real ca=
+ses we=E2=80=99ve handled and simple rules for shortlisting the right plan.=
+</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">=F0=9F=93=85 S=
+aturday, 22 Nov =E2=8F=B0</strong>at<strong style=3D"color:color(var(--dark=
+grey) l(-5%))"> 10 AM: Life Insurance</strong><br>How to protect your famil=
+y, pick the right cover, and understand what truly matters during a life cl=
+aim.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">=F0=9F=93=
+=85 Sunday, 23 Nov =E2=8F=B0</strong>at <strong style=3D"color:color(var(--=
+darkgrey) l(-5%))">10 AM: Health Insurance</strong><br>How hospitals proces=
+s claims, common deductions, the mistakes buyers usually make, and how to c=
+hoose a plan that actually works.</p><p>If you want clarity, real-world ins=
+ights, and simple steps you can apply immediately. This free masterclass se=
+ries will help.</p><p>=F0=9F=91=89=F0=9F=8F=BD <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.webinarninja.com%2Fseries-webi=
+nars%2F7095%2Fregister%3Fin_tok=3D61665c2a-d6f5-4e8a-9005-756e808b3f74%26ut=
+m_source=3DFinshots%26utm_medium=3DNewsletter/1/0100019a950bb5f3-95053200-b=
+182-4399-b335-8062b5a7aaa2-000000/oD2QHogv5pg7StAMGG8LNPgHi8A=3D452" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>Click here to register</u></a> while seats last.</p><p><em =
+style=3D"color:color(var(--darkgrey) l(-5%))">Now, on to today=E2=80=99s st=
+ory.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:b=
+lock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" =
+height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; f=
+ont-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>When you wake up in =
+the morning, the first thing you probably do is make yourself a cup of chai=
+ (sorry coffee lovers). And that chai is probably made on a stove that lit =
+up because of an LPG (liquefied petroleum gas) cylinder. We=E2=80=99re assu=
+ming that because most of India or about <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.mospi.gov.in%2Fsites%2Fdefault%2Ffiles=
+%2Fpublication_reports%2FMultipleIndicatorSurveyinIndiaf.pdf/1/0100019a950b=
+b5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/bI8sUiKTWDL5vFfyrOVpTm6br8=
+c=3D452" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>62%</u></a> of all households, uses LPG as th=
+eir primary cooking fuel.</p><p>Now, LPG is composed mainly of two flammabl=
+e hydrocarbons: propane and butane. And LPG used for cooking in India speci=
+fically needs to be more butane heavy. That=E2=80=99s because propane vapor=
+ises at very low temperatures, meaning it produces high pressure even in co=
+ld climates. That=E2=80=99s great if you live in a country like Canada, but=
+ not so much in a tropical country like India, where most regions are warm =
+or hot. A propane-dominant cylinder would build too much pressure in India=
+=E2=80=99s heat.</p><p>Butane, on the other hand, vaporises at higher tempe=
+ratures, gives a steady flame, and packs more energy per unit of volume, wh=
+ich is perfect for cooking in a country like ours.</p><p>But why are we tel=
+ling you all this?</p><p>Because this butane-heavy preference is exactly wh=
+y India is so heavily dependent on the Middle East for LPG. We source about=
+ <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reu=
+ters.com%2Fbusiness%2Fenergy%2Findia-refiners-buy-more-us-lpg-2026-cut-midd=
+le-east-imports-sources-say-2025-10-16%2F/1/0100019a950bb5f3-95053200-b182-=
+4399-b335-8062b5a7aaa2-000000/QVuzZwgmUvGxFtOTPJpLWM9eXlU=3D452" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>90%</u></a> of our imports from there, despite the US being the =
+world=E2=80=99s largest LPG producer.</p><p>The reason is simple.</p><p>Mid=
+dle Eastern LPG mostly comes from oil refineries. And refinery-grade LPG na=
+turally ends up with more butane because of how crude oil breaks down durin=
+g refining. So Middle Eastern LPG is butane-rich by default. Basically, a b=
+yproduct of turning crude into petrol, diesel, and jet fuel.</p><p>On the f=
+lip side, the US produces most of its LPG from natural gas processing, not =
+refining. Natural gas streams contain far more propane than butane, which i=
+s why US LPG is propane dominant.</p><p>Naturally, this doesn=E2=80=99t sui=
+t India=E2=80=99s domestic cooking needs. And of course, freight costs from=
+ the Middle East to India have always been much lower simply because it=E2=
+=80=99s closer. So the Middle East enjoyed a natural cost and product-fit a=
+dvantage.</p><p>But just yesterday, the Union Minister for Petroleum and Na=
+tural Gas, Hardeep Singh Puri, <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.fortuneindia.com%2Fbusiness-news%2Findia-inks-fi=
+rst-ever-structured-lpg-supply-contract-with-us-psus-to-import-22-mtpa-from=
+-2026%2F128194/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-0000=
+00/uCZRvbmvb8k28lUwE-C1CL4SRII=3D452" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><u>announced</u></a=
+> India=E2=80=99s first structured, long-term contract to source LPG from t=
+he US. Think of it as a formal, predictable supply deal.</p><p>Specifically=
+, India=E2=80=99s three OMCs =E2=80=94 IOCL, BPCL, and HPCL, will purchase =
+2.2 MTPA (million tonnes per annum) from the US. That=E2=80=99s roughly 10%=
+ of India=E2=80=99s annual LPG imports.</p><p>Before this, India mostly rel=
+ied on spot market purchases or one-off cargoes negotiated depending on pri=
+ce and availability. Sure, we had recurring Middle Eastern suppliers, but t=
+hose weren=E2=80=99t fixed long-term structured contracts.</p><p>But now In=
+dia has gone ahead and decided to source a significant chunk of its LPG fro=
+m the US. And you=E2=80=99re probably thinking, =E2=80=9CWait=E2=80=A6 didn=
+=E2=80=99t Finshots just tell me that US LPG is propane-heavy and way farth=
+er away? So why on earth are we buying from them?=E2=80=9D</p><p>Well, you =
+can partly blame or maybe even thank the <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.argusmedia.com%2Fen%2Fnews-and-insight=
+s%2Fmarket-opinion-and-analysis-blog%2Fmideast-turmoil-makes-us-lpg-exports=
+-more-competitive/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-0=
+00000/84MfHszI2Wi424GK7cut2QtZkLw=3D452" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>US=E2=80=93Ch=
+ina trade war</u></a>.</p><p>You see, China was normally the single largest=
+ buyer of US LPG. But when the Trump administration imposed huge tariffs on=
+ Chinese goods a few months ago, China retaliated by slowing down LPG impor=
+ts from the US. Suddenly, US producers were sitting on extra propane-heavy =
+LPG they needed to send somewhere. And the price softened.</p><p>At the sam=
+e time, the Iran=E2=80=93Israel conflict and tensions around the <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Fwhy-iran-cant-shut-down-the-strait-of-hormuz%2F/1/0100019a950bb5f3-95=
+053200-b182-4399-b335-8062b5a7aaa2-000000/5Ng6AG5f90bYg054b8PkvWyJUmQ=3D452=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><u>Strait of Hormuz</u></a> pushed Middle Eastern freig=
+ht costs higher due to war premiums and risk insurance. Since 20% of the wo=
+rld=E2=80=99s oil and LPG passes through Hormuz, any threat of disruption m=
+akes shipping more expensive.</p><p>And for the first time ever, the price =
+of US LPG to India became competitive with Middle Eastern supplies.</p><p>S=
+o India stepped in, bought some discounted US LPG shipments, and then decid=
+ed to lock in that advantage through a one-year structured contract beginni=
+ng 2026.</p><p>The deal comes with some other benefits too.</p><p>For start=
+ers, by reducing Middle Eastern dependence by 10%, India gains some insulat=
+ion from geopolitical shocks around the Strait of Hormuz. For context, a fe=
+w months ago, India had backup LPG storage for only about <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3=
+Fv=3DCVCMWgltkIk/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-00=
+0000/arjJYTyTGdSDQxU8dLFQg2oW9xU=3D452" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>16 days</u></a=
+> of consumption. That=E2=80=99s not ideal if you=E2=80=99re trying to keep=
+ Indian kitchens running. So in a situation like this, diversifying supply =
+sources strengthens energy security.</p><p>This diversification also means =
+India now gets to work with two different pricing benchmarks. Think of them=
+ as two separate =E2=80=9Creference prices=E2=80=9D that the world uses to =
+trade LPG.</p><p>Middle Eastern suppliers follow the <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthedailybrief.zerodha.com%2Fp%=
+2Fwhy-indias-lpg-system-is-under-pressure/1/0100019a950bb5f3-95053200-b182-=
+4399-b335-8062b5a7aaa2-000000/3vVBqSXhsNl0Ni5OnYOmfTkaQYU=3D452" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><u>Saudi Aramco Contract Price</u></a>, which is basically the glob=
+al benchmark for LPG coming out of that region. For years, India has been t=
+ied almost entirely to this number. If Aramco=E2=80=99s price went up, Indi=
+a simply had to swallow it.</p><p>But with US imports in the mix, Indian OM=
+Cs can also buy using the Mont Belvieu benchmark, the pricing standard on t=
+he US Gulf Coast.</p><p>And here=E2=80=99s why that matters. When you have =
+two benchmarks instead of one, you suddenly have options, and this gives In=
+dian OMCs some leverage. If Aramco=E2=80=99s prices spike, Mont Belvieu mig=
+ht still be cheaper. And if the US gets too expensive, the Middle East coul=
+d be the better deal. This competition between suppliers could eventually l=
+ead to more favourable pricing across the board.</p><p>In fact, Middle East=
+ern suppliers know this and don=E2=80=99t want to lose India =E2=80=94 thei=
+r biggest LPG customer. So they=E2=80=99ve already started <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews=
+%2Farticles%2F2025-10-01%2Faramco-s-surprise-lpg-price-cut-to-ramp-up-compe=
+tition-for-sales/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-00=
+0000/Y3r0iveFSGEzbPeH9Kei6vagokI=3D452" rel=3D"noreferrer" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">lowering prices</a> to stay competitive.</p><p>And finally, there=E2=80=
+=99s also a diplomatic angle. As you know, the US recently slapped a <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F=
+archive%2Fcan-gst-reforms-be-a-shield-against-us-tariffs-india-trump-modi-r=
+ussia-oil%2F/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000=
+/fymXd2G_on0F-1O7PUW8RSo3_i0=3D452" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>50% tariff</u></a>=
+ on some Indian goods because it feels that India sells more to America tha=
+n it buys and keeps import duties on US goods high. So by picking up more U=
+S energy, India is basically trying to balance the trade relationship a lit=
+tle and make future negotiations a bit easier.</p><p>But there are downside=
+s too.</p><p>US LPG is still propane-heavy, which isn=E2=80=99t ideal for I=
+ndia=E2=80=99s cooking mix. This means OMCs will need to blend incoming US =
+LPG with butane or adjust infrastructure in some parts of the supply chain.=
+</p><p>And yes, the US is much farther than the Middle East, so freight wil=
+l always be costlier. The only reason US supplies became competitive this t=
+ime is because China reduced imports, temporarily depressing US prices. But=
+ if China resumes normal buying, that price advantage may vanish.</p><p>But=
+ the biggest thing is that this cheaper sourcing may not automatically mean=
+ cheaper cylinder prices for consumers like us. That=E2=80=99s because the =
+price you pay for a cylinder today isn=E2=80=99t the real price, even if yo=
+u=E2=80=99ve given up your LPG subsidy. OMCs buy LPG at global benchmark pr=
+ices, after adding freight, insurance, port charges and everything in betwe=
+en, and then still sell it to you at a standard rate of around <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fiocl.com%2Findane-co=
+oking-gas-overview/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-=
+000000/TbM-9JXiZvf3g99CPnpq2Jm9bu0=3D452" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B9853=
+</u></a> (in Delhi for a 14.2 kg cylinder). In many cases, their buying pri=
+ce is actually higher than what you pay.</p><p>And that gap widens even mor=
+e under the Pradhan Mantri Ujjwala Yojana (PMUY), where OMCs supply subsidi=
+sed cylinders to women from low-income households at prices that can be rou=
+ghly =E2=82=B9300 lower.</p><p>Put all of this together and OMCs end up wit=
+h something called under-recovery. Basically, the loss between what it cost=
+s them to buy LPG and what they=E2=80=99re allowed to charge you.</p><p>In =
+FY25, this worked out to about <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Fcompanies%2Findian-oi=
+l-corp-expects-25-37-drop-in-lpg-under-recovery-in-nov-2025%2Farticle702157=
+93.ece/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/e73f_=
+PsqUGvOhjPC0rCh5MVzTEQ=3D452" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B9220 per cylinde=
+r</u></a>, adding up to a massive =E2=82=B941,270 crore in total under-reco=
+veries for the three PSU OMCs. This did improve by around <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.careratings.com%2Frep=
+ort%2Flpg-under-recovery-narrows-35-percentages-qoq-for-omcs-in-q1fy26%23:~=
+:text=3DAnnouncement%2520of%2520compensation%2520package%2520for,provided%2=
+520in%2520FY23%2520as%2520well./1/0100019a950bb5f3-95053200-b182-4399-b335-=
+8062b5a7aaa2-000000/HIdBrDkTOoNYWObcOS3RuhAi4wM=3D452" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>35%</u></a> in Q1 FY26 (April to June 2025), partly after a small =E2=82=
+=B950 price hike that the government allowed.</p><p>But with cheaper US LPG=
+ coming in, and Middle Eastern suppliers lowering prices thanks to competit=
+ion, OMCs could trim these losses by another 37%.</p><p>Now sure, the gover=
+nment does compensate OMCs for these under-recoveries. But lower under-reco=
+veries simply mean that the government has to set aside less from its budge=
+t for this support. And that budget is ultimately funded by, well=E2=80=A6 =
+taxpayers like you and me.</p><p>So yeah, if you were hoping this new US de=
+al would directly bring down your LPG cylinder price, that=E2=80=99s not ho=
+w this plays out.</p><p>And that=E2=80=99s the long and short of it.</p><p>=
+Until next time=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">If this story made the India=E2=80=93US LPG deal easier to understand=
+, do us a favour and share it with your friends, family, colleagues, or eve=
+n strangers on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520In=
+dia%25E2%2580%2599s%2520first%2520ever%2520structured%252C%2520long%2520ter=
+m%2520contract%2520to%2520source%252010%2525%2520of%2520its%2520LPG%2520fro=
+m%2520the%2520US.%2520https%253A%252F%252Fditto.sh%252Fzhfdic/1/0100019a950=
+bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/eD2HBRr90-3O6GWdo64CdJSOw=
+ls=3D452" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </e=
+m><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.li=
+nkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fgfo4=
+09/1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/0VR5AZ6_r=
+kLjMPG7nxjH4F3QjqQ=3D452" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">, or </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fjk=
+taxa%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520India%25E2%2580%=
+2599s%2520first%2520ever%2520structured%252C%2520long%2520term%2520contract=
+%2520to%2520source%252010%2525%2520of%2520its%2520LPG%2520from%2520the%2520=
+US./1/0100019a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/BNzDhAXG=
+mWlo4XnoQY1uZ3-RyjI=3D452" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5=
+%))">. Good stories deserve to travel, no?</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019a950bb5f3-95053200-b182-4399-b3=
+35-8062b5a7aaa2-000000/XtUMZcUa1iFniNIHkkGO2LZemeM=3D452" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019a950bb5f3-95053200-b182-439=
+9-b335-8062b5a7aaa2-000000/UneSFGNfNe02kAgcOfd0fFYtb8U=3D452" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019a95=
+0bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/INhghpbsMGacYH8N_HMFC72p=
+QYw=3D452" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F571c8d72-a548-47ba-9da0-4a48d9c3011a%2F/1/010001=
+9a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/KfofPgW8ZFSNyEnHNZJO=
+YhX53YQ=3D452" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9a950bb5f3-95053200-b182-4399-b335-8062b5a7aaa2-000000/CUR_4sbIAR-Xd58GlxGd=
+c5F4sMQ=3D452" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0248862663461642360==--

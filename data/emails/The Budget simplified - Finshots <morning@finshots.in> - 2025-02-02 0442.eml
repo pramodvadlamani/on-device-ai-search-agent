@@ -1,0 +1,556 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:7748:b0:1ce:d89e:f2a5 with SMTP id bc8csp1285485pzc;
+        Sat, 1 Feb 2025 19:42:45 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFIAwnjPJoDUe2ap098yfH0gwFh5jqZhhO+yWVRI3Js7y4D88+hwk2nLjrQxpRebviSt57D
+X-Received: by 2002:a05:620a:294e:b0:7bf:f3cf:7e4 with SMTP id af79cd13be357-7c011ddc2c8mr1307175985a.21.1738467764821;
+        Sat, 01 Feb 2025 19:42:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1738467764; cv=none;
+        d=google.com; s=arc-20240605;
+        b=h6I4gg/g2UyrvAGt5K2ll/dLgQftyd6QRcfkkU0V9BeVOsFZcucDuvo3CAdcRhRUvF
+         U/59mkux/DnRVlisiX50XuCWAI3ia/6AcJtqY0jYgKnd17iDIkIn4gXwqB/05du/cPpj
+         S1QZ1xVbFNb4gGpkITzKsY7AWuh2Xaw0ahxC7Usl+ktTD94CFQVJsL/Q73GUyz/oRLvr
+         9bewBhDvy8R1KLsff7wF8Iu04KnsRpMXLTRF/QPPCFgxnKyqJk5qSkmu5L1Z8YR1wkO/
+         +qHQvtsB261LIcrzZ2EVFLV3ezNgMBwIohx/NeuzPegEujmj2F91p0649rOHNtawHqlQ
+         pn8w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=oA5+bx4ZiQBFil0PDNsKY7b8wmPfJFIBxEfZBg4xMYw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ExMKqVpCZ86XWXbMC/wdWSJPw4XqKBKg2A+ugCalyLTK72oDyHbKbef7ZTocAYNFyH
+         ohNP8Kl+QtSS46ypUliNox8Mbhe9y8x6XtP51sa/gKcQN/4iY5WwSDKatSEljRRBBYrj
+         TohZZC6icDa8vbJOjfZEZQ5a5DKIPC0SpzNIKxmnTTnfbMxJrud7IJ3tN8e9OzRc4ZVc
+         Zx4XQKbE2eRTzJYgbD9QxrBtOJZuzXX7x0PaLIPUACfqba+ihMCqZASQ4hfyOZaPNHyv
+         lbVz1axa9gYqfL6TOoJ1Qj8U8fH8Uyinej576ztHmEdBrcgdmBFbUGKqlV0kMcIdz6jD
+         hbjQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Qrr0WFO5;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=tpXaQ6S5;
+       spf=pass (google.com: domain of 01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@mailer.finshots.in designates 54.240.8.32 as permitted sender) smtp.mailfrom=01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@mailer.finshots.in
+Return-Path: <01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@mailer.finshots.in>
+Received: from a8-32.smtp-out.amazonses.com (a8-32.smtp-out.amazonses.com. [54.240.8.32])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6e2549a1392si68303146d6.295.2025.02.01.19.42.44
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 01 Feb 2025 19:42:44 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@mailer.finshots.in designates 54.240.8.32 as permitted sender) client-ip=54.240.8.32;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Qrr0WFO5;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=tpXaQ6S5;
+       spf=pass (google.com: domain of 01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@mailer.finshots.in designates 54.240.8.32 as permitted sender) smtp.mailfrom=01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1738467764;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=fI98RwNbyQSC6TWGzDG8wnd5WXJmqIvXvQza+easOO4=;
+	b=Qrr0WFO5yONMoq+g+CnEj5Ly2iEtWaVioWpZrkd0eCIR0sRsFN5xeCofIuRUPB/6
+	dXvluQC3DU33m5x3MMDtLXc3+nDSFDJJVh3Lgb0GyW0e6QHoCn0HKtv8Op4zNeZWlST
+	sFHye8sGc5TmzdDYvnApHCMwX/ZYHNqh/NXWyIg8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1738467764;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=fI98RwNbyQSC6TWGzDG8wnd5WXJmqIvXvQza+easOO4=;
+	b=tpXaQ6S5CwzSIzBWMK3U11ve8HD2EGW1hIE+coNfIwZoF2sMrv7i8EJISeYWIBmH
+	lkGnSq/JLiimLQKqr/4k6+P84OJxQJHEv9Yx2Pi8rXxfyoEElyJ+ipTVByQI2QUkQxT
+	KgPG5UztPWbQ1NjI156sHuDnrdZi3YwNdWLZKZZE=
+Content-Type: multipart/alternative;
+ boundary="===============0506241886479345712=="
+MIME-Version: 1.0
+Subject: The Budget simplified
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 2 Feb 2025 03:42:44 +0000
+Message-ID: <01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.02.02-54.240.8.32
+
+--===============0506241886479345712==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+We know you weren’t expecting this in your inbox today. It’s a Sunday, and you’re used to our usual Sunny Side Up editions. Trust us, that was the plan too, until the Finance Minister changed our mind. Her 74-minute speech had quite a few surprises, and we figured, why wait till Monday to break it all down for you? So here we are, with a quick (okay, let’s be honest, it will be slightly longer than our regular newsletters) and easy Budget breakdown.
+
+And we know there’s nothing you’d rather hear about first than what the Budget has in store for you and me, especially the direct taxes bit.
+
+By now, you’ve probably heard the big news. From FY26, you won’t have to pay any tax under the new tax regime if your income is up to ₹12 lakhs. Until now, that threshold was ₹7 lakhs. And just so you get an idea of what has changed, here’s how the tax slabs look now.
+
+Now, we know what you’re thinking. The tax slabs show a 10% tax for those earning up to ₹12 lakhs. But here’s where a little thing called rebate under Section 87A of the Income Tax Act comes into play. This rebate lets you claim a discount on your taxes if your total taxable income stays within a certain limit.
+
+So, let’s say you’re a salaried employee earning a taxable income of ₹12.75 lakhs. After factoring in the standard deduction of ₹75,000 (a flat deduction from salaried employees and pensioners income), you’d technically have to pay a tax of ₹60,000 (we haven’t considered the cess). But since your taxable income doesn’t cross the ₹12 lakh threshold, you get a rebate, end up saving the entire tax amount and pay nothing.
+
+But now let’s assume that you also made ₹1 lakh by renting out a house. This means that your taxable income jumps to ₹13 lakhs. And just like that, you miss out on the rebate. Also, if your income only came from capital gains, say from the stock market or real estate, you have to pay taxes on this income separately at special rates even if it doesn’t cross the ₹12 lakh threshold. So again, no rebate here.
+
+And if you’re still sticking to the old tax regime, nothing changes for you. Except for one new tweak. If you’ve been contributing to the NPS (National Pension Scheme) Vatsalya scheme, which lets parents and guardians open NPS accounts for minors, you can now claim a tax deduction of up to ₹50,000, just like with the regular NPS. A small win, but a win nonetheless!
+
+That’s one part of it. The other good news is that the government has tweaked the thresholds for TDS (Tax Deducted at Source) — the tax that gets deducted upfront from earnings.
+
+So now, if senior citizens earn interest income, say, from bank deposits or other sources, they won’t face any TDS deductions unless their total interest earnings cross ₹1 lakh. Earlier, this limit was just ₹50,000. So if your parents have ever grumbled about TDS eating into their bank interest, this should bring them some relief.
+
+The same thing applies to rental income too. The TDS threshold has jumped from ₹2.4 lakhs to ₹6 lakhs, making things easier for landlords.
+
+And that pretty much sums up the key direct tax updates.
+
+Moving on to indirect taxes, there are quite a few duty reductions and exemptions aimed at boosting Make in India. For instance, scrap from lithium-ion batteries, lead, zinc and over a dozen other critical minerals will now be exempt from basic customs (import) duty to encourage manufacturing. Plus, customs duties have also been waived on a bunch of more capital goods for EV battery production and mobile phone battery manufacturing.
+
+It doesn’t stop there. Life saving drugs for cancer and rare diseases have also been added to the customs duty exemption list.
+
+And while all this is great for businesses and consumers alike, it comes at a cost. The government is set to forgo a massive ₹1 lakh crore in direct taxes and ₹2,600 crores in indirect taxes due to these and other tax breaks.
+
+But there’s also something interesting. Despite all these sacrifices, the Finance Minister says that the fiscal deficit (government spending over earnings) is expected to drop to 4.4% of GDP (Gross Domestic Product or the total value of goods and services produced) in FY26 from the current 4.8%. So, if the government is letting go of so much tax revenue, how does it plan to pull that off, you ask?
+
+Well, if you dig into the detailed receipts budget, you’ll see that the government is banking on non-tax revenue such as big dividends from public sector undertakings, banks and the RBI. In the coming year, it’s expecting them to pay about 10% more than before. Plus, the total tax direct revenue is projected to rise by 11%.
+
+But wait… we just said that direct and indirect tax collections are taking a hit. So, how does tax revenue still go up?
+
+Well, one way this could play out is that with lower direct taxes, people will have more money in their hands. More money means not just higher savings but also more spending. And when consumption rises, so does the GST (Goods and Services Tax) collection.
+
+That’s not all. This Budget hasn’t really offered any tax relief for companies. So, if businesses see higher demand and make more sales, they’ll rake in bigger profits and in effect pay more corporate tax. In fact, the government expects to collect ₹10.8 lakh crores in corporate taxes, which is about 10% higher than what it anticipates for FY25.
+
+Then there’s gold and silver. Unlike last year, when the import duty on gold was slashed from 15% to 6%, this time, there’s no such cut. Some analysts were hoping for a further drop to 3%, but that didn’t happen. Instead, with demand already rising and gold smuggling potentially decreasing, tax revenues from precious metals could see an uptick too.
+
+So yeah, that’s how the government plans to balance the books.
+
+And now that we’ve got taxes out of the way, let’s talk about what the Finance Minister had in store for the sectors and industries that drive India’s growth.
+
+First up, Foreign direct investment (FDI) in insurance is going up from 74% to 100%. But the catch is that this only applies to companies that invest the entire premium within India. The idea is to attract foreign players with deep pockets who can introduce new products, expand insurance coverage and boost financial inclusion.
+
+Then, there was a nuclear push for power. Currently, nuclear power makes up less than 5% of India’s electricity, which is far below the global average. To change that, the budget has set aside ₹20,000 crores to develop small modular nuclear reactors (SMRs), aiming for 100 gigawatts of nuclear energy by 2047. Five Made in India nuclear reactors are also in the works, set to be ready by 2033. If executed well, this could stabilise India’s power grid, cut emissions and reduce reliance on coal.
+
+
+The niche factor
+
+The gig economy has finally stepped into the spotlight. No longer a fringe sector, gig workers will now be officially recognised, with identity cards and more importantly, coverage under the Jan Arogya health insurance scheme. This is a huge win for a workforce that has long operated in the grey area, without the job security or benefits that many of us take for granted. This move could open doors to better benefits, skill development and even set new standards across online platforms.
+
+On the industrial front, the toy industry is getting a dedicated incentive scheme to reduce its reliance on Chinese imports. Meanwhile, the footwear and leather industries are getting a productivity boost to make them more globally competitive. And let’s not forget the National Geospatial Mission, aimed at modernising urban planning and land records, tying into the broader PM Gati Shakti infrastructure push.
+
+
+The macro picture
+
+While the government is all about growth, it hasn’t forgotten the importance of fiscal discipline. As we mentioned earlier, the fiscal deficit target for FY26 has been reduced, which shows the government’s intention to rein in borrowing and control spending.
+
+On top of that, India’s debt-to-GDP ratio is set to drop from 57% in FY25 to a more manageable 47%-52%. To further boost its coffers, the government plans to raise ₹50,000 crores through asset monetisation and launch a 2025-30 plan that aims to pump ₹10 lakh crores into new projects.
+
+Infrastructure spending, however, took a bit of a hit. The capital expenditure for infrastructure in FY26 is only slightly up at ₹11.2 lakh crores, compared to ₹11.1 lakh crores in FY25. But here’s the thing. The government is counting on private sector investments to fill the gap. Plus, a ₹1.5 lakh crore, 50-year interest-free loan scheme will help states fund their own infrastructure projects.
+
+So while the center may be tightening its belt, states have more breathing room to push their own growth plans forward.
+
+Talking of spending cuts, one of the changes involves modifying the UDAN scheme (Ude Desh ka Aam Nagrik which literally translates into every common citizen shall fly), which aims to boost regional air connectivity. The government plans to expand the scheme to 120 new destinations and serve 4 crore passengers over the next 10 years.
+
+For context, the scheme was launched back in 2016 and was originally set to run for 10 years. The goal was to make air travel more affordable and encourage airlines to fly on less popular routes. However, now that the scheme’s been extended beyond its original timeline, the allocation for UDAN has been slashed to ₹540 crores, down from ₹800 crores for FY25.
+
+So far, UDAN has served about 1.5 crore passengers, but its success has been a bit mixed. Only around 60% of the original 600+ routes are operational. And we’ll only have to wait and see how the new extended plan will play out.
+
+Okay, but what about Bihar?
+
+You’ve probably seen memes about how many times the Finance Minister mentioned Bihar in her Budget speech.
+
+pic.twitter.com/lLPArNMUhO
+
+— Baba Rancho (@BabaRancho20) February 1, 2025
+
+
+Well, turns out, the state got quite a lot of attention this time around:
+
+ * First up, a Makhana Board to boost production and marketing of makhana (fox nuts). Bihar produces 85%-90% of India’s makhana, but farmers have struggled with outdated methods and low prices. This could change that.
+ * Then, there’s the Western Kosi Canal Project, which will benefit 50,000 hectares of farmland. Thumbs up for irrigation.
+ * IIT Patna is also getting an expansion as part of a broader effort to improve education infrastructure, even though it’s been around since 2008. And just in case you didn’t notice, when the Finance Minister talked about additional infrastructure for IITs in general, she specifically mentioned it would be focused on those set up after 2014.
+
+And of course, we can’t ignore the timing of all this. With Bihar heading into elections later this year, some might say these moves are a mix of political strategy and genuine development. But, we’ll leave the political analysis to the experts on TV.
+
+What we do know is that whether it’s politics or progress, Bihar, a state that has long struggled with underdevelopment and high migration rates, is set to be one of the biggest beneficiaries of Budget 2025.
+
+But we’d be wrong if we only said Bihar. The Northeast also caught some much-needed attention, with a new urea plant being set up in Assam, expected to produce 12.7 lakh metric tonnes annually.
+
+So yeah, the Union Budget 2025 packs a more diversified punch than many expected. And as always, how these announcements translate on the ground will be the real litmus test.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+--===============0506241886479345712==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+4c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/Ao0l-12MHPjiPoyQxbL-G=
+YA3S4Y=3D411"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Budget simplified</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/02/budget-1.pn=
+g" alt=3D"The Budget simplified | Finshots Daily Newsletter" style=3D"width=
+:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>We know you weren=E2=80=99t expecting this in =
+your inbox today. It=E2=80=99s a Sunday, and you=E2=80=99re used to our usu=
+al <em style=3D"color:color(var(--darkgrey) l(-5%))">Sunny Side Up</em> edi=
+tions. Trust us, that was the plan too, until the Finance Minister changed =
+our mind. Her 74-minute speech had quite a few surprises, and we figured, w=
+hy wait till Monday to break it all down for you? So here we are, with a qu=
+ick (okay, let=E2=80=99s be honest, it will be slightly longer than our reg=
+ular newsletters) and easy Budget breakdown.</p><p>And we know there=E2=80=
+=99s nothing you=E2=80=99d rather hear about first than what the Budget has=
+ in store for you and me, especially the direct taxes bit.</p><p>By now, yo=
+u=E2=80=99ve probably heard the big news. From FY26, you won=E2=80=99t have=
+ to pay any tax under the new tax regime if your income is up to =E2=82=B91=
+2 lakhs. Until now, that threshold was =E2=82=B97 lakhs. And just so you ge=
+t an idea of what has changed, here=E2=80=99s how the tax slabs look now.</=
+p><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.=
+app/images/2025/02/Budget-2025-1.png" class=3D"kg-image" alt=3D"" loading=
+=3D"lazy" width=3D"786" height=3D"auto" style=3D"display:block; height:auto=
+; margin:1.5em auto; max-width:700px"></figure><p>Now, we know what you=E2=
+=80=99re thinking. The tax slabs show a 10% tax for those earning up to =E2=
+=82=B912 lakhs. But here=E2=80=99s where a little thing called rebate under=
+ Section 87A of the Income Tax Act comes into play. This rebate lets you cl=
+aim a discount on your taxes if your total taxable income stays within a ce=
+rtain limit.</p><p>So, let=E2=80=99s say you=E2=80=99re a salaried employee=
+ earning a taxable income of =E2=82=B912.75 lakhs. After factoring in the s=
+tandard deduction of =E2=82=B975,000 (a flat deduction from salaried employ=
+ees and pensioners income), you=E2=80=99d technically have to pay a tax of =
+=E2=82=B960,000 (we haven=E2=80=99t considered the cess). But since your ta=
+xable income doesn=E2=80=99t cross the =E2=82=B912 lakh threshold, you get =
+a rebate, end up saving the entire tax amount and pay nothing.</p><p>But no=
+w let=E2=80=99s assume that you also made =E2=82=B91 lakh by renting out a =
+house. This means that your taxable income jumps to =E2=82=B913 lakhs. And =
+just like that, you miss out on the rebate. Also, if your income only came =
+from capital gains, say from the stock market or real estate, you have to p=
+ay taxes on this income separately at special rates even if it doesn=E2=80=
+=99t cross the =E2=82=B912 lakh threshold. So again, no rebate here.</p><p>=
+And if you=E2=80=99re still sticking to the old tax regime, nothing changes=
+ for you. Except for one new tweak. If you=E2=80=99ve been contributing to =
+the NPS (National Pension Scheme) Vatsalya scheme, which lets parents and g=
+uardians open NPS accounts for minors, you can now claim a tax deduction of=
+ up to =E2=82=B950,000, just like with the regular NPS. A small win, but a =
+win nonetheless!</p><p>That=E2=80=99s one part of it. The other good news i=
+s that the government has tweaked the thresholds for TDS (Tax Deducted at S=
+ource) =E2=80=94 the tax that gets deducted upfront from earnings.</p><p>So=
+ now, if senior citizens earn interest income, say, from bank deposits or o=
+ther sources, they won=E2=80=99t face any TDS deductions unless their total=
+ interest earnings cross =E2=82=B91 lakh. Earlier, this limit was just =E2=
+=82=B950,000. So if your parents have ever grumbled about TDS eating into t=
+heir bank interest, this should bring them some relief.</p><p>The same thin=
+g applies to rental income too. The TDS threshold has jumped from =E2=82=B9=
+2.4 lakhs to =E2=82=B96 lakhs, making things easier for landlords.</p><p>An=
+d that pretty much sums up the key direct tax updates.</p><p>Moving on to i=
+ndirect taxes, there are quite a few duty reductions and exemptions aimed a=
+t boosting Make in India. For instance, scrap from lithium-ion batteries, l=
+ead, zinc and over a dozen other critical minerals will now be exempt from =
+basic customs (import) duty to encourage manufacturing. Plus, customs dutie=
+s have also been waived on a bunch of more capital goods for EV battery pro=
+duction and mobile phone battery manufacturing.</p><p>It doesn=E2=80=99t st=
+op there. Life saving drugs for cancer and rare diseases have also been add=
+ed to the customs duty exemption list.</p><p>And while all this is great fo=
+r businesses and consumers alike, it comes at a cost. The government is set=
+ to forgo a massive =E2=82=B91 lakh crore in direct taxes and =E2=82=B92,60=
+0 crores in indirect taxes due to these and other tax breaks.</p><p>But the=
+re=E2=80=99s also something interesting. Despite all these sacrifices, the =
+Finance Minister says that the fiscal deficit (government spending over ear=
+nings) is expected to drop to 4.4% of GDP (Gross Domestic Product or the to=
+tal value of goods and services produced) in FY26 from the current 4.8%. So=
+, if the government is letting go of so much tax revenue, how does it plan =
+to pull that off, you ask?</p><p>Well, if you dig into the detailed receipt=
+s budget, you=E2=80=99ll see that the government is banking on non-tax reve=
+nue such as big dividends from public sector undertakings, banks and the RB=
+I. In the coming year, it=E2=80=99s expecting them to pay about 10% more th=
+an before. Plus, the total tax direct revenue is projected to rise by 11%.<=
+/p><p>But wait=E2=80=A6 we just said that direct and indirect tax collectio=
+ns are taking a hit. So, how does tax revenue still go up?</p><p>Well, one =
+way this could play out is that with lower direct taxes, people will have m=
+ore money in their hands. More money means not just higher savings but also=
+ more spending. And when consumption rises, so does the GST (Goods and Serv=
+ices Tax) collection.</p><p>That=E2=80=99s not all. This Budget hasn=E2=80=
+=99t really offered any tax relief for companies. So, if businesses see hig=
+her demand and make more sales, they=E2=80=99ll rake in bigger profits and =
+in effect pay more corporate tax. In fact, the government expects to collec=
+t =E2=82=B910.8 lakh crores in corporate taxes, which is about 10% higher t=
+han what it anticipates for FY25.</p><p>Then there=E2=80=99s gold and silve=
+r. Unlike last year, when the import duty on gold was slashed from 15% to 6=
+%, this time, there=E2=80=99s no such cut. Some analysts were hoping for a =
+further <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.cnbctv18.com%2Fbudget%2Funion-budget-2025-gold-jewellery-import-duty-re=
+visions-income-tax-reforms-19547769.htm/1/01000194c4c0e87d-75b6c784-f3ce-48=
+d8-b497-06df7599ff67-000000/hh3Kw4MFU5YwapZZm-iuHAd3D_0=3D411" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>drop to 3%</u></a>, but that didn=E2=80=99t happen. Instead, with =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.busi=
+ness-standard.com%2Fmarkets%2Fcommodities%2Fgold-jewellery-consumption-to-g=
+row-14-18-in-fy25-in-value-terms-icra-124121700857_1.html/1/01000194c4c0e87=
+d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/FQcIz_ZcmaFXM8sJhhyldGxibzM=
+=3D411" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>demand already rising</u></a> and gold smuggli=
+ng potentially decreasing, tax revenues from precious metals could see an u=
+ptick too.</p><p>So yeah, that=E2=80=99s how the government plans to balanc=
+e the books.</p><p>And now that we=E2=80=99ve got taxes out of the way, let=
+=E2=80=99s talk about what the Finance Minister had in store for the sector=
+s and industries that drive India=E2=80=99s growth.</p><p>First up, Foreign=
+ direct investment (FDI) in <strong style=3D"color:color(var(--darkgrey) l(=
+-5%))">insurance</strong> is going up from 74% to 100%. But the catch is th=
+at this only applies to companies that invest the entire premium within Ind=
+ia. The idea is to attract foreign players with deep pockets who can introd=
+uce new products, expand insurance coverage and boost financial inclusion.<=
+/p><p>Then, there was a nuclear push for power. Currently, <strong style=3D=
+"color:color(var(--darkgrey) l(-5%))">nuclear power</strong> makes up less =
+than 5% of India=E2=80=99s electricity, which is far below the global avera=
+ge. To change that, the budget has set aside =E2=82=B920,000 crores to deve=
+lop small modular nuclear reactors (SMRs), aiming for 100 gigawatts of nucl=
+ear energy by 2047. Five Made in India nuclear reactors are also in the wor=
+ks, set to be ready by 2033. If executed well, this could stabilise India=
+=E2=80=99s power grid, cut emissions and reduce reliance on coal.</p><h3 id=
+=3D"the-niche-factor" style=3D"font-size:26px; font-weight:700; margin:0.5e=
+m 0 0.2em">The niche factor</h3><p>The gig economy has finally stepped into=
+ the spotlight. No longer a fringe sector, gig workers will now be official=
+ly recognised, with identity cards and more importantly, coverage under the=
+ Jan Arogya health insurance scheme. This is a huge win for a workforce tha=
+t has long operated in the grey area, without the job security or benefits =
+that many of us take for granted. This move could open doors to better bene=
+fits, skill development and even set new standards across online platforms.=
+</p><p>On the industrial front, the <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-indian-toy-story%2F=
+/1/01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/jOPrFmBasE5=
+B9kuoTFHx819HYjY=3D411" rel=3D"noreferrer" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">toy industry</=
+a> is getting a dedicated incentive scheme to reduce its reliance on Chines=
+e imports. Meanwhile, the footwear and leather industries are getting a pro=
+ductivity boost to make them more globally competitive. And let=E2=80=99s n=
+ot forget the National Geospatial Mission, aimed at modernising urban plann=
+ing and land records, tying into the broader PM Gati Shakti infrastructure =
+push.</p><h3 id=3D"the-macro-picture" style=3D"font-size:26px; font-weight:=
+700; margin:0.5em 0 0.2em">The macro picture</h3><p>While the government is=
+ all about growth, it hasn=E2=80=99t forgotten the importance of fiscal dis=
+cipline. As we mentioned earlier, the fiscal deficit target for FY26 has be=
+en reduced, which shows the government=E2=80=99s intention to rein in borro=
+wing and control spending.</p><p>On top of that, India=E2=80=99s debt-to-GD=
+P ratio is set to drop from 57% in FY25 to a more manageable 47%-52%. To fu=
+rther boost its coffers, the government plans to raise =E2=82=B950,000 cror=
+es through asset monetisation and launch a 2025-30 plan that aims to pump =
+=E2=82=B910 lakh crores into new projects.</p><p>Infrastructure spending, h=
+owever, took a bit of a hit. The capital expenditure for infrastructure in =
+FY26 is only slightly up at =E2=82=B911.2 lakh crores, compared to =E2=82=
+=B911.1 lakh crores in FY25. But here=E2=80=99s the thing. The government i=
+s counting on private sector investments to fill the gap. Plus, a =E2=82=B9=
+1.5 lakh crore, 50-year interest-free loan scheme will help states fund the=
+ir own infrastructure projects.</p><p>So while the center may be tightening=
+ its belt, states have more breathing room to push their own growth plans f=
+orward.</p><p>Talking of spending cuts, one of the changes involves modifyi=
+ng the UDAN scheme (Ude Desh ka Aam Nagrik which literally translates into =
+every common citizen shall fly), which aims to boost regional air connectiv=
+ity. The government plans to expand the scheme to 120 new destinations and =
+serve 4 crore passengers over the next 10 years.</p><p>For context, the sch=
+eme was launched back in 2016 and was originally set to run for 10 years. T=
+he goal was to make air travel more affordable and encourage airlines to fl=
+y on less popular routes. However, now that the scheme=E2=80=99s been exten=
+ded beyond its original timeline, the allocation for UDAN has been slashed =
+to =E2=82=B9540 crores, down from =E2=82=B9800 crores for FY25.</p><p>So fa=
+r, UDAN has served about 1.5 crore passengers, but its success has been a b=
+it mixed. Only around <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.ndtvprofit.com%2Fbudget%2Fbudget-2025-centre-trims-budget=
+-allocation-for-udan-scheme/1/01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df=
+7599ff67-000000/mt3oiAGn1TVixAos4VE_mvwWNh4=3D411" rel=3D"noreferrer" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">60%</a> of the original 600+ routes are operational. And we=E2=
+=80=99ll only have to wait and see how the new extended plan will play out.=
+</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Okay, but what=
+ about Bihar?</strong></p><p>You=E2=80=99ve probably seen memes about how m=
+any times the Finance Minister mentioned Bihar in her Budget speech.</p><fi=
+gure class=3D"kg-card kg-embed-card"><blockquote class=3D"twitter-tweet" st=
+yle=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.5em"><p=
+ lang=3D"qme" dir=3D"ltr" style=3D"color:inherit; font-size:inherit; font-s=
+tyle:italic; line-height:inherit; margin:0 0 1em"> <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ft.co%2FlLPArNMUhO/1/01000194c4c0=
+e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/jj3r3p_XReG17yTKLHfpawMioJ=
+c=3D411" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">pic.twitter.com/lLPArNMUhO</a></p>=E2=80=94 Baba=
+ Rancho (@BabaRancho20) <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Ftwitter.com%2FBabaRancho20%2Fstatus%2F1885581317297070084%3=
+Fref_src=3Dtwsrc%255Etfw/1/01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df759=
+9ff67-000000/XJaMHQc9aMy-XDKt2ddF4x42OiA=3D411">February 1, 2025</a></block=
+quote><script async=3D"" src=3D"https://platform.twitter.com/widgets.js" ch=
+arset=3D"utf-8"></script></figure><p>Well, turns out, the state got quite a=
+ lot of attention this time around:</p><ul><li style=3D"margin-top:0">First=
+ up, a Makhana Board to boost production and marketing of makhana (fox nuts=
+). Bihar produces 85%-90% of India=E2=80=99s makhana, but farmers have stru=
+ggled with outdated methods and low prices. This could change that.</li><li=
+>Then, there=E2=80=99s the Western Kosi Canal Project, which will benefit 5=
+0,000 hectares of farmland. Thumbs up for irrigation.</li><li>IIT Patna is =
+also getting an expansion as part of a broader effort to improve education =
+infrastructure, even though it=E2=80=99s been around since 2008. And just i=
+n case you didn=E2=80=99t notice, when the Finance Minister talked about ad=
+ditional infrastructure for IITs in general, she specifically mentioned it =
+would be focused on those set up after 2014.</li></ul><p>And of course, we =
+can=E2=80=99t ignore the timing of all this. With Bihar heading into electi=
+ons later this year, some might say these moves are a mix of political stra=
+tegy and genuine development. But, we=E2=80=99ll leave the political analys=
+is to the experts on TV.</p><p>What we do know is that whether it=E2=80=99s=
+ politics or progress, Bihar, a state that has long struggled with underdev=
+elopment and high migration rates, is set to be one of the biggest benefici=
+aries of Budget 2025.</p><p>But we=E2=80=99d be wrong if we only said Bihar=
+. The Northeast also caught some much-needed attention, with a new urea pla=
+nt being set up in Assam, expected to produce 12.7 lakh metric tonnes annua=
+lly.</p><p>So yeah, the Union Budget 2025 packs a more diversified punch th=
+an many expected. And as always, how these announcements translate on the g=
+round will be the real litmus test.</p><p>Until then=E2=80=A6</p><p><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share th=
+is story on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DThe%2520Union%2520Budget%25202025=
+%2520explained.%2520https%253A%252F%252Fditto.sh%252Fn2gjks/1/01000194c4c0e=
+87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/xFI9y6CCSlgAbxZ7uWoPfsxkHkM=
+=3D411" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em>=
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.link=
+edin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fsxvwpc=
+/1/01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/cJNaE7JW3W4=
+3bKL2pbHGfohE3KU=3D411" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--da=
+rkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) =
+l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F0iu6=
+z3%26via=3Dfinshots%26text=3DThe%2520Union%2520Budget%25202025%2520explaine=
+d./1/01000194c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/yQKO5waQp=
+3DtKWh9PGQxv_vtuZE=3D411" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000194c4c0e87d-75b6c784-f3ce-48d8-b4=
+97-06df7599ff67-000000/QB2kXlF-00vMLE4hUbhQ_l2Tn8k=3D411" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000194c4c0e87d-75b6c784-f3ce-48d=
+8-b497-06df7599ff67-000000/8C3bnHKF0z6Hcd9mbjqdTR9rynI=3D411" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000194c4=
+c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/oalethXJ7Ctq4qNMdQpNzR9W=
+WGg=3D411" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0e7a5341-0b15-450c-8ef2-da0465e3d0af%2F/1/010001=
+94c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/jsZMs23tkWBQdYEh64P3=
+YiQyFME=3D411" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+94c4c0e87d-75b6c784-f3ce-48d8-b497-06df7599ff67-000000/rXnbTMhTL3Jd-FmSGmVy=
+SUCiyl4=3D411" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0506241886479345712==--

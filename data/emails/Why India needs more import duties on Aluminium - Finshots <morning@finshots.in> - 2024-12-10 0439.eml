@@ -1,0 +1,594 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d526:b0:1ce:d89e:f2a5 with SMTP id ih38csp2203353pzb;
+        Mon, 9 Dec 2024 19:39:23 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IEwLpjM18LV1UOK5NTXHOeY1Jwu73nSwp6cg32iqpgwo8v2kWJa/unrmqDXxOZyvbs8WHHF
+X-Received: by 2002:a05:620a:6887:b0:7b6:d28b:42a4 with SMTP id af79cd13be357-7b6dce09071mr508730485a.19.1733801962927;
+        Mon, 09 Dec 2024 19:39:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733801962; cv=none;
+        d=google.com; s=arc-20240605;
+        b=CV2fqA985SBt8kcKbXRvKzFIvF317PXkb2TZtcUJLsYRCj0K1IAZoP16li8NlxRuOX
+         DmUJ4oGM4GTF1mvdvwqUZHkkt7afFDFfzpJ8uaWgjBSfF3kixblnujLu5zjSBcIUBNG7
+         lnc8RTq6TzjIWacZ6D99srwfbjGVYQUoEffTGBaebPDV+Pw8n6a6AmwlB4L3kejTAjA6
+         rNOZGA3fUtBu6Rg3x/cleu0IT9yCMdHkcAhj32vBsXhmoNZFfHnaSYDlQ7Xx1MztcsHg
+         jTYKCDXCh0VoqcDBDM8/uqxbSJtno0xER0CNvRtemEWuN4yk2PaAD3TZlqltR/PNqORw
+         qbng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=rMYNTg9yOqXz/mPegjyILlN1aZatmb1kuL3H9KevyZQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=FXl+ab1EObm/1PXSVO4xYU8z7vWQG/f2auSyH0948BW/pOOfRhJX0F6vRSOWZOQKDb
+         4mERFSsKm6h0B5RsV5X5HQO24z3UelEmX8NurxV9z+bWRCCgeh8RrZ35VwbUTXUn46Ca
+         Tg0UhvlTLh8cAPEbSZ5xL37C4EtozElCKxNEpQrqDsCSxX+RQNDoFIn2W7koGfekn4Oi
+         OHeWWdQ+lJQsa6geBX1LOfSkwMYjf9214dt4bmuIQXvGbgiNnUZFsTl3UMWwgKXHQBru
+         fGXc2z2LUNFmmq3WRSpQR8dPitxlmnXhtpYEq+JYAjoTgZEbdvY/D+VRoxTPc9NTnniG
+         KL8A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="i/Y9/Y07";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=KZAk7I1h;
+       spf=pass (google.com: domain of 01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@mailer.finshots.in
+Return-Path: <01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id af79cd13be357-7b6dc6f671esi204569485a.224.2024.12.09.19.39.22
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 09 Dec 2024 19:39:22 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="i/Y9/Y07";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=KZAk7I1h;
+       spf=pass (google.com: domain of 01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1733801962;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Si0zVy9CzZAd2UmLhwmR7dUpjH339UV1NNP5KoEWcY4=;
+	b=i/Y9/Y07L/c9x9Ki1y04Dk83lKDnVqYu2IrT0+jbF+x3hrW95QpH7zgTvH7AfjXq
+	D3nTlSs43CekKp4C32tvWp4W9fmH7E/HGITwifmXBQ9ls5fUSXlVT1gncEYfvp+izaE
+	adbvnCCXVlcd1HHpC4EatXeyFD6lFYDIaT5yUqpY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1733801962;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Si0zVy9CzZAd2UmLhwmR7dUpjH339UV1NNP5KoEWcY4=;
+	b=KZAk7I1hACv9QH0tvjOvtdGhn28rgDFq7lUyk+ZP3cB5c/b2OM5JWh7RrzqQ6omd
+	A/2qOLeap0EsQoGNn/7ruGCK7GVifhkFslJ7WtNhuS6IDBKPpgWT4BV9geDJeKhTiZ1
+	daPBhQdXRsL87rzoSL8WpoCLTSsiDSzoGljLAWlI=
+Content-Type: multipart/alternative;
+ boundary="===============5153829819893037362=="
+MIME-Version: 1.0
+Subject: Why India needs more import duties on Aluminium
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 10 Dec 2024 03:39:22 +0000
+Message-ID: <01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.10-23.251.230.210
+
+--===============5153829819893037362==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why the Indian aluminium industry is asking for
+more trade protection through import duties.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Aluminium is a resourceful metal. Lightweight yet strong, endlessly recyclable,
+and versatile enough to be used in everything from soda cans to space shuttles.
+It’s the second most used metal globally after steel, which cements its position
+as a strategic resource. And that’s why many countries work hard to protect
+their aluminium industries, often using tools like tariffs and import duties to
+shape the flow of this essential metal.
+
+Simply put, tariffs or import duties are extra taxes on goods coming into a
+country. They make imported goods more expensive, which helps local businesses
+compete by giving them a fair chance to sell their products.
+
+And now, the Indian aluminium sector wants in on the action, for which it’s
+lobbying hard for higher import duties ahead of Budget 2025.
+
+Why the urgency, you ask?
+
+You see, there are two ways to get aluminium
+[https://government.economictimes.indiatimes.com/blog/aluminum-scrap-unchecked-imports-can-lead-to-adverse-consequences-for-the-economy/108498234#:~:text=supply%20chain%20security.-,India's%20import%20duty%20on%20aluminum%20scrap%20stands%20at%20a%20mere,ores%20for%20production%20of%20aluminum.]
+. First, there’s primary aluminium, made from ore called bauxite. And then
+there’s secondary aluminium, which comes from recycled scrap. Think old car
+parts, airplanes or even kitchen utensils. So, if industries want aluminium,
+they have two choices: mined aluminium or scrap. But sourcing either of them in
+India has its own challenges.
+
+Because here’s the thing. India is the second largest producer of aluminium in
+the world. Yet, we don’t consume as much aluminium as some other countries. To
+put things in perspective, the average Indian uses just 2 kg of aluminium
+[https://mines.gov.in/webportal/internationalmineralscenario] per year, compared
+to the global average of 8 kg. But thanks to the push for initiatives like ‘Make
+in India’, the demand for it is skyrocketing. At the moment, we produce close
+to
+4 million tonnes [https://mines.gov.in/webportal/content/Aluminium] of aluminium
+annually, but we’re already consuming 4.5 million tonnes. And by the end of the
+decade, that demand is expected to hit a whopping 10 million tonnes. So, we’ve
+no choice but to import the metal.
+
+The catch though is that importing primary aluminium comes with a hefty 7.5%
+duty. Importing secondary aluminium, on the other hand, is cheaper at just 2.5%.
+Naturally, this has made cheap aluminium scrap imports the go-to option for
+India.
+
+In fact, so far India has imported 1.8 million tonnes
+[https://energy.economictimes.indiatimes.com/news/coal/aluminium-association-of-india-seeks-stronger-trade-protection-through-import-duties/115893021] 
+of aluminium scrap in FY25, more than double what it was a decade ago. Most of
+this comes from places like China, and it’s wreaking havoc on the domestic
+aluminium industry.
+
+If you’re wondering why, it’s because much of this scrap doesn’t meet quality
+standards, undermining local producers. So it’s no wonder that India’s aluminium
+producers are up in arms. They’ve been demanding a uniform import duty of 7.5%
+on scrap (up from 2.5%) and a hike in duties on primary and downstream aluminium
+products (aluminium raw materials used in production) from 7.5% to 10%.
+
+And this isn’t new. Last year, they raised similar concerns, pointing out that
+imports now account for over 50% of India’s aluminium demand, putting immense
+pressure on domestic players. The government has been listening, too. It has
+imposed anti-dumping duties on specific products such as anodised aluminium
+frames used in solar panels. But these measures barely scratch the surface of
+the problem.
+
+For context, India’s over reliance on cheap aluminium imports results in over
+₹56,000 crores
+[https://energy.economictimes.indiatimes.com/news/coal/aluminium-association-of-india-seeks-stronger-trade-protection-through-import-duties/115893021] 
+of annual foreign exchange outflow or 1% of India’s import bill. In FY24 alone,
+aluminium imports shot up by 30% year-on-year, fueled by imports from China and
+free trade agreements with ASEAN and Middle Eastern countries.
+
+Meanwhile, domestic producers have seen their market share plummet from 60% in
+FY11 to just 45% in FY24.
+
+So yeah, these demands do seem pretty fair.
+
+But you might ask: Finshots, if it were so easy to do so, why didn’t the
+government go ahead and impose tariffs on these imports way earlier?
+
+Well, because it’s not as straightforward.
+
+Consider China, which dominates global aluminium production, accounting for over
+half of it. Recently, China shifted its strategy to focus on exporting 
+higher-value
+[https://www.alcircle.com/news/china-doubles-down-on-export-growth-defying-global-pressure-over-subsidised-goods-112639?srsltid=AfmBOoo87535pdhpcGvamOA2oeNzSPAWs9dp_Oy87rVVpwCVIoy5cmhh] 
+downstream products like aluminium sheets and frames. These products are not
+only cost-effective but also of superior quality, making it even harder for
+Indian producers to compete. 
+
+Then there’s the US, which has also ramped up protection for its aluminium
+sector, imposing anti-dumping duties on imports from many countries. This leads
+to excess aluminium being diverted to markets like India, further intensifying
+competition for local manufacturers. 
+
+For Indian producers already struggling with wafer thin profit margins, this is
+yet another blow.
+
+And the challenges don’t stop at trade policies.
+
+The aluminium industry’s troubles ripple across the economy, impacting sectors
+that depend on the metal. Take automakers, for example. Companies like Jaguar
+Land Rover
+[https://auto.hindustantimes.com/auto/news/tata-motors-owned-jaguar-land-rover-profit-hit-by-aluminium-crunch-know-more-41731213499742.html] 
+(JLR) rely heavily on aluminium for vehicle production. Any increase in import
+duties could raise their costs, squeezing margins and potentially leading to
+higher prices for consumers. And today, it’s not just import duties, but a
+shortage of aluminium supply itself that’s hurting carmakers like them.
+
+Similarly, a spike in primary aluminium prices might drive up demand for
+recycled aluminium, straining supply chains and inflating costs in that segment
+too.
+
+And let’s not forget the environmental side of things, which just makes the
+whole issue even trickier. While aluminium is championed for its recyclability,
+producing primary aluminium is highly energy-intensive. A significant portion of
+China’s aluminium production relies on coal-powered
+[https://www.spglobal.com/marketintelligence/en/news-insights/latest-news-headlines/china-delays-metals-sector-s-climate-target-amid-slow-shift-to-renewables-73247390#:~:text=More%20than%2075%25%20of%20CO2,of%20renewables%20other%20than%20hydropower.] 
+electricity, raising questions about the environmental cost of importing cheaper
+aluminium. So yeah, as the global push for sustainability gains momentum,
+countries might introduce carbon tariffs on aluminium imports, complicating
+matters for India.
+
+What’s the way out then?
+
+Well, maybe it’s time to take a cue from how global players are tackling this.
+Just look at countries like the US and Canada. They’ve long used tariffs to
+shield their aluminium sectors. For instance, the US imposes a 10% tariff on
+aluminium imports, while Canada levies a hefty 25% duty on aluminium imports
+from China, among other restrictions. So, if India wants to nurture its
+aluminium industry, similar protections seem necessary.
+
+However, as we just saw, protectionism could be a double-edged sword. Higher
+import duties could invite retaliatory tariffs from trading partners, as seen in
+2018 when India imposed tariffs on US agricultural products in response to
+American duties on steel and aluminium. Additionally, increased duties might
+inflate input costs for industries reliant on aluminium, fuelling inflation and
+potentially slowing economic growth.
+
+So the answer lies in striking a balance. Maybe staggered import duty hikes can
+do the trick? Or rolling incentives for domestic production, investments in
+recycling infrastructure and strategic trade agreements?
+
+Whatever it is, the stakes are high. With Budget 2025 around the corner, all
+eyes are on the finance ministry. And the choices made in the months ahead won’t
+just impact aluminium producers but the entire ecosystem built around this
+incredibly versatile metal.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20the%20Indian%20aluminium%20industry%20is%20lobbying%20for%20higher%20import%20duties%20ahead%20of%20Budget%202025.%20https%3A%2F%2Fditto.sh%2Fpe0zha]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/rosagg] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/0trlhn&via=finshots&text=An%20explainer%20on%20why%20the%20Indian%20aluminium%20industry%20is%20lobbying%20for%20higher%20import%20duties%20ahead%20of%20Budget%202025.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+If you want the sharpest analysis of all financial news without the jargon,
+Finshots is the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today!
+
+Click here to book a FREE call [https://ditto.sh/lv04th] with our
+IRDAI-certified advisors to understand the importance of Term Insurance.
+--===============5153829819893037362==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/QoseFVHp1D4PSYQ_Xjlhg=
+cwaXLw=3D403"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why India needs more import duties on Aluminium</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/Aluminium--=
+1--V2.png" alt=3D"Why India needs more import duties on Aluminium | Finshot=
+s Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why the Indian alu=
+minium industry is asking for more trade protection through import duties.<=
+/em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid=
+ #e3e9ed; display:block; height:1px; padding:0; position:relative; width:10=
+0%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">The Story</h3><p>Aluminium is a resourceful metal. Lightweight yet stro=
+ng, endlessly recyclable, and versatile enough to be used in everything fro=
+m soda cans to space shuttles. It=E2=80=99s the second most used metal glob=
+ally after steel, which cements its position as a strategic resource. And t=
+hat=E2=80=99s why many countries work hard to protect their aluminium indus=
+tries, often using tools like tariffs and import duties to shape the flow o=
+f this essential metal.</p><p>Simply put, tariffs or import duties are extr=
+a taxes on goods coming into a country. They make imported goods more expen=
+sive, which helps local businesses compete by giving them a fair chance to =
+sell their products.</p><p>And now, the Indian aluminium sector wants in on=
+ the action, for which it=E2=80=99s lobbying hard for higher import duties =
+ahead of Budget 2025.</p><p>Why the urgency, you ask?</p><p>You see, there =
+are <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fgove=
+rnment.economictimes.indiatimes.com%2Fblog%2Faluminum-scrap-unchecked-impor=
+ts-can-lead-to-adverse-consequences-for-the-economy%2F108498234%23:~:text=
+=3Dsupply%2520chain%2520security.-,India's%2520import%2520duty%2520on%2520a=
+luminum%2520scrap%2520stands%2520at%2520a%2520mere,ores%2520for%2520product=
+ion%2520of%2520aluminum./1/01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e=
+46725-000000/pbsHVKWAFjkUzvAtEdt4StBhrbs=3D403" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">two ways =
+to get aluminium</a>. First, there=E2=80=99s primary aluminium, made from o=
+re called bauxite. And then there=E2=80=99s secondary aluminium, which come=
+s from recycled scrap. Think old car parts, airplanes or even kitchen utens=
+ils. So, if industries want aluminium, they have two choices: mined alumini=
+um or scrap. But sourcing either of them in India has its own challenges.</=
+p><p>Because here=E2=80=99s the thing. India is the second largest producer=
+ of aluminium in the world. Yet, we don=E2=80=99t consume as much aluminium=
+ as some other countries. To put things in perspective, the average Indian =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fmines.go=
+v.in%2Fwebportal%2Finternationalmineralscenario/1/01000193aea66a6b-e9028a4b=
+-9eb9-46fc-bf8f-54f380e46725-000000/dUcaj6zDwl65bR8sC5uGyxIVZVE=3D403" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">uses just 2 kg of aluminium</a> per year, compared to the glo=
+bal average of 8 kg. But thanks to the push for initiatives like =E2=80=98M=
+ake in India=E2=80=99, the demand for it is skyrocketing. At the moment, we=
+ produce <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fmines.gov.in%2Fwebportal%2Fcontent%2FAluminium/1/01000193aea66a6b-e9028a4b=
+-9eb9-46fc-bf8f-54f380e46725-000000/jte3lahT9fhUOzTNKySdI_JKoXE=3D403" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">close to 4 million tonnes</a> of aluminium annually, but we=
+=E2=80=99re already consuming 4.5 million tonnes. And by the end of the dec=
+ade, that demand is expected to hit a whopping 10 million tonnes. So, we=E2=
+=80=99ve no choice but to import the metal.</p><p>The catch though is that =
+importing primary aluminium comes with a hefty 7.5% duty. Importing seconda=
+ry aluminium, on the other hand, is cheaper at just 2.5%. Naturally, this h=
+as made cheap aluminium scrap imports the go-to option for India.</p><p>In =
+fact, so far India has imported <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fenergy.economictimes.indiatimes.com%2Fnews%2Fcoal%2=
+Faluminium-association-of-india-seeks-stronger-trade-protection-through-imp=
+ort-duties%2F115893021/1/01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46=
+725-000000/OGK2lQCDNIRFQhJOBFImTQ4wPqg=3D403" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">1.8 million=
+ tonnes</a> of aluminium scrap in FY25, more than double what it was a deca=
+de ago. Most of this comes from places like China, and it=E2=80=99s wreakin=
+g havoc on the domestic aluminium industry.</p><p>If you=E2=80=99re wonderi=
+ng why, it=E2=80=99s because much of this scrap doesn=E2=80=99t meet qualit=
+y standards, undermining local producers. So it=E2=80=99s no wonder that In=
+dia=E2=80=99s aluminium producers are up in arms. They=E2=80=99ve been dema=
+nding a uniform import duty of 7.5% on scrap (up from 2.5%) and a hike in d=
+uties on primary and downstream aluminium products (aluminium raw materials=
+ used in production) from 7.5% to 10%.</p><p>And this isn=E2=80=99t new. La=
+st year, they raised similar concerns, pointing out that imports now accoun=
+t for over 50% of India=E2=80=99s aluminium demand, putting immense pressur=
+e on domestic players. The government has been listening, too. It has impos=
+ed anti-dumping duties on specific products such as anodised aluminium fram=
+es used in solar panels. But these measures barely scratch the surface of t=
+he problem.</p><p>For context, India=E2=80=99s over reliance on cheap alumi=
+nium imports results in <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fenergy.economictimes.indiatimes.com%2Fnews%2Fcoal%2Falumini=
+um-association-of-india-seeks-stronger-trade-protection-through-import-duti=
+es%2F115893021/2/01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-0000=
+00/OqAF50KU9YsB7Q8NsEJsCt8w7u4=3D403" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">over =E2=82=B956,00=
+0 crores</a> of annual foreign exchange outflow or 1% of India=E2=80=99s im=
+port bill. In FY24 alone, aluminium imports shot up by 30% year-on-year, fu=
+eled by imports from China and free trade agreements with ASEAN and Middle =
+Eastern countries.</p><p>Meanwhile, domestic producers have seen their mark=
+et share plummet from 60% in FY11 to just 45% in FY24.</p><p>So yeah, these=
+ demands do seem pretty fair.</p><p>But you might ask: Finshots, if it were=
+ so easy to do so, why didn=E2=80=99t the government go ahead and impose ta=
+riffs on these imports way earlier?</p><p>Well, because it=E2=80=99s not as=
+ straightforward.</p><p>Consider China, which dominates global aluminium pr=
+oduction, accounting for over half of it. Recently, China shifted its strat=
+egy to focus on exporting <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.alcircle.com%2Fnews%2Fchina-doubles-down-on-export-gr=
+owth-defying-global-pressure-over-subsidised-goods-112639%3Fsrsltid=3DAfmBO=
+oo87535pdhpcGvamOA2oeNzSPAWs9dp_Oy87rVVpwCVIoy5cmhh/1/01000193aea66a6b-e902=
+8a4b-9eb9-46fc-bf8f-54f380e46725-000000/mnzTRQw1V_pzXW_QcJyFiZbhRCc=3D403" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">higher-value</a> downstream products like aluminium sheet=
+s and frames. These products are not only cost-effective but also of superi=
+or quality, making it even harder for Indian producers to compete. </p><p>T=
+hen there=E2=80=99s the US, which has also ramped up protection for its alu=
+minium sector, imposing anti-dumping duties on imports from many countries.=
+ This leads to excess aluminium being diverted to markets like India, furth=
+er intensifying competition for local manufacturers. </p><p>For Indian prod=
+ucers already struggling with wafer thin profit margins, this is yet anothe=
+r blow.</p><p>And the challenges don=E2=80=99t stop at trade policies.</p><=
+p>The aluminium industry=E2=80=99s troubles ripple across the economy, impa=
+cting sectors that depend on the metal. Take automakers, for example. Compa=
+nies like <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fauto.hindustantimes.com%2Fauto%2Fnews%2Ftata-motors-owned-jaguar-land-rov=
+er-profit-hit-by-aluminium-crunch-know-more-41731213499742.html/1/01000193a=
+ea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/OA2i4hj3GZsR3BvsmJwR8Vr=
+kJE0=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Jaguar Land Rover</a> (JLR) rely heavily on a=
+luminium for vehicle production. Any increase in import duties could raise =
+their costs, squeezing margins and potentially leading to higher prices for=
+ consumers. And today, it=E2=80=99s not just import duties, but a shortage =
+of aluminium supply itself that=E2=80=99s hurting carmakers like them.</p><=
+p>Similarly, a spike in primary aluminium prices might drive up demand for =
+recycled aluminium, straining supply chains and inflating costs in that seg=
+ment too.</p><p>And let=E2=80=99s not forget the environmental side of thin=
+gs, which just makes the whole issue even trickier. While aluminium is cham=
+pioned for its recyclability, producing primary aluminium is highly energy-=
+intensive. A significant portion of China=E2=80=99s aluminium production re=
+lies on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.spglobal.com%2Fmarketintelligence%2Fen%2Fnews-insights%2Flatest-news-he=
+adlines%2Fchina-delays-metals-sector-s-climate-target-amid-slow-shift-to-re=
+newables-73247390%23:~:text=3DMore%2520than%252075%2525%2520of%2520CO2,of%2=
+520renewables%2520other%2520than%2520hydropower./1/01000193aea66a6b-e9028a4=
+b-9eb9-46fc-bf8f-54f380e46725-000000/vSManeSKi889VAtc59HX7R3Nkyo=3D403" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">coal-powered</a> electricity, raising questions about the en=
+vironmental cost of importing cheaper aluminium. So yeah, as the global pus=
+h for sustainability gains momentum, countries might introduce carbon tarif=
+fs on aluminium imports, complicating matters for India.</p><p>What=E2=80=
+=99s the way out then?</p><p>Well, maybe it=E2=80=99s time to take a cue fr=
+om how global players are tackling this. Just look at countries like the US=
+ and Canada. They=E2=80=99ve long used tariffs to shield their aluminium se=
+ctors. For instance, the US imposes a 10% tariff on aluminium imports, whil=
+e Canada levies a hefty 25% duty on aluminium imports from China, among oth=
+er restrictions. So, if India wants to nurture its aluminium industry, simi=
+lar protections seem necessary.</p><p>However, as we just saw, protectionis=
+m could be a double-edged sword. Higher import duties could invite retaliat=
+ory tariffs from trading partners, as seen in 2018 when India imposed tarif=
+fs on US agricultural products in response to American duties on steel and =
+aluminium. Additionally, increased duties might inflate input costs for ind=
+ustries reliant on aluminium, fuelling inflation and potentially slowing ec=
+onomic growth.</p><p>So the answer lies in striking a balance. Maybe stagge=
+red import duty hikes can do the trick? Or rolling incentives for domestic =
+production, investments in recycling infrastructure and strategic trade agr=
+eements?</p><p>Whatever it is, the stakes are high. With Budget 2025 around=
+ the corner, all eyes are on the finance ministry. And the choices made in =
+the months ahead won=E2=80=99t just impact aluminium producers but the enti=
+re ecosystem built around this incredibly versatile metal.</p><p>Until then=
+=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story on <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2F=
+send%3Ftext=3DAn%2520explainer%2520on%2520why%2520the%2520Indian%2520alumin=
+ium%2520industry%2520is%2520lobbying%2520for%2520higher%2520import%2520duti=
+es%2520ahead%2520of%2520Budget%25202025.%2520https%253A%252F%252Fditto.sh%2=
+52Fpe0zha/1/01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/-j=
+nBAkxtRKcXMjWPCudwqbyZwVc=3D403" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2=
+FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Frosagg/1/0100019=
+3aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/F6IRElyDgIyttws3hVhGP=
+UmIX8M=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Fditto.sh%2F0trlhn%26via=3Dfinshots%26text=3DAn%2520explainer=
+%2520on%2520why%2520the%2520Indian%2520aluminium%2520industry%2520is%2520lo=
+bbying%2520for%2520higher%2520import%2520duties%2520ahead%2520of%2520Budget=
+%25202025./1/01000193aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/m=
+NbYCE--yVY7GGO0FgLBWYJ85Ts=3D403" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=
+=9F=93=A2Finshots has a new WhatsApp Channel!</p><p>If you want the sharpes=
+t analysis of all financial news without the jargon, Finshots is the place =
+to be! <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+hatsapp.com%2Fchannel%2F0029Vat1Bln7NoZwd12jJJ0p/1/01000193aea66a6b-e9028a4=
+b-9eb9-46fc-bf8f-54f380e46725-000000/-HdaiB9H65a834Z4yXQ6-ZK66D0=3D403" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">Click here to join</a>.</p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"your-ultimate-term-insurance-checklis=
+t-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Your ul=
+timate Term Insurance checklist!</h3><!--kg-card-begin: image--><figure cla=
+ss=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/20=
+24/11/HOW-TO-SELECT-A-TERM-INSURANCE-PLAN-V2-Spet-2024-2.png" class=3D"kg-i=
+mage" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700=
+px" height=3D"auto"></figure><!--kg-card-end: image--><p>Secure the future =
+of your family today!</p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fditto.sh%2Flv04th/1/01000193aea66a6b-e9028a4b-9eb9-46fc=
+-bf8f-54f380e46725-000000/aSqpQAk9GroES2hSMxRqN9pU5u4=3D403" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">Click here to book a FREE call</a> with our IRDAI-certified advisors to=
+ understand the importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193aea66a6b-e9028a4b-9eb9-46fc-bf=
+8f-54f380e46725-000000/V_Z9sFQ49Sd24EDTVu-6SjGzeNg=3D403" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193aea66a6b-e9028a4b-9eb9-46f=
+c-bf8f-54f380e46725-000000/-nHTtTTNztTb7AJdktv3XZ8JR0s=3D403" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193ae=
+a66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/XVuHESGxcv0CrTF-m1KRB7-K=
+fqI=3D403" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fb6c124df-f6ae-4e7a-8cf7-94f665ff12ce%2F/1/010001=
+93aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/7i0eX-RYqZtMS77pt-Rh=
+D70qZus=3D403" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+93aea66a6b-e9028a4b-9eb9-46fc-bf8f-54f380e46725-000000/i0F60dtk4tpUOfrJPvYa=
+9Q3B4U8=3D403" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5153829819893037362==--

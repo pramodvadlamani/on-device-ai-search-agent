@@ -1,0 +1,723 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:fb47:0:b0:35f:cf9:1617 with SMTP id c7csp725078wrs;
+        Sun, 11 Aug 2024 20:42:45 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGuLIg6zZ79lYUoPlRcJq0Ql+B+MQxh8W+owQ7COBhHkYKf1tBPRk5Hq96Pw4ZzkcbW7RbA
+X-Received: by 2002:a05:620a:7208:b0:79f:178f:99e6 with SMTP id af79cd13be357-7a4c1864b70mr888917285a.64.1723434165368;
+        Sun, 11 Aug 2024 20:42:45 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1723434165; cv=none;
+        d=google.com; s=arc-20160816;
+        b=rmnXnSo6Ji0xK5y7iOdMfKVmmvJcHCb0G/lUzSVd5gqD5538HQEeo9r1eWBqbJa/uf
+         YgDT8NQejSxoJgB/hHQx5pRE/hCdQZpL42r/mFu+MnOULig45PLWF8OWLAtUnNFOzbtF
+         P25OYXRnGY6BjHRP1j3SQIn84XyaN7Y4Va2W0j/gFUmj7L87ab/8NksUtjFaHX164cUK
+         jg7fNcXf8PJDAWkpoXlimJ6v78LcxJaR5nPaNfODqN2EbyXA9kPQR67/KBL05BhO/Kvz
+         Ponvd6UwrpBHvJ+8EgEFUSo8sTuQS1uEJrxZJbq6iN/wUgdhmj4Aurl1E6kBUIxe1vYp
+         nk2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=TlJN0MMQM4LE1l3c+rAPDoGdnMhq2ORC08JU3NVVjgs=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=pVz+Z0UmxXq+TqjOgtIfYTsScqd7Jup0GcHkewe+ntTeKdCITKOmPpmDbcOj64uX8M
+         aJ5Oro8eYx0qc5ighVElV8+inuXtA3yRBRqiMFcAMJzGwL0TABT1LIkMXwBPVdSshH9r
+         WUbimlmNouTjQHIq6XiZPmO7eacoZlr8grgx9Qp71brUGrksyjIbxpwVy6vyNk4Vg2Qm
+         jzDm/6v9zGJ+b+S5be+iKjkU4fOAWvmhM5iHpuTpUnOgxFSj27BW0T1Qls2DLGMCGBRk
+         zEIB7f4yqXS8h28ENTyPqxhvmDTRtGlr1F/ucepJBg/jSkO70RlZb+hjkmsLSoIsmHbe
+         tjhw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="Ej9iXlX/";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=I3hAxeVR;
+       spf=pass (google.com: domain of 0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@mailer.finshots.in
+Return-Path: <0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id af79cd13be357-7a4c7e1912asi495394585a.630.2024.08.11.20.42.45
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 11 Aug 2024 20:42:45 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="Ej9iXlX/";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=I3hAxeVR;
+       spf=pass (google.com: domain of 0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1723434165;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=FnQfmemhN2nN4l8XezOgbaN8fJaANatvyWZOi8Ry5/w=;
+	b=Ej9iXlX/cYyns6FXZLw72jhT74NQDn+aUUHOzLPfsjfefwZzPn5U+kdYtoje7mIO
+	Cw8nulizONvhwG6z4/CQqZSS8h5EXCmVRs4NYSHS1px/AcIBNys5u3shRd3KiarTu8b
+	FuAzIhHXrNTFW/sZqXzJGE1slN+sJee8NLWhPbkI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1723434165;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=FnQfmemhN2nN4l8XezOgbaN8fJaANatvyWZOi8Ry5/w=;
+	b=I3hAxeVR1rKKgbEQXm2+meltxv6+2SvFw5wod3hIo6g5LGTFuJ40mrw83y2ZMj/E
+	ySssGrNGNYsR1zcjqtE9e37vwFRSqtCUhXvw3iUmS/7mDtIsQZFwSC/iaoV58pvMn/t
+	jdT0rjyAG8mpQ9cPFX1VNChAvSlBPRZG+BeZath8=
+Content-Type: multipart/alternative;
+ boundary="===============2831570964109866858=="
+MIME-Version: 1.0
+Subject: Can the Indian garment sector bounce back?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 12 Aug 2024 03:42:44 +0000
+Message-ID: <0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.12-23.251.230.209
+
+--===============2831570964109866858==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots, we see why Indian textile stocks are rallying as Bangladesh
+continues to grapple with a political crisis.
+
+But before we dive in, here's something that might catch your attention.
+
+There has been a spike in railway accidents in India recently ― about 3 train
+derailments every month in the first 7 months of 2024 to be exact. Curious about
+why this is happening? Our latest Finshots TV video breaks down the reasons
+behind this troubling trend. Click here
+[https://www.youtube.com/watch?v=le16HTTkb5M] to watch the eye-opening analysis
+and hit subscribe for more business and finance insights!
+
+Now, on to today's story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Bangladesh is in a state of lawlessness.
+
+Last week, violent anti-government protests rocked Dhaka, Bangladesh’s capital.
+In the midst of the turmoil, the Prime Minister stepped down and sought refuge
+in India. Meanwhile, the army is seeking to form a temporary government.
+
+Unsurprisingly, the country’s economy is also bearing the brunt of the political
+instability. Many businesses have temporarily shut shop due to fears of
+vandalism.
+
+And as these tragic events unfold in our eastern neighbour, Indian textile
+stocks have rallied
+[https://economictimes.indiatimes.com/markets/stocks/news/string-theory-of-bangladesh-crisis-textile-stocks-rally-up-to-20/articleshow/112309186.cms?from=mdr] 
+and shown significant gains, ranging from 11% to 20%.
+
+Surprised, right?
+
+Well, the current rally is fueled by the promising news that India’s garments
+sector is riding the wave of Bangladesh’s ongoing clashes. But why would
+Bangladesh’s misfortune be a boon for India?
+
+Well, that’s a bit of a long story.
+
+So let’s take it from the top.
+
+Bangladesh gained independence after a nine-month-long war with the state of
+Pakistan in 1971. Since then, the country has faced it all, from struggling with
+a primarily agrarian economy to battling continued political instability and
+relentless floods year after year.
+
+Yet, despite these obstacles, it has grown, halving poverty and significantly
+boosting its gross domestic product (GDP). In 1972, its GDP was a mere $6.2
+billion. Currently, it is nearing the half-trillion-dollar mark
+[https://economictimes.indiatimes.com/opinion/et-commentary/stitching-it-the-bangladesh-way/articleshow/99362268.cms]
+, with per capita income topping $2,500
+[https://www.weforum.org/agenda/2024/02/how-bangladesh-offers-lessons-for-sustainable-industrialization-in-africa/#:~:text=Bangladesh%27s%20shift%20to%20market%2Doriented,denim%20became%20its%20sweet%20spot.]
+, surpassing even India.
+
+And this massive transformation has been primarily driven by the ready-made
+garment (RMG) sector.
+
+In the 1970s international companies like South Korea’s Daewoo
+[https://economictimes.indiatimes.com/opinion/et-commentary/stitching-it-the-bangladesh-way/articleshow/99362268.cms] 
+saw potential in Bangladesh’s low labour costs. Daewoo set up a joint venture
+with local firm Desh Garments, bringing skilled supervisors and setting up a
+foundation for the industry.
+
+By the 1980s, Bangladesh had started to develop a vibrant garment sector.
+Foreign investment played a key role, and as global quotas on garment exports
+were lifted in 2005, Bangladesh seized the opportunity. For starters, the World
+Bank had established global quotas to protect the textile industries in
+developed nations from being overwhelmed by cheaper imports from developing
+countries.
+
+And when the quotas went away, Bangladesh made massive inroads.
+
+The momentum only carried on in the 2010s, as China’s share of the garment
+market shrank due to rising labour costs. To put things in perspective, in 2014,
+China held a dominant 38% of the global garment market, but by 2023, this had
+dropped to around 30%.
+
+Meanwhile, Bangladesh’s garment exports skyrocketed from $25 billion in 2014 to
+over $38 billion
+[https://www.textiletoday.com.bd/bangladesh-retains-the-2nd-position-in-rmg-export] 
+in 2023. While China’s exports still amounted to a hefty $160 billion,
+Bangladesh’s rapid growth highlights its successful capture of the shifting
+market.
+
+And the last two decades have been particularly game-changing for Bangladesh,
+which has now positioned itself as the world’s third-largest RMG exporter after
+China and the EU.
+
+Also, the country’s success isn’t just due to favourable trade deals; it’s also
+a result of improved safety and labour standards and a strong partnership
+between the garment industry and the government. Today, Bangladesh boasts over 
+4000 garment factories, employing over 4.4 million people
+[https://economictimes.indiatimes.com/opinion/et-commentary/stitching-it-the-bangladesh-way/articleshow/99362268.cms]
+, mostly women.
+
+Now, when we look at India’s stats, its textile exports languished at $14.5
+billion
+[https://www.thehindubusinessline.com/economy/indias-garment-exports-lags-trail-behind-china-eu-bangladesh-and-vietnam-gtri-report/article67888406.ece]
+, which is in stark contrast to the figures from China and Bangladesh. This dip
+isn’t an anomaly but part of a troubling trend fueled by several critical
+issues.
+
+And we are not saying this. A recent Global Trade Research Initiative (GTRI)
+report
+[https://gtri.co.in/DisplayFlagshipReports.aspx?ID=35#:~:text=To%20regain%20its%20textile%20glory,laws%2C%20and%20improving%20contract%20enforcement.]
+highlights this fact very succinctly.
+
+India’s textile industry has missed a significant opportunity by
+under-representing synthetic apparel, which now dominates global markets. With 
+less than 40% of exports
+[https://www.thehindubusinessline.com/economy/indias-garment-exports-lags-trail-behind-china-eu-bangladesh-and-vietnam-gtri-report/article67888406.ece]
+in this category, India has failed to tap into a massive segment of global
+demand.
+
+Moreover, India’s small, outdated weaving units struggle with high production
+costs and inferior quality, which again puts them far behind international
+competitors like China.
+
+Further, only a handful of factories in India meet the fast fashion standards
+[https://www.policycircle.org/industry/indias-textile-industry-export/] required
+by major retailers. This gap limits India’s access to global markets and weakens
+its competitive position.
+
+To top it all off, rigid labour laws and weak contract enforcement worsen the
+situation. These regulatory hurdles stifle growth and adaptability, making it
+challenging for India to compete internationally.
+
+With this introduction, we can finally get back to the main story. How does
+India gain in all this?
+
+Amid the current prevailing tumultuous backdrop, Bangladesh’s garment
+manufacturing body called for a complete halt to the operations of all garment
+facilities in the country.
+
+This could turn the tide for India. Foreign companies and major international
+brands currently reliant on Bangladesh for their sourcing needs may want to
+diversify if they encounter delays and reduced product availability.
+
+And industry experts seem to think that if 10 to 11% of Bangladesh’s exports are
+diverted to Indian garment manufacturing hubs like Tiruppur, India could add 
+additional business of $300–400 million per month
+[https://www.firstpost.com/world/bangladesh-protest-may-increase-india-s-textile-exports-13801649.html]
+.
+
+However, there is one big question here: Will it last?
+
+To answer this, let’s look at what happened when Sri Lanka was reeling from the
+most difficult economic crisis after COVID-19. The country was facing an acute
+foreign exchange crisis, which affected its capacity to even import food and
+fuel. Amidst this backdrop, Sri Lankan apparel exports also hit rock bottom.
+
+Back then, foreign companies had turned to Indian garment manufacturers,
+particularly the textile hub in Tiruppur, Tamil Nadu. And consequently, Indian
+apparel makers’ revenues grew by 16–18%
+[https://dfupublications.com/categories/article/srilanka-economic-crisis-its-favourable-impact-on-the-indian-textile-sector] 
+during this period.
+
+But this diversion was short-lived.
+
+And eventually spinning mills and fabric manufacturers in Coimbatore and
+Tiruppur began struggling due to a drop in Western orders and high competition
+from cheaper imports. An 11% import duty on cotton
+[https://www.newindianexpress.com/states/tamil-nadu/2024/Jun/12/textile-industry-in-tn-looks-up-to-central-govt-to-regain-its-past-glory] 
+and strict quality controls exacerbated their difficulties further despite
+falling cotton prices.
+
+Today, most local mills are struggling, and some are even shutting down. They’re
+calling on the government to remove the cotton import duty and ease synthetic
+fibre import norms to boost their competitiveness and help them cope with global
+competition.
+
+So nothing really changed despite the short boost.
+
+In a similar vein, global garment demand may shift to other destinations,
+including India, but once Bangladesh bounces back, the only factor that will
+weigh in will be export competitiveness.
+
+Evidently, India must solve the deep-rooted structural problems that are ailing
+its garment manufacturing industry to compete with countries like Bangladesh and
+Vietnam.
+
+The Foreign Trade Policy 2023 emphasises that the real challenge and opportunity
+lie with the Indian states, particularly those rich in labour potential but
+lacking business-friendly environments (Bihar, Uttar Pradesh, Odisha, West
+Bengal and the like).
+
+You see, tapping into this potential requires a strategic overhaul in three key
+areas
+[https://economictimes.indiatimes.com/opinion/et-commentary/stitching-it-the-bangladesh-way/articleshow/99362268.cms]
+:
+
+First, launching an investor concierge service to cut through bureaucratic
+delays, addressing issues like labour and regulations swiftly.
+
+Second, liberalised labour rules should be adopted to enhance flexibility and
+competitiveness, match global standards, and reduce costs.
+
+Third, implementing an employment-linked incentive scheme to bridge wage gaps.
+By offering incentives tied to job creation and investment, states can attract
+manufacturers and stimulate local economies, turning these labour-rich regions
+into vibrant garment production hubs.
+
+So yes, it’s crucial to tackle the underlying issues and implement targeted
+policy changes to truly revolutionise India’s garment export sector.
+
+Quick fixes won’t cut it; we need sustainable solutions for long-term success.
+
+Maybe we can take a page out of Bangladesh’s incredible success story!
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20whether%20India's%20garment%20sector%20can%20capitalize%20on%20Bangladesh's%20misfortune%20https%3A%2F%2Fditto.sh%2Fpj2gzr]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/yi0d6n] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/gi0k9l&via=finshots&text=An%20explainer%20on%20whether%20India's%20garment%20sector%20can%20capitalize%20on%20Bangladesh's%20misfortune]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============2831570964109866858==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/19ZeyWOz9sZIurYGUjg5j=
+7HnP2Y=3D386"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can the Indian garment sector bounce back?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/bangladesh.=
+jpg" alt=3D"Can the Indian garment sector bounce back? | Finshots Daily New=
+sletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots, we see why Indian textile stocks are r=
+allying as Bangladesh continues to grapple with a political crisis.</em></p=
+><p><em>But before we dive in, here's something that might catch your atten=
+tion.<br><br><strong>There has been a spike in railway accidents in India r=
+ecently =E2=80=95 about 3 train derailments every month in the first 7 mont=
+hs of 2024 to be exact.</strong> Curious about why this is happening? Our l=
+atest Finshots TV video breaks down the reasons behind this troubling trend=
+. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.youtube.com%2Fwatch%3Fv=3Dle16HTTkb5M/1/0100019144ae61d8-67fddb40-3305-=
+4f4e-be1f-fbb90bcab7c1-000000/hMgE7eTmC8Y7vhvhjQoiZdNBkEI=3D386" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">here</a> to watch the eye-opening analysis and hit subscribe for mo=
+re business and finance insights!</em></p><p><em>Now, on to today's story.<=
+/em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid=
+ #e3e9ed; display:block; height:1px; padding:0; position:relative; width:10=
+0%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">The Story</h3><p>Bangladesh is in a state of lawlessness.</p><p>Last we=
+ek, violent anti-government protests rocked Dhaka, Bangladesh=E2=80=99s cap=
+ital. In the midst of the turmoil, the Prime Minister stepped down and soug=
+ht refuge in India. Meanwhile, the army is seeking to form a temporary gove=
+rnment.</p><p>Unsurprisingly, the country=E2=80=99s economy is also bearing=
+ the brunt of the political instability. Many businesses have temporarily s=
+hut shop due to fears of vandalism.</p><p>And as these tragic events unfold=
+ in our eastern neighbour, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fmarkets%2Fstocks%2Fnews%2=
+Fstring-theory-of-bangladesh-crisis-textile-stocks-rally-up-to-20%2Farticle=
+show%2F112309186.cms%3Ffrom=3Dmdr/1/0100019144ae61d8-67fddb40-3305-4f4e-be1=
+f-fbb90bcab7c1-000000/rB1bcNzVNSVxu1s2PBUxgjqTmms=3D386" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Indian textile stocks have rallied</a> and shown significant gains, ranging=
+ from 11% to 20%.</p><p>Surprised, right?</p><p>Well, the current rally is =
+fueled by the promising news that India=E2=80=99s garments sector is riding=
+ the wave of Bangladesh=E2=80=99s ongoing clashes. But why would Bangladesh=
+=E2=80=99s misfortune be a boon for India?</p><p>Well, that=E2=80=99s a bit=
+ of a long story.</p><p>So let=E2=80=99s take it from the top.</p><p>Bangla=
+desh gained independence after a nine-month-long war with the state of Paki=
+stan in 1971. Since then, the country has faced it all, from struggling wit=
+h a primarily agrarian economy to battling continued political instability =
+and relentless floods year after year.</p><p>Yet, despite these obstacles, =
+it has grown, halving poverty and significantly boosting its gross domestic=
+ product (GDP). In 1972, its GDP was a mere $6.2 billion. Currently, it is =
+nearing the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Feconomictimes.indiatimes.com%2Fopinion%2Fet-commentary%2Fstitching-it-t=
+he-bangladesh-way%2Farticleshow%2F99362268.cms/1/0100019144ae61d8-67fddb40-=
+3305-4f4e-be1f-fbb90bcab7c1-000000/uF3H8Jz3CA45_5w7dgsFVVjF1ao=3D386" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">half-trillion-dollar mark</a>, with <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.weforum.org%2Fagenda%2F2024%2F=
+02%2Fhow-bangladesh-offers-lessons-for-sustainable-industrialization-in-afr=
+ica%2F%23:~:text=3DBangladesh%2527s%2520shift%2520to%2520market%252Doriente=
+d,denim%2520became%2520its%2520sweet%2520spot./1/0100019144ae61d8-67fddb40-=
+3305-4f4e-be1f-fbb90bcab7c1-000000/EBolvnWxK-k38CEd1jCBmI8HTIU=3D386" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">per capita income topping $2,500</a>, surpassing even India.</=
+p><p>And this massive transformation has been primarily driven by the ready=
+-made garment (RMG) sector.</p><p>In the 1970s international companies like=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomi=
+ctimes.indiatimes.com%2Fopinion%2Fet-commentary%2Fstitching-it-the-banglade=
+sh-way%2Farticleshow%2F99362268.cms/2/0100019144ae61d8-67fddb40-3305-4f4e-b=
+e1f-fbb90bcab7c1-000000/eju9cR015TZt3heHDSK2mU_wiwY=3D386" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+">South Korea=E2=80=99s Daewoo</a> saw potential in Bangladesh=E2=80=99s lo=
+w labour costs. Daewoo set up a joint venture with local firm Desh Garments=
+, bringing skilled supervisors and setting up a foundation for the industry=
+.</p><p>By the 1980s, Bangladesh had started to develop a vibrant garment s=
+ector. Foreign investment played a key role, and as global quotas on garmen=
+t exports were lifted in 2005, Bangladesh seized the opportunity. For start=
+ers, the World Bank had established global quotas to protect the textile in=
+dustries in developed nations from being overwhelmed by cheaper imports fro=
+m developing countries.</p><p>And when the quotas went away, Bangladesh mad=
+e massive inroads.</p><p>The momentum only carried on in the 2010s, as Chin=
+a=E2=80=99s share of the garment market shrank due to rising labour costs. =
+To put things in perspective, in 2014, China held a dominant 38% of the glo=
+bal garment market, but by 2023, this had dropped to around 30%.</p><p>Mean=
+while, Bangladesh=E2=80=99s garment exports skyrocketed from $25 billion in=
+ 2014 to over <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.textiletoday.com.bd%2Fbangladesh-retains-the-2nd-position-in-rmg-=
+export/1/0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/BmWlJ=
+vAhVYJH1LE437AA7rqlnbc=3D386" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">$38 billion</a> in 2023. Wh=
+ile China=E2=80=99s exports still amounted to a hefty $160 billion, Banglad=
+esh=E2=80=99s rapid growth highlights its successful capture of the shiftin=
+g market.</p><p>And the last two decades have been particularly game-changi=
+ng for Bangladesh, which has now positioned itself as the world=E2=80=99s t=
+hird-largest RMG exporter after China and the EU.</p><p>Also, the country=
+=E2=80=99s success isn=E2=80=99t just due to favourable trade deals; it=E2=
+=80=99s also a result of improved safety and labour standards and a strong =
+partnership between the garment industry and the government. Today, Banglad=
+esh boasts over <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Feconomictimes.indiatimes.com%2Fopinion%2Fet-commentary%2Fstitching-=
+it-the-bangladesh-way%2Farticleshow%2F99362268.cms/3/0100019144ae61d8-67fdd=
+b40-3305-4f4e-be1f-fbb90bcab7c1-000000/-xrGEXl0o3mcc5-9LQFtK-Upzz8=3D386" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">4000 garment factories, employing over 4.4 million people<=
+/a>, mostly women.</p><p>Now, when we look at India=E2=80=99s stats, its <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehin=
+dubusinessline.com%2Feconomy%2Findias-garment-exports-lags-trail-behind-chi=
+na-eu-bangladesh-and-vietnam-gtri-report%2Farticle67888406.ece/1/0100019144=
+ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/grBL9BT1D76tWoQOkV7ipyty=
+YB4=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">textile exports languished at $14.5 billion</a=
+>, which is in stark contrast to the figures from China and Bangladesh. Thi=
+s dip isn=E2=80=99t an anomaly but part of a troubling trend fueled by seve=
+ral critical issues.</p><p>And we are not saying this. A recent<a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fgtri.co.in%2FDisplay=
+FlagshipReports.aspx%3FID=3D35%23:~:text=3DTo%2520regain%2520its%2520textil=
+e%2520glory,laws%252C%2520and%2520improving%2520contract%2520enforcement./1=
+/0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/zFUhxCf3zfj-1=
+wFXAfJFDcsjC7g=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"> Global Trade Research Initiative (=
+GTRI) report </a>highlights this fact very succinctly.</p><p>India=E2=80=99=
+s textile industry has missed a significant opportunity by under-representi=
+ng synthetic apparel, which now dominates global markets. With <a href=3D"h=
+ttps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusiness=
+line.com%2Feconomy%2Findias-garment-exports-lags-trail-behind-china-eu-bang=
+ladesh-and-vietnam-gtri-report%2Farticle67888406.ece/2/0100019144ae61d8-67f=
+ddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/EF0KzHAu4BWmQgdJGekma-GegZM=3D386"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">less than 40% of exports </a>in this category, India has=
+ failed to tap into a massive segment of global demand.</p><p>Moreover, Ind=
+ia=E2=80=99s small, outdated weaving units struggle with high production co=
+sts and inferior quality, which again puts them far behind international co=
+mpetitors like China.</p><p>Further, only a <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.policycircle.org%2Findustry%2Findia=
+s-textile-industry-export%2F/1/0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb=
+90bcab7c1-000000/NF57ItsD4rB44_l1P0kASuKwUbA=3D386" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">handf=
+ul of factories in India meet the fast fashion standards</a> required by ma=
+jor retailers. This gap limits India=E2=80=99s access to global markets and=
+ weakens its competitive position.</p><p>To top it all off, rigid labour la=
+ws and weak contract enforcement worsen the situation. These regulatory hur=
+dles stifle growth and adaptability, making it challenging for India to com=
+pete internationally.</p><p>With this introduction, we can finally get back=
+ to the main story. How does India gain in all this?</p><p>Amid the current=
+ prevailing tumultuous backdrop, Bangladesh=E2=80=99s garment manufacturing=
+ body called for a complete halt to the operations of all garment facilitie=
+s in the country.</p><p>This could turn the tide for India. Foreign compani=
+es and major international brands currently reliant on Bangladesh for their=
+ sourcing needs may want to diversify if they encounter delays and reduced =
+product availability.</p><p>And industry experts seem to think that if 10 t=
+o 11% of Bangladesh=E2=80=99s exports are diverted to Indian garment manufa=
+cturing hubs like Tiruppur, India could add <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.firstpost.com%2Fworld%2Fbangladesh-=
+protest-may-increase-india-s-textile-exports-13801649.html/1/0100019144ae61=
+d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/c9DEYrQinjaDqlodL2EsLwjoY7A=
+=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">additional business of $300=E2=80=93400 million p=
+er month</a>.</p><p>However, there is one big question here: Will it last?<=
+/p><p>To answer this, let=E2=80=99s look at what happened when Sri Lanka wa=
+s reeling from the most difficult economic crisis after COVID-19. The count=
+ry was facing an acute foreign exchange crisis, which affected its capacity=
+ to even import food and fuel. Amidst this backdrop, Sri Lankan apparel exp=
+orts also hit rock bottom.</p><p>Back then, foreign companies had turned to=
+ Indian garment manufacturers, particularly the textile hub in Tiruppur, Ta=
+mil Nadu. And consequently, <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fdfupublications.com%2Fcategories%2Farticle%2Fsrilanka-e=
+conomic-crisis-its-favourable-impact-on-the-indian-textile-sector/1/0100019=
+144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/2V2E1cF_bFCeIE3W_tCMR=
+MX22us=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Indian apparel makers=E2=80=99 revenues gre=
+w by 16=E2=80=9318%</a> during this period.</p><p>But this diversion was sh=
+ort-lived.</p><p>And eventually spinning mills and fabric manufacturers in =
+Coimbatore and Tiruppur began struggling due to a drop in Western orders an=
+d high competition from cheaper imports. An <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.newindianexpress.com%2Fstates%2Ftam=
+il-nadu%2F2024%2FJun%2F12%2Ftextile-industry-in-tn-looks-up-to-central-govt=
+-to-regain-its-past-glory/1/0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90b=
+cab7c1-000000/i4wOHTV2_ehz7N_D87hfG-X5lss=3D386" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">11% impo=
+rt duty on cotton</a> and strict quality controls exacerbated their difficu=
+lties further despite falling cotton prices.</p><p>Today, most local mills =
+are struggling, and some are even shutting down. They=E2=80=99re calling on=
+ the government to remove the cotton import duty and ease synthetic fibre i=
+mport norms to boost their competitiveness and help them cope with global c=
+ompetition.</p><p>So nothing really changed despite the short boost.</p><p>=
+In a similar vein, global garment demand may shift to other destinations, i=
+ncluding India, but once Bangladesh bounces back, the only factor that will=
+ weigh in will be export competitiveness.</p><p>Evidently, India must solve=
+ the deep-rooted structural problems that are ailing its garment manufactur=
+ing industry to compete with countries like Bangladesh and Vietnam.</p><p>T=
+he Foreign Trade Policy 2023 emphasises that the real challenge and opportu=
+nity lie with the Indian states, particularly those rich in labour potentia=
+l but lacking business-friendly environments (Bihar, Uttar Pradesh, Odisha,=
+ West Bengal and the like).</p><p>You see, tapping into this potential requ=
+ires a strategic overhaul in <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fopinion%2Fet-commentary=
+%2Fstitching-it-the-bangladesh-way%2Farticleshow%2F99362268.cms/4/010001914=
+4ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/cBsO23wnx7nUqSlooWDLzPd=
+H8Yw=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">three key areas</a>:</p><p>First, launching a=
+n investor concierge service to cut through bureaucratic delays, addressing=
+ issues like labour and regulations swiftly.</p><p>Second, liberalised labo=
+ur rules should be adopted to enhance flexibility and competitiveness, matc=
+h global standards, and reduce costs.</p><p>Third, implementing an employme=
+nt-linked incentive scheme to bridge wage gaps. By offering incentives tied=
+ to job creation and investment, states can attract manufacturers and stimu=
+late local economies, turning these labour-rich regions into vibrant garmen=
+t production hubs.</p><p>So yes, it=E2=80=99s crucial to tackle the underly=
+ing issues and implement targeted policy changes to truly revolutionise Ind=
+ia=E2=80=99s garment export sector.</p><p>Quick fixes won=E2=80=99t cut it;=
+ we need sustainable solutions for long-term success.</p><p>Maybe we can ta=
+ke a page out of Bangladesh=E2=80=99s incredible success story!</p><p>Until=
+ then=E2=80=A6</p><p><em>Don't forget to share this story on <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsen=
+d%3Ftext=3DAn%2520explainer%2520on%2520whether%2520India's%2520garment%2520=
+sector%2520can%2520capitalize%2520on%2520Bangladesh's%2520misfortune%2520ht=
+tps%253A%252F%252Fditto.sh%252Fpj2gzr/1/0100019144ae61d8-67fddb40-3305-4f4e=
+-be1f-fbb90bcab7c1-000000/4Vafb_-yUk5U5-zTRSJVzyIrERI=3D386" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2=
+Fditto.sh%2Fyi0d6n/1/0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-=
+000000/LsN50rLxVCPCuURTBA_44Lmfu-o=3D386" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> an=
+d <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitte=
+r.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fgi0k9l%26via=3Dfinsho=
+ts%26text=3DAn%2520explainer%2520on%2520whether%2520India's%2520garment%252=
+0sector%2520can%2520capitalize%2520on%2520Bangladesh's%2520misfortune/1/010=
+0019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/ifXib1C7NCuT5Ng2H=
+bhEn_FOx2E=3D386" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots =
+is also on WhatsApp Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh=
+4Uxs38/1/0100019144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/FzGb7=
+EhWkZUBtoaAxpwYUrYep3M=3D386" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">here</a> to follow us and g=
+et your daily financial fix in just 3 minutes.</p><!--kg-card-begin: hr--><=
+hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1=
+px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" w=
+idth=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-prices-a=
+re-about-to-increase-" style=3D"font-size:26px; font-weight:700; margin:0.5=
+em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices are About to INCREASE!</=
+h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img =
+src=3D"https://cdn.finshots.app/images/2024/07/WhatsApp-Image-2024-07-04-at=
+-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"display:block; height:auto; m=
+argin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end=
+: image--><p>A prominent insurer is set to raise their term insurance rates=
+ in the next few weeks. This means if you don=E2=80=99t secure a term plan =
+now, your premiums could significantly go up!</p><p>Here=E2=80=99s why this=
+ matters: When you purchase a term life insurance policy, you pay a premium=
+ or a small fee each year to protect against financial risks. In the unfort=
+unate event of your passing, the insurance company pays out a substantial s=
+um to your family or loved ones.</p><p>The best part? By buying early, you =
+can lock in your premiums, ensuring they're not affected by any future rate=
+ hikes.</p><p>If you've been considering a term plan, now is the perfect ti=
+me to act. To assist you in the process, our advisory team at Ditto is here=
+ to help. Click on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fditto.sh%2F6zcpdu/1/0100019144ae61d8-67fddb40-3305-4f4e-be1f=
+-fbb90bcab7c1-000000/-VkTN0giTKrlC69gHym1nwEQp4I=3D386" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">l=
+ink here</a> to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019144ae61d8-67fddb40-3305-4f4e-be=
+1f-fbb90bcab7c1-000000/VFscPEJogOOfwe1zGEOeva-gjTI=3D386" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019144ae61d8-67fddb40-3305-4f4=
+e-be1f-fbb90bcab7c1-000000/YRTRd9eza9PsO1vyMki-65IRQ5s=3D386" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019144=
+ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/-8nS5bk-hA9ZRc3V2oSUBHYb=
+BvQ=3D386" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F0001774c-25cf-45bd-8862-ae102ed74d10%2F/1/010001=
+9144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/JS_p2c9yKmjmxhvnpLXA=
+r7BVH24=3D386" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9144ae61d8-67fddb40-3305-4f4e-be1f-fbb90bcab7c1-000000/O0-cZgilog4EU6iMbnth=
+KqGkujU=3D386" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2831570964109866858==--

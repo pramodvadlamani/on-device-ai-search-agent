@@ -1,0 +1,557 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12d6:b0:218:386f:fb9d with SMTP id v22csp2810823pzg;
+        Sun, 27 Jul 2025 20:37:11 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHt23eZGk6B8v+XGDq/qoXRjwpkdVY0A0eynSzoQafoAJAGKhc+yPauBuwJLu88giPT1ZjY
+X-Received: by 2002:a05:6214:1cc9:b0:705:538:65ab with SMTP id 6a1803df08f44-707205ea86cmr163033986d6.39.1753673831080;
+        Sun, 27 Jul 2025 20:37:11 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1753673831; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Cj45nf08mbFOMDL/EZLKJlcY4muldIip979qwN99a7l67TGa4ArXAudumSMuh9CFmn
+         OChy1uct9eBevbvrlZeHM9AuBXEkPxdCNlmfyTJSs0fPFAwpEAZca5H/xO7B0doOKAeM
+         ik1FNkmhIsS1yJ6iCqjvThmZfSpAmebKMNSz0X01T9LUYhypKMxUNx9UFbHtEb12PGev
+         WxdlqFglvhwp7o3FnCIh9tUfeq5dOteX0CUmH/j46/dlzfcR3EQEKBUuXhMTMgZ5dquZ
+         VmAWWrDAsOV2jBdyznxG+CHnUxDmCjsTAdDQg5B7uzktFxKy+6edmtHMlG3llHK/Dmz7
+         2NGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=cM1vQNBM7FkXcpVFa8LSFPLoPNTLGUcPnbo3y7HU22o=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=SAzxQD/j51HfYct6fRT9zaMrgmLeymJpZfQHBkv3aLkY4F5Zsa/UsRmZKGbLiv+Yvq
+         zBoJt6+2cykkByD13McQDT9cPBtpAK2ysz2TYFGk7klLO1dW5bZpMfjUIoXKXGTb7Zyo
+         BAeOYsSd3R3E2KBJlWR6iDGLR38Nx2ZBpxccZrvm4OG1YrrcNmnbQgbfBRWyNmzqUAnC
+         FQiblmV8Mg24J9/92klMiSQoQSso/GGemwiDTQc9ZjY97kCi/ZiUC8+UecWi3Q387m/h
+         9MOuRJAIGZcgg6IfQ8+/dUqjoVAUaTnf9SJU6tSr+vybdtiyZJ6CeS3MKjXl0g05dsYx
+         bK4A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=cTNNgnGr;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=awvRTNmI;
+       spf=pass (google.com: domain of 010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@mailer.finshots.in designates 54.240.11.9 as permitted sender) smtp.mailfrom=010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@mailer.finshots.in
+Return-Path: <010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@mailer.finshots.in>
+Received: from a11-9.smtp-out.amazonses.com (a11-9.smtp-out.amazonses.com. [54.240.11.9])
+        by mx.google.com with ESMTPS id 6a1803df08f44-7074943ac2asi8077226d6.145.2025.07.27.20.37.10
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Jul 2025 20:37:11 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@mailer.finshots.in designates 54.240.11.9 as permitted sender) client-ip=54.240.11.9;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=cTNNgnGr;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=awvRTNmI;
+       spf=pass (google.com: domain of 010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@mailer.finshots.in designates 54.240.11.9 as permitted sender) smtp.mailfrom=010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1753673830;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=71G888C1eQaHmVIrs06s1hx1BgeYdpoh53RHXNpJKVE=;
+	b=cTNNgnGrPoY2D3b4aq72z8Er/xr0qjDui2NLDNVfHSULcupeCuE4IexZw5VRlgYX
+	BRZo6Q/N+4pwQ6w0lXgnGkvFhudzqXPY0jBA7zEsrWWaJR0GhulqH+Ij6eI/BHlQObM
+	cYAnvjE7MjrJBXAvTXXO4HhTTE2BcZLOsdORTgOA=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1753673830;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=71G888C1eQaHmVIrs06s1hx1BgeYdpoh53RHXNpJKVE=;
+	b=awvRTNmIELSva6CFtlVneWOvn1b/2Xy6e6SK/46t8LhbXW/NpzvWXSEzJUJsFGX7
+	otBdzwrqXD0bk9KQTjuTcZUc0h3WKCYrW9voat1OgxS7tfPyRT2d/7CNrYbZ4duw7eU
+	Hq8mDKUo529EpeU4aEuHIBAGjq0Xo7ZNw59Lfemc=
+Content-Type: multipart/alternative;
+ boundary="===============6707606077476498868=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Super_apps_aren=E2=80=99t_that_super_in_India=2E=2E=2E_Just_ask_Ad?=
+ =?utf-8?q?ani?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 28 Jul 2025 03:37:10 +0000
+Message-ID: <010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.07.28-54.240.11.9
+
+--===============6707606077476498868==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why the Adani Group quietly pulled the plug on its super app dreams and what it really takes to build one that works.
+
+
+The Story
+
+Back in 2022, the Adani Group decided it was time to spread its wings in the digital world. As India’s largest private airport operator, they decided to build a digital twin to complement their physical airports. Something that made the entire airport experience smoother and smarter.
+
+And that’s how Adani One took off.
+
+The app promised to be a one-stop shop for travellers. It let users book airline tickets, check flight status, access lounges, shop duty-free, book a cab or even a parking slot at the airport. Basically, everything you’d want as an airport customer, now in one place.
+
+But Adani had bigger dreams. They saw an opportunity in the booming consumer markets of digital payments and e-commerce. So they began building a super app — one that could handle UPI payments, offer shopping through ONDC and become a one-stop digital platform for everything from payments to shopping.
+
+So it wasn’t surprising that Adani poured in money to make this dream a reality — nearly $100 million over the past three years.
+
+But fast forward to now, and that dream’s been grounded.
+
+Earlier this year, the group quietly folded Adani One (which had been running as an independent digital arm) back into its airport business.
+
+So what happened?
+
+Well, the app simply didn’t take off the way they’d hoped. Adani One was ambitiously aiming at a target of 500 million users by 2030. But as of March 2024, it had managed just about 30 million. And when users don’t show up in big numbers, revenue doesn’t either. The path to profitability started looking longer than expected. So the group chose to cut its losses and focus on what it knows best — infrastructure and energy.
+
+But here’s the thing. If you take a step back, Adani’s story isn’t an exception. The entire super app dream hasn’t quite worked out in India.
+
+So what’s going on, and why aren’t such huge companies with deep pockets able to crack the code, you ask?
+
+Well, if you remember, we actually wrote about this way back in 2023. And back then, we pointed out two big reasons why super apps often don’t stick.
+
+First, when you try to cram too many services into a single app, things start to lag. The experience gets clunky, and no one likes that. So users naturally fall back to what works — their go-to apps for individual needs like payments, shopping or bookings.
+
+Second, a lot of these super apps try to launch everything all at once — payments, travel, shopping, news, you name it, without first building a strong core service that pulls people in. They try to spread across too many verticals without nailing even one. And when you do that, you risk becoming a jack of all trades but master of none.
+
+But look, it’s not like these big conglomerates dreamt this up overnight. Their inspiration was most likely something like WeChat, the Chinese super app owned by tech giant Tencent.
+
+So then, why did Tencent manage to turn WeChat into something the Chinese quite literally can’t live without, while Adani with Adani One, Tata with Neu or Reliance with MyJio are still trying to make it work?
+
+To answer that, we’ll need to rewind a bit, and look at how WeChat quietly grew into the beast of a super app that it is today.
+
+See, WeChat started out in 2011 as a basic messaging app. In its early days, it didn’t exactly make waves. It was just another app where you could send texts and photos. And that was a problem because users in China already had their favourites like Feixin, China Mobile’s SMS app or Xiaomi’s MiTalk.
+
+That’s when WeChat knew it had to do something different. So it got creative.
+
+One of its early innovations was a walkie-talkie feature where users could send short voice messages under 60 seconds. It clicked, especially with older professionals who weren’t big on typing and where email wasn’t the default mode of work communication in China. Then came the quirky “shake your phone” feature. It let users shake their phones to connect with others doing the same. It was an odd but fun way to meet strangers and make new friends.
+
+These were small but clever additions. And even though WeChat didn’t have the early advantage, it slowly carved a space for itself. Sure, it also benefitted from the fact that the Chinese government nudged people toward local apps by keeping foreign platforms out. But that alone wasn’t enough. WeChat still had to earn its place in people’s daily lives. And it did that by being creative.
+
+Now compare that with how we use apps here in India. We all have our fixed routines. PhonePe or Google Pay for payments. Swiggy or Zomato when we’re hungry. WhatsApp for messaging. Blinkit, Instamart or Zepto for quick commerce. Most of us don’t even think twice before opening these apps because we’re creatures of habit. And this ‘stickiness’ is exactly why it’s tough for any new player to break in. Unless, of course, they bring something fresh to the table.
+
+Take Adani One, for instance. It launched with travel services — useful, but not something people use every day. Now imagine if it had launched a payments app instead. That would've meant taking on PhonePe and Google Pay head-on. A tough space for sure, but not impossible if approached creatively.
+
+Yup. Think about how PhonePe and Google Pay made us switch in the first place. They offered cashbacks in the form of real money, every time we made a payment. That habit caught on. And even when the cash rewards faded and turned into discount coupons, people stayed because the behaviour was already locked in.
+
+And that’s exactly what these big conglomerates need to learn. They have to start thinking like creative startups — the kind that want to break the mould and build something people actually love.
+
+In fact, that’s what WeChat did too.
+
+It rolled out features step by step that weren’t just useful but also unique. And one of its most iconic moves was a little thing called ‘Red Packets’.
+
+For context, in China, gifting red envelopes or hóngbāo filled with money is a long-standing tradition. So before the 2014 Lunar New Year, Tencent’s team reimagined this custom for the digital age. It wasn’t just about sending money. It was designed to be fun.
+
+Users could send fixed amounts on individual or group chats, but with a twist. You could drop $10 into a group of ten friends and let the app split it equally. Or… you could randomise it. Maybe the fastest two people to tap on the envelope get $5 each. Or the first one grabs $7 while the rest share the scraps. The packets also expired in 24 hours, creating urgency. And since no one knew how much they’d get until after they tapped, it came with an addictive, lottery-like thrill.
+
+It became such a hit that third-party apps even popped up to help people grab Red Packets without unlocking their phones.
+
+Within two days of launching Red Packets, WeChat added nearly 5 million users and even threatened Alipay’s dominance (the go-to mobile payments app in China at the time).
+
+So yeah, Red Packets didn’t just get WeChat more users. It got them loyal ones who stuck around. And that gave Tencent the perfect runway to roll out even more features like mini programs — tiny apps under 10MB that run seamlessly within WeChat. Whether it’s ordering food, shopping online, booking a cab or a doctor’s appointment, you could do it all without ever leaving the interface.
+
+And when one feature began to feel stale, they’d come up with something fresher and even better.
+
+And this is probably what it takes to build a super app that sticks in India. Conglomerates need to find that one service people use in their daily lives, launch it, but in a way that stands out from the rest to win market share and user trust. And then, they have to keep innovating to build something truly successful.
+
+Because no matter how much money is poured into a boring idea, it won’t go far.
+
+We’ll just have to wait and see which of these conglomerates cracks the code to build a super app that actually works.
+
+Until then…
+
+P.S.: Guess who already has the basics in place to build one? Reliance.
+
+Just think about it. It has JioPay, JioHotstar, JioChat — services people use every day, plus a massive customer base through SIMs and retail stores. If they can add just one more ingredient—creativity, they might just be able to pull off what WeChat did in China. And if that happens, maybe they’ll set the benchmark for Tata, Adani and the rest. What say?
+
+Don’t forget to share this story with friends, family and strangers on WhatsApp, LinkedIn and X.
+
+
+🔊Introducing Pitch Perfect 2025!
+
+If you've been following us for a while, you know our story didn't begin in a corporate boardroom. It started in a college dorm room with 3 broke students who chose to skip placements and chase something bigger.
+
+That something was Finshots.
+
+Today, Finshots reaches over 500,000 readers, and through Ditto, we've empowered 800,000+ Indians to make smarter insurance decisions.
+
+Now, we're looking for the next game-changing idea to back.
+
+Introducing Pitch Perfect 2025 – a flagship startup pitch challenge powered by Zerodha.
+
+So, if you've got a BIG idea that could help Indians get better with money, pitch it to us!
+
+What's at stake:
+
+✅₹10,00,000 in prizes
+✅Potential funding from Zerodha Rainmatter
+✅All-expenses-paid trip to Bangalore to pitch directly to Nithin Kamath and industry veterans
+
+Ready? 👉Apply Now!
+--===============6707606077476498868==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+84f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/SArXHpE_3Zt9DNcu2tNY5=
+dwTSNc=3D436"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Super apps aren=E2=80=99t that super in India... Just ask Adani</=
+h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/07/adani-one.j=
+pg" alt=3D"Super apps aren=E2=80=99t that super in India... Just ask Adani =
+| Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why the Adani Group quietly pulled the plug o=
+n its super app dreams and what it really takes to build one that works.</e=
+m></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; h=
+eight:1px; padding:0; position:relative; width:100%; margin:20px 0" height=
+=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-we=
+ight:700; margin:0.5em 0 0.2em">The Story</h3><p>Back in 2022, the Adani Gr=
+oup decided it was time to spread its wings in the digital world. As India=
+=E2=80=99s largest private airport operator, they decided to build a digita=
+l twin to complement their physical airports. Something that made the entir=
+e airport experience smoother and smarter.</p><p>And that=E2=80=99s how <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneyco=
+ntrol.com%2Fnews%2Fbusiness%2Fadani-group-launches-adani-one-to-service-air=
+ports-vertical-plans-super-app-for-digital-twin-9733271.html/1/010001984f1b=
+108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/fuuOerDAXz91A1txCbuDY-gXf_=
+w=3D436" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>Adani One</u></a> took off.</p><p>The app pro=
+mised to be a one-stop shop for travellers. It let users book airline ticke=
+ts, check flight status, access lounges, shop duty-free, book a cab or even=
+ a parking slot at the airport. Basically, everything you=E2=80=99d want as=
+ an airport customer, now in one place.</p><p>But Adani had bigger dreams. =
+They saw an opportunity in the booming <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Fcompanies%2Fnews=
+%2Fadani-group-plans-digital-payments-expansion-plans-to-enter-upi-ondc-124=
+052800337_1.html/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-00=
+0000/J3DQIcNQ3p3Bptk5EKCdZCVaH2Q=3D436" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>consumer marke=
+ts</u></a> of digital payments and e-commerce. So they began building a sup=
+er app =E2=80=94 one that could handle UPI payments, offer shopping through=
+ ONDC and become a one-stop digital platform for everything from payments t=
+o shopping.</p><p>So it wasn=E2=80=99t surprising that Adani poured in mone=
+y to make this dream a reality =E2=80=94 nearly <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticles=
+%2F2025-07-23%2Fadani-pulls-back-from-super-app-plan-as-losses-mount-fires-=
+executives/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/0=
+51sALgg86cSkpGH1O1NNcnML4U=3D436" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>$100 million</u></a>=
+ over the past three years.</p><p>But fast forward to now, and that dream=
+=E2=80=99s been grounded.</p><p>Earlier this year, the group quietly folded=
+ Adani One (which had been running as an independent digital arm) back into=
+ its airport business.</p><p>So what happened?</p><p>Well, the app simply d=
+idn=E2=80=99t take off the way they=E2=80=99d hoped. Adani One was ambitiou=
+sly aiming at a target of 500 million users by 2030. But as of March 2024, =
+it had managed just about 30 million. And when users don=E2=80=99t show up =
+in big numbers, revenue doesn=E2=80=99t either. The path to profitability s=
+tarted looking longer than expected. So the group chose to cut its losses a=
+nd focus on what it knows best =E2=80=94 infrastructure and energy.</p><p>B=
+ut here=E2=80=99s the thing. If you take a step back, Adani=E2=80=99s story=
+ isn=E2=80=99t an exception. The entire super app dream hasn=E2=80=99t quit=
+e worked out in India.</p><p>So what=E2=80=99s going on, and why aren=E2=80=
+=99t such huge companies with deep pockets able to crack the code, you ask?=
+</p><p>Well, if you remember, we actually <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-problem-with-=
+superapps%2F/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000=
+/U_R3sUM1ivuHLn7COqz4skqg7ZM=3D436" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>wrote about this</=
+u></a> way back in 2023. And back then, we pointed out two big reasons why =
+super apps often don=E2=80=99t stick.</p><p>First, when you try to cram too=
+ many services into a single app, things start to lag. The experience gets =
+clunky, and no one likes that. So users naturally fall back to what works =
+=E2=80=94 their go-to apps for individual needs like payments, shopping or =
+bookings.</p><p>Second, a lot of these super apps try to launch everything =
+all at once =E2=80=94 payments, travel, shopping, news, you name it, withou=
+t first building a strong core service that pulls people in. They try to sp=
+read across too many verticals without nailing even one. And when you do th=
+at, you risk becoming a jack of all trades but master of none.</p><p>But lo=
+ok, it=E2=80=99s not like these big conglomerates dreamt this up overnight.=
+ Their inspiration was most likely something like WeChat, the Chinese super=
+ app owned by tech giant Tencent.</p><p>So then, why did Tencent manage to =
+turn WeChat into something the Chinese quite literally can=E2=80=99t live w=
+ithout, while Adani with Adani One, Tata with Neu or Reliance with MyJio ar=
+e still trying to make it work?</p><p>To answer that, we=E2=80=99ll need to=
+ rewind a bit, and look at how WeChat quietly grew into the beast of a supe=
+r app that it is today.</p><p>See, WeChat started out in 2011 as a basic me=
+ssaging app. In its early days, it didn=E2=80=99t exactly make waves. It wa=
+s just another app where you could send texts and photos. And that was a pr=
+oblem because users in China already had their favourites like Feixin, Chin=
+a Mobile=E2=80=99s SMS app or Xiaomi=E2=80=99s MiTalk.</p><p>That=E2=80=99s=
+ when WeChat knew it had to do something different. So it got creative.</p>=
+<p>One of its early innovations was a walkie-talkie feature where users cou=
+ld send short voice messages under 60 seconds. It clicked, especially with =
+older professionals who weren=E2=80=99t big on typing and where email wasn=
+=E2=80=99t the default mode of work communication in China. Then came the q=
+uirky =E2=80=9Cshake your phone=E2=80=9D feature. It let users shake their =
+phones to connect with others doing the same. It was an odd but fun way to =
+meet strangers and make new friends.</p><p>These were small but clever addi=
+tions. And even though WeChat didn=E2=80=99t have the early advantage, it s=
+lowly carved a space for itself. Sure, it also benefitted from the fact tha=
+t the Chinese government nudged people toward local apps by keeping foreign=
+ platforms out. But that alone wasn=E2=80=99t enough. WeChat still had to e=
+arn its place in people=E2=80=99s daily lives. And it did that by being cre=
+ative.</p><p>Now compare that with how we use apps here in India. We all ha=
+ve our fixed routines. PhonePe or Google Pay for payments. Swiggy or Zomato=
+ when we=E2=80=99re hungry. WhatsApp for messaging. Blinkit, Instamart or Z=
+epto for quick commerce. Most of us don=E2=80=99t even think twice before o=
+pening these apps because we=E2=80=99re creatures of habit. And this =E2=80=
+=98stickiness=E2=80=99 is exactly why it=E2=80=99s tough for any new player=
+ to break in. Unless, of course, they bring something fresh to the table.</=
+p><p>Take Adani One, for instance. It launched with travel services =E2=80=
+=94 useful, but not something people use every day. Now imagine if it had l=
+aunched a payments app instead. That would've meant taking on PhonePe and G=
+oogle Pay head-on. A tough space for sure, but not impossible if approached=
+ creatively.</p><p>Yup. Think about how PhonePe and Google Pay made us swit=
+ch in the first place. They offered cashbacks in the form of real money, ev=
+ery time we made a payment. That habit caught on. And even when the cash re=
+wards faded and turned into discount coupons, people stayed because the beh=
+aviour was already locked in.</p><p>And that=E2=80=99s exactly what these b=
+ig conglomerates need to learn. They have to start thinking like creative s=
+tartups =E2=80=94 the kind that want to break the mould and build something=
+ people actually love.</p><p>In fact, that=E2=80=99s what WeChat did too.</=
+p><p>It rolled out features step by step that weren=E2=80=99t just useful b=
+ut also unique. And one of its most iconic moves was a little thing called =
+=E2=80=98Red Packets=E2=80=99.</p><p>For context, in China, gifting red env=
+elopes or <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.scmp.com%2Ftech%2Farticle%2F2159831%2Fhow-wechat-became-chinas-everyd=
+ay-mobile-app/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-00000=
+0/mmo1BznJ3l2kKVR-jeYjCIYtxLk=3D436" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))"><u>h=C3=B3ngb=C4=81o</u></em></a> filled with=
+ money is a long-standing tradition. So before the 2014 Lunar New Year, Ten=
+cent=E2=80=99s team reimagined this custom for the digital age. It wasn=E2=
+=80=99t just about sending money. It was designed to be fun.</p><p>Users co=
+uld send fixed amounts on individual or group chats, but with a twist. You =
+could drop $10 into a group of ten friends and let the app split it equally=
+. Or=E2=80=A6 you could <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.fastcompany.com%2F3065255%2Fchina-wechat-tencent-red-en=
+velopes-and-social-money/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5=
+ff423-000000/eD2eOdjNanME-LUA6zsiBUx0sRQ=3D436" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>random=
+ise</u></a> it. Maybe the fastest two people to tap on the envelope get $5 =
+each. Or the first one grabs $7 while the rest share the scraps. The packet=
+s also expired in 24 hours, creating urgency. And since no one knew how muc=
+h they=E2=80=99d get until after they tapped, it came with an addictive, lo=
+ttery-like thrill.</p><p>It became such a hit that third-party apps even po=
+pped up to help people grab Red Packets without unlocking their phones.</p>=
+<p>Within two days of launching Red Packets, WeChat added nearly <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsg.finance.yahoo.c=
+om%2Fnews%2Fchinese-wechat-users-sent-20-061540561.html%3Fguccounter=3D1%26=
+guce_referrer=3DaHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8%26guce_referrer_sig=3DAQAAA=
+M4i2tl-wCvOkxMDME-NolWVd40Nf1koevykLFmMH_nshWdkKh45lMvm7HevIpE495KjbP2rdnYb=
+TrUYvSPWWXPE7e7_5DfXJNUaFWqRVs73bXBzxhTDyks7MQ-5OZ2eSu3hu8tf6HPQXcHErPlYLkb=
+Z3AeXW6H0v935q8vUI7UD/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff4=
+23-000000/lcG23oSRuaLJZAbmUTUD-9TH8Nk=3D436" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><u>5 million=
+ users</u></a> and even threatened Alipay=E2=80=99s dominance (the go-to mo=
+bile payments app in China at the time).</p><p>So yeah, Red Packets didn=E2=
+=80=99t just get WeChat more users. It got them loyal ones who stuck around=
+. And that gave Tencent the perfect runway to roll out even more features l=
+ike mini programs =E2=80=94 tiny apps under 10MB that run seamlessly within=
+ WeChat. Whether it=E2=80=99s ordering food, shopping online, booking a cab=
+ or a doctor=E2=80=99s appointment, you could do it all without ever leavin=
+g the interface.</p><p>And when one feature began to feel stale, they=E2=80=
+=99d come up with something fresher and even better.</p><p>And this is prob=
+ably what it takes to build a super app that sticks in India. Conglomerates=
+ need to find that one service people use in their daily lives, launch it, =
+but in a way that stands out from the rest to win market share and user tru=
+st. And then, they have to keep innovating to build something truly success=
+ful.</p><p>Because no matter how much money is poured into a boring idea, i=
+t won=E2=80=99t go far.</p><p>We=E2=80=99ll just have to wait and see which=
+ of these conglomerates cracks the code to build a super app that actually =
+works.</p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">P.S.: </em>Guess who already has the basics in place to build=
+ one?=09Reliance.</p><p>Just think about it. It has JioPay, JioHotstar, Jio=
+Chat =E2=80=94 services people use every day, plus a massive customer base =
+through SIMs and retail stores. If they can add just one more ingredient=E2=
+=80=94creativity, they might just be able to pull off what WeChat did in Ch=
+ina. And if that happens, maybe they=E2=80=99ll set the benchmark for Tata,=
+ Adani and the rest. What say?</p><p><em style=3D"color:color(var(--darkgre=
+y) l(-5%))">Don=E2=80=99t forget to share this story with friends, family a=
+nd strangers on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520w=
+hat%2520it%2520really%2520takes%2520to%2520build%2520a%2520super%2520app%25=
+20that%2520works.%2520https%253A%252F%252Fditto.sh%252Fwn2lye/1/010001984f1=
+b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/uOwNcpwhBtPeduWZC-mjxNIQE=
+gU=3D436" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </e=
+m><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.li=
+nkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F0g6l=
+tc/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/Fem5Pc8xn=
+4DhXJYH524kvUP3tMQ=3D436" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey=
+) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fa0=
+36ty%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520what%2520it%2520=
+really%2520takes%2520to%2520build%2520a%2520super%2520app%2520that%2520work=
+s./1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/EjIzjY5Ij=
+pFrSlSTFKLdQdQEiS4=3D436" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:=
+block; height:1px; padding:0; position:relative; width:100%; margin:20px 0"=
+ height=3D"1" width=3D"100%"><h3 id=3D"%F0%9F%94%8Aintroducing-pitch-perfec=
+t-2025" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=
+=9F=94=8A<strong style=3D"color:color(var(--darkgrey) l(-5%))">Introducing =
+Pitch Perfect 2025!</strong></h3><figure class=3D"kg-card kg-image-card"><a=
+ href=3D"http://rn619dmj.r.us-east-1.awstrack.me/L0/http:%2F%2Fbit.ly%2F4o6=
+iTR1%3Fref=3Dfinshots.in/1/010001984f1b108f-85f53448-4c83-4970-9ec3-130edd5=
+ff423-000000/7TihAULuhNky2B1na9rvahfA09A=3D436"><img src=3D"https://cdn.fin=
+shots.app/images/2025/07/Finshots-Newsletter-Banner.png" class=3D"kg-image"=
+ alt=3D"" loading=3D"lazy" width=3D"2401" height=3D"auto" style=3D"display:=
+block; height:auto; margin:1.5em auto; max-width:700px"></a></figure><p>If =
+you've been following us for a while, you know our story didn't begin in a =
+corporate boardroom. It started in a college dorm room with 3 broke student=
+s who chose to skip placements and chase something bigger.</p><p>That somet=
+hing was Finshots.</p><p>Today, Finshots reaches over 500,000 readers, and =
+through Ditto, we've empowered 800,000+ Indians to make smarter insurance d=
+ecisions.</p><p>Now, we're looking for the next game-changing idea to back.=
+</p><p>Introducing Pitch Perfect 2025 =E2=80=93 a flagship startup pitch ch=
+allenge powered by Zerodha.</p><p>So, if you've got a BIG idea that could h=
+elp Indians get better with money, pitch it to us!</p><p>What's at stake:</=
+p><p>=E2=9C=85=E2=82=B910,00,000 in prizes<br>=E2=9C=85Potential funding fr=
+om Zerodha Rainmatter<br>=E2=9C=85All-expenses-paid trip to Bangalore to pi=
+tch directly to Nithin Kamath and industry veterans</p><p>Ready? =F0=9F=91=
+=89<a href=3D"http://rn619dmj.r.us-east-1.awstrack.me/L0/http:%2F%2Fbit.ly%=
+2F4o6iTR1%3Fref=3Dfinshots.in/2/010001984f1b108f-85f53448-4c83-4970-9ec3-13=
+0edd5ff423-000000/0n8gcSrbWvFL4lekzn76OLU6sBY=3D436" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><str=
+ong style=3D"color:color(var(--darkgrey) l(-5%))">Apply Now!</strong></a></=
+p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001984f1b108f-85f53448-4c83-4970-9e=
+c3-130edd5ff423-000000/tbThVpy9S9yc8BcGHUZDhbCil9w=3D436" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001984f1b108f-85f53448-4c83-497=
+0-9ec3-130edd5ff423-000000/0i-3OV-xx9g9PqRxMzHX43CxIsI=3D436" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001984f=
+1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/FA5x7uUiUjnaDG2233JGbVGv=
+zJI=3D436" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F4863079e-b5cb-4fdf-a89d-1ebdd2022ea3%2F/1/010001=
+984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/RBQ-KqU_dod0FCxrqKWB=
+r7xCVvk=3D436" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+984f1b108f-85f53448-4c83-4970-9ec3-130edd5ff423-000000/xiNcBBaeF-I_zF8z3X7q=
+SdWBX3k=3D436" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6707606077476498868==--

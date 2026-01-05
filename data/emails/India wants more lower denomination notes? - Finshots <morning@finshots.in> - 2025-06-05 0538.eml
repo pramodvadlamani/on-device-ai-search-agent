@@ -1,0 +1,595 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:431b:b0:218:386f:fb9d with SMTP id h27csp19676pzk;
+        Wed, 4 Jun 2025 20:38:41 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG1j8YT/aHekj/LiOzG2OZrFWYwfNUCw27er9K/VWEY09BWkqeYsTQbdvXPIMamRfYzE172
+X-Received: by 2002:ac8:5996:0:b0:4a5:aa42:49e6 with SMTP id d75a77b69052e-4a5aa424d28mr62243791cf.32.1749094721468;
+        Wed, 04 Jun 2025 20:38:41 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1749094721; cv=none;
+        d=google.com; s=arc-20240605;
+        b=RZaU1610QETUR5MTZP/abIO7gife9IXmaITN3dUJc4LI4I8cLk8OsVHn0wtI24sD3b
+         D+euwcFmylHp7fIZ249ueCZR6wgChLuMaVD5jwiWmtAmxiLKEV6xnrK8HXM2ysOvOk5x
+         E6wWGMdThX6uOfzA97af/n7UXReybfmWRdXzLS89xkSDC9x8rzgn7S0cF3nP9AcaBVuE
+         p8CL6YXeBanECxmQQcJfnDx4hQ575Mh+QOjwHdIXNbJHWQ0GBH0q17BFfAzL0l5tP1jD
+         eWAOtffvp9CjKWd7lBoMS1gYTGgRZm9BErncEcQ5vFIleSChgrdFA2koNWDkfudOuk7J
+         NMvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=0iiQSBIpDYd1MvccgeKBfLDa+oTeeRYG+24jjW21w3Q=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=XeGaS5pHaO+nVW5JqpEKDAyVKznj9XzPv80iKjYRwNYD8bpztJVXk86C90KZ721IIJ
+         qc26kCJgSudiNH/qlwQxRsvqz6ECn5PizuajLgYjt19RnsuQo1Ck0Qi0BH4gRTOf+lZx
+         +jABLsJu7fCerzjQ7uFSdQvu1Fhb9nDHTEPaCqBUcGt5a3+s3+/zIRxzbL1llS2zBMgm
+         tK5hJ53f8cMbo0U1EjsZJPsgL2hDkyMkVG7L5UJwhWrere3acwm3XL79GojRruWfcsdH
+         gQ5IHHa9ZmdCPGvNgaGSoj18vQFK4+EI+4qxeSWv1vfLo1s/G9lwhtA7xH4Vni1XHcQf
+         n3vw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="GG/fWE8L";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="QDV/ThjC";
+       spf=pass (google.com: domain of 010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) smtp.mailfrom=010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@mailer.finshots.in
+Return-Path: <010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@mailer.finshots.in>
+Received: from a10-124.smtp-out.amazonses.com (a10-124.smtp-out.amazonses.com. [54.240.10.124])
+        by mx.google.com with ESMTPS id d75a77b69052e-4a4359f7ee3si165921361cf.332.2025.06.04.20.38.41
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 04 Jun 2025 20:38:41 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) client-ip=54.240.10.124;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="GG/fWE8L";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="QDV/ThjC";
+       spf=pass (google.com: domain of 010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@mailer.finshots.in designates 54.240.10.124 as permitted sender) smtp.mailfrom=010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1749094721;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=2b6yVJqPrwfoQx3b60sPNabf8uidY54xb0H3P+8/u+Y=;
+	b=GG/fWE8LYaDNVnIMdOs1ursjpESC7NPvqw3LeCb5P90g1WJM7UNPMvpHDGubTgyk
+	SDml61ylfltmSEG0xElT7cpIHnBhbtw8yHxj3REi9ObjxiHvPC3510NNpk+ZM/+2LmY
+	NWmpNdx0T6K5IpUbyOFHH4KI4bIhgBUSDUhejLgI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1749094721;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=2b6yVJqPrwfoQx3b60sPNabf8uidY54xb0H3P+8/u+Y=;
+	b=QDV/ThjCJXFURgcpY+Ew80erlMo+zzhQcmpEeIXwGYE0zSewKR9dYaO8Y+Q5yCkZ
+	G6EeyRn3nGKUOwc4JorCj/zC24hh22A9OdvE7FhI56q62yoCEqC6YIMysZGEjlpAAsn
+	r0P45pmTeDFqsijwDbEKQJx4kC942JHKKnvFcwFk=
+Content-Type: multipart/alternative;
+ boundary="===============3428705791268783035=="
+MIME-Version: 1.0
+Subject: India wants more lower denomination notes?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 5 Jun 2025 03:38:40 +0000
+Message-ID: <010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.05-54.240.10.124
+
+--===============3428705791268783035==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a look at why the government wants to roll out more lower denomination notes and what that means for you and the economy at large.
+
+
+The Story
+
+The rumour mill on social media has been churning that ₹500 notes are on their way out. Others claim that the RBI plans to phase them out from ATMs by March next year.
+
+But none of that’s true. There’s no official move to withdraw the ₹500. And yes, the RBI is still printing and circulating new ones.
+
+So, what sparked the confusion?
+
+Well, it all began when the Reserve Bank of India (RBI) issued a directive asking banks and ATM operators to increase the supply of ₹100 and ₹200 notes.
+
+As the circular puts it…
+
+i. By September 30, 2025: 75% of all ATMs shall dispense either ₹100 or ₹200 denomination banknotes from at least one cassette.
+
+ii. By March 31, 2026: 90% of all ATMs shall dispense either ₹100 or ₹200 denomination banknotes from at least one cassette.’
+
+(Sidebar: A cassette is the tray inside an ATM that holds and dispenses a specific note denomination—like ₹500s, ₹200s or ₹100s.)
+
+That’s about it. No secret agenda, no covert demonetisation.
+
+But even a small move like this says something bigger. Maybe it’s a quiet policy tilt toward lower denomination notes. After all, that’s what Finance Minister Nirmala Sitharaman recently hinted at.
+
+Which begs a few questions. Why push small notes? What happens if higher denominations fall out of favour? And most importantly, is India ready to remonetise its economy again?
+
+Let’s start with ₹500 notes itself.
+
+Is the RBI still printing them?
+
+Yes, absolutely. The RBI’s latest annual report is clear: it has stopped printing notes of ₹2, ₹5 and ₹2,000s. But the ₹500 is still very much in the mix. As per the ident (or printing orders) placed, the ₹500 note still features in RBI’s latest batches.
+
+In fact, it’s the most widely circulated note in the system, making up over 40% of all notes by volume and holding 86% of the total currency value in circulation.
+
+So it’s not going anywhere just yet.
+
+But… there’s a bit of a pattern here. In 2016, ₹500 and ₹1,000 notes were demonetised overnight. To fill the vacuum, ₹2,000 notes were rolled out. But by 2018, it had already stopped printing them. And in 2023, the ₹2,000 note was officially pulled from the system.
+
+A major reason behind it all was a strike against black money or counterfeiting. And now, something similar is happening with the ₹500. Not because it’s being pulled back. But because it’s starting to become a bit of a headache for the RBI too.
+
+You see, while the number of overall counterfeit notes detected declined in FY25, the ₹500 bucked the trend. Because if someone wants to hoard ₹10 lakh in cash? That’s just 2,000 notes. And that’s perhaps why fake ₹500 notes increased from about 85,700 pieces to 1,17,700 pieces, a 37% jump over FY24.
+
+And that’s only what was detected at banks or by the RBI. It excludes counterfeit notes seized by cops, or the ones still floating out there undetected. For comparison, fake ₹200 notes—the second-most counterfeited—only rose by about 14%.
+
+So it gives that for those dealing in unaccounted money, the ₹500 is just perfect. Compact, discreet, hard to trace.
+
+And if you’re a policymaker, the goal is simple. Make it harder to move large sums of unaccounted money discreetly. And that means making big money physically harder to move around. You push smaller notes instead. Because ₹10 lakh in ₹100 notes? That’s 10,000 pieces. Now you need a suitcase.
+
+But this shift to lower denomination isn’t an easy walk and comes at huge costs.
+
+Let’s start with printing.
+
+A ₹100 note could cost around ₹1.77 to print. A ₹500 note costs about ₹2.30. So if you’re replacing a single ₹500 with five ₹100s, you spend over ₹8 to create the same ₹500 in value.
+
+And it doesn’t stop there. Smaller notes wear out faster since they change more hands and need to be replaced more often. So if the RBI prints a few thousands ₹100 notes today, it’ll likely need to do it again next year. And the year after that.
+
+It’s already weighing on the RBI’s wallet. In FY24, the RBI spent around ₹5,101 crore on currency printing. This year, it shot up by 25% to ₹6,372 crore. Go back to FY21 and the bill was just ₹4,012 crore. That’s over ₹2,300 crore jump in four years.
+
+Then there’s the ATM problem.
+
+Most ATMs today stock ₹500 notes. If you suddenly ask them to carry more ₹100s and ₹200s, they need recalibration. Change cassettes, adjust software and train cash handlers. And that’s just infrastructure. Once smaller notes dominate, ATMs run out of cash faster. Banks have to refill them more often. Cash vans do more trips. Security costs rise. It’s a logistical puzzle.
+
+Back in 2018, when the new lavender-coloured ₹100 note was introduced, recalibrating the country’s 2.4 lakh ATMs was said to take nearly a year and cost around ₹100 crore.
+
+So yes, smaller notes might fight black money. But they also punch a hole in the RBI’s as well as economy’s balance sheet.
+
+There’s a cost for citizens too. Economists call it the "shoe-leather cost." It’s the time and effort people spend managing cash. That is walking to banks, standing in queues, withdrawing and exchanging notes. During demonetisation, a study in Delhi found that people went from 6 ATM visits a month to 16. The average person spent an extra 10.5 hours just getting cash. Multiply that by a billion, and you’re talking about a national productivity hit. Even the withdrawal of the ₹2,000 note wasn’t entirely painless. People rushed to exchange them, pay for COD orders, or offload them at jewellery stores charging a premium.
+
+Now picture a similar scramble, simply because ₹500 notes become harder to find as before. No one’s telling you to switch to smaller notes, but there’s a nudge. ATMs might stop dispensing ₹500s as often. And suddenly, you’re walking away with stacks of ₹100s and ₹200s instead.
+
+And that friction builds up. Shopkeepers will need more change. Small businesses will struggle with cash float. Delivery agents will be weighed down. The currency doesn’t disappear but convenience does, while the costs keep rising.
+
+So what does all this add up to?
+
+Well, the direction is clear: the government wants us to get used to smaller changes. Because it’s not just about currency. It’s about behaviour. If you’re handed a wad of ₹100s, you’re less likely to spend in bulk. You’ll swipe your card. Or scan that QR code. It’s a push away from cash and into the digital transaction economy, one that’s more granular and traceable.
+
+And that’s perfectly fine. If it’s paired with better infrastructure. More ATMs, stronger connectivity, wider smartphone access, better financial literacy. Because without that, the cost of remonetisation would show up in long queues, wasted hours and lost trust.
+
+Since 2016, we’ve swapped out notes, introduced new ones, pulled back others, recalibrated ATMs, reshuffled denominations. And sure, some of it has worked. UPI now handles over 18 billion transactions a  month. But cash still remains the king. As of March 2024, cash made up 60% of total consumer spending. And the amount of currency in circulation? It’s more than doubled between 2014 and 2024. Even ATMs and bank branches have grown by 30-35% in the same period.
+
+So maybe the next shift India can make… is to stop changing notes all the time.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============3428705791268783035==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+73e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/-3eky4aOu3aBszTtPkt5A=
+bEnLNo=3D429"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India wants more lower denomination notes?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/500-Note-Fi=
+nshotsV3.jpg" alt=3D"India wants more lower denomination notes? | Finshots =
+Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take a look at why the government wants to roll out mo=
+re lower denomination notes and what that means for you and the economy at =
+large.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display=
+:block; height:1px; padding:0; position:relative; width:100%; margin:20px 0=
+" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px;=
+ font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--=
+darkgrey) l(-5%))">The Story</strong></h3><p>The rumour mill on social medi=
+a has been churning that =E2=82=B9500 notes are on their way out. Others cl=
+aim that the RBI plans to phase them out from ATMs by March next year.</p><=
+p>But none of that=E2=80=99s true. There=E2=80=99s no official move to with=
+draw the =E2=82=B9500. And yes, the RBI is still printing and circulating n=
+ew ones.</p><p>So, what sparked the confusion?</p><p>Well, it all began whe=
+n the Reserve Bank of India (RBI) issued a directive asking banks and ATM o=
+perators to increase the supply of =E2=82=B9100 and =E2=82=B9200 notes.</p>=
+<p>As the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Frbidocs.rbi.org.in%2Frdocs%2Fnotification%2FPDFs%2FNOTI33280420255AF4C117=
+DD2D4D2B89B4FB3B6F453A75.PDF/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2ab=
+a8f74fa97-000000/4GjBqUbldYiXKMffGKcf-_VtpsU=3D429" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>ci=
+rcular</u></a> puts it=E2=80=A6</p><blockquote style=3D"border-left:#3eb0ef=
+ 3px solid; margin:0 0 1.5em; padding:0 1.5em"><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">i.</em> <em style=3D"color:color(var(--darkgrey) l(-5=
+%))">By September 30, 2025: 75% of all ATMs shall dispense either =E2=82=B9=
+100 or =E2=82=B9200 denomination banknotes from at least one cassette.</em>=
+</blockquote><blockquote style=3D"border-left:#3eb0ef 3px solid; margin:0 0=
+ 1.5em; padding:0 1.5em"><em style=3D"color:color(var(--darkgrey) l(-5%))">=
+ii.</em>=C2=A0<em style=3D"color:color(var(--darkgrey) l(-5%))">By March 31=
+, 2026: 90% of all ATMs shall dispense either =E2=82=B9100 or =E2=82=B9200 =
+denomination banknotes from at least one cassette.=E2=80=99</em></blockquot=
+e><p><em style=3D"color:color(var(--darkgrey) l(-5%))">(Sidebar: A </em><a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in=
+%2Farchive%2Fwhy-is-there-an-atm-crunch-in-the-country%2F%23:~:text=3DThere=
+fore%252C%2520in%25202018%252C%2520the%2520RBI,upwards%2520of%2520Rs%25203%=
+252C000%2520crore./1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-=
+000000/kpWOJWme_UR4VK6w7EIBDwqeYfo=3D429" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))"><u>cassette</u></em></a><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))"> is the tray inside an ATM that holds and=
+ dispenses a specific note denomination=E2=80=94like =E2=82=B9500s, =E2=82=
+=B9200s or =E2=82=B9100s.)</em></p><p>That=E2=80=99s about it. No secret ag=
+enda, no covert demonetisation.</p><p>But even a small move like this says =
+something bigger. Maybe it=E2=80=99s a quiet policy tilt toward lower denom=
+ination notes. After all, that=E2=80=99s what Finance Minister Nirmala Sith=
+araman <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fe=
+conomictimes.indiatimes.com%2Fnews%2Feconomy%2Fpolicy%2Fgovt-prioritising-l=
+ower-denomination-notes-and-digital-transactions-sitharaman%2Farticleshow%2=
+F121536789.cms%3Ffrom=3Dmdr/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba=
+8f74fa97-000000/WrTqeMuL1gQ1cprqKOnoX32FgI8=3D429" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>rec=
+ently</u></a> hinted at.</p><p>Which begs a few questions. Why push small n=
+otes? What happens if higher denominations fall out of favour? And most imp=
+ortantly, is India ready to remonetise its economy again?</p><p>Let=E2=80=
+=99s start with =E2=82=B9500 notes itself.</p><p>Is the RBI still printing =
+them?</p><p>Yes, absolutely. The RBI=E2=80=99s latest annual report is clea=
+r: it has stopped printing notes of =E2=82=B92, =E2=82=B95 and =E2=82=B92,0=
+00s. But the =E2=82=B9500 is still very much in the mix. As per the ident (=
+or printing orders) placed, the =E2=82=B9500 note still features in RBI=E2=
+=80=99s latest batches.</p><figure class=3D"kg-card kg-image-card kg-card-h=
+ascaption"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXdNP=
+31rhjDHHBQO-Dax61J_xZFdftySaW6EqzNDMNGexLQcMYVtKY9xVRvcoiAkUP7gKdDlfvZCRSGG=
+a6xJ-BXA0qa2xB1bpy-vLYWzddOJY_qm2UDCSu53NBYRZGX_gxGVnVmbKg?key=3Dl0jdhYd-s6=
+b2r2d1HIzUcA" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"347" he=
+ight=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-w=
+idth:700px"><figcaption style=3D"font-size:0.8em"><span style=3D"white-spac=
+e: pre-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Frbidocs.rbi.org.in%2Frdocs%2FAnnualReport%2FPDFs%2F0AN=
+NUALREPORT202425DA4AE08189C848C8846718B080F2A0A9.PDF%3Fref=3Dfinshots.in/1/=
+010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/f5TPkbok1CZL3i=
+xZ5Bqoqm-a5As=3D429"><u><span class=3D"underline" style=3D"white-space: pre=
+-wrap;">RBI annual report</span></u></a></figcaption></figure><p>In fact, i=
+t=E2=80=99s the most widely circulated note in the system, making up over 4=
+0% of all notes by volume and holding 86% of the total currency value in ci=
+rculation.</p><figure class=3D"kg-card kg-image-card kg-card-hascaption"><i=
+mg src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcu70YNJrAZP7vSlk=
+IB7YD7imKL960FmS33BU8nlKXledNNXZRjd1MPvDL0hpfa2qSYiBx1HTYYijEKozZa1AsyGa-Md=
+US7QGAFD0j9RF0dWqB5iPZiJXob0p1huYKvRZHwuJUT?key=3Dl0jdhYd-s6b2r2d1HIzUcA" c=
+lass=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"603" height=3D"auto" s=
+tyle=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"><fi=
+gcaption style=3D"font-size:0.8em"><span style=3D"white-space: pre-wrap;">S=
+ource: </span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Frbidocs.rbi.org.in%2Frdocs%2FAnnualReport%2FPDFs%2F0ANNUALREPORT20242=
+5DA4AE08189C848C8846718B080F2A0A9.PDF%3Fref=3Dfinshots.in/2/010001973e2b658=
+4-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/X851DTL3BzkeuRzjypKOChPP7qc=
+=3D429"><u><span class=3D"underline" style=3D"white-space: pre-wrap;">RBI a=
+nnual report</span></u></a></figcaption></figure><p>So it=E2=80=99s not goi=
+ng anywhere just yet.</p><p>But=E2=80=A6 there=E2=80=99s a bit of a pattern=
+ here. In 2016, =E2=82=B9500 and =E2=82=B91,000 notes were <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2F=
+demonetisation-economic-impact%2F/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3=
+a-2aba8f74fa97-000000/QkaiaraO_UjQxmWHys8kaBLbWas=3D429" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>demonetised </u></a>overnight. To fill the vacuum, =E2=82=B92,000 notes =
+were rolled out. But by 2018, it had already stopped printing them. And in =
+2023, the =E2=82=B92,000 note was officially pulled from the system.</p><p>=
+A major reason behind it all was a strike against black money or counterfei=
+ting. And now, something similar is happening with the =E2=82=B9500. Not be=
+cause it=E2=80=99s being pulled back. But because it=E2=80=99s starting to =
+become a bit of a headache for the RBI too.</p><p>You see, while the number=
+ of overall counterfeit notes detected declined in FY25, the =E2=82=B9500 b=
+ucked the trend. Because if someone wants to hoard =E2=82=B910 lakh in cash=
+? That=E2=80=99s just 2,000 notes. And that=E2=80=99s perhaps why fake =E2=
+=82=B9500 notes increased from about 85,700 pieces to 1,17,700 pieces, a 37=
+% jump over FY24.</p><figure class=3D"kg-card kg-image-card kg-card-hascapt=
+ion"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcjNGqXKbH=
+l-PxwEd5auY_L06pEUVl5NrRIdAUy05slVt8DdTz23ziTXnlYQvuZ1UiMzwkN11nwaeaXozrgGs=
+IaGO7kZwxGesBLi_uWauWJQRypeiZ2LYnO3i4rgCogjc1tQxqedQ?key=3Dl0jdhYd-s6b2r2d1=
+HIzUcA" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"351" height=
+=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-width=
+:700px"><figcaption style=3D"font-size:0.8em"><span style=3D"white-space: p=
+re-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Frbidocs.rbi.org.in%2Frdocs%2FAnnualReport%2FPDFs%2F0ANNUAL=
+REPORT202425DA4AE08189C848C8846718B080F2A0A9.PDF%3Fref=3Dfinshots.in/3/0100=
+01973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/NV7mAolUP9Nv2RoPSC=
+DXhkV8Qoo=3D429"><u><span class=3D"underline" style=3D"white-space: pre-wra=
+p;">RBI annual report</span></u></a></figcaption></figure><p>And that=E2=80=
+=99s only what was detected at banks or by the RBI. It excludes counterfeit=
+ notes seized by cops, or the ones still floating out there undetected. For=
+ comparison, fake =E2=82=B9200 notes=E2=80=94the second-most counterfeited=
+=E2=80=94only rose by about 14%.</p><p>So it gives that for those dealing i=
+n unaccounted money, the =E2=82=B9500 is just perfect. Compact, discreet, h=
+ard to trace.</p><p>And if you=E2=80=99re a policymaker, the goal is simple=
+. Make it harder to move large sums of unaccounted money discreetly. And th=
+at means making big money physically harder to move around. You push smalle=
+r notes instead. Because =E2=82=B910 lakh in =E2=82=B9100 notes? That=E2=80=
+=99s 10,000 pieces. Now you need a suitcase.</p><p>But this shift to lower =
+denomination isn=E2=80=99t an easy walk and comes at huge costs.</p><p>Let=
+=E2=80=99s start with printing.</p><p>A =E2=82=B9100 note could cost <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fx.com%2FBiIndi=
+a%2Fstatus%2F1851610013103726904/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a=
+-2aba8f74fa97-000000/XuAWu3EWa0_SuJzYds9nhL_Ha-Q=3D429" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">a=
+round <u>=E2=82=B91.77</u></a> to print. A =E2=82=B9500 note costs about =
+=E2=82=B92.30. So if you=E2=80=99re replacing a single =E2=82=B9500 with fi=
+ve =E2=82=B9100s, you spend over =E2=82=B98 to create the same =E2=82=B9500=
+ in value.</p><p>And it doesn=E2=80=99t stop there. Smaller notes <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Flink.springer.c=
+om%2Farticle%2F10.1007%2Fs40953-024-00390-1%23:~:text=3DWe%2520find%2520tha=
+t%2520higher%2520value,median%2520banknote%2520life%252C%2520respectively).=
+/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/XDVV2NcVaKw=
+oYAVS5xSq26efztw=3D429" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>wear out faster</u></a> since =
+they change more hands and need to be replaced more often. So if the RBI pr=
+ints a few thousands =E2=82=B9100 notes today, it=E2=80=99ll likely need to=
+ do it again next year. And the year after that.</p><p>It=E2=80=99s already=
+ weighing on the RBI=E2=80=99s wallet. In FY24, the RBI spent around =E2=82=
+=B95,101 crore on currency printing. This year, it shot up by 25% to =E2=82=
+=B96,372 crore. Go back to FY21 and the bill was just =E2=82=B94,012 crore.=
+ That=E2=80=99s over =E2=82=B92,300 crore jump in four years.</p><p>Then th=
+ere=E2=80=99s the ATM problem.</p><p>Most ATMs today stock =E2=82=B9500 not=
+es. If you suddenly ask them to carry more =E2=82=B9100s and =E2=82=B9200s,=
+ they need recalibration. Change cassettes, adjust software and train cash =
+handlers. And that=E2=80=99s just infrastructure. Once smaller notes domina=
+te, ATMs run out of cash faster. Banks have to refill them more often. Cash=
+ vans do more trips. Security costs rise. It=E2=80=99s a logistical puzzle.=
+</p><p>Back in 2018, when the new lavender-coloured =E2=82=B9100 note was i=
+ntroduced, recalibrating the country=E2=80=99s 2.4 lakh ATMs was said to ta=
+ke nearly a year and cost around <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.business-standard.com%2Farticle%2Fcurrent-affa=
+irs%2Frs-1-billion-needed-to-recalibrate-240-000-atms-for-new-rs-100-notes-=
+118072100059_1.html/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97=
+-000000/6rx9w9gVkCNVBneEYhgYqOLqxCU=3D429" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B910=
+0 crore</u></a>.</p><p>So yes, smaller notes might fight black money. But t=
+hey also punch a hole in the RBI=E2=80=99s as well as economy=E2=80=99s bal=
+ance sheet.</p><p>There=E2=80=99s a cost for citizens too. Economists call =
+it the "<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+finshots.in%2Farchive%2Fwhats-the-impact-of-2000-rupee-withdrawal%2F/1/0100=
+01973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/v3zJoBirWxv99WVBR6=
+EwRJa85e0=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>shoe-leather cost</u></a>." It=E2=80=
+=99s the time and effort people spend managing cash. That is walking to ban=
+ks, standing in queues, withdrawing and exchanging notes. During demonetisa=
+tion, a study in Delhi found that people went from 6 ATM visits a month to =
+16. The average person spent an extra 10.5 hours just getting cash. Multipl=
+y that by a billion, and you=E2=80=99re talking about a national productivi=
+ty hit. Even the withdrawal of the =E2=82=B92,000 note wasn=E2=80=99t entir=
+ely painless. People rushed to exchange them, pay for COD orders, or offloa=
+d them at jewellery stores charging a premium.</p><p>Now picture a similar =
+scramble, simply because =E2=82=B9500 notes become harder to find as before=
+. No one=E2=80=99s telling you to switch to smaller notes, but there=E2=80=
+=99s a nudge. ATMs might stop dispensing =E2=82=B9500s as often. And sudden=
+ly, you=E2=80=99re walking away with stacks of =E2=82=B9100s and =E2=82=B92=
+00s instead.</p><p>And that friction builds up. Shopkeepers will need more =
+change. Small businesses will struggle with cash float. Delivery agents wil=
+l be weighed down. The currency doesn=E2=80=99t disappear but convenience d=
+oes, while the costs keep rising.</p><p>So what does all this add up to?</p=
+><p>Well, the direction is clear: the government wants us to get used to sm=
+aller changes. Because it=E2=80=99s not just about currency. It=E2=80=99s a=
+bout behaviour. If you=E2=80=99re handed a wad of =E2=82=B9100s, you=E2=80=
+=99re less likely to spend in bulk. You=E2=80=99ll swipe your card. Or scan=
+ that QR code. It=E2=80=99s a push away from cash and into the digital tran=
+saction economy, one that=E2=80=99s more granular and traceable.</p><p>And =
+that=E2=80=99s perfectly fine. If it=E2=80=99s paired with better infrastru=
+cture. More ATMs, stronger connectivity, wider smartphone access, better fi=
+nancial literacy. Because without that, the cost of remonetisation would sh=
+ow up in long queues, wasted hours and lost trust.</p><p>Since 2016, we=E2=
+=80=99ve swapped out notes, introduced new ones, pulled back others, recali=
+brated ATMs, reshuffled denominations. And sure, some of it has worked. UPI=
+ now handles over 18 billion transactions a=C2=A0 month. But cash still rem=
+ains the king. As of March 2024, cash made up <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusines=
+s%2Findia-business%2Fcash-is-still-king-total-currency-in-circulation-at-rs=
+-38-1-lakh-crore-grows-2-4%2Farticleshow%2F121207576.cms/1/010001973e2b6584=
+-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/HbGy8Z_hY-g8wJ60GVjCzJb5sew=3D=
+429" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><u>60%</u></a> of total consumer spending. And the a=
+mount of currency in circulation? It=E2=80=99s more than doubled between 20=
+14 and 2024. Even ATMs and bank branches have grown by 30-35% in the same p=
+eriod.</p><p>So maybe the next shift India can make=E2=80=A6 is to stop cha=
+nging notes all the time.</p><p>Until then=E2=80=A6</p><p><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story o=
+n=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520about%2520why%252=
+0the%2520government%2520wants%2520to%2520roll%2520out%2520more%2520lower%25=
+20denomination%2520notes%2520and%2520what%2520it%2520means%2520for%2520you%=
+2520and%2520the%2520economy.%2520https%253A%252F%252Fditto.sh%252Foskhtl/1/=
+010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/QIfYPc0cDCRuce=
+WQn_FicjAy8DE=3D429" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2=
+Fditto.sh%2F4zzlaw/1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-=
+000000/UlsLX4fcobjNa8WWIGDhaV9SIHo=3D429" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Fditto.sh%2F1huz59%26via=3Dfinshots%26text=3DAn%2520explainer=
+%2520about%2520why%2520the%2520government%2520wants%2520to%2520roll%2520out=
+%2520more%2520lower%2520denomination%2520notes%2520and%2520what%2520it%2520=
+means%2520for%2520you%2520and%2520the%2520economy./1/010001973e2b6584-6b198=
+2f2-ae09-40e4-8a3a-2aba8f74fa97-000000/njqhNcWFne59O0Y9g5wY4MVOa_0=3D429" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></=
+a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"=
+border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:=
+0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%=
+"><h3 id=3D"only-17-of-millennials-have-a-term-plan%E2%9D%97" style=3D"font=
+-size:26px; font-weight:700; margin:0.5em 0 0.2em">Only 17% of millennials =
+have a term plan=E2=9D=97</h3><p>Here=E2=80=99s why getting a term plan ear=
+ly can do wonders for you &amp; your family:</p><p>=E2=9C=85<strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">Protection</strong>: Simply put, t=
+erm insurance is where you pay a small amount of money in exchange for a la=
+rge amount of protection. This protection usually kicks in in the event the=
+ policyholder passes away.</p><p>But not just that, if you ever develop a c=
+ritical illness (eg. cancer) and have to quit your job, a term plan can giv=
+e you a lump sum amount to make up for the lost income.</p><p>=E2=9C=85<str=
+ong style=3D"color:color(var(--darkgrey) l(-5%))">Secure Your Parents</stro=
+ng>: As your parents near retirement, they may start to rely on your income=
+. And so, a term plan will give you peace knowing that they'll be financial=
+ly supported even in your absence.</p><p>=E2=9C=85<strong style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">Low Premiums Forever</strong>: A term plan of =
+=E2=82=B91 crore will cost you much lower premiums at 25 years than at 35. =
+You can even get a =E2=82=B91 crore cover for as little as =E2=82=B910,000 =
+a year if you are young and healthy. Plus, once these premiums are locked i=
+n, they remain the same throughout the term!</p><p>So don=E2=80=99t delay i=
+t! As they say, =E2=80=9CThe best time to buy term insurance was yesterday;=
+ the next best time is today.=E2=80=9D</p><p><a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F06jff6%3Fref=3Dfinshots.in/=
+1/010001973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/HgaI89wMJAqJ=
+LIoe6xDYuASC2E8=3D429" rel=3D"nofollow" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">Click here to boo=
+k a FREE call</a>=C2=A0with Ditto Insurance=E2=80=99s certified advisors an=
+d get your personalised term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001973e2b6584-6b1982f2-ae09-40e4-8a=
+3a-2aba8f74fa97-000000/y9bo5AlU_dfAU7NIBdQnQBSYqLA=3D429" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001973e2b6584-6b1982f2-ae09-40e=
+4-8a3a-2aba8f74fa97-000000/JYm_75gDN6q880lRu1U1CtEbvlM=3D429" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001973e=
+2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/-2vGnVXYvOcTsA5z1ivdBJQV=
+MCE=3D429" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ffb11e5ef-b87a-4d3d-994e-913643a303ad%2F/1/010001=
+973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/chV7PkrpKy7G2gIOPfkM=
+H9RzMsQ=3D429" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+973e2b6584-6b1982f2-ae09-40e4-8a3a-2aba8f74fa97-000000/TgyTy4Wm-zwpL-8Bukb9=
+uuwg0JQ=3D429" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3428705791268783035==--

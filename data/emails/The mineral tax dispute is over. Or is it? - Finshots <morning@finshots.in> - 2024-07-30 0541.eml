@@ -1,0 +1,658 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:f8cb:0:b0:35f:cf9:1617 with SMTP id f11csp1505299wrq;
+        Mon, 29 Jul 2024 20:41:15 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEXiu8+3YSdzAiKY3Vzm+RXcCcrSbQ7YiF27GV6RGboZXHUBuk0gJmP6hYi9gqqzE3WxusN
+X-Received: by 2002:a05:620a:454b:b0:79e:ff38:5806 with SMTP id af79cd13be357-7a1e52ce886mr961126985a.46.1722310875499;
+        Mon, 29 Jul 2024 20:41:15 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1722310875; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Uk2VPeYJyC2YMz0UAMpmzE3GCTTEHavfVuTQG4uUKfLX1+XBnT4iLMDkvGPKB3iQyi
+         CDTFYCgE69xvyFOFMYfGQFlJmsdikNe2p5VJafzHxruE/GJpThcdA2Yi8OPHtue016yj
+         7osd0PEK0ESOlrwK1UuaW7FX7xYr7D2V2UQv00Bs/jBv1Tqp6WxnDQfoOVuh7Xz30/Kq
+         NihHRY9jCpfz7z+A6cPFZA53gNNtsO8vORiu3f787qc394ldEkN8zUDqDIrD+WTqPynI
+         OgJ7lodfbACMoDuLKRKNJ2XRaqd1XoLZP31oAPDDaZy5TOpbht5W7daue3o1ACb/RsXo
+         65nQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=3DX5dnh9XacVnOd1OE7GsLVMyfNGR8UxVVrzffk6xR4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=QMNjN9VDdNjTKv/M3r7VMuZ+e1j/s0w7cNK+gHJJ/mxpiBxhnWW+bcK+pnpdtY099H
+         GJORRE1whMTRK8tbnqpy5MnNt4rod+Sh/MdK4zLqOylUGlFVvdkp7pY9rlL3OxMsK7Ki
+         QVl+YkZqQgkokE++HlenMnoyUL3bKvD+iii451oi25olIsolx4GvcuCZVPOw/mhHqqRg
+         /PGPU3pyL46CqZd2HDgqbCG3jOuxJ2/U7VmuV//yvZe14xcmkKMe5UoNJh8Kr9vze5MO
+         PkbiH6rN4ADe0TYPHsas7bkzAK/hfBaNVRWynoK6RRUe1Y32d5fihcbgND5dKBwQDXAL
+         Y8cQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SKzWd1vs;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SF7WuRBv;
+       spf=pass (google.com: domain of 0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@mailer.finshots.in
+Return-Path: <0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7a1d7475c9bsi1200191485a.663.2024.07.29.20.41.15
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 29 Jul 2024 20:41:15 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=SKzWd1vs;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=SF7WuRBv;
+       spf=pass (google.com: domain of 0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1722310875;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=c4a8OYVpb47FI6BNnVJN6TTl/sOqVYAey5GKSB6+UJM=;
+	b=SKzWd1vsAx9eNJpUhule95pLXJryAiyYtf/2mItbznEZbKMAIHbzwsedy5uh1mzx
+	4rRbTVJkZuQaaggPf0xMENyEjZCe09ZbFJPVjuxeRoJs1xGM8HR1iPZTr3kWtLY+zOS
+	PAid1YLAG99MuucJsGNVoTN69azQDjSYuDK6LC74=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1722310875;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=c4a8OYVpb47FI6BNnVJN6TTl/sOqVYAey5GKSB6+UJM=;
+	b=SF7WuRBvv+Z9cN/90VnYyKc6rwuM7ePOunVTwEh47RogYfoaHp4dnUQuKXcedsLl
+	rljkK53Lmozq+PlHrx8fnpZv3T9rJhbqawCmjwO+PBHt0G4dGnOYdegGpVGiCxHSCqH
+	5ZCy6N18H0R3ivk5HXkfhQt4u2LuDJU+19BA5QNU=
+Content-Type: multipart/alternative;
+ boundary="===============3190233308013682115=="
+MIME-Version: 1.0
+Subject: The mineral tax dispute is over. Or is it?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 30 Jul 2024 03:41:14 +0000
+Message-ID: <0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.30-23.251.230.211
+
+--===============3190233308013682115==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into a recent Supreme Court decision that finally
+put an end to a long-running tussle over mining taxes between the Centre and the
+states.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+A few days ago, the Supreme Court handed down a landmark ruling
+[https://www.business-standard.com/india-news/states-have-power-to-levy-cesses-on-mining-mineral-activities-sc-124072500902_1.html] 
+on who gets to tax minerals. And that marks the end of a three-decade-long
+tussle between the Centre and state governments over this right.
+
+The verdict is obviously a big win for the states, as they can now rake in more
+revenue from taxing mineral resources within their borders. But there’s a catch.
+It could spell trouble for the economy.
+
+Before we dive into that, let's rewind and see how this whole saga began and
+what led to this game-changing decision.
+
+The story kicks off with a dispute between India Cements and the Tamil Nadu
+government, way back in the 1960s
+[https://www.moneycontrol.com/news/business/why-mining-companies-are-at-loggerheads-with-states-on-minerals-tax-12430061.html]
+. India Cements had leased a mine from the state and was paying royalties for
+it. For the uninitiated, a royalty is like a fee you pay to use someone else’s
+property. Like say, an author earns royalties when a publisher uses their
+content in a book.
+
+So, India Cements was happily paying these royalties, until the Tamil Nadu
+government decided to impose an extra tax on top of the royalties. Naturally,
+India Cements wasn’t thrilled and took the matter to court.
+
+Fast forward to 1989, and the case landed in the Supreme Court. The court ruled
+that while states could collect royalties, they couldn’t slap additional taxes
+on mining and mineral development, as per the Mines and Minerals Act.
+
+But here’s where things get a little funny. The Supreme Court’s decision in the
+India Cements case had a little hiccup — a typographical error
+[https://indiacorplaw.in/2018/07/royalty-tax-analysis-judicial-uncertainty-service-tax-implications.html]
+! This blip came to light during a similar dispute between Kesoram Industries
+and West Bengal in 2004. The court noticed that, oddly enough, the earlier
+ruling mentioned that royalty is a tax. It probably meant to say that a cess on
+royalty counts as a tax, but instead, it made it sound like the royalty itself
+was a tax. If you read between the lines in the other paragraphs though, it was
+pretty clear that the Court actually agreed that ‘royalty’ wasn’t a tax. So, a
+tiny typo led to a big confusion!
+
+This confusion sparked a debate. The big question was that if a state government
+leases the land to a leaseholder, does that make royalties under the Mines and
+Minerals Act a form of tax? The question popped up again in 2011 in another
+similar case between the Mineral Area Development Authority (MADA
+[https://indianexpress.com/article/explained/explained-law/royalty-not-tax-supreme-court-mining-ruling-9475001/]
+) and the Steel Authority of India (SAIL). SAIL was challenging a Bihar law that
+imposed a cess on land revenue from mineral-bearing lands.
+
+That’s why the Supreme Court finally decided it was time to settle the whole
+‘who gets to tax minerals’ debate once and for all.
+
+Another main cause of the confusion is how our Constitution outlines the rights
+of the Central and state governments. While states do have the authority to
+derive income from mining activities, the Centre also has the power to intervene
+or set limits on them. That’s why, even though royalties for leasing mines go to
+the states, the rates for these royalties are actually decided by the Central
+government
+[https://economictimes.indiatimes.com/industry/indl-goods/svs/metals-mining/cabinet-approves-royalty-rates-for-lithium-mining-niobium-and-rare-earth-elements/articleshow/104351073.cms?from=mdr]
+.
+
+But now, the Supreme Court has stepped in, listened to both sides, and clarified
+that royalties are not a tax. Plus, it has confirmed that states do have the
+authority to tax mineral-bearing lands.
+
+And this ruling could be a game changer for states like Jharkhand and
+Chhattisgarh, which are rich in minerals but not necessarily in cash. It gives
+them a shiny new way to boost their coffers and make the most of their natural
+resources.
+
+It’s a big deal because mining, especially coal mining, is a major moneymaker
+for these mineral-rich states.
+
+Just look at how India’s mineral production has grown over the years. In the
+last five years leading up to FY24, it has doubled to ₹1.4 lakh crores
+[https://thefederal.com/category/explainers-2/sc-verdict-states-rights-to-tax-mineral-mining-boost-revenues-135868?infinitescroll=1]
+! So, the ability to levy a tax on mining could really boost state revenues.
+
+Also, according to data from the Ministry of Mines analysed by Moneycontrol
+[https://www.moneycontrol.com/news/business/economy/mineral-royalty-revenue-jumps-32-for-states-during-fy17-to-fy22-12779285.html]
+, states have already seen a surge in mining revenues, with royalty income
+growing at a whopping 32% compounded annual growth rate between FY17 and FY22.
+The top five states, including Odisha, Chhattisgarh and Jharkhand, have raked in
+substantial royalty revenues during this period.
+
+So, adding additional taxes on top of these rising revenues could be a fantastic
+way for these states to bolster their budgets even further.
+
+Another reason why this really matters is because states have fewer revenue
+sources compared to the Central government. While governments collect the bulk
+of the country’s revenue through income and corporate taxes, most of that money
+goes straight to the Central coffers
+[https://finshots.in/archive/why-is-karnataka-protesting-against-the-central-government/]
+.
+
+Plus, when GST (Goods and Services Tax) kicked off in 2017, states lost their
+share of the revenue from the old Value Added Tax (VAT), which had been entirely
+theirs. With GST, they now have to share their revenue with the Centre. Sure,
+the GST compensation cess or a special tax on things like aerated drinks,
+tobacco and cars, was supposed to make up for the initial revenue loss. But even
+with its extension until 2026
+[https://www.livemint.com/politics/policy/new-avatar-likely-for-gst-compensation-cess-11707846327831.html]
+, this extra cushion will eventually disappear.
+
+So, states need to get creative and find new ways to fill their coffers. And
+with this new opportunity to capitalise on their mineral wealth, states can
+finally start to balance the scales a bit.
+
+But there’s a catch.
+
+These cases ended up in courts because companies using state land for mining
+weren’t happy about states slapping extra taxes on top of the royalties they
+were already paying. So, you can imagine that this ruling isn’t exactly music to
+their ears.
+
+Not just that. One of the nine judges
+[https://frontline.thehindu.com/columns/supreme-court-verdict-india-fiscal-federalism-states-power-tax-minerals-parliament-impose-limitations/article68459637.ece] 
+on the bench (the only one to differ in opinion) pointed out that giving states
+the power to impose additional taxes could spell trouble for India’s mining
+sector.
+
+And she might have a point. You see, even though corporate tax rates have been
+lowered in India, the mining industry still faces close to a whopping 50% tax
+rate
+[https://www.financialexpress.com/business/industry-taxes-on-mining-industry-should-be-ficcipruned-to-global-level-2641821/]
+, the highest in the world! For context, in other mineral-rich countries, mining
+companies pay around 30% in taxes.
+
+So, if states now add another cess on royalties, it could potentially lead to a
+slowdown in mining activity. It could also cause a significant spike in mineral
+prices. This would ripple through the economy, hiking up the cost of all
+industrial and consumer products that rely on these minerals, either as raw
+materials or for infrastructure.
+
+Take coal, for example. 78% of India’s coal resources
+[https://timesofindia.indiatimes.com/india/state-tax-on-minerals-will-lead-to-economic-disaster-centre-to-sc/articleshow/108086819.cms] 
+are concentrated in Odisha and Jharkhand. If either of these states decides to
+levy an additional cess on coal, it could force other states that rely on this
+coal to raise power tariffs.
+
+Plus, there’s the issue of uneven revenue distribution. Some states are
+wealthier than others, and this could tilt the balance
+[https://timesofindia.indiatimes.com/india/more-state-taxes-on-minerals-will-hit-nations-economy-solicitor-general/articleshow/108444083.cms] 
+even further. Wealthier states might opt to import cheaper minerals instead of
+buying from mineral-rich states, which would mean more foreign currency going
+out of India. This could widen the current account deficit, something the
+Central government is already working hard to narrow.
+
+Then there’s the export angle. India exports low-value ores like iron ore,
+bauxite and zinc. Higher taxes could make our exports more expensive and less
+competitive in the global market. So, we’re looking at potentially higher
+imports and lower exports, which could widen the current account deficit even
+more.
+
+In the end, this Supreme Court decision may have just opened another can of
+worms for the mining industry. So, while the ruling might have settled a
+long-standing dispute between the Centre and the states, the story is far from
+over.
+
+And we’ll just have to wait and see how this all plays out.
+
+Until then...
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20a%20Supreme%20Court%20decision%20that%20finally%20put%20an%20end%20to%20the%20mineral%20tax%20dispute%20may%20affect%20the%20economy.%20https%3A%2F%2Fditto.sh%2Fxe9q0t]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/wh7doj] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/kvl07a&via=finshots&text=An%20explainer%20on%20how%20a%20Supreme%20Court%20decision%20that%20finally%20put%20an%20end%20to%20the%20mineral%20tax%20dispute%20may%20affect%20the%20economy.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============3190233308013682115==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/Q-lY1N-HbK9XEcCy1Gauu=
+6698Kw=3D384"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The mineral tax dispute is over. Or is it?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/Tax_Supreme=
+Court_FS-1.jpg" alt=3D"The mineral tax dispute is over. Or is it? | Finshot=
+s Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into a recent Supreme =
+Court decision that finally put an end to a long-running tussle over mining=
+ taxes between the Centre and the states.</em></p><!--kg-card-begin: hr--><=
+hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1=
+px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" w=
+idth=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size=
+:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>A few days a=
+go, the Supreme Court handed down a <a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Findia-news%2Fstates=
+-have-power-to-levy-cesses-on-mining-mineral-activities-sc-124072500902_1.h=
+tml/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/ejLTmUPW=
+Q8s4TJ2ypwRVHZvKppA=3D384" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">landmark ruling</a> on who get=
+s to tax minerals. And that marks the end of a three-decade-long tussle bet=
+ween the Centre and state governments over this right.</p><p>The verdict is=
+ obviously a big win for the states, as they can now rake in more revenue f=
+rom taxing mineral resources within their borders. But there=E2=80=99s a ca=
+tch. It could spell trouble for the economy.</p><p>Before we dive into that=
+, let's rewind and see how this whole saga began and what led to this game-=
+changing decision.</p><p>The story kicks off with a dispute between India C=
+ements and the Tamil Nadu government, way back in the <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2=
+Fbusiness%2Fwhy-mining-companies-are-at-loggerheads-with-states-on-minerals=
+-tax-12430061.html/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-=
+000000/HwGX2BWbT4cNxSsNGEIB9PC4d60=3D384" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">1960s</a>. Indi=
+a Cements had leased a mine from the state and was paying royalties for it.=
+ For the uninitiated, a royalty is like a fee you pay to use someone else=
+=E2=80=99s property. Like say, an author earns royalties when a publisher u=
+ses their content in a book.</p><p>So, India Cements was happily paying the=
+se royalties, until the Tamil Nadu government decided to impose an extra ta=
+x on top of the royalties. Naturally, India Cements wasn=E2=80=99t thrilled=
+ and took the matter to court.</p><p>Fast forward to 1989, and the case lan=
+ded in the Supreme Court. The court ruled that while states could collect r=
+oyalties, they couldn=E2=80=99t slap additional taxes on mining and mineral=
+ development, as per the Mines and Minerals Act.</p><p>But here=E2=80=99s w=
+here things get a little funny. The Supreme Court=E2=80=99s decision in the=
+ India Cements case had a little hiccup =E2=80=94 <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Findiacorplaw.in%2F2018%2F07%2Froy=
+alty-tax-analysis-judicial-uncertainty-service-tax-implications.html/1/0100=
+019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/L7Awkd3htPzevn5Nzo=
+ocEDW1ZIc=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">a typographical error</a>! This blip cam=
+e to light during a similar dispute between Kesoram Industries and West Ben=
+gal in 2004. The court noticed that, oddly enough, the earlier ruling menti=
+oned that royalty is a tax. It probably meant to say that a cess on royalty=
+ counts as a tax, but instead, it made it sound like the royalty itself was=
+ a tax. If you read between the lines in the other paragraphs though, it wa=
+s pretty clear that the Court actually agreed that =E2=80=98royalty=E2=80=
+=99 wasn=E2=80=99t a tax. So, a tiny typo led to a big confusion!</p><p>Thi=
+s confusion sparked a debate. The big question was that if a state governme=
+nt leases the land to a leaseholder, does that make royalties under the Min=
+es and Minerals Act a form of tax? The question popped up again in 2011 in =
+another similar case between the Mineral Area Development Authority (<a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.=
+com%2Farticle%2Fexplained%2Fexplained-law%2Froyalty-not-tax-supreme-court-m=
+ining-ruling-9475001%2F/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a=
+3562-000000/4Wyl59hro2CUOsxFU1JeT8GDdxA=3D384" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">MADA</a>) =
+and the Steel Authority of India (SAIL). SAIL was challenging a Bihar law t=
+hat imposed a cess on land revenue from mineral-bearing lands.</p><p>That=
+=E2=80=99s why the Supreme Court finally decided it was time to settle the =
+whole =E2=80=98who gets to tax minerals=E2=80=99 debate once and for all.</=
+p><p>Another main cause of the confusion is how our Constitution outlines t=
+he rights of the Central and state governments. While states do have the au=
+thority to derive income from mining activities, the Centre also has the po=
+wer to intervene or set limits on them. That=E2=80=99s why, even though roy=
+alties for leasing mines go to the states, the rates for these royalties ar=
+e actually <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Feconomictimes.indiatimes.com%2Findustry%2Findl-goods%2Fsvs%2Fmetals-mini=
+ng%2Fcabinet-approves-royalty-rates-for-lithium-mining-niobium-and-rare-ear=
+th-elements%2Farticleshow%2F104351073.cms%3Ffrom=3Dmdr/1/0100019101ba574a-4=
+eed3f86-5af1-4621-af7d-91b6362a3562-000000/MNNY_3Wf6QWkX4VIqnz4aL0JK78=3D38=
+4" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">decided by the Central government</a>.</p><p>But now, =
+the Supreme Court has stepped in, listened to both sides, and clarified tha=
+t royalties are not a tax. Plus, it has confirmed that states do have the a=
+uthority to tax mineral-bearing lands.</p><p>And this ruling could be a gam=
+e changer for states like Jharkhand and Chhattisgarh, which are rich in min=
+erals but not necessarily in cash. It gives them a shiny new way to boost t=
+heir coffers and make the most of their natural resources.</p><p>It=E2=80=
+=99s a big deal because mining, especially coal mining, is a major moneymak=
+er for these mineral-rich states.</p><p>Just look at how India=E2=80=99s mi=
+neral production has grown over the years. In the last five years leading u=
+p to FY24, it has doubled to <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fthefederal.com%2Fcategory%2Fexplainers-2%2Fsc-verdict-=
+states-rights-to-tax-mineral-mining-boost-revenues-135868%3Finfinitescroll=
+=3D1/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/rkWlOZa=
+ZokQ14SkqjGAyKTmXdtg=3D384" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">=E2=82=B91.4 lakh crores</a>!=
+ So, the ability to levy a tax on mining could really boost state revenues.=
+</p><p>Also, according to data from the Ministry of Mines analysed by <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycont=
+rol.com%2Fnews%2Fbusiness%2Feconomy%2Fmineral-royalty-revenue-jumps-32-for-=
+states-during-fy17-to-fy22-12779285.html/1/0100019101ba574a-4eed3f86-5af1-4=
+621-af7d-91b6362a3562-000000/YBF-j8eKux4n6BghWWZIeMX3RWQ=3D384" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">Moneycontrol</a>, states have already seen a surge in mining revenue=
+s, with royalty income growing at a whopping 32% compounded annual growth r=
+ate between FY17 and FY22. The top five states, including Odisha, Chhattisg=
+arh and Jharkhand, have raked in substantial royalty revenues during this p=
+eriod.</p><p>So, adding additional taxes on top of these rising revenues co=
+uld be a fantastic way for these states to bolster their budgets even furth=
+er.</p><p>Another reason why this really matters is because states have few=
+er revenue sources compared to the Central government. While governments co=
+llect the bulk of the country=E2=80=99s revenue through income and corporat=
+e taxes, most of that money goes straight to the <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-is-kar=
+nataka-protesting-against-the-central-government%2F/1/0100019101ba574a-4eed=
+3f86-5af1-4621-af7d-91b6362a3562-000000/AtqLFcjubLQ38mwEouS5hppgQfU=3D384" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">Central coffers</a>.</p><p>Plus, when GST (Goods and Serv=
+ices Tax) kicked off in 2017, states lost their share of the revenue from t=
+he old Value Added Tax (VAT), which had been entirely theirs. With GST, the=
+y now have to share their revenue with the Centre. Sure, the GST compensati=
+on cess or a special tax on things like aerated drinks, tobacco and cars, w=
+as supposed to make up for the initial revenue loss. But even with its <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint=
+.com%2Fpolitics%2Fpolicy%2Fnew-avatar-likely-for-gst-compensation-cess-1170=
+7846327831.html/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000=
+000/BREmbuOxkVBElOcVlrxysiW937w=3D384" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">extension until 20=
+26</a>, this extra cushion will eventually disappear.</p><p>So, states need=
+ to get creative and find new ways to fill their coffers. And with this new=
+ opportunity to capitalise on their mineral wealth, states can finally star=
+t to balance the scales a bit.</p><p>But there=E2=80=99s a catch.</p><p>The=
+se cases ended up in courts because companies using state land for mining w=
+eren=E2=80=99t happy about states slapping extra taxes on top of the royalt=
+ies they were already paying. So, you can imagine that this ruling isn=E2=
+=80=99t exactly music to their ears.</p><p>Not just that. <a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffrontline.thehindu.com%2F=
+columns%2Fsupreme-court-verdict-india-fiscal-federalism-states-power-tax-mi=
+nerals-parliament-impose-limitations%2Farticle68459637.ece/1/0100019101ba57=
+4a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/gnmtkpQ4hXluKKFhtORwWRp5XUo=
+=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">One of the nine judges</a> on the bench (the only=
+ one to differ in opinion) pointed out that giving states the power to impo=
+se additional taxes could spell trouble for India=E2=80=99s mining sector.<=
+/p><p>And she might have a point. You see, even though corporate tax rates =
+have been lowered in India, the mining industry still faces close to <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.financiale=
+xpress.com%2Fbusiness%2Findustry-taxes-on-mining-industry-should-be-ficcipr=
+uned-to-global-level-2641821%2F/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-=
+91b6362a3562-000000/1bsTW5UNQVsYNLFlfc09W7uf3GE=3D384" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">a =
+whopping 50% tax rate</a>, the highest in the world! For context, in other =
+mineral-rich countries, mining companies pay around 30% in taxes.</p><p>So,=
+ if states now add another cess on royalties, it could potentially lead to =
+a slowdown in mining activity. It could also cause a significant spike in m=
+ineral prices. This would ripple through the economy, hiking up the cost of=
+ all industrial and consumer products that rely on these minerals, either a=
+s raw materials or for infrastructure.</p><p>Take coal, for example. <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.i=
+ndiatimes.com%2Findia%2Fstate-tax-on-minerals-will-lead-to-economic-disaste=
+r-centre-to-sc%2Farticleshow%2F108086819.cms/1/0100019101ba574a-4eed3f86-5a=
+f1-4621-af7d-91b6362a3562-000000/G0KTZBFvzuKL_Js7KdXmgX2a0g4=3D384" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">78% of India=E2=80=99s coal resources</a> are concentrated in =
+Odisha and Jharkhand. If either of these states decides to levy an addition=
+al cess on coal, it could force other states that rely on this coal to rais=
+e power tariffs.</p><p>Plus, there=E2=80=99s the issue of uneven revenue di=
+stribution. Some states are wealthier than others, and this could <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.in=
+diatimes.com%2Findia%2Fmore-state-taxes-on-minerals-will-hit-nations-econom=
+y-solicitor-general%2Farticleshow%2F108444083.cms/1/0100019101ba574a-4eed3f=
+86-5af1-4621-af7d-91b6362a3562-000000/uWkXjdLKz-L94i-YCrGHHgSg8uA=3D384" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">tilt the balance</a> even further. Wealthier states might o=
+pt to import cheaper minerals instead of buying from mineral-rich states, w=
+hich would mean more foreign currency going out of India. This could widen =
+the current account deficit, something the Central government is already wo=
+rking hard to narrow.</p><p>Then there=E2=80=99s the export angle. India ex=
+ports low-value ores like iron ore, bauxite and zinc. Higher taxes could ma=
+ke our exports more expensive and less competitive in the global market. So=
+, we=E2=80=99re looking at potentially higher imports and lower exports, wh=
+ich could widen the current account deficit even more.</p><p>In the end, th=
+is Supreme Court decision may have just opened another can of worms for the=
+ mining industry. So, while the ruling might have settled a long-standing d=
+ispute between the Centre and the states, the story is far from over.</p><p=
+>And we=E2=80=99ll just have to wait and see how this all plays out.</p><p>=
+Until then...</p><p><em>Don't forget to share this story on <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend=
+%3Ftext=3DAn%2520explainer%2520on%2520how%2520a%2520Supreme%2520Court%2520d=
+ecision%2520that%2520finally%2520put%2520an%2520end%2520to%2520the%2520mine=
+ral%2520tax%2520dispute%2520may%2520affect%2520the%2520economy.%2520https%2=
+53A%252F%252Fditto.sh%252Fxe9q0t/1/0100019101ba574a-4eed3f86-5af1-4621-af7d=
+-91b6362a3562-000000/Sxl8ToDV0Aw9VoiLpiI4WFVbjZg=3D384" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">W=
+hatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditt=
+o.sh%2Fwh7doj/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-00000=
+0/enQkZHn2foxenNGO8gxYtM8QbeU=3D384" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a =
+href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com=
+%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fkvl07a%26via=3Dfinshots%26=
+text=3DAn%2520explainer%2520on%2520how%2520a%2520Supreme%2520Court%2520deci=
+sion%2520that%2520finally%2520put%2520an%2520end%2520to%2520the%2520mineral=
+%2520tax%2520dispute%2520may%2520affect%2520the%2520economy./1/0100019101ba=
+574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/hYCDHF2lxj7kZfNmAaspmVKbiZ=
+I=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots is also o=
+n WhatsApp Channels. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchannel%2F0029Va8sLgkIiRomBh4Uxs38/1/=
+0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/EolnWdkSRGaVJy=
+QkmgG8OFPX95Y=3D384" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">here</a> to follow us and get your d=
+aily financial fix in just 3 minutes.</p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insurance-prices-are-about=
+-to-increase-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">=F0=9F=9A=A8Term Life Insurance Prices are About to INCREASE!</h3><!--k=
+g-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D"h=
+ttps://cdn.finshots.app/images/2024/07/WhatsApp-Image-2024-07-04-at-3.40.51=
+-PM.jpeg" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.=
+5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image-=
+-><p>A prominent insurer is set to raise their term insurance rates in the =
+next few weeks. This means if you don=E2=80=99t secure a term plan now, you=
+r premiums could significantly go up!</p><p>Here=E2=80=99s why this matters=
+: When you purchase a term life insurance policy, you pay a premium or a sm=
+all fee each year to protect against financial risks. In the unfortunate ev=
+ent of your passing, the insurance company pays out a substantial sum to yo=
+ur family or loved ones.</p><p>The best part? By buying early, you can lock=
+ in your premiums, ensuring they're not affected by any future rate hikes.<=
+/p><p>If you've been considering a term plan, now is the perfect time to ac=
+t. To assist you in the process, our advisory team at Ditto is here to help=
+. Click on the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fditto.sh%2F6zcpdu/1/0100019101ba574a-4eed3f86-5af1-4621-af7d-91b6362=
+a3562-000000/ljNvSALZrKOLuAoOYnD1qdNq_Hs=3D384" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">link here=
+</a> to book a FREE call with our IRDAI-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019101ba574a-4eed3f86-5af1-4621-af=
+7d-91b6362a3562-000000/hTUt3fP54glLCVnaAdquk2ez4to=3D384" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019101ba574a-4eed3f86-5af1-462=
+1-af7d-91b6362a3562-000000/v0Mg94AOlKeZDoP1nUQAy3Wn7dQ=3D384" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019101=
+ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/cWjlCqYWKi9ZG6Qfh2BEdq9j=
+Ce8=3D384" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fdbc043a0-bf4b-4425-bed7-89c4d51271b2%2F/1/010001=
+9101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/md79J_ivB05CVNHUyyrb=
+Dl-gdqs=3D384" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9101ba574a-4eed3f86-5af1-4621-af7d-91b6362a3562-000000/FW0B-U5BKSFPD6Yk5jaH=
+QYJ4vaw=3D384" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3190233308013682115==--

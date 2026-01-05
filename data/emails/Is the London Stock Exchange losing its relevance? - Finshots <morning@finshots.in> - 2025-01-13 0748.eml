@@ -1,0 +1,506 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1517:b0:1ce:d89e:f2a5 with SMTP id nq23csp1560566pzb;
+        Sun, 12 Jan 2025 22:49:00 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHlGlvTQcU9DEKasMcW/WRQC4K6hZrQBnEh5YAWb58kAlwqRtQv9zGmav0sDVvzft2n4xi0
+X-Received: by 2002:a05:622a:311:b0:467:6654:3dda with SMTP id d75a77b69052e-46c7b001778mr265585281cf.12.1736750940026;
+        Sun, 12 Jan 2025 22:49:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1736750940; cv=none;
+        d=google.com; s=arc-20240605;
+        b=TJVX2CxJ9vpzKYrEfsfv57RK860h/XZMN9fz0OE5nNUQWcXcftdNx7Wx0745CjYkAr
+         tdqszfkLyMvRXJ7iHW4P6pvbAm8gMEa81E2+lv6txvYhQj5bRgm+NyhaLt+RvvwmnUMQ
+         tCG9rRkOd+7DvAlEATNMwTDiuYexKteBDvYDqh3m6hfslrj2NrXrd3TmcWkwxeE8JfmX
+         y4LfyCfA5EA8hzajoHZTGww7FlMBaaQd1LKPtpFW/KdaNRSW2GeaE3tUuDp5Am/vTYZC
+         +9hJ9XAZpo+SpAwXDkG2dU40iyHmI3zzBS+xm/lCOgs7hgjMo4PYJiuaFcaCZhxoHBwd
+         3GnA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=KOVXudHxbUxg+SA8oXcScz/AxghtYO8H5aOTik+9ZV8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=hq4UsWvBRkUdUObEQuiF2pUy7ivax1Az5xiVmXsEF2QpKP0XcP+8Z0lV450ZJ/Xrih
+         Chp+59s0e0JD0RdiKvAXgMHwGnTA2nrlaCkWQDtI+L0KvkPFCKNm83f92xkyGxDFfEPs
+         Kt1bHhCD9b3VDLcXAbkQuMFAuDWknsZs4UoIVca9JhA1vt2D5Ahj2K9XUmu1I2t0FCIY
+         r49kus0hz5z65s8N8UQry0WvhNT5CttRoIDYCXZlJQ+WvBuio5oFdV4ZxIkPel/oQ//S
+         m+DfD0K0u0kcUZ7GSDs97kVyL4SYNosN7zVtV3z+n/y0+z/KRn0CuGOBXHMPyROkPrtW
+         +uwA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=RmqpBH8y;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=AgYjoS4H;
+       spf=pass (google.com: domain of 010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@mailer.finshots.in designates 54.240.11.169 as permitted sender) smtp.mailfrom=010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@mailer.finshots.in
+Return-Path: <010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@mailer.finshots.in>
+Received: from a11-169.smtp-out.amazonses.com (a11-169.smtp-out.amazonses.com. [54.240.11.169])
+        by mx.google.com with ESMTPS id d75a77b69052e-46c873315d4si86892371cf.114.2025.01.12.22.48.59
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 12 Jan 2025 22:49:00 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@mailer.finshots.in designates 54.240.11.169 as permitted sender) client-ip=54.240.11.169;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=RmqpBH8y;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=AgYjoS4H;
+       spf=pass (google.com: domain of 010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@mailer.finshots.in designates 54.240.11.169 as permitted sender) smtp.mailfrom=010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1736750939;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=liUO/0r9/hlvgTDF8L4pUpnc3pkbS/M4mT7as39FDL8=;
+	b=RmqpBH8ySfcprl6PeTLiQE7BO9hGBp3ex85n6EJNBiR2Ji5MFz3ADmJ6pXwlQwqs
+	QrNwiDrGRibgheoEvf+dkq1l0vKbLIOt6iK8+0CFtP5aBXWflKvGzmScbP6g9CfawFC
+	+N5RhWwntQ6Cu3vvoGcmZphp2ir6lFj5XTsLS2go=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1736750939;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=liUO/0r9/hlvgTDF8L4pUpnc3pkbS/M4mT7as39FDL8=;
+	b=AgYjoS4H9QlDA1nKN4Pv15hfvss9xF9nq8z+BX5RBo9MqeRsaEtuqqya+aPbZMZ6
+	B78E4KbeKKUCgY+5Ufp8YuqAS3g7zF/PGluAwMyDOZN9cQbTrXNJKHShfpv3BVUBW4V
+	m/3c9MkUcCiZcyflDwokt9RZKbU6wRvoNGuuvqbU=
+Content-Type: multipart/alternative;
+ boundary="===============0100746501890292836=="
+MIME-Version: 1.0
+Subject: Is the London Stock Exchange losing its relevance?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 13 Jan 2025 06:48:59 +0000
+Message-ID: <010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.13-54.240.11.169
+
+--===============0100746501890292836==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why the London Stock Exchange seems to be losing its charm and explore how it might turn things around.
+
+But before we dive in, we wanted to let you know about an exciting announcement we shared in Sunday's newsletter - check it out here if you missed it!
+
+
+The Story
+
+Exactly a decade ago the London Stock Exchange (LSE) proudly held the third spot globally for raising money through Initial Public Offerings (IPOs). But cut to today, and it has fallen all the way down to eighteenth place.
+
+Meanwhile, countries you wouldn’t expect to steal the spotlight, like Malaysia, Luxembourg, and Poland have zoomed ahead. Australia and Saudi Arabia have cemented their places as IPO hotspots. And then there’s Oman’s Muscat Stock Exchange. Despite being a tiny market, barely 1% the size of the UK’s, it too has left London trailing in the dust.
+
+So, what’s going on?
+
+To begin with, the UK’s economy has hit a rough patch. Borrowing costs have shot up, reaching levels not seen since the Global Financial Crisis (GFC) of 2008. For the government, this means paying much higher interest rates on its borrowings like the bonds it issues to investors.
+
+Now, this sets off a chain reaction. First, a bigger slice of the government’s budget gets eaten up by debt payments. Last financial year alone, over 8% of government spending went towards servicing debt. And second, the fiscal deficit or the gap between what the government earns and what it spends, widens further.
+
+This means that the government has had to rethink its approach. It’s now reluctant to borrow more just to cover day-to-day expenses. And to plug the gap, there’s talk of increasing taxes, which could leave people with less money to save and spend. Less spending means slower economic growth. And that’s a red flag for investors. They then choose to park their money elsewhere, in markets like the US, which they see as having brighter prospects.
+
+And when investors start pulling out, companies take notice. Why would they raise funds or list their shares on the LSE if the market isn’t attracting the money they need?
+
+To put things in perspective, auditing giant EY found that a staggering 88 companies either delisted from the LSE or shifted their primary listings elsewhere last year. That’s the highest number of companies leaving the stock exchange since the GFC and undoubtedly a troubling sign for what was once a thriving financial hub.
+
+Now, we know what you’re thinking. The US isn’t exactly stellar in terms of financial health either. Its debt is over 120% of its GDP, while the UK’s is closer to 100%. Its fiscal deficit too runs a hefty 7%, compared to the UK’s 4.5%.
+
+So why are investors still flocking to the US instead of the UK?
+
+Well, a big reason lies in how the UK handles its debt. You see, back in 1981, it introduced something called inflation-linked gilts. These are simply government bonds where both the principal and interest payments rise with inflation. And it seemed like a smart move at the time, especially when inflation was low. But today, with inflation soaring, these bonds have become a financial headache.
+
+What’s even worse is that about a quarter of the UK’s government debt is tied to inflation, which is actually the highest proportion among major economies.
+
+And you can imagine that this doesn’t exactly scream stability for investors. They’re worried about the rising costs to the UK government and the strain on its finances. On the flip side, the US, despite its own issues, looks like a safer bet with a more predictable system.
+
+And when investors pull their money out of the UK, it leaves the LSE in the lurch. Fewer investors mean companies listed on the LSE struggle to raise funds.
+
+But then there’s more to the story since what we’ve told you so far is just the broader picture or the foundation of why the LSE is losing its sheen.
+
+Take liquidity, for instance. When investments in the LSE dwindle, liquidity on the exchange dries up. Fewer stocks are being bought and sold, making it harder for investors to make quick returns. And fund managers, whose performance and fees depend on delivering results, don’t really wait around. They reallocate more of their clients’ money to markets like the US, home to heavyweights like Nvidia and Apple.
+
+And this shift away from the LSE creates a vicious cycle, making it a classic example of a doom loop. Less liquidity pushes more investors to pull out, and that further dries up liquidity.
+
+The problems don’t end there. Lower liquidity also impacts the market values of companies listed on the LSE. According to Bloomberg, UK equities are now trading at a staggering 40% discount compared to their global peers, which makes them look like great bargains for foreign companies waiting to acquire others. In fact, merger and acquisition activity targeting UK firms has skyrocketed by 80% this year, hitting over $160 billion.
+
+The end result is that companies are leaving the LSE in droves. About 45 delisted this year alone, a 10% jump from last year and the highest since 2010. It’s yet another domino in the doom loop, chipping away at the LSE’s position on the global stage.
+
+But hey, the LSE isn’t entirely at the mercy of these external factors. It’s also partly to blame for the IPO drought and the wave of companies leaving it.
+
+Tech companies, in particular, have long complained about its rigid listing rules and lack of flexibility. The old rules, for instance, were tough ― things like requiring shareholder votes on certain transactions and banning dual-class shares, which give founders or key investors extra voting rights. These made it harder for companies to consider London as their home base for listings, especially when other global markets, like New York or Singapore, were offering more attractive options.
+
+But now, the UK government and the LSE seem to have woken up to this and have recently revamped their listing rules.
+
+First off, the LSE has simplified its listing categories. Gone are the confusing ‘premium’ and ‘standard’ categories, which used to treat companies differently based on their corporate governance and regulation standards. Now, there’s just one listing category for equity shares in commercial companies, making the process easier and less bureaucratic.
+
+Next, the disclosure requirements for large deals have been relaxed. Companies no longer need shareholder approval for transactions over 25% of their assets or value. They just need to notify the market, which is much faster and less cumbersome.
+
+And the biggest challenge they’ve solved, perhaps, is that of dual-class shares. Before, only founders or directors could hold these shares. But now, institutional investors like pension funds or investment firms can hold these too, for up to 10 years.
+
+So yeah, these reforms are the LSE’s shot at getting back into the game and competing with its global stock exchange rivals.
+
+But let’s be real. This is only one part of the puzzle. It might convince companies thinking about listing in London, but if the LSE really wants to win back investors, the UK government has to tackle the bigger issue ― turning around the economy.
+
+Can they pull it off? We’ll just have to wait and see.
+
+Until then...
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+📢Finshots has a new WhatsApp Channel! If you want the sharpest analysis of all financial news without the jargon, Finshots is the place to be! Click here to join.
+
+
+🚨We are hiring!
+
+Have you ever read Finshots and thought, ‘Wow, someone actually made all this complicated stuff make sense?’
+
+Well, that someone could now be you.
+
+WE’RE HIRING!
+
+If you love breaking down complex ideas, crafting stories that stick, or know your way around marketing, we want to talk! We’re hiring writers, SEO specialists, video editors, and more!
+
+Our team made Finshots what it is today. And now, we need more curious minds to help us keep pushing boundaries and creating things people love!
+
+Interested? Head over to our Careers page.
+--===============0100746501890292836==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+45e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/pR5JHEQtSeRftHgdxNdGw=
+Ya_CKY=3D408"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is the London Stock Exchange losing its relevance?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/london-stoc=
+k-exchange.jpg" alt=3D"Is the London Stock Exchange losing its relevance? |=
+ Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why the London Stock Exchange seems to be los=
+ing its charm and explore how it might turn things around.</em></p><p><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">But before we dive in, we want=
+ed to let you know about an exciting announcement we shared in Sunday's new=
+sletter - </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-finshots-cracks-crypto-apple-i=
+phone-click-to-cancel-subscriptions%2F/1/010001945e6c3da3-5ec7ec4e-1245-4bf=
+9-b47d-b3613297e485-000000/S0GXT_3Vlkez7nuU-2_HDPYvfCc=3D408" rel=3D"norefe=
+rrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500=
+; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">c=
+heck it out here</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=
+ if you missed it!</em></p><hr style=3D"border:0; border-top:1px solid #e3e=
+9ed; display:block; height:1px; padding:0; position:relative; width:100%; m=
+argin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"fon=
+t-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>Exactl=
+y a decade ago the London Stock Exchange (LSE) proudly held the <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.telegraph.co.uk=
+%2Fbusiness%2F2024%2F12%2F12%2Fwhy-londons-stock-market-in-danger-of-slidin=
+g-irrelevance%2F/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-00=
+0000/JlBhynAJyQJJ3F9ivqTKcEQjGsY=3D408" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>third spot</u>=
+</a> globally for raising money through Initial Public Offerings (IPOs). Bu=
+t cut to today, and it has fallen all the way down to eighteenth place.</p>=
+<p>Meanwhile, countries you wouldn=E2=80=99t expect to steal the spotlight,=
+ like Malaysia, Luxembourg, and Poland have zoomed ahead. Australia and Sau=
+di Arabia have cemented their places as IPO hotspots. And then there=E2=80=
+=99s Oman=E2=80=99s Muscat Stock Exchange. Despite being a tiny market, bar=
+ely 1% the size of the UK=E2=80=99s, it too has left London trailing in the=
+ dust.</p><p>So, what=E2=80=99s going on?</p><p>To begin with, the <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftheconversation=
+.com%2Fuk-borrowing-costs-have-hit-their-highest-level-since-the-banking-cr=
+isis-an-economist-explains-whats-happening-247122/1/010001945e6c3da3-5ec7ec=
+4e-1245-4bf9-b47d-b3613297e485-000000/CHY-BG3bptbCp79u-Xdv9qzHBoM=3D408" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><u>UK=E2=80=99s economy</u></a> has hit a rough patch. Borr=
+owing costs have shot up, reaching levels not seen since the Global Financi=
+al Crisis (GFC) of 2008. For the government, this means paying much higher =
+interest rates on its borrowings like the bonds it issues to investors.</p>=
+<p>Now, this sets off a chain reaction. First, a bigger slice of the govern=
+ment=E2=80=99s budget gets eaten up by debt payments. Last financial year a=
+lone, over 8% of government spending went towards servicing debt. And secon=
+d, the fiscal deficit or the gap between what the government earns and what=
+ it spends, widens further.</p><p>This means that the government has had to=
+ rethink its approach. It=E2=80=99s now reluctant to borrow more just to co=
+ver day-to-day expenses. And to plug the gap, there=E2=80=99s talk of incre=
+asing taxes, which could leave people with less money to save and spend. Le=
+ss spending means slower economic growth. And that=E2=80=99s a red flag for=
+ investors. They then choose to park their money elsewhere, in markets like=
+ the US, which they see as having brighter prospects.</p><p>And when invest=
+ors start pulling out, companies take notice. Why would they raise funds or=
+ list their shares on the LSE if the market isn=E2=80=99t attracting the mo=
+ney they need?</p><p>To put things in perspective, auditing giant EY found =
+that a staggering <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.independent.co.uk%2Fbusiness%2Flondon-stock-exchange-companie=
+s-just-eat-b2674473.html/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b361329=
+7e485-000000/3rDvl84WpRU7lSLzVJLwvB61xfA=3D408" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>88 com=
+panies</u></a> either delisted from the LSE or shifted their primary listin=
+gs elsewhere last year. That=E2=80=99s the highest number of companies leav=
+ing the stock exchange since the GFC and undoubtedly a troubling sign for w=
+hat was once a thriving financial hub.</p><p>Now, we know what you=E2=80=99=
+re thinking. The US isn=E2=80=99t exactly stellar in terms of financial hea=
+lth either. Its debt is over 120% of its GDP, while the UK=E2=80=99s is clo=
+ser to 100%. Its fiscal deficit too runs a hefty 7%, compared to the UK=E2=
+=80=99s 4.5%.</p><p>So why are investors still flocking to the US instead o=
+f the UK?</p><p>Well, a big reason lies in how the UK handles its debt. You=
+ see, back in 1981, it introduced something called inflation-linked gilts. =
+These are simply government bonds where both the principal and interest pay=
+ments rise with inflation. And it seemed like a smart move at the time, esp=
+ecially when inflation was low. But today, with inflation soaring, these bo=
+nds have become a financial headache.</p><p>What=E2=80=99s even worse is th=
+at about a quarter of the UK=E2=80=99s government debt is tied to inflation=
+, which is actually the highest proportion among major economies.</p><p>And=
+ you can imagine that this doesn=E2=80=99t exactly scream stability for inv=
+estors. They=E2=80=99re worried about the rising costs to the UK government=
+ and the strain on its finances. On the flip side, the US, despite its own =
+issues, looks like a safer bet with a more predictable system.</p><p>And wh=
+en investors pull their money out of the UK, it leaves the LSE in the lurch=
+. Fewer investors mean companies listed on the LSE struggle to raise funds.=
+</p><p>But then there=E2=80=99s more to the story since what we=E2=80=99ve =
+told you so far is just the broader picture or the foundation of why the LS=
+E is losing its sheen.</p><p>Take liquidity, for instance. When investments=
+ in the LSE dwindle, liquidity on the exchange dries up. Fewer stocks are b=
+eing bought and sold, making it harder for investors to make quick returns.=
+ And fund managers, whose performance and fees depend on delivering results=
+, don=E2=80=99t really wait around. They reallocate more of their clients=
+=E2=80=99 money to markets like the US, home to heavyweights like Nvidia an=
+d Apple.</p><p>And this shift away from the LSE creates a vicious cycle, ma=
+king it a classic example of a doom loop. Less liquidity pushes more invest=
+ors to pull out, and that further dries up liquidity.</p><p>The problems do=
+n=E2=80=99t end there. Lower liquidity also impacts the market values of co=
+mpanies listed on the LSE. According to <a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Farticles%2F2024-=
+12-04%2Flondon-stock-market-shrinks-at-fastest-pace-in-over-a-decade-on-tak=
+eover-wave/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/e=
+iqrggDfam3JJTZz-AKD5agVHPU=3D408" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>Bloomberg</u></a>, U=
+K equities are now trading at a staggering 40% discount compared to their g=
+lobal peers, which makes them look like great bargains for foreign companie=
+s waiting to acquire others. In fact, merger and acquisition activity targe=
+ting UK firms has skyrocketed by 80% this year, hitting over $160 billion.<=
+/p><p>The end result is that companies are leaving the LSE in droves. About=
+ 45 delisted this year alone, a 10% jump from last year and the highest sin=
+ce 2010. It=E2=80=99s yet another domino in the doom loop, chipping away at=
+ the LSE=E2=80=99s position on the global stage.</p><p>But hey, the LSE isn=
+=E2=80=99t entirely at the mercy of these external factors. It=E2=80=99s al=
+so partly to blame for the IPO drought and the wave of companies leaving it=
+.</p><p>Tech companies, in particular, have long complained about its <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthe-cfo.io%2F=
+2024%2F06%2F20%2Flondon-ipo-market%2F/1/010001945e6c3da3-5ec7ec4e-1245-4bf9=
+-b47d-b3613297e485-000000/6oxgoouhVL4qO7CaaB6aSygUego=3D408" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>rigid listing rules</u></a> and lack of flexibility. The old rules, =
+for instance, were tough =E2=80=95 things like requiring shareholder votes =
+on certain transactions and banning dual-class shares, which give founders =
+or key investors extra voting rights. These made it harder for companies to=
+ consider London as their home base for listings, especially when other glo=
+bal markets, like New York or Singapore, were offering more attractive opti=
+ons.</p><p>But now, the UK government and the LSE seem to have woken up to =
+this and have recently revamped their listing rules.</p><p>First off, the L=
+SE has simplified its <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.cnbc.com%2F2024%2F07%2F11%2Fuk-launches-new-listing-rules=
+-in-bid-to-boost-london-stock-exchange.html/1/010001945e6c3da3-5ec7ec4e-124=
+5-4bf9-b47d-b3613297e485-000000/w2gXMzW7QbEQidMtnPzGCAiWxAs=3D408" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>listing categories</u></a>. Gone are the confusing =E2=80=98pr=
+emium=E2=80=99 and =E2=80=98standard=E2=80=99 categories, which used to tre=
+at companies differently based on their corporate governance and regulation=
+ standards. Now, there=E2=80=99s just one listing category for equity share=
+s in commercial companies, making the process easier and less bureaucratic.=
+</p><p>Next, the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.whitecase.com%2Finsight-alert%2Ffca-publishes-final-rules-lond=
+ons-updated-listing-regime/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613=
+297e485-000000/HU6Mt1m-tfYJ_P28Up8EucmmPRE=3D408" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>disc=
+losure requirements</u></a> for large deals have been relaxed. Companies no=
+ longer need shareholder approval for transactions over 25% of their assets=
+ or value. They just need to notify the market, which is much faster and le=
+ss cumbersome.</p><p>And the biggest challenge they=E2=80=99ve solved, perh=
+aps, is that of dual-class shares. Before, only founders or directors could=
+ hold these shares. But now, institutional investors like pension funds or =
+investment firms can hold these too, for up to 10 years.</p><p>So yeah, the=
+se reforms are the LSE=E2=80=99s shot at getting back into the game and com=
+peting with its global stock exchange rivals.</p><p>But let=E2=80=99s be re=
+al. This is only one part of the puzzle. It might convince companies thinki=
+ng about listing in London, but if the LSE really wants to win back investo=
+rs, the UK government has to tackle the bigger issue =E2=80=95 turning arou=
+nd the economy.</p><p>Can they pull it off? We=E2=80=99ll just have to wait=
+ and see.</p><p>Until then...</p><p><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">Don=E2=80=99t forget to share this story on=C2=A0</em><a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2=
+Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520the%2520London%2520Stock=
+%2520Exchange%2520may%2520be%2520losing%2520its%2520charm.%2520https%253A%2=
+52F%252Fditto.sh%252Fu2su3m/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b361=
+3297e485-000000/h0U7o-7UOnqF98ISZ3Btf1GuUsc=3D408" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fm=
+ini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fnutc0h/1/010001945e6c3da3-5ec7ec4=
+e-1245-4bf9-b47d-b3613297e485-000000/eAOsZ3AmNLXpDNSYlW_swVQzbq0=3D408" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</=
+em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</e=
+m><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitte=
+r.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F6gxlo5%26via=3Dfinsho=
+ts%26text=3DAn%2520explainer%2520on%2520why%2520the%2520London%2520Stock%25=
+20Exchange%2520may%2520be%2520losing%2520its%2520charm./1/010001945e6c3da3-=
+5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/GnIeDFYBFF_T7WlaeSFacfINF5c=3D4=
+08" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</=
+em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><p>=F0=
+=9F=93=A2Finshots has a new WhatsApp Channel! If you want the sharpest anal=
+ysis of all financial news without the jargon, Finshots is the place to be!=
+=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwh=
+atsapp.com%2Fchannel%2F0029Vat1Bln7NoZwd12jJJ0p%3Fref=3Dfinshots.in/1/01000=
+1945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/-MXKt6DepyYV47jZxzw=
+Hs7HA19A=3D408" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">Click here to join</a>.<=
+/p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; heig=
+ht:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"=
+1" width=3D"100%"><h3 id=3D"%F0%9F%9A%A8we-are-hiring" style=3D"font-size:2=
+6px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8We are hiring!</h3>=
+<p>Have you ever read Finshots and thought, =E2=80=98Wow, someone actually =
+made all this complicated stuff make sense?=E2=80=99</p><p>Well, that someo=
+ne could now be you.</p><p>WE=E2=80=99RE HIRING!</p><p>If you love breaking=
+ down complex ideas, crafting stories that stick, or know your way around m=
+arketing, we want to talk! We=E2=80=99re hiring writers, SEO specialists, v=
+ideo editors, and more!</p><p>Our team made Finshots what it is today. And =
+now, we need more curious minds to help us keep pushing boundaries and crea=
+ting things people love!</p><p>Interested? Head over to our=C2=A0<a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshtea=
+m.com%2Fjobs%3Fref=3Dfinshots.in/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b47d=
+-b3613297e485-000000/p4WyEv8Pjmzm39ieagZNJ0prAPw=3D408" rel=3D"nofollow" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">Careers page</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001945e6c3da3-5ec7ec4e-1245-4bf9-b4=
+7d-b3613297e485-000000/wEAPAtBIkoDUJVeiFXycj1LacVw=3D408" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001945e6c3da3-5ec7ec4e-1245-4bf=
+9-b47d-b3613297e485-000000/spJJt-3cJ1AN-PB_PCgkyC24_hE=3D408" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001945e=
+6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/mlGgRtdDFCmQBShPtOCtEsFW=
+6As=3D408" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F5e082996-3c56-4152-bbd7-b2e39e8d5138%2F/1/010001=
+945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/DPsxhwVhOTe1yMzkUCar=
+RG1-Gbo=3D408" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+945e6c3da3-5ec7ec4e-1245-4bf9-b47d-b3613297e485-000000/TnZcye9u614806lqyEMq=
+K-5eDM8=3D408" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0100746501890292836==--

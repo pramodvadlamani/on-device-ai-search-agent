@@ -1,0 +1,582 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6000:c5:b0:35f:cf9:1617 with SMTP id q5csp569797wrx;
+        Wed, 10 Jul 2024 20:40:16 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG3JOwEKyFWsfTzVZA+rB0Ap/zrsZQ+yXYlWeKkzx7dQSzbyRtIdhrzluEfw7qpKN6Ou5cY
+X-Received: by 2002:a05:6214:124b:b0:6b5:a38:bc78 with SMTP id 6a1803df08f44-6b61c216d48mr81160056d6.59.1720669216064;
+        Wed, 10 Jul 2024 20:40:16 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1720669216; cv=none;
+        d=google.com; s=arc-20160816;
+        b=JlZG8n9/Kmgh6z+C3BXdybfZFT5KKLlsJlq0ZVIQzLyShIxQemKhOCYPKTbtr07T07
+         2DhU9kUp9v++RPUgAKLeQnqAePOQzs6hK6O9Eu9rOu9Qll3od0HG9Fx1loWmVZ/XalvY
+         4vHZmcYSz7UkUVULCa/hOYwNI7VLsxw4najyUSfJmbSlfHLqBp1f5xhCtKCiWmhIiilJ
+         BPuq5gEygSBeVUqUMWbLxz46tXDAn8WUxLQRDRHamP1MhCWR8kdSGppEqAD73a/eZBim
+         t/CWwx+llm2EOa2peo9tkwnM0pVFWyWYR6xMOno7nXbN5jIOcw/YlwvvEU5Py2EHaTRI
+         DLcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=vQ3AqsCGX/6v/XV9aE3QteY83sSgmKMYV5NMlfygT90=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=SR42jKgudyqas1AHmGHa2QJ9RQbPDoqO81uHFBDdBqgm0tPtk4ekEmK0AB6tIRjuMZ
+         PD5ldqPWSMiQudZaL0iRhGJQo0zPE+ISLqlffcSihZjJwh72WOAZ51vsXC3dAnifDUGV
+         NUktCjcH7rKcH+0+EV1jNyHR5IWr2iJ5a5WoIn3+OaHH1WA4y6QtIIZb7fmEn+nO4Wr3
+         S974EIh9DXm0mS5fwuQCRqBr+HKHIZnR3VusEXkkCax1KTynUa8637A9pbKfH5ShuJDv
+         LrgNrmSX726vWoJfE4p/SueWxl5GU6bLZtDb+TbJNHsjPaQ1zdd94d1pWdWIF9NGXbAa
+         OLzg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=sFUFCiS9;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=b1hWq0cZ;
+       spf=pass (google.com: domain of 010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@mailer.finshots.in
+Return-Path: <010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6b61b9f5c37si64352766d6.123.2024.07.10.20.40.15
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 10 Jul 2024 20:40:16 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=sFUFCiS9;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=b1hWq0cZ;
+       spf=pass (google.com: domain of 010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1720669215;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=SC6cJ3hCbVVB22vvpWla7+kSL/RUwzFQvYpEaqsPCR0=;
+	b=sFUFCiS9wne8E8/MWsDMbCZyqI8Bx2NxWGumbSOsapvLgSgcd32/NjXH0IGcdoap
+	nD70wvEiQAsRcAJFvixw/ozD1t0RdrZuBcOt7y8+GILvVF+0hg5BqRJfuCRBOwDdylR
+	isn5wIl72R2bm8thCXKu3u6jModljnTITkaTWZvQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1720669215;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=SC6cJ3hCbVVB22vvpWla7+kSL/RUwzFQvYpEaqsPCR0=;
+	b=b1hWq0cZLAmbYWdX71TMEZUnWtA3HwutEehxSyl/Sk78iCTpAFUVITo8ulm/aU7f
+	kcDniGKBqgC1j6RjLaBf/vCdjVWCGPCUzDSTjKFBl2iVXAJYHhBELrmcVqrbqYgelNL
+	HS2oqLDAvgM1Q6WUpvjrn9EfrNzXmWNRaavKdKzo=
+Content-Type: multipart/alternative;
+ boundary="===============8247456839057866832=="
+MIME-Version: 1.0
+Subject: Why is RBI concerned over microfinance credit growth in UP and Bihar?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 11 Jul 2024 03:40:15 +0000
+Message-ID: <010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.07.11-23.251.230.209
+
+--===============8247456839057866832==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today's Finshots, we tell you why the RBI has advised microfinance lenders to
+ease up on loan approvals in Uttar Pradesh and Bihar.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Roopa is a small vegetable vendor in a bustling market. She dreams of expanding
+her business by buying more stock (not the kind you're thinking about) and
+perhaps setting up a proper stall.
+
+Her biggest hurdle?
+
+Money.
+
+Traditional banks won’t lend to her because she has no credit history or
+collateral to offer. And that’s where Microfinance Institutions (MFIs) step in.
+
+MFIs provide small unsecure or collateral-free loans to low-income folks,
+typically those with annual household earnings of ₹3 lakhs or less
+[https://www.livemint.com/news/india/household-income-limit-for-micro-loans-should-be-raised-to-5-lakh-demand-nbfcs-report-rbi-microfinance-loan-msme-11709287149211.html]
+. These loans help micro-businesses like Roopa’s, get the capital they need to
+grow.
+
+While that sounds great, microfinance has been growing at a breakneck speed in
+the states of Uttar Pradesh (UP) and Bihar of late. For context, these states
+account for over a quarter of total microfinance loans across the country. And
+have been among the fastest-growing states
+[https://www.moneycontrol.com/news/business/banks/rbi-asks-microfinance-lenders-to-go-slow-in-bihar-up-12764196.html] 
+in terms of Assets Under Management (AUM) or the total value of loans that MFIs
+have disbursed since 2019. This makes sense, considering that their combined per
+capita incomes in FY23 were about 30% lower than the national average of ₹2
+lakhs, according to official data [https://pib.gov.in/Pr] for 22 states and
+union territories.
+
+But this rapid spread has caught the RBI’s (Reserve Bank of India’s) eye. A few
+days ago, it sounded the alarm
+[https://www.moneycontrol.com/news/business/banks/rbi-asks-microfinance-lenders-to-go-slow-in-bihar-up-12764196.html] 
+about microfinance lenders moving too quickly and advised them to ease up on
+loan approvals in Bihar and Uttar Pradesh.
+
+Why is it worried, you ask?
+
+Let’s take it from the top.
+
+After India gained independence in 1947, most people worked in informal sectors.
+And banking services were limited to a privileged few. For decades, those
+needing capital had to rely on local moneylenders, who often charged exorbitant
+interest rates, sometimes as high as 100% on small loans.
+
+But things began to take a turn
+[https://pubs.lib.umn.edu/index.php/reconsidering/article/view/574/568] in the
+late 1980s with the rise of microfinance, thanks to the National Bank for
+Agriculture and Rural Development (NABARD). NABARD laid the foundation for
+formal microfinance operations through Self-Help Groups (SHGs). This meant that
+small groups with similar economic backgrounds would pool their savings together
+and lend to others in need. This opened doors for people in rural and semi-urban
+areas previously ignored by traditional banks. In short, it was a game changer.
+
+Soon private players saw microfinance as a lucrative sector
+[https://economictimes.indiatimes.com/news/economy/finance/andhra-crisis-is-now-hurting-mfis-national-interest/articleshow/8380924.cms] 
+and hopped onto the bandwagon. They were backed by private equity investors who
+poured money into their businesses. Their profit margins were great too. They
+borrowed from banks at annual interest rates of up to 14% and loaned them out at
+24% or more. It was a win-win for banks as well, since it helped them meet their
+targets for lending to economically disadvantaged sections or what’s known as
+priority sector lending.
+
+MFIs began spreading across the country, especially in states like Maharashtra,
+West Bengal, Odisha, UP and Bihar.
+
+But Andhra Pradesh was at the forefront, thanks to strong support from its state
+government. By 2010, over a third of the 30 million households using microcredit
+in India, were in Andhra Pradesh. Not just that, SKS Microfinance (later Bharat
+Financial Inclusion and now merged with IndusInd Bank
+[https://www.moneycontrol.com/news/business/companies/from-sks-microfinance-to-indusind-a-bank-is-every-mfis-destination-point-bharat-fin-ceo-2384807.html]
+), which was India’s largest MFI at the time and headquartered in Andhra
+Pradesh, became the first MFI to conduct an initial public offering in 2010. Its
+shares were oversubscribed, and prices rose rapidly, signalling the golden age
+of microfinance.
+
+But beneath all these developments, a storm was brewing.
+
+Reports of people taking their own lives due to predatory loan recovery
+practices by commercial MFIs emerged in the state. Many borrowers struggled with
+high interest rates, some as steep as 80-100%. With half of the state’s
+microfinance portfolio in Krishna district, this became known as the Krishna
+Crisis.
+
+Since MFIs weren't regulated by the RBI back then, the state government had to
+step in to fix the damage. It passed something called the AP Microfinance
+Ordinance to regulate MFIs and protect borrowers. This included mandates on
+operational transparency and seeking government approval for new loans.
+
+Political opposition encouraged borrowers to stop repayments, causing chaos for
+MFIs. Their liquidity plummeted, banks stopped lending to them, and loan
+collection rates dropped from 99% to 20%. Private equity firms lost interest in
+funding MFIs too.
+
+So, in effect an ordinance meant to protect borrowers, ended up harming both
+MFIs and those who depended on microloans. With banks requiring substantial
+earnings and proof of income tax returns, many of them were left with no choice
+but to return to private lenders, facing high interest rates once again. And it
+seemed like everything had come full circle.
+
+It was then that the RBI took notice and set up a committee to strengthen
+regulatory requirements for these MFIs, creating a new category of Non-Banking
+Financial Companies Microfinance Organisations (NBFC MFIs) to ensure they were
+within the RBI's purview.
+
+Cut to today, the RBI is worried that microfinance lenders in UP and Bihar might
+fall into a similar trap of massive lending to subpar borrowers.
+
+And you can't brush off its concerns because it's backed by some scary proof. To
+put things into perspective, CRIF Highmark's quarterly reports
+[https://www.crifhighmark.com/insights/reports] on microlending in India for
+FY24 showed that, on average, nearly 10% of microfinance borrowers in UP and
+Bihar had loans from three or more lenders.
+
+So you can imagine why the RBI is concerned.
+
+But yeah, the Andhra Pradesh Crisis happened because of reckless lending by
+MFIs. And things might be different this time though, as the Microfinance
+Institutions Network
+[https://economictimes.indiatimes.com/industry/banking/finance/microfinance-market-expands-by-a-fourth-in-fy24-with-asset-quality-showing-significant-improvement/articleshow/110877098.cms?from=mdr] 
+suggests that the bad loan ratio (the ratio of loans unpaid for over 90 days)
+for FY24 has dropped to about 8% from 9% last year.
+
+However, since this decrease might just be a slight dip, the RBI is keeping a
+close watch. And you can bet that it'll step in if things start going south
+again. Don’t you agree?
+
+Until next time…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20the%20RBI%20has%20asked%20microfinance%20lenders%20to%20slow%20down%20on%20loan%20approvals%20for%20borrowers%20in%20Uttar%20Pradesh%20and%20Bihar.%20https://finshots.in/archive/why-is-the-rbi-worried-about-the-microfinance-credit-growth-in-up-and-bihar/]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/why-is-the-rbi-worried-about-the-microfinance-credit-growth-in-up-and-bihar/] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/why-is-the-rbi-worried-about-the-microfinance-credit-growth-in-up-and-bihar/&via=finshots&text=An%20explainer%20on%20why%20the%20RBI%20has%20asked%20microfinance%20lenders%20to%20slow%20down%20on%20loan%20approvals%20for%20borrowers%20in%20Uttar%20Pradesh%20and%20Bihar.]
+.
+
+📢Finshots is also on WhatsApp Channels. Click here
+[https://www.whatsapp.com/channel/0029Va8sLgkIiRomBh4Uxs38] to follow us and get
+your daily financial fix in just 3 minutes.
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they're
+not affected by any future rate hikes.
+
+If you've been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============8247456839057866832==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+09fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/dfz0NVTqx8gUTBRJE5J7K=
+j55bqQ=3D382"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why is RBI concerned over microfinance credit growth in UP and Bi=
+har?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/07/MFIsRisks_F=
+inshotsV3.jpg" alt=3D"Why is RBI concerned over microfinance credit growth =
+in UP and Bihar? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today's Finshots, we tell you why the RBI has advised mi=
+crofinance lenders to ease up on loan approvals in Uttar Pradesh and Bihar.=
+</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px soli=
+d #e3e9ed; display:block; height:1px; padding:0; position:relative; width:1=
+00%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 i=
+d=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.=
+2em">The Story</h3><p>Roopa is a small vegetable vendor in a bustling marke=
+t. She dreams of expanding her business by buying more stock (not the kind =
+you're thinking about) and perhaps setting up a proper stall.</p><p>Her big=
+gest hurdle?</p><p>Money.</p><p>Traditional banks won=E2=80=99t lend to her=
+ because she has no credit history or collateral to offer. And that=E2=80=
+=99s where Microfinance Institutions (MFIs) step in.</p><p>MFIs provide sma=
+ll unsecure or collateral-free loans to low-income folks, typically those w=
+ith <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+livemint.com%2Fnews%2Findia%2Fhousehold-income-limit-for-micro-loans-should=
+-be-raised-to-5-lakh-demand-nbfcs-report-rbi-microfinance-loan-msme-1170928=
+7149211.html/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000=
+/AE4-R_Bz9AxoSyAH3AHNkbc71oM=3D382" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">annual household earn=
+ings of =E2=82=B93 lakhs or less</a>. These loans help micro-businesses lik=
+e Roopa=E2=80=99s, get the capital they need to grow.</p><p>While that soun=
+ds great, microfinance has been growing at a breakneck speed in the states =
+of Uttar Pradesh (UP) and Bihar of late. For context, these states account =
+for over a quarter of total microfinance loans across the country. And have=
+ been among the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbusiness%2Fbanks%2Frbi-asks-microfina=
+nce-lenders-to-go-slow-in-bihar-up-12764196.html/1/010001909fe09ad5-e87fa2b=
+8-7492-40d9-8f55-cbdc73c5461d-000000/FMMBNIGk2c3jkIWNyLkYM2uK55c=3D382" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">fastest-growing states</a> in terms of Assets Under Manageme=
+nt (AUM) or the total value of loans that MFIs have disbursed since 2019. T=
+his makes sense, considering that their combined per capita incomes in FY23=
+ were about 30% lower than the national average of =E2=82=B92 lakhs, accord=
+ing to <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fp=
+ib.gov.in%2FPr/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-0000=
+00/GDIbA-k_ZZQezfpKA_YXxP7bSjE=3D382" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">official data</a> f=
+or 22 states and union territories.</p><p>But this rapid spread has caught =
+the RBI=E2=80=99s (Reserve Bank of India=E2=80=99s) eye. A few days ago, <a=
+ href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneyc=
+ontrol.com%2Fnews%2Fbusiness%2Fbanks%2Frbi-asks-microfinance-lenders-to-go-=
+slow-in-bihar-up-12764196.html/2/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-c=
+bdc73c5461d-000000/eMO4bKwG3EzOLg5FSmRB38-UDfM=3D382" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">it =
+sounded the alarm</a> about microfinance lenders moving too quickly and adv=
+ised them to ease up on loan approvals in Bihar and Uttar Pradesh.</p><p>Wh=
+y is it worried, you ask?</p><p>Let=E2=80=99s take it from the top.</p><p>A=
+fter India gained independence in 1947, most people worked in informal sect=
+ors. And banking services were limited to a privileged few. For decades, th=
+ose needing capital had to rely on local moneylenders, who often charged ex=
+orbitant interest rates, sometimes as high as 100% on small loans.</p><p>Bu=
+t <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fpubs.l=
+ib.umn.edu%2Findex.php%2Freconsidering%2Farticle%2Fview%2F574%2F568/1/01000=
+1909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/hv7JysXP2vGXuTy5cQn=
+wRWQAdfo=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">things began to take a turn</a> in the la=
+te 1980s with the rise of microfinance, thanks to the National Bank for Agr=
+iculture and Rural Development (NABARD). NABARD laid the foundation for for=
+mal microfinance operations through Self-Help Groups (SHGs). This meant tha=
+t small groups with similar economic backgrounds would pool their savings t=
+ogether and lend to others in need. This opened doors for people in rural a=
+nd semi-urban areas previously ignored by traditional banks. In short, it w=
+as a game changer.</p><p>Soon private players saw <a href=3D"https://bn9wks=
+bn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fne=
+ws%2Feconomy%2Ffinance%2Fandhra-crisis-is-now-hurting-mfis-national-interes=
+t%2Farticleshow%2F8380924.cms/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cb=
+dc73c5461d-000000/VPvvZ6V9IO_9Mc9fBQowgkjt1kw=3D382" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">micr=
+ofinance as a lucrative sector</a> and hopped onto the bandwagon. They were=
+ backed by private equity investors who poured money into their businesses.=
+ Their profit margins were great too. They borrowed from banks at annual in=
+terest rates of up to 14% and loaned them out at 24% or more. It was a win-=
+win for banks as well, since it helped them meet their targets for lending =
+to economically disadvantaged sections or what=E2=80=99s known as priority =
+sector lending.</p><p>MFIs began spreading across the country, especially i=
+n states like Maharashtra, West Bengal, Odisha, UP and Bihar.</p><p>But And=
+hra Pradesh was at the forefront, thanks to strong support from its state g=
+overnment. By 2010, over a third of the 30 million households using microcr=
+edit in India, were in Andhra Pradesh. Not just that, SKS Microfinance (lat=
+er Bharat Financial Inclusion and now <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbusiness%2Fcomp=
+anies%2Ffrom-sks-microfinance-to-indusind-a-bank-is-every-mfis-destination-=
+point-bharat-fin-ceo-2384807.html/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f5=
+5-cbdc73c5461d-000000/4dwtCMInxSUbnRVxYYyov0DECKA=3D382" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+merged with IndusInd Bank</a>), which was India=E2=80=99s largest MFI at th=
+e time and headquartered in Andhra Pradesh, became the first MFI to conduct=
+ an initial public offering in 2010. Its shares were oversubscribed, and pr=
+ices rose rapidly, signalling the golden age of microfinance.</p><p>But ben=
+eath all these developments, a storm was brewing.</p><p>Reports of people t=
+aking their own lives due to predatory loan recovery practices by commercia=
+l MFIs emerged in the state. Many borrowers struggled with high interest ra=
+tes, some as steep as 80-100%. With half of the state=E2=80=99s microfinanc=
+e portfolio in Krishna district, this became known as the Krishna Crisis.</=
+p><p>Since MFIs weren't regulated by the RBI back then, the state governmen=
+t had to step in to fix the damage. It passed something called the AP Micro=
+finance Ordinance to regulate MFIs and protect borrowers. This included man=
+dates on operational transparency and seeking government approval for new l=
+oans.</p><p>Political opposition encouraged borrowers to stop repayments, c=
+ausing chaos for MFIs. Their liquidity plummeted, banks stopped lending to =
+them, and loan collection rates dropped from 99% to 20%. Private equity fir=
+ms lost interest in funding MFIs too.</p><p>So, in effect an ordinance mean=
+t to protect borrowers, ended up harming both MFIs and those who depended o=
+n microloans. With banks requiring substantial earnings and proof of income=
+ tax returns, many of them were left with no choice but to return to privat=
+e lenders, facing high interest rates once again. And it seemed like everyt=
+hing had come full circle.</p><p>It was then that the RBI took notice and s=
+et up a committee to strengthen regulatory requirements for these MFIs, cre=
+ating a new category of Non-Banking Financial Companies Microfinance Organi=
+sations (NBFC MFIs) to ensure they were within the RBI's purview.</p><p>Cut=
+ to today, the RBI is worried that microfinance lenders in UP and Bihar mig=
+ht fall into a similar trap of massive lending to subpar borrowers.</p><p>A=
+nd you can't brush off its concerns because it's backed by some scary proof=
+. To put things into perspective, <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.crifhighmark.com%2Finsights%2Freports/1/01000=
+1909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/9mPfatWXWpI19WHRdiZ=
+aEWvpdOo=3D382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">CRIF Highmark's quarterly reports</a> on =
+microlending in India for FY24 showed that, on average, nearly 10% of micro=
+finance borrowers in UP and Bihar had loans from three or more lenders.</p>=
+<p>So you can imagine why the RBI is concerned.</p><p>But yeah, the Andhra =
+Pradesh Crisis happened because of reckless lending by MFIs. And things mig=
+ht be different this time though, as the <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2F=
+banking%2Ffinance%2Fmicrofinance-market-expands-by-a-fourth-in-fy24-with-as=
+set-quality-showing-significant-improvement%2Farticleshow%2F110877098.cms%3=
+Ffrom=3Dmdr/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/=
+QqmUs17a9Fasfqkv2y3aEZ9lxzg=3D382" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">Microfinance Instituti=
+ons Network</a> suggests that the bad loan ratio (the ratio of loans unpaid=
+ for over 90 days) for FY24 has dropped to about 8% from 9% last year.</p><=
+p>However, since this decrease might just be a slight dip, the RBI is keepi=
+ng a close watch. And you can bet that it'll step in if things start going =
+south again. Don=E2=80=99t you agree?</p><p>Until next time=E2=80=A6</p><p>=
+<em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520exp=
+lainer%2520on%2520why%2520the%2520RBI%2520has%2520asked%2520microfinance%25=
+20lenders%2520to%2520slow%2520down%2520on%2520loan%2520approvals%2520for%25=
+20borrowers%2520in%2520Uttar%2520Pradesh%2520and%2520Bihar.%2520https:%2F%2=
+Ffinshots.in%2Farchive%2Fwhy-is-the-rbi-worried-about-the-microfinance-cred=
+it-growth-in-up-and-bihar%2F/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbd=
+c73c5461d-000000/ehP1CSJcH87njYYQCcXckIk2NWE=3D382" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">Whats=
+App</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffinshots=
+.in%2Farchive%2Fwhy-is-the-rbi-worried-about-the-microfinance-credit-growth=
+-in-up-and-bihar%2F/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d=
+-000000/-PypHXgAcw2cLkALSeZuMSQ2Gp4=3D382" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> a=
+nd <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in%2Farchive%2Fwhy-is-=
+the-rbi-worried-about-the-microfinance-credit-growth-in-up-and-bihar%2F%26v=
+ia=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520the%2520RBI%2520=
+has%2520asked%2520microfinance%2520lenders%2520to%2520slow%2520down%2520on%=
+2520loan%2520approvals%2520for%2520borrowers%2520in%2520Uttar%2520Pradesh%2=
+520and%2520Bihar./1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-0=
+00000/dW-zg-MpTiih0WQK2HcIAZhcLcs=3D382" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><=
+p>=F0=9F=93=A2Finshots is also on WhatsApp Channels. Click <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.whatsapp.com%2Fchann=
+el%2F0029Va8sLgkIiRomBh4Uxs38/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f55-cb=
+dc73c5461d-000000/esMe99KxIJT12Z8x3pMUxPRRuw4=3D382" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none">here=
+</a> to follow us and get your daily financial fix in just 3 minutes.</p><!=
+--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; =
+display:block; height:1px; padding:0; position:relative; width:100%; margin=
+:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-=
+life-insurance-prices-are-about-to-increase-" style=3D"font-size:26px; font=
+-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices a=
+re About to INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"kg-ca=
+rd kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024/07/Whats=
+App-Image-2024-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"displa=
+y:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"><=
+/figure><!--kg-card-end: image--><p>A prominent insurer is set to raise the=
+ir term insurance rates in the next few weeks. This means if you don=E2=80=
+=99t secure a term plan now, your premiums could significantly go up!</p><p=
+>Here=E2=80=99s why this matters: When you purchase a term life insurance p=
+olicy, you pay a premium or a small fee each year to protect against financ=
+ial risks. In the unfortunate event of your passing, the insurance company =
+pays out a substantial sum to your family or loved ones.</p><p>The best par=
+t? By buying early, you can lock in your premiums, ensuring they're not aff=
+ected by any future rate hikes.</p><p>If you've been considering a term pla=
+n, now is the perfect time to act. To assist you in the process, our adviso=
+ry team at Ditto is here to help. Click on the <a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/010001909fe09ad5=
+-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/_5msOhlasxF7A1tSErjZbtzqguw=3D=
+382" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none">link here</a> to book a FREE call with our IRDAI-cer=
+tified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001909fe09ad5-e87fa2b8-7492-40d9-8f=
+55-cbdc73c5461d-000000/hBYBoH8jhblWIpja3fW4Yb5nP0Y=3D382" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001909fe09ad5-e87fa2b8-7492-40d=
+9-8f55-cbdc73c5461d-000000/B8z8GoltEVmX34KzKJ6lJxvQD_k=3D382" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001909f=
+e09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/00YpMqBCPQx5Ah4KfvjN3GtH=
+-uw=3D382" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F24232354-a396-4c89-800a-f65646c75a44%2F/1/010001=
+909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/U6eR9YxyAVkoBY5PctfY=
+SiNxOTI=3D382" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+909fe09ad5-e87fa2b8-7492-40d9-8f55-cbdc73c5461d-000000/V9eSavr4rpLXOExrOKYd=
+e3VjDuM=3D382" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8247456839057866832==--

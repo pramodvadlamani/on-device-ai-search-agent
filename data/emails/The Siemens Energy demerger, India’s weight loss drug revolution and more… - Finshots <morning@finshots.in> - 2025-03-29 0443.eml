@@ -1,0 +1,504 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:9017:b0:1f3:3336:da71 with SMTP id tq23csp955597pzb;
+        Fri, 28 Mar 2025 20:43:39 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHSrObsTCeAiy7mYiiKHZZ8jwjZ6k1eSVNL6MjEl75sQ693CVef6Sec7sKUF+xAzAkjWKXf
+X-Received: by 2002:ac8:5fc1:0:b0:476:fde3:8a63 with SMTP id d75a77b69052e-477ed7f6ff7mr28100881cf.33.1743219818986;
+        Fri, 28 Mar 2025 20:43:38 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1743219818; cv=none;
+        d=google.com; s=arc-20240605;
+        b=bcLghG/IDRnsnjSquYaZz20LhgdPjN4nx6iH9YNEg0NE2s0e/TMwCJXjxGHgo/tBqM
+         osVeCgwxSheU81420YKt7ZAvd/FMnJ2bYbwUifPtuofKPoe5lV2SzdXdTBR3nied/Gdc
+         Hn8vjiu7swr/GB25MLyddqzhkwyqNXITgy8ZpYqrnJ8emY9tElTsgJ7M7xW+NSt5h36o
+         JFRPvlGXrlD1oyZaAHJmpOr6w39/bUTOUDUpoxSoPy0qpB0dX605LeWQLtmeVJW9ouMz
+         WXC2hsMlxGoeq2QVz2NsTYwTJ9wiOp2n+UQdf/HxxeQAosX3R7chdjNB5kSP4Wz1+VYR
+         dhQw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=2CqmJKkWNRapom5FfcMnfrBUP1T//G8dLuLrtesSQmU=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=kqYg953nNJ6lLFM/ddtyYOSLGJzCQ65jAbMAGSU8RiO0j6Rq/YRAVB0gu8l3cttDO3
+         ng+4g0THQs5lspFuozrK3bxO+BTUsaN3KGYDmbXBqpR+pzzpcynIIjD0bkodEKfRI0dJ
+         TPrl6V2sWYSBj3+H0CBpi/GbA0hT+w1zTz/o+8yBni1ZlwhgDSG0rTyKlaxgE8LcqjER
+         1eqh6YjZFMyMvxAKBRhNRlF4TIZqyjoPBHKxF+4Mw6hltj5DuGRVVFXwXiTIGASIqaKs
+         1W65i4SHFnMuKO8yR5xrK8K5uEMdxTMGo4RQPTfP44ujedSnAf/JbON0pkzxvqNmKZGX
+         qaxQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=DIqTESoi;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Nj8nuTlf;
+       spf=pass (google.com: domain of 01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) smtp.mailfrom=01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@mailer.finshots.in
+Return-Path: <01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@mailer.finshots.in>
+Received: from a10-204.smtp-out.amazonses.com (a10-204.smtp-out.amazonses.com. [54.240.10.204])
+        by mx.google.com with ESMTPS id d75a77b69052e-477831af478si27495061cf.670.2025.03.28.20.43.38
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 28 Mar 2025 20:43:38 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) client-ip=54.240.10.204;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=DIqTESoi;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Nj8nuTlf;
+       spf=pass (google.com: domain of 01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@mailer.finshots.in designates 54.240.10.204 as permitted sender) smtp.mailfrom=01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1743219818;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=PyLvw4IwsamsW4p21VRwgkTGfPX3Dp7dRJuBbYHu0iw=;
+	b=DIqTESoi6Ps9EoSKTkD3UrxNQMl6KPVWtNeU6mHEGQzF9x4rnmPFX7exSq6II6Zn
+	n4dRYQd6hewRqQZ3n1vnhzpVY6Kah7NIbPbMlkJETaw+h81/wmmIO72PccoMkofQOFI
+	yW/Xh9SkBOke+343Gzm41weRMWAp75OX1Gh+yUhI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1743219818;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=PyLvw4IwsamsW4p21VRwgkTGfPX3Dp7dRJuBbYHu0iw=;
+	b=Nj8nuTlfGf3qcl8zt8mTGk/klxQHijsJ/siXkdy2lo/SqkesEAvzWldOo+cAYUm2
+	DjZsCDnt0b+IJXQKClrovzsEMZkbFwJrd8h2PIdEAPMNglpnyG1lwNifTKCQnQxl1v/
+	4d9Jpp6PEM7EG2nYISSyit7bnFHfFlt8blqPZpVk=
+Content-Type: multipart/alternative;
+ boundary="===============4767989073247778299=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?The_Siemens_Energy_demerger=2C_India=E2=80=99s_weight_loss_drug_re?=
+ =?utf-8?q?volution_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 29 Mar 2025 03:43:38 +0000
+Message-ID: <01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.29-54.240.10.204
+
+--===============4767989073247778299==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In this week’s wrap-up, we discuss how Eli Lilly’s weight loss and diabetes drug could reshape healthcare in India, the side effects of Trump’s tariffs, why dating apps are struggling to grow business, how tyre recycling problems are fuelling an environmental crisis in India and finally, how GPT-4o could potentially change the world of design.
+
+And in this week’s markets edition, we break down the Siemens Energy India demerger. Click here to read the full markets story.
+
+But before we begin… We’re on the lookout for a Financial Writer!
+
+If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads.
+
+If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+Now, let’s dive into what we wrote over the week…
+
+
+Can India afford the weight-loss and diabetes drug revolution?
+
+What if you could lose 5 to 10 kilos in just a few weeks? Sounds exciting, right?
+
+Well, last week, American pharma giant Eli Lilly made waves by launching Tirzepatide (brand name Mounjaro) in India, a powerful new drug that helps with both diabetes and weight loss. And with over 100 million Indians living with diabetes and another 70 million battling obesity, this could be a game changer.
+
+But there’s a catch. Managing these conditions with the drug could set patients back by a whopping ₹2 lakhs a year. That’s a steep price to pay.
+
+So then how does this weight loss revolution actually hold promise for Indian patients? Find out in our Monday’s newsletter.
+
+
+Trump wants European eggs, but what about tariffs?
+
+The US president is in awe of tariffs. And soon after he took office, he slapped a slew of tariffs on almost all of his major trading partners, including the European Union (EU). And in response, the EU imposed retaliatory tariffs on the US. So yes, it’s a full-blown tariff war. “You tax our imports? Guess what? We tax your products. We’re even now.”
+
+However, as great an economic tool as tariffs might seem at first, they have always backfired. And history is proof.
+
+So, in our Tuesday story, we break down the unintended costs that economies bear in these tariff wars. You can read it here.
+
+
+Why are dating apps struggling?
+
+When Bumble, the dating app, went public in 2021, its market capitalisation hit $13 billion on the first day of trading.
+
+But if you had invested in Bumble back then, thinking that online dating was the next big thing, that investment would be worth peanuts today. And why’s that, you ask?
+
+Well, because the dating app business isn’t exactly swiping right on growth anymore. Weaker than expected earnings have sent stocks of companies like Match Group, the parent of Tinder, Hinge, OKCupid and more, tumbling nearly 80% from their 2021 peak.
+
+So, what’s going wrong in the world of dating apps? We break it down in Wednesday’s newsletter.
+
+
+UK’s waste tyres fueling a crisis in India?
+
+Nearly half of the UK’s scrap tyres, or what you call end-of-life tyres (ELTs), end up in India for recycling. 
+
+All good till here. However, the problem starts when these waste tyres find their way into illegal, unlicensed pyrolysis plants that are burgeoning in numerous parts of the country.
+
+In these makeshift plants, tyres are heated in an oxygen-free environment, releasing a cocktail of toxins that are highly carcinogenic. 
+
+And guess what? The UK’s regulations for exporting these worn-out tyres are extremely lax. Pyrolysis plant owners extract oil by recycling these tyres from the UK, and the UK exporters make a fair amount of money out of the deal.
+
+So yes, people engaging in this trade are having a good time earning decent amounts of money, while the labourers working in these plants and the nearby environment suffer beyond repair. 
+
+You can read Thursday’s newsletter to understand why this needs to stop immediately and what the Indian government is doing about it.
+
+
+OpenAI’s new AI model just made everyone a designer overnight
+
+Imagine creating beautiful visuals simply by describing them in plain language — no more complicated tools, no more waiting for graphic designers to send drafts back and forth, and no more complaining. It’s kind of the ultimate dream, and despite massive advancements in AI, we’ve always seemed to be just out of reach. 
+
+However, OpenAI’s latest image generation model (4o) changes this. It has probably brought us within touching distance of the promised land, if not directly into it. For context, it can create photorealistic images, understands context and it’s turned everyone into an overnight designer.
+
+But does this mean professional designers are about to lose their edge? We break it down in Friday’s newsletter.
+
+Liked this wrapup?
+
+Don’t forget to share it on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============4767989073247778299==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/cHhIlciY-GuLr5T4589lf=
+Y28Yrg=3D419"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Siemens Energy demerger, India=E2=80=99s weight loss drug rev=
+olution and more=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/weekly-wrap=
+up4--3-.jpg" alt=3D"The Siemens Energy demerger, India=E2=80=99s weight los=
+s drug revolution and more=E2=80=A6 | Finshots Daily Newsletter" style=3D"w=
+idth:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>In this week=E2=80=99s wrap-up, we discuss how Eli Lilly=E2=80=
+=99s weight loss and diabetes drug could reshape healthcare in India, the s=
+ide effects of Trump=E2=80=99s tariffs, why dating apps are struggling to g=
+row business, how tyre recycling problems are fuelling an environmental cri=
+sis in India and finally, how GPT-4o could potentially change the world of =
+design.</p><p>And in this week=E2=80=99s markets edition, we break down the=
+ Siemens Energy India demerger. <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fdecoding-the-siemens-energy=
+-india-demerger-siemens-ag%2F/1/01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad=
+697442b52a-000000/mMYW3dd6MdRq8bQ33QhgxbZCj5s=3D419" rel=3D"noreferrer" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">Click here</a> to read the full markets story.</p><p><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">But before we begin=E2=80=A6 We=
+=E2=80=99re on the lookout for a Financial Writer!</em></p><p><em style=3D"=
+color:color(var(--darkgrey) l(-5%))">If you love finance and have a knack f=
+or storytelling, this is your chance to join Finshots. We simplify business=
+ and finance for 5,00,000+ readers every day, and now, we=E2=80=99re lookin=
+g for someone who can break down market trends, economic policies and busin=
+ess stories into crisp, engaging reads.</em></p><p><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">If this sounds like you, or you know someone who=
+=E2=80=99d be perfect for the role, </em><a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs%2FQ8NLuVui6=
+Odo%2Ffinancial-writer%3Fref=3Dfinshots.in/1/01000195dfff7fde-6f89eb20-040d=
+-4ad9-b769-ad697442b52a-000000/8ULMflgtpS8uobMyfkIifKkwv8o=3D419" rel=3D"no=
+follow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+><u>apply here</u></em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+"> or share it with them.</em></p><p>Now, let=E2=80=99s dive into what we w=
+rote over the week=E2=80=A6</p><hr style=3D"border:0; border-top:1px solid =
+#e3e9ed; display:block; height:1px; padding:0; position:relative; width:100=
+%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"can-india-afford-th=
+e-weight-loss-and-diabetes-drug-revolution" style=3D"font-size:26px; font-w=
+eight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgre=
+y) l(-5%))">Can India afford the weight-loss and diabetes drug revolution?<=
+/strong></h3><p>What if you could lose 5 to 10 kilos in just a few weeks? S=
+ounds exciting, right?</p><p>Well, last week, American pharma giant Eli Lil=
+ly made waves by launching Tirzepatide (brand name Mounjaro) in India, a po=
+werful new drug that helps with both diabetes and weight loss. And with ove=
+r 100 million Indians living with diabetes and another 70 million battling =
+obesity, this could be a game changer.</p><p>But there=E2=80=99s a catch. M=
+anaging these conditions with the drug could set patients back by a whoppin=
+g =E2=82=B92 lakhs a year. That=E2=80=99s a steep price to pay.</p><p>So th=
+en how does this weight loss revolution actually hold promise for Indian pa=
+tients? Find out in our <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Ffinshots.in%2Farchive%2Fcan-india-afford-the-weight-loss-an=
+d-diabetes-drug-revolution%2F/1/01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad=
+697442b52a-000000/MZTj0MI_ZmgUvRX0SfyWVW1qcZg=3D419" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>M=
+onday=E2=80=99s newsletter</u></a>.</p><h3 id=3D"trump-wants-european-eggs-=
+but-what-about-tariffs" style=3D"font-size:26px; font-weight:700; margin:0.=
+5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">Trump wa=
+nts European eggs, but what about tariffs?</strong></h3><p>The US president=
+ is in awe of tariffs. And soon after he took office, he slapped a slew of =
+tariffs on almost all of his major trading partners, including the European=
+ Union (EU). And in response, the EU imposed retaliatory tariffs on the US.=
+ So yes, it=E2=80=99s a full-blown tariff war. =E2=80=9CYou tax our imports=
+? Guess what? We tax your products. We=E2=80=99re even now.=E2=80=9D</p><p>=
+However, as great an economic tool as tariffs might seem at first, they hav=
+e always backfired. And history is proof.</p><p>So, in our Tuesday story, w=
+e break down the unintended costs that economies bear in these tariff wars.=
+ You can read it <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Ffinshots.in%2Farchive%2Ftrump-wants-european-eggs-but-what-about-t=
+ariffs%2F/1/01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/Ol=
+_lOstCpfiq8KwhUZH4kv3LXyQ=3D419" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>here</u></a>.</p><h3 =
+id=3D"why-are-dating-apps-struggling" style=3D"font-size:26px; font-weight:=
+700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-=
+5%))">Why are dating apps struggling?</strong></h3><p>When Bumble, the dati=
+ng app, went public in 2021, its market capitalisation hit $13 billion on t=
+he first day of trading.</p><p>But if you had invested in Bumble back then,=
+ thinking that online dating was the next big thing, that investment would =
+be worth peanuts today. And why=E2=80=99s that, you ask?</p><p>Well, becaus=
+e the dating app business isn=E2=80=99t exactly swiping right on growth any=
+more. Weaker than expected earnings have sent stocks of companies like Matc=
+h Group, the parent of Tinder, Hinge, OKCupid and more, tumbling nearly 80%=
+ from their 2021 peak.</p><p>So, what=E2=80=99s going wrong in the world of=
+ dating apps? We break it down in <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-are-dating-apps-strug=
+gling-tinder-bumble-okcupid-hinge-plentyoffish-match-grindr%2F/1/01000195df=
+ff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/YM7-GOAxThztUpVfYOvpefka=
+kFA=3D419" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>Wednesday=E2=80=99s newsletter</u></a>.</p>=
+<h3 id=3D"uk%E2%80%99s-waste-tyres-fueling-a-crisis-in-india" style=3D"font=
+-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">UK=E2=80=99s waste tyres fueling a crisis in =
+India?</strong></h3><p>Nearly half of the UK=E2=80=99s scrap tyres, or what=
+ you call end-of-life tyres (ELTs), end up in India for recycling.=C2=A0</p=
+><p>All good till here. However, the problem starts when these waste tyres =
+find their way into illegal, unlicensed pyrolysis plants that are burgeonin=
+g in numerous parts of the country.</p><p>In these makeshift plants, tyres =
+are heated in an oxygen-free environment, releasing a cocktail of toxins th=
+at are highly carcinogenic.=C2=A0</p><p>And guess what? The UK=E2=80=99s re=
+gulations for exporting these worn-out tyres are extremely lax. Pyrolysis p=
+lant owners extract oil by recycling these tyres from the UK, and the UK ex=
+porters make a fair amount of money out of the deal.</p><p>So yes, people e=
+ngaging in this trade are having a good time earning decent amounts of mone=
+y, while the labourers working in these plants and the nearby environment s=
+uffer beyond repair.=C2=A0</p><p>You can read <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fuk-waste-tyre=
+s-fueling-crisis-india-elt-pyrolysis%2F/1/01000195dfff7fde-6f89eb20-040d-4a=
+d9-b769-ad697442b52a-000000/W_7rV_tUaUvEqLT8syCOPHicNKw=3D419" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>Thursday=E2=80=99s newsletter</u></a> to understand why this needs=
+ to stop immediately and what the Indian government is doing about it.</p><=
+h3 id=3D"openai%E2%80%99s-new-ai-model-just-made-everyone-a-designer-overni=
+ght" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><stron=
+g style=3D"color:color(var(--darkgrey) l(-5%))">OpenAI=E2=80=99s new AI mod=
+el just made everyone a designer overnight</strong></h3><p>Imagine creating=
+ beautiful visuals simply by describing them in plain language =E2=80=94 no=
+ more complicated tools, no more waiting for graphic designers to send draf=
+ts back and forth, and no more complaining. It=E2=80=99s kind of the ultima=
+te dream, and despite massive advancements in AI, we=E2=80=99ve always seem=
+ed to be just out of reach.=C2=A0</p><p>However, OpenAI=E2=80=99s latest im=
+age generation model (4o) changes this. It has probably brought us within t=
+ouching distance of the promised land, if not directly into it. For context=
+, it can create photorealistic images, understands context and it=E2=80=99s=
+ turned everyone into an overnight designer.</p><p>But does this mean profe=
+ssional designers are about to lose their edge? We break it down in <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fa=
+rchive%2Fopenai-new-ai-model-just-made-everyone-a-designer-overnight-ghibli=
+%2F/1/01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/iJ7Qo6DO=
+APMr1oEhNaqFUjwe4qw=3D419" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>Friday=E2=80=99s newsletter=
+</u></a>.</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Liked thi=
+s wrapup?</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=
+=E2=80=99t forget to share it on </em><a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DHow%2520Eli%=
+2520Lilly%25E2%2580%2599s%2520weight%2520loss%2520and%2520diabetes%2520drug=
+%2520could%2520reshape%2520healthcare%2520in%2520India%252C%2520the%2520sid=
+e%2520effects%2520of%2520Trump%25E2%2580%2599s%2520tariffs%2520and%2520more=
+%2520in%2520our%2520weekly%2520wrapup.%2520https%253A%252F%252Ffinshots.in%=
+252Farchive%252Fsiemens-energy-india-demerger-india-weight-loss-drug-eli-li=
+lly-trump-tariffs-europe-eggs-dating-apps-tinder-bumble-uk-tyres-openai-ghi=
+bli-gpt-4o/1/01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/o=
+16222uisV6UxqIOGgy-WY1cm-o=3D419" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhtt=
+ps:%2F%2Ffinshots.in%2Farchive%2Fsiemens-energy-india-demerger-india-weight=
+-loss-drug-eli-lilly-trump-tariffs-europe-eggs-dating-apps-tinder-bumble-uk=
+-tyres-openai-ghibli-gpt-4o/1/01000195dfff7fde-6f89eb20-040d-4ad9-b769-ad69=
+7442b52a-000000/WqipkjnwtE2Izv6eTKxi1-NJ1Y0=3D419" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3D=
+https:%2F%2Ffinshots.in%2Farchive%2Fsiemens-energy-india-demerger-india-wei=
+ght-loss-drug-eli-lilly-trump-tariffs-europe-eggs-dating-apps-tinder-bumble=
+-uk-tyres-openai-ghibli-gpt-4o%26via=3Dfinshots%26text=3DHow%2520Eli%2520Li=
+lly%25E2%2580%2599s%2520weight%2520loss%2520and%2520diabetes%2520drug%2520c=
+ould%2520reshape%2520healthcare%2520in%2520India%252C%2520the%2520side%2520=
+effects%2520of%2520Trump%25E2%2580%2599s%2520tariffs%2520and%2520more%2520i=
+n%2520our%2520weekly%2520wrapup./1/01000195dfff7fde-6f89eb20-040d-4ad9-b769=
+-ad697442b52a-000000/wnUhdYlSU76U2gU6yhQLKeR9ukk=3D419" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-t=
+op:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relati=
+ve; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"only-1=
+7-of-millennials-have-a-term-plan%E2%9D%97" style=3D"font-size:26px; font-w=
+eight:700; margin:0.5em 0 0.2em">Only 17% of millennials have a term plan=
+=E2=9D=97</h3><p>Here=E2=80=99s why getting a term plan early can do wonder=
+s for you &amp; your family:</p><p>=E2=9C=85<strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))">Protection</strong>: Simply put, term insurance is w=
+here you pay a small amount of money in exchange for a large amount of prot=
+ection. This protection usually kicks in in the event the policyholder pass=
+es away.</p><p>But not just that, if you ever develop a critical illness (e=
+g. cancer) and have to quit your job, a term plan can give you a lump sum a=
+mount to make up for the lost income.</p><p>=E2=9C=85<strong style=3D"color=
+:color(var(--darkgrey) l(-5%))">Secure Your Parents</strong>: As your paren=
+ts near retirement, they may start to rely on your income. And so, a term p=
+lan will give you peace knowing that they'll be financially supported even =
+in your absence.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey=
+) l(-5%))">Low Premiums Forever</strong>: A term plan of =E2=82=B91 crore w=
+ill cost you much lower premiums at 25 years than at 35. You can even get a=
+ =E2=82=B91 crore cover for as little as =E2=82=B910,000 a year if you are =
+young and healthy. Plus, once these premiums are locked in, they remain the=
+ same throughout the term!</p><p>So don=E2=80=99t delay it! As they say, =
+=E2=80=9CThe best time to buy term insurance was yesterday; the next best t=
+ime is today.=E2=80=9D</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fditto.sh%2F06jff6%3Fref=3Dfinshots.in/1/01000195dfff7f=
+de-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/KHvuRoTQa-aCoFw4t_oOvvC9aj0=
+=3D419" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">Click here to book a FREE call</=
+a>=C2=A0with Ditto Insurance=E2=80=99s certified advisors and get your pers=
+onalised term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195dfff7fde-6f89eb20-040d-4ad9-b7=
+69-ad697442b52a-000000/yiyw3wosSZm1uayYUw2K3TL2F4k=3D419" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195dfff7fde-6f89eb20-040d-4ad=
+9-b769-ad697442b52a-000000/nA1YTIqFRYxDWhiJdsNnyHt37SE=3D419" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000195df=
+ff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/u8osatKlMx_zB1DCmnX41vJr=
+qaA=3D419" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fb83a7dce-8ad7-4c55-bed4-f8749e4cf336%2F/1/010001=
+95dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/nAuMvGdzUV0MmZEgE-aI=
+VFGFyKE=3D419" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95dfff7fde-6f89eb20-040d-4ad9-b769-ad697442b52a-000000/QZRBCHb2MPxxcJZFk17t=
+OlVwTtw=3D419" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4767989073247778299==--

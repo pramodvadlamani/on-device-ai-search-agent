@@ -1,0 +1,527 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12ce:b0:1f3:3336:da71 with SMTP id v14csp1447361pzg;
+        Sun, 20 Apr 2025 20:41:57 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFEbMtO66joP+DoNgn46y4KQnGg0B+7esx+uEXx8RSJVPnbS7P5oMrxp2I45MVigWOlrm1y
+X-Received: by 2002:a05:620a:1727:b0:7c5:3cf6:782b with SMTP id af79cd13be357-7c92805fb73mr2219873885a.54.1745206917562;
+        Sun, 20 Apr 2025 20:41:57 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1745206917; cv=none;
+        d=google.com; s=arc-20240605;
+        b=GNF5gGtTVyv43mY8QwNT+6x6ogTg3YK/It2sAn6Q4OKfBihuvpRw9SCfUmQInTgkDV
+         YBwPRqqfwtXLiZsPURb6u9Nq+ccZCRV7S+z2y0pZeyQDUi5+t4CruBTwiyzjYt6STVul
+         3i/H2v9XD0qu/ODi4Tllj0ayMhbMYrltnW6pcLUGTlgYTu1pF70/vaWb27bO/6GPVpkI
+         37rTXmj8oZokm8GG1E58F6R45RuoRAp84VCPH3RcW++03kQpGSMejUmY2o9aJsyxjdWR
+         MjJYVg8r0DteKYNyQhB2aAQLnmC0kmQernL/5lgzUejQHK9B2boO2fbKworcG9XRoa1Y
+         pmiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=2qwwsZwukE1BYAOmAQ5dEc0tdrgSyQXmRC2VfQCApoM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=E4HICxZtMo6mOXvYuy7uHUU6vTYSFwxFdSIWbpcpYP0I8rQlTJZPhlvH7t27/PFVWK
+         gS6p6zuJPhvr4W6JaVhMqV0UiE23c37maaiOHM/c6Wy+61d1l7pcabGLlHAvFPuT5Um9
+         asD8IIoC2ADAm4Jeex4Fj5e2VB5tW0NDtvwh36Cj857D0hpcLJ0sl4YHYRuQmleFagIr
+         bZbDO/bEEUCkJVZzTQzmJ1P1UD5bQQaLFFLy1ks/1JLcBkGKMzssUm2MKf2Ny51DBHk7
+         DRpImjO0yeEt2zDaMduERgRPD3owaerTgPqLxZvcRo/GUO+o/I8lfqrtHuZf1qIQ63/9
+         RSWw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=aBFeWAPr;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=WD1qwO1Y;
+       spf=pass (google.com: domain of 0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@mailer.finshots.in designates 54.240.11.58 as permitted sender) smtp.mailfrom=0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@mailer.finshots.in
+Return-Path: <0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@mailer.finshots.in>
+Received: from a11-58.smtp-out.amazonses.com (a11-58.smtp-out.amazonses.com. [54.240.11.58])
+        by mx.google.com with ESMTPS id af79cd13be357-7c925ba3499si818388485a.393.2025.04.20.20.41.57
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Apr 2025 20:41:57 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@mailer.finshots.in designates 54.240.11.58 as permitted sender) client-ip=54.240.11.58;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=aBFeWAPr;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=WD1qwO1Y;
+       spf=pass (google.com: domain of 0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@mailer.finshots.in designates 54.240.11.58 as permitted sender) smtp.mailfrom=0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1745206917;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=ZRW7eYPaWeg0rxXTozNP2W23M4IUn33fjp5nbWAjL8s=;
+	b=aBFeWAPr4U2KsEGwbl09WEmaKpaLCL7rMkrl+OwODqwJV37o4goy0p2j+TB7ilgh
+	URLR74Kx1LZQ/ChE+RDhsgT4oAYR75eVTzkF/Lv5/5JuvPsudHdEFBjtQ8Z8rxLniCn
+	pOv2YlHuAIKyctSdibv2Q2OcDpFjseTdOGmrkAtU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1745206917;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=ZRW7eYPaWeg0rxXTozNP2W23M4IUn33fjp5nbWAjL8s=;
+	b=WD1qwO1YYMcMjJP8kwQmRavjYQobKyHcJVInUsqXKHnKMhpS9nIJr9FO/rzE5PLy
+	aUL9enagZ8qRmXamQAKAIhvLtPQviXGPQSFeSMkRa+C7M/1ssf9kGAnLeQJOq36FgGZ
+	5cxjhn/yEsnG/yjAhS2CVIC00lWmBM5ivWMO5u9Y=
+Content-Type: multipart/alternative;
+ boundary="===============7748961501435866288=="
+MIME-Version: 1.0
+Subject: Will appliance subscriptions work in India?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 21 Apr 2025 03:41:57 +0000
+Message-ID: <0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.21-54.240.11.58
+
+--===============7748961501435866288==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you if the big bet on appliance subscriptions could be viable in India.
+
+
+The Story
+
+A few days ago, Bloomberg ran an interesting story about LG and Samsung trying to pull off a Netflix-style model for home appliances.
+
+The idea is simple. Pay a monthly fee, get the latest fridge, washing machine or microwave and when you’re bored or want something fancier, swap it for a newer model. No long-term commitment. No big upfront cost.
+
+And in South Korea, this appliance subscription business has taken off for LG. In 2024 alone, it pulled in nearly ₩2 trillion (about ₹12,000 crores). That’s a massive 75% jump from the year before.
+
+But here’s what really caught our eye. Subscriptions still made up just 4% of LG’s annual revenue in its consumer electronics business. Which means there’s a long road ahead. And that’s probably why LG has already launched this service in Malaysia, Taiwan and India, with plans to expand further in other Asian countries. Samsung has jumped onto the bandwagon too. 
+
+And that got us thinking. Can this idea really click in India, with people subscribing to a fridge or a washing machine just like they do to Netflix or JioHotstar?
+
+If you go by LG’s own pitch, there’s plenty of room for growth here. In its Draft Red Herring Prospectus (DRHP) filed in December 2024 for a potential ₹15,000 crore IPO, it made a solid case.
+
+For starters, India’s appliance rental and subscription market was already worth ₹8,300 crores in 2023. And if things go well, it could nearly triple to ₹29,000 crores by 2028, growing at 28% a year. And according to LG, it’s being driven by three simple things.
+
+One, urban lifestyle changes. India’s cities are swelling with young professionals who love flexible living. For them, renting appliances makes sense. No lugging heavy fridges around. No selling off an old washing machine on OLX. Just easy, on-demand upgrades.
+
+Two, it’s financially smarter because let’s face it, appliances are expensive. Subscriptions take away the pain of big upfront costs and even repairs.
+
+And finally, rising incomes mean rising expectations. As India’s middle class grows, so does its appetite for premium, fancy appliances. Subscriptions make it easier to access these without blowing up your budget.
+
+And honestly, LG’s optimism doesn’t seem misplaced, especially if you look at how India’s appliance rental startups have shaped up over the years. 
+
+Take Rentomojo, for instance. It started off as a furniture rental platform but soon branched into electronics, appliances and even e-scooters. Appliances quickly became its biggest revenue driver, contributing 40% to sales. By FY23, it turned profitable with ₹6 crores in profits and grew revenue by 22% to ₹121 crores. FY24 was even better. Revenues jumped 60%, and profits soared 267%! Cityfurnish, another player in the same game, has also been on a steady growth track, with rising revenues and shrinking losses.
+
+So yeah, it does feel like there’s a solid case for this model.
+
+But that’s only one side of the story. When you flip the glass around, you’ll see that there are plenty of hurdles LG will need to clear if it wants to crack India’s underpenetrated and tricky appliance subscription market. Because while the subscription economy might sound shiny on paper, the numbers sometimes hide what’s really happening underneath.
+
+Let’s put it this way. In 2024, India’s OTT (over the top) penetration hit 40% or about 55 crore people. That’s a one third jump from 2023. But here’s the catch. Only 20% actually paid for subscriptions. And that number barely budged from the year before. Now sure, streaming and appliances aren’t the same thing, but it reveals something crucial. Indian consumers are value conscious. They’d rather pay when they need something, than stay subscribed and keep paying for something they might not use continuously.
+
+And if that’s how it is with software subscriptions, it’s an even bigger problem for hardware or appliance subscriptions, especially in a country as massive and diverse as India.
+
+Logistics is a monster. If a business is renting out bulky appliances, there’s going to be a flurry of returns and deliveries happening every single day. Imagine 100 customers sending back used fridges, washing machines and ovens daily. These need to be picked up, stored, cleaned and fixed before they can head out again. And if that chain breaks, like if a fridge arrives dented or a washing machine doesn’t work right, it can ruin the whole customer experience.
+
+We’ve already seen this in the furniture rental space. Startups like Rentomojo and Furlenco promised furniture that’s ‘as good as new’, but customers often ended up with scratched beds, wobbly tables and broken sofas. Now apply that same risk to appliances, where reliability is non-negotiable and it’s a full blown headache.
+
+That risk is even higher because, as The Ken puts it nicely,
+
+...consumers are less likely to care for something they don’t own. And with the target cohort being that of young bachelors, it is common to find cigarette burns and food spills that need the entire upholstery to be changed.
+
+And if that’s the ‘subscription experience’, people will drop off faster than you can say Netflix.
+
+Then there’s the matter of competition. And one big player here is co-living spaces. These setups have taken off in Indian metros because they’re super convenient and often cheaper than renting an apartment and setting it up yourself. A Stanza Living room in Bengaluru’s Koramangala for example, costs around ₹20,000 a month including meals, electricity, Wi-Fi and housekeeping.
+
+Now compare that to renting an unfurnished apartment for the same price. You’ll probably have to cough up a six-month security deposit, spend extra on furniture and appliances, whether you buy or rent them, and deal with additional housekeeping expenses. So, for a lot of youngsters moving to a new city, a co-living space feels like a no brainer. And that naturally shrinks the room for the appliance rental market to grow.
+
+Also, let’s be honest, this market is pretty narrow. Appliance subscriptions mostly make sense in tier 1 cities where people move around for work. In tier 2, tier 3 towns and smaller places, it gets tricky. People there aren’t necessarily chasing the latest high end gadgets. And here’s the thing. Buying appliances has become a lot more affordable too. Almost every retailer offers easy EMIs now, along with festive discounts and cashback deals that soften the upfront cost. So, owning something decent doesn’t feel like a financial burden anymore.
+
+And if you’re thinking, “Okay, but owning stuff is a hassle when you have to move”, well, renting or subscribing hasn’t exactly cracked that problem either. Appliance rental startups have had their fair share of complaints, from delayed pickups that sometimes stretch for months, to early-return penalties like charging a full month’s rent if you want to end your plan. So people naturally think, “If I have to deal with all this anyway, why not just own it?”
+
+That said, LG might have a shot if it plays its cards right. The company’s already a heavyweight in India’s electronics and appliances space, with over 25% market share in categories like washing machines, fridges, microwaves, TVs and water purifiers. Plus, with a potential IPO in the pipeline, it’s got the capital muscle to back its ambitions. If it can pump resources into streamlining logistics, fixing the customer experience and making subscriptions genuinely hassle free, it might carve out a niche, at least in India’s metro cities.
+
+Whether they pull it off or not… well, we’ll just have to wait and see.
+
+But until then, appliance subscriptions in India will remain a cool idea on paper.
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============7748961501435866288==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/oOckeTXwChUWle9Ox3kok=
+w_ipp4=3D422"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Will appliance subscriptions work in India?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/appliance-s=
+ubscriptions.jpg" alt=3D"Will appliance subscriptions work in India? | Fins=
+hots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you if the big bet on appliance subscriptions cou=
+ld be viable in India.</em></p><hr style=3D"border:0; border-top:1px solid =
+#e3e9ed; display:block; height:1px; padding:0; position:relative; width:100=
+%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D=
+"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><p>A =
+few days ago, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.bloomberg.com%2Fnews%2Fnewsletters%2F2025-04-11%2Flg-and-samsung-=
+are-pioneering-the-netflix-model-for-home-appliances/1/0100019656703811-5e2=
+6457e-a359-473a-9e27-fb5f136e902d-000000/jmvmPB9Wcv1DeUNmZq5jJm9wXqQ=3D422"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>Bloomberg</u></a> ran an interesting story about LG a=
+nd Samsung trying to pull off a Netflix-style model for home appliances.</p=
+><p>The idea is simple. Pay a monthly fee, get the latest fridge, washing m=
+achine or microwave and when you=E2=80=99re bored or want something fancier=
+, swap it for a newer model. No long-term commitment. No big upfront cost.<=
+/p><p>And in South Korea, this appliance subscription business has taken of=
+f for LG. In 2024 alone, it pulled in nearly =E2=82=A92 trillion (about =E2=
+=82=B912,000 crores). That=E2=80=99s a massive 75% jump from the year befor=
+e.</p><p>But here=E2=80=99s what really caught our eye. Subscriptions still=
+ made up just <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fasia.nikkei.com%2FBusiness%2FElectronics%2FLG-to-offer-appliance-subs=
+criptions-in-Thailand-India-in-service-shift/1/0100019656703811-5e26457e-a3=
+59-473a-9e27-fb5f136e902d-000000/wNxyg0GpzK7rwSM1u50_wnsiE0k=3D422" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>4%</u></a> of LG=E2=80=99s annual revenue in its consumer e=
+lectronics business. Which means there=E2=80=99s a long road ahead. And tha=
+t=E2=80=99s probably why LG has already launched this service in Malaysia, =
+Taiwan and <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Feconomictimes.indiatimes.com%2Findustry%2Fcons-products%2Fdurables%2Find=
+ian-unit-of-lg-electronic-launches-new-appliance-rental-business%2Farticles=
+how%2F116105754.cms%3Ffrom=3Dmdr/1/0100019656703811-5e26457e-a359-473a-9e27=
+-fb5f136e902d-000000/P_yK9u0-Ae3WbXjdqEjjrZ2WIv8=3D422" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>India</u></a>, with plans to expand further in other Asian countries. Sam=
+sung has jumped onto the bandwagon too.=C2=A0</p><p>And that got us thinkin=
+g. Can this idea really click in India, with people subscribing to a fridge=
+ or a washing machine just like they do to Netflix or JioHotstar?</p><p>If =
+you go by LG=E2=80=99s own pitch, there=E2=80=99s plenty of room for growth=
+ here. In its Draft Red Herring Prospectus (<a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:AP=
+:592512e9-0095-4ce9-b18a-b6b3bfa51c80/1/0100019656703811-5e26457e-a359-473a=
+-9e27-fb5f136e902d-000000/x9RumhPrdOFwt6IOW4ctDia1zq0=3D422" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>DRHP</u></a>) filed in December 2024 for a potential =E2=82=B915,000=
+ crore IPO, it made a solid case.</p><p>For starters, India=E2=80=99s appli=
+ance rental and subscription market was already worth =E2=82=B98,300 crores=
+ in 2023. And if things go well, it could nearly triple to =E2=82=B929,000 =
+crores by 2028, growing at 28% a year. And according to LG, it=E2=80=99s be=
+ing driven by three simple things.</p><p>One, urban lifestyle changes. Indi=
+a=E2=80=99s cities are swelling with young professionals who love flexible =
+living. For them, renting appliances makes sense. No lugging heavy fridges =
+around. No selling off an old washing machine on OLX. Just easy, on-demand =
+upgrades.</p><p>Two, it=E2=80=99s financially smarter because let=E2=80=99s=
+ face it, appliances are expensive. Subscriptions take away the pain of big=
+ upfront costs and even repairs.</p><p>And finally, rising incomes mean ris=
+ing expectations. As India=E2=80=99s middle class grows, so does its appeti=
+te for premium, fancy appliances. Subscriptions make it easier to access th=
+ese without blowing up your budget.</p><p>And honestly, LG=E2=80=99s optimi=
+sm doesn=E2=80=99t seem misplaced, especially if you look at how India=E2=
+=80=99s appliance rental startups have shaped up over the years.=C2=A0</p><=
+p>Take Rentomojo, for instance. It started off as a furniture rental platfo=
+rm but soon branched into electronics, appliances and even e-scooters. Appl=
+iances quickly became its biggest revenue driver, contributing <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2FC=
+ompanies%2F2MdhS5my6IZYkIXaF249fP%2FFrom-furniture-rental-to-a-leasing-comp=
+any-The-story-of-Ren.html/1/0100019656703811-5e26457e-a359-473a-9e27-fb5f13=
+6e902d-000000/A1inLmj5m1uMsSsiY_x6KQbW5KY=3D422" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>40%</=
+u></a> to sales. By FY23, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.livemint.com%2Findustry%2Fretail%2Frent-vs-buy-why-st=
+artups-failed-to-shake-up-the-furniture-rental-market-11718884337401.html/1=
+/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/eE-V4hsQ5Usgg=
+SKHLshriybk7PY=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>it turned profitabl</u></a>e wit=
+h =E2=82=B96 crores in profits and grew revenue by 22% to =E2=82=B9121 cror=
+es. FY24 was even better. Revenues jumped 60%, and profits soared <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fentrackr.com%2F=
+2024%2F10%2Frentomojo-posts-rs-193-cr-revenue-in-fy24-profits-jump-3-6x%2F/=
+1/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/qo9g3TbQlRc3=
+CiYrWn0EodNCiJc=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>267%</u></a>! Cityfurnish, anot=
+her player in the same game, has also been on a steady growth track, with r=
+ising revenues and shrinking losses.</p><figure class=3D"kg-card kg-image-c=
+ard"><img src=3D"https://cdn.finshots.app/images/2025/04/Appliance-Subscrip=
+tions-Graph.jpg" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1080=
+" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; m=
+ax-width:700px"></figure><p>So yeah, it does feel like there=E2=80=99s a so=
+lid case for this model.</p><p>But that=E2=80=99s only one side of the stor=
+y. When you flip the glass around, you=E2=80=99ll see that there are plenty=
+ of hurdles LG will need to clear if it wants to crack India=E2=80=99s unde=
+rpenetrated and tricky appliance subscription market. Because while the sub=
+scription economy might sound shiny on paper, the numbers sometimes hide wh=
+at=E2=80=99s really happening underneath.</p><p>Let=E2=80=99s put it this w=
+ay. In 2024, India=E2=80=99s OTT (over the top) penetration hit 40% or abou=
+t <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ca=
+mpaignindia.in%2Farticle%2Fonly-100-million-of-indias-547-million-ott-users=
+-are-paying-subscribers-ormax-r%2F497854/1/0100019656703811-5e26457e-a359-4=
+73a-9e27-fb5f136e902d-000000/Ij6QhG9vBJuJ0lOZ92UhkDt9s6s=3D422" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><u>55 crore</u></a> people. That=E2=80=99s a one third jump from 202=
+3. But here=E2=80=99s the catch. Only 20% actually paid for subscriptions. =
+And that number barely budged from the year before. Now sure, streaming and=
+ appliances aren=E2=80=99t the same thing, but it reveals something crucial=
+. Indian consumers are <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ftechcrunch.com%2F2023%2F08%2F19%2Fsubscriptions-saas-india%2=
+F/1/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/00RlHSehwa=
+_WUwUDWgp0jTe_7DE=3D422" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><u>value conscious</u></a>. They=
+=E2=80=99d rather pay when they need something, than stay subscribed and ke=
+ep paying for something they might not use continuously.</p><p>And if that=
+=E2=80=99s how it is with software subscriptions, it=E2=80=99s an even bigg=
+er problem for hardware or appliance subscriptions, especially in a country=
+ as massive and diverse as India.</p><p><a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Findustry%2Fretail%2Frent=
+-vs-buy-why-startups-failed-to-shake-up-the-furniture-rental-market-1171888=
+4337401.html/2/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000=
+/ivWIMdwOXZNazkRBGpfhXNR1cqQ=3D422" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>Logistics</u></a> =
+is a monster. If a business is renting out bulky appliances, there=E2=80=99=
+s going to be a flurry of returns and deliveries happening every single day=
+. Imagine 100 customers sending back used fridges, washing machines and ove=
+ns daily. These need to be picked up, stored, cleaned and fixed before they=
+ can head out again. And if that chain breaks, like if a fridge arrives den=
+ted or a washing machine doesn=E2=80=99t work right, it can ruin the whole =
+customer experience.</p><p>We=E2=80=99ve already seen this in the furniture=
+ rental space. Startups like Rentomojo and Furlenco promised furniture that=
+=E2=80=99s =E2=80=98as good as new=E2=80=99, but customers often ended up w=
+ith scratched beds, wobbly tables and broken sofas. Now apply that same ris=
+k to appliances, where reliability is non-negotiable and it=E2=80=99s a ful=
+l blown headache.</p><p>That risk is even higher because, as <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthe-ken.com%2Fstory%2F=
+how-rentomojo-and-furlenco-got-buried-under-the-weight-of-their-own-furnitu=
+re%2F/1/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/BMVia8=
+awfCVJlbNktJsV8nW7p7w=3D422" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var=
+(--darkgrey) l(-5%))"><u>The Ken</u></em></a> puts it nicely,</p><blockquot=
+e style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.5em=
+"><em style=3D"color:color(var(--darkgrey) l(-5%))">...consumers are less l=
+ikely to care for something they don=E2=80=99t own. And with the target coh=
+ort being that of young bachelors, it is common to find cigarette burns and=
+ food spills that need the entire upholstery to be changed.</em></blockquot=
+e><p>And if that=E2=80=99s the =E2=80=98subscription experience=E2=80=99, p=
+eople will drop off faster than you can say Netflix.</p><p>Then there=E2=80=
+=99s the matter of competition. And one big player here is <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fthe-ken.com%2Fstory%2Fho=
+w-rentomojo-and-furlenco-got-buried-under-the-weight-of-their-own-furniture=
+%2F/2/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/g87EAVBj=
+nz-VMgkC5UNU6tjsvOo=3D422" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>co-living spaces</u></a>. T=
+hese setups have taken off in Indian metros because they=E2=80=99re super c=
+onvenient and often cheaper than renting an apartment and setting it up you=
+rself. A Stanza Living room in Bengaluru=E2=80=99s Koramangala for example,=
+ costs around =E2=82=B920,000 a month including meals, electricity, Wi-Fi a=
+nd housekeeping.</p><p>Now compare that to renting an unfurnished apartment=
+ for the same price. You=E2=80=99ll probably have to cough up a six-month s=
+ecurity deposit, spend extra on furniture and appliances, whether you buy o=
+r rent them, and deal with additional housekeeping expenses. So, for a lot =
+of youngsters moving to a new city, a co-living space feels like a no brain=
+er. And that naturally shrinks the room for the appliance rental market to =
+grow.</p><p>Also, let=E2=80=99s be honest, this market is pretty narrow. Ap=
+pliance subscriptions mostly make sense in tier 1 cities where people move =
+around for work. In tier 2, tier 3 towns and smaller places, it gets tricky=
+. People there aren=E2=80=99t necessarily chasing the latest high end gadge=
+ts. And here=E2=80=99s the thing. Buying appliances has become a lot more a=
+ffordable too. Almost every retailer offers easy EMIs now, along with festi=
+ve discounts and cashback deals that soften the upfront cost. So, owning so=
+mething decent doesn=E2=80=99t feel like a financial burden anymore.</p><p>=
+And if you=E2=80=99re thinking, =E2=80=9C<em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">Okay, but owning stuff is a hassle when you have to move</e=
+m>=E2=80=9D, well, renting or subscribing hasn=E2=80=99t exactly cracked th=
+at problem either. Appliance rental startups have had their fair share of c=
+omplaints, from <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.livemint.com%2Findustry%2Fretail%2Frent-vs-buy-why-startups-fai=
+led-to-shake-up-the-furniture-rental-market-11718884337401.html/3/010001965=
+6703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/ySihQP-6BigO2YNS_VHUdl8=
+ieBk=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>delayed pickups</u></a> that sometimes str=
+etch for months, to early-return penalties like charging a full month=E2=80=
+=99s rent if you want to end your plan. So people naturally think, =E2=80=
+=9C<em style=3D"color:color(var(--darkgrey) l(-5%))">If I have to deal with=
+ all this anyway, why not just own it?</em>=E2=80=9D</p><p>That said, LG mi=
+ght have a shot if it plays its cards right. The company=E2=80=99s already =
+a heavyweight in India=E2=80=99s electronics and appliances space, with ove=
+r 25% market share in categories like washing machines, fridges, microwaves=
+, TVs and water purifiers. Plus, with a potential IPO in the pipeline, it=
+=E2=80=99s got the capital muscle to back its ambitions. If it can pump res=
+ources into streamlining logistics, fixing the customer experience and maki=
+ng subscriptions genuinely hassle free, it might carve out a niche, at leas=
+t in India=E2=80=99s metro cities.</p><p>Whether they pull it off or not=E2=
+=80=A6 well, we=E2=80=99ll just have to wait and see.</p><p>But until then,=
+ appliance subscriptions in India will remain a cool idea on paper.</p><p><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to sh=
+are this story on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%2=
+520dives%2520into%2520LG's%2520big%2520bet%2520on%2520appliance%2520subscri=
+ptions%2520in%2520India.%2520https%253A%252F%252Fditto.sh%252F2bdtcn/1/0100=
+019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/K1sI6fJV0_L0FVc9K9=
+vrDrhrGR4=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fdit=
+to.sh%2F7y4at9/1/0100019656703811-5e26457e-a359-473a-9e27-fb5f136e902d-0000=
+00/HAm0_1pojSKMG6DsyTehOk1R_gA=3D422" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:=
+color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(va=
+r(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2F7zqvvk%26via=3Dfinshots%26text=3DA%2520story%2520that%2=
+520dives%2520into%2520LG's%2520big%2520bet%2520on%2520appliance%2520subscri=
+ptions%2520in%2520India./1/0100019656703811-5e26457e-a359-473a-9e27-fb5f136=
+e902d-000000/kNF9erTHRJERKbBZO1ppobGJTdE=3D422" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px s=
+olid #e3e9ed; display:block; height:1px; padding:0; position:relative; widt=
+h:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"75-of-indians-=
+are-not-covered-by-life-insurance" style=3D"font-size:26px; font-weight:700=
+; margin:0.5em 0 0.2em">75% of Indians are NOT covered by Life Insurance!</=
+h3><p>Don=E2=80=99t be a part of the herd =E2=80=94 take the first step and=
+ lead the way.</p><p>A term life insurance plan offers a crucial safety net=
+ for your loved ones, ensuring they=E2=80=99ll be financially supported eve=
+n in your absence.</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/0100019656703811-5=
+e26457e-a359-473a-9e27-fb5f136e902d-000000/zod3CMTH5Sy3AL4jZniZCqGC_j8=3D42=
+2" rel=3D"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">Book a FREE call with Ditto</a>=C2=A0=
+to learn more about term life insurance and find the best plan for you and =
+your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019656703811-5e26457e-a359-473a-9e=
+27-fb5f136e902d-000000/yOctBZvK_YlYI1H3Sjd0cH0JMVE=3D422" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019656703811-5e26457e-a359-473=
+a-9e27-fb5f136e902d-000000/4_Z5YmIxULVRGjSrMCuEIYJydas=3D422" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019656=
+703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/88RE5MW7lbbOlND2-XM2VjEO=
+B8Y=3D422" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7b73101c-fa95-463c-9bbf-03f91d74105a%2F/1/010001=
+9656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/UAT7rGzZBY8Z2e4eB9y2=
+_eBC31M=3D422" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9656703811-5e26457e-a359-473a-9e27-fb5f136e902d-000000/LhAo-xpSvPQnL6x6P78B=
+njf7BpA=3D422" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7748961501435866288==--

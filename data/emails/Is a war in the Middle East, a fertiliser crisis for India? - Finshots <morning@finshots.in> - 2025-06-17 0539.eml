@@ -1,0 +1,561 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:348b:b0:218:386f:fb9d with SMTP id yo11csp2346988pzb;
+        Mon, 16 Jun 2025 20:39:05 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGxaNULPzrFULyYr+REa+Ja8GjhTt5le8xrX79UM3b/FOTExWGyJbzkyBYSIR3U/vrVMRtk
+X-Received: by 2002:a05:620a:400e:b0:7ce:f3fd:cc69 with SMTP id af79cd13be357-7d3c6c15bfcmr1910437885a.19.1750131545290;
+        Mon, 16 Jun 2025 20:39:05 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1750131545; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Mu8lZne6XwEnIkYRHi6YVD/4CWzVrbQ2cp0Q401njWb/HQ58gNzd63ASoQlOtjsvHl
+         sBz1KQQ7xfiBplDT6tVqIEj/98z3bRK07isK9rq74rMCn7I8CXEErIlU4B95H41LeBlD
+         L5M3Pj6k4Az0GkhSsItm5WIlDYv6soKxIlLazS2jEp8CrryosVe9Zo9FaWpJTtvwnHQo
+         O4uDfV6fBWuHUwwTCZLeZ9fZkLP5k1kTCQBJCJ/OhGvk/CMo3+/a7SgPv2SsAxWb9CjO
+         5fQAvthTCNMPVVg4nEDtpJP34n5QSkmuXnN07L2/3gbRpOyJUTunwjihQ0BnMHmcJADq
+         /pxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=4zEYIOS0qVBoaVxzxtrgG+exlDcMB+81UGNtwdVP/Mk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=RmhkZVrYPG3J4dGtx5baDXOWQrOLikaEbj6AH6m6KyqBGAd1LtF5xIDxanDNxN8VPL
+         hVyy066N9xzVasTmP+B+I/wyOnY3QzX4eqIzmSGjycFIuLPL7iOfn184427/nImD1FfG
+         CNlo1o9Cv/u1RjD6YNKq5fxiNVHPXF8E5q/grHt2mNFsH6/v0VOiLbTBNUfNSbB7pXFK
+         4cQjJ40SBLm/vhXZtHLBQPkxhFVtxrHq2+hHC+cWhXVpjQ3KoMbywxZ7JWMojNeyuIPp
+         Xn1sJTO73TRLitIe36Nz2Pto6qYB+zxapAeJycezsfg3LXie8rNvGieGrlv9quFqCMic
+         TXQg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bD253CRn;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=BY0QiKFZ;
+       spf=pass (google.com: domain of 010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@mailer.finshots.in designates 54.240.10.71 as permitted sender) smtp.mailfrom=010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@mailer.finshots.in
+Return-Path: <010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@mailer.finshots.in>
+Received: from a10-71.smtp-out.amazonses.com (a10-71.smtp-out.amazonses.com. [54.240.10.71])
+        by mx.google.com with ESMTPS id af79cd13be357-7d3b8ef84bdsi1101627885a.408.2025.06.16.20.39.05
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 16 Jun 2025 20:39:05 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@mailer.finshots.in designates 54.240.10.71 as permitted sender) client-ip=54.240.10.71;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=bD253CRn;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=BY0QiKFZ;
+       spf=pass (google.com: domain of 010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@mailer.finshots.in designates 54.240.10.71 as permitted sender) smtp.mailfrom=010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1750131544;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=FSfE9IsfI3hLC+KKOGgQGYRAtCsOduVtQYlRjmv/6es=;
+	b=bD253CRnGz3lU8MDtEyXjs3o/VK0roTvZHJVrIJfoKC0ri44RwAJZ2Hhuc4Za+3K
+	o7MzAquXUQnqMxKzn2abP462n77Kez/A9KtsqMCV8wNvxXniCPnb/cFJC/k16Sj+a5A
+	YUR6ApC1hO4uuJOxfe1RLCY+d30fpSvPWt8ulCnY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1750131544;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=FSfE9IsfI3hLC+KKOGgQGYRAtCsOduVtQYlRjmv/6es=;
+	b=BY0QiKFZLO9Z2npiKqwv4VXEQc5GD8suKzZb0LacgAZqApKR+mAjrbsw3MGmWPGy
+	iERTK/QlsOiu2ISHFOY7+++qsD7EAU5vVgn0MO5JHgXZHcUobQY1tH+2BQ2P1PDDTt1
+	KNtP8DKnCx2+WOh33lpB1h/Brryt1zEJB1tkqBWA=
+Content-Type: multipart/alternative;
+ boundary="===============9159916106373102185=="
+MIME-Version: 1.0
+Subject: Is a war in the Middle East, a fertiliser crisis for India?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 17 Jun 2025 03:39:04 +0000
+Message-ID: <010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.17-54.240.10.71
+
+--===============9159916106373102185==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you the story of how a war far away could quietly spike your grocery bill. Not through crude oil, but through something much humbler.
+
+BTW, we’re on WhatsApp Channels too. Click here to join and get your daily dose of all things Finshots, straight to your WhatsApp!
+
+
+The Story
+
+It’s June. A farmer in eastern Uttar Pradesh is leaning on his bike outside the local cooperative store. He’s here to pick up urea (the fertiliser). Sowing begins soon, and the monsoon looks promising. But the dealer shrugs.
+
+“No stock yet. Maybe next week.” The farmer sighs because this isn’t the first delay.
+
+Down south, a trucker in Visakhapatnam looks over his delivery list. He’s supposed to transport imported potash from the port. But customs has flagged the container. Shipping costs have gone up. Insurance premiums too. And rumours are swirling about delays at Iran’s Bandar Abbas port.
+
+At first glance, these seem like unrelated hiccups. But if you zoom out, you’ll spot the bigger trigger. Israel has just struck Iran. And with Iran retaliating, both countries are now on the brink of war. And of course, global markets are reacting. Crude oil prices are climbing.
+
+But there’s another, quieter casualty: fertiliser.
+
+That’s the connection few people think about.
+
+You see, the world’s food system runs on three key ingredients: Nitrogen (N), Phosphorus (P) and Potassium (K). Together, they form NPK: the holy trio that feeds our crops. Nitrogen boosts photosynthesis and leaf growth, phosphorus strengthens roots and flowers and potassium improves drought and disease resistance.
+
+Now here’s the thing. To make these fertilisers, you need inputs from nature’s vault and a lot of industrial muscle. Nitrogen fertilisers (like urea and ammonium nitrate) are made by synthesising ammonia. And ammonia is made from natural gas. About 60% of production cost is just gas. Phosphorus fertilisers (like DAP and MAP) come from phosphate rock, which is mined and chemically processed using sulphur. And Potassium fertilisers (like potash) are dug straight from potash ore (large deposits of which exist only in a few countries).
+
+And guess who has plenty of those? Well, countries clustered around the Persian Gulf. Or countries that now sit at the edge of a potential war.
+
+The Middle East and North Africa region (MENA) exports over 30% of the world’s nitrogen fertilisers. Countries such as Iran, Qatar, Oman, Saudi Arabia and Egypt are awash with natural gas, sulphur and ammonia exports. Iran alone sends out over 16 million tonnes of urea each year. 
+
+For phosphate fertilisers, Morocco holds nearly 70% of the world’s phosphate rock reserves. 
+
+And when it comes to potash, the third pillar, Russia and Belarus used to supply nearly 40% of global capacity. But those supply lines have also been disrupted since the Ukraine war.
+
+Which means all three pillars of NPK are geopolitically fragile. So most of what goes into making global fertiliser comes from conflict zones or countries one crisis away from sanctions or shipping bans.
+
+And not to forget fertiliser shocks are sneaky. They don’t show up at your fuel station next week. They hit with a lag of a few months. When urea prices rise, farmers use less. Or sow less. The harvest shrinks. Traders pay more. Food prices go up. And suddenly, your grocery bill gets slightly expensive.
+
+That’s what economists call a second-order effect. And it’s happened before.
+
+In 2008, fertiliser prices shot up as China restricted urea exports and commodity markets rallied. In 2022, the Russia-Ukraine war and sanctions on Belarus, which together accounted for 40% of global potash, sent nitrogen and potash prices through the roof. Global fertiliser prices doubled in months. Sri Lanka saw a farm crisis. Ghana saw protests. Even in India, inflation ticked up quietly.
+
+So yeah, we’re staring at that risk again today.
+
+And the problem is India isn’t self-reliant here. We use over 60 million tonnes of fertilisers every year. But we import nearly 30% of urea, over 90% of phosphates and 100% of potash.
+
+To shield farmers, the Indian government keeps prices artificially low. A 50 kg bag of urea still costs about ₹250, even though global prices might suggest ₹3,000 or more. That gap is plugged by subsidies. But the bill is steep, about ₹1.8 lakh crore in FY25. That’s why our fertiliser spending is budgeted at about 70% of the total agriculture budget. 
+
+So when global prices rise, the government has two choices: absorb the cost and blow up the fiscal deficit, or let prices rise for farmers, which then passes down through food inflation. Either way, someone pays. Eventually, everyone does. And soon, it’s felt everywhere.
+
+So what’s India doing about it?
+
+To its credit, quite a bit.
+
+We’ve signed long-term import deals with Saudi Arabia and Oman for urea, partnered with Morocco’s OCP Group (a state-owned phosphate rock miner) for phosphoric acid, revived dormant urea plants under a ₹70,000 crore plan, and diversified potash imports from Russia and Belarus to Canada and Jordan.
+
+We also launched “One Nation, One Fertilizer” to simplify branding and reduce logistics costs. And most ambitiously, we introduced “nano urea” — a liquid fertiliser developed by IFFCO (Indian Farmers Fertiliser Cooperative) that claims to replace a 45 kg bag of urea with a 500 ml bottle. Over 8 crore bottles have already been produced. We’ve even deployed real-time tracking systems to monitor inventory movement.
+
+But this is still a brittle system. Because while supply chains are being diversified, demand is still distorted.
+
+We still use fertilisers far more indiscriminately than other countries. Urea is overused simply because it’s the most subsidised. The ideal NPK use ratio is 4:2:1. But in many states, it’s as skewed as 10:4:1. Overuse brings diminishing returns and damages soil health.
+
+In the end, fertiliser becomes a budgetary black hole. Every global shock forces India to either borrow more or cut elsewhere. And that’s unsustainable.
+
+So how do we tackle this, you ask?
+
+In the short run, India will likely increase buffer stocks, scout new suppliers and maintain high subsidies.
+
+But in the long run, we need a shift — not just in supply, but in demand reform. Subsidies could be tied to crop needs. States must be nudged to balance usage — like under the PM-PRANAM scheme, which rewards reduced chemical use. Precision farming, soil testing, and even caps on per-acre use can build long-term resilience.
+
+Experts also favour direct cash transfers over price subsidies. That way, farmers get the money directly, can choose nutrients wisely, and avoid distorted demand. China tried this a decade ago and it did boost yields by a margin.
+
+But these are long games. And wars aren’t.
+
+Ships and fertiliser bags are still moving. Prices are just slightly up. But history shows how fast that can change — one blockade, one strike, one clause.
+
+And then it trickles down.
+
+You walk into your neighbourhood kirana store. Pick up atta, oil, rice. And when you reach for a packet of dal, you pause. ₹105. Last month it was ₹85. You sigh. You’ve seen this before. You pay the bill, head home, and forget about it.
+
+That weekend, a headline scrolls past: “Crude oil steady despite Middle East tensions.”
+
+You smile briefly. But then you remember. The oil wasn’t the real story this time. It was also the rejig in fertilisers.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Did you know? Nearly half of Indians are unaware of term insurance and its benefits.
+
+Are you among them?
+
+If yes, don’t wait until it’s too late.
+
+Term insurance is one of the most affordable and smartest steps you can take for your family’s financial health. It ensures they do not face a financial burden if something happens to you.
+
+Ditto’s IRDAI-Certified advisors can guide you to the right plan. Book a FREE 30-minute consultation and find what coverage suits your needs.
+
+We promise: No spam, only honest advice!
+--===============9159916106373102185==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+77bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/i6QybdhfIlbWIBMHgQB24=
+D0FiYU=3D430"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is a war in the Middle East, a fertiliser crisis for India?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/Global-Supp=
+lyV1.jpg" alt=3D"Is a war in the Middle East, a fertiliser crisis for India=
+? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you the story of how a war far away could quietly=
+ spike your grocery bill. Not through crude oil, but through something much=
+ humbler.</em></p><p>BTW, we=E2=80=99re on WhatsApp Channels too. <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.com%2F=
+channel%2F0029Vat1Bln7NoZwd12jJJ0p/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a4=
+1a-1d41155ac0cb-000000/W0MfVExZ_RFGGlTbA0hN-DCfZVY=3D430" rel=3D"noreferrer=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">Click here</a> to join and get your daily dose of all t=
+hings Finshots, straight to your WhatsApp!</p><hr style=3D"border:0; border=
+-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rela=
+tive; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-=
+story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><str=
+ong style=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong></h3><p=
+>It=E2=80=99s June. A farmer in eastern Uttar Pradesh is leaning on his bik=
+e outside the local cooperative store. He=E2=80=99s here to pick up urea (t=
+he fertiliser). Sowing begins soon, and the monsoon looks promising. But th=
+e dealer shrugs.</p><p>=E2=80=9CNo stock yet. Maybe next week.=E2=80=9D The=
+ farmer sighs because this isn=E2=80=99t the first delay.</p><p>Down south,=
+ a trucker in Visakhapatnam looks over his delivery list. He=E2=80=99s supp=
+osed to transport imported potash from the port. But customs has flagged th=
+e container. Shipping costs have gone up. Insurance premiums too. And rumou=
+rs are swirling about delays at Iran=E2=80=99s Bandar Abbas port.</p><p>At =
+first glance, these seem like unrelated hiccups. But if you zoom out, you=
+=E2=80=99ll spot the bigger trigger. Israel has just struck Iran. And with =
+Iran retaliating, both countries are now on the brink of war. And of course=
+, global markets are reacting. <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fthedailybrief.zerodha.com%2Fp%2Fhas-japan-lost-the-a=
+uto-race/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/wwE=
+DwYrDl4Si2wyfRbNuWzPF8OY=3D430" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>Crude oil prices are c=
+limbing</u></a>.</p><p>But there=E2=80=99s another, quieter casualty: ferti=
+liser.</p><p>That=E2=80=99s the connection few people think about.</p><p>Yo=
+u see, the world=E2=80=99s food system runs on three key ingredients: Nitro=
+gen (N), Phosphorus (P) and Potassium (K). Together, they form NPK: the hol=
+y trio that feeds our crops. Nitrogen boosts photosynthesis and leaf growth=
+, phosphorus strengthens roots and flowers and potassium improves drought a=
+nd disease resistance.</p><p>Now here=E2=80=99s the thing. To make these fe=
+rtilisers, you need inputs from nature=E2=80=99s vault and a lot of industr=
+ial muscle. Nitrogen fertilisers (like urea and ammonium nitrate) are made =
+by synthesising ammonia. And ammonia is made from natural gas. About 60% of=
+ production cost is just gas. Phosphorus fertilisers (like DAP and MAP) com=
+e from phosphate rock, which is mined and chemically processed using sulphu=
+r. And Potassium fertilisers (like potash) are dug straight from potash ore=
+ (large deposits of which exist only in a few countries).</p><p>And guess w=
+ho has plenty of those? Well, countries clustered around the Persian Gulf. =
+Or countries that now sit at the edge of a potential war.</p><p>The Middle =
+East and North Africa region (MENA) exports over 30% of the world=E2=80=99s=
+ nitrogen fertilisers. Countries such as Iran, Qatar, Oman, Saudi Arabia an=
+d Egypt are awash with natural gas, sulphur and ammonia exports. Iran alone=
+ sends out<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Feagmark.net%2Fisrael-iran-conflict-sparks-fertilizer-market-frenzy%2F%3Fs=
+rsltid=3DAfmBOorT59m3pqA3V3HQTE_AXIJAs2_RrO7C3G93z8tBRXT5Hyyk77kf/1/0100019=
+77bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/RIdEUwizkSqA6AOq6wUql=
+UpbHYM=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"> <u>over 16 million</u></a> tonnes of urea =
+each year.=C2=A0</p><p>For phosphate fertilisers, Morocco holds nearly <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moroccow=
+orldnews.com%2F2025%2F05%2F202219%2Fplatts-announces-key-changes-to-morocco=
+-phosphate-rock-pricing-system%2F%23:~:text=3DMorocco%253A%2520A%2520phosph=
+ate%2520powerhouse,competitors%2520in%2520terms%2520of%2520resources./1/010=
+001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/NNee9LdpHehMGA2Kn=
+h6CMSDW824=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>70%</u></a> of the world=E2=80=99s p=
+hosphate rock reserves.=C2=A0</p><p>And when it comes to potash, the third =
+pillar<strong style=3D"color:color(var(--darkgrey) l(-5%))">, </strong>Russ=
+ia and Belarus used to supply nearly 40% of global capacity. But those supp=
+ly lines have also been disrupted since the Ukraine war.</p><p>Which means =
+all three pillars of NPK are geopolitically fragile. So most of what goes i=
+nto making global fertiliser comes from conflict zones or countries one cri=
+sis away from sanctions or shipping bans.</p><p>And not to forget fertilise=
+r shocks are sneaky. They don=E2=80=99t show up at your fuel station next w=
+eek. They hit with a lag of a few months. When urea prices rise, farmers us=
+e less. Or sow less. The harvest shrinks. Traders pay more. Food prices go =
+up. And suddenly, your grocery bill gets slightly expensive.</p><p>That=E2=
+=80=99s what economists call a second-order effect. And it=E2=80=99s happen=
+ed before.</p><p>In 2008, fertiliser prices shot up as China restricted ure=
+a exports and commodity markets rallied. In 2022, the Russia-Ukraine war an=
+d sanctions on Belarus, which together accounted for <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bloomberg.com%2Fnews%2Fart=
+icles%2F2022-09-28%2Findia-s-potash-demand-languishes-as-world-reels-from-h=
+igh-prices/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/q=
+DFiWy8yJXjqz0Cr9-rUEDtRQMM=3D430" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>40%</u></a> of globa=
+l potash, sent nitrogen and potash prices through the roof. Global fertilis=
+er prices <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fpmc.ncbi.nlm.nih.gov%2Farticles%2FPMC10015268%2F%23:~:text=3DBy%2520April=
+%25202022%252C%2520the%2520world,prices%2520had%2520more%2520than%2520doubl=
+ed./1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/lIxpUECe=
+rHmiHSGxlNbpieKPeYY=3D430" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>doubled</u></a> in months. =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fknowledg=
+e4policy.ec.europa.eu%2Fpublication%2Fukraine-war-its-food-security-implica=
+tions-sri-lanka_en/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-=
+000000/ASorNK8cgaVU7PeUXCu2xwYgwww=3D430" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>Sri Lanka</u=
+></a> saw a farm crisis. Ghana saw protests. Even in India, inflation ticke=
+d up quietly.</p><p>So yeah, we=E2=80=99re staring at that risk again today=
+.</p><p>And the problem is India isn=E2=80=99t self-reliant here. We use ov=
+er <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.f=
+aidelhi.org%2Fgeneral%2FAR-Ex-Sum.pdf/1/010001977bf812a2-9187e9c8-5bf5-4ddb=
+-a41a-1d41155ac0cb-000000/CouJtS7B3qKnu3KmjiSN99gW1HU=3D430" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>60 million tonnes</u></a> of fertilisers every year. But we import n=
+early <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.cnbctv18.com%2Feconomy%2Fcentre-allows-urea-imports-by-state-owned-fertil=
+iser-companies-until-march-2025-19305341.htm/1/010001977bf812a2-9187e9c8-5b=
+f5-4ddb-a41a-1d41155ac0cb-000000/qHAtYzQmc9tytQMzr8TCfR4ZLf0=3D430" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>30%</u></a> of urea, over 90% of phosphates and <a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.pib.gov.in%2FPr=
+essReleasePage.aspx%3FPRID=3D1862849/1/010001977bf812a2-9187e9c8-5bf5-4ddb-=
+a41a-1d41155ac0cb-000000/ZhuXg9EXpwrnGxKLiSlNQcB2AhU=3D430" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>100%</u></a> of potash.</p><p>To shield farmers, the Indian governmen=
+t keeps prices artificially low. A 50 kg bag of urea still costs about <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.pib.gov.=
+in%2FPressReleseDetailm.aspx%3FPRID=3D1886054%26reg=3D3%26lang=3D1/1/010001=
+977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/afaSxTlHewb3oqt8YAYB=
+c85MZ1Y=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"><u>=E2=82=B9250</u></a>, even though globa=
+l prices might suggest =E2=82=B93,000 or more. That gap is plugged by subsi=
+dies. But the bill is steep, about <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2Feconomy%2Fagri-bu=
+siness%2Ffertilizer-subsidy-falls-6-to-177-lakh-cr-in-fy24-25%2Farticle6947=
+3850.ece/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/TMm=
+pzGaCBrRAirj9eY-lh4rLQks=3D430" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=B91.8 lakh cror=
+e</u></a> in FY25. That=E2=80=99s why our fertiliser spending is budgeted a=
+t about <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.indiaspend.com%2Fagriculture%2Fwhy-indias-fertiliser-subsidy-bill-is-un=
+sustainable-954386/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-=
+000000/sGMyJ2IWQ0mRAQPK9Vk3awalv0U=3D430" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>70%</u></a> =
+of the total agriculture budget.=C2=A0</p><p>So when global prices rise, th=
+e government has two choices: absorb the cost and blow up the fiscal defici=
+t, or let prices rise for farmers, which then passes down through food infl=
+ation. Either way, someone pays. Eventually, everyone does. And soon, it=E2=
+=80=99s felt everywhere.</p><p>So what=E2=80=99s India doing about it?</p><=
+p>To its credit, quite a bit.</p><p>We=E2=80=99ve signed long-term import d=
+eals with Saudi Arabia and Oman for urea, partnered with Morocco=E2=80=99s =
+OCP Group (a state-owned phosphate rock miner) for phosphoric acid, revived=
+ dormant urea plants under a =E2=82=B970,000 crore plan, and diversified po=
+tash imports from Russia and Belarus to Canada and Jordan.</p><p>We also la=
+unched =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Ffinshots.in%2Farchive%2Fone-nation-one-fertilizer%2F/1/010001977bf8=
+12a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/Cpm-SN53a8tibweShrsFG1dGD0=
+I=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><u>One Nation, One Fertilizer</u></a>=E2=80=9D t=
+o simplify branding and reduce logistics costs. And most ambitiously, we in=
+troduced =E2=80=9Cnano urea=E2=80=9D =E2=80=94 a liquid fertiliser develope=
+d by IFFCO (Indian Farmers Fertiliser Cooperative) that claims to replace a=
+ 45 kg bag of urea with a 500 ml bottle. Over 8 crore bottles have already =
+been produced. We=E2=80=99ve even deployed real-time tracking systems to mo=
+nitor inventory movement.</p><p>But this is still a brittle system. Because=
+ while supply chains are being diversified, demand is still distorted.</p><=
+p>We still use fertilisers far more indiscriminately than other countries. =
+Urea is overused simply because it=E2=80=99s the most subsidised. The ideal=
+ NPK use ratio is 4:2:1. But in many states, it=E2=80=99s as skewed as <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.faidelhi=
+.org%2Fmember%2FAR-Full-Rep.pdf/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-=
+1d41155ac0cb-000000/KvGbXLMIea2N_GYwQyl0X3Wh9sE=3D430" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>10:4:1</u></a>. Overuse brings diminishing returns and damages soil health=
+.</p><p>In the end, fertiliser becomes a budgetary black hole. Every global=
+ shock forces India to either borrow more or cut elsewhere. And that=E2=80=
+=99s unsustainable.</p><p>So how do we tackle this, you ask?</p><p>In the s=
+hort run, India will likely increase buffer stocks, scout new suppliers and=
+ maintain high subsidies.</p><p>But in the long run, we need a shift =E2=80=
+=94 not just in supply, but in demand reform. Subsidies could be tied to cr=
+op needs. States must be nudged to balance usage =E2=80=94 like under the P=
+M-PRANAM scheme, which rewards reduced chemical use. Precision farming, soi=
+l testing, and even caps on per-acre use can build long-term resilience.</p=
+><p>Experts also favour <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.cii.in%2FPressreleasesDetail.aspx%3Fenc=3D%2BMtNppC7t5F=
+3t4rgj9ce8iy74jw5oD%2BbaJg8WlwiD%2Fw=3D/1/010001977bf812a2-9187e9c8-5bf5-4d=
+db-a41a-1d41155ac0cb-000000/Gad5JmndETSMxbnxmz_9rSKrRk8=3D430" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>direct cash transfers</u></a> over price subsidies. That way, farm=
+ers get the money directly, can choose nutrients wisely, and avoid distorte=
+d demand. <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fwww.moneylife.in%2Farticle%2Fwhy-indias-rs167-lakh-crore-fertiliser-subsi=
+dy-bill-is-unsustainable%2F77227.html/1/010001977bf812a2-9187e9c8-5bf5-4ddb=
+-a41a-1d41155ac0cb-000000/S_h16Rpf2crhFFe0bkb7PS_Z4qE=3D430" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>China</u></a> tried this a decade ago and it did boost yields by a m=
+argin.</p><p>But these are long games. And wars aren=E2=80=99t.</p><p>Ships=
+ and fertiliser bags are still moving. Prices are just slightly up. But his=
+tory shows how fast that can change =E2=80=94 one blockade, one strike, one=
+ clause.</p><p>And then it trickles down.</p><p>You walk into your neighbou=
+rhood kirana store. Pick up atta, oil, rice. And when you reach for a packe=
+t of dal, you pause. =E2=82=B9105. Last month it was =E2=82=B985. You sigh.=
+ You=E2=80=99ve seen this before. You pay the bill, head home, and forget a=
+bout it.</p><p>That weekend, a headline scrolls past: =E2=80=9CCrude oil st=
+eady despite Middle East tensions.=E2=80=9D</p><p>You smile briefly. But th=
+en you remember. The oil wasn=E2=80=99t the real story this time. It was al=
+so the rejig in fertilisers.</p><p>Until then=E2=80=A6</p><p><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this stor=
+y on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520about%2520how%2520a%2520=
+war%2520far%2520away%2520could%2520upset%2520fertiliser%2520prices%2520and%=
+2520quietly%2520spike%2520your%2520grocery%2520bill.%2520https%253A%252F%25=
+2Fditto.sh%252Fg1du5v/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0=
+cb-000000/aO8vNIxRtyOup243Z-qc-G_zlp4=3D430" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D=
+"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%=
+26url=3Dhttps:%2F%2Fditto.sh%2Frdt0k6/1/010001977bf812a2-9187e9c8-5bf5-4ddb=
+-a41a-1d41155ac0cb-000000/fHwQZZNX9y27iGWrdRl52LyjUcE=3D430" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em =
+style=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftwee=
+t%3Furl=3Dhttps:%2F%2Fditto.sh%2Fwz2r52%26via=3Dfinshots%26text=3DA%2520sto=
+ry%2520about%2520how%2520a%2520war%2520far%2520away%2520could%2520upset%252=
+0fertiliser%2520prices%2520and%2520quietly%2520spike%2520your%2520grocery%2=
+520bill./1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/_nJ=
+emi-DO9TaNd1lvok5-DA0ZpE=3D430" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(=
+var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; di=
+splay:block; height:1px; padding:0; position:relative; width:100%; margin:2=
+0px 0" height=3D"1" width=3D"100%"><h3 id=3D"did-you-know-nearly-half-of-in=
+dians-are-unaware-of-term-insurance-and-its-benefits-are-you-among-them" st=
+yle=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Did you know?=
+ Nearly half of Indians are unaware of term insurance and its benefits.<br>=
+<br>Are you among them?</h3><p>If yes, don=E2=80=99t wait until it=E2=80=99=
+s too late.</p><p>Term insurance is one of the most affordable and smartest=
+ steps you can take for your family=E2=80=99s financial health. It ensures =
+they do not face a financial burden if something happens to you.</p><p>Ditt=
+o=E2=80=99s IRDAI-Certified advisors can guide you to the right plan. <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9h=
+ytoh%3Fref=3Dfinshots.in/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155=
+ac0cb-000000/TT5mk-kCuFR94Na62JGu88EfeLA=3D430" rel=3D"noreferrer" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">Book a FREE 30-minute consultation</a> and find what coverage sui=
+ts your needs.</p><p>We promise: No spam, only honest advice!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001977bf812a2-9187e9c8-5bf5-4ddb-a4=
+1a-1d41155ac0cb-000000/T-DS_wFO5AIpT4nP6VzrpfnHsx0=3D430" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001977bf812a2-9187e9c8-5bf5-4dd=
+b-a41a-1d41155ac0cb-000000/MVKGl6RAxVHDv5Iq2xIuggt6nOE=3D430" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001977b=
+f812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/tUFvVnb3znstwdvRRS7zit-0=
+qKw=3D430" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fbabfa638-8395-49b8-8182-f11b53671347%2F/1/010001=
+977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/ihhFFwH66LbvaYOkqTSJ=
+ErcopzU=3D430" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+977bf812a2-9187e9c8-5bf5-4ddb-a41a-1d41155ac0cb-000000/LpaWmQD22Y8C-4isA51e=
+UXXk0Nk=3D430" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============9159916106373102185==--

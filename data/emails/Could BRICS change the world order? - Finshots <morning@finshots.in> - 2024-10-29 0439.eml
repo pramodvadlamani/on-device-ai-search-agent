@@ -1,0 +1,592 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:8c09:b0:1ce:d89e:f2a5 with SMTP id j9csp1893865pzh;
+        Mon, 28 Oct 2024 20:39:01 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGdtvXdt36B0s45Y80Y475yZ0HHpit5N9znBpYut5eXowcIFU1O0/EvcKES3D6UfTR5cCDz
+X-Received: by 2002:ac8:5846:0:b0:460:a928:6966 with SMTP id d75a77b69052e-4613c11c874mr156188121cf.42.1730173140939;
+        Mon, 28 Oct 2024 20:39:00 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1730173140; cv=none;
+        d=google.com; s=arc-20240605;
+        b=A52D2aTeIIOEwKNv4IBUvCFVdV0RG9kwA3rKsJv9xqam6N66sPlVXico02O+XtDcKZ
+         2T3jlPbcqs8u+BcYdBtZw4t1qd5net/V8pjdypBKlYUXS5ktLNPOzSjYP6kaxeI0DFLb
+         mkbMz8BWwg/9A2VVoLE9KG352tenLA1PsBct5hLVdJEuO8Z6HX7DD8RCGNIUwhOTX+qJ
+         keZ9Cxe9IBRXgU1GUjSOVKe9P4njrY1koOeD9JqGVeybtv+O0rqhU9sjQE/By9s1G4wI
+         9oSz9nyqws+mysqkgOs4K91NuqXGsBLOIK5hzrzam9/b76CmgHu+nMA7JjK3KDoNdDuW
+         xDLQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=6HVZxPL3Svp5z7RwgV0y+dOSf24riA1yKLwatoRj2dA=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=eaP7DC2Rslfkf3rXuwSQCw2UZG4s7cs4wxEP7g7ND5H3dQmypmpvys+l0n1BOGoqMc
+         baZF0PsXyELJfS7zhFvMmRw9zadQmMPZGK75GGE/Jfp0wogNCxRkM2z4oOGKWhHG1y7r
+         tZiC6mDjd4AhDkRqEmNWVX8ymaB3ZIsFdUD5LQiCPs+9zpC7UZG8AyCU663Pgs9fQXIA
+         glvfSFMNguwLCJ3rBcmTU9qG1rAWC+9dMrA0cDM0nqNAlF3yM76Fot8NdsgsBO6mrVRC
+         +fAYO/i7aDtjbdcGk5LWkUoOXE7rL9HT1SmqWaETfR2DGgtdWbvOygfSP8Y//ELXHuSI
+         rV0w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=KoAREE0e;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=aNuUQFhZ;
+       spf=pass (google.com: domain of 01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@mailer.finshots.in
+Return-Path: <01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id d75a77b69052e-4613210fe60si99912071cf.32.2024.10.28.20.39.00
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Oct 2024 20:39:00 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=KoAREE0e;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=aNuUQFhZ;
+       spf=pass (google.com: domain of 01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1730173140;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=pBOPGZnug1Fx99JkaRdNaMIRbEwN7kj9H0TNgHpQVM4=;
+	b=KoAREE0e5Oob1znDzyoT0l3YRhD2OOwOKtD7agCX5nH32rcVDWVAxSfU38ZZo20j
+	We78AZF0WVZ/E5EukRYe81/BvnKuZ+9RhA6YrhBWGje9h1KLadt1vp2KTMK4ChQK2MM
+	f2TLnKBhr4NuCVFMlyNnX9OW1cW2dgRGrHvI5au8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1730173140;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=pBOPGZnug1Fx99JkaRdNaMIRbEwN7kj9H0TNgHpQVM4=;
+	b=aNuUQFhZw6cWIPRVOEryo49F9yQlxxWkMWQfpbLVTPzJt0ClvM6iBsyDwwDRy+Us
+	tyrtbyEZMWXhF5QZaeuFohNQzowoqXR6+zaPInBqNLRDTRw1qhBHIix1Y31C1o5qG3P
+	7JpsfRYvu5k2RJF8t8hYMFI+5MP/BXPJU/BZjrBU=
+Content-Type: multipart/alternative;
+ boundary="===============5765550522891327275=="
+MIME-Version: 1.0
+Subject: Could BRICS change the world order?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 29 Oct 2024 03:39:00 +0000
+Message-ID: <01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.29-23.251.230.211
+
+--===============5765550522891327275==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you how the expanding BRICS coalition could shake
+up global power dynamics and reshape markets.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Back in 2001, Jim O’Neill, an economist at Goldman Sachs, coined the term “BRIC
+[https://finshots.in/archive/more-brics-in-the-wall/]”. It was a catchy acronym
+for Brazil, Russia, India and China, and it quickly became a buzzword for anyone
+talking about the next big thing in the global economy. These countries were
+seen as rising stars that might just shake things up. And it didn’t take long
+for BRIC to gain traction. By 2010, South Africa joined the club, turning BRIC
+into BRICS, with one clear goal: to represent emerging economies and
+counterbalance Western power.
+
+But ambition is one thing, and reality is another. BRICS’ journey has been
+marked by hurdles, with only China growing rapidly, while others, like Brazil
+and South Africa, struggled. Internal squabbles often stalled progress too,
+leaving BRICS more about discussions than any real action.
+
+But things have taken a turn lately.
+
+At the recent BRICS summit in Kazan, Russia, the original members, now joined by
+nations like Iran, the UAE, Ethiopia and Egypt, made a bold proclamation. In a
+sweeping 32-page Kazan Declaration, BRICS reaffirmed its commitment to shift
+global power dynamics.1 With 36 countries represented at this gathering, their
+intent was unmistakable ― BRICS was no longer just a coalition; it was becoming
+a force.
+
+So, what’s their plan, you ask?
+
+Well, they’re starting by loosening the US dollar’s grip.
+
+You see, the dollar has long been the main currency for trade, especially oil,
+giving the US significant power. Until recently, almost all oil transactions
+happened in dollars. But now, with oil exporters like Saudi Arabia, Iran and the
+UAE on board, BRICS is pushing for alternatives. Already in 2023, nearly 20% of
+oil trades were made using non-dollar currencies.2 And they’re only taking more
+steps to aim for freedom from the dollar’s shadow.
+
+To begin with, it has set up the New Development Bank (NDB). Think of it as
+BRICS’ answer to the World Bank or the IMF (International Monetary Fund),
+institutions often seen as being steered by Western interests. When these banks
+lend money, it usually comes with strings attached or conditions that might not
+always help a country’s growth.
+
+But the NDB is different. It offers loans to developing nations without those
+Western-imposed conditions. Plus, it’s promoting loans in local currencies
+instead of the dollar, anticipating that 30% of its loans could soon be issued
+in non-dollar currencies. This could mean that countries could start trading oil
+in yuan or rupees — a move that might just shake up the petrodollar system which
+is a key pillar of US influence. In fact, Saudi Arabia is already hinting that
+it could accept yuan for oil.
+
+But trading in non-dollar currencies isn’t enough on its own. To really make
+this work, BRICS needs a messaging system to help move money between member
+countries. Think of something like SWIFT
+[https://finshots.in/archive/why-is-russia-being-cut-off-from-swift/] (Society
+for Worldwide Interbank Financial Telecommunication), which securely handles
+money transfer requests between banks. The problem is, BRICS nations don’t want
+to be too reliant on SWIFT, as it’s controlled by the G-10 countries or the
+West, including the US, Canada, Europe and Japan. Central banks in these nations
+can cut a country off from the SWIFT system whenever they choose.
+
+Remember how Russia was banned from SWIFT, making it tough for it to trade with
+others? That’s why Russia proposed creating a BRICS payment messaging system to
+easily trade resources without relying entirely on the SWIFT or the dollar.
+
+But BRICS’ de-dollarisation ambitions go beyond just using alternative
+currencies. It’s even flirting with some old-school ideas, like trading through
+the barter system! Yup, you heard that right.
+
+If you’re wondering why, here’s the thing. BRICS isn’t just a counter to Western
+dominance; it also unites countries rich in natural resources. For instance,
+Russia is a powerhouse in natural gas and metals, China rules the rare earth
+elements market, and Brazil is a leading exporter of agricultural goods like
+soybeans.
+
+And with BRICS gaining traction, their collective economic weight matters.
+Together, they account for about 35% of the global economy, with China alone
+contributing nearly half of that. They also represent 45% of the world’s
+population, with China and India making up three-quarters of it. This growing
+influence is prompting BRICS nations to propose direct bartering of agricultural
+commodities, allowing them to sidestep the dollar and dodge Western sanctions.
+In fact, there’s already some chatter about a Russian firm recently trading
+20,000 tonnes of chickpeas to Pakistan in exchange for the same amount of rice!3
+
+And although Pakistan isn’t part of BRICS yet, it’s clear that workarounds like
+this are boosting the group’s confidence. This is likely why they’re exploring
+the idea of a potential gold-backed currency, dubbed the “Unit”, as an
+alternative to the US dollar.
+
+Their logic is simple. Many central banks are turning to gold as a safety net
+against the potential decline of the dollar. And countries within BRICS are 
+stockpiling gold
+[https://finshots.in/archive/whats-the-gold-rally-telling-us-money-supply-fed-interest-rates/] 
+at record levels, aiming to protect themselves from fluctuations. So, if BRICS
+countries keep increasing their gold reserves, demand for gold could rise,
+driving prices up and pushing BRICS closer to their de-dollarisation goals.
+
+And an expansion like that could lead to significant economic and geopolitical
+changes.
+
+That’s because for a long time, countries like the US have enjoyed low inflation
+due to cheap imports from China.
+
+Source: Federal Reserve Bank of St. LouisThis kept things affordable for
+American consumers. But since BRICS nations, including China and Russia, are
+rethinking how they use resources, deciding to stop selling cheap goods or trade
+in alternative currencies could lead to price rises in the US and elsewhere too.
+We could see higher inflation as import costs rise, supply chains get disrupted
+and countries adapt to new trading norms. So, it’s not just about rising prices.
+It’s about a shift in the global economy, which could get bumpy for a while.
+
+Countries thriving under the current system dominated by the West might also
+rethink their alliances since aligning with BRICS could mean cheaper resources
+and better trade deals. But distancing from the West carries its own risks,
+especially for nations dependent on Western tech and investment.
+
+That said, moving away from the US dollar won’t be a cakewalk. It’s still the
+most widely accepted currency globally, playing a crucial role in oil markets.
+And let’s not forget that most foreign reserves are held in dollars, and that
+the US boasts the deepest, most flexible financial markets.
+
+Source: IMFOn top of that, ongoing tensions between India and China — the two
+largest nations in BRICS, could complicate meaningful progress.
+
+So yeah, we’ll only have to wait and see if the world is ready for this new era,
+or it will be left scrambling as the balance of power shifts once again.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20the%20expanding%20BRICS%20could%20shape%20up%20global%20markets.%20https%3A%2F%2Fditto.sh%2Ft0ryni]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/x8h70v] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/zgiagu&via=finshots&text=An%20explainer%20on%20how%20the%20expanding%20BRICS%20could%20shape%20up%20global%20markets.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: BRICS [1
+[https://cdn.brics-russia2024.ru/upload/docs/Kazan_Declaration_FINAL.pdf?1729693488349783=&utm_source=archives.internationalintrigue.io&utm_medium=newsletter&utm_campaign=five-things-we-found-out-at-this-year-s-brics-summit&_bhlid=7aa98bfc31a6b128ab4e0c4e53931d6a4a4aa512]
+], Nasdaq [2
+[https://www.nasdaq.com/articles/how-would-new-brics-currency-affect-us-dollar-updated-2024]
+], TRT World [3
+[https://www.trtworld.com/opinion/how-chickpeas-and-oranges-are-helping-russia-pakistan-circumvent-sanctions-18218037?utm_source=archives.internationalintrigue.io&utm_medium=newsletter&utm_campaign=five-things-we-found-out-at-this-year-s-brics-summit&_bhlid=c3db39bfed172846ddcc0fbeae1e4d431055d794]
+]
+
+
+--------------------------------------------------------------------------------
+
+A whopping 2/3rd of Indians pay for medical expenses from their savings!
+Unfortunately, too many Indians have no health insurance or depend on their
+corporate plans which can often be inadequate.
+
+This is why Ditto Insurance always tells people to secure a personal
+comprehensive cover.
+
+If you’re young & healthy, a health insurance plan can be as affordable as
+₹10,000 to ₹15,000 a year. Click here to book a FREE call
+[https://ditto.sh/rc9ax6] with Ditto’s IRDAI-certified advisors and let them
+help you find the best plan for your needs!
+--===============5765550522891327275==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/uhkYOMfqLIMqTi914dgv3=
+UdPPbc=3D397"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Could BRICS change the world order?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/BRICS--Fins=
+hots.jpg" alt=3D"Could BRICS change the world order? | Finshots Daily Newsl=
+etter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you how the expanding =
+BRICS coalition could shake up global power dynamics and reshape markets.</=
+em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid =
+#e3e9ed; display:block; height:1px; padding:0; position:relative; width:100=
+%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">The Story</h3><p>Back in 2001, Jim O=E2=80=99Neill, an economist at Gol=
+dman Sachs, coined the term =E2=80=9C<a href=3D"https://bn9wksbn.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fmore-brics-in-the-wall=
+%2F/1/01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/dRf3DN2D=
+YQLZmGLRgcdpD8IXMfk=3D397" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">BRIC</a>=E2=80=9D. It was a ca=
+tchy acronym for Brazil, Russia, India and China, and it quickly became a b=
+uzzword for anyone talking about the next big thing in the global economy. =
+These countries were seen as rising stars that might just shake things up. =
+And it didn=E2=80=99t take long for BRIC to gain traction. By 2010, South A=
+frica joined the club, turning BRIC into BRICS, with one clear goal: to rep=
+resent emerging economies and counterbalance Western power.</p><p>But ambit=
+ion is one thing, and reality is another. BRICS=E2=80=99 journey has been m=
+arked by hurdles, with only China growing rapidly, while others, like Brazi=
+l and South Africa, struggled. Internal squabbles often stalled progress to=
+o, leaving BRICS more about discussions than any real action.</p><p>But thi=
+ngs have taken a turn lately.</p><p>At the recent BRICS summit in Kazan, Ru=
+ssia, the original members, now joined by nations like Iran, the UAE, Ethio=
+pia and Egypt, made a bold proclamation. In a sweeping 32-page Kazan Declar=
+ation, BRICS reaffirmed its commitment to shift global power dynamics.<sup>=
+1</sup> With 36 countries represented at this gathering, their intent was u=
+nmistakable =E2=80=95 BRICS was no longer just a coalition; it was becoming=
+ a force.</p><p>So, what=E2=80=99s their plan, you ask?</p><p>Well, they=E2=
+=80=99re starting by loosening the US dollar=E2=80=99s grip.</p><p>You see,=
+ the dollar has long been the main currency for trade, especially oil, givi=
+ng the US significant power. Until recently, almost all oil transactions ha=
+ppened in dollars. But now, with oil exporters like Saudi Arabia, Iran and =
+the UAE on board, BRICS is pushing for alternatives. Already in 2023, nearl=
+y 20% of oil trades were made using non-dollar currencies.<sup>2</sup> And =
+they=E2=80=99re only taking more steps to aim for freedom from the dollar=
+=E2=80=99s shadow.</p><p>To begin with, it has set up the New Development B=
+ank (NDB). Think of it as BRICS=E2=80=99 answer to the World Bank or the IM=
+F (International Monetary Fund), institutions often seen as being steered b=
+y Western interests. When these banks lend money, it usually comes with str=
+ings attached or conditions that might not always help a country=E2=80=99s =
+growth.</p><p>But the NDB is different. It offers loans to developing natio=
+ns without those Western-imposed conditions. Plus, it=E2=80=99s promoting l=
+oans in local currencies instead of the dollar, anticipating that 30% of it=
+s loans could soon be issued in non-dollar currencies. This could mean that=
+ countries could start trading oil in yuan or rupees =E2=80=94 a move that =
+might just shake up the petrodollar system which is a key pillar of US infl=
+uence. In fact, Saudi Arabia is already hinting that it could accept yuan f=
+or oil.</p><p>But trading in non-dollar currencies isn=E2=80=99t enough on =
+its own. To really make this work, BRICS needs a messaging system to help m=
+ove money between member countries. Think of something like <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2=
+Fwhy-is-russia-being-cut-off-from-swift%2F/1/01000192d65afda1-648e29ea-0aef=
+-43b8-b8c6-e2afd89aaea1-000000/E-xmrPlWYdGbxwfYcoGNBUjPKTM=3D397" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">SWIFT</a> (Society for Worldwide Interbank Financial Telecommunica=
+tion), which securely handles money transfer requests between banks. The pr=
+oblem is, BRICS nations don=E2=80=99t want to be too reliant on SWIFT, as i=
+t=E2=80=99s controlled by the G-10 countries or the West, including the US,=
+ Canada, Europe and Japan. Central banks in these nations can cut a country=
+ off from the SWIFT system whenever they choose.</p><p>Remember how Russia =
+was banned from SWIFT, making it tough for it to trade with others? That=E2=
+=80=99s why Russia proposed creating a BRICS payment messaging system to ea=
+sily trade resources without relying entirely on the SWIFT or the dollar.</=
+p><p>But BRICS=E2=80=99 de-dollarisation ambitions go beyond just using alt=
+ernative currencies. It=E2=80=99s even flirting with some old-school ideas,=
+ like trading through the barter system! Yup, you heard that right.</p><p>I=
+f you=E2=80=99re wondering why, here=E2=80=99s the thing. BRICS isn=E2=80=
+=99t just a counter to Western dominance; it also unites countries rich in =
+natural resources. For instance, Russia is a powerhouse in natural gas and =
+metals, China rules the rare earth elements market, and Brazil is a leading=
+ exporter of agricultural goods like soybeans.</p><p>And with BRICS gaining=
+ traction, their collective economic weight matters. Together, they account=
+ for about 35% of the global economy, with China alone contributing nearly =
+half of that. They also represent 45% of the world=E2=80=99s population, wi=
+th China and India making up three-quarters of it. This growing influence i=
+s prompting BRICS nations to propose direct bartering of agricultural commo=
+dities, allowing them to sidestep the dollar and dodge Western sanctions. I=
+n fact, there=E2=80=99s already some chatter about a Russian firm recently =
+trading 20,000 tonnes of chickpeas to Pakistan in exchange for the same amo=
+unt of rice!<sup>3</sup></p><p>And although Pakistan isn=E2=80=99t part of =
+BRICS yet, it=E2=80=99s clear that workarounds like this are boosting the g=
+roup=E2=80=99s confidence. This is likely why they=E2=80=99re exploring the=
+ idea of a potential gold-backed currency, dubbed the =E2=80=9CUnit=E2=80=
+=9D, as an alternative to the US dollar.</p><p>Their logic is simple. Many =
+central banks are turning to gold as a safety net against the potential dec=
+line of the dollar. And countries within BRICS are <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhats-th=
+e-gold-rally-telling-us-money-supply-fed-interest-rates%2F/1/01000192d65afd=
+a1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/yHsK6OhRRhtzKMQXPEtQ0P0X7V8=
+=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">stockpiling gold</a> at record levels, aiming to =
+protect themselves from fluctuations. So, if BRICS countries keep increasin=
+g their gold reserves, demand for gold could rise, driving prices up and pu=
+shing BRICS closer to their de-dollarisation goals.</p><p>And an expansion =
+like that could lead to significant economic and geopolitical changes.</p><=
+p>That=E2=80=99s because for a long time, countries like the US have enjoye=
+d low inflation due to cheap imports from China.</p><!--kg-card-begin: imag=
+e--><figure class=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D"=
+https://lh7-rt.googleusercontent.com/docsz/AD_4nXcNIRljF_-V8M7e4hkqYcqDKMJs=
+B-9ibW_ATveEH74vQIHUqTRiYB6EzmiUi7ZEm-8jjkWQqkeTWISi2jFoVssgXa8Zz7wAT9H7GQU=
+Zm8x6PcSfnYD_bi5pu4yWMdavGdkBaESFHmZzMEd69D92jpt5xTWo?key=3DWjQ0JBMnfcomiUl=
+FT2QhDw" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5=
+em auto; max-width:700px" height=3D"auto"><figcaption style=3D"font-size:0.=
+8em">Source: Federal Reserve Bank of St. Louis</figcaption></figure><!--kg-=
+card-end: image--><p>This kept things affordable for American consumers. Bu=
+t since BRICS nations, including China and Russia, are rethinking how they =
+use resources, deciding to stop selling cheap goods or trade in alternative=
+ currencies could lead to price rises in the US and elsewhere too. We could=
+ see higher inflation as import costs rise, supply chains get disrupted and=
+ countries adapt to new trading norms. So, it=E2=80=99s not just about risi=
+ng prices. It=E2=80=99s about a shift in the global economy, which could ge=
+t bumpy for a while.</p><p>Countries thriving under the current system domi=
+nated by the West might also rethink their alliances since aligning with BR=
+ICS could mean cheaper resources and better trade deals. But distancing fro=
+m the West carries its own risks, especially for nations dependent on Weste=
+rn tech and investment.</p><p>That said, moving away from the US dollar won=
+=E2=80=99t be a cakewalk. It=E2=80=99s still the most widely accepted curre=
+ncy globally, playing a crucial role in oil markets. And let=E2=80=99s not =
+forget that most foreign reserves are held in dollars, and that the US boas=
+ts the deepest, most flexible financial markets.</p><!--kg-card-begin: imag=
+e--><figure class=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D"=
+https://lh7-rt.googleusercontent.com/docsz/AD_4nXfezHZzvmWXMRDW4QTd88-eQzM2=
+JFGEBEsp18w4gl2yVN8oz4g8hqZ8ab0i4C2AzCZra9Att20UcZlCrJDNQ2tbLf0iqxk7VcbtWQ2=
+I6V04OJ65xCjMmC2KIw2mdrL5Yd3uNBCT6L7Cz1bT_veNvFXfJTIJ?key=3DWjQ0JBMnfcomiUl=
+FT2QhDw" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5=
+em auto; max-width:700px" height=3D"auto"><figcaption style=3D"font-size:0.=
+8em">Source: IMF</figcaption></figure><!--kg-card-end: image--><p>On top of=
+ that, ongoing tensions between India and China =E2=80=94 the two largest n=
+ations in BRICS, could complicate meaningful progress.</p><p>So yeah, we=E2=
+=80=99ll only have to wait and see if the world is ready for this new era, =
+or it will be left scrambling as the balance of power shifts once again.</p=
+><p>Until then=E2=80=A6</p><p><em>Don=E2=80=99t forget to share this story =
+on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.w=
+hatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520how%2520the%2520exp=
+anding%2520BRICS%2520could%2520shape%2520up%2520global%2520markets.%2520htt=
+ps%253A%252F%252Fditto.sh%252Ft0ryni/1/01000192d65afda1-648e29ea-0aef-43b8-=
+b8c6-e2afd89aaea1-000000/15cmIyDkuk5frL0WE5e7zP8bUlw=3D397" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2Fx8h70v/1/01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-0=
+00000/JoxFDA5NVuHZfpdHutWRcQlejv8=3D397" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter=
+.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fzgiagu%26via=3Dfinshot=
+s%26text=3DAn%2520explainer%2520on%2520how%2520the%2520expanding%2520BRICS%=
+2520could%2520shape%2520up%2520global%2520markets./1/01000192d65afda1-648e2=
+9ea-0aef-43b8-b8c6-e2afd89aaea1-000000/qWHBjJKpoVXprqnCBpZLoCy1KJo=3D397" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplif=
+ied updates? Dive into Finshots TV, our YouTube channel, where we break dow=
+n the latest in business and finance into easy-to-understand videos =E2=80=
+=94 just like our newsletter, but with visuals!</p><p>Don=E2=80=99t miss ou=
+t. Click <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.youtube.com%2F@finshotstv/1/01000192d65afda1-648e29ea-0aef-43b8-b8c6-e=
+2afd89aaea1-000000/eXPcyw0hTXpt6ihEm-FSMWlpgys=3D397" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">her=
+e</a> to hit that subscribe button and join the Finshots community today!</=
+p><p><em>Story Sources: BRICS [<a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fcdn.brics-russia2024.ru%2Fupload%2Fdocs%2FKazan_Decl=
+aration_FINAL.pdf%3F1729693488349783=3D%26utm_source=3Darchives.internation=
+alintrigue.io%26utm_medium=3Dnewsletter%26utm_campaign=3Dfive-things-we-fou=
+nd-out-at-this-year-s-brics-summit%26_bhlid=3D7aa98bfc31a6b128ab4e0c4e53931=
+d6a4a4aa512/1/01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/=
+65Cxnb51Jc4_kjPMgTglW3Kbrgc=3D397" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">1</a>], Nasdaq [<a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nasdaq.com=
+%2Farticles%2Fhow-would-new-brics-currency-affect-us-dollar-updated-2024/1/=
+01000192d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/tBcUexXn9L37WS=
+DqlLeXe8Kz75o=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">2</a>], TRT World [<a href=3D"https:=
+//bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.trtworld.com%2Fopinio=
+n%2Fhow-chickpeas-and-oranges-are-helping-russia-pakistan-circumvent-sancti=
+ons-18218037%3Futm_source=3Darchives.internationalintrigue.io%26utm_medium=
+=3Dnewsletter%26utm_campaign=3Dfive-things-we-found-out-at-this-year-s-bric=
+s-summit%26_bhlid=3Dc3db39bfed172846ddcc0fbeae1e4d431055d794/1/01000192d65a=
+fda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/j8IBp3aXAjEjbDbMCRrHlKJfaU=
+c=3D397" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">3</a>]</em></p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"a-whopping-2-3rd-of-indians-pay-for-m=
+edical-expenses-from-their-savings-" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em"><strong>A whopping 2/3rd of Indians pay for medic=
+al expenses from their savings!</strong></h3><p>Unfortunately, too many Ind=
+ians have no health insurance or depend on their corporate plans which can =
+often be inadequate.</p><p>This is why Ditto Insurance always tells people =
+to secure a personal comprehensive cover.</p><p>If you=E2=80=99re young &am=
+p; healthy, a health insurance plan can be as affordable as =E2=82=B910,000=
+ to =E2=82=B915,000 a year. <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fditto.sh%2Frc9ax6/1/01000192d65afda1-648e29ea-0aef-43b8=
+-b8c6-e2afd89aaea1-000000/chv8SMi-zHAhzbAkVFrqDtme8DM=3D397" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">Click here to book a FREE call</a> with Ditto=E2=80=99s IRDAI-certified=
+ advisors and let them help you find the best plan for your needs!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192d65afda1-648e29ea-0aef-43b8-b8=
+c6-e2afd89aaea1-000000/Cd_6BHmrI4u1KJd-t7o-qJfIzLc=3D397" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000192d65afda1-648e29ea-0aef-43b=
+8-b8c6-e2afd89aaea1-000000/7YgXp9hSsEVfEENqYMV75E_goNM=3D397" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000192d6=
+5afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/zPMJgJ4LExBDcOHMnSs4b-Y4=
+6as=3D397" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ffc1ec957-1b66-4cbd-bbc5-2c6849106850%2F/1/010001=
+92d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/xnLSgxYlfr_cRgxemZwT=
+fe7eRt0=3D397" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92d65afda1-648e29ea-0aef-43b8-b8c6-e2afd89aaea1-000000/ntm4GB67hpu6c-sEtYoU=
+ez-9N_w=3D397" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5765550522891327275==--

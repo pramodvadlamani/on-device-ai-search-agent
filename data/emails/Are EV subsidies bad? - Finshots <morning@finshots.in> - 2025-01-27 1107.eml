@@ -1,0 +1,536 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:100f:b0:1ce:d89e:f2a5 with SMTP id nk15csp2342941pzb;
+        Mon, 27 Jan 2025 02:07:55 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFuCnkSz3Ip0mzuNRwuDJIUUQ6eIMwyXKcjWy8oVbdGfKYXxtKxrk2GFNr8qnKb4fuLkpTD
+X-Received: by 2002:ac8:7e81:0:b0:462:b856:c8fe with SMTP id d75a77b69052e-46e66fea7c8mr185603601cf.1.1737972475362;
+        Mon, 27 Jan 2025 02:07:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1737972475; cv=none;
+        d=google.com; s=arc-20240605;
+        b=aPTSCcAQ5RLRz2pvm4DrnMcKCp074Yjc67bwIu/jU176e9+a8Qlw03x2P9yb5P1sWn
+         2THcMjprAB7ydHY5UT3DVxCkLnfcHqFpo1uwsfSvCM6wHNMh0jKjrmgt4gSJdLMejROn
+         anZbjHUieeEAUFg3rffxZWaltu+eJJBt858Csn2Gdd0f0q3bgIxKZWqWDrXA0V2X0+5V
+         HXb+SvLsv2oE3WcU0roelVGGuKzHXIr2tNwvwiKjjJBSxZ02VYYxfF2vY4ilmtFQOYia
+         6+C0QStSBTcX9ZKROXoGMDb6RSSMUFUjAGZvdTROJiT0XaAldKHX8RWjZev+pwabrgpe
+         4jdw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=z3Zdo3MG//qOqrRL1JM0S/YjgrywOC0nr78ZY5pIPsk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=k4jEYxt0M3OrcOsY3R12q2ghpQaDa1ucBdlbOzAUymCSwMgMAqNC/N36Ea1RxHBYgc
+         vkNSy5CIRiN2zNlnaey1GQ3HYkW9Iwzx9stWBTM3F7feMvovDbNem6yTu3LpcPomQlna
+         klQQTDxqC14iiCuQS3UPtBHuUMhVc8iZVkR0tKqBq0pBGrqp7OJtwnB0sfpAqe2Ws6Vr
+         Ym778uMR2p9FvRXtlviV6np0yMJW0MoyleCWOkUyv23tuGsHiQY2HyaEZ06iHU4u0GUY
+         tcSfuBFgx2RRwR8Ch1EroSM0WoVSRBtDvykcQ4SFIo+ppuNRDWbU9ZMu0K9f+r6+VKwB
+         I7tA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=BrhObXRN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=of3yeoWm;
+       spf=pass (google.com: domain of 01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@mailer.finshots.in designates 54.240.11.64 as permitted sender) smtp.mailfrom=01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@mailer.finshots.in
+Return-Path: <01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@mailer.finshots.in>
+Received: from a11-64.smtp-out.amazonses.com (a11-64.smtp-out.amazonses.com. [54.240.11.64])
+        by mx.google.com with ESMTPS id d75a77b69052e-46e66b899e7si99546531cf.467.2025.01.27.02.07.55
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 27 Jan 2025 02:07:55 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@mailer.finshots.in designates 54.240.11.64 as permitted sender) client-ip=54.240.11.64;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=BrhObXRN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=of3yeoWm;
+       spf=pass (google.com: domain of 01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@mailer.finshots.in designates 54.240.11.64 as permitted sender) smtp.mailfrom=01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1737972475;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=26sKKlS//whemnf9dKKOX29rPjBY69i7nYQE2wLzLNQ=;
+	b=BrhObXRN04y4klb6XOcmQqv36GygB/ISuOpln0ZknLug04oq1vRuszRoMyuJTk8/
+	SDH1UTx0QRRMvr843RAT1+EwbaBxWLhN1wDpxruOkIGvTgo1NmgOSxWh0cC9Rtiea0E
+	h4ylWRPfqrmSGkiKZCBWe3787n28le18rNKlw8oY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1737972475;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=26sKKlS//whemnf9dKKOX29rPjBY69i7nYQE2wLzLNQ=;
+	b=of3yeoWmA+eGm29+mSrFcwvyuFEv1HcheeYv23NTpC4pR4cnhH0cOHwDRopLg90Q
+	q05hD29sNTJa7MjCy+jE2GDb/o8QSAljyfLGWiqDjCxYCs8atUQFZuuJb2ObQkgm9BA
+	f8NFiIo9V7Neu0/S/VSgc+z3UVbd83TKaa+qRY8U=
+Content-Type: multipart/alternative;
+ boundary="===============5457426760756020563=="
+MIME-Version: 1.0
+Subject: Are EV subsidies bad?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 27 Jan 2025 10:07:54 +0000
+Message-ID: <01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.01.27-54.240.11.64
+
+--===============5457426760756020563==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you what’s happening with EV mandates and subsidies in the US and why President Trump hates them.
+
+But before we begin, here’s a question: Have you ever read Finshots and thought, ‘Wow, someone actually made all this complicated stuff make sense?’
+
+Well, that someone could now be you.
+
+WE’RE HIRING!
+
+If you love breaking down complex ideas, crafting stories that stick, or know your way around marketing, we want to talk! We’re hiring writers, SEO specialists, video editors, and more! Our team made Finshots what it is today. And now, we need more curious minds to help us keep pushing boundaries and creating things people love! Interested? Head over to our Careers page.
+
+Now, on to today’s story.
+
+
+The Story
+
+In 2021, former US President Joe Biden made a bold move. He signed an order to nudge carmakers to churn out more electric vehicles (EVs). After all, he had an ambitious goal up his sleeve that by 2030, half of all cars sold in the US should be “zero-emissions vehicles”. It was part of his administration’s plan to cut greenhouse gas emissions (GHGs) and flight climate change.
+
+A couple years later, the US introduced the Inflation Reduction Act (IRA). It was a sweeping law to cut GHGs and save Americans around $1,000 a year on energy bills. It even gave people financial perks like rebates and tax incentives for buying EVs, like a $7,500 tax credit. Pretty cool, right?
+
+But just recently, the new President Donald Trump sort of rolled back all of these rules. This means that his administration might go ahead and pass laws that could undo the eco-friendly policies designed to push US manufacturers and consumers towards cleaner, less polluting technologies.
+
+So, what’s going on?
+
+Well, you might think that this is just politics. The new administration might want to do things its way. But here’s another side to the story. Scrapping EV mandates and incentives might just be what automakers wanted all along.
+
+Why’s that, you ask?
+
+Because making and selling EVs isn’t easy yet.
+
+Take charging infrastructure for instance. The US has over 3 million EVs today but just over 64,000 public charging stations, and many of them don’t even work properly. On average, they’re 20% less reliable than regular fuel stations. Add to that long charging times, fewer locations and the fear of running out of power, and it’s no surprise that people are hesitant about buying EVs.
+
+Charging an EV isn’t cheap either. Costs vary wildly depending on the charging station, type of charger and an EV’s battery. You could spend as much as filling up on fuel but still drive fewer miles with an EV.
+
+So, people naturally might want to go back to their fuel-powered cars.
+
+Sure, there’s no doubt that EV sales are growing. In 2024, the US sold 1.3 million of them, which is a 7% increase from 2023. But they still make up just 8% of the market, which is a measly 0.3% over the previous year. This small growth doesn’t make things easier for carmakers, who are required to sell more EVs every year because of the 2030 mandate requiring half of all US car sales to be EVs, even if buyers aren’t ready or willing to adopt them at that pace. What’s worse is that it could lower their motivation to make EVs better or more affordable since fewer choices force consumers to buy what’s available.
+
+And here’s where things get even trickier. The cost of this transition to EVs by 2030 is hefty. When you dig deeper, the supposed cost savings don’t quite add up.
+
+One rule in the IRA says that by 2027, 80% of EV battery minerals must come from the US or countries with free-trade agreements (FTCs). This makes EVs eligible for tax credits, helping buyers save money.
+
+Sounds straightforward, right?
+
+Not quite.
+
+See, EV batteries rely on critical minerals like cobalt, nickel and lithium. But most of these minerals come from outside the US and its FTCs. Sure, Canada and Australia, both FTCs, are rich in these resources. But they don’t trade exclusively with the US, so naturally they won’t supply all of their minerals to the country. That would mean that the US will still depend on countries like Congo for cobalt and Argentina for lithium. And since these countries aren’t FTCs, that drives up costs.
+
+To make things murkier, the IRA has a loophole. It says minerals qualify for tax credits if they’re processed in the US or an FTC approved country, even if the raw materials come from non-FTC countries. This workaround keeps the US dependent on non-FTC countries that may have weaker mining standards, raising both costs and environmental risks.
+
+The end result is that EVs remain pricier for consumers, the car market gets distorted and the climate benefits of EVs don’t pan out as promised.
+
+And that might simply explain why the Trump administration thinks that it’s time to ditch the unrealistic EV mandates and subsidies.
+
+Instead, the idea is to give automakers breathing room to innovate and create the best tech without forcing EVs on consumers.
+
+And guess what? This could actually help companies like Ford and General Motors since they’ve poured billions of dollars into EV production but aren’t generating profits yet. By slowing EV adoption, they could boost sales of their more profitable fuel-powered cars. And with a balanced mix of petrol cars for long trips, EVs for city commutes and hybrids for everything in between, they might even outsmart the growing wave of Chinese car imports.
+
+But hey, doesn’t rolling back these rules clash with climate change goals?
+
+It sure does.
+
+The US could find it harder to meet its long-term emission reduction targets.
+
+US cars and trucks alone account for over half of the greenhouse gases from transportation, which is one of the biggest contributors to the country’s overall emissions.
+
+The solution?
+
+Maybe ditch the subsidies temporarily and let the car market evolve naturally. But at the same time, improve charging infrastructure and cut the cost of EV minerals.
+
+But President Trump wouldn’t agree.
+
+In his book, climate change is just a myth.
+
+In fact, Trump’s order has also frozen billions set aside for expanding EV charging infrastructure, like the $5 billion from the National Electric Vehicle Infrastructure Formula Program. This will slow down the growth of a proper charging network.
+
+His administration appears more focused on boosting the US economy by going back to fuel-powered vehicles because the US has a domestic edge in fuel vehicle tech and manufacturing. This would give the US auto industry a fighting chance against China, which dominates the EV space, including its supply chains. China has also secured its spot as the second-largest holder of global lithium reserves.
+
+Oh, and let’s not forget, the US is also stepping away from the Paris Agreement — a global pact to reduce emissions and curb global warming.
+
+So yeah, it looks like the US will criticise EV subsidies, keep polluting and do nothing about it. And we’ll all be waiting and watching from the sidelines. 
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+📢Finshots has a new WhatsApp Channel! If you want the sharpest analysis of all financial news without the jargon, Finshots is the place to be! Click here to join.
+
+
+75% Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============5457426760756020563==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+4a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/H9q_s4H91cV0OrIpZH6F6=
+dKjDVg=3D410"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Are EV subsidies bad?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/01/Trump-EV.jp=
+g" alt=3D"Are EV subsidies bad? | Finshots Daily Newsletter" style=3D"width=
+:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you what=E2=80=99s happening with EV mandates and=
+ subsidies in the US and why President Trump hates them.</em></p><p><em sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">But before we begin, here=E2=80=
+=99s a question: Have you ever read Finshots and thought, =E2=80=98Wow, som=
+eone actually made all this complicated stuff make sense?=E2=80=99<br><br>W=
+ell, that someone could now be you.</em></p><p><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">WE=E2=80=99RE HIRING!<br><br>If you love breaking dow=
+n complex ideas, crafting stories that stick, or know your way around marke=
+ting, we want to talk! We=E2=80=99re hiring writers, SEO specialists, video=
+ editors, and more! Our team made Finshots what it is today. And now, we ne=
+ed more curious minds to help us keep pushing boundaries and creating thing=
+s people love! Interested? Head over to our=C2=A0</em><a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjob=
+s%3Fref=3Dfinshots.in/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c4099=
+5e-000000/_KIiiMQ8odjQBGvHmf3GEIFf38o=3D410" rel=3D"nofollow" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one"><em style=3D"color:color(var(--darkgrey) l(-5%))">Careers page</em></a=
+><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><p><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Now, on to today=E2=80=99s story.<=
+/em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block;=
+ height:1px; padding:0; position:relative; width:100%; margin:20px 0" heigh=
+t=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-w=
+eight:700; margin:0.5em 0 0.2em">The Story</h3><p>In 2021, former US Presid=
+ent Joe Biden made a bold move. He signed an order to nudge carmakers to ch=
+urn out more electric vehicles (EVs). After all, he had an ambitious goal u=
+p his sleeve that by 2030, half of all cars sold in the US should be =E2=80=
+=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.a=
+ljazeera.com%2Fnews%2F2024%2F3%2F20%2Fus-releases-strongest-ever-car-pollut=
+ion-rules-in-push-for-ev-transition/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9=
+f6a-91fd2c40995e-000000/ywVnDOZ04HacpRWR-XlXeXkveLU=3D410" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+"><u>zero-emissions vehicles</u></a>=E2=80=9D. It was part of his administr=
+ation=E2=80=99s plan to cut greenhouse gas emissions (GHGs) and flight clim=
+ate change.</p><p>A couple years later, the US introduced the <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.energy.gov%2Fener=
+gysaver%2Farticles%2Finflation-reduction-act-2022-what-it-means-you/1/01000=
+194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/wWHzM1BO476d1__xX62=
+HVNolu8w=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none"><u>Inflation Reduction Act</u></a> (IRA).=
+ It was a sweeping law to cut GHGs and save Americans around $1,000 a year =
+on energy bills. It even gave people financial perks like rebates and tax i=
+ncentives for buying EVs, like a $7,500 tax credit. Pretty cool, right?</p>=
+<p>But just recently, the new President Donald Trump sort of rolled back al=
+l of these rules. This means that his administration might go ahead and pas=
+s laws that could undo the eco-friendly policies designed to push US manufa=
+cturers and consumers towards cleaner, less polluting technologies.</p><p>S=
+o, what=E2=80=99s going on?</p><p>Well, you might think that this is just p=
+olitics. The new administration might want to do things its way. But here=
+=E2=80=99s another side to the story. Scrapping EV mandates and incentives =
+might just be what <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.cnbc.com%2F2024%2F11%2F08%2Ftoyota-california-ev-mandates-im=
+possible.html/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-00000=
+0/Ohdk-vgsZeRr2H1LSpsEvkWsGew=3D410" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>automakers</u></a=
+> wanted all along.</p><p>Why=E2=80=99s that, you ask?</p><p>Because making=
+ and selling EVs isn=E2=80=99t easy yet.</p><p>Take charging infrastructure=
+ for instance. The US has over 3 million EVs today but just <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hbs.edu%2Fbigs%2Fth=
+e-state-of-ev-charging-in-america/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6=
+a-91fd2c40995e-000000/FUhxbooHQHgYYPgs17fB4LzuYsA=3D410" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<u>over 64,000</u></a> public charging stations, and many of them don=E2=80=
+=99t even work properly. On average, they=E2=80=99re 20% less reliable than=
+ regular fuel stations. Add to that long charging times, fewer locations an=
+d the fear of running out of power, and it=E2=80=99s no surprise that peopl=
+e are hesitant about buying EVs.</p><p>Charging an EV isn=E2=80=99t cheap e=
+ither. Costs vary wildly depending on the charging station, type of charger=
+ and an EV=E2=80=99s battery. You could spend as much as filling up on fuel=
+ but still drive fewer miles with an EV.</p><p>So, people naturally might w=
+ant to go back to their fuel-powered cars.</p><p>Sure, there=E2=80=99s no d=
+oubt that EV sales are growing. In 2024, the US sold 1.3 million of them, w=
+hich is a 7% increase from 2023. But they still make up just <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.theverge.com%2F202=
+5%2F1%2F20%2F24347980%2Ftrump-ev-order-carbon-emission-rule/1/01000194a73b6=
+3e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/6ZoJwCdTWGf9CgmrasnPdKjiiEA=
+=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>8%</u></a> of the market, which is a measly 0.=
+3% over the previous year. This small growth doesn=E2=80=99t make things ea=
+sier for carmakers, who are required to sell more EVs every year because of=
+ the 2030 mandate requiring half of all US car sales to be EVs, even if buy=
+ers aren=E2=80=99t ready or willing to adopt them at that pace. What=E2=80=
+=99s worse is that it could lower their motivation to make EVs better or mo=
+re affordable since fewer choices force consumers to buy what=E2=80=99s ava=
+ilable.</p><p>And here=E2=80=99s where things get even trickier. The cost o=
+f this transition to EVs by 2030 is hefty. When you dig deeper, the suppose=
+d cost savings don=E2=80=99t quite add up.</p><p>One rule in the IRA says t=
+hat by 2027, 80% of EV battery minerals must come from the US or countries =
+with free-trade agreements (FTCs). This makes EVs eligible for tax credits,=
+ helping buyers save money.</p><p>Sounds straightforward, right?</p><p>Not =
+quite.</p><p>See, EV batteries rely on <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fevboosters.com%2Fev-charging-news%2Fthe-coun=
+tries-that-dominate-the-critical-material-supply-chains%2F/1/01000194a73b63=
+e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/11xk-HZY7fSk-jo4X04VoxXsnZ0=
+=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>critical minerals</u></a> like cobalt, nickel =
+and lithium. But most of these minerals come from outside the US and its FT=
+Cs. Sure, Canada and Australia, both FTCs, are rich in these resources. But=
+ they don=E2=80=99t trade exclusively with the US, so naturally they won=E2=
+=80=99t supply all of their minerals to the country. That would mean that t=
+he US will still depend on countries like Congo for cobalt and Argentina fo=
+r lithium. And since these countries aren=E2=80=99t FTCs, that drives up co=
+sts.</p><p>To make things murkier, the IRA has a loophole. It says minerals=
+ qualify for tax credits if they=E2=80=99re processed in the US or an FTC a=
+pproved country, even if the raw materials come from non-FTC countries. Thi=
+s workaround keeps the US dependent on non-FTC countries that may have weak=
+er mining standards, raising both costs and <a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.nature.com%2Farticles%2Fs41893-023-=
+01079-8.pdf/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/=
+m5FCWLmRSd8fOASOhdRWZbSveGA=3D410" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>environmental risks=
+</u></a>.</p><p>The end result is that EVs remain pricier for consumers, th=
+e car market gets distorted and the climate benefits of EVs don=E2=80=99t p=
+an out as promised.</p><p>And that might simply explain why the Trump admin=
+istration thinks that it=E2=80=99s time to ditch the unrealistic EV mandate=
+s and subsidies.</p><p>Instead, the idea is to give automakers breathing ro=
+om to innovate and create the best tech without forcing EVs on consumers.</=
+p><p>And guess what? This could actually help companies like <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nasdaq.com%2Fartic=
+les%2Ftrump-returns-kills-ev-push-how-will-reshape-us-auto-market/1/0100019=
+4a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/9AM4cdaDRVcteGv3beGiB=
+mR-SYQ=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>Ford and General Motors</u></a> since th=
+ey=E2=80=99ve poured billions of dollars into EV production but aren=E2=80=
+=99t generating profits yet. By slowing EV adoption, they could boost sales=
+ of their more profitable fuel-powered cars. And with a <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.telegraph.co.uk%2Fus%2F=
+comment%2F2025%2F01%2F20%2Famerica-is-now-free-from-the-electric-car-nightm=
+are-in-euro%2F%3FICID=3Dcontinue_without_subscribing_reg_first/1/01000194a7=
+3b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/iCNn3UVqkj0R95h6xt-43xOl=
+fd0=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>balanced mix</u></a> of petrol cars for lon=
+g trips, EVs for city commutes and hybrids for everything in between, they =
+might even outsmart the growing wave of Chinese car imports.</p><p>But hey,=
+ doesn=E2=80=99t rolling back these rules clash with climate change goals?<=
+/p><p>It sure does.</p><p>The US could find it harder to meet its long-term=
+ emission reduction targets.</p><p>US cars and trucks alone account for ove=
+r half of the greenhouse gases from transportation, which is one of the big=
+gest contributors to the country=E2=80=99s overall emissions.</p><p>The sol=
+ution?</p><p>Maybe ditch the subsidies temporarily and let the car market e=
+volve naturally. But at the same time, improve charging infrastructure and =
+cut the cost of EV minerals.</p><p>But President Trump wouldn=E2=80=99t agr=
+ee.</p><p>In his book, climate change is just a myth.</p><p>In fact, Trump=
+=E2=80=99s order has also frozen billions set aside for expanding EV chargi=
+ng infrastructure, like the <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.nasdaq.com%2Farticles%2Ftrump-returns-kills-ev-push=
+-how-will-reshape-us-auto-market/2/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a=
+-91fd2c40995e-000000/RZDnXDJQkenrjlcvDTpGhIFYPe4=3D410" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>$5 billion</u></a> from the National Electric Vehicle Infrastructure Form=
+ula Program. This will slow down the growth of a proper charging network.</=
+p><p>His administration appears more focused on boosting the <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.downtoearth.org.in=
+%2Fclimate-change%2Fthe-age-of-trump/1/01000194a73b63e6-bbb5a992-3c6e-4bac-=
+9f6a-91fd2c40995e-000000/Q-_XVuCrYVA8FgDZ20OzvBmFrVw=3D410" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><u>US economy</u></a> by going back to fuel-powered vehicles because the=
+ US has a domestic edge in fuel vehicle tech and manufacturing. This would =
+give the US auto industry a fighting chance against China, which dominates =
+the EV space, including its supply chains. China has also secured its spot =
+as the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fc=
+arboncredits.com%2Fchinas-massive-lithium-discovery-elevates-it-to-second-i=
+n-global-reserves%2F/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995=
+e-000000/4rNNrAoi-BPz-a-NSwXwVqHSwoU=3D410" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>second-lar=
+gest</u></a> holder of global lithium reserves.</p><p>Oh, and let=E2=80=99s=
+ not forget, the US is also stepping away from the Paris Agreement =E2=80=
+=94 a global pact to reduce emissions and curb global warming.</p><p>So yea=
+h, it looks like the US will criticise EV subsidies, keep polluting and do =
+nothing about it. And we=E2=80=99ll all be waiting and watching from the si=
+delines.=C2=A0</p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var=
+(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on=C2=A0</em=
+><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.wha=
+tsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520why%2520EV%2520mandat=
+es%2520and%2520subsidies%2520are%2520in%2520a%2520limbo%2520in%2520the%2520=
+US.%2520https%253A%252F%252Fditto.sh%252Fub7otq/1/01000194a73b63e6-bbb5a992=
+-3c6e-4bac-9f6a-91fd2c40995e-000000/kKw6kGWALOC9Nlk_5wND_6pFMJU=3D410" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</e=
+m></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F6blyr9/1/0100=
+0194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/uG7NmZpDnbtBzjvBg8=
+Elt1SFnII=3D410" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fc=
+a1rq5%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520EV%2520=
+mandates%2520and%2520subsidies%2520are%2520in%2520a%2520limbo%2520in%2520th=
+e%2520US./1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/V-=
+wz3FWGglS8eco-cjeMMYqn4nc=3D410" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">.</em></p><p>=F0=9F=93=A2Finshots has a new WhatsApp Channel! If=
+ you want the sharpest analysis of all financial news without the jargon, F=
+inshots is the place to be!=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%2F0029Vat1Bln7NoZwd12jJJ0p%=
+3Fref=3Dfinshots.in/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e=
+-000000/MpKYj-fgQbEz_TXweABkVMZsewM=3D410" rel=3D"nofollow" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">Click here to join</a>.</p><hr style=3D"border:0; border-top:1px solid #=
+e3e9ed; display:block; height:1px; padding:0; position:relative; width:100%=
+; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"75-indians-are-not-c=
+overed-by-life-insurance" style=3D"font-size:26px; font-weight:700; margin:=
+0.5em 0 0.2em">75% Indians are NOT covered by Life Insurance!</h3><p>Don=E2=
+=80=99t be a part of the herd =E2=80=94 take the first step and lead the wa=
+y.</p><p>A term life insurance plan offers a crucial safety net for your lo=
+ved ones, ensuring they=E2=80=99ll be financially supported even in your ab=
+sence.</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fditto.sh%2F9hytoh/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c409=
+95e-000000/CJq73WaBPKdwYvSU6YEKiArYXpw=3D410" rel=3D"noreferrer" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none">Book a FREE call with Ditto</a> to learn more about term life insur=
+ance and find the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000194a73b63e6-bbb5a992-3c6e-4bac-9f=
+6a-91fd2c40995e-000000/mjhC44rxSraNNicDQZisXxNks84=3D410" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000194a73b63e6-bbb5a992-3c6e-4ba=
+c-9f6a-91fd2c40995e-000000/cy5JPi7nFobjtrEB9YfhEZcKj60=3D410" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000194a7=
+3b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/n9VNJPDhPjOV0eN15wLn1Yqm=
+5IE=3D410" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F769ad7bf-6d81-42be-86f2-fe76d9c5d1e4%2F/1/010001=
+94a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/G-PIwLH_ywlWpXvPk4Go=
+ya-uuu0=3D410" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+94a73b63e6-bbb5a992-3c6e-4bac-9f6a-91fd2c40995e-000000/nfNOvvG_GeV_82J8poXi=
+pVc2Ypc=3D410" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5457426760756020563==--

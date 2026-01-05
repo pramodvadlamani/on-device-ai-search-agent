@@ -1,0 +1,535 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:999b:b0:240:9cd4:c078 with SMTP id ve27csp92310pzb;
+        Thu, 18 Sep 2025 20:40:31 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFF4thPipgc+oKFL44AdT7hArxcXJJ48pQwWTqJTyGin02FCOcENyQlNgAQU943Y8KpzA8y
+X-Received: by 2002:a05:622a:11d0:b0:4b7:96ff:631a with SMTP id d75a77b69052e-4c0737ccca8mr17316961cf.73.1758253230795;
+        Thu, 18 Sep 2025 20:40:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1758253230; cv=none;
+        d=google.com; s=arc-20240605;
+        b=jvlwxwSaUN2JKnAcdlyxHyVz1340n9EHM/HlreXkSajiZdlUsN0MC5h+QdI9XJj1qq
+         hXiwLafnJAe2d4UAV+SJijD/LSTyQ53ESOgiY6i4f7wfUWDMydgWLbh0mW3RD5SSdRt4
+         2GxfQ3LJmknyD5be1LPAIeORQM0JhGl2yUKNpqCUbKKtlFqPly5r/nyqX/pOBWAs2fFt
+         FFzGg6NN37taEtF1PtjNXS+TJDoOveblb6EeVfxkqyO7moAoqGB6Px8sB4iwce7SmbEg
+         NNm9niCyLkdaqWezjPSLQ20dNnXRERQl+c1V6/qYIh/L61VyM7T6qNmiURnkLEZLgZpa
+         MZ0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=+GW5uvYtZkpBBwCoaE8Il/tJ9YiiCVZwKpxj3FdIK2U=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=S9286TddwUl2a+YfPTYJ/YDVJJrBN7zM+S0ECy/bEj4JUPSoEtl5jLkButvm0Qpl9D
+         bFmXOrJG4jqa7i6yMsQ7nyrlvhMUFBDyOFAX0XAgKz5tnKsYUOCiQ2Zzsq+T0/owxS0f
+         O7Q7YHqlRe5CJi5QpgOPD0L0Lw/iBy9J+IWA71yVZbbSU/xg9F53EYsds3x+RZHuEEXd
+         iw94Y882dxM+lD3bXZrjS/e/HiPjzUUAWiuxIlli89YYnGOium0+rQNUt5VZyXnU4rwp
+         zGV23YQVh5MckVTrx/EGgScZoI1yGff/VMTiBfguMlLevUIHdvhdCzUGDM1uYhAwhMS6
+         7tAA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=yMbGKWIC;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=R6ExYBj9;
+       spf=pass (google.com: domain of 01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@mailer.finshots.in
+Return-Path: <01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@mailer.finshots.in>
+Received: from a11-56.smtp-out.amazonses.com (a11-56.smtp-out.amazonses.com. [54.240.11.56])
+        by mx.google.com with ESMTPS id d75a77b69052e-4bf95dcf5a3si9731181cf.720.2025.09.18.20.40.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 18 Sep 2025 20:40:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) client-ip=54.240.11.56;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=yMbGKWIC;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=R6ExYBj9;
+       spf=pass (google.com: domain of 01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1758253230;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=//MKb+dp+WsHEMM2uXYkJrUk/PKZ4yP2hC82ob49SIU=;
+	b=yMbGKWICReEJytgDmhEM4G+HD5Fg/zCFYD0k1GQpbSrNU/wGPICbAPoDc0Dx/SsM
+	CWJsWO5eDog3vbuRahrPIoC73qWsbBQ3STct8q3OFcnbYVE6QixVvgaUnrqQzMz9WSf
+	5Bko/q01zHgp9G343QtonsjU8cA5+fpGrPctJHOU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1758253230;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=//MKb+dp+WsHEMM2uXYkJrUk/PKZ4yP2hC82ob49SIU=;
+	b=R6ExYBj9RXDtkRB2Eni3KML3SLcRhpVsIzrOQlGAkL1LaTPwrnasUu7+h+NwIGN6
+	XNprJi0MaQGip+x7oA1pVsCNpqwBczw1RsgOZcmweEPptZlRZvMiEtsPj9AFWtVaaYW
+	Ih6k7sBWDCHRCEaWGyP/ucB3uvyBOjrFLDFikczQ=
+Content-Type: multipart/alternative;
+ boundary="===============7835501487734941544=="
+MIME-Version: 1.0
+Subject: FMCG giants want some chips at Balaji Wafers
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 19 Sep 2025 03:40:30 +0000
+Message-ID: <01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.09.19-54.240.11.56
+
+--===============7835501487734941544==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why private equity and FMCG giants are queuing up for a stake in Balaji Wafers.
+
+But here’s a quick sidenote before we begin. In just a few days, GST on insurance premiums will be gone — making policies cheaper. And while most people will scramble to make sense of it, you can walk in prepared.
+
+Join our 2-day masterclass where we break down health and life insurance in simple, actionable steps. You’ll know exactly what to buy, how much cover you should choose, and what traps to avoid.
+
+👉🏽 Click here to reserve your spot today. Only few seats left — and this is your last chance to get clarity before the change.
+
+Now, onto today’s story.
+
+
+The Story
+
+Balaji Wafers is an oddity. Its story begins in 1974 with a cinema canteen counter in Rajkot, where Chandubhai Virani noticed that fried chips were selling faster than sandwiches that went soggy. And moviegoers weren’t satisfied with the canteen wafers either. That’s when he started frying his own chips “Balaji Wafers”, which brought in long queues.
+
+And the rest is history. What began as a backyard hustle became an automated factory in 1995, and today it clocks nearly ₹5,550 crore in FY24 sales and ₹578 crore in profits, almost neck-and-neck with Jubilant FoodWorks, a listed food giant worth over ₹43,000 crores. Which is why private equity firms and FMCG biggies like Temasek, ITC, General Mills and PepsiCo are circling a 10% stake deal that pegs Balaji at ₹40,000 crores.
+
+But how exactly did a regional player from Gujarat reach the same table as global titans?
+
+Well, the answer lies in how it cracked each step of the wafer journey, right from the farm to the kirana shelf.
+
+You see, snacking is a tricky business. Especially chips, which make up a nice chunk of Balaji’s products. You’re dealing with perishables and their prices fluctuate a lot. Then you need to crack pricing that’s competitive. The quality matters too – which potatoes you use, how they’re cut and processed and how they’re packed. And even when you get these things right, distribution remains a tough nut, with many regional as well as giants entrenched in the market.
+
+So, the profitability quite depends on:
+
+ 1. keeping the ₹5/₹10 price points sacred
+ 2. varying grammage to ride inflation, and
+ 3. moving tonnage through kiranas faster than competitors can refill their shelves
+
+But Balaji cracked it all. Some by doing different things, some by doing things differently.
+
+So let’s start with raw materials and wafer physics.
+
+The starting point to make chips is messy. Potatoes aren’t interchangeable. For wafers, you need low-moisture, high-solid varieties that don’t wilt in storage or turn brown in the fryer. That’s why PepsiCo spent years engineering its FC5 variety in India — a low-moisture variety bred specifically for chips, and contracted thousands of farmers under strict buy-back agreements.
+
+Balaji had no such R&D muscle. Instead, it went the local way. It leaned on Gujarat’s potato belt and gradually built ties with farmers — from about 400–600 contract growers a decade ago to a broader network of 2,000 suppliers today, 80% of them farmers. To back that up, it invested in a 10,000-tonne cold storage facility so it could buy in bulk at harvest and stretch supply through the year. And the result was a procurement model that made its supply behave more like a factory line than a crop cycle. Which meant stable quality, lower wastage, and resilience when potato prices swung wildly season to season.
+
+But farming’s just the start. Once the spuds are peeled, sliced, fried and seasoned, you still need to squeeze every rupee out of the supply chain. Oil alone makes up 25–30% of raw material costs, and when edible oil prices shot up in 2019, the shock hit most players. Balaji’s answer wasn’t to touch the sacrosanct ₹5 and ₹10 MRPs. Instead, it played the fine game of grammage and scale. For perspective, a ₹10 pack of Balaji’s salted chips has at times carried 35 grams versus Lay’s 23 grams — a “more chips, less air” contrast that Balaji even ran ads on. So to the consumer, the value equation never broke. Trust was preserved, and that perception of “more for your rupee” became Balaji’s moat. While rivals splurged on advertising, Balaji simply taught people to trust the weight in their palm.
+
+But this perception also needed a distribution muscle.
+
+So Balaji followed a D-Mart style playbook: saturate one geography before expanding next door. Gujarat first, then Maharashtra, Rajasthan, and Madhya Pradesh. Adjacency meant shorter truck routes, localised flavours, and faster word of mouth. And behind this was a dense network: over 1,200 distributors and 1,300 dealers, supplying to 4.5 lakh kiranas. It even reportedly dabbled in guerrilla marketing — from plastering kirana walls with Balaji logos to allegedly employing people to walk into stores and ask for its wafers by name. And while rivals like ITC and PepsiCo routinely spend 8–12% of sales on advertising, Balaji kept spends at just 2% to 4%. It let distribution, visibility, and word-of-mouth do the heavy lifting.
+
+The result was dominance. Today, it has close to 65% market share in chips, namkeen and bhujia in Gujarat, Maharashtra, and Rajasthan. Nationally, it has leapfrogged brands like Bingo and Uncle Chipps to become the third-largest namkeen (salty snack) brand, behind only PepsiCo and Haldiram’s, with about a 12% share of India’s ₹43,800-crore market.
+
+Of course, it wasn’t all smooth frying. PepsiCo dragged Balaji to court in 2013, alleging its packs looked too much like Lay’s. And in 2018, the Bombay High Court restrained Balaji from selling its “Rumbles” ridged chips, ruling they resembled Lay’s Maxx design.
+
+For most regional players, that would’ve been fatal. Packaging is a battlefield in FMCG, where shoppers decide in seconds and changes in color and fonts can make a huge difference. But Balaji bet that consumers weren’t loyal to design quirks, they were loyal to the “Balaji” name. And so it overhauled packaging, doubled down on distribution, kept the price-value promise intact… and it came out stronger. Sales climbed, while Lay’s actually ceded share in Gujarat and Maharashtra.
+
+Oh and PepsiCo wasn’t just fighting Balaji. In 2019, it sued Gujarat farmers, demanding ₹1 crore each for cultivating its FC5 potatoes without licence — a battle it later withdrew after public backlash. Balaji, which sourced openly from local farmers, looked like the underdog champion of the agrarian side.
+
+And by the 2020s, its plants were processing about 1 lakh kg of potato wafers and 5 lakh kg of namkeen every single day, a capacity that silently compounded. And as it scaled, it never lost its flair for localisation. A masala mix that works in Surat might not click in Kota, so recipes were tweaked region by region. The entry ladder of ₹5 and ₹10 stayed sacred, but family packs offered a way to trade up.
+
+And that’s how, over time, Balaji built 65+ products across wafers, namkeen, extruded snacks, and noodles.
+
+But here’s the real question. Can authenticity survive scale?
+
+Turning a regional wafer king into a national FMCG play requires moves that risk eroding the very magic that built it. You need to standardise SKUs to unlock logistics, which flattens local taste. You need to ramp up advertising to win modern trade and quick-commerce shelves, which bloats costs. And you need premium variants to please investors, which risks alienating the ₹5/₹10 loyalists.
+
+There’s also competition from local players. And if investors are onboard, the brand will have to scale. Maybe even think about an IPO so they get an exit.
+
+The salty snacks market, after all, is booming and growing in double digits. Rivals are formidable from Lay’s with global R&D, ITC with deep pockets, Haldiram’s with national scale, Prataap Snacks and countless local challengers. Balaji has held them off in its strongholds, but national expansion will demand moves that could dull its local edge.
+
+But as we’ve seen, this isn’t a company that's stopping. And it’s already testing its bite beyond wafers by giving established players a tough fight in the noodle aisle with its Gippi Masala Noodles.
+
+And perhaps that’s why everyone wants in. They probably know that Balaji offers a few things money can’t easily buy: credibility at the kirana counter where shelf space is earned, not bought; the sanctity of the ₹5/₹10 grammar without bleeding margins; and a flavour engine that knows how to tilt masala across regions. Plus, it’s also the last big regional gatekeeper left. Building another Balaji from scratch would take a decade — and far more capital than anyone admits.
+
+Which means the real bite is yet to come. India’s snack market is only going to get bigger (more than double to over ₹95,000 crores by 2032 as per estimates), and if Balaji can stretch its magic beyond the existing states and newer global geographies, it won’t just stay the last great regional player but could in fact be another true homegrown challenger to the multinationals.
+
+Until then…
+
+If this story helped you get a taste of the snacking game and Balaji Wafers, why not share it on WhatsApp, LinkedIn, and X so more people can crunch into the chips business too?
+--===============7835501487734941544==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+9600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/SZRoTtSKBqJdmLd7SU3Aq=
+_pB0bk=3D444"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">FMCG giants want some chips at Balaji Wafers</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/09/BW-Finshots=
+V4.jpg" alt=3D"FMCG giants want some chips at Balaji Wafers | Finshots Dail=
+y Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why private equity and FMCG giants are queuin=
+g up for a stake in Balaji Wafers.</em></p><p>But here=E2=80=99s a quick si=
+denote before we begin. In just a few days, GST on insurance premiums will =
+be gone =E2=80=94 making policies cheaper. And while most people will scram=
+ble to make sense of it, you can walk in prepared.</p><p>Join our 2-day mas=
+terclass where we break down health and life insurance in simple, actionabl=
+e steps. You=E2=80=99ll know exactly what to buy, how much cover you should=
+ choose, and what traps to avoid.</p><p>=F0=9F=91=89=F0=9F=8F=BD=C2=A0<a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.webinar=
+ninja.com%2Fseries-webinars%2F6947%2Fregister%3Fin_tok=3Dc3e66ea5-b901-4e1a=
+-ac7d-94146709ac8e%26ref=3Dfinshots.in/1/01000199600f292a-b9c46326-c4ad-489=
+0-99fd-b998ffebd10a-000000/IPceul0Ksz1gsrFuRtLY-bPtqH8=3D444" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">Click here to reserve your spot today</a>. Only few seats left =E2=80=
+=94 and this is your last chance to get clarity before the change.</p><p><e=
+m style=3D"color:color(var(--darkgrey) l(-5%))">Now, onto today=E2=80=99s s=
+tory.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:=
+block; height:1px; padding:0; position:relative; width:100%; margin:20px 0"=
+ height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; =
+font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--d=
+arkgrey) l(-5%))">The Story</strong></h3><p>Balaji Wafers is an oddity. Its=
+ story begins in 1974 with a<a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.balajiwafers.com%2Fpages%2Four-journey/1/0100019960=
+0f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/jKN-ALcJDMZ6sQlUv6eothTH=
+A08=3D444" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"> <u>cinema canteen counter</u></a> in Rajkot, =
+where Chandubhai Virani noticed that fried chips were selling faster than s=
+andwiches that went soggy. And moviegoers weren=E2=80=99t satisfied with th=
+e canteen wafers either. That=E2=80=99s when he started frying his own chip=
+s =E2=80=9CBalaji Wafers=E2=80=9D, which brought in long queues.</p><p>And =
+the rest is history. What began as a backyard hustle became an automated fa=
+ctory in 1995, and today it clocks nearly <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fplatform.tracxn.com%2Fa%2Fd%2Fcompany%2FQ=
+Ud_fzFo3Nx0ZYbkUoGDAffbBOr9A5uwADvmRz7ZgCU%2Fbalajiwafers.com%23a:financial=
+s/1/01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/qFuv5lro0V=
+r694GQLAWolhohndM=3D444" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><u>=E2=82=B95,550 crore</u></a> =
+in FY24 sales and =E2=82=B9578 crore in profits, almost neck-and-neck with =
+Jubilant FoodWorks, a listed food giant worth over =E2=82=B943,000 crores. =
+Which is why private equity firms and FMCG biggies like Temasek, ITC, Gener=
+al Mills and PepsiCo are circling a 10% stake deal that pegs Balaji at =E2=
+=82=B940,000 crores.</p><p>But how exactly did a regional player from Gujar=
+at reach the same table as global titans?</p><p>Well, the answer lies in ho=
+w it cracked each step of the wafer journey, right from the farm to the kir=
+ana shelf.</p><p>You see, snacking is a tricky business. Especially chips, =
+which make up a nice chunk of Balaji=E2=80=99s products. You=E2=80=99re dea=
+ling with perishables and their prices fluctuate a lot. Then you need to cr=
+ack pricing that=E2=80=99s competitive. The quality matters too =E2=80=93 w=
+hich potatoes you use, how they=E2=80=99re cut and processed and how they=
+=E2=80=99re packed. And even when you get these things right, distribution =
+remains a tough nut, with many regional as well as giants entrenched in the=
+ market.</p><p>So, the profitability quite depends on:</p><ol><li style=3D"=
+margin-top:0">keeping the =E2=82=B95/=E2=82=B910 price points sacred</li><l=
+i>varying grammage to ride inflation, and</li><li>moving tonnage through ki=
+ranas faster than competitors can refill their shelves</li></ol><p>But Bala=
+ji cracked it all. Some by doing different things, some by doing things dif=
+ferently.</p><p>So let=E2=80=99s start with raw materials and wafer physics=
+.</p><p>The starting point to make chips is messy. Potatoes aren=E2=80=99t =
+interchangeable. For wafers, you need low-moisture, high-solid varieties th=
+at don=E2=80=99t wilt in storage or turn brown in the fryer. That=E2=80=99s=
+ why PepsiCo spent years engineering its FC5 variety in India =E2=80=94 a l=
+ow-moisture variety bred specifically for chips, and contracted thousands o=
+f farmers under strict buy-back agreements.</p><p>Balaji had no such R&amp;=
+D muscle. Instead, it went the local way. It leaned on Gujarat=E2=80=99s po=
+tato belt and gradually built ties with farmers =E2=80=94 from about 400=E2=
+=80=93600 <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Feconomictimes.indiatimes.com%2Findustry%2Fcons-products%2Ffood%2Ffood-maj=
+ors-pe-funds-look-to-snack-on-balaji-wafers%2Farticleshow%2F21152974.cms/1/=
+01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/FR2JfTMggUrCZs=
+QbSN_pQYnJTN0=3D444" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><u>contract growers</u></a> a decade=
+ ago to a broader network of 2,000 <a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Ftheprint.in%2Feconomy%2Fmore-chips-less-air-how-=
+gujarats-balaji-wafers-which-turned-down-pepsi-offer-became-a-snack-giant%2=
+F1877754%2F/1/01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/=
+Q3BO4R72dtUO55qQ4ipaJ-Ntlz0=3D444" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>suppliers</u></a> t=
+oday, 80% of them farmers. To back that up, it invested in a 10,000-tonne <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fpotatoes.=
+news%2Fbalaji-wafers-pvt-ltd-10000-ton-potato-cold-storage%2F/1/01000199600=
+f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/QkcGSDcdYSCYVYuJD0B_QLEM7=
+yM=3D444" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><u>cold storage facility</u></a> so it could bu=
+y in bulk at harvest and stretch supply through the year. And the result wa=
+s a procurement model that made its supply behave more like a factory line =
+than a crop cycle. Which meant stable quality, lower wastage, and resilienc=
+e when potato prices swung wildly season to season.</p><p>But farming=E2=80=
+=99s just the start. Once the spuds are peeled, sliced, fried and seasoned,=
+ you still need to squeeze every rupee out of the supply chain. Oil alone m=
+akes up 25=E2=80=9330% of raw material costs, and when edible oil prices sh=
+ot up in 2019, the shock hit most players. Balaji=E2=80=99s answer wasn=E2=
+=80=99t to touch the sacrosanct =E2=82=B95 and =E2=82=B910 MRPs. Instead, i=
+t played the fine game of grammage and scale. For perspective, a =E2=82=B91=
+0 pack of Balaji=E2=80=99s salted chips has at times carried <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatime=
+s.com%2Fbusiness%2Findia-business%2Fbalaji-wafers-with-over-rs-5000-crore-s=
+ales-how-a-rajkot-based-company-is-in-the-league-of-haldirams-pepsico%2Fart=
+icleshow%2F105622834.cms/1/01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffe=
+bd10a-000000/mSb8n7WHmm9zo-Gkj6kELXXKCHc=3D444" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>35 gra=
+ms</u></a> versus Lay=E2=80=99s 23 grams =E2=80=94 a =E2=80=9Cmore chips, l=
+ess air=E2=80=9D contrast that Balaji even <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fyoutu.be%2FUgYWRRAT2m4/1/01000199600f292=
+a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/HwABKAKQmaV8rM2d_N-Yf9ShYtE=
+=3D444" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>ran ads on</u></a>. So to the consumer, the va=
+lue equation never broke. Trust was preserved, and that perception of =E2=
+=80=9Cmore for your rupee=E2=80=9D became Balaji=E2=80=99s moat. While riva=
+ls splurged on advertising, Balaji simply taught people to trust the weight=
+ in their palm.</p><p>But this perception also needed a distribution muscle=
+.</p><p>So Balaji followed a D-Mart style playbook: saturate one geography =
+before expanding next door. Gujarat first, then Maharashtra, Rajasthan, and=
+ Madhya Pradesh. Adjacency meant shorter truck routes, localised flavours, =
+and faster word of mouth. And behind this was a dense network: over 1,200 d=
+istributors and 1,300 dealers, supplying to 4.5 lakh kiranas. It even repor=
+tedly dabbled in guerrilla marketing =E2=80=94 from plastering kirana walls=
+ with Balaji logos to allegedly employing people to walk into stores and as=
+k for its wafers by name. And while rivals like ITC and PepsiCo routinely s=
+pend 8=E2=80=9312% of sales on advertising, Balaji kept spends at just 2% t=
+o <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mo=
+neycontrol.com%2Fnews%2Fbusiness%2Fgeneral-mills-eyes-balaji-wafers-stake-a=
+s-global-interest-in-indian-snack-maker-heats-up-13556061.html/1/0100019960=
+0f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/xbQ6Lqz16ikCfDjXTb8UJjcO=
+JME=3D444" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>4%</u></a>. It let distribution, visibility=
+, and word-of-mouth do the heavy lifting.</p><p>The result was dominance. T=
+oday, it has close to 65% market share in chips, namkeen and bhujia in Guja=
+rat, Maharashtra, and Rajasthan. Nationally, it has leapfrogged brands like=
+ Bingo and Uncle Chipps to become the third-largest namkeen (salty snack) b=
+rand, behind only PepsiCo and Haldiram=E2=80=99s, with about a <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiati=
+mes.com%2Fbusiness%2Findia-business%2Fbalaji-wafers-with-over-rs-5000-crore=
+-sales-how-a-rajkot-based-company-is-in-the-league-of-haldirams-pepsico%2Fa=
+rticleshow%2F105622834.cms%3F/1/01000199600f292a-b9c46326-c4ad-4890-99fd-b9=
+98ffebd10a-000000/zYzkyFg3SrpAdDGYdo46mCCUxmE=3D444" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>1=
+2% share</u></a> of India=E2=80=99s =E2=82=B943,800-crore market.</p><p>Of =
+course, it wasn=E2=80=99t all smooth frying. PepsiCo dragged Balaji to cour=
+t in 2013, alleging its packs looked too much like Lay=E2=80=99s. And in 20=
+18, the Bombay High Court restrained Balaji from selling its =E2=80=9CRumbl=
+es=E2=80=9D ridged chips, ruling they resembled Lay=E2=80=99s Maxx design.<=
+/p><p>For most regional players, that would=E2=80=99ve been fatal. Packagin=
+g is a battlefield in FMCG, where shoppers decide in seconds and changes in=
+ color and fonts can make a huge difference. But Balaji bet that consumers =
+weren=E2=80=99t loyal to design quirks, they were loyal to the =E2=80=9CBal=
+aji=E2=80=9D name. And so it overhauled packaging, doubled down on distribu=
+tion, kept the price-value promise intact=E2=80=A6 and it came out stronger=
+. Sales climbed, while Lay=E2=80=99s actually ceded share in Gujarat and Ma=
+harashtra.</p><p>Oh and PepsiCo wasn=E2=80=99t just fighting Balaji. In 201=
+9, it <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffi=
+nshots.in%2Farchive%2Fhow-lays-lost-its-potatoes%2F/1/01000199600f292a-b9c4=
+6326-c4ad-4890-99fd-b998ffebd10a-000000/EEVhfQi8I0TsUyQHICho7ZSQJhQ=3D444" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>sued Gujarat farmers</u></a>, demanding =E2=82=B91 cro=
+re each for cultivating its FC5 potatoes without licence =E2=80=94 a battle=
+ it later withdrew after public backlash. Balaji, which sourced openly from=
+ local farmers, looked like the underdog champion of the agrarian side.</p>=
+<p>And by the 2020s, its plants were processing about 1 lakh kg of potato w=
+afers and 5 lakh kg of namkeen <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.gdec.in%2Fpdf%2Ft_p%2FBalaji_Wafers.pdf%3Futm_so=
+urce=3Dchatgpt.com/1/01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-=
+000000/7hQZAitS2coOLNDApF8yGOdPgIs=3D444" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>every single=
+ day</u></a>, a capacity that silently compounded. And as it scaled, it nev=
+er lost its flair for localisation. A masala mix that works in Surat might =
+not click in Kota, so recipes were tweaked region by region. The entry ladd=
+er of =E2=82=B95 and =E2=82=B910 stayed sacred, but family packs offered a =
+way to trade up.</p><p>And that=E2=80=99s how, over time, Balaji built 65+ =
+products across wafers, namkeen, extruded snacks, and noodles.</p><p>But he=
+re=E2=80=99s the real question. Can authenticity survive scale?</p><p>Turni=
+ng a regional wafer king into a national FMCG play requires moves that risk=
+ eroding the very magic that built it. You need to standardise SKUs to unlo=
+ck logistics, which flattens local taste. You need to ramp up advertising t=
+o win modern trade and quick-commerce shelves, which bloats costs. And you =
+need premium variants to please investors, which risks alienating the =E2=
+=82=B95/=E2=82=B910 loyalists.</p><p>There=E2=80=99s also competition from =
+local players. And if investors are onboard, the brand will have to scale. =
+Maybe even think about an IPO so they get an exit.</p><p>The salty snacks m=
+arket, after all, is booming and growing in double digits. Rivals are formi=
+dable from Lay=E2=80=99s with global R&amp;D, ITC with deep pockets, Haldir=
+am=E2=80=99s with national scale, <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fa-diamond-chip-on-haldira=
+ms-shelf%2F/1/01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/=
+auhphQrU5j6v_0l6R2-PU2VfZ0E=3D444" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>Prataap Snacks</u><=
+/a> and countless local challengers. Balaji has held them off in its strong=
+holds, but national expansion will demand moves that could dull its local e=
+dge.</p><p>But as we=E2=80=99ve seen, this isn=E2=80=99t a company that's s=
+topping. And it=E2=80=99s already testing its bite beyond wafers by giving =
+established players a tough fight in the noodle aisle with its Gippi Masala=
+ Noodles.</p><p>And perhaps that=E2=80=99s why everyone wants in. They prob=
+ably know that Balaji offers a few things money can=E2=80=99t easily buy: c=
+redibility at the kirana counter where shelf space is earned, not bought; t=
+he sanctity of the =E2=82=B95/=E2=82=B910 grammar without bleeding margins;=
+ and a flavour engine that knows how to tilt masala across regions. Plus, i=
+t=E2=80=99s also the last big regional gatekeeper left. Building another Ba=
+laji from scratch would take a decade =E2=80=94 and far more capital than a=
+nyone admits.</p><p>Which means the real bite is yet to come. India=E2=80=
+=99s snack market is only going to get bigger (more than <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.c=
+om%2Findustry%2Fcons-products%2Ffood%2Fbalaji-wafers-stake-sale-itc-general=
+-mills-pepsico-spice-and-crunch-why-indias-namkeen-market-is-hot%2Farticles=
+how%2F123970963.cms%3Ffrom=3Dmdr/1/01000199600f292a-b9c46326-c4ad-4890-99fd=
+-b998ffebd10a-000000/cL5bSswdQk9k2sDQx5ZAmbDpCSA=3D444" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+u>double to over</u></a> =E2=82=B995,000 crores by 2032 as per estimates), =
+and if Balaji can stretch its magic beyond the existing states and newer gl=
+obal geographies, it won=E2=80=99t just stay the last great regional player=
+ but could in fact be another true homegrown challenger to the multinationa=
+ls.</p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">If this story helped you get a taste of the snacking game and Ba=
+laji Wafers, why not share it on </em><a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%=
+2520that%2520unwraps%2520how%2520Balaji%2520Wafers%2520went%2520from%2520a%=
+2520cinema%2520canteen%2520counter%2520to%2520a%2520snacking%2520giant.%252=
+0https%253A%252F%252Fditto.sh%252F1aomzd/1/01000199600f292a-b9c46326-c4ad-4=
+890-99fd-b998ffebd10a-000000/8Y66PpQSPuwzvlFZgav2VPfW46M=3D444" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArt=
+icle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F5h5qiq/1/01000199600f292a=
+-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/V5-k2EvDpE1Yf8lCHuSd2FNzZ14=3D=
+444" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500;=
+ text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">Li=
+nkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, and </em=
+><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter=
+.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F1khfin%26via=3Dfinshot=
+s%26text=3DA%2520story%2520that%2520unwraps%2520how%2520Balaji%2520Wafers%2=
+520went%2520from%2520a%2520cinema%2520canteen%2520counter%2520to%2520a%2520=
+snacking%2520giant./1/01000199600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a=
+-000000/GSN1kQYMf-RKdDU18UZ9tc_JBFs=3D444" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(=
+--darkgrey) l(-5%))"> so more people can crunch into the chips business too=
+?</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000199600f292a-b9c46326-c4ad-4890-99=
+fd-b998ffebd10a-000000/G6fQr4vddhwUht1vdvRmu9XTqoA=3D444" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000199600f292a-b9c46326-c4ad-489=
+0-99fd-b998ffebd10a-000000/kpgc36sjp8ZvSqz71V7cFwyAUPc=3D444" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019960=
+0f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/fqp1sYbVZXLkcKp5flBALvPg=
+KBA=3D444" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ff98953b4-adb4-47d7-8321-c3a1f892929f%2F/1/010001=
+99600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/u1TI4-YbckdocclTXeib=
+bJ9Ql3w=3D444" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+99600f292a-b9c46326-c4ad-4890-99fd-b998ffebd10a-000000/me6NZRtgnGNjiNK-O03c=
+tyVnSGI=3D444" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7835501487734941544==--

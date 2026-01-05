@@ -1,0 +1,739 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:4687:0:b0:374:b720:f0c6 with SMTP id u7csp523667wrq;
+        Sat, 14 Sep 2024 20:39:24 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEvZcM5AK3gsyFQRq1IQBNgkfSW0bmO0A9Vx9LwY4IrokbPYHBGEc7RNtlv8iOdF2llAha3
+X-Received: by 2002:ac8:584c:0:b0:458:3986:1970 with SMTP id d75a77b69052e-4599d23a7f9mr140748461cf.14.1726371564342;
+        Sat, 14 Sep 2024 20:39:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1726371564; cv=none;
+        d=google.com; s=arc-20240605;
+        b=iLVAdkn1o9uBrojtc6zjs+OboG0ZV0Lf3AJyTBkOQNRs1NsKZP+9kEzSG34gUl+Qnb
+         fKzdbA5xPggFTiuTINL3GLojQgu7fI/xS8sbSbMK2uVW3M+OwOdU1KvUWxbcvt/FjR0g
+         Z8CkR3ku4YfdMGNt/IIwG1aChpB0d4sqoyZJSsvc+NuOOy2tkdR+K253sjIX/eOR0PIU
+         9TqUeopDGP4xs1S4Ne4fDwidwIk+gJ6CYd8OqOVsQbq/jo8xrFoFisjpWhfKv5xjUG40
+         Lvk7n/N71f4ofW/Us75UQupC23exEnHQ2vna7qHK5jAK8rhmxv9/ObuI3TMH+Qq7GYqd
+         MKOg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=meutOEMs8KF4CMm7So82W6dRGtHXPJHUrqwrys73Ioc=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=hvGspDafie1vJBY4YE3Us98cWlKSfndETt2+LvvwM9gmpuTxgF7MdChNTY5dZJ6AHc
+         BpJGtM+c4nGs+N5agOJLpTStifJQEoawvC5f1YKywurMpLy3wJSQWsY1kD2a6nNt6biV
+         PPN0PHpC3L7jI9wx1ujP5NHIlaczEt0FXIcgysyVqc30OemjJ8rkUcixPkaPAzCnJ0uD
+         TYDL8lCLFrUj2cYJ1YEizQ8uAuFvGSawMWhsaJbXTR2Oe4SopmiUD+1rLjieB4/r8z53
+         RgLLzQG1N6FSsN1ultYVA6ndHb7EMFFcQkDnae8MENQJwdDVhRYmYCjMfo2D8hbIU6zF
+         ALvQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="U0xJWS/y";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=PuoHMysA;
+       spf=pass (google.com: domain of 01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@mailer.finshots.in
+Return-Path: <01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id d75a77b69052e-459aac901b0si26981301cf.190.2024.09.14.20.39.24
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 14 Sep 2024 20:39:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="U0xJWS/y";
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=PuoHMysA;
+       spf=pass (google.com: domain of 01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1726371563;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=LYHWlUQHgWNvOO/nI3vix4e08PBCG6jvKtQKX2r9kUY=;
+	b=U0xJWS/ycgIqhXyWNrkoTPlHma5oXbszjs0iDWKB2oJpcozBbWrrVSH6yunlNvng
+	dC2qFgr0fgY+TQfylQgHeTgJGju47sxVlgRQ+dzHsz5vc+llH49efylESKypmIyOD2w
+	MmYiJmAewQWWuJ5oMb7SXMDaH3a31mXjKny6rlxQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1726371563;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=LYHWlUQHgWNvOO/nI3vix4e08PBCG6jvKtQKX2r9kUY=;
+	b=PuoHMysAj4uHryS2nhctgAd+wk+dvli4KYOaXmSCaDOeX34CX9Ad26ld+0hQiHGT
+	J5TFZFnUlXDAdYBSzhiSnSVV0VH0HdgVnKLsXyHrMq/oqgVhcH2E3tuqagU75jnKlpW
+	/3OvN4y589tqElfcdgMKl+LwLu0XeEAMKfwRYIig=
+Content-Type: multipart/alternative;
+ boundary="===============7309286075035557297=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Basmati_rice_rules!_India=E2=80=99s_new_crown_and_mor?=
+ =?utf-8?q?e=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 15 Sep 2024 03:39:23 +0000
+Message-ID: <01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.15-23.251.230.211
+
+--===============7309286075035557297==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Something strange is happening in India’s healthcare sector. Private equity
+firms are snapping up majority stakes in hospital chains.
+
+For instance, Temasek recently acquired a 59% stake in Manipal Hospitals, while
+Blackstone took control of CARE Hospitals and Kerala’s KIMS. And this is just
+the tip of the iceberg. Many more hospital chains are catching the eye of
+private equity investors.
+
+But why is this happening? And what does it mean for you and me?
+
+Find out in our latest video, right here [https://youtu.be/_dzUsrVL5xY]!
+
+With that out of the way, let’s skip to the rest of the edition.
+
+Ever considered farming as a career or even a post-retirement plan?
+
+Well, turns out David Beckham
+[https://www.ndtv.com/offbeat/victoria-beckham-quips-give-me-my-husband-back-as-david-dives-into-farming-6540997]
+, the former England football captain, has embraced a passion for it! He’s now
+growing kale, tending flowers and even extracting honey at home.
+
+But it got us thinking — how do people, especially younger generations, view
+farming today?
+
+Across the globe, the farming population is ageing
+[https://www.downtoearth.org.in/agriculture/farmers-ageing-new-generation-disinterested-who-will-grow-our-food--65800] 
+without younger replacements. In the US, the average farmer is 58 years old. In
+Japan, it’s 67. And one-third of European farmers are over 65. The situation is
+similar in India, where less than 0.5% of undergraduates enrol in agricultural
+courses.
+
+With older farmers retiring and fewer younger people stepping in, we could face
+a major food crisis.
+
+But what if the younger generation brought their modern knowledge
+[https://economictimes.indiatimes.com/jobs/farming-as-a-career-choice-yes-and-right-now-agriculture-needs-youth/articleshow/95558314.cms?from=mdr] 
+and skills to farming? Maybe even on a small scale — growing food on your
+balcony or terrace?
+
+David Beckham’s into it. Maybe you could be next?
+
+Here's a soundtrack to put you in the mood 🎵
+
+Kaala Kaayiso Kade [https://www.youtube.com/watch?v=sk1755-jBqk] by Charan Raj
+
+You can thank our reader Manvitha for this beautiful rec. Now, let’s get
+cracking!
+
+A couple of things caught our eye this week 👀
+
+What’s making basmati rice king?
+
+Demand for basmati rice is skyrocketing. And it’s not us saying this. Rice
+sellers are seeing it!
+
+So, why the sudden rise, you ask?
+
+First off, India is the largest producer and exporter of basmati rice globally.
+Last year, our basmati exports grew by 15%
+[https://www.thehindubusinessline.com/economy/agri-business/basmati-exports-rise-13-during-april-may-at-103-billion/article68384736.ece]
+, hitting a record 52 lakh tonnes and bringing in over ₹48,900 crores. Much of
+this demand came from countries like Saudi Arabia and Iraq, where basmati was in
+high demand.
+
+Also, India’s basmati is being preferred in the EU (European Union), especially
+after Pakistan’s basmati was rejected
+[https://www.thehindubusinessline.com/economy/agri-business/robust-export-demand-likely-for-indian-basmati-rice/article68204275.ece#:~:text=With%20record%20shipments%20and%20potential,farmers%20may%20get%20better%20rates&text=Export%20demand%20for%20Basmati,higher%20in%20the%20current%20fiscal.] 
+for not meeting its pesticide residue standards. On the flip side, India’s
+basmati, with its GI tag, easily meets those standards, boosting its appeal.
+
+Plus, the government has just removed the Minimum Export Price (MEP)
+[https://www.moneycontrol.com/news/india/govt-removes-minimum-export-price-on-onion-12821562.html] 
+for basmati rice. This rule, which was set to protect local supplies and control
+prices, required exporters to sell at a minimum price. With this rule now gone,
+the export process for basmati rice will be smoother and faster. And this change
+also means that farmers have the potential to earn more.
+
+But it’s not just about exports. Basmati rice is flying off the shelves right
+here in India, and you can thank biryani for that!
+
+Biryani is quickly becoming India’s favourite fast food. In fact, it’s even
+more
+popular than pizza
+[https://www.livemint.com/industry/retail/biryani-boom-drives-surge-in-basmati-rice-demand-across-india-retail-fast-food-swiggy-zomato-daawat-royal-11725962595875.html]
+! In 2023, Swiggy sold 2.5 biryanis every second, and Zomato saw over 10 crore
+biryani orders that year, making it the most-ordered dish on both platforms.
+
+And with this biryani craze, restaurants are ordering more basmati rice, leading
+to a surge in bulk sales. For example, LT Foods, which sells Daawat and Royal
+brand basmati rice, now gets 22% of its domestic sales from restaurants, hotels
+and caterers, up from 20% last year. Meanwhile, KRBL Ltd.’s bulk pack (over 30
+kg) demand for India Gate basmati rice has surpassed that of consumer packs.
+
+So yeah, whether it’s exports or biryani, basmati rice is having its moment in
+the spotlight!
+
+***
+
+India tops the plastic problem charts. What Now?
+
+India just snagged a title no one wants ― The world’s biggest plastic polluter!
+
+Yup, that’s right. We’re generating a jaw dropping 93 lakh tonnes of plastic
+waste every year, which makes up 20% of global plastic emissions. For context,
+China, which once topped the list, is now in fourth place.
+
+So, what’s behind India’s plastic problem?
+
+Well, it’s all about rapid urbanisation, lack of waste collection facilities and
+our love for convenience ― particularly single-use plastics
+[https://www.downtoearth.org.in/waste/how-bad-is-india-s-single-use-plastic-crisis--94667] 
+like bags, bottles and packaging. And the thing with these plastics is that they
+don’t just disappear. They stick around for decades!
+
+Now you’re probably thinking, “But Finshots, doesn’t India have a 95% waste
+collection rate
+[https://www.thehindu.com/sci-tech/energy-and-environment/india-is-the-worlds-largest-plastic-polluter-according-to-new-study/article68621895.ece]
+?”
+
+That’s true, but it’s mostly in cities. In rural areas, tonnes of waste go
+uncollected, and sometimes it’s burned, releasing toxic chemicals into the air.
+Landfills aren’t any better. They often catch fire in the heat, making things
+worse.
+
+China, on the other hand, tackled its plastic crisis head-on, banning single-use
+plastics and investing in waste management. It even banned foreign plastic
+waste
+imports [https://www.nature.com/articles/s41467-020-20741-9]. Fast forward to
+today, its plastic waste management is way ahead of India’s.
+
+This isn’t just an environmental crisis for India, it’s hitting our economy too.
+We’re already spending over ₹9,600 crores annually
+[https://india.mongabay.com/2021/12/explainer-the-cost-of-plastic-waste/#:~:text=To%20meet%20this%20demand%2C%20the%20global%20waste%20management,estimated%20at%20%24%201.3%20billion%20%28Rs.%209656%20crore%29.] 
+on waste management. And plastic pollution impacts tourism, fisheries and public
+health.
+
+The good news, though?
+
+We don’t need to reinvent the wheel. India can simply take a leaf out of China’s
+book, enforce stricter regulations and tackle this plastic crisis head-on.
+Because the clock is ticking, and it’s time for both the government and citizens
+to step up.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+13th of September, 1985 ― Super Mario Bros. debuts
+
+On this day, Super Mario Bros. made its grand debut in Japan, and took the
+gaming world by storm!
+
+But it wasn’t always smooth sailing for Nintendo
+[https://www.history.com/news/super-mario-history-nintendo-donkey-kong-facts],
+the gaming company that created the video game franchise. Founded by Fusajiro
+Yamauchi, it initially made hanafuda, Japanese playing cards commonly used for
+gambling. But when his grandson Hiroshi took over, he explored various ventures
+in search of new revenue streams, most of which failed. Until he finally struck
+gold with video games!
+
+Nintendo’s video games had gained popularity in Japan, and soon, it was eager to
+crack the American market. However, its game, Radar Scope, flopped. Americans
+weren’t impressed, as Radar Scope felt too similar to the already popular Space
+Invaders. This left Nintendo with nearly 2,000 unsold machines. But Yamauchi
+wasn't about to quit.
+
+Enter Shigeru Miyamoto, the creative genius who took a Popeye-inspired idea and
+turned it into a legendary adventure. You know, the same Popeye that chomped
+spinach and saved Olive from the bulky Bluto? Well, Miyamoto swapped them out.
+Instead of Popeye, we got Mario, a humble plumber rescuing Princess Toadstool
+from the Mushroom Kingdom’s kidnappers.
+
+And here’s the kicker. Mario wasn’t even meant to be a hero. He actually started
+as a villain before taking the spotlight in Super Mario Bros., where he teamed
+up with his brother Luigi to battle enemies. Mario even popped up in random
+Nintendo games (like as a chair umpire in Tennis), which only fuelled his
+popularity.
+
+Thanks to Mario, the NES became a pop culture icon and sold over 60 million
+units
+[https://www.cnbc.com/2018/09/13/super-mario-bros-how-shigeru-miyamoto-created-mario-for-nintendo.html]
+, becoming the best-selling console of its generation.
+
+And it doesn’t stop there. The Super Mario franchise is making serious waves in
+the collectibles market, with people treating vintage games like prized
+investments. In August 2021, an anonymous collector shelled out a
+record-breaking $2 million
+[https://www.nytimes.com/2021/08/06/business/super-mario-bros-sale-record.html] 
+for a copy of Super Mario Bros., originally made for the 1985 console. Talk
+about Mario’s enduring appeal!
+
+Even today, Mario continues to power Nintendo’s success. In 2022, the company
+raked in nearly $14 billion in revenue
+[https://indianexpress.com/article/explained/explained-culture/super-mario-turns-40-video-game-8839359/]
+, placing it fourth globally behind only Sony, Microsoft and Tencent.
+
+So yeah, Mario isn’t just a game character, he’s a full-blown legend.
+
+Readers Recommend 🗒️
+
+This week, our good old friend, Nidhi Dhanani is back with another
+recommendation. She’s giving a shoutout to Commoncog [https://commoncog.com/], a
+blog that dives into the art of mastering business and decision-making.
+
+Nidhi has also picked out some standout stories from the blog that she loved and
+thinks you might find intriguing too. There’s one on Human Memory Retention that
+explores how to boost memory through techniques like active engagement, spaced
+repetition, the memory palace method and pattern recognition. Another gem is
+Reading Better, which covers how to read different types of books effectively,
+grasp author perspectives, ask insightful questions and set clear reading goals.
+
+Definitely sounds interesting. Thanks for the awesome recommendation, Nidhi!
+
+Finshots Weekly Quiz 🧩
+It’s time to announce the winners of our last two weekly quizzes. And the
+winners are…🥁
+
+Sarvesh Khajanchi and Subodh Istari Tirpude! Congratulations. Keep an eye on
+your inbox and we’ll get in touch with you soon to send over your Finshots
+merch. And for the rest of you, we’ve moved the quiz to our weekly wrapup. So
+make sure you answer all the questions correctly by 12 noon on September 21,
+2024 (Saturday) and tune in here next week to check if you got lucky.
+
+Anyway, that’s it from us this week. We’ll see you next Sunday!
+
+Until then, don’t forget to tell us what you thought of today’s newsletter. And
+send us your book, music, business movies, documentaries or podcast
+recommendations. We’ll feature them in the newsletter! Just hit reply to this
+email (or if you’re reading this on the web, drop us a message: 
+morning@finshots.in).
+
+🖖🏽
+
+Don't forget to share this edition on WhatsApp
+[https://api.whatsapp.com/send?text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20David%20Beckham%E2%80%99s%20new%20farming%20hobby%2C%20India%E2%80%99s%20booming%20demand%20for%20basmati%20rice%20and%20more.%20https%3A%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-basmati-rice-demand-india-biryani-zomato-swiggy-pizza-plastic-pollution-super-mario-nintendo-david-beckham-farming-agriculture-millenials-genz-finshots-tv]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://finshots.in/archive/sunny-side-up-basmati-rice-demand-india-biryani-zomato-swiggy-pizza-plastic-pollution-super-mario-nintendo-david-beckham-farming-agriculture-millenials-genz-finshots-tv] 
+and X
+[https://twitter.com/intent/tweet?url=https://finshots.in/archive/sunny-side-up-basmati-rice-demand-india-biryani-zomato-swiggy-pizza-plastic-pollution-super-mario-nintendo-david-beckham-farming-agriculture-millenials-genz-finshots-tv&via=finshots&text=A%20Sunny%20Side%20Up%20edition%20where%20we%20talk%20about%20David%20Beckham%E2%80%99s%20new%20farming%20hobby%2C%20India%E2%80%99s%20booming%20demand%20for%20basmati%20rice%20and%20more.]
+.
+--===============7309286075035557297==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/0uz804NGRJmcqAzBgmdHb=
+0pWs8g=3D391"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Basmati rice rules! India=E2=80=99s new crown and mo=
+re=E2=80=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/Basmati-ric=
+e.jpg" alt=3D"=F0=9F=8D=B3 Basmati rice rules! India=E2=80=99s new crown an=
+d more=E2=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Something strange is happening in India=E2=80=
+=99s healthcare sector. Private equity firms are snapping up majority stake=
+s in hospital chains.</p><p>For instance, Temasek recently acquired a 59% s=
+take in Manipal Hospitals, while Blackstone took control of CARE Hospitals =
+and Kerala=E2=80=99s KIMS. And this is just the tip of the iceberg. Many mo=
+re hospital chains are catching the eye of private equity investors.</p><p>=
+But why is this happening? And what does it mean for you and me?</p><p>Find=
+ out in <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+youtu.be%2F_dzUsrVL5xY/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77=
+580-000000/cMQwBiL8bG0ZJa72xdAM6cbSBuA=3D391" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">our latest =
+video, right here</a>!</p><p>With that out of the way, let=E2=80=99s skip t=
+o the rest of the edition.</p><p>Ever considered farming as a career or eve=
+n a post-retirement plan?</p><p>Well, turns out <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ndtv.com%2Foffbeat%2Fvictoria-b=
+eckham-quips-give-me-my-husband-back-as-david-dives-into-farming-6540997/1/=
+01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/Bm3Ilv9WwFf004=
+yR7DcJudf9xmk=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">David Beckham</a>, the former Englan=
+d football captain, has embraced a passion for it! He=E2=80=99s now growing=
+ kale, tending flowers and even extracting honey at home.</p><p>But it got =
+us thinking =E2=80=94 how do people, especially younger generations, view f=
+arming today?</p><p>Across the globe, the <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.downtoearth.org.in%2Fagriculture%2Ffa=
+rmers-ageing-new-generation-disinterested-who-will-grow-our-food--65800/1/0=
+1000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/EheXWIW3g8fYFJn=
+h1VokTIZT7KU=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">farming population is ageing</a> with=
+out younger replacements. In the US, the average farmer is 58 years old. In=
+ Japan, it=E2=80=99s 67. And one-third of European farmers are over 65. The=
+ situation is similar in India, where less than 0.5% of undergraduates enro=
+l in agricultural courses.</p><p>With older farmers retiring and fewer youn=
+ger people stepping in, we could face a major food crisis.</p><p>But what i=
+f the younger generation <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fjobs%2Ffarming-as-a-career-=
+choice-yes-and-right-now-agriculture-needs-youth%2Farticleshow%2F95558314.c=
+ms%3Ffrom=3Dmdr/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000=
+000/xUTUXh3nV2UTae7CDaMW96HOlMQ=3D391" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none">brought their mode=
+rn knowledge</a> and skills to farming? Maybe even on a small scale =E2=80=
+=94 growing food on your balcony or terrace?</p><p>David Beckham=E2=80=99s =
+into it. Maybe you could be next?</p><p><strong>Here's a soundtrack to put =
+you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3Dsk1755-jB=
+qk/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/J1CrVxtBV=
+DRqII_5GUBwVZ5BaVA=3D391" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">Kaala Kaayiso Kade</a> by Chara=
+n Raj</p><p>You can thank our reader Manvitha for this beautiful rec. Now, =
+let=E2=80=99s get cracking!</p><p><strong>A couple of things caught our eye=
+ this week =F0=9F=91=80</strong></p><p><em>What=E2=80=99s making basmati ri=
+ce king?</em></p><p>Demand for basmati rice is skyrocketing. And it=E2=80=
+=99s not us saying this. Rice sellers are seeing it!</p><p>So, why the sudd=
+en rise, you ask?</p><p>First off, India is the largest producer and export=
+er of basmati rice globally. Last year, our basmati <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindubusinessline.com%2F=
+economy%2Fagri-business%2Fbasmati-exports-rise-13-during-april-may-at-103-b=
+illion%2Farticle68384736.ece/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56=
+c1fe77580-000000/S_xzqB9QBaPzfknwoyzVNjVnxM8=3D391" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">expor=
+ts grew by 15%</a>, hitting a record 52 lakh tonnes and bringing in over =
+=E2=82=B948,900 crores. Much of this demand came from countries like Saudi =
+Arabia and Iraq, where basmati was in high demand.</p><p>Also, India=E2=80=
+=99s basmati is being preferred in the EU (European Union), especially afte=
+r <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.th=
+ehindubusinessline.com%2Feconomy%2Fagri-business%2Frobust-export-demand-lik=
+ely-for-indian-basmati-rice%2Farticle68204275.ece%23:~:text=3DWith%2520reco=
+rd%2520shipments%2520and%2520potential,farmers%2520may%2520get%2520better%2=
+520rates%26text=3DExport%2520demand%2520for%2520Basmati,higher%2520in%2520t=
+he%2520current%2520fiscal./1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1=
+fe77580-000000/21_MmP4IoOeMO5UD8TtbutWrA4Y=3D391" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">Pakista=
+n=E2=80=99s basmati was rejected</a> for not meeting its pesticide residue =
+standards. On the flip side, India=E2=80=99s basmati, with its GI tag, easi=
+ly meets those standards, boosting its appeal.</p><p>Plus, the government h=
+as just removed the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.moneycontrol.com%2Fnews%2Findia%2Fgovt-removes-minimum-expo=
+rt-price-on-onion-12821562.html/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-=
+a56c1fe77580-000000/1MzTXJtlPPl-cWS6JNvvzSe6JSk=3D391" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Mi=
+nimum Export Price (MEP)</a> for basmati rice. This rule, which was set to =
+protect local supplies and control prices, required exporters to sell at a =
+minimum price. With this rule now gone, the export process for basmati rice=
+ will be smoother and faster. And this change also means that farmers have =
+the potential to earn more.</p><p>But it=E2=80=99s not just about exports. =
+Basmati rice is flying off the shelves right here in India, and you can tha=
+nk biryani for that!</p><p>Biryani is quickly becoming India=E2=80=99s favo=
+urite fast food. In fact, it=E2=80=99s <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Findustry%2Fretail%2Fbirya=
+ni-boom-drives-surge-in-basmati-rice-demand-across-india-retail-fast-food-s=
+wiggy-zomato-daawat-royal-11725962595875.html/1/01000191f3c388ac-5fb1a664-4=
+a95-4abb-9b22-a56c1fe77580-000000/aLbnPGo29JHR3lw3Son7KgWottg=3D391" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">even more popular than pizza</a>! In 2023, Swiggy sold 2.5 bir=
+yanis every second, and Zomato saw over 10 crore biryani orders that year, =
+making it the most-ordered dish on both platforms.</p><p>And with this biry=
+ani craze, restaurants are ordering more basmati rice, leading to a surge i=
+n bulk sales. For example, LT Foods, which sells Daawat and Royal brand bas=
+mati rice, now gets 22% of its domestic sales from restaurants, hotels and =
+caterers, up from 20% last year. Meanwhile, KRBL Ltd.=E2=80=99s bulk pack (=
+over 30 kg) demand for India Gate basmati rice has surpassed that of consum=
+er packs.</p><p>So yeah, whether it=E2=80=99s exports or biryani, basmati r=
+ice is having its moment in the spotlight!</p><p>***</p><p><em>India tops t=
+he plastic problem charts. What Now?</em></p><p>India just snagged a title =
+no one wants =E2=80=95 The world=E2=80=99s biggest plastic polluter!</p><p>=
+Yup, that=E2=80=99s right. We=E2=80=99re generating a jaw dropping 93 lakh =
+tonnes of plastic waste every year, which makes up 20% of global plastic em=
+issions. For context, China, which once topped the list, is now in fourth p=
+lace.</p><p>So, what=E2=80=99s behind India=E2=80=99s plastic problem?</p><=
+p>Well, it=E2=80=99s all about rapid urbanisation, lack of waste collection=
+ facilities and our love for convenience =E2=80=95 particularly <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.downtoearth.org=
+.in%2Fwaste%2Fhow-bad-is-india-s-single-use-plastic-crisis--94667/1/0100019=
+1f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/z8CvZbQGIVtPOqztdTUHU=
+POtSGA=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">single-use plastics</a> like bags, bottles =
+and packaging. And the thing with these plastics is that they don=E2=80=99t=
+ just disappear. They stick around for decades!</p><p>Now you=E2=80=99re pr=
+obably thinking, =E2=80=9CBut Finshots, doesn=E2=80=99t India have a <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.c=
+om%2Fsci-tech%2Fenergy-and-environment%2Findia-is-the-worlds-largest-plasti=
+c-polluter-according-to-new-study%2Farticle68621895.ece/1/01000191f3c388ac-=
+5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/2ktVttZy8-0W8Iz_sLYTEJzFQOQ=3D3=
+91" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">95% waste collection rate</a>?=E2=80=9D</p><p>That=E2=
+=80=99s true, but it=E2=80=99s mostly in cities. In rural areas, tonnes of =
+waste go uncollected, and sometimes it=E2=80=99s burned, releasing toxic ch=
+emicals into the air. Landfills aren=E2=80=99t any better. They often catch=
+ fire in the heat, making things worse.</p><p>China, on the other hand, tac=
+kled its plastic crisis head-on, banning single-use plastics and investing =
+in waste management. It even <a href=3D"https://bn9wksbn.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Fwww.nature.com%2Farticles%2Fs41467-020-20741-9/1/01000=
+191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/NG4kOUmYrc-J0TOhpuU=
+_U3hlA7Q=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">banned foreign plastic waste imports</a>.=
+ Fast forward to today, its plastic waste management is way ahead of India=
+=E2=80=99s.</p><p>This isn=E2=80=99t just an environmental crisis for India=
+, it=E2=80=99s hitting our economy too. We=E2=80=99re already spending <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findia.mongab=
+ay.com%2F2021%2F12%2Fexplainer-the-cost-of-plastic-waste%2F%23:~:text=3DTo%=
+2520meet%2520this%2520demand%252C%2520the%2520global%2520waste%2520manageme=
+nt,estimated%2520at%2520%2524%25201.3%2520billion%2520%2528Rs.%25209656%252=
+0crore%2529./1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000=
+/Kx9FLeNuVilIIsgdP0Vd9hYmT8E=3D391" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">over =E2=82=B99,600 c=
+rores annually</a> on waste management. And plastic pollution impacts touri=
+sm, fisheries and public health.</p><p>The good news, though?</p><p>We don=
+=E2=80=99t need to reinvent the wheel. India can simply take a leaf out of =
+China=E2=80=99s book, enforce stricter regulations and tackle this plastic =
+crisis head-on. Because the clock is ticking, and it=E2=80=99s time for bot=
+h the government and citizens to step up.</p><p><strong>Infographic =F0=9F=
+=93=8A</strong></p><!--kg-card-begin: image--><figure class=3D"kg-card kg-i=
+mage-card"><img src=3D"https://cdn.finshots.app/images/2024/09/FDI-flows-in=
+-India-V2.png" class=3D"kg-image" style=3D"display:block; height:auto; marg=
+in:1.5em auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: i=
+mage--><p><strong>This Day in Financial History =F0=9F=93=9C</strong></p><p=
+><em>13th of September, 1985 =E2=80=95 Super Mario Bros. debuts</em></p><p>=
+On this day, Super Mario Bros. made its grand debut in Japan, and took the =
+gaming world by storm!</p><p>But it wasn=E2=80=99t always smooth sailing fo=
+r <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.hi=
+story.com%2Fnews%2Fsuper-mario-history-nintendo-donkey-kong-facts/1/0100019=
+1f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/OSsVbDF2Gd9NaT1RxKelL=
+Z7MbTA=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Nintendo</a>, the gaming company that creat=
+ed the video game franchise. Founded by Fusajiro Yamauchi, it initially mad=
+e hanafuda, Japanese playing cards commonly used for gambling. But when his=
+ grandson Hiroshi took over, he explored various ventures in search of new =
+revenue streams, most of which failed. Until he finally struck gold with vi=
+deo games!</p><p>Nintendo=E2=80=99s video games had gained popularity in Ja=
+pan, and soon, it was eager to crack the American market. However, its game=
+, <em>Radar Scope</em>, flopped. Americans weren=E2=80=99t impressed, as <e=
+m>Radar Scope</em> felt too similar to the already popular <em>Space Invade=
+rs</em>. This left Nintendo with nearly 2,000 unsold machines. But Yamauchi=
+ wasn't about to quit.</p><p>Enter Shigeru Miyamoto, the creative genius wh=
+o took a Popeye-inspired idea and turned it into a legendary adventure. You=
+ know, the same Popeye that chomped spinach and saved Olive from the bulky =
+Bluto? Well, Miyamoto swapped them out. Instead of Popeye, we got Mario, a =
+humble plumber rescuing Princess Toadstool from the Mushroom Kingdom=E2=80=
+=99s kidnappers.</p><p>And here=E2=80=99s the kicker. Mario wasn=E2=80=99t =
+even meant to be a hero. He actually started as a villain before taking the=
+ spotlight in <em>Super Mario Bros.</em>, where he teamed up with his broth=
+er Luigi to battle enemies. Mario even popped up in random Nintendo games (=
+like as a chair umpire in <em>Tennis</em>), which only fuelled his populari=
+ty.</p><p>Thanks to Mario, the NES became a pop culture icon and sold <a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%=
+2F2018%2F09%2F13%2Fsuper-mario-bros-how-shigeru-miyamoto-created-mario-for-=
+nintendo.html/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-00000=
+0/8DpwwjJ-n1kUixpD6N7TmHH0cjQ=3D391" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none">over 60 million unit=
+s</a>, becoming the best-selling console of its generation.</p><p>And it do=
+esn=E2=80=99t stop there. The Super Mario franchise is making serious waves=
+ in the collectibles market, with people treating vintage games like prized=
+ investments. In August 2021, an anonymous collector shelled out a record-b=
+reaking <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.nytimes.com%2F2021%2F08%2F06%2Fbusiness%2Fsuper-mario-bros-sale-record.=
+html/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/8nJxTwH=
+nL2FyXTwjybHWTRpiwBc=3D391" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">$2 million</a> for a copy of =
+Super Mario Bros., originally made for the 1985 console. Talk about Mario=
+=E2=80=99s enduring appeal!</p><p>Even today, Mario continues to power Nint=
+endo=E2=80=99s success. In 2022, the company raked in <a href=3D"https://bn=
+9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%2=
+Fexplained%2Fexplained-culture%2Fsuper-mario-turns-40-video-game-8839359%2F=
+/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/lPyxhFm5MUp=
+6RhENwCHBmEgIjKQ=3D391" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none">nearly $14 billion in revenue</a>=
+, placing it fourth globally behind only Sony, Microsoft and Tencent.</p><p=
+>So yeah, Mario isn=E2=80=99t just a game character, he=E2=80=99s a full-bl=
+own legend.</p><p><strong>Readers Recommend =F0=9F=97=92=EF=B8=8F</strong><=
+/p><p>This week, our good old friend, Nidhi Dhanani is back with another re=
+commendation. She=E2=80=99s giving a shoutout to <a href=3D"https://bn9wksb=
+n.r.us-east-1.awstrack.me/L0/https:%2F%2Fcommoncog.com%2F/1/01000191f3c388a=
+c-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/D4sPIS_6NJd_Sd5NApsBGy14ZCk=
+=3D391" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">Commoncog</a>, a blog that dives into the art of =
+mastering business and decision-making.</p><p>Nidhi has also picked out som=
+e standout stories from the blog that she loved and thinks you might find i=
+ntriguing too. There=E2=80=99s one on Human Memory Retention that explores =
+how to boost memory through techniques like active engagement, spaced repet=
+ition, the memory palace method and pattern recognition. Another gem is Rea=
+ding Better, which covers how to read different types of books effectively,=
+ grasp author perspectives, ask insightful questions and set clear reading =
+goals.</p><p>Definitely sounds interesting. Thanks for the awesome recommen=
+dation, Nidhi!</p><h3 id=3D"finshots-weekly-quiz-" style=3D"font-size:26px;=
+ font-weight:700; margin:0.5em 0 0.2em">Finshots Weekly Quiz =F0=9F=A7=A9</=
+h3><p>It=E2=80=99s time to announce the winners of our last two weekly quiz=
+zes. And the winners are=E2=80=A6=F0=9F=A5=81</p><p><strong>Sarvesh Khajanc=
+hi and Subodh Istari Tirpude!</strong> Congratulations. Keep an eye on your=
+ inbox and we=E2=80=99ll get in touch with you soon to send over your Finsh=
+ots merch. And for the rest of you, we=E2=80=99ve moved the quiz to our wee=
+kly wrapup. So make sure you answer all the questions correctly by 12 noon =
+on September 21, 2024 (Saturday) and tune in here next week to check if you=
+ got lucky.</p><p>Anyway, that=E2=80=99s it from us this week. We=E2=80=99l=
+l see you next Sunday!</p><p>Until then, don=E2=80=99t forget to tell us wh=
+at you thought of today=E2=80=99s newsletter. And send us your book, music,=
+ business movies, documentaries or podcast recommendations. We=E2=80=99ll f=
+eature them in the newsletter! Just hit reply to this email (or if you=E2=
+=80=99re reading this on the web, drop us a message: <a href=3D"mailto:morn=
+ing@finshots.in" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">morning@finshots.in</a>).</p><p>=F0=9F=
+=96=96=F0=9F=8F=BD</p><p><em>Don't forget to share this edition on <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520edition%2520where%2520we%=
+2520talk%2520about%2520David%2520Beckham%25E2%2580%2599s%2520new%2520farmin=
+g%2520hobby%252C%2520India%25E2%2580%2599s%2520booming%2520demand%2520for%2=
+520basmati%2520rice%2520and%2520more.%2520https%253A%252F%252Ffinshots.in%2=
+52Farchive%252Fsunny-side-up-basmati-rice-demand-india-biryani-zomato-swigg=
+y-pizza-plastic-pollution-super-mario-nintendo-david-beckham-farming-agricu=
+lture-millenials-genz-finshots-tv/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b2=
+2-a56c1fe77580-000000/tYFEbMEwJilE0H-mx2oRViSkMoU=3D391" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Ffin=
+shots.in%2Farchive%2Fsunny-side-up-basmati-rice-demand-india-biryani-zomato=
+-swiggy-pizza-plastic-pollution-super-mario-nintendo-david-beckham-farming-=
+agriculture-millenials-genz-finshots-tv/1/01000191f3c388ac-5fb1a664-4a95-4a=
+bb-9b22-a56c1fe77580-000000/2u5-4uRrk4YNPuISR4flcDYpyiU=3D391" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">LinkedIn</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Ffinshots.in=
+%2Farchive%2Fsunny-side-up-basmati-rice-demand-india-biryani-zomato-swiggy-=
+pizza-plastic-pollution-super-mario-nintendo-david-beckham-farming-agricult=
+ure-millenials-genz-finshots-tv%26via=3Dfinshots%26text=3DA%2520Sunny%2520S=
+ide%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520David%2520Be=
+ckham%25E2%2580%2599s%2520new%2520farming%2520hobby%252C%2520India%25E2%258=
+0%2599s%2520booming%2520demand%2520for%2520basmati%2520rice%2520and%2520mor=
+e./1/01000191f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/L2gnlDSJV=
+Ntrl8TDTCUme5F7dYk=3D391" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">X</a>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191f3c388ac-5fb1a664-4a95-4abb-9b=
+22-a56c1fe77580-000000/fldrkJ6eydlBnvJ_BWlG1s7HevQ=3D391" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191f3c388ac-5fb1a664-4a95-4ab=
+b-9b22-a56c1fe77580-000000/FXNNzLcgjoUbSAykjjdooHG-7MU=3D391" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191f3=
+c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/aecICqJDBCpEgXd7VWy6Dl0F=
+KXI=3D391" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F5051ba89-617d-42b0-8c4c-33df98b688b4%2F/1/010001=
+91f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/Iy7q8kMnnPnsYjoUc4V7=
+-56Dj6E=3D391" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91f3c388ac-5fb1a664-4a95-4abb-9b22-a56c1fe77580-000000/S002amygpT0D5ffnV8_e=
+jXoaIkc=3D391" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7309286075035557297==--

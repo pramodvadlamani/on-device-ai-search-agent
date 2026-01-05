@@ -1,0 +1,556 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:c8f:b0:1f3:3336:da71 with SMTP id lk15csp1244188pzb;
+        Sat, 22 Mar 2025 20:42:13 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IF/BNza9jDeTec8v602h19gkQn7y/EOlQJA1F6rBGj6e8msWY3nRD0etT8b69lOUxLaHxM6
+X-Received: by 2002:a05:6214:224e:b0:6e8:f166:b19c with SMTP id 6a1803df08f44-6eb3f3a6da3mr101893586d6.41.1742701332915;
+        Sat, 22 Mar 2025 20:42:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1742701332; cv=none;
+        d=google.com; s=arc-20240605;
+        b=N4OOg/4UfcRGzklqsDCKr9j6Sux/szgFLPffa7bR2uQhXMmaz2gYv3R++uwh4nS2Gk
+         KfdoHPFYnGEfPQGn+Y6YeCicaTmLO4e1W9i+sBPrQAGdiZy0PQX9iDPhq3Zff87vQL2k
+         x38nLRkPz28iif2uJfRZmDlVW5V7NWj63+gotHAUGaihVk2IdSN+m/O3RjfnNMmbsFhW
+         HnYtp/uYTrkYSaMv9RYOjNYPCZr3+fJ34fayHMhyB9Nwmjr+1/dFIZ2czlkgslTjcNtK
+         HZUf+1EssMZsckbwUKrt8jkcS/yCxIk38z5z1nSutkspxJau/j1oaeCBPCooj0VrsqYv
+         vLgg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=cXONScKit2v7eyCAakTZE0zFEmzAOIS5z/9fn1qlpYQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=WOTsBfwHM2K/XYKvKa7ACbrw+shx9tEy5BJ7j/1C870DG3yL5UV2627/RaQLCBcPvo
+         6IKDg8c1T75GT5Au6ZZ/iCQnDifWhYGGtGJ/bEDeo7UFlTokFiDMtjjH6mM+SnTGosil
+         aV8c33t39kULW2FpWF0zCazf2F8MeLV3R1byb/TZHRp7NmbIl6f1p5XST87BaxsXPEe7
+         BCrLYZJVqL7CBXYMKyeWhMbXnim+Q7S8IAVaZfaTCwN2A7nfW4Gm2akPZdJpaYSRk1aV
+         1G11TET1pYs79XZKKW4bqRY7rrOFgBx2mO9fyZ+XhtxiOaIxsQ9awq87wOZC5+X9IVRh
+         g7tw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=KfRQTRvF;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=PInIj2o1;
+       spf=pass (google.com: domain of 01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) smtp.mailfrom=01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@mailer.finshots.in
+Return-Path: <01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@mailer.finshots.in>
+Received: from a8-192.smtp-out.amazonses.com (a8-192.smtp-out.amazonses.com. [54.240.8.192])
+        by mx.google.com with ESMTPS id af79cd13be357-7c5b9356bc5si513240985a.431.2025.03.22.20.42.12
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 22 Mar 2025 20:42:12 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) client-ip=54.240.8.192;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=KfRQTRvF;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=PInIj2o1;
+       spf=pass (google.com: domain of 01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@mailer.finshots.in designates 54.240.8.192 as permitted sender) smtp.mailfrom=01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1742701332;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=aq1Bl9MX7E5enFt49BzfVCAaNLyB4TIgFPZuOjEn7wE=;
+	b=KfRQTRvFIka2vJzMEF2Zaojz1p4pVgmv9OfLN6yL17xcnHe10GXK0SRJ3fVeLFP4
+	qyjHmpYAwK5ss0KLiGcg48fvfPlC9jm9GIB1oF7BvKKvoDAcFhC8kuI/1RQcDeOK3n1
+	6pudFLX4Yb8CEkSx5Uxx1Ybmk3eug38yNTP4HtAs=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1742701332;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=aq1Bl9MX7E5enFt49BzfVCAaNLyB4TIgFPZuOjEn7wE=;
+	b=PInIj2o1h+FjdrR1avH4PG7wMHp3i4igODrd/tSybmwoN3hazCLNIz05Po0U7Ory
+	IB3+c7SsgNwnsUWOqDMzJEByZp45pQuDUcA2hZ5Re7Uib98SXXi35pyk7tVNgdKHl+k
+	V1ZrRYTIZX6W6f5y6f9y9l+t3r85TxIQQzU6SOFE=
+Content-Type: multipart/alternative;
+ boundary="===============3159216441398386320=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8D=B3_Dancing_robots=2C_banking_with_time_and_more=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 23 Mar 2025 03:42:12 +0000
+Message-ID: <01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.03.23-54.240.8.192
+
+--===============3159216441398386320==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Quick question before we dive into today’s newsletter - Do you want to be a millionaire or retire before you’re 40?🤔 If the answer is yes, there’s one thing you absolutely must avoid and that is falling for shady stock market scams.
+
+And luckily, Abid Hassan from Sensibull is here to break it all down for you so you don’t fall for these traps.
+
+It’s one of our most fun videos on Finshots yet, and you can watch it by clicking here. 
+
+And with that out of the way, let’s jump into today’s Sunny Side Up stories, shall we?
+
+Robots.
+
+Have you ever seen them move like a human—smoothly, naturally, with a bit of flair?
+
+No, right? They are usually stiff, jerky and, well… robot-y.
+
+But NVIDIA, Google DeepMind, and Disney Research are working to change that with something called Newton. And no, it’s not a robot—it’s an open source physics engine, basically the brain behind the moves.
+
+Let us explain…
+
+NVIDIA’s CEO Jensen Huang recently introduced 'Blue', a shiny droid with some Star Wars-style movements. But the real magic wasn’t the robot, it was Newton. This simulation tool helps robots understand the real world—not just by seeing it, but by feeling it. Think of it as giving robots a sense of touch and balance. So whether it’s holding a sandwich or assembling a chair, Newton teaches robots how squishy, hard, slippery, or crumbly stuff actually behaves.
+
+It even teaches them how to move like us through different types of motion. Perpetual ones like walking (movements that keep going without stopping). Periodic ones like waving (repeating actions in rhythm). And episodic ones like picking something up and putting it back down (actions with clear start and end).
+
+And the best part is all this learning happens in simulation before the robot steps in the real world. 
+
+So all that means smarter robots, quicker learning, and way less trial-and-error in real life. And this is huge because until now, robots were awkward learners. But Newton gives them a virtual playground to fail, learn, and improve. Just like humans do.
+
+And if robots can now learn to move like us… who knows, maybe one day they’ll learn to dance like us too? 😄
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Maand by Bayaan
+
+Thanks for the lyrical recommendation, Sanjay Jacob!
+
+What caught our eye this week 👀
+
+Would you like banking on time?
+
+Imagine a place where every time you help an elderly person with their groceries, walk them to a doctor’s appointment, or simply spend an hour keeping them company, you're not just doing a good deed but also earning hours for your own future. Hours you can cash in when you’re old and need help.
+
+Well, there actually is a place that’s seeing this happen and it’s none other than Switzerland.
+
+The Swiss government has introduced something called a “Time Bank.” The idea? It’s beautifully simple: Young people volunteer their time to support senior citizens today and in return, they earn "time credits" that can be redeemed when they require assistance themselves.
+
+And the initiative has gained traction. In St. Gallen, over 50,000 hours have already been volunteered to support elderly and many countries including Japan, Spain, New Zealand are welcoming such initiatives.
+
+Wow. It’s not money, it’s time. A kind of social currency that works on empathy and reciprocity.
+
+And the idea is a timely one. You see, globally, we’re aging faster than we can prepare for. By 2030, 1 in 6 people in the world will be aged 60 years or over, and by 2050, over 2 billion people will be aged 60 or older. And in India, we’ll have over 345 million senior citizens by then – almost double from what we have now. And with families becoming smaller, nuclear, and more scattered we can see why the traditional joint family support system isn’t as robust as it used to be.
+
+Now, India does have a strong culture of caregiving and respect for elders—but that doesn’t always translate into available help. Especially in urban areas where time is scarce and loneliness is rising. So, could a "Time Bank" work in India?
+
+Well, we do have a few building blocks. India already runs the Maintenance and Welfare of Parents and Senior Citizens Act and we also have NGOs and state-led schemes offering home-based elder care. But most of it is reactive, not preventive or future-facing. And a system where you earn future care through today’s service could nudge young Indians to engage more consciously with aging.
+
+It can reduce the burden on healthcare and elderly homes, it can build stronger intergenerational bonds, and it could shift care from being a charity to a system of mutual respect and investment. And if implemented well, it could even be integrated with existing systems where time credits can be stored securely and accessed nationwide. Or what if students earned community credits for college by helping senior citizens? What if companies gave paid time off to employees who volunteered in elderly care?
+
+The options are many and perhaps, like the Swiss, we could start banking some time too.
+
+Infographic 📊
+
+This Day in Financial History 📜
+
+March 22, 1993: Intel announces the Pentium processor
+
+On this day, Intel introduced the world to its Pentium processor, a chip that gave personal computers a much-needed speed boost. 
+
+But before we move further ahead, would you mind checking what processor is running your laptop right now?
+
+Moving on, for the uninitiated, the Pentium was essentially a microprocessor or, in simple words, the brain of a computer. Also known as CPUs (central processing units), these microprocessors are responsible for executing all the instructions—whether it’s opening an app, loading a webpage, or running a game, it controls the flow of data and instructions to carry out a range of tasks.
+
+Before the Pentium came along, Intel’s 486 processor was running the show. But the Pentium took things to a whole new level.
+
+For starters, it was way faster. Unlike the 486, which processed one instruction at a time, the Pentium could juggle multiple instructions simultaneously. Add to that an improved floating-point unit (FPU), and suddenly, complex mathematical calculations, crucial for gaming and graphics, became a breeze.
+
+But the Pentium wasn’t just famous for its innovations. It also made headlines for one of the biggest tech blunders. While it was marketed as having faster floating-point calculations, a year after its launch, a math professor, Thomas Nicely, conducting research on prime numbers, discovered that the Pentium occasionally got division calculations wrong. When he ran the same calculation on older computers (not using the Pentium processor), the results were accurate. This confirmed that the issue was specific to the Pentium-run computers.
+
+Public disappointment forced Intel to recall and replace the faulty chips, costing Intel a jaw-dropping $475 million (over a billion dollars today!). 
+
+But despite the hiccup, the Pentium brand lived on, evolving over multiple generations and playing a key role in shaping modern computing. Then came the 1990s dot-com boom that led to an explosion in PC and server demand, driven by the internet revolution. Intel’s Pentium chips were at the heart of most personal computers.
+
+And the rest is history. We say this because if you had checked your processor by now, chances are it is from Intel!
+
+Readers Recommend 🗒️
+
+This week, our reader Santhoshi Andalam recommends reading Orbital by Samantha Harvey. 
+
+Santhoshi tells us this book is about 6 astronauts orbiting the Earth – 16 times every 24 hours for 9 months – collecting data, observing the atmosphere and doing all the astronaut things. You might think it's about space endeavours from the title of the book but it isn't. It's simply about the Earth (not in a science-y way) in the eyes and words of 6 people who are completely isolated from everyone and everything. 
+
+Interesting, isn’t it?
+
+Thanks for the rec, Santhoshi.
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message: morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============3159216441398386320==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+5c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/v12UyU0S2Eg8FIiF116Y0=
+SbOlq4=3D418"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3 Dancing robots, banking with time and more=E2=80=A6<=
+/h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/03/Time-Bank.j=
+pg" alt=3D"=F0=9F=8D=B3 Dancing robots, banking with time and more=E2=80=A6=
+ | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Quick question before we dive into today=E2=80=
+=99s newsletter - Do you want to be a millionaire or retire before you=E2=
+=80=99re 40?=F0=9F=A4=94 If the answer is yes, there=E2=80=99s one thing yo=
+u absolutely must avoid and that is falling for shady stock market scams.</=
+p><p>And luckily, Abid Hassan from Sensibull is here to break it all down f=
+or you so you don=E2=80=99t fall for these traps.</p><p>It=E2=80=99s one of=
+ our most fun videos on Finshots yet, and you can watch it by <a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwat=
+ch%3Fv=3DBmnFpZvhVoI/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b=
+3-000000/aO58JxbldOUouGlX2OM_N87cyGg=3D418" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>clicking h=
+ere</u></a>.=C2=A0</p><p>And with that out of the way, let=E2=80=99s jump i=
+nto today=E2=80=99s Sunny Side Up stories, shall we?</p><p>Robots.</p><p>Ha=
+ve you ever seen them move like a human=E2=80=94smoothly, naturally, with a=
+ bit of flair?</p><p>No, right? They are usually stiff, jerky and, well=E2=
+=80=A6 robot-y.</p><p>But NVIDIA, Google DeepMind, and Disney Research are =
+working to change that with something called<a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fdeveloper.nvidia.com%2Fblog%2Fannouncin=
+g-newton-an-open-source-physics-engine-for-robotics-simulation/1/01000195c1=
+1807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/0wnB5CWjQe1fgLEB5vOGpUZc=
+Row=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"> <u>Newton</u></a>. And no, it=E2=80=99s not a=
+ robot=E2=80=94it=E2=80=99s an open source physics engine, basically the br=
+ain behind the moves.</p><p>Let us explain=E2=80=A6</p><p>NVIDIA=E2=80=99s =
+CEO Jensen Huang recently introduced '<a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fsg.news.yahoo.com%2Fnvidia-ai-robot-blue-stun=
+s-124506455.html/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-00=
+0000/TzNNjXGakn3jktz-Ak9ey4U-b2U=3D418" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>Blue</u></a>',=
+ a shiny droid with some Star Wars-style movements. But the real magic wasn=
+=E2=80=99t the robot, it was Newton. This simulation tool helps robots unde=
+rstand the real world=E2=80=94not just by seeing it, but by feeling it. Thi=
+nk of it as giving robots a sense of touch and balance. So whether it=E2=80=
+=99s holding a sandwich or assembling a chair, Newton<a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftechcrunch.com%2F2025%2F03%2F1=
+8%2Fnvidia-and-google-deepmind-will-help-power-disneys-cute-robots%2F/1/010=
+00195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/97JXfjb9RtC9hC7pD=
+4xWeDdJrGU=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"> <u>teaches robots</u></a> how squishy,=
+ hard, slippery, or crumbly stuff actually behaves.</p><p>It even teaches t=
+hem how to move like us through different types of motion. Perpetual ones l=
+ike walking (movements that keep going without stopping). Periodic ones lik=
+e waving (repeating actions in rhythm). And episodic ones like picking some=
+thing up and putting it back down (actions with clear start and end).</p><p=
+>And the best part is all this learning happens in simulation before the ro=
+bot steps in the real world.=C2=A0</p><p>So all that means smarter robots, =
+quicker learning, and way less trial-and-error in real life. And this is hu=
+ge because until now, robots were awkward learners. But Newton gives them a=
+ virtual playground to fail, learn, and improve. Just like humans do.</p><p=
+>And if robots can now learn to move like us=E2=80=A6 who knows, maybe one =
+day they=E2=80=99ll learn to dance like us too? =F0=9F=98=84</p><p><strong =
+style=3D"color:color(var(--darkgrey) l(-5%))">Here=E2=80=99s a soundtrack t=
+o put you in the mood =F0=9F=8E=B5</strong></p><p><a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DJVt=
+KEX90SZ0/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/mgu=
+7F-ZSHhDkIoTycwBt_3NMTfo=3D418" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>Maand</u></a> by Bayaa=
+n</p><p>Thanks for the lyrical recommendation, Sanjay Jacob!</p><p><strong =
+style=3D"color:color(var(--darkgrey) l(-5%))">What caught our eye this week=
+ =F0=9F=91=80</strong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">Would you like banking on time?</em></p><p>Imagine a place where every =
+time you help an elderly person with their groceries, walk them to a doctor=
+=E2=80=99s appointment, or simply spend an hour keeping them company, you'r=
+e not just doing a good deed but also earning hours for your own future. Ho=
+urs you can cash in when you=E2=80=99re old and need help.</p><p>Well, ther=
+e actually is a place that=E2=80=99s seeing this happen and it=E2=80=99s no=
+ne other than Switzerland.</p><p>The Swiss government has introduced someth=
+ing called a =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.pulse.com.gh%2Farticles%2Flifestyle%2Fswitzerlands-time-b=
+ank-lets-citizens-save-time-for-future-care-heres-how-2025031911073407163/1=
+/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/PwkA6KPRbKtiV=
+ECFBLD45S1Wujg=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>Time Bank</u></a>.=E2=80=9D The =
+idea? It=E2=80=99s beautifully simple: Young people volunteer their time to=
+ support senior citizens today and in return, they earn "time credits" that=
+ can be redeemed when they require assistance themselves.</p><p>And the ini=
+tiative has gained traction. In St. Gallen, over 50,000 hours have already =
+been volunteered to support elderly and many countries including Japan, Spa=
+in, New Zealand are welcoming such initiatives.</p><p>Wow. It=E2=80=99s not=
+ money, it=E2=80=99s time. A kind of social currency that works on empathy =
+and reciprocity.</p><p>And the idea is a timely one. You see, globally, we=
+=E2=80=99re aging faster than we can prepare for. By 2030, 1 in 6 people in=
+ the world will be aged 60 years or over, and by 2050,<a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.who.int%2Fnews-room%2Ffac=
+t-sheets%2Fdetail%2Fageing-and-health%3Futm_source=3Dchatgpt.com/1/01000195=
+c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/luAbaaqsqBc7msiL5E1ATb=
+2zMps=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"> <u>over 2 billion</u></a> people will be ag=
+ed 60 or older. And in India, we=E2=80=99ll have over<a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thehindu.com%2Fnews%2Fnati=
+onal%2Felderly-population-in-india-expected-to-double-by-2050-unfpa-india-c=
+hief%2Farticle68428477.ece/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09=
+ce0a2b3-000000/tEzmJpnInHOlyts9EXBjGW9QkDc=3D418" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"> <u>345=
+ million</u></a> senior citizens by then =E2=80=93 almost double from what =
+we have now. And with families becoming smaller, nuclear, and more scattere=
+d we can see why the traditional joint family support system isn=E2=80=99t =
+as robust as it used to be.</p><p>Now, India does have a strong culture of =
+caregiving and respect for elders=E2=80=94but that doesn=E2=80=99t always t=
+ranslate into available help. Especially in urban areas where time is scarc=
+e and<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.indiatoday.in%2Fhealth%2Fstory%2Funmasking-loneliness-the-silent-epidemic-=
+sweeping-india-and-the-world-2494802-2024-01-29/1/01000195c11807bc-cf98f1e0=
+-9417-4b3e-9fa5-c0d09ce0a2b3-000000/_k0XeSsA-YENeBvFQ7yF6qaTdW4=3D418" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"> <u>loneliness</u></a> is rising. So, could a "Time Bank" wor=
+k in India?</p><p>Well, we do have a few building blocks. India already run=
+s the Maintenance and Welfare of Parents and Senior Citizens Act and we als=
+o have NGOs and state-led schemes offering home-based elder care. But most =
+of it is reactive, not preventive or future-facing. And a system where you =
+earn future care through today=E2=80=99s service could nudge young Indians =
+to engage more consciously with aging.</p><p>It can reduce the burden on he=
+althcare and elderly homes, it can build stronger intergenerational bonds, =
+and it could shift care from being a charity to a system of mutual respect =
+and investment. And if implemented well, it could even be integrated with e=
+xisting systems where time credits can be stored securely and accessed nati=
+onwide. Or what if students earned community credits for college by helping=
+ senior citizens? What if companies gave paid time off to employees who vol=
+unteered in elderly care?</p><p>The options are many and perhaps, like the =
+Swiss, we could start banking some time too.</p><p><strong style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">Infographic =F0=9F=93=8A</strong></p><figure =
+class=3D"kg-card kg-image-card"><img src=3D"https://lh7-rt.googleuserconten=
+t.com/docsz/AD_4nXc4iYZCt4624E0lLkisbirCPrq2eXK4O6-lMx4JMOTkFSLCKyKS1obFeZ-=
+zcjONSOMg_AXVOs6Oa75ORmMogEsL6KtjeaDL8ym_TnZ0E8eDT26A9LyE2CJhV7_v-Cw3T6Nqyd=
+G4?key=3DoBKbg1yWPf3pomA-vmEbhIL6" class=3D"kg-image" alt=3D"" loading=3D"l=
+azy" width=3D"512" height=3D"auto" style=3D"display:block; height:auto; mar=
+gin:1.5em auto; max-width:700px"></figure><p><strong style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">This Day in Financial History =F0=9F=93=9C</strong>=
+</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">March 22, 1993: In=
+tel announces the Pentium processor</em></p><p>On this day, Intel introduce=
+d the world to its <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Ftimeline.intel.com%2F1993%2Fthe-birth-of-pentium/1/01000195c1180=
+7bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/um_nxXL_ic51ARaGSFeXgnIHwUI=
+=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Pentium processor</u></a>, a chip that gave pe=
+rsonal computers a much-needed speed boost.=C2=A0</p><p>But before we move =
+further ahead, would you mind checking what processor is running your lapto=
+p right now?</p><p>Moving on, for the uninitiated, the Pentium was essentia=
+lly a microprocessor or, in simple words, the <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.lenovo.com%2Fin%2Fen%2Fglossary%2=
+Fwhat-is-cpu%2F/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000=
+000/HfsbRrST06N27wueIaWmbvwuAEo=3D418" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>brain of a comp=
+uter</u></a>. Also known as CPUs (central processing units), these micropro=
+cessors are responsible for executing all the instructions=E2=80=94whether =
+it=E2=80=99s opening an app, loading a webpage, or running a game, it contr=
+ols the flow of data and instructions to carry out a range of tasks.</p><p>=
+Before the Pentium came along, <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.techtarget.com%2Fwhatis%2Fdefinition%2FPentium/1=
+/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/U1rS1hL19Sj5C=
+Zp5OXzeqVEeJrw=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>Intel=E2=80=99s 486 processor</u=
+></a> was running the show. But the Pentium took things to a whole new leve=
+l.</p><p>For starters, it was way faster. Unlike the 486, which processed o=
+ne instruction at a time, the Pentium could juggle multiple instructions si=
+multaneously. Add to that an improved floating-point unit (FPU), and sudden=
+ly, complex mathematical calculations, crucial for gaming and graphics, bec=
+ame a breeze.</p><p>But the Pentium wasn=E2=80=99t just famous for its inno=
+vations. It also made headlines for one of the biggest tech blunders. While=
+ it was marketed as having faster floating-point calculations, a year after=
+ its launch, a math professor, Thomas Nicely, conducting research on prime =
+numbers, discovered that the Pentium occasionally got division calculations=
+ wrong. When he ran the same calculation on older computers (not using the =
+Pentium processor), the results were accurate. This confirmed that the issu=
+e was specific to the Pentium-run computers.</p><p>Public disappointment fo=
+rced Intel to recall and replace the faulty chips, costing Intel a jaw-drop=
+ping <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftec=
+hovedas.com%2F475-million-fdiv-bug-how-intels-pentium-processor-costly-flaw=
+-shook-the-tech-world%2F/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce=
+0a2b3-000000/7S9X-ZEqUJ9Z7RSJh-4j2XVTnQ4=3D418" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>$475 m=
+illion</u></a> (over a billion dollars today!).=C2=A0</p><p>But despite the=
+ hiccup, the Pentium brand lived on, evolving over multiple generations and=
+ playing a key role in shaping modern computing. Then came the 1990s dot-co=
+m boom that led to an explosion in PC and server demand, driven by the inte=
+rnet revolution. Intel=E2=80=99s Pentium chips were at the heart of most pe=
+rsonal computers.</p><p>And the rest is history. We say this because if you=
+ had checked your processor by now, chances are it is from Intel!</p><p><st=
+rong style=3D"color:color(var(--darkgrey) l(-5%))">Readers Recommend =F0=9F=
+=97=92=EF=B8=8F</strong></p><p>This week, our reader Santhoshi Andalam reco=
+mmends reading <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F123136728-orbital/1/01000195c11807=
+bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/YnpFGVhblT8JtwBBfAaBRtKYJoo=
+=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>Orbital by Samantha Harvey</u></a>.=C2=A0</p><=
+p>Santhoshi tells us this book is about 6 astronauts orbiting the Earth =E2=
+=80=93 16 times every 24 hours for 9 months =E2=80=93 collecting data, obse=
+rving the atmosphere and doing all the astronaut things. You might think it=
+'s about space endeavours from the title of the book but it isn't. It's sim=
+ply about the Earth (not in a science-y way) in the eyes and words of 6 peo=
+ple who are completely isolated from everyone and everything.=C2=A0</p><p>I=
+nteresting, isn=E2=80=99t it?</p><p>Thanks for the rec, Santhoshi.</p><p>Th=
+at=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!</p><p=
+>Until then, send us your book, music, business movies, documentaries or po=
+dcast recommendations. We=E2=80=99ll feature them in the newsletter! Also, =
+don=E2=80=99t forget to tell us what you thought of today's edition. Just h=
+it reply to this email (or if you=E2=80=99re reading this on the web, drop =
+us a message: <a href=3D"mailto:morning@finshots.in" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>m=
+orning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this=
+ edition on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%2520Up%2520e=
+dition%2520where%2520we%2520talk%2520about%2520robots%2520with%2520sleek%25=
+20movements%252C%2520young%2520folks%2520helping%2520elders%2520in%2520exch=
+ange%2520for%2520time%2520credits%2520and%2520more.%2520https%253A%252F%252=
+Fditto.sh%252Fl1700a/1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b=
+3-000000/eZT2W-irII1zWz_0fEUAS5rmxnQ=3D418" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"=
+color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:co=
+lor(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%2=
+6url=3Dhttps:%2F%2Fditto.sh%2Fhg7bck/1/01000195c11807bc-cf98f1e0-9417-4b3e-=
+9fa5-c0d09ce0a2b3-000000/ewcutcAkliZv_ZpWnK1vaGUL99I=3D418" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet=
+%3Furl=3Dhttps:%2F%2Fditto.sh%2Fwlhy4h%26via=3Dfinshots%26text=3DA%2520Sunn=
+y%2520Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520robot=
+s%2520with%2520sleek%2520movements%252C%2520young%2520folks%2520helping%252=
+0elders%2520in%2520exchange%2520for%2520time%2520credits%2520and%2520more./=
+1/01000195c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/c1er3dEvPkXQ=
+2mgYq3JKuHKt7ro=3D418" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000195c11807bc-cf98f1e0-9417-4b3e-9f=
+a5-c0d09ce0a2b3-000000/ztgbDvvQ5iDRt19Ujabj7GgTjUc=3D418" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000195c11807bc-cf98f1e0-9417-4b3=
+e-9fa5-c0d09ce0a2b3-000000/2Zl7DRObZ6dOlwns9Ueaw1pDYmA=3D418" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000195c1=
+1807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/KP-ag1LLKPQQBuN8xpee9Sbb=
+EXs=3D418" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F7b791551-5b28-4572-8a92-bd35b2b76442%2F/1/010001=
+95c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/HWKjQD0u-ZkDfthTmvEI=
+WSu_U08=3D418" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+95c11807bc-cf98f1e0-9417-4b3e-9fa5-c0d09ce0a2b3-000000/0qiZocMphZDb5UXMXxMH=
+cTEBT7U=3D418" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3159216441398386320==--

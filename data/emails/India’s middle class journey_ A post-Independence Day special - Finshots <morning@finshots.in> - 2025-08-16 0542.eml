@@ -1,0 +1,729 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6009:b0:240:9cd4:c078 with SMTP id so9csp230471pzb;
+        Fri, 15 Aug 2025 20:42:20 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHuWZnk0ouuvyxtKUlgG1c46xtCXW+4xBbKhMdKEGZaSIseaxfwRaSb/lzIiQCBl+Yu8I48
+X-Received: by 2002:a05:620a:1a1a:b0:7e8:c4a:812b with SMTP id af79cd13be357-7e87e056468mr651026285a.19.1755315740006;
+        Fri, 15 Aug 2025 20:42:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1755315739; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kBFbABam8QsweGOUdpemYmjnLT/LmD62d+j+cbhkLhuA0dDcglp1Oweut49w1fmitR
+         ZD74vmdqru+cyB/EAFV8GJAFihD/w9oz6HbY/91D0nrtVsLgnpD+j8/S8De/+oX4sr21
+         frzDgx39S1imyjctis6VAGnGoTMKtFJetn2JzbPJ22r4+ztZC7Xs7nIbAnu2OCnHA6PF
+         qdJdsEPX7tVAPnmvzCp6AXujEmbQft0vjXHVkJZ2jaHZ1poAP7EE7tvdh56Ym2sUwJHr
+         wB3kOwkfSSYcTT2jxdjSepoWIbdP5WaxayMXsq05WzRrvCNJE2L5sJsPxsfYowyes9Xl
+         ABew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=4OF1FKnZqXVwTAR/2q5+N/2mklMOxkDOn9rPn9Wxuf0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=ImqKM3ah7uwnce/nZsd+ITDvyp2XeGe1eCFlIIkEQ29tk96gI3+cJvHl0ug0NVDrQd
+         OQ9Pdk/plzJfLH1IdW15ShkaGEccO2Hbn8KrHdEGLbCMuxJZcqrs4/LWL8mSdlnlY5xA
+         OQqLPNm4m7GrCu1Ya6HnfsALKoEHtWvYaNpK4IWs2TnmSkU1WY7gm3giJDsLR0ajbeuw
+         GjGy+aj1Z84Df/RKbzvH9ByAXGfYWH8Oo3Oj9WjpC7YIzGNFgKk479mUFbjkYJlTET10
+         /meggk64DBfoD05OChAaj6xESik5Ai/hdw3rOFzK99SSBvBi32FRETcfdRl97r7sK9SN
+         gngg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=uB5o0+lt;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Vf+UygNx;
+       spf=pass (google.com: domain of 01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@mailer.finshots.in designates 54.240.11.165 as permitted sender) smtp.mailfrom=01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@mailer.finshots.in
+Return-Path: <01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@mailer.finshots.in>
+Received: from a11-165.smtp-out.amazonses.com (a11-165.smtp-out.amazonses.com. [54.240.11.165])
+        by mx.google.com with ESMTPS id af79cd13be357-7e87e1b4985si116545585a.604.2025.08.15.20.42.19
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 15 Aug 2025 20:42:19 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@mailer.finshots.in designates 54.240.11.165 as permitted sender) client-ip=54.240.11.165;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=uB5o0+lt;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=Vf+UygNx;
+       spf=pass (google.com: domain of 01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@mailer.finshots.in designates 54.240.11.165 as permitted sender) smtp.mailfrom=01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1755315739;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=uKXeEcJmOwr4U1f0Ia0rUhCzexhAJucYTRlMgSux/dk=;
+	b=uB5o0+lt7QCjm293vIEjUu4iRp1BI1xCE94eooRUVH42BUYT5KiFsAJiK34okcOY
+	1r0a/B+PFXdCrS2lvEgNyV5AifAc08BOh4P2us1wilTs680kBrEKqRTI4p23NQ5QRk/
+	ezG9F9Bn8uDaPzayodjR+RA0F7gO0CjKISTuMe8w=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1755315739;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=uKXeEcJmOwr4U1f0Ia0rUhCzexhAJucYTRlMgSux/dk=;
+	b=Vf+UygNxusRUNYSb27Rm9xmZ7lUkxCu3/0l7pO0bc/EupvfofmOJu/t8DxooyTp1
+	tTLIE4a0cKbxxFG7z21VUC4HMEjyhaJ15sgbmclCl17FXVX7mX2yRPS18q5BAg3HjNu
+	3+t5lPpQfxlFSTqtCW8wdYw+PB/b7kpHHbXeWdV0=
+Content-Type: multipart/alternative;
+ boundary="===============8719106595423329575=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?India=E2=80=99s_middle_class_journey=3A_A_post-Independence_Day_sp?=
+ =?utf-8?q?ecial?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sat, 16 Aug 2025 03:42:19 +0000
+Message-ID: <01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.08.16-54.240.11.165
+
+--===============8719106595423329575==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we trace the journey and rise of India’s middle class from independence to the present day. And just a heads-up. This one’s a Finshots special and a little longer than our usual stories.
+
+But before that here’s a quick recap of all the things we covered this week. On Monday we talked about what happens to electric vehicles when they become second hand. On Tuesday we told you why Titan is eyeing the US to grow its jewellery business, even though Americans aren’t exactly known for splurging on gold. On Wednesday we broke down HUL's Kwality Wall's demerger. On Thursday we discussed why Jio wants to disrupt ITR filing.
+
+Now, on to today’s story.
+
+
+The Story
+
+While the poor are offered addiction as a way to escape thinking too much, working people are encouraged to shop.
+
+This is a quote from the book “Where We Stand: Class Matters” by Bell Hooks. And it perfectly describes how the poor find temporary escape in distraction, while the middle class gets sold the dream of moving up in life. Buy a better phone, a bigger fridge, or maybe just a fancier dinner out, look successful and feel like you’ve climbed up the economic ladder!
+
+And it’s this urge to upgrade that makes them the engine of consumption in any country, fuelling the economy one purchase at a time.
+
+In India, this engine is getting bigger by the year. Today, the middle class makes up nearly a third of our population. And by 2047, when independent India turns 100, the share is expected to nearly double — making up close to 60% of the country.
+
+But here’s the thing. There’s no single definition of who qualifies to be middle class.
+
+A decade ago, any household with a disposable income of ₹6–7 lakhs a year (after saving and paying taxes) could call itself middle class. But things have changed over the years. Researchers at the People Research on India’s Consumer Economy (PRICE) today define it as economically secure households, unlikely to slip into poverty and earning anywhere between ₹5 lakhs and ₹30 lakhs a year. Now that’s a wide range, and that’s because it’s the total income they’re talking about. If you knock off savings and essentials from it, it leaves an average of around ₹5–6 lakhs per household for discretionary spending.
+
+Even the government’s new tax regime quietly acknowledges that anyone earning between ₹4‒12 lakhs a year deserves a tax break, so that they have more cash to spend. More money in their pockets means more demand for everything from bikes to branded clothes.
+
+So yeah, this is the class that’s not constantly worried about survival but is always aspiring to move up. And they’re the reason why so many sectors boom.
+
+But how did they come about in the first place?
+
+Well, let’s take a trip down memory lane and trace the journey from the days of independence to now.
+
+
+
+
+1947‒1990: The rise of India’s middle class
+
+
+
+
+Before independence, India’s middle class was tiny. We’re talking about a sliver of British-trained elites such as lawyers, teachers, doctors and civil servants.
+
+In 1947, the country had 35 crore people. Most were still reeling from the partition, struggling for food, shelter and stability. Only 1–5% of this population consistently had food on their plates, chappals on their feet and a place that they could call home. That was the middle class.
+
+For years, this group stood apart. They had the right connections and access to respectable jobs — living lives far removed from the broken, poverty-stricken India outside their circles. But these circles weren’t expanding very quickly.
+
+That’s because the government, meanwhile, focused on building dams, steel plants, coal mines and automobile factories, but shielded them from foreign competition with stiff import tariffs. The “license raj” kept businesses under tight control, requiring permits for almost everything. Banks and key industries were nationalised. And economic growth limped. For context, India’s share of the world economy, which had already fallen from 24% in 1700 (during the end of the Mughal rule) to 4% in 1950, stagnated further to around 3.5% for decades. Per capita income barely grew 1.3% annually.
+
+Then came the early 1980s. The private sector started adding jobs. And a “new” middle class that was defined not just by profession, but also by consumption, emerged. Many came from families who had grown up barefoot, without electricity or enough food but now, had small, yet stable jobs or little shops. They made enough to send their children to English-medium schools so that they could one day grow up to become doctors, engineers or accountants.
+
+Owning a Bajaj Chetak scooter, a black-and-white TV, or even a pair of jeans became symbols of success. It was like the middle class was catching up with the West, but in their own traditional way. From a circle of less than 2 crore in 1947, their numbers grew to about 7 crore by the early 1980s.
+
+As a New York Times article describes it:
+
+Between 1970 and 1980, annual sales of scooters, motorcycles and mopeds nearly quadrupled, to more than 400,000. Sales of cars and jeeps nearly doubled, to 60,000 annually, from 1975 to 1981. Television sets have tripled, to more than 2 million, since 1977…
+
+And in a new buying craze, Indians are purchasing 20,000 video cassette recorders a month. Hundreds of video libraries have sprung up in the big cities. Between 1978 and last year [1982], production of cookies, a luxury food, increased nearly 50 percent; wristwatches, 20 percent, to 5.3 million, and toothpaste 23 percent. Soft drink sales doubled to 1.7 billion bottles. Cosmetics and beauty aids have become a $100-million-a-year business.
+
+But despite all this consumption, growth just wouldn’t take a leap until liberalisation happened.
+
+
+
+
+1991‒2010: How liberalisation further fuelled the middle class
+
+
+
+
+Until 1990, India’s GDP growth had always remained under 4% a year. But other Asian economies such as Thailand, Indonesia and South Korea were growing at a much faster pace, anywhere between 6-9% a year. Faced with a balance-of-payments crisis, the government unleashed economic reforms. Import barriers fell, foreign investment flowed in and private industry was unleashed. The result was a boom.
+
+GDP growth shot up and stabilised at 6–7% a year. For the first time, millions of jobs appeared in new industries. Technology and services boomed. Call centers, software companies and multinationals opened offices in cities. Young college graduates, for the first time, saw high-paying white-collar jobs in IT and finance. Not just that, even folks like carpenters, street vendors, decorators and drivers moved up to be included in the lower middle class, since most of these sectors had, and still have, minimal barriers to entry, allowing many from poor households to easily “move up” to this group.
+
+So naturally, with higher incomes, the middle class exploded. The number of Indian households with substantial disposable incomes rose sharply. The size of the middle class in India had grown to over 30 crore people, according to Deutsche Bank Research.
+
+So yeah, far more people could afford consumer goods. Shopping malls, branded stores and smartphones – all once seen only in Hollywood films, began appearing in Indian cities. In 1991, even owning a car was a luxury; but by 2010, affordable models like the Maruti 800 and Tata Nano made four-wheelers common in urban life.
+
+Rural India also felt the change. Better roads, TV satellite dishes and mobile phones started appearing in villages for the first time.
+
+The liberalisation era meant that the middle class grew not just in numbers but also in confidence. Credit cards, bank loans and easy consumer finance emerged, further fuelling spending. And by this time, India was on its way to becoming a middle-income economy.
+
+
+
+
+2011‒present day: India’s middle class today and how they could power its leap to developed status
+
+
+
+
+Today’s Indian middle class is nothing like it was in 1947. Back then, it was a small city-based crowd. Now, it’s spread across big metros and small towns, covering everyone from shopkeepers to software engineers, teachers to traders.
+
+And there’s one thing that really binds them together — cheap internet and a smartphone. A recent survey says 85% of households have one, and even in rural India, three out of four mobile users own a smartphone. Banking, shopping, paying bills, streaming cricket, even attending classes, all from a device that can cost less than ₹10,000.
+
+This is the “aspirational India” you hear about — the one that became a lower-middle-income economy in 2018 and doesn’t intend to stay that way forever.
+
+The government has also sweetened the deal over the years. Tax slabs are a little kinder now. A decade ago, the middle class was shelling out anywhere between 10% and 20% in income tax. Now, that’s dropped to 5%–15%. And from this financial year (FY26), anyone earning below ₹12 lakh won’t have to pay a rupee in tax. That leaves the middle class with more money in hand. And when you’ve got 43 crore people — that’s about a third of the country — with cash to spend, you can see why they’re so important to the economy.
+
+Some even call them “affluent Indians”. The kind who’d happily take a vacation, book flights instead of trains, binge on OTT shows and swipe credit cards without thinking twice. This lifestyle has grown, thanks to cheaper data, better financial awareness, rising incomes and a taste for premium products.
+
+But here’s the thing. There’s still an ongoing debate whether India’s middle class is actually growing, or shrinking.
+
+Sure, the number of poor has gone down. But the average income of the middle class hasn’t moved much. In fact, their spending power might have taken a hit. To put things in perspective, back in 2012, Indian households saved eight times more than they owed in debt. Now, that’s halved to just four times.
+
+And increasingly, middle-class lifestyles are being bankrolled by credit instead of actual earnings. A recent Indian Express report paints a worrying picture. Credit card defaults overdue by 91–360 days have jumped 44% in a single year, hitting nearly ₹34,000 crores. That’s a lot of unpaid bills. Which means that some middle-class families might be living their dream life on borrowed money, quite literally.
+
+And it’s not hard to see why. Essentials and luxuries alike have gotten pricier. Food prices bite, even if inflation data suggests that they’re cooling. And buying a home affordably is a thing of the past. In Delhi, for example, ₹1 crore gets you a basic 1,000 sq. ft. apartment. That’s more than 12 years of the average salary — assuming you earn at least ₹8 lakhs a year and without even factoring in the interest cost of loan.
+
+So yeah, the middle class is still spending, but it’s not always clear if it’s from deep pockets or deep debt.
+
+The truth is probably somewhere in between the “booming” and “struggling” extremes. Since the middle class is already huge, even a small percentage increase in size looks modest. Plus, the pandemic may have briefly reversed some of the gains.
+
+But one thing is clear. The middle class is a big deal. They form a huge market for companies and a broad tax base for the government. And as they grow, they’ll expect better education, healthcare and jobs.
+
+In the coming years, whether their numbers double or just change in composition, is something we’ll have to wait and see. But there’s no doubt that the middle class will keep influencing what people in India buy and how the economy runs, in ways that were unimaginable back in 1947.
+
+If this Finshots special struck a chord because you’re part of India’s middle class or affluent India, whatever you prefer calling it, share it with your friends, family or even strangers on WhatsApp, LinkedIn and X and let them know how far India’s middle class has come since independence. Jai Hind!
+
+
+🚨 ATTENTION: FINSHOTS FAMILY
+
+This Independence Day weekend, gift yourself freedom from financial stress. In just two days and two masterclasses, discover how the right insurance can protect your family’s future without overspending. Zero confusion, only clarity.
+
+Registering will give you access to both Masterclasses:
+
+1️⃣ Life Insurance Masterclass
+📅 Date: Saturday, 16th August ⏰ Time: 11:00 AM - 12:30 PM
+
+You'll learn:
+✔️ How to secure your family's financial future without overspending
+✔️ Why mixing insurance and investments can be costly
+✔️ Term, ULIP, or Endowment — which plan suits you best?
+✔️ How starting life insurance early helps you save significantly
+
+2️⃣ Health Insurance Masterclass
+📅 Date: Sunday, 17th August ⏰ Time: 11:00 AM - 12:30 PM
+
+You'll discover:
+✔️ How to choose health insurance that fully protects your family
+✔️ Essential tips for managing medical expenses efficiently
+✔️ Mistakes to avoid when selecting health insurance
+✔️ Strategies to get the most value from your health insurance plan﻿﻿
+
+Live Q&A — Get Your Questions Answered by an Expert in both webinars.
+
+LIMITED SLOTS AVAILABLE! Click here to reserve your spot now — only 300 seats for the series!
+--===============8719106595423329575==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+8b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/hR-d54skx4jqJwdJjlOsD=
+qodX_g=3D439"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India=E2=80=99s middle class journey: A post-Independence Day spe=
+cial</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/08/indian-midd=
+leclass.jpg" alt=3D"India=E2=80=99s middle class journey: A post-Independen=
+ce Day special | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we trace the journey and rise of India=E2=80=99s middle c=
+lass from independence to the present day. And just a heads-up. This one=E2=
+=80=99s a Finshots special and a little longer than our usual stories.</em>=
+</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">But before that he=
+re=E2=80=99s a quick recap of all the things we covered this week. On Monda=
+y we talked about </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhat-happens-when-evs-flood-the-used=
+-market%2F/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/K=
+OP7UEJdJiRMtsB8ccouAxQXUbE=3D439" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))"><u>what happens to electric vehicles</u></em></a=
+><em style=3D"color:color(var(--darkgrey) l(-5%))"> when they become second=
+ hand. On Tuesday we told you </em><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Ftitan-american-dream-tan=
+ishq-caratlane-us-expansion-gulf-tariff-manufacture-damas-uae-dubai%2F/1/01=
+000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/qp2hopirKjq7GMGP=
+kSmE6sdF0c8=3D439" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgre=
+y) l(-5%))"><u>why Titan is eyeing the US</u></em></a><em style=3D"color:co=
+lor(var(--darkgrey) l(-5%))"> to grow its jewellery business, even though A=
+mericans aren=E2=80=99t exactly known for splurging on gold. On Wednesday w=
+e broke down </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fhul-spins-out-the-cold-stuff%2F/1/0100019=
+8b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/CPpUyvsA1_M7OGPWpVsvi=
+fMBXDM=3D439" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(=
+-5%))"><u>HUL's Kwality Wall's demerger</u></em></a><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">. On Thursday we discussed </em><a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2F=
+why-jio-wants-to-file-your-taxes%2F/1/01000198b0f89b4e-e760a24d-19c7-45fd-a=
+34e-e95eb41e3430-000000/7_Qo8Hm5XjLL2wMx-lTDF2fKHFY=3D439" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+"><em style=3D"color:color(var(--darkgrey) l(-5%))"><u>why Jio wants to dis=
+rupt ITR filing</u></em></a><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Now, on t=
+o today=E2=80=99s story.</em></p><hr style=3D"border:0; border-top:1px soli=
+d #e3e9ed; display:block; height:1px; padding:0; position:relative; width:1=
+00%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</h3><b=
+lockquote style=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding=
+:0 1.5em"><em style=3D"color:color(var(--darkgrey) l(-5%))">While the poor =
+are offered addiction as a way to escape thinking too much, working people =
+are encouraged to shop.</em></blockquote><p>This is a quote from the book =
+=E2=80=9CWhere We Stand: Class Matters=E2=80=9D by Bell Hooks. And it perfe=
+ctly describes how the poor find temporary escape in distraction, while the=
+ middle class gets sold the dream of moving up in life. Buy a better phone,=
+ a bigger fridge, or maybe just a fancier dinner out, look successful and f=
+eel like you=E2=80=99ve climbed up the economic ladder!</p><p>And it=E2=80=
+=99s this urge to upgrade that makes them the engine of consumption in any =
+country, fuelling the economy one purchase at a time.</p><p>In India, this =
+engine is getting bigger by the year. Today, the middle class makes up near=
+ly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.p=
+rice360.in%2Fexpertview%2Fthe-rise-of-indias-middle-class-a-force-to-reckon=
+-with%2F/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/QDU=
+M85QCdcKEFlAdw0f7QflBMrY=3D439" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>a third</u></a> of our=
+ population. And by 2047, when independent India turns 100, the share is ex=
+pected to nearly double =E2=80=94 making up close to 60% of the country.</p=
+><p>But here=E2=80=99s the thing. There=E2=80=99s no single definition of w=
+ho qualifies to be middle class.</p><p>A decade ago, any household with a d=
+isposable income of =E2=82=B96=E2=80=937 lakhs a year (after saving and pay=
+ing taxes) could call itself middle class. But things have changed over the=
+ years. Researchers at the People Research on India=E2=80=99s Consumer Econ=
+omy (PRICE) today define it as economically secure households, unlikely to =
+slip into poverty and earning anywhere between =E2=82=B95 lakhs and =E2=82=
+=B930 lakhs a year. Now that=E2=80=99s a wide range, and that=E2=80=99s bec=
+ause it=E2=80=99s the total income they=E2=80=99re talking about. If you kn=
+ock off savings and essentials from it, it leaves an average of around =E2=
+=82=B95=E2=80=936 lakhs per household for discretionary spending.</p><p>Eve=
+n the government=E2=80=99s new tax regime quietly acknowledges that anyone =
+earning between =E2=82=B94=E2=80=9212 lakhs a year deserves a tax break, so=
+ that they have more cash to spend. More money in their pockets means more =
+demand for everything from bikes to branded clothes.</p><p>So yeah, this is=
+ the class that=E2=80=99s not constantly worried about survival but is alwa=
+ys aspiring to move up. And they=E2=80=99re the reason why so many sectors =
+boom.</p><p>But how did they come about in the first place?</p><p>Well, let=
+=E2=80=99s take a trip down memory lane and trace the journey from the days=
+ of independence to now.</p><!--kg-card-begin: html--><div style=3D"width:1=
+00%;text-align:start;"><div style=3D"display: inline-block;font-weight: 700=
+;color: #FF6820;padding: 3px 8px;border-radius: 6px;border: 1px solid #FF68=
+20;margin-bottom: 0px;">1947=E2=80=921990: The rise of India=E2=80=99s midd=
+le class</div></div><!--kg-card-end: html--><p>Before independence, India=
+=E2=80=99s middle class was tiny. We=E2=80=99re talking about a sliver of B=
+ritish-trained elites such as lawyers, teachers, doctors and civil servants=
+.</p><p>In 1947, the country had <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.nytimes.com%2F1983%2F08%2F14%2Fweekinreview%2F=
+india-s-growing-middle-income-group-emerges-as-a-class.html/1/01000198b0f89=
+b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/8AoS4XdBFdCavmwrdDTaqPRVCjQ=
+=3D439" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>35 crore people</u></a>. Most were still reeli=
+ng from the partition, struggling for food, shelter and stability. Only 1=
+=E2=80=935% of this population consistently had food on their plates, chapp=
+als on their feet and a place that they could call home. That was the middl=
+e class.</p><p>For years, this group stood apart. They had the right connec=
+tions and access to respectable jobs =E2=80=94 living lives far removed fro=
+m the broken, poverty-stricken India outside their circles. But these circl=
+es weren=E2=80=99t expanding very quickly.</p><p>That=E2=80=99s because the=
+ government, meanwhile, focused on building dams, steel plants, coal mines =
+and automobile factories, but shielded them from foreign competition with s=
+tiff import tariffs. The =E2=80=9Clicense raj=E2=80=9D kept businesses unde=
+r tight control, requiring permits for almost everything. Banks and key ind=
+ustries were nationalised. And economic growth limped. For context, India=
+=E2=80=99s share of the world economy, which had already fallen from 24% in=
+ 1700 (during the end of the Mughal rule) to 4% in 1950, stagnated further =
+to around <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Facrobat.adobe.com%2Fid%2Furn:aaid:sc:ap:f1e280d1-759a-4f88-9e26-31f21a3e0=
+3ba/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/7Ps-KfLy=
+3Kf4LG-_lKRR-wMxR9s=3D439" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>3.5%</u></a> for decades. P=
+er capita income barely grew 1.3% annually.</p><p>Then came the early 1980s=
+. The private sector started adding jobs. And a =E2=80=9Cnew=E2=80=9D middl=
+e class that was defined not just by profession, but also by consumption, e=
+merged. Many came from families who had grown up barefoot, without electric=
+ity or enough food but now, had small, yet stable jobs or little shops. The=
+y made enough to send their children to English-medium schools so that they=
+ could one day grow up to become doctors, engineers or accountants.</p><p>O=
+wning a Bajaj Chetak scooter, a black-and-white TV, or even a pair of jeans=
+ became symbols of success. It was like the middle class was catching up wi=
+th the West, but in their own traditional way. From a circle of less than 2=
+ crore in 1947, their numbers grew to about 7 crore by the early 1980s.</p>=
+<p>As a New York Times article describes it:</p><blockquote style=3D"border=
+-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.5em"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">Between 1970 and 1980, annual sales of s=
+cooters, motorcycles and mopeds nearly quadrupled, to more than 400,000. Sa=
+les of cars and jeeps nearly doubled, to 60,000 annually, from 1975 to 1981=
+. Television sets have tripled, to more than 2 million, since 1977=E2=80=A6=
+<br><br>And in a new buying craze, Indians are purchasing 20,000 video cass=
+ette recorders a month. Hundreds of video libraries have sprung up in the b=
+ig cities. Between 1978 and last year</em> [1982]<em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">, production of cookies, a luxury food, increased n=
+early 50 percent; wristwatches, 20 percent, to 5.3 million, and toothpaste =
+23 percent. Soft drink sales doubled to 1.7 billion bottles. Cosmetics and =
+beauty aids have become a $100-million-a-year business.</em></blockquote><p=
+>But despite all this consumption, growth just wouldn=E2=80=99t take a leap=
+ until liberalisation happened.</p><!--kg-card-begin: html--><div style=3D"=
+width:100%;text-align:start;"><div style=3D"display: inline-block;font-weig=
+ht: 700;color: #06038D;padding: 3px 8px;border-radius: 6px;border: 1px soli=
+d #06038D;margin-bottom: 0px;">1991=E2=80=922010: How liberalisation furthe=
+r fuelled the middle class</div></div><!--kg-card-end: html--><p>Until 1990=
+, India=E2=80=99s GDP growth had always remained under 4% a year. But other=
+ Asian economies such as Thailand, Indonesia and South Korea were growing a=
+t a much faster pace, anywhere between 6-9% a year. Faced with a balance-of=
+-payments crisis, the government unleashed economic reforms. Import barrier=
+s fell, foreign investment flowed in and private industry was unleashed. Th=
+e result was a boom.</p><p>GDP growth shot up and stabilised at 6=E2=80=937=
+% a year. For the first time, millions of jobs appeared in new industries. =
+Technology and services boomed. Call centers, software companies and multin=
+ationals opened offices in cities. Young college graduates, for the first t=
+ime, saw high-paying white-collar jobs in IT and finance. Not just that, ev=
+en folks like carpenters, street vendors, decorators and drivers moved up t=
+o be included in the lower middle class, since most of these sectors had, a=
+nd still have, minimal barriers to entry, allowing many from poor household=
+s to easily =E2=80=9Cmove up=E2=80=9D to this group.</p><p>So naturally, wi=
+th higher incomes, the middle class exploded. The number of Indian househol=
+ds with substantial disposable incomes rose sharply. The size of the middle=
+ class in India had grown to over 30 crore people, according to Deutsche Ba=
+nk Research.</p><figure class=3D"kg-card kg-image-card kg-card-hascaption">=
+<img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXdgDlZhPEw4059K=
+RQjYgkdLw3j2stAWZH17ihvaWkac-PY7YatfQCAyu9ABoxXcc1ei1ZLCBGTyz46Z0dsp7F10dXv=
+vnXZD5t5giw-61CfEtvkKX3-UeaMz6mUhC5EafoMMdzQvdA?key=3DQoornDbUZsdCgoaepvTnk=
+Q" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"602" height=3D"aut=
+o" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"=
+><figcaption style=3D"font-size:0.8em"><a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fwww.weforum.org%2Fstories%2F2016%2F11%2F6-su=
+rprising-facts-about-india-s-exploding-middle-class%2F/1/01000198b0f89b4e-e=
+760a24d-19c7-45fd-a34e-e95eb41e3430-000000/Tvh8QfnJK_vFcDRsMIrh-q42s3E=3D43=
+9"><u><i><em class=3D"italic underline" style=3D"color:color(var(--darkgrey=
+) l(-5%)); white-space:pre-wrap">Source</em></i></u></a><i><em class=3D"ita=
+lic" style=3D"color:color(var(--darkgrey) l(-5%)); white-space:pre-wrap">: =
+Euromonitor International from national statistics/UN, World Economic Forum=
+</em></i></figcaption></figure><p>So yeah, far more people could afford con=
+sumer goods. Shopping malls, branded stores and smartphones =E2=80=93 all o=
+nce seen only in Hollywood films, began appearing in Indian cities. In 1991=
+, even owning a car was a luxury; but by 2010, affordable models like the M=
+aruti 800 and Tata Nano made four-wheelers common in urban life.</p><p>Rura=
+l India also felt the change. Better roads, TV satellite dishes and mobile =
+phones started appearing in villages for the first time.</p><p>The liberali=
+sation era meant that the middle class grew not just in numbers but also in=
+ confidence. Credit cards, bank loans and easy consumer finance emerged, fu=
+rther fuelling spending. And by this time, India was on its way to becoming=
+ a middle-income economy.</p><!--kg-card-begin: html--><div style=3D"width:=
+100%;text-align:start;"><div style=3D"display: inline-block;font-weight: 70=
+0;color: #046A38;padding: 3px 8px;border-radius: 6px;border: 1px solid #046=
+A38;margin-bottom: 0px;">2011=E2=80=92present day: India=E2=80=99s middle c=
+lass today and how they could power its leap to developed status</div></div=
+><!--kg-card-end: html--><p>Today=E2=80=99s Indian middle class is nothing =
+like it was in 1947. Back then, it was a small city-based crowd. Now, it=E2=
+=80=99s spread across big metros and small towns, covering everyone from sh=
+opkeepers to software engineers, teachers to traders.</p><p>And there=E2=80=
+=99s one thing that really binds them together =E2=80=94 cheap internet and=
+ a smartphone. A recent survey says <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Feconomy%2=
+Findicators%2F85-5-indian-households-posses-at-least-one-smartphone-99-5-yo=
+uth-use-upi-mospi-survey%2Farticleshow%2F121495764.cms%3Ffrom=3Dmdr/1/01000=
+198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/bpP4w-F43GHo-QGlA-o=
+rFzCCM-w=3D439" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none"><u>85%</u></a> of households have one, an=
+d even in rural India, three out of four mobile users own a smartphone. Ban=
+king, shopping, paying bills, streaming cricket, even attending classes, al=
+l from a device that can cost less than =E2=82=B910,000.</p><p>This is the =
+=E2=80=9Caspirational India=E2=80=9D you hear about =E2=80=94 the one that =
+became a lower-middle-income economy in 2018 and <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findia-midd=
+le-income-trap-niti-aayog-viksit-bharat-2047-developed-india%2F/1/01000198b=
+0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/jCPf7dSfe_Hj7UoRd-Bkrl5=
+hMxU=3D439" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">doesn=E2=80=99t intend to =
+stay that way</a> forever.</p><figure class=3D"kg-card kg-image-card kg-car=
+d-hascaption"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nX=
+f2dUrJGmzykrjn1FnWeFPcIxNTl-1h8TwHe97mkxxHyXytcovbyCBlhWLoNQhn99vaDxDsJRdeX=
+enMaD0OK6PDfrq2zW2jLNbZG2aPslkhfO6lvks3n6HPxODQjh9gGdO0fktS6g?key=3DQoornDb=
+UZsdCgoaepvTnkQ" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"602"=
+ height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; ma=
+x-width:700px"><figcaption style=3D"font-size:0.8em"><a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.weforum.org%2Fstories%2F20=
+16%2F11%2F6-surprising-facts-about-india-s-exploding-middle-class%2F/2/0100=
+0198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/ZGhZR6uObyr1qwVNwQ=
+90PysNYK8=3D439"><u><i><em class=3D"italic underline" style=3D"color:color(=
+var(--darkgrey) l(-5%)); white-space:pre-wrap">Source</em></i></u></a><i><e=
+m class=3D"italic" style=3D"color:color(var(--darkgrey) l(-5%)); white-spac=
+e:pre-wrap">: OECD Working Paper, World Economic Forum</em></i></figcaption=
+></figure><p>The government has also sweetened the deal over the years. Tax=
+ slabs are a little kinder now. A decade ago, the middle class was shelling=
+ out anywhere between 10% and 20% in income tax. Now, that=E2=80=99s droppe=
+d to 5%=E2=80=9315%. And from <a href=3D"https://rn619dmj.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-budget-2025-simplified-ni=
+rmala-sitharaman-narendra-modi-india-bihar%2F/1/01000198b0f89b4e-e760a24d-1=
+9c7-45fd-a34e-e95eb41e3430-000000/O7G2FVapJ9E1_onDWeX_eS48h-s=3D439" rel=3D=
+"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">this financial year (FY26)</a>, anyone earni=
+ng below =E2=82=B912 lakh won=E2=80=99t have to pay a rupee in tax. That le=
+aves the middle class with more money in hand. And when you=E2=80=99ve got =
+43 crore people =E2=80=94 that=E2=80=99s about a third of the country =E2=
+=80=94 with cash to spend, you can see why they=E2=80=99re so important to =
+the economy.</p><p>Some even call them =E2=80=9C<a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cnbc.com%2F2024%2F01%2F19%2Fgol=
+dman-sachs-predicts-100-million-indians-will-earn-10000-by-2027.html/1/0100=
+0198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/jKP1Oxe7tHXIWTLX5G=
+LV5MqC2Xg=3D439" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>affluent Indians</u></a>=E2=80=9D. Th=
+e kind who=E2=80=99d happily take a vacation, book flights instead of train=
+s, binge on OTT shows and swipe credit cards without thinking twice. This l=
+ifestyle has grown, thanks to cheaper data, better financial awareness, ris=
+ing incomes and a taste for premium products.</p><p>But here=E2=80=99s the =
+thing. There=E2=80=99s still an ongoing debate whether India=E2=80=99s midd=
+le class is actually growing, or shrinking.</p><p>Sure, the number of poor =
+has gone down. But the average income of the middle class hasn=E2=80=99t mo=
+ved much. In fact, their spending power might have taken a hit. To put thin=
+gs in perspective, back in 2012, Indian households <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fto=
+i-plus%2Fbusiness-economy%2Fis-the-indian-middle-class-growing-or-shrinking=
+%2Farticleshow%2F118927411.cms/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e=
+95eb41e3430-000000/-Cmhpo9s2vmpcQRgBSJ4eHm-5LE=3D439" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+saved eight times</u></a> more than they owed in debt. Now, that=E2=80=99s =
+halved to just four times.</p><p>And increasingly, middle-class lifestyles =
+are being bankrolled by credit instead of actual earnings. A recent <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.c=
+om%2Farticle%2Fbusiness%2Fbanking-and-finance%2Fdebt-on-plastic-credit-card=
+-delinquencies-surge-44-to-rs-33886-crore-amid-rising-consumer-spending-101=
+53605%2F/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/HET=
+nxnNTGuLc02a-EcLfUMCD4OM=3D439" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>Indian Express report<=
+/u></a> paints a worrying picture. Credit card defaults overdue by 91=E2=80=
+=93360 days have jumped 44% in a single year, hitting nearly =E2=82=B934,00=
+0 crores. That=E2=80=99s a lot of unpaid bills. Which means that some middl=
+e-class families might be living their dream life on borrowed money, quite =
+literally.</p><p>And it=E2=80=99s not hard to see why. Essentials and luxur=
+ies alike have gotten pricier. Food prices bite, even if <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indiatoday.in%2Fbusine=
+ss%2Fstory%2Fretail-inflation-likely-dropped-to-an-eight-year-low-in-july-r=
+eport-2768124-2025-08-08/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41=
+e3430-000000/ldI_POYNebncj5QNXI5YakNwiUc=3D439" rel=3D"noreferrer" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">inflation data</a> suggests that they=E2=80=99re cooling. And buy=
+ing a home affordably is a thing of the past. In Delhi, for example, =E2=82=
+=B91 crore gets you a basic 1,000 sq. ft. apartment. That=E2=80=99s more th=
+an 12 years of the average salary =E2=80=94 assuming you earn at least =E2=
+=82=B98 lakhs a year and without even factoring in the interest cost of loa=
+n.</p><p>So yeah, the middle class is still spending, but it=E2=80=99s not =
+always clear if it=E2=80=99s from deep pockets or deep debt.</p><p>The trut=
+h is probably somewhere in between the =E2=80=9Cbooming=E2=80=9D and =E2=80=
+=9Cstruggling=E2=80=9D extremes. Since the middle class is already huge, ev=
+en a small percentage increase in size looks modest. Plus, the pandemic may=
+ have briefly reversed some of the gains.</p><p>But one thing is clear. The=
+ middle class is a big deal. They form a huge market for companies and a br=
+oad tax base for the government. And as they grow, they=E2=80=99ll expect b=
+etter education, healthcare and jobs.</p><p>In the coming years, whether th=
+eir numbers double or just change in composition, is something we=E2=80=99l=
+l have to wait and see. But there=E2=80=99s no doubt that the middle class =
+will keep influencing what people in India buy and how the economy runs, in=
+ ways that were unimaginable back in 1947.</p><p><em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">If this Finshots special struck a chord because you=
+=E2=80=99re part of India=E2=80=99s middle class or affluent India, whateve=
+r you prefer calling it, share it with your friends, family or even strange=
+rs on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520dives%2520into=
+%2520the%2520rise%2520of%2520India%25E2%2580%2599s%2520middle%2520class.%25=
+20https%253A%252F%252Fditto.sh%252Fbjlc6n/1/01000198b0f89b4e-e760a24d-19c7-=
+45fd-a34e-e95eb41e3430-000000/1yd41CgReQI_YD9E1GmeEvoY7Z0=3D439" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a>=
+<em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareAr=
+ticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F6yd7o8/1/01000198b0f89b4=
+e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/_UKb4edOlRPE7YyBLzfFZOKCDvs=
+=3D439" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> and </=
+em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitt=
+er.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fiaudw2%26via=3Dfinsh=
+ots%26text=3DA%2520story%2520that%2520dives%2520into%2520the%2520rise%2520o=
+f%2520India%25E2%2580%2599s%2520middle%2520class./1/01000198b0f89b4e-e760a2=
+4d-19c7-45fd-a34e-e95eb41e3430-000000/dSSeCgeWpIoqlAoqkumtz4WxyuI=3D439" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a=
+><em style=3D"color:color(var(--darkgrey) l(-5%))"> and let them know how f=
+ar India=E2=80=99s middle class has come since independence. Jai Hind!</em>=
+</p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; hei=
+ght:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D=
+"1" width=3D"100%"><h3 id=3D"%F0%9F%9A%A8-attention-finshots-family" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8 ATT=
+ENTION: FINSHOTS FAMILY</h3><figure class=3D"kg-card kg-image-card"><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftinyurl.com%2F2=
+97anra5%3Fref=3Dfinshots.in/1/01000198b0f89b4e-e760a24d-19c7-45fd-a34e-e95e=
+b41e3430-000000/ebmrcCUHj7nwwsjie-Qy-8bnB9s=3D439"><img src=3D"https://cdn.=
+finshots.app/images/2025/08/Ditto-Banner---Masterclass-Finshots-3.png" clas=
+s=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1200" height=3D"auto" sty=
+le=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"></a><=
+/figure><p>This Independence Day weekend, gift yourself freedom from financ=
+ial stress. In just two days and two masterclasses, discover how the right =
+insurance can protect your family=E2=80=99s future without overspending. Ze=
+ro confusion, only clarity.</p><p><strong style=3D"color:color(var(--darkgr=
+ey) l(-5%))">Registering will give you access to both Masterclasses:</stron=
+g></p><p>1=EF=B8=8F=E2=83=A3=C2=A0<strong style=3D"color:color(var(--darkgr=
+ey) l(-5%))">Life Insurance Masterclass</strong><br>=F0=9F=93=85 Date: Satu=
+rday, 16th August =E2=8F=B0 Time: 11:00 AM - 12:30 PM</p><p><strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">You'll learn:</strong><br>=E2=9C=
+=94=EF=B8=8F How to secure your family's financial future without overspend=
+ing<br>=E2=9C=94=EF=B8=8F Why mixing insurance and investments can be costl=
+y<br>=E2=9C=94=EF=B8=8F Term, ULIP, or Endowment =E2=80=94 which plan suits=
+ you best?<br>=E2=9C=94=EF=B8=8F How starting life insurance early helps yo=
+u save significantly</p><p>2=EF=B8=8F=E2=83=A3=C2=A0<strong style=3D"color:=
+color(var(--darkgrey) l(-5%))">Health Insurance Masterclass</strong><br>=F0=
+=9F=93=85 Date: Sunday, 17th August =E2=8F=B0 Time: 11:00 AM - 12:30 PM</p>=
+<p><strong style=3D"color:color(var(--darkgrey) l(-5%))">You'll discover:</=
+strong><br>=E2=9C=94=EF=B8=8F How to choose health insurance that fully pro=
+tects your family<br>=E2=9C=94=EF=B8=8F Essential tips for managing medical=
+ expenses efficiently<br>=E2=9C=94=EF=B8=8F Mistakes to avoid when selectin=
+g health insurance<br>=E2=9C=94=EF=B8=8F Strategies to get the most value f=
+rom your health insurance plan=EF=BB=BF=EF=BB=BF</p><p>Live Q&amp;A =E2=80=
+=94 Get Your Questions Answered by an Expert in both webinars.</p><p>LIMITE=
+D SLOTS AVAILABLE!=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Ftinyurl.com%2F297anra5%3Fref=3Dfinshots.in/2/01000198b0f89b=
+4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/OUERR9_gcyVe0Xad0_c3n5yFi2s=
+=3D439" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">Click here to reserve your spo=
+t now</a>=C2=A0=E2=80=94 only 300 seats for the series!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000198b0f89b4e-e760a24d-19c7-45fd-a3=
+4e-e95eb41e3430-000000/a9dDpWNManMZnhItwwM3WFTilSM=3D439" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000198b0f89b4e-e760a24d-19c7-45f=
+d-a34e-e95eb41e3430-000000/-R44UbmH4HkGz-Kb1dBsgGeZBz8=3D439" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000198b0=
+f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/1yPnppSZNcJ3Gn0IMSTzO7zE=
+tiQ=3D439" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F2deb3ad4-4ccb-4823-a958-0ebeb05e7129%2F/1/010001=
+98b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/YQDiPkBUFEc7EckuCKH6=
+I_y7D2s=3D439" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+98b0f89b4e-e760a24d-19c7-45fd-a34e-e95eb41e3430-000000/eaJeM3VMsB33G7xDpa0m=
+pyQbaJc=3D439" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============8719106595423329575==--

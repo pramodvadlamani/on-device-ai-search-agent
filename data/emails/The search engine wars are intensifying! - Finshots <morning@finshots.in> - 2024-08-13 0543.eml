@@ -1,0 +1,602 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a38c:0:b0:35f:cf9:1617 with SMTP id l12csp23052wrb;
+        Mon, 12 Aug 2024 20:43:30 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IGKuRyBqmtWBRgsnC1nq1AaI9HCIpLI0rkqxeLo2OkI2O4dLXViG5hJagzYzL/Q4Bc1qj8Z
+X-Received: by 2002:a05:6214:1cca:b0:6b5:d90d:ea4f with SMTP id 6a1803df08f44-6bf50c092aemr28297906d6.15.1723520610538;
+        Mon, 12 Aug 2024 20:43:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1723520610; cv=none;
+        d=google.com; s=arc-20160816;
+        b=BC9OkqsIZO36/x4DhplCqb1h/q9xyrli554Bp63U8Eqela2n30/EfHrluavSBcHvlM
+         bcUGqVcCOEHYvy0xQI9n2Om+xvhmdpEyQSVsgHMPlx5YLmUD+SESWjO/MXSybbVhHh7Q
+         Zftv+XZoewDgVIYtpVUPmT6dY8LbVO2bOyfl7fvwf3KQqB/4x1JjdDKEqyucxnc804RG
+         xhWuaXLiBgsd7RGdyNmMhIObRut3RDoiNdpk8lIrq3x1BQ5USg5bUFEs+6Kd595EIphW
+         FP8W9YsC3qihCpQG28SdguABIa3ty5R5AaYuDwNtQ8ouNaX328PQc9oDt6eUDn2Eby0D
+         1v9A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=w22gJdMAJqPXEX4aaiuyXQNKybiw1Y3g7zPunqqEzQE=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=UULmF16zRjCKIg8cCkCT9gKvHAnpiTMhNTgvHMjRvjRQE8AKaslaBiRmB8KBFMFlGf
+         r+NcizfPF3sayKO5cMBp6pxuMfziFqNqxOpYByriMpAoz+hmx1qkFTrtx+05RB44VHzS
+         m105eevfyeZn9nehPlHLxofF0qZ1xVN+6jdOInA/GVEa1uMlpB2YaLNYmok6YseN90P4
+         B62ppuaEU3lN8vEBAvUQBYksbXBLyBOrkp0gC0uaG7XdFlqYty5oGrwmWvJ1A+s2HwkJ
+         QIcxovjDkweWYDc9bjDbNX6oREURZbn+eIKmAca4rrTIe25bqOnjctt7Qgasy6Qy5fkM
+         Rw8g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Sx9ukMKK;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mXMhYCWL;
+       spf=pass (google.com: domain of 0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@mailer.finshots.in
+Return-Path: <0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6bd82c60948si74238246d6.55.2024.08.12.20.43.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 12 Aug 2024 20:43:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Sx9ukMKK;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=mXMhYCWL;
+       spf=pass (google.com: domain of 0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1723520610;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=3Vl4Zf0YuGJCG5iScRcV2Wna0XBR/a3SkyM9EnHkEog=;
+	b=Sx9ukMKKNrSQLDX4GW1GLWjpW+1J7V/IW52DcK2lIhvX1Hlnv8yPOgZxHP7I1fLz
+	zMEnjzKBl82abcRKw33xsqHaPxwmzwhZoSk1kOZl6moaQZSxpq1dvK/UGPpXFxYhKtX
+	YJV2bBOema2yk1kSaH1bLmS4pMmcsveTupKQD7+c=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1723520610;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=3Vl4Zf0YuGJCG5iScRcV2Wna0XBR/a3SkyM9EnHkEog=;
+	b=mXMhYCWLmPevUuKy/uJjfHp1hwDAgu60Fqpp8oBzSdU8R6sPXpPdby+0nbkjBTYN
+	LHih1QPjsKWPVvDkdUU9/s0AhjeyGKm2YvIY75U82R+JPl9eLKcwnoJwnTWMVHsWS3K
+	VE/9VdYcWTHjEMAAIO+HrnsLeIjTukgkcJ8avNu4=
+Content-Type: multipart/alternative;
+ boundary="===============1894170037088635906=="
+MIME-Version: 1.0
+Subject: The search engine wars are intensifying!
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 13 Aug 2024 03:43:29 +0000
+Message-ID: <0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.13-23.251.230.210
+
+--===============1894170037088635906==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we dive into a recent ruling that’s shaking up Google’s
+search engine monopoly and tell you how it’s impacting the tech giant, its
+competitors, collaborators and the web.
+
+But here’s a small announcement before we begin. We’re hiring for multiple
+marketing roles at Ditto Insurance - from SEO content managers to digital
+marketing executives. If you crave an exhilarating journey that challenges you,
+rewards your drive and gives you the platform to build exciting initiatives -
+check out our open roles by heading over to our careers page
+[https://joinditto.freshteam.com/jobs].
+
+Now, on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+In 2020, the US Department of Justice sent shockwaves across the world by filing
+a case against Google!
+
+The allegation?
+
+Google, which controls about 90% of global internet searches, was accused of
+unfairly monopolising online search and advertising. In simpler terms, the case
+questioned how Google was using its power to block competition and keep other
+search engines from catching up.
+
+Fast forward to today, the drama has only intensified. And it seems like Google
+might be in serious trouble.
+
+A recent 276-page ruling
+[https://static01.nyt.com/newsgraphics/documenttools/f6ab5c368725101c/43d7c2a0-full.pdf] 
+by the US Federal Judge Amit Mehta highlights that Google broke the law by
+exploiting its market dominance in the search industry through unfair practices.
+And the kicker in this document is the extent of these practices.
+
+You see, Google has been throwing around billions of dollars to strike deals
+with mobile device companies and internet browsers to ensure that its search
+engine remains the default choice. This basically means that competitors don’t
+stand a chance at becoming the default search engine on any of these devices.
+
+For instance, in 2022 alone, Google paid Apple $20 billion — about 17% of
+Apple's operating profits, to remain the default search engine on Apple’s web
+browser, Safari.
+
+Let’s call this ‘default distribution’.
+
+And Google’s default distribution doesn’t stop with Apple. It has extended these
+payments to major players like Samsung, Motorola, Mozilla, AT&T, Opera and UC
+Web. This ensured that it controlled most of the shelf space by being the
+default search engine on these devices and browsers. In 2021, these payments
+totalled over $26 billion.
+
+Economists like to call this market domination strategy of blocking competitors
+by controlling access and distribution as “monopoly maintenance”.
+
+And this monopoly maintenance has significantly impacted competition in the
+search industry.
+
+Take Microsoft’s Bing, for example. Despite investing over $100 billion into it
+over two decades, Bing has only managed to grab a tiny slice of the market
+compared to Google.
+
+Then there’s Apple. They’ve been pouring money into developing their own search
+engine [https://finshots.in/archive/an-apple-search-engine/]. And Google itself
+has admitted that Apple’s search engine could threaten 65% of its revenue. Yet,
+Apple hasn’t launched it. That’s because competing with Google would mean
+spending around $6 billion a year to run their search engine and losing a
+significant chunk of revenue from their current deal with Google. For context,
+separating from Google could cost Apple a whopping $12 billion each year for the
+first five years. And these costs add up to a good 15% of their 2022 operating
+profits.
+
+It’s no wonder that Google’s monopoly maintenance practice has upset competitors
+in the search industry, and has cranked up the search engine wars.
+
+The fallout from this ruling could shake things up across the internet, set new
+legal standards, impact big businesses and even change how we search the web for
+years to come.
+
+But this ruling is just the first step or the liability phase, which determines
+if Google broke the law. The next phase now is the remedy phase, where the court
+will figure out what actions to take to restore fair competition.
+
+The court might order Google to end its exclusive default contracts, share data
+with rivals or even spin off its search engine business. It’s anyone’s guess.
+
+But well, if any of this happens and Google loses its default status… BOOM!
+Things could change in a big way.
+
+How, you ask?
+
+You see, search engines are more than just tools. They’re the heart and soul of
+our digital lives. In India for instance, people spend about 31% of their waking
+hours on devices, checking them 80 times a day, with half that time spent
+streaming. So, this heavy reliance on search engines shows the risks of having
+one player dominate the market.
+
+Also, in the digital world, monopolies can have wild consequences. That’s
+because when a search engine dominates, it sees how users interact with it and
+learns from this behaviour to fine-tune its results and make them more relevant.
+
+Now imagine that this major player keeps all that data to itself, blocking
+others from competing. This means that rival companies won’t have enough
+information to offer a service that’s truly competitive.
+
+And let’s not forget the money. The search engine business is a goldmine for
+businesses and advertisers. They make big bucks from the ads you see along your
+searches. To put things into perspective, in 2014, Google made around $47
+billion in ad revenue. By 2021, that number had skyrocketed to over $146
+billion!
+
+Now you’d think that this would lead to fierce competition, right?
+
+Not really. Thanks to Google’s monopoly maintenance.
+
+But you might wonder “Hey Finshots, what if Google’s default distribution deals
+are just smart business tactics rather than an attempt to monopolise the market?
+And what if people use Google because it’s the best?” After all, Google claims
+that its dominance comes from offering a superior service.
+
+Well, Judge Mehta wrestled with this question too. But he pointed out Google’s
+“unseen advantage” ― default distribution.
+
+It’s what we told you earlier. Google is the best because the more people use
+it, the better it gets. It collects more data, refines its results and then
+attracts even more users. This creates a loop where its dominance in search
+feels like a natural monopoly. And with Google set as the default search engine
+on most devices, it becomes the easiest option for users to stick with, rather
+than choosing it over something else.
+
+In fact, Mehta went on to quote Google’s behavioural economics team discussing
+how default distribution matters. The team wrote in 2021: “Inertia is the path
+of the least resistance. People tend to stick with the status quo, as it takes
+more effort to make changes.”
+
+It essentially says how people are likely to stick with Google as their default
+search engine in the purchased devices because switching to a different one
+requires more effort.
+
+Now, you could assume that this study and the default distribution of Google’s
+search engine on devices could be a fair business play.
+
+But here’s the catch. Because of this setup, only 30% of searches in the US
+happen through a search engine that isn’t Google by default. And that means a
+large chunk of the search engine market is locked out for Google’s competitors,
+effectively stifling competition.
+
+We’ll leave it to you to think if this looks like an acquired monopoly by the
+tech behemoth.
+
+But the bottom line for now is that if the ruling stands and Google loses its
+default status, the search industry could be turned upside down. Competitors
+might finally get a chance to shine, and the way we use the web could change.
+
+And it’s not us saying this. Recently, the US Federal Trade Commission shared a
+vision
+[https://www.ftc.gov/system/files/ftc_gov/pdf/20240417-Reidenberg-Lecture-final-for-publication-Remarks-Sam-Levine.pdf] 
+for a web that isn’t dominated by Google. They hinted that the internet didn’t
+have to end up as messy as the cesspool it is today. Instead, they painted a
+picture of a better future ― a space where the internet is well regulated, with
+real privacy, where things don’t feel like a casino and where AI truly benefits
+us.
+
+And this ruling could be a step toward making that vision a reality.
+
+That’s also why big players like Microsoft, Apple, Amazon and Meta are watching
+closely. If Google’s dominance wavers, they’ll be ready to jump in.
+
+Also, don’t forget the impact on advertising, the real cash cow of the search
+industry. If this ruling goes through, it could curb Google’s power to charge
+sky-high rates to advertisers. With competitors like Microsoft’s Bing possibly
+grabbing more market share, advertisers might have more choices and better
+rates. This shift could mean lower advertising costs for businesses and
+hopefully, lower prices for consumers!
+
+Besides, this battle isn’t just confined to the US. Google’s under scrutiny
+worldwide including India. And the outcome could set a global precedent for how
+tech giants operate.
+
+So yeah, the search engine wars are heating up, and the stakes have never been
+higher. Will this lead to a better online experience? Only time will tell.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=A%20story%20that%20dives%20into%20a%20recent%20ruling%20that%20could%20shake%20up%20Google%E2%80%99s%20search%20engine%20monopoly.%20https%3A%2F%2Fditto.sh%2Fyhocew]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/msajf7] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/q4m32z&via=finshots&text=A%20story%20that%20dives%20into%20a%20recent%20ruling%20that%20could%20shake%20up%20Google%E2%80%99s%20search%20engine%20monopoly.]
+.
+
+📢 Ready to simplify business and finance even further? Dive into Finshots TV,
+our YouTube channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals! Don’t
+miss out. Click 👉🏽 here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+--===============1894170037088635906==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000/qaHbABUFCBNJkZQX6yrXz=
+jzjED0=3D386"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The search engine wars are intensifying!</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/search-engi=
+ne.jpg" alt=3D"The search engine wars are intensifying! | Finshots Daily Ne=
+wsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we dive into a recent ruling t=
+hat=E2=80=99s shaking up Google=E2=80=99s search engine monopoly and tell y=
+ou how it=E2=80=99s impacting the tech giant, its competitors, collaborator=
+s and the web.</em></p><p><em>But here=E2=80=99s a small announcement befor=
+e we begin. We=E2=80=99re hiring for multiple marketing roles at Ditto Insu=
+rance - from SEO content managers to digital marketing executives. If you c=
+rave an exhilarating journey that challenges you, rewards your drive and gi=
+ves you the platform to build exciting initiatives - check out our open rol=
+es by heading over to our <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fjoinditto.freshteam.com%2Fjobs/1/0100019149d56ebf-fc82691=
+3-ab33-4b2b-868c-32e3fb41bf4f-000000/g7P4vuLSrTI9cxMTTW4bM1RB3KE=3D386" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">careers page</a>.</em></p><p><em>Now, on to today=E2=80=99s =
+story.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1p=
+x solid #e3e9ed; display:block; height:1px; padding:0; position:relative; w=
+idth:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--=
+><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5e=
+m 0 0.2em">The Story</h3><p>In 2020, the US Department of Justice sent shoc=
+kwaves across the world by filing a case against Google!</p><p>The allegati=
+on?</p><p>Google, which controls about 90% of global internet searches, was=
+ accused of unfairly monopolising online search and advertising. In simpler=
+ terms, the case questioned how Google was using its power to block competi=
+tion and keep other search engines from catching up.</p><p>Fast forward to =
+today, the drama has only intensified. And it seems like Google might be in=
+ serious trouble.</p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fstatic01.nyt.com%2Fnewsgraphics%2Fdocumenttools%2Ff6ab5c368=
+725101c%2F43d7c2a0-full.pdf/1/0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3=
+fb41bf4f-000000/ou2WQ14EFMl8RPfBvw7cBDluF6M=3D386" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">A rece=
+nt 276-page ruling</a> by the US Federal Judge Amit Mehta highlights that G=
+oogle broke the law by exploiting its market dominance in the search indust=
+ry through unfair practices. And the kicker in this document is the extent =
+of these practices.</p><p>You see, Google has been throwing around billions=
+ of dollars to strike deals with mobile device companies and internet brows=
+ers to ensure that its search engine remains the default choice. This basic=
+ally means that competitors don=E2=80=99t stand a chance at becoming the de=
+fault search engine on any of these devices.</p><p>For instance, in 2022 al=
+one, Google paid Apple $20 billion =E2=80=94 about 17% of Apple's operating=
+ profits, to remain the default search engine on Apple=E2=80=99s web browse=
+r, Safari.</p><p>Let=E2=80=99s call this =E2=80=98default distribution=E2=
+=80=99.</p><p>And Google=E2=80=99s default distribution doesn=E2=80=99t sto=
+p with Apple. It has extended these payments to major players like Samsung,=
+ Motorola, Mozilla, AT&amp;T, Opera and UC Web. This ensured that it contro=
+lled most of the shelf space by being the default search engine on these de=
+vices and browsers. In 2021, these payments totalled over $26 billion.</p><=
+p>Economists like to call this market domination strategy of blocking compe=
+titors by controlling access and distribution as <em>=E2=80=9Cmonopoly main=
+tenance=E2=80=9D</em>.</p><p>And this monopoly maintenance has significantl=
+y impacted competition in the search industry.</p><p>Take Microsoft=E2=80=
+=99s Bing, for example. Despite investing over $100 billion into it over tw=
+o decades, Bing has only managed to grab a tiny slice of the market compare=
+d to Google.</p><p>Then there=E2=80=99s Apple. They=E2=80=99ve been pouring=
+ money into <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ffinshots.in%2Farchive%2Fan-apple-search-engine%2F/1/0100019149d56ebf-fc=
+826913-ab33-4b2b-868c-32e3fb41bf4f-000000/NC9a1RqoHYKkfP98WKEqZNu50TA=3D386=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">developing their own search engine</a>. And Google itse=
+lf has admitted that Apple=E2=80=99s search engine could threaten 65% of it=
+s revenue. Yet, Apple hasn=E2=80=99t launched it. That=E2=80=99s because co=
+mpeting with Google would mean spending around $6 billion a year to run the=
+ir search engine and losing a significant chunk of revenue from their curre=
+nt deal with Google. For context, separating from Google could cost Apple a=
+ whopping $12 billion each year for the first five years. And these costs a=
+dd up to a good 15% of their 2022 operating profits.</p><p>It=E2=80=99s no =
+wonder that Google=E2=80=99s monopoly maintenance practice has upset compet=
+itors in the search industry, and has cranked up the search engine wars.</p=
+><p>The fallout from this ruling could shake things up across the internet,=
+ set new legal standards, impact big businesses and even change how we sear=
+ch the web for years to come.</p><p>But this ruling is just the first step =
+or the liability phase, which determines if Google broke the law. The next =
+phase now is the remedy phase, where the court will figure out what actions=
+ to take to restore fair competition.</p><p>The court might order Google to=
+ end its exclusive default contracts, share data with rivals or even spin o=
+ff its search engine business. It=E2=80=99s anyone=E2=80=99s guess.</p><p>B=
+ut well, if any of this happens and Google loses its default status=E2=80=
+=A6 BOOM! Things could change in a big way.</p><p>How, you ask?</p><p>You s=
+ee, search engines are more than just tools. They=E2=80=99re the heart and =
+soul of our digital lives. In India for instance, people spend about 31% of=
+ their waking hours on devices, checking them 80 times a day, with half tha=
+t time spent streaming. So, this heavy reliance on search engines shows the=
+ risks of having one player dominate the market.</p><p>Also, in the digital=
+ world, monopolies can have wild consequences. That=E2=80=99s because when =
+a search engine dominates, it sees how users interact with it and learns fr=
+om this behaviour to fine-tune its results and make them more relevant.</p>=
+<p>Now imagine that this major player keeps all that data to itself, blocki=
+ng others from competing. This means that rival companies won=E2=80=99t hav=
+e enough information to offer a service that=E2=80=99s truly competitive.</=
+p><p>And let=E2=80=99s not forget the money. The search engine business is =
+a goldmine for businesses and advertisers. They make big bucks from the ads=
+ you see along your searches. To put things into perspective, in 2014, Goog=
+le made around $47 billion in ad revenue. By 2021, that number had skyrocke=
+ted to over $146 billion!</p><p>Now you=E2=80=99d think that this would lea=
+d to fierce competition, right?</p><p>Not really. Thanks to Google=E2=80=99=
+s monopoly maintenance.</p><p>But you might wonder =E2=80=9CHey Finshots, w=
+hat if Google=E2=80=99s default distribution deals are just smart business =
+tactics rather than an attempt to monopolise the market? And what if people=
+ use Google because it=E2=80=99s the best?=E2=80=9D After all, Google claim=
+s that its dominance comes from offering a superior service.</p><p>Well, Ju=
+dge Mehta wrestled with this question too. But he pointed out Google=E2=80=
+=99s =E2=80=9Cunseen advantage=E2=80=9D =E2=80=95 default distribution.</p>=
+<p>It=E2=80=99s what we told you earlier. Google is the best because the mo=
+re people use it, the better it gets. It collects more data, refines its re=
+sults and then attracts even more users. This creates a loop where its domi=
+nance in search feels like a natural monopoly. And with Google set as the d=
+efault search engine on most devices, it becomes the easiest option for use=
+rs to stick with, rather than choosing it over something else.</p><p>In fac=
+t, Mehta went on to quote Google=E2=80=99s behavioural economics team discu=
+ssing how default distribution matters. The team wrote in 2021: =E2=80=9C<e=
+m>Inertia is the path of the least resistance. People tend to stick with th=
+e status quo, as it takes more effort to make changes.</em>=E2=80=9D</p><p>=
+It essentially says how people are likely to stick with Google as their def=
+ault search engine in the purchased devices because switching to a differen=
+t one requires more effort.</p><p>Now, you could assume that this study and=
+ the default distribution of Google=E2=80=99s search engine on devices coul=
+d be a fair business play.</p><p>But here=E2=80=99s the catch. Because of t=
+his setup, only 30% of searches in the US happen through a search engine th=
+at isn=E2=80=99t Google by default. And that means a large chunk of the sea=
+rch engine market is locked out for Google=E2=80=99s competitors, effective=
+ly stifling competition.</p><p>We=E2=80=99ll leave it to you to think if th=
+is looks like an acquired monopoly by the tech behemoth.</p><p>But the bott=
+om line for now is that if the ruling stands and Google loses its default s=
+tatus, the search industry could be turned upside down. Competitors might f=
+inally get a chance to shine, and the way we use the web could change.</p><=
+p>And it=E2=80=99s not us saying this. Recently, the US Federal Trade Commi=
+ssion <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.ftc.gov%2Fsystem%2Ffiles%2Fftc_gov%2Fpdf%2F20240417-Reidenberg-Lecture-fi=
+nal-for-publication-Remarks-Sam-Levine.pdf/1/0100019149d56ebf-fc826913-ab33=
+-4b2b-868c-32e3fb41bf4f-000000/8PZ9jc1fcfRaWGF3iu8Vww_MQu8=3D386" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">shared a vision</a> for a web that isn=E2=80=99t dominated by Goog=
+le. They hinted that the internet didn=E2=80=99t have to end up as messy as=
+ the cesspool it is today. Instead, they painted a picture of a better futu=
+re =E2=80=95 a space where the internet is well regulated, with real privac=
+y, where things don=E2=80=99t feel like a casino and where AI truly benefit=
+s us.</p><p>And this ruling could be a step toward making that vision a rea=
+lity.</p><p>That=E2=80=99s also why big players like Microsoft, Apple, Amaz=
+on and Meta are watching closely. If Google=E2=80=99s dominance wavers, the=
+y=E2=80=99ll be ready to jump in.</p><p>Also, don=E2=80=99t forget the impa=
+ct on advertising, the real cash cow of the search industry. If this ruling=
+ goes through, it could curb Google=E2=80=99s power to charge sky-high rate=
+s to advertisers. With competitors like Microsoft=E2=80=99s Bing possibly g=
+rabbing more market share, advertisers might have more choices and better r=
+ates. This shift could mean lower advertising costs for businesses and hope=
+fully, lower prices for consumers!</p><p>Besides, this battle isn=E2=80=99t=
+ just confined to the US. Google=E2=80=99s under scrutiny worldwide includi=
+ng India. And the outcome could set a global precedent for how tech giants =
+operate.</p><p>So yeah, the search engine wars are heating up, and the stak=
+es have never been higher. Will this lead to a better online experience? On=
+ly time will tell.</p><p>Until then=E2=80=A6</p><p><em>Don't forget to shar=
+e this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520dives%252=
+0into%2520a%2520recent%2520ruling%2520that%2520could%2520shake%2520up%2520G=
+oogle%25E2%2580%2599s%2520search%2520engine%2520monopoly.%2520https%253A%25=
+2F%252Fditto.sh%252Fyhocew/1/0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3f=
+b41bf4f-000000/oyVJ0Gf4xwbcACHGCP0wi_de5YI=3D386" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsAp=
+p</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2=
+Fmsajf7/1/0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000/4z7D=
+vWxpFC4nLw3CbMv3MK_LVtY=3D386" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fi=
+ntent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fq4m32z%26via=3Dfinshots%26text=
+=3DA%2520story%2520that%2520dives%2520into%2520a%2520recent%2520ruling%2520=
+that%2520could%2520shake%2520up%2520Google%25E2%2580%2599s%2520search%2520e=
+ngine%2520monopoly./1/0100019149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f=
+-000000/cbGp5Pr6-URU5qJo6Zz4Rva43yU=3D386" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p=
+><p>=F0=9F=93=A2 Ready to simplify business and finance even further? Dive =
+into Finshots TV, our YouTube channel, where we break down the latest in bu=
+siness and finance into easy-to-understand videos =E2=80=94 just like our n=
+ewsletter, but with visuals! Don=E2=80=99t miss out. Click <strong>=F0=9F=
+=91=89=F0=9F=8F=BD</strong> <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019149d56ebf-fc8269=
+13-ab33-4b2b-868c-32e3fb41bf4f-000000/sLQZgNrUYXYtaJ3sXnQyxdM2il8=3D386" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none">here</a> to hit that subscribe button and join the Finshots=
+ community today!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019149d56ebf-fc826913-ab33-4b2b-86=
+8c-32e3fb41bf4f-000000/IJvP8r2AeyyinSlz__dQ8haObUE=3D386" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019149d56ebf-fc826913-ab33-4b2=
+b-868c-32e3fb41bf4f-000000/trlR2TUHXvBIQaLXhd6_C5Ta6TU=3D386" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019149=
+d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000/LcYyF7hm48EFhGngrAKLFSmP=
+sYg=3D386" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe3ec9f62-40f6-495f-b03b-5cac34c082b5%2F/1/010001=
+9149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000/LLpwCsyOZ6m92xNpdn-5=
+x2Pqvu4=3D386" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9149d56ebf-fc826913-ab33-4b2b-868c-32e3fb41bf4f-000000/GmVTy6MwAnoJv-M5fmKr=
+FxX21g4=3D386" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1894170037088635906==--

@@ -1,0 +1,558 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:1191:b0:1f3:3336:da71 with SMTP id oj17csp906347pzb;
+        Thu, 17 Apr 2025 20:42:10 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IG7H525Ld1oTcftqPR25JHsGVNCAiAV7026bUBZkXVlSqsX0Dp6IZQqmcPwmWQkjgaBCsCD
+X-Received: by 2002:a05:620a:31a0:b0:7c7:a591:4f9b with SMTP id af79cd13be357-7c927fa2d80mr201636385a.28.1744947730092;
+        Thu, 17 Apr 2025 20:42:10 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1744947730; cv=none;
+        d=google.com; s=arc-20240605;
+        b=cK2Gee7XP+HFzCGw2jw1JG+DWk82VgM7tJjjUX87ZbMpe6FT6Dw23IiTU+MWrf5ajJ
+         mnhHU3EWfRabpIxFjbUeQEThL1Z+uhX0uAlHNJbzAt1lYPbun0ujUElQ+Rb69gUQw9uH
+         SNlDOxnjzZ0TSD8m9GI9pUNMicl0XibaKkZPOFHjDYzRNFsaELrfo7Ee+Hp3XNMfh+oz
+         wLKKAKn/e3G3FvMk1Z8weEML2b2gpKBvDN12J99i8Y4bxntUFZjvWCah77KBW2j4e4QU
+         zC1Hml3jM2wXarp3cg30QIooRn/+giVVezBiJ6wlZLiADmAaMPaUjx/+9H3Eb1/2F2Ko
+         ilhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=dB7Wy0WGzBvdxs5Ba2powapZ7fvresOOuujYvnE9Z/A=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Fhp97sxYc8TNTiGc0O/J8CZgyEN/VgJNKd5T6nolGohu8oHUNbcp4eMMFkwkvH/8cd
+         49KM+Loyo1Ud1+6ZQJEml3+vslmEhU6aKVf5k0FLH3bRomde5OGaTtMwWUljFj5YYdG2
+         EKKcXDKCqMho5nsr0ok8wuuB7a3hC4VG9i9GbMLXQ/Kidew/D0u8hynTrUW60SNfwzKu
+         YDJXGfBG77PcHuKu/mMi78vn5oO+Yr2Hy442Afm+2m8PGeeupKNHxEnUK0Oh6xCU5EuK
+         IVWcOzs7IwStQHJvv9R+9LI5wxWkhTnvwei5mriv+SPZPKIkH6+GDU8pSfQ8EDsQxY2K
+         tFlg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=obbhJjd8;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tuVsIjNk;
+       spf=pass (google.com: domain of 0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@mailer.finshots.in designates 54.240.10.117 as permitted sender) smtp.mailfrom=0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@mailer.finshots.in
+Return-Path: <0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@mailer.finshots.in>
+Received: from a10-117.smtp-out.amazonses.com (a10-117.smtp-out.amazonses.com. [54.240.10.117])
+        by mx.google.com with ESMTPS id af79cd13be357-7c925ba3930si129286485a.373.2025.04.17.20.42.09
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Apr 2025 20:42:10 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@mailer.finshots.in designates 54.240.10.117 as permitted sender) client-ip=54.240.10.117;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=obbhJjd8;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=tuVsIjNk;
+       spf=pass (google.com: domain of 0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@mailer.finshots.in designates 54.240.10.117 as permitted sender) smtp.mailfrom=0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1744947729;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=oyQcUJ9qaas6yQwdB96N8h3ABe3vRFZgGy9av13ZIs4=;
+	b=obbhJjd8EIOvbumoqqOeR2m4FQtPLh1NeVWPp3ptMdykiGsrFhxmHSdxATb9YnEo
+	CtdapsTv0ngczvebvad+bALP6unynAiEL8pDQQydcEG4kTxb9MkbZ0FCueo9DnCBCiW
+	2OxEyFZKch8lojWy0W3wxu4d73+bzh3diSD/dMEo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1744947729;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=oyQcUJ9qaas6yQwdB96N8h3ABe3vRFZgGy9av13ZIs4=;
+	b=tuVsIjNk/v4KueLBnYprG8f0OunOPfAJyLY3wBJqqktuNj2O7xSesisDRuwdfQI6
+	jVOJdzpNenzp0bMLvuVb4XH33j67eN4qgQv1TW7nAJGhJfR1SAseZnjFhqcjIbZvnwO
+	+HLzeiR8jVGc/Bcq3XCBh7+R4RElBQfrQBtCFgzo=
+Content-Type: multipart/alternative;
+ boundary="===============7893315145700970121=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?How_do_you_measure_India=E2=80=99s_happiness=3F?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 18 Apr 2025 03:42:09 +0000
+Message-ID: <0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.18-54.240.10.117
+
+--===============7893315145700970121==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we unpack why India ranks at the very top of one global happiness survey and near the bottom of another. And why happiness, like many things in life, depends on when, how, and whom you ask.
+
+But here’s a quick heads up before we dive in. This story briefly mentions India’s youth suicide rates while discussing happiness surveys. If you’re feeling vulnerable or need support, please consider reaching out to someone you trust or a mental health professional.
+
+
+The Story
+
+A few weeks ago, Ipsos, a global market research firm, put up a survey called Happiness Index 2025. And sitting right at the top of the 30-country chart, above the Netherlands, above Brazil, above Indonesia, was India.
+
+Yup. India. 88% of Indians surveyed said they were happy. Either “very” or “rather” happy.
+
+Now, that’s one heck of a headline, isn’t it?
+
+Until… you glance at the World Happiness Report — the one that asks people to evaluate their lives on a scale from 0 to 10 over 2022–2024. In that ranking? India ranks 118 out of 147 countries. Behind nations in conflict. Behind countries with double digit inflation. Behind places where democracy is more fragile than stable.
+
+So… how is it possible that we’re both the world’s happiest and one of its most miserable?
+
+Well, no single survey can capture an entire nation’s mood, but the contrast here offers insight into how Indians think and feel about happiness itself.
+
+Let’s start with a few numbers. Ipsos surveyed 23,765 adults, while the World Happiness Report uses Gallup World Poll data from over 1 lakh people across 140 countries, with around 1,000 per country. So there’s a wide difference in the sample size.
+
+Then the two reports don’t even ask the same questions.
+
+Ipsos asks a simple question: “Taking all things together, would you say you are: very happy, rather happy, not very happy, not happy at all?” That’s it. No scale, no scores, no deep reflection.
+
+The Gallup poll, on the other hand, asks you to picture a ladder…
+
+Please imagine a ladder with steps numbered from 0 at the bottom to 10 at the top. The top of the ladder represents the best possible life for you and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?
+
+Plus, the poll includes over 100 global and region-specific questions. So it’s less about how you feel in the moment and more about how you evaluate your life as a whole. And that shift in framing changes things.
+
+Then there’s the difference that the Ipsos survey is done online, mostly in urban areas. Of the 2,200 Indians surveyed, just 400 were interviewed online. But even then, the sample skews middle class.
+
+The Gallup survey, on the other hand, is conducted face-to-face or over the phone, covering both rural and urban India, across income levels and regions.
+
+So, when you ask a city-dweller, “Are you happy?”, you might hear a cheerful “Yeah, not bad.” But ask someone in rural India to rate their life on a 10-point scale — someone who might be walking kilometres to get a few things done or hasn’t had steady work in months, and the answer is bound to feel heavier.
+
+In short, these surveys are capturing different Indias. One shows how we feel. The other shows how we live.
+
+And then comes the timing of these surveys.
+
+Take Japan, for instance. This year, it ranked among the least happy countries in the Ipsos survey, with only 60% saying they were very or rather happy. And that’s way less than the 70% figure the nation saw in 2011. So why the sudden drop? Well, for years, Japan grappled with deflation (a period where prices were stagnant or falling). But now, inflation is back and wages haven’t kept pace, so people feel the pinch. And that shows up in their happiness score.
+
+But hold on, Finshots. Isn’t India also facing inflation? So why aren’t we sulking in the surveys? Well, we are; just not in all of them.
+
+In the World Happiness Report, India’s average life satisfaction score is 4 out of 10. And other happiness indexes echo the same contradiction. The OECD’s Better Life Index doesn’t even include India. Why? Because there isn’t enough consistent data to compare. It tracks 11 indicators like housing, jobs, safety, education and life satisfaction, but India doesn’t make the cut.
+
+Then there’s Gallup’s Global Emotions map, which shows an equally mixed picture. Indians report high levels of enjoyment, pride and love — but also high levels of stress, worry and sadness.
+
+So maybe this isn’t a paradox. Maybe we’re just… complicated?
+
+Because while things are far from perfect, some indicators are coming off a different curve. Growth is up, poverty is declining, and consumer confidence is recovering. So ask people how they feel right now, and they might say: “Better than before.”
+
+But that doesn’t mean we’ve solved the underlying problems. Because here’s the thing. Happiness is not just a feeling, it’s a frame. It’s shaped by memory, context and expectations.
+
+And in India, a lot of that happiness may come from our emotional infrastructure.
+
+As Ipsos puts it:
+
+India's happiness might stem from its strong social fabric. Close-knit families, community support, and deep-rooted spiritual beliefs likely play a significant role. These factors provide a sense of belonging, purpose, and resilience, even in the face of adversity.
+
+These bonds help people get by emotionally, if not always financially.
+
+But even these buffers have their limits. Because when Indians are unhappy, they say one thing loud and clear: “My financial situation.” And this is where all surveys — Ipsos and other reports, agree. Money is the top pain point.
+
+So yeah, on paper, India’s GDP per capita has doubled since 2015. But the live reality doesn’t match the headline.
+
+The richest 1% holds over 40% of the country’s wealth. India ranks 96th in global corruption perception, and near the bottom on free speech and safety rankings.
+
+So even if GDP is booming, the average Indian doesn’t always feel richer, safer or more secure.
+
+Perhaps the real question is  ‘What do we even mean by happiness?’
+
+If it’s about money, opportunity and safety, India’s low ranking in other reports makes sense. But if it’s about love, family, resilience and hope, the Ipsos 88% checks out too.
+
+So maybe the paradox isn’t the real story, it’s the gap between our emotional strength and economic reality.
+
+We cheer billion dollar IPOs, while 13 crore Indians earn less than ₹200 a day. We build the tallest statues, but have the highest youth suicide rates. We say we’re happy, and in many ways, we are. But until our wallets, wages and well-being move in sync… we’ll keep topping some charts… and tanking others. At the same time. What do you think?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============7893315145700970121==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/CHNwLYXs3-xDFG5H3R8sJ=
+x5PL2A=3D422"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">How do you measure India=E2=80=99s happiness?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/India-s-hap=
+piness-paradox.jpg" alt=3D"How do you measure India=E2=80=99s happiness? | =
+Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we unpack why India ranks at the very top of one global h=
+appiness survey and near the bottom of another. And why happiness, like man=
+y things in life, depends on when, how, and whom you ask.</em></p><p><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">But here=E2=80=99s a quick head=
+s up before we dive in. This story briefly mentions India=E2=80=99s youth s=
+uicide rates while discussing happiness surveys. If you=E2=80=99re feeling =
+vulnerable or need support, please consider reaching out to someone you tru=
+st or a mental health professional.</em></p><hr style=3D"border:0; border-t=
+op:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relati=
+ve; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-st=
+ory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><stron=
+g style=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong></h3><p>A=
+ few weeks ago, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.ipsos.com%2Fen%2Fglobal-attitudes-to-happiness-and-quality-of-l=
+ife/1/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/3ouFeCb7=
+ICyzIBzLAASnVCKnRjE=3D422" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>Ipsos</u></a>, a global mar=
+ket research firm, put up a survey called Happiness Index 2025. And sitting=
+ right at the top of the 30-country chart, above the Netherlands, above Bra=
+zil, above Indonesia, was India.</p><p>Yup. India. 88% of Indians surveyed =
+said they were happy. Either =E2=80=9Cvery=E2=80=9D or =E2=80=9Crather=E2=
+=80=9D happy.</p><figure class=3D"kg-card kg-image-card kg-card-hascaption"=
+><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcmcWjrrZmEnJj=
+fsTlEfpQ5oQUCJ5aeDQnjeqC3knXZDeUKWm7QM9NM41sPZBuI-gpTaIbdZq8tVjVRcD700avH8h=
+1PMIWfI6I0OfqumI0h6Z90q6orVOX0sQsLJ9h2K_aXgjz5?key=3DxbE2U1lPhkOg2Bat0Zv2f9=
+4y" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"603" height=3D"au=
+to" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px=
+"><figcaption style=3D"font-size:0.8em"><span style=3D"white-space: pre-wra=
+p;">Source:</span><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.ipsos.com%2Fsites%2Fdefault%2Ffiles%2Fct%2Fnews%2Fdocuments%2=
+F2025-03%2FIpsos-Global-Happiness-Index-2025_1.pdf/1/0100019646fd54d8-33ebf=
+3df-032f-4178-a6a7-5b4d15e8acec-000000/Ol9RCkb8ep-kY_CxQMOAl41q8xo=3D422"> =
+<u><span class=3D"underline" style=3D"white-space: pre-wrap;">Ipsos Happine=
+ss Index</span></u></a></figcaption></figure><p>Now, that=E2=80=99s one hec=
+k of a headline, isn=E2=80=99t it?</p><p>Until=E2=80=A6 you glance at the <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.decca=
+nherald.com%2Findia%2Findia-ranks-118th-in-world-happiness-report-afghanist=
+an-is-last-3455378/1/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-=
+000000/bgeOUY0eWTV0Cth-9EahtLwrxzw=3D422" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>World Happin=
+ess Report</u></a> =E2=80=94 the one that asks people to evaluate their liv=
+es on a scale from 0 to 10 over 2022=E2=80=932024. In that ranking? India r=
+anks 118 out of 147 countries. Behind nations in conflict. Behind countries=
+ with double digit inflation. Behind places where democracy is more fragile=
+ than stable.</p><p>So=E2=80=A6 how is it possible that we=E2=80=99re both =
+the world=E2=80=99s happiest and one of its most miserable?</p><p>Well, no =
+single survey can capture an entire nation=E2=80=99s mood, but the contrast=
+ here offers insight into how Indians think and feel about happiness itself=
+.</p><p>Let=E2=80=99s start with a few numbers. Ipsos surveyed 23,765 adult=
+s, while the World Happiness Report uses Gallup World Poll data from over 1=
+ lakh people across 140 countries, with around 1,000 per country. So there=
+=E2=80=99s a wide difference in the sample size.</p><p>Then the two reports=
+ don=E2=80=99t even ask the same questions.</p><p>Ipsos asks a simple quest=
+ion: <em style=3D"color:color(var(--darkgrey) l(-5%))">=E2=80=9CTaking all =
+things together, would you say you are: very happy, rather happy, not very =
+happy, not happy at all?=E2=80=9D</em> That=E2=80=99s it. No scale, no scor=
+es, no deep reflection.</p><p>The Gallup poll, on the other hand, asks you =
+to<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.de=
+ccanherald.com%2Findia%2Findia-ranks-118th-in-world-happiness-report-afghan=
+istan-is-last-3455378/2/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8ac=
+ec-000000/YeaYjvWl3E-oGOTHBCq9wsOMhqw=3D422" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"> <u>picture =
+a ladder=E2=80=A6</u></a></p><blockquote style=3D"border-left:#3eb0ef 3px s=
+olid; margin:0 0 1.5em; padding:0 1.5em"><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">Please imagine a ladder with steps numbered from 0 at the b=
+ottom to 10 at the top. The top of the ladder represents the best possible =
+life for you and the bottom of the ladder represents the worst possible lif=
+e for you. On which step of the ladder would you say you personally feel yo=
+u stand at this time?</em></blockquote><p>Plus, the poll includes over 100 =
+global and region-specific questions. So it=E2=80=99s less about how you fe=
+el in the moment and more about how you evaluate your life as a whole. And =
+that shift in framing changes things.</p><p>Then there=E2=80=99s the differ=
+ence that the Ipsos survey is done online, mostly in urban areas. Of the 2,=
+200 Indians surveyed, just 400 were interviewed online. But even then, the =
+sample skews middle class.</p><p>The Gallup survey, on the other hand, is c=
+onducted face-to-face or over the phone, covering both rural and urban Indi=
+a, across income levels and regions.</p><p>So, when you ask a city-dweller,=
+ =E2=80=9CAre you happy?=E2=80=9D, you might hear a cheerful =E2=80=9CYeah,=
+ not bad.=E2=80=9D But ask someone in rural India to rate their life on a 1=
+0-point scale =E2=80=94 someone who might be walking kilometres to get a fe=
+w things done or hasn=E2=80=99t had steady work in months, and the answer i=
+s bound to feel heavier.</p><p>In short, these surveys are capturing differ=
+ent Indias. One shows how we feel. The other shows how we live.</p><p>And t=
+hen comes the timing of these surveys.</p><p>Take <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Findia=
+-news%2Findia-happiest-nation-japan-sinks-global-happiness-ipsos-survey-125=
+041500452_1.html/1/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-00=
+0000/qIFG3LDGEA2dSP-PmInK9DXSknU=3D422" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>Japan</u></a>,=
+ for instance. This year, it ranked among the least happy countries in the =
+Ipsos survey, with only 60% saying they were very or rather happy. And that=
+=E2=80=99s way less than the 70% figure the nation saw in 2011. So why the =
+sudden drop? Well, for years, Japan grappled with deflation (a period where=
+ prices were stagnant or falling). But now, inflation is back and wages hav=
+en=E2=80=99t kept pace, so people feel the pinch. And that shows up in thei=
+r happiness score.</p><p>But hold on, Finshots. Isn=E2=80=99t India also fa=
+cing inflation? So why aren=E2=80=99t we sulking in the surveys? Well, we a=
+re; just not in all of them.</p><p>In the World Happiness Report, India=E2=
+=80=99s average life satisfaction score is 4 out of 10. And other happiness=
+ indexes echo the same contradiction. The <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.oecdbetterlifeindex.org%2F%23%2F11111=
+111111/1/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/_Jh7g=
+7GOo8IMFhtwLFEUZBh1Chg=3D422" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><u>OECD=E2=80=99s Better Li=
+fe Index</u></a> doesn=E2=80=99t even include India. Why? Because there isn=
+=E2=80=99t enough consistent data to compare. It tracks <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.oecdbetterlifeindex.org=
+%2Fabout%2Fbetter-life-initiative%2F%23question2/1/0100019646fd54d8-33ebf3d=
+f-032f-4178-a6a7-5b4d15e8acec-000000/fNN0JnYI-qAvg2KhjkMJKQTFqw8=3D422" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>11 indicators</u></a> like housing, jobs, safety, educati=
+on and life satisfaction, but India doesn=E2=80=99t make the cut.</p><p>The=
+n there=E2=80=99s Gallup=E2=80=99s Global Emotions <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fnews.gallup.com%2Finteractives%2=
+F248240%2Fglobal-emotions.aspx/1/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5=
+b4d15e8acec-000000/arXNmJzFy3VK0izkdX-t_qWNt24=3D422" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+map</u></a>, which shows an equally mixed picture. Indians report high leve=
+ls of enjoyment, pride and love =E2=80=94 but also high levels of stress, w=
+orry and sadness.</p><p>So maybe this isn=E2=80=99t a paradox. Maybe we=E2=
+=80=99re just=E2=80=A6 complicated?</p><p>Because while things are far from=
+ perfect, some indicators are coming off a different curve. Growth is up, <=
+a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.=
+in%2Farchive%2Fan-explainer-on-multidimensional-poverty%2F/1/0100019646fd54=
+d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/_6wyPKWp_vS0-v1irU2gWzA97T4=
+=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>poverty is declining</u></a>, and <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycontrol.com=
+%2Feconomic-indicators%2Findia-consumer-confidence-13517028/1/0100019646fd5=
+4d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/UpKVRmMRdjFaR29lP56R001JMdk=
+=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>consumer confidence</u></a> is recovering. So =
+ask people how they feel right now, and they might say: =E2=80=9CBetter tha=
+n before.=E2=80=9D</p><p>But that doesn=E2=80=99t mean we=E2=80=99ve solved=
+ the underlying problems. Because here=E2=80=99s the thing. Happiness is no=
+t just a feeling, it=E2=80=99s a frame. It=E2=80=99s shaped by memory, cont=
+ext and expectations.</p><p>And in India, a lot of that happiness may come =
+from our emotional infrastructure.</p><p>As Ipsos puts it:</p><blockquote s=
+tyle=3D"border-left:#3eb0ef 3px solid; margin:0 0 1.5em; padding:0 1.5em"><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">India's happiness might st=
+em from its strong social fabric. Close-knit families, community support, a=
+nd deep-rooted spiritual beliefs likely play a significant role. These fact=
+ors provide a sense of belonging, purpose, and resilience, even in the face=
+ of adversity.</em></blockquote><p>These bonds help people get by emotional=
+ly, if not always financially.</p><p>But even these buffers have their limi=
+ts. Because when Indians are unhappy, they say one thing loud and clear: =
+=E2=80=9CMy financial situation.=E2=80=9D And this is where all surveys =E2=
+=80=94 Ipsos and other reports, agree. Money is the top pain point.</p><p>S=
+o yeah, on paper, India=E2=80=99s GDP per capita has <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2=
+Fnews%2Feconomy%2Findicators%2Findias-gdp-doubled-to-4-2-trillion-over-last=
+-ten-years-imf%2Farticleshow%2F119516457.cms%3Ffrom=3Dmdr/1/0100019646fd54d=
+8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/4sEkRhTSGxYSqUJkD_ouMSNNM54=
+=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>doubled</u></a> since 2015. But the live reali=
+ty doesn=E2=80=99t match the headline.</p><p>The <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Findia-midd=
+le-income-trap-niti-aayog-viksit-bharat-2047-developed-india%2F/1/010001964=
+6fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/qJiE1da908OmTn1nyL-dmzc=
+lw2E=3D422" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>richest 1%</u></a> holds over 40% of the c=
+ountry=E2=80=99s wealth. India ranks <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fcorruption-perceptions=
+-index-cpi-explained-transparency-international%2F/1/0100019646fd54d8-33ebf=
+3df-032f-4178-a6a7-5b4d15e8acec-000000/I0iIdqIfH8wby8g2BygouwcGvv8=3D422" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>96th</u></a> in global corruption perception, and near =
+the bottom on <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:=
+%2F%2Fwww.thehindu.com%2Fnews%2Fnational%2Findia-ranked-24th-out-of-33-coun=
+tries-in-free-speech-index%2Farticle69345028.ece/1/0100019646fd54d8-33ebf3d=
+f-032f-4178-a6a7-5b4d15e8acec-000000/Cr6JS-0Kl7QufyMU7Wz6PBwTjDU=3D422" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>free speech</u></a> and <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.orfonline.org%2Fresearch%2Fcrime-in-i=
+ndia-a-critical-review-of-data-collection-and-analysis/1/0100019646fd54d8-3=
+3ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/qqqJg8M6VwApxQ8_bPSi5nT3ySY=3D42=
+2" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none"><u>safety</u></a> rankings.</p><p>So even if GDP is bo=
+oming, the average Indian doesn=E2=80=99t always feel richer, safer or more=
+ secure.</p><p>Perhaps the real question is=C2=A0 =E2=80=98What do we even =
+mean by happiness?=E2=80=99</p><p>If it=E2=80=99s about money, opportunity =
+and safety, India=E2=80=99s low ranking in other reports makes sense. But i=
+f it=E2=80=99s about love, family, resilience and hope, the Ipsos 88% check=
+s out too.</p><p>So maybe the paradox isn=E2=80=99t the real story, it=E2=
+=80=99s the gap between our emotional strength and economic reality.</p><p>=
+We cheer billion dollar IPOs, while 13 crore Indians earn less than <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-st=
+andard.com%2Feconomy%2Fnews%2F129-million-indians-live-in-extreme-poverty-i=
+n-2024-says-world-bank-124101501137_1.html/1/0100019646fd54d8-33ebf3df-032f=
+-4178-a6a7-5b4d15e8acec-000000/faURg-t8N0U4qVaN8mRBSUNso5w=3D422" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>=E2=82=B9200 a day</u></a>. We build the tallest statues, but h=
+ave the highest <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.ndtv.com%2Findia-news%2Fworld-suicide-prevention-day-more-young=
+-people-die-by-suicide-in-india-say-experts-6531909/1/0100019646fd54d8-33eb=
+f3df-032f-4178-a6a7-5b4d15e8acec-000000/rdUz-ByqseU9gHvWfGQYdKlZD0g=3D422" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>youth suicide rates</u></a>. We say we=E2=80=99re happ=
+y, and in many ways, we are. But until our wallets, wages and well-being mo=
+ve in sync=E2=80=A6 we=E2=80=99ll keep topping some charts=E2=80=A6 and tan=
+king others. At the same time. What do you think?</p><p>Until then=E2=80=A6=
+</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forg=
+et to share this story on </em><a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%25=
+20on%2520why%2520India%2520tops%2520one%2520global%2520happiness%2520survey=
+%2520but%2520ranks%2520near%2520the%2520bottom%2520in%2520another.%2520http=
+s%253A%252F%252Fditto.sh%252Frpubs6/1/0100019646fd54d8-33ebf3df-032f-4178-a=
+6a7-5b4d15e8acec-000000/Lr2uypwgWol2HHEwA5BX5NIrotg=3D422" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%=
+3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ff5hgwi/1/0100019646fd54d8-33eb=
+f3df-032f-4178-a6a7-5b4d15e8acec-000000/2GzxDynxHAPtEYmNt14PbI3MUmI=3D422" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedI=
+n</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> and </em><a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2=
+Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fu69i1x%26via=3Dfinshots%26te=
+xt=3DAn%2520explainer%2520on%2520why%2520India%2520tops%2520one%2520global%=
+2520happiness%2520survey%2520but%2520ranks%2520near%2520the%2520bottom%2520=
+in%2520another./1/0100019646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000=
+000/5dfxYjpSPjB4WqSNt0InK_JQ3iw=3D422" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--da=
+rkgrey) l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e=
+9ed; display:block; height:1px; padding:0; position:relative; width:100%; m=
+argin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"75-of-indians-are-not-c=
+overed-by-life-insurance" style=3D"font-size:26px; font-weight:700; margin:=
+0.5em 0 0.2em">75% of Indians are NOT covered by Life Insurance!</h3><p>Don=
+=E2=80=99t be a part of the herd =E2=80=94 take the first step and lead the=
+ way.</p><p>A term life insurance plan offers a crucial safety net for your=
+ loved ones, ensuring they=E2=80=99ll be financially supported even in your=
+ absence.</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfinshots.in/1/0100019646fd54d8-33ebf3df-0=
+32f-4178-a6a7-5b4d15e8acec-000000/ME1Cg1fGsht6SMv7jJ83HHUWAIQ=3D422" rel=3D=
+"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">Book a FREE call with Ditto</a>=C2=A0to learn =
+more about term life insurance and find the best plan for you and your fami=
+ly.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019646fd54d8-33ebf3df-032f-4178-a6=
+a7-5b4d15e8acec-000000/Ecue1HgrmizGF3X5dVw1uPU8BV0=3D422" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019646fd54d8-33ebf3df-032f-417=
+8-a6a7-5b4d15e8acec-000000/XWiEjoe2WaCNnBps57CqgRSxtzY=3D422" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019646=
+fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/WDf5BvjKhW50hnZXf_k8Jn67=
+46Q=3D422" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc643eb37-2f31-4356-8084-5f113d57f33f%2F/1/010001=
+9646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/QWqPzZPlWs8XlWUbP_vI=
+IWagh0s=3D422" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9646fd54d8-33ebf3df-032f-4178-a6a7-5b4d15e8acec-000000/YplP1zf5Udk2iOg0ySVp=
+a-ASgMg=3D422" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7893315145700970121==--

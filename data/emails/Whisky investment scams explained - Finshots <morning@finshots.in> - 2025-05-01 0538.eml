@@ -1,0 +1,514 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d50b:b0:1f3:3336:da71 with SMTP id ih11csp1374690pzb;
+        Wed, 30 Apr 2025 20:38:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEkvXBZq0FV/lgzqukQeYFIdk+1MEBu1rEMLexLbPrwXSTQ6RcHaUIoikC27N+ApDPPEUrv
+X-Received: by 2002:a05:622a:2515:b0:474:e033:3efb with SMTP id d75a77b69052e-48b1c0fce9fmr15057511cf.24.1746070697356;
+        Wed, 30 Apr 2025 20:38:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746070697; cv=none;
+        d=google.com; s=arc-20240605;
+        b=iwC3hcyqFRsn7erw3N4l/dEFrvId5/RGsW7qWKR0aDXFT1zup6SxwdAA0w6SuHEZR2
+         fOGBShNyzxKRTl63i1LHMSsejGOlbwKje2mfGrKa0FkbFUWMiuJLg8SB9P9hEeBgH/Fr
+         CfGBOsByqeLo47ehmQPJVhiopbqwuFp3RxLl0Txjxfs22jXxbXu/67iip1YLTF1Qslu/
+         ib9zHkjImaRCIUBVJJbRBdwFhh+0VgSw2G7sw2bGiypm5HdbQfUimjxIkbTwm6GYRAt0
+         r+hMaSRTNxZ1nJDSdirRXILClNVDDCdJZYKAYDi9/s5/OnL7W6pSiP0y3MeObnim4pvP
+         QPqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=4h79ixKfaiIiTM2lC94sv9fpm7QP33jXqMVVd2AVsbU=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=fLBB19K0IRJrtEnxlUooqxHYU7qztBdePM5xawdiwXOnkbugV82yla9Xj3+e/DZwR+
+         PhLNt6A7GobYXz1sYh0f37KlXUavcanJQHTK7vKduz8dQ8bLw+g2TnVqOgPA4j5f7/mR
+         IvEtHUa0tas1sp4jtIWElI9sOAFNujwQtLBcV2+Otzq49hyjiYm9CnjKI9z6iy0HYBt7
+         iqeD++X2DdkeURGGf2iT3Rv1PGfR88/hxB2wGvVNMQt+Oo6DU7xsWnfPeXM1e10wZwzF
+         TgWW8srXzZ0mC/CHw6ihNn98Rq+5e7Rdzze3oNObw1RAyHOeoX2tw9z8qfSrUOlylafj
+         j2vg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="lrzC/yTx";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=DbTh1B16;
+       spf=pass (google.com: domain of 0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@mailer.finshots.in designates 54.240.10.179 as permitted sender) smtp.mailfrom=0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@mailer.finshots.in
+Return-Path: <0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@mailer.finshots.in>
+Received: from a10-179.smtp-out.amazonses.com (a10-179.smtp-out.amazonses.com. [54.240.10.179])
+        by mx.google.com with ESMTPS id d75a77b69052e-48b08b6f65csi8592791cf.346.2025.04.30.20.38.17
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Apr 2025 20:38:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@mailer.finshots.in designates 54.240.10.179 as permitted sender) client-ip=54.240.10.179;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b="lrzC/yTx";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=DbTh1B16;
+       spf=pass (google.com: domain of 0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@mailer.finshots.in designates 54.240.10.179 as permitted sender) smtp.mailfrom=0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1746070696;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=H6dr2GDp9ZTEQZvChu3hdVlzrhaIKoXb+okdCy60h+Y=;
+	b=lrzC/yTxWegrjgcM4S3Lh/YRTxqwlPMtU3k7TPhwaGewxZyyeYglDsggxJ8gnDgo
+	jquPN7FJVbltMaBD6vCcrvhJFczZNp247H6FciN0NPuTneAUVkPFVjEJ2iaMBKPEHFz
+	yYLoMgAJD3ahshdBmZ/DZrs/6hZ/uvGvPz4YhBiI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1746070696;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=H6dr2GDp9ZTEQZvChu3hdVlzrhaIKoXb+okdCy60h+Y=;
+	b=DbTh1B168ZfvJkf+cx1FoTOBynW8RirzStocJoB/EpgLgqW5WFUzl8zWU23ML5sr
+	oXljnpYjHv7ZrY6oZ6QxysdMPO4N6v99wHnCAgvIcvfmgQC+cb5GMXScDVUCfUwRxc5
+	lsFl1B9FOTxUfZVGH4Oh8cK96pSY3nyb9ohqz9RQ=
+Content-Type: multipart/alternative;
+ boundary="===============3816970067117371817=="
+MIME-Version: 1.0
+Subject: Whisky investment scams explained
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 1 May 2025 03:38:16 +0000
+Message-ID: <0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.01-54.240.10.179
+
+--===============3816970067117371817==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why people are investing in whisky casks and why these alternative investments are susceptible to fraud.
+
+
+The Story
+
+Making whisky is a working capital-intensive business. Distilleries have to go through a long, labour heavy process — malt grains like wheat or barley, mash it, ferment it, distill it and finally let it rest in oak casks for years.
+
+Take Scotch whisky, for instance. It has to mature for at least three years before it can legally be called Scotch. The premium stuff is aged for much longer. And during all those years, the whisky just... sits there, maturing quietly. But distilleries can’t afford to do the same. They have to keep producing fresh batches year after year. Which means they need working capital — money to buy raw material, casks and invest upfront in storage and ageing.
+
+But since they can’t sell the whisky until it matures, there’s no revenue coming in. No profits to reinvest. And that creates a cash crunch.
+
+So to raise working capital and stay afloat, distilleries often sell some of their whisky casks every year.
+
+But wait… who’s buying these casks?
+
+It’s not like the whisky’s ready to pour. It’s still in its early stages, just beginning its long ageing journey.
+
+And that’s where whisky cask investors come in.
+
+They put their money into young whisky, hoping that as it matures, its value will rise. And when it does, they can cash out by selling the cask to another investor, an independent bottler or even back to the distillery at a neat profit.
+
+It’s a win-win. The investor gets to ride the value curve of ageing whisky, and the distillery gets the money it needs to keep things going.
+
+That’s pretty much how whisky cask investments took off.
+
+But this kind of alternative investment has caused quite a stir in the UK lately. Several people have lost millions of pounds to whisky cask investment scams. Some even poured in their entire life savings into schemes that sounded lucrative, only to watch it all vanish when the fraudsters disappeared without a trace.
+
+So if something like rare whisky can be this risky… why bother investing in it at all?
+
+Well, for starters, the returns look far too tempting to ignore. We’re talking nearly 430% growth in rare whisky prices over the past decade. That’s crazy, especially when you compare it to gold, which went up by around 250%, or the S&P 500, which climbed about 165% during that same period. It’s no wonder then that investors, especially the high net worth folks are drawn to it. And sure, when global markets are being tossed around by wars, supply chain shocks, tariffs and all kinds of uncertainty, traditional assets feel shaky. Even the so-called safe options like bonds just don’t feel rewarding enough. So many are willing to take the alternative investment route.
+
+The proof is in the pudding. According to the UBS Global Family Office Report 2024 – which covers families with an average net worth of $2.6 billion, global alternative investments made up 40% of all strategic asset allocations, and even more in Europe, at 45%.
+
+But returns aren’t the only draw. 
+
+There’s also the experience. When you invest in a whisky cask, you’re not just owning a financial asset. You’re owning the equivalent of 400 bottles of spirit. You can visit the distillery, taste the whisky as it matures and even design your own personalised bottles or limited releases. And for many, that adds an emotional and social value beyond just the numbers.
+
+And then there’s the tax angle, especially in the UK and Ireland. 
+
+You see, whisky casks are exempt from Capital Gains Tax because they’re classified as “wasting assets” or “wasting chattels”. Meaning they are expected to lose value over time due to evaporation. So when you sell your cask, you keep the profit, tax-free. And that’s a neat little boost to your returns.
+
+It sounds like a dream. And scamsters know this all too well. 
+
+They know whisky is seen as a legitimate alternative to volatile stocks or boring old safe havens like gold. And they also know that if they dangle the promise of mouth-watering returns, they can swindle millions from unsuspecting investors. In 2023 alone, UK investors lost nearly £3 million ($4 million) to alcohol related scams. And honestly, it’s not hard to see why.
+
+For starters, even though whisky sounds like a hot investment trend, most people diving in barely understand the market. A KPMG study, for instance, found that nearly a third of the non-professional investors, mostly high net worth individuals, had limited knowledge about how whisky investments actually work. That means they wouldn’t bat an eye if someone sold them a cask at five times its real value.
+
+And it’s not just the pricing. Many investors don’t really know how their returns are supposed to materialise. Investment firms might claim to offer casks from iconic distilleries, which sounds impressive at first. But they conveniently leave out key details like trademark restrictions.
+
+Under UK trademark laws, when you buy a cask from a big-name distillery, you usually don’t get the rights to use that distillery’s name when bottling and reselling the whisky. That branding belongs to the distillery because they don’t want independent investors or bottlers cashing in on their brand. And without those naming rights, you can’t slap a fancy label on the bottle, which is why your whisky gets sold under vague regional names or coded references. And that can drastically reduce its resale value.
+
+All this confusion gives scamsters the perfect cover. 
+
+They know many investors don’t ask too many questions. Some fraudsters have gone as far as selling imaginary casks that didn’t even exist. Others have sold the same cask to multiple investors without ever transferring actual ownership. It’s like this. The scamsters keep the cask, take money from different investors, hand out fake ownership certificates, maybe even set up fake online platforms to make investment and performance tracking seem genuine, and then vanish overnight.
+
+So, how do we stop scams like these, you ask?
+
+Well, the answer is simpler than you might think — regulation.
+
+You see, whisky cask investments in the UK aren’t regulated by the Financial Conduct Authority (FCA). Which means there’s no official oversight for buying and selling whisky casks as investments. So when scams happen, investors have no safety net. It’s a similar situation in Ireland.
+
+So maybe, just maybe, this latest multi-million-pound scam could be the wake-up call the UK needs. If whisky cask investments were regulated, it would bring more security to investors. 
+
+Take the US, for example. It’s tougher for individual buyers to invest in casks there, and the Securities and Exchange Commission often steps in when casks are marketed as collective investment schemes or when returns are promised based on management.
+
+If something like this could be implemented in the UK and Ireland, where the whisky industry is worth billions and supports thousands of jobs, it could actually boost confidence and credibility in these rare investments. And more trust could mean more growth for the whisky business itself.
+
+We’ll just have to wait and see if the UK gets the hint.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============3816970067117371817==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/v8NhVQS0KH8LmHHj7Om8E=
+8O2I9A=3D424"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Whisky investment scams explained</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/UK-Whisky.j=
+pg" alt=3D"Whisky investment scams explained | Finshots Daily Newsletter" s=
+tyle=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you why people are investing in whisky casks and =
+why these alternative investments are susceptible to fraud.</em></p><hr sty=
+le=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pa=
+dding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; ma=
+rgin:0.5em 0 0.2em">The Story</h3><p>Making whisky is a <a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.nasdaq.com%2Farticles%2=
+Fthe-benefits-of-whisky-cask-investments/1/0100019689ec72fd-59ea6f53-91f2-4=
+c5a-924c-ad2c5e991ad6-000000/vO5cqI7Xu6vJZf3q1QrP46o3RUk=3D424" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><u>working capital-intensive</u></a> business. Distilleries have to =
+go through a long, labour heavy process =E2=80=94 malt grains like wheat or=
+ barley, mash it, ferment it, distill it and finally let it rest in oak cas=
+ks for years.</p><p>Take Scotch whisky, for instance. It has to mature for =
+at least three years before it can legally be called Scotch. The premium st=
+uff is aged for much longer. And during all those years, the whisky just...=
+ sits there, maturing quietly. But distilleries can=E2=80=99t afford to do =
+the same. They have to keep producing fresh batches year after year. Which =
+means they need working capital =E2=80=94 money to buy raw material, casks =
+and invest upfront in storage and ageing.</p><p>But since they can=E2=80=99=
+t sell the whisky until it matures, there=E2=80=99s no revenue coming in. N=
+o profits to reinvest. And that creates a cash crunch.</p><p>So to raise wo=
+rking capital and stay afloat, distilleries often sell some of their whisky=
+ casks every year.</p><p>But wait=E2=80=A6 who=E2=80=99s buying these casks=
+?</p><p>It=E2=80=99s not like the whisky=E2=80=99s ready to pour. It=E2=80=
+=99s still in its early stages, just beginning its long ageing journey.</p>=
+<p>And that=E2=80=99s where whisky cask investors come in.</p><p>They put t=
+heir money into young whisky, hoping that as it matures, its value will ris=
+e. And when it does, they can cash out by selling the cask to another inves=
+tor, an independent bottler or even back to the distillery at a neat profit=
+.</p><p>It=E2=80=99s a win-win. The investor gets to ride the value curve o=
+f ageing whisky, and the distillery gets the money it needs to keep things =
+going.</p><p>That=E2=80=99s pretty much how whisky cask investments took of=
+f.</p><p>But this kind of alternative investment has caused <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Far=
+ticles%2Fcx2r7enl3d1o/1/0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991a=
+d6-000000/mAejw6wCoWuwZqpj51TwFO6I6A0=3D424" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><u>quite a s=
+tir in the UK</u></a> lately. Several people have lost millions of pounds t=
+o whisky cask investment scams. Some even poured in their entire life savin=
+gs into schemes that sounded lucrative, only to watch it all vanish when th=
+e fraudsters disappeared without a trace.</p><p>So if something like rare w=
+hisky can be this risky=E2=80=A6 why bother investing in it at all?</p><p>W=
+ell, for starters, the returns look far too tempting to ignore. We=E2=80=99=
+re talking nearly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.nytimes.com%2F2025%2F04%2F25%2Fdining%2Fdrinks%2Fwhiskey-frau=
+d-ireland-britain.html%3Fcampaign_id=3D7%26emc=3Dedit_mbae_20250428%26insta=
+nce_id=3D153484%26nl=3Dmorning-briefing:-asia-pacific-edition%26regi_id=3D2=
+21625651%26segment_id=3D196911%26user_id=3D0168ca80da611b0aa92bd35a3d693459=
+/1/0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/pmIlKao8OhG=
+Ws7tEVvrJM0nP7qk=3D424" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>430% growth</u></a> in rare wh=
+isky prices over the past decade. That=E2=80=99s crazy, especially when you=
+ compare it to gold, which went up by around 250%, or the S&amp;P 500, whic=
+h climbed about <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Ffinance.yahoo.com%2Fquote%2F%255EGSPC%2Fhistory%2F%3Fperiod1=3D1430=
+352000%26period2=3D1746007231%26frequency=3D1mo/1/0100019689ec72fd-59ea6f53=
+-91f2-4c5a-924c-ad2c5e991ad6-000000/_hEwpDSl9pLmZ8xtFmPC-6Ic6rk=3D424" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>165%</u></a> during that same period. It=E2=80=99s no wond=
+er then that investors, especially the high net worth folks are drawn to it=
+. And sure, when global markets are being tossed around by wars, supply cha=
+in shocks, tariffs and all kinds of uncertainty, traditional assets feel sh=
+aky. Even the so-called safe options like bonds just don=E2=80=99t feel rew=
+arding enough. So many are willing to take the alternative investment route=
+.</p><p>The proof is in the pudding. According to the UBS Global Family Off=
+ice Report 2024 =E2=80=93 which covers families with an average net worth o=
+f $2.6 billion, global alternative investments made up <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.forbes.com%2Fcouncils%2F=
+forbesfinancecouncil%2F2024%2F09%2F12%2Fmastering-alternative-investments-w=
+hat-you-need-to-know-to-diversify-your-portfolio%2F/1/0100019689ec72fd-59ea=
+6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/F-Dj1rFugDfHtuOTqakOvjaxKuw=3D424" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><u>40%</u></a> of all strategic asset allocations, and ev=
+en more in Europe, at 45%.</p><p>But returns aren=E2=80=99t the only draw.=
+=C2=A0</p><p>There=E2=80=99s also the experience. When you invest in a whis=
+ky cask, you=E2=80=99re not just owning a financial asset. You=E2=80=99re o=
+wning the equivalent of 400 bottles of spirit. You can visit the distillery=
+, taste the whisky as it matures and even design your own personalised bott=
+les or limited releases. And for many, that adds an emotional and social va=
+lue beyond just the numbers.</p><p>And then there=E2=80=99s the tax angle, =
+especially in the UK and Ireland.=C2=A0</p><p>You see, whisky casks are <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fkpmg.com%2F=
+ie%2Fen%2Fhome%2Finsights%2F2024%2F04%2Fwhiskey-investment-landscape-deal-a=
+dv.html/1/0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/1NI7=
+omsIA7ZX0lCSct4W_XiDxvE=3D424" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>exempt</u></a> from Cap=
+ital Gains Tax because they=E2=80=99re classified as =E2=80=9Cwasting asset=
+s=E2=80=9D or =E2=80=9Cwasting chattels=E2=80=9D. Meaning they are expected=
+ to lose value over time due to evaporation. So when you sell your cask, yo=
+u keep the profit, tax-free. And that=E2=80=99s a neat little boost to your=
+ returns.</p><p>It sounds like a dream. And scamsters know this all too wel=
+l.=C2=A0</p><p>They know whisky is seen as a legitimate alternative to vola=
+tile stocks or boring old safe havens like gold. And they also know that if=
+ they dangle the promise of mouth-watering returns, they can swindle millio=
+ns from unsuspecting investors. In 2023 alone, UK investors lost nearly =C2=
+=A33 million ($4 million) to alcohol related scams. And honestly, it=E2=80=
+=99s not hard to see why.</p><p>For starters, even though whisky sounds lik=
+e a hot investment trend, most people diving in barely understand the marke=
+t. A KPMG study, for instance, found that nearly a third of the non-profess=
+ional investors, mostly high net worth individuals, had limited knowledge a=
+bout how whisky investments actually work. That means they wouldn=E2=80=99t=
+ bat an eye if someone sold them a cask at five times its real value.</p><p=
+>And it=E2=80=99s not just the pricing. Many investors don=E2=80=99t really=
+ know how their returns are supposed to materialise. Investment firms might=
+ claim to offer casks from iconic distilleries, which sounds impressive at =
+first. But they conveniently leave out key details like trademark restricti=
+ons.</p><p>Under UK trademark laws, when you buy a cask from a big-name dis=
+tillery, you usually don=E2=80=99t get the rights to use that distillery=E2=
+=80=99s name when bottling and reselling the whisky. That branding belongs =
+to the distillery because they don=E2=80=99t want independent investors or =
+bottlers cashing in on their brand. And without those naming rights, you ca=
+n=E2=80=99t slap a fancy label on the bottle, which is why your whisky gets=
+ sold under vague regional names or coded references. And that can drastica=
+lly reduce its resale value.</p><p>All this confusion gives scamsters the p=
+erfect cover.=C2=A0</p><p>They know many investors don=E2=80=99t ask too ma=
+ny questions. Some fraudsters have gone as far as selling imaginary casks t=
+hat didn=E2=80=99t even exist. Others have sold the same cask to multiple i=
+nvestors without ever transferring actual ownership. It=E2=80=99s like this=
+. The scamsters keep the cask, take money from different investors, hand ou=
+t fake ownership certificates, maybe even set up fake online platforms to m=
+ake investment and performance tracking seem genuine, and then vanish overn=
+ight.</p><p>So, how do we stop scams like these, you ask?</p><p>Well, the a=
+nswer is simpler than you might think =E2=80=94 regulation.</p><p>You see, =
+whisky cask investments in the UK <a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.theguardian.com%2Fmoney%2F2023%2Fapr%2F10%2Fl=
+iquid-gold-heres-the-sobering-truth-about-investing-in-whisky/1/0100019689e=
+c72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/5JqEy3o8ax0q731bSBbyU7-16=
+-s=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none"><u>aren=E2=80=99t regulated</u></a> by the Fina=
+ncial Conduct Authority (FCA). Which means there=E2=80=99s no official over=
+sight for buying and selling whisky casks as investments. So when scams hap=
+pen, investors have no safety net. It=E2=80=99s a similar situation in Irel=
+and.</p><p>So maybe, just maybe, this latest multi-million-pound scam could=
+ be the wake-up call the UK needs. If whisky cask investments were regulate=
+d, it would bring more security to investors.=C2=A0</p><p>Take the US, for =
+example. It=E2=80=99s tougher for individual buyers to invest in casks ther=
+e, and the Securities and Exchange Commission often steps in when casks are=
+ marketed as collective investment schemes or when returns are promised bas=
+ed on management.</p><p>If something like this could be implemented in the =
+UK and Ireland, where the whisky industry is worth billions and supports th=
+ousands of jobs, it could actually boost confidence and credibility in thes=
+e rare investments. And more trust could mean more growth for the whisky bu=
+siness itself.</p><p>We=E2=80=99ll just have to wait and see if the UK gets=
+ the hint.</p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">Don=E2=80=99t forget to share this story on </em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.co=
+m%2Fsend%3Ftext=3DA%2520story%2520that%2520dives%2520into%2520why%2520peopl=
+e%2520are%2520investing%2520in%2520whisky%2520casks%2520and%2520why%2520the=
+y're%2520vulnerable%2520to%2520fraud.%2520https%253A%252F%252Fditto.sh%252F=
+rxs2wn/1/0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/2PxYY=
+d7k-q74GFl3UhAFBfob61g=3D424" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(va=
+r(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--dark=
+grey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%=
+2F%2Fditto.sh%2Fpy5736/1/0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991=
+ad6-000000/5JBYgNt8yVFPNpSnzZyyfepe2qc=3D424" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none"><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"colo=
+r:color(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhtt=
+ps:%2F%2Fditto.sh%2Fyy5nt5%26via=3Dfinshots%26text=3DA%2520story%2520that%2=
+520dives%2520into%2520why%2520people%2520are%2520investing%2520in%2520whisk=
+y%2520casks%2520and%2520why%2520they're%2520vulnerable%2520to%2520fraud./1/=
+0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/EbficDtWwBp2Jk=
+SOnbhZotVpVZ4=3D424" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkg=
+rey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.=
+</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block=
+; height:1px; padding:0; position:relative; width:100%; margin:20px 0" heig=
+ht=3D"1" width=3D"100%"><h3 id=3D"only-17-of-millennials-have-a-term-plan%E=
+2%9D%97" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">On=
+ly 17% of millennials have a term plan=E2=9D=97</h3><p>Here=E2=80=99s why g=
+etting a term plan early can do wonders for you &amp; your family:</p><p>=
+=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Protection</=
+strong>: Simply put, term insurance is where you pay a small amount of mone=
+y in exchange for a large amount of protection. This protection usually kic=
+ks in in the event the policyholder passes away.</p><p>But not just that, i=
+f you ever develop a critical illness (eg. cancer) and have to quit your jo=
+b, a term plan can give you a lump sum amount to make up for the lost incom=
+e.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Sec=
+ure Your Parents</strong>: As your parents near retirement, they may start =
+to rely on your income. And so, a term plan will give you peace knowing tha=
+t they'll be financially supported even in your absence.</p><p>=E2=9C=85<st=
+rong style=3D"color:color(var(--darkgrey) l(-5%))">Low Premiums Forever</st=
+rong>: A term plan of =E2=82=B91 crore will cost you much lower premiums at=
+ 25 years than at 35. You can even get a =E2=82=B91 crore cover for as litt=
+le as =E2=82=B910,000 a year if you are young and healthy. Plus, once these=
+ premiums are locked in, they remain the same throughout the term!</p><p>So=
+ don=E2=80=99t delay it! As they say, =E2=80=9CThe best time to buy term in=
+surance was yesterday; the next best time is today.=E2=80=9D</p><p><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F06jf=
+f6%3Fref=3Dfinshots.in/1/0100019689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991=
+ad6-000000/saz2JZks9caLC3bLK3Ygn3RUle4=3D424" rel=3D"nofollow" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none">Click here to book a FREE call</a>=C2=A0with Ditto Insurance=E2=80=99=
+s certified advisors and get your personalised term insurance guidance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019689ec72fd-59ea6f53-91f2-4c5a-92=
+4c-ad2c5e991ad6-000000/BfvSdIP5AZtPWdvzZcESn2AVcQg=3D424" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019689ec72fd-59ea6f53-91f2-4c5=
+a-924c-ad2c5e991ad6-000000/bDmL2euNlTKeUeDHolg9SFklOTE=3D424" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019689=
+ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/jvk9RhzxSvgE06JUGTjzqns-=
+bvU=3D424" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fffc9c0ba-a280-449a-987f-b17a73e8370e%2F/1/010001=
+9689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/CVtP0aiQ-v5VtsnR_7Mk=
+GnLAkOE=3D424" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9689ec72fd-59ea6f53-91f2-4c5a-924c-ad2c5e991ad6-000000/TkJvdVCIxWZHga3TuTdW=
+OOrVgNg=3D424" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3816970067117371817==--

@@ -1,0 +1,502 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6b11:b0:2da:a698:72cc with SMTP id xl17csp5949693pzb;
+        Sat, 4 Oct 2025 20:38:51 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHYMERm3V4ED0WPlsic6j5gWSkbMc+DmjZORra0DDO9p0BhA7kL/yhUJrcn/jjSmUM8xYCx
+X-Received: by 2002:a05:622a:83:b0:4b5:e7e4:ba74 with SMTP id d75a77b69052e-4e576b22551mr108330051cf.56.1759635530861;
+        Sat, 04 Oct 2025 20:38:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1759635530; cv=none;
+        d=google.com; s=arc-20240605;
+        b=IhTnOZP5xXGwIPIXm61tGg8pgawEs0twGNEp0MOGrcLa1TUoD4eOZ4Bl6GytfRY5/g
+         zmxeeWA8h9dtwb/n2zZxX/ZR5JYDCXcP7Nu9nqlS6s9hLgUJQggAXwR8ARxAbqDLQHVo
+         F4tSoJlxshz2IZ8ypb6IBJfvYM49xLKqEo/WpVbYfg+qn88JAuOwzcDd3DHh+HAXrS42
+         MgCbZNmLdjZkTfeX5NCAFH51aEJM4SnmpKTb/+p8QC0Z+vwnJg0PaSTGS+HaFufSiWDk
+         pA4z813zXpLLGJA4xGvcVWPRIr+upjeY0QzfbihJuvnFI8vCltliT0RAA/CLoPYnE5ZO
+         bBLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=SLG4bqsJ9KGi4qCSkok9YZhxenqfQEd3/wy8nLBgx/8=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=TSfvOkG0M64ON2wHc4Xj1ZzxCAJTEMGnAQ7TDEAz9nyr6OzD0zRttejKgcWGtdtqpG
+         Gl3ZdQcq3aAjjlxAGMv+G3ce4G8wGvyUsEG4X1OL0MosXcDABUn2szu3sun3sN280wSM
+         +jwzeOVSnaxfaKRz0dcn3pOMpMusKurpGarw0DhpSgr1CnAoMihKMyQHmY2FTkwdLYJ5
+         4f+djsIld1yxOXxIE32QfPe+cjil/htA+BzlelNJeOi1rYAqy1oBnrXtrDjUtfyvRNLM
+         1JdAzbCXp+2TeRXnVe/AxXKEjcyZlAZcQEt5v62hM56zWAY/Ff+yTUPs55PDMoGQrK7w
+         c4aw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=swKFYjiu;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=BHY1waO9;
+       spf=pass (google.com: domain of 01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@mailer.finshots.in designates 54.240.11.166 as permitted sender) smtp.mailfrom=01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@mailer.finshots.in
+Return-Path: <01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@mailer.finshots.in>
+Received: from a11-166.smtp-out.amazonses.com (a11-166.smtp-out.amazonses.com. [54.240.11.166])
+        by mx.google.com with ESMTPS id d75a77b69052e-4e55d9a21f2si47710551cf.921.2025.10.04.20.38.50
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 04 Oct 2025 20:38:50 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@mailer.finshots.in designates 54.240.11.166 as permitted sender) client-ip=54.240.11.166;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=swKFYjiu;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=BHY1waO9;
+       spf=pass (google.com: domain of 01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@mailer.finshots.in designates 54.240.11.166 as permitted sender) smtp.mailfrom=01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1759635530;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=zMT68PZYaHv28hrVkJAHTpt8+GIXfIMgBONJ7COBzj4=;
+	b=swKFYjiuN/tagOnQvugVHTgWw3ewoCIxCTEL7aEi8rT9tpJeOxK1A/MtY1kRK9gi
+	Hl8e2o3hVwBROo7VsHvZtAlFTytCnOysI3O1Tr+/JNM7qZkWsESfZ+Ji9LXa1HSfr8D
+	e4EKlgNhWX0couet7sxC2DHGoqiN5jMEfNKWBWiU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1759635530;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=zMT68PZYaHv28hrVkJAHTpt8+GIXfIMgBONJ7COBzj4=;
+	b=BHY1waO9RYUr1uJvtj7pg3vEHvKE1EpvaJKSIvwdQvZsnV5aVFTjTsOR89Q7qfYA
+	x9bQ7kvA0amv91AF9UyR8yMxnAGmmVAS6KQiWu1UZRniqhzqRXwoxAOSgDWM+AR+hOo
+	VE+owXQ2xttpSxlYxv9vAoE7YZ+CWoOPBJqvkr1Q=
+Content-Type: multipart/alternative;
+ boundary="===============6844266520807882558=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?b?8J+Ns0lzYWJnb2wgcHJvYmxlbXMsIEZhdCBCZWFyIFdlZWssIGFuZCBtb3JlLi4u?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 5 Oct 2025 03:38:50 +0000
+Message-ID: <01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.10.05-54.240.11.166
+
+--===============6844266520807882558==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+Every October in Alaska, the internet goes wild… because of bears. Yes, bears. And it’s all for the crown of biggest, fluffiest bear of the year.
+
+Winter is coming, and these guys need to bulk up for months of hibernation. But humans turned it into a fun contest where anyone, anywhere, can vote for their favourite “hibernator”.
+
+At Katmai National Park, the bear with the most votes wins Fat Bear Week. Over a million votes pour in from 100+ countries, all watching live on hidden bear cams.
+
+What started in 2014 as a way to teach people about bears has now become a global online tradition. Ranger Mike Fitz remembers spotting a fan post two photos of the same bear — one in June and one in September. And the difference was jaw-dropping. Inspired, rangers hosted the first official Fat Bear Week in 2015. A decade later, it’s still going strong.
+
+But Katmai isn’t just about the competition. The park is home to over 2,200 bears, more than anywhere else in the world, and it’s packed with sockeye salmon — the secret to these bears growing massive for the long winter ahead.
+
+Now you might wonder why it’s a voting contest and not based on size or weight. Well… have you ever heard of anyone convincing a wild bear to step on a scale? Me neither. So yeah, until that happens, the voting is based on overall roundness and how well each bear has prepared for winter hibernation.
+
+This year’s winner is aptly named Chunk. Despite a broken jaw, he gorged on salmon, bulked up to around 500 kg, and beat 11 other competitors by over 30,000 votes. Beary interesting, eh?
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Soma by Iyer’s Filter Coffee
+
+By the way, we’ve run out of your song suggestions, so we went ahead and picked one ourselves. But we love listening to your picks and sharing them with our readers. So don’t leave us hanging. Send more songs our way!
+
+Now, let’s get cracking.
+
+What caught our eye this week 👀
+
+India’s Isabgol Problem
+
+About 22% of adult Indians suffer from constipation.
+
+Now, that’s not exactly the kind of stat you’d expect us to kick off a Sunny Side Up story with. But we had to, because the solution to India’s constipation problem is stuck in a problem of its own.
+
+Here’s what we mean.
+
+Just yesterday, isabgol processors threatened to stop buying isabgol seeds from farmers starting Monday (October 6th). The reason?
+
+A messy GST confusion that’s been choking their business.
+
+For context, India is the world’s largest producer of psyllium husk, or what we all know as isabgol. It’s basically a soluble fibre made from the seeds of plantago ovata, a herb that grows widely here. Farmers harvest the seeds, processors turn them into husk or powder, and voilà, you get that age-old remedy for digestive troubles.
+
+Rajasthan grows nearly 70% of India’s isabgol crop, while 90% of the processing happens in Gujarat. But what’s even more interesting is that over 90% of this husk doesn’t even stay in India. It’s shipped off to the US, Europe, and Korea, where it’s in huge demand as a dietary fibre supplement and a medicinal laxative. And lately, it’s even caught the fancy of health-conscious youngsters abroad, who see it as a natural substitute (although unproven) for trendy weight loss drugs like Wegovy and Ozempic.
+
+But here’s where the troubles begin. Before GST replaced VAT in 2017, isabgol was exempt from tax. But under GST, only fresh isabgol seeds were exempt. Dried seeds and husk, on the other hand, attracted a 5% levy. The problem though is that the law doesn’t clearly define what “fresh” actually means. And since processors typically buy through APMC markets (regulated marketplaces set up by state governments to ensure farmers get a fair price and aren’t exploited by middlemen) — where it’s tough to certify whether seeds are fresh or dried, they play it safe and just pay GST on everything.
+
+Now, in theory, these GST payments get refunded later. But in practice, the refunds take ages. That means processors end up parking huge sums of money with tax authorities, when these funds could have otherwise kept their factories running smoothly. Add to this the pain of international tariffs that have already slowed export orders, and you can see why cash flow is giving them indigestion.
+
+And that’s why processors are threatening to shut down purchases, which is a huge problem. Because if they don’t buy seeds, the whole chain collapses. Farmers lose buyers, processors won’t run plants, and export orders will decline further. That’s a big deal for a country that dominates the global isabgol market.
+
+So yeah, until processors can “ease the constipation” of their blocked GST refunds, they don’t want to stock up on the very crop that has kept Indians… ahem… regular for decades. Now, it’s up to the government to prescribe the right medicine to fix this regulatory mess.
+
+Infographic 📊
+
+📺What if India abolished all taxes?
+
+Imagine waking up in a tax-free India — no income tax, no GST, no nothing. Sounds like paradise, right?
+
+But what would really happen if all taxes vanished overnight?
+
+In this episode of Finshots TV, we break down the shocking reality of India’s taxation system: how much you truly pay, why the middle class bears the heaviest load, where your money actually goes, and the good and bad of what a tax-free India could look like. Click here to check it out.
+
+Readers Recommend 🗒️
+
+This week, our friend, Bhratesh Agrawal is back with another interesting book recommendation. He recommends reading House of Huawei by Eva Dou.
+
+It’s the untold story of the mysterious family dynasty at the heart of one of China’s most powerful companies, Huawei.
+
+Bhratesh says:
+
+The story of Ren Zhengfei and Huawei exposes the human face of China’s modern security state and gets to the heart of the central questions of the US-China trade war: How did these fast-growing Chinese companies emerge? Who really controls them? And what does China’s expanding surveillance web mean for the Chinese people, and for the rest of the world?
+
+Thanks for the rec, Bhratesh!
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message at morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============6844266520807882558==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+9b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/YncmY-9oAZU1qRyxkFfqC=
+OsNQ8A=3D446"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8D=B3Isabgol problems, Fat Bear Week, and more...</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/10/isabgol.jpg=
+" alt=3D"=F0=9F=8D=B3Isabgol problems, Fat Bear Week, and more... | Finshot=
+s Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>Every October in Alaska, the internet goes wil=
+d=E2=80=A6 because of bears. Yes, bears. And it=E2=80=99s all for the crown=
+ of biggest, fluffiest bear of the year.</p><p>Winter is coming, and these =
+guys need to bulk up for months of hibernation. But humans turned it into a=
+ fun contest where anyone, anywhere, can vote for their favourite =E2=80=9C=
+hibernator=E2=80=9D.</p><p>At Katmai National Park, the bear with the most =
+votes wins <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fexplore.org%2Ffat-bear-week/1/01000199b2736255-537fb87b-5fba-413c-a0f4-2=
+5d4d73c3e3f-000000/DBlyHsbehWfpA5SPu7bHPfPU6Xo=3D446" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Fat=
+ Bear Week</a>. Over a million votes pour in from 100+ countries, all watch=
+ing live on hidden bear cams.</p><p>What started in 2014 as a way to teach =
+people about bears has now become a global online tradition. Ranger Mike Fi=
+tz remembers spotting a fan post two photos of the same bear =E2=80=94 one =
+in June and one in September. And the difference was jaw-dropping. Inspired=
+, rangers hosted the first official Fat Bear Week in 2015. A decade later, =
+it=E2=80=99s still going strong.</p><p>But Katmai isn=E2=80=99t just about =
+the competition. The park is home to <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.nps.gov%2Fkatm%2Fplanyourvisit%2Fbear-safe=
+ty-in-katmai.htm/1/01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-00=
+0000/xsTwOrrSXxnwsRu52gJZv4TeAJU=3D446" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none">over 2,200 bears<=
+/a>, more than anywhere else in the world, and it=E2=80=99s packed with soc=
+keye salmon =E2=80=94 the secret to these bears growing massive for the lon=
+g winter ahead.</p><p>Now you might wonder why it=E2=80=99s a voting contes=
+t and not based on size or weight. Well=E2=80=A6 have you ever heard of any=
+one convincing a wild bear to step on a scale? Me neither. So yeah, until t=
+hat happens, the voting is based on overall roundness and how well each bea=
+r has prepared for winter hibernation.</p><p>This year=E2=80=99s winner is =
+aptly named <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fexplore.org%2Ffat-bear-week%23h_1595581856781725979432401/1/01000199b27=
+36255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/MY3NZO2Wama_L9UokBEcR3uyP=
+ME=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">Chunk</a>. Despite a broken jaw, he gorged on s=
+almon, bulked up to around <a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.bbc.com%2Fnews%2Farticles%2Fcy8r2ej4m0ro/1/01000199b=
+2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/lFBu9Ke-pBzx7CjDRLAcVoC=
+SMds=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">500 kg</a>, and beat 11 other competitors by =
+over 30,000 votes. Beary interesting, eh?</p><p><strong style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">Here=E2=80=99s a soundtrack to put you in the mo=
+od =F0=9F=8E=B5</strong></p><p><a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3D23sF5oabeoA/1/01000199=
+b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/5LHImT7aGCda9777q28y0h=
+5rNL4=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">Soma</a> by Iyer=E2=80=99s Filter Coffee</p>=
+<p>By the way, we=E2=80=99ve run out of your song suggestions, so we went a=
+head and picked one ourselves. But we love listening to your picks and shar=
+ing them with our readers. So don=E2=80=99t leave us hanging. Send more son=
+gs our way!</p><p>Now, let=E2=80=99s get cracking.</p><p><strong style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">What caught our eye this week =F0=9F=91=
+=80</strong></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">India=
+=E2=80=99s Isabgol Problem</em></p><p>About <a href=3D"https://rn619dmj.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fwww.abbott.in%2Fmedia-center%2Fpress-re=
+leases%2Findian-adults-suffer-from-constipation.html/1/01000199b2736255-537=
+fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/OFFfYB7Wh7aqa_BH4WQ9ylHs8Dk=3D446"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>22%</u></a> of adult Indians suffer from constipation=
+.</p><p>Now, that=E2=80=99s not exactly the kind of stat you=E2=80=99d expe=
+ct us to kick off a <em style=3D"color:color(var(--darkgrey) l(-5%))">Sunny=
+ Side Up</em> story with. But we had to, because the solution to India=E2=
+=80=99s constipation problem is stuck in a problem of its own.</p><p>Here=
+=E2=80=99s what we mean.</p><p>Just yesterday, isabgol processors threatene=
+d to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feco=
+nomictimes.indiatimes.com%2Findustry%2Fhealthcare%2Fbiotech%2Fhealthcare%2F=
+isabgol-processors-threaten-to-halt-purchases-from-october-6-over-gst%2Fart=
+icleshow%2F124297736.cms%3Ffrom=3Dmdr/1/01000199b2736255-537fb87b-5fba-413c=
+-a0f4-25d4d73c3e3f-000000/iGlEteg3d7Z9xI7EZcjocIAHpqo=3D446" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"><u>stop buying isabgol seeds</u></a> from farmers starting Monday (Octo=
+ber 6th). The reason?</p><p>A messy GST confusion that=E2=80=99s been choki=
+ng their business.</p><p>For context, India is the world=E2=80=99s largest =
+producer of psyllium husk, or what we all know as isabgol. It=E2=80=99s bas=
+ically a soluble fibre made from the seeds of plantago ovata, a herb that g=
+rows widely here. Farmers harvest the seeds, processors turn them into husk=
+ or powder, and voil=C3=A0, you get that age-old remedy for digestive troub=
+les.</p><p>Rajasthan grows nearly 70% of India=E2=80=99s isabgol crop, whil=
+e 90% of the processing happens in Gujarat. But what=E2=80=99s even more in=
+teresting is that <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ftimesofindia.indiatimes.com%2Findia%2Fisabgol-a-medicinal-crop-gr=
+own-in-gujarat-is-americas-popular-choice%2Farticleshow%2F102955028.cms/1/0=
+1000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/rFcMzyKMZqgoXJA=
+S5uXP1TrLMAM=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><u>over 90%</u></a> of this husk does=
+n=E2=80=99t even stay in India. It=E2=80=99s shipped off to the US, Europe,=
+ and Korea, where it=E2=80=99s in huge demand as a dietary fibre supplement=
+ and a medicinal laxative. And lately, it=E2=80=99s even caught the fancy o=
+f health-conscious youngsters abroad, who see it as a <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.cosmopolitan.in%2Flife%2F=
+features%2Fstory%2Findian-household-staple-psyllium-husk-natural-substitute=
+-ozempic-691277-2023-09-27/1/01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d=
+73c3e3f-000000/c6XxC7fgvCrMGZSAFhZgrjHYGMo=3D446" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>natu=
+ral substitute</u></a> (although unproven) for trendy weight loss drugs lik=
+e <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinsho=
+ts.in%2Farchive%2Fcan-india-afford-the-weight-loss-and-diabetes-drug-revolu=
+tion%2F/1/01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/K1cL=
+-ehK_UAQeCWEMcVHExMLM_U=3D446" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>Wegovy and Ozempic</u><=
+/a>.</p><p>But here=E2=80=99s where the troubles begin. Before GST replaced=
+ VAT in 2017, isabgol was exempt from tax. But under GST, only fresh isabgo=
+l seeds were exempt. Dried seeds and husk, on the other hand, attracted a 5=
+% levy. The problem though is that the law doesn=E2=80=99t clearly define w=
+hat =E2=80=9Cfresh=E2=80=9D actually means. And since processors typically =
+buy through APMC markets (regulated marketplaces set up by state government=
+s to ensure farmers get a fair price and aren=E2=80=99t exploited by middle=
+men) =E2=80=94 where it=E2=80=99s tough to certify whether seeds are fresh =
+or dried, they play it safe and just pay GST on everything.</p><p>Now, in t=
+heory, these GST payments get refunded later. But in practice, the refunds =
+take ages. That means processors end up parking huge sums of money with tax=
+ authorities, when these funds could have otherwise kept their factories ru=
+nning smoothly. Add to this the pain of international tariffs that have alr=
+eady slowed export orders, and you can see why cash flow is giving them ind=
+igestion.</p><p>And that=E2=80=99s why processors are threatening to shut d=
+own purchases, which is a huge problem. Because if they don=E2=80=99t buy s=
+eeds, the whole chain collapses. Farmers lose buyers, processors won=E2=80=
+=99t run plants, and export orders will decline further. That=E2=80=99s a b=
+ig deal for a country that dominates the global isabgol market.</p><p>So ye=
+ah, until processors can =E2=80=9Cease the constipation=E2=80=9D of their b=
+locked GST refunds, they don=E2=80=99t want to stock up on the very crop th=
+at has kept Indians=E2=80=A6 ahem=E2=80=A6 regular for decades. Now, it=E2=
+=80=99s up to the government to prescribe the right medicine to fix this re=
+gulatory mess.</p><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">=
+Infographic =F0=9F=93=8A</strong></p><figure class=3D"kg-card kg-image-card=
+"><img src=3D"https://cdn.finshots.app/images/2025/10/Image_20251004_131223=
+_828.jpeg" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1024" heig=
+ht=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto; max-wid=
+th:700px"></figure><p><strong style=3D"color:color(var(--darkgrey) l(-5%))"=
+>=F0=9F=93=BAWhat if India abolished all taxes?</strong></p><figure class=
+=3D"kg-card kg-image-card"><a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fyoutu.be%2FZ3MsrkqRBCs/1/01000199b2736255-537fb87b-5fba-=
+413c-a0f4-25d4d73c3e3f-000000/Jt3wm8tsyolVkfrWRD0d1ANvlwM=3D446"><img src=
+=3D"https://cdn.finshots.app/images/2025/10/Image_20251004_142331_233.jpeg"=
+ class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"1920" height=3D"auto=
+" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px">=
+</a></figure><p>Imagine waking up in a tax-free India =E2=80=94 no income t=
+ax, no GST, no nothing. Sounds like paradise, right?</p><p>But what would r=
+eally happen if all taxes vanished overnight?</p><p>In this episode of Fins=
+hots TV, we break down the shocking reality of India=E2=80=99s taxation sys=
+tem: how much you truly pay, why the middle class bears the heaviest load, =
+where your money actually goes, and the good and bad of what a tax-free Ind=
+ia could look like. <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fyoutu.be%2FZ3MsrkqRBCs/2/01000199b2736255-537fb87b-5fba-413c-a0=
+f4-25d4d73c3e3f-000000/ETfVyCDkwcmBCRBeS4i3gMOsbmQ=3D446" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>Click here=C2=A0to check it out</a>.</p><p><strong style=3D"color:color(va=
+r(--darkgrey) l(-5%))">Readers Recommend =F0=9F=97=92=EF=B8=8F</strong></p>=
+<p>This week, our friend, Bhratesh Agrawal is back with another interesting=
+ book recommendation. He recommends reading=C2=A0<a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F=
+214490408-house-of-huawei/1/01000199b2736255-537fb87b-5fba-413c-a0f4-25d4d7=
+3c3e3f-000000/8pExCnRxaEqjikK1yeYD8yVwrOQ=3D446" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">House of=
+ Huawei</a> by Eva Dou.</p><p>It=E2=80=99s the untold story of the mysterio=
+us family dynasty at the heart of one of China=E2=80=99s most powerful comp=
+anies, Huawei.</p><p>Bhratesh says:</p><blockquote style=3D"border-left:#3e=
+b0ef 3px solid; margin:0 0 1.5em; padding:0 1.5em"><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">The story of Ren Zhengfei and Huawei exposes the =
+human face of China=E2=80=99s modern security state and gets to the heart o=
+f the central questions of the US-China trade war: How did these fast-growi=
+ng Chinese companies emerge? Who really controls them? And what does China=
+=E2=80=99s expanding surveillance web mean for the Chinese people, and for =
+the rest of the world?</em></blockquote><p>Thanks for the rec, Bhratesh!</p=
+><p>That=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!=
+</p><p>Until then, send us your book, music, business movies, documentaries=
+ or podcast recommendations. We=E2=80=99ll feature them in the newsletter! =
+Also, don=E2=80=99t forget to tell us what you thought of today's edition. =
+Just hit reply to this email (or if you=E2=80=99re reading this on the web,=
+ drop us a message at=C2=A0<a href=3D"mailto:morning@finshots.in" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>morning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p=
+><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget =
+to share this edition on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%252=
+0Side%2520Up%2520edition%2520where%2520we%2520talk%2520about%2520India's%25=
+20isabgol%2520trouble%252C%2520a%2520bear%2520named%2520Chunk%2520and%2520m=
+ore.%2520https%253A%252F%252Fditto.sh%252Fsok8zn/1/01000199b2736255-537fb87=
+b-5fba-413c-a0f4-25d4d73c3e3f-000000/tPFC5IDOBjdMXklvWDNwNMj2gpc=3D446" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</=
+em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=C2=A0</em><a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.c=
+om%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fvtm7hq/1/010=
+00199b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/2gtCXdf9FEeJ7HvL3=
+jJd81kWXMU=3D446" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2F=
+e7tqhb%26via=3Dfinshots%26text=3DA%2520Sunny%2520Side%2520Up%2520edition%25=
+20where%2520we%2520talk%2520about%2520India's%2520isabgol%2520trouble%252C%=
+2520a%2520bear%2520named%2520Chunk%2520and%2520more./1/01000199b2736255-537=
+fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/3IQKB9Zr5VXjk3M0diNHA2_j_G4=3D446"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em>=
+</a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000199b2736255-537fb87b-5fba-413c-a0=
+f4-25d4d73c3e3f-000000/FmT8GzfFtx_nyFV2B-QXjQs-V7c=3D446" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000199b2736255-537fb87b-5fba-413=
+c-a0f4-25d4d73c3e3f-000000/LEvbmbL535VnUBqsga5rX-I-h6U=3D446" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000199b2=
+736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/AhlCMgL9LjFo3SczSJ5ml-Cn=
+urA=3D446" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F29074e56-3ae5-4fcb-9c14-662b451c5ea1%2F/1/010001=
+99b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/r7KfDoiqeTg89MBd5xGt=
+kND2Vew=3D446" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+99b2736255-537fb87b-5fba-413c-a0f4-25d4d73c3e3f-000000/hGFFhP3Ct9oDeIKwCEdB=
+qUSRV9M=3D446" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============6844266520807882558==--

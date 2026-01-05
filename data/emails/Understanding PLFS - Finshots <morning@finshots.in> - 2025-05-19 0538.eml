@@ -1,0 +1,519 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:9ccb:b0:218:386f:fb9d with SMTP id un11csp88307pzb;
+        Sun, 18 May 2025 20:38:08 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFCAfxrSyo7cp/r1+1wSC4ZicvkCdlj61eWBo7721ueqT0JKtCTadE/VSt32SlDK5YYRzPW
+X-Received: by 2002:a05:622a:1f11:b0:494:adc6:2382 with SMTP id d75a77b69052e-494b075a7a2mr181007211cf.8.1747625888648;
+        Sun, 18 May 2025 20:38:08 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1747625888; cv=none;
+        d=google.com; s=arc-20240605;
+        b=lMsidmX1s83hWgK2C630k14Uo2JdJL7M6BhI8cbgWOHHGgkjiDShFQY2ryYtSSWrIE
+         aUm7MSk/2NbdGKXCby1zSd84LKRSFuWlwjbTR3f/WtYxX6NTE8Rzcc7WQCkpxA/Je+yT
+         CD0r2aP3riXLiMh8UQ0DGCSfQo4ZB+uW7aJyTJ999vfOWLZQpQkRjHAPeny/u2wUzzWd
+         EcSZLx1lnqMGe3GNwLHU8MgLZYcEbK6IjZJ1w6yCXyvFERm7nmRPEbc8m1IYXUlINmtK
+         hPsA/jDCewZHaSLZVUXVvOvjL+thTL20oliwkdEOkw+HXgPG0EZBwj/cdXItiUFP7/Dm
+         ou+A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=boHY0Mrai8fxaHo1c1IuaXZRR1oyKjdlhgx+eZk0dUk=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=PjJGgfyvoMCkPuflQ1pHwaHUP7tQ6JjO11sE6p8qIKw3x87X9xBgID/U2m2FOGZpsW
+         76iy99aSXPxiMXYPIEbDcvOWFjayTiWcgUP/tuM5Jr0tQWMLDrYlamj/tvD4BkmgiYZ4
+         RIWVLGUfDDWz+jg4R+LFKpbc4FPaygPyY0gWhi3eo7nGA3mM9tOZmlQ2mGQDasyVYNN/
+         tf6wseuhlJtPG9ZHdq6jW7XZS0zK8Cd6v8WUtUSBRw9dO1ZBe1yJ+TS0czcmtxaw4kmv
+         0LRHpvE5bAkHXgefRuDupNbvfBXxTLgLCvZgMeFVoE0JJhAdTUQ1t6/TxYeVnNQpulKS
+         duZQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=iGOKft6O;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=G3WCc5tK;
+       spf=pass (google.com: domain of 01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) smtp.mailfrom=01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@mailer.finshots.in
+Return-Path: <01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@mailer.finshots.in>
+Received: from a11-60.smtp-out.amazonses.com (a11-60.smtp-out.amazonses.com. [54.240.11.60])
+        by mx.google.com with ESMTPS id d75a77b69052e-494ae592c06si76350101cf.482.2025.05.18.20.38.08
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 18 May 2025 20:38:08 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) client-ip=54.240.11.60;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=iGOKft6O;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=G3WCc5tK;
+       spf=pass (google.com: domain of 01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) smtp.mailfrom=01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1747625888;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=BnrHpFUA0juAUUu2VOULp11Ab/XplKLqXTJyhuv2GLo=;
+	b=iGOKft6OCD1P6z2li8McOEMddjTWcg4VtymtCAYLlsyVCQJbjMLx9AV0l3snls9K
+	CHRoPVs1iviIxZODhXV5Y8c2Y61v9mvDYUFjoygQiOBb3CKDgmKSf46jmHo3yW5QozS
+	Gpb2Tveu/hp8PDgjFdZuYaEXeP+ThFUV5Kv/7s2s=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1747625888;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=BnrHpFUA0juAUUu2VOULp11Ab/XplKLqXTJyhuv2GLo=;
+	b=G3WCc5tKmgMlecbNY51EQJ7d4JoyT50rCfYDHY9eC8000eciPyz2NyrvKfiiaRsq
+	L49m4iMwePCslQCOD/7/+79hR5Qd1nPPBYZDHB/54bbD7tRDeDJWRvwNJVrZ8F+SKsF
+	3tX8iijxJm/hYrwjIxp32/1RFMIaYvwL9fMHvrPQ=
+Content-Type: multipart/alternative;
+ boundary="===============0097181975729373745=="
+MIME-Version: 1.0
+Subject: Understanding PLFS
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 19 May 2025 03:38:08 +0000
+Message-ID: <01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.05.19-54.240.11.60
+
+--===============0097181975729373745==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down India’s Periodic Labour Force Survey (PLFS). Yup, that’s it!
+
+But here’s a quick side note before we begin. If you love finance and have a knack for storytelling, this is your chance to join Finshots. We simplify business and finance for 5,00,000+ readers every day, and now, we’re looking for someone who can break down market trends, economic policies and business stories into crisp, engaging reads. If this sounds like you, or you know someone who’d be perfect for the role, apply here or share it with them.
+
+Now onto today’s story.
+
+
+The Story
+
+Imagine writing your grocery list only once a year.
+
+You’d probably run out of tomatoes in March, forget sugar in July and end up hoarding too much rice by December. It’s chaotic, unpredictable, and honestly, just not the best way to plan a kitchen.
+
+Well, that’s kind of how India’s old job data system worked — the one known as the Periodic Labour Force Survey or PLFS.
+
+For the uninitiated, PLFS is the main survey that tells us how Indians are working. Whether they’re employed, unemployed or actively looking for work. It was launched in 2017 and would show up five times a year: four quarterly reports with data only for urban areas, and one annual report combining both rural and urban data.
+
+But it had some serious flaws.
+
+For starters, it leaned heavily towards cities, leaving rural India, home to nearly 65% of the population, largely in the shadows. No rural data in quarterly reports meant that seasonal employment patterns, underemployment and migration in villages weren’t captured well.
+
+Then there was the odd timing. The annual report tracked data from July of one year to June of the next. Not only did this make India’s labour data look out of sync with most global datasets, but it also made it tough to make international comparisons or update global databases on time.
+
+And let’s talk about size. The earlier survey covered about 7,000 villages and 6,000 urban blocks. That’s simply not enough to get a reliable read at the district level, especially in big, diverse states.
+
+And all these limitations meant one thing. We didn’t have a clear, real-time picture of how rural India was working or not working.
+
+So in January 2025, the government decided it was time for an upgrade. From April 2025, it rolled out a revamped PLFS.
+
+The idea? 
+
+Start capturing monthly employment data across both cities and villages, bring rural areas into the quarterly fold and still retain the annual report for long-term trends.
+
+And they didn’t stop there. The sample size got a massive boost, jumping from around 13,000 locations to nearly 22,700. That’s a leap from 1 lakh households to 2.72 lakh. In short, the data just got a lot more representative.
+
+They also gave the survey a new structure. Earlier, in cities, selected households were visited four times a year — once every three months. So if you were surveyed in January, you’d see surveyors again in April, July and October. This setup, known as the quarterly rotational panel, ensured that 75% of the households stayed the same between two quarters, giving some sense of continuity. But rural households got just one visit a year. No revisits, no quarterly check-ins, no updates. This meant that rural job patterns stayed fuzzy and anything seasonal slipped through the cracks.
+
+The new design fixes that.
+
+Now, both rural and urban households are surveyed once a month for four months. Every month, 75% of the households remain the same, creating a smoother month-to-month picture. And 50% of them stay the same across quarters too.
+
+It’s like switching from an annual grocery list to checking your pantry every week for better planning. You know exactly when things are running low and where to restock.
+
+There’s more. They’ve also added a few thoughtful questions like how much land a household owns or leases, whether there’s rental or pension income and what kind of vocational training people have had. It’s richer, deeper data that helps fill in the gaps.
+
+But why does all this matter, you ask?
+
+Let’s look at April’s monthly data that was released a few days ago to understand that.
+
+First up, we have the Labour Force Participation Rate (LFPR) or the share of people who are working or want to work. In in a typical week of April 2025, that number stood at 56% for the country overall. If you zoom in, rural areas did slightly better at 58%, while urban areas lagged behind at 51%.
+
+If you split this by gender, the gap becomes clearer. Among men, nearly three out of four were in the labour force. But for women, it was a different story. In villages, just 38% were working, with urban women faring worse.
+
+Next comes the Worker Population Ratio (WPR) or the share of people who are actually working. It stood at 53% overall in April. That’s 55% in villages and 47% in urban areas. And when you look at women specifically, the numbers drop even more. Only 37% of rural women and just 24% of urban women were working, which pulls the overall female employment rate down to 33%.
+
+Finally, there’s the Unemployment Rate (UR) or the percentage of people who were jobless but actively looking for work. In April, that number was 5%. So roughly one in every twenty people looking for a job didn’t find one.
+
+But zoom into urban areas and you’ll see the real problem. Urban female unemployment was at 9%, while for men it was 6%. This is where monthly PLFS data can make a real difference. Because now, instead of waiting a year to spot trouble, policymakers can respond in real time.
+
+Take urban women’s employment, for instance. The data clearly shows that they face higher joblessness and lower participation rates. With fresh insights every month, the government can quickly tweak or launch programmes aimed at them. Be it skill development, entrepreneurship support or even safer public transport options to make commuting to work easier.
+
+They could even revisit old schemes like Mahila Shakti Kendra. For context, it was launched in 2017 to empower women and connect them to welfare services. But the scheme fizzled out because barely anyone knew it existed. A NITI Aayog study even found that only 13% of people surveyed had even heard of it.
+
+Which means that monthly PLFS can help identify where such schemes failed and where they can be revived and how.
+
+The same applies to schemes like STEP (Support to Training and Employment Programme for Women). With monthly data, the government could refocus efforts on urban areas and sectors where women’s participation is lowest and track progress almost instantly.
+
+It also shines a light on another pressing concern — youth unemployment. April’s data shows that 14% of young people are jobless. For young urban women, that number shoots up to 24%.
+
+That’s huge. And it opens the door to targeting programmes like Skill India Mission more effectively. The government can now double down on urban youth training, market-linked courses, apprenticeships and job fairs, which of course it’s already doing. Initiatives like the National Apprenticeship Promotion Scheme (NAPS) or PM Kaushal Vikas Yojana (PMKVY) can be tailored to the cities and sectors that need them the most and tracked in record time.
+
+Even MGNREGA could benefit. While rural LFPR and WPR are higher than in urban areas, rural youth unemployment still hovers at 12%. With monthly data, the government could increase workdays during job slumps, add new types of projects or support young people in starting agri-businesses.
+
+Basically, monthly PLFS could be a game changer if used well.
+
+It tells us who needs work, where and when. It allows the government to move from reactive to proactive. And takes the guesswork out of policy and brings in real-time evidence.
+
+The only limitation?
+
+Since the entire method has been revamped, comparing these new monthly numbers with older annual reports isn’t a neat apples-to-apples deal. That’s something we’ll have to live with, for now.
+
+But all said and done, it’s still a leap forward.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+75% of Indians are NOT covered by Life Insurance!
+
+Don’t be a part of the herd — take the first step and lead the way.
+
+A term life insurance plan offers a crucial safety net for your loved ones, ensuring they’ll be financially supported even in your absence.
+
+Book a FREE call with Ditto to learn more about term life insurance and find the best plan for you and your family.
+--===============0097181975729373745==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+6e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/RC8bCFnEAOQcciorp53X8=
+AYzhBc=3D426"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Understanding PLFS</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/05/labour-forc=
+e-survey.jpg" alt=3D"Understanding PLFS | Finshots Daily Newsletter" style=
+=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down India=E2=80=99s Periodic Labour Force Surve=
+y (PLFS). Yup, that=E2=80=99s it!</em></p><p><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">But here=E2=80=99s a quick side note before we begin. I=
+f you love finance and have a knack for storytelling, this is your chance t=
+o join Finshots. We simplify business and finance for 5,00,000+ readers eve=
+ry day, and now, we=E2=80=99re looking for someone who can break down marke=
+t trends, economic policies and business stories into crisp, engaging reads=
+. If this sounds like you, or you know someone who=E2=80=99d be perfect for=
+ the role,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fjoinditto.freshteam.com%2Fjobs%2FQ8NLuVui6Odo%2Ffinancial-writ=
+er%3Fref=3Dfinshots.in/1/01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7=
+292-000000/9cAZQ317fHKuDN-YxB5b206K548=3D426" rel=3D"noreferrer" style=3D"-=
+webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoratio=
+n:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"><u>apply here</u>=
+</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0or share i=
+t with them.</em></p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">N=
+ow onto today=E2=80=99s story.</em></p><hr style=3D"border:0; border-top:1p=
+x solid #e3e9ed; display:block; height:1px; padding:0; position:relative; w=
+idth:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story</=
+h3><p>Imagine writing your grocery list only once a year.</p><p>You=E2=80=
+=99d probably run out of tomatoes in March, forget sugar in July and end up=
+ hoarding too much rice by December. It=E2=80=99s chaotic, unpredictable, a=
+nd honestly, just not the best way to plan a kitchen.</p><p>Well, that=E2=
+=80=99s kind of how India=E2=80=99s old job data system worked =E2=80=94 th=
+e one known as the Periodic Labour Force Survey or PLFS.</p><p>For the unin=
+itiated, PLFS is the main survey that tells us how Indians are working. Whe=
+ther they=E2=80=99re employed, unemployed or actively looking for work. It =
+was launched in 2017 and would show up five times a year: four quarterly re=
+ports with data only for urban areas, and one annual report combining both =
+rural and urban data.</p><p>But it had some serious flaws.</p><p>For starte=
+rs, it leaned heavily towards cities, leaving rural India, home to nearly 6=
+5% of the population, largely in the shadows. No rural data in quarterly re=
+ports meant that seasonal employment patterns, underemployment and migratio=
+n in villages weren=E2=80=99t captured well.</p><p>Then there was the odd t=
+iming. The annual report tracked data from July of one year to June of the =
+next. Not only did this make India=E2=80=99s labour data look out of sync w=
+ith most global datasets, but it also made it tough to make international c=
+omparisons or update global databases on time.</p><p>And let=E2=80=99s talk=
+ about size. The <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.mospi.gov.in%2Fsites%2Fdefault%2Ffiles%2Fpublication_reports%2=
+FAnnualReport_PLFS2023-24L2.pdf/1/01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-=
+e17bff3b7292-000000/zUsms_6_g9n627CnXAkV_owbYFw=3D426" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u=
+>earlier survey</u></a> covered about 7,000 villages and 6,000 urban blocks=
+. That=E2=80=99s simply not enough to get a reliable read at the district l=
+evel, especially in big, diverse states.</p><p>And all these limitations me=
+ant one thing. We didn=E2=80=99t have a clear, real-time picture of how rur=
+al India was working or not working.</p><p>So in January 2025, the governme=
+nt decided it was time for an upgrade. From April 2025, it <a href=3D"https=
+://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fmospi.gov.in%2Fsites%2Fd=
+efault%2Ffiles%2Fpublication_reports%2FPLFS_changes_in_2025_Final.pdf/1/010=
+00196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/V0oT9HOIir2urJ-k2=
+SFA3ic1sRY=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>rolled out a revamped PLFS</u></a>.<=
+/p><p>The idea?=C2=A0</p><p>Start capturing monthly employment data across =
+both cities and villages, bring rural areas into the quarterly fold and sti=
+ll retain the annual report for long-term trends.</p><p>And they didn=E2=80=
+=99t stop there. The sample size got a massive boost, jumping from around 1=
+3,000 locations to nearly 22,700. That=E2=80=99s a leap from 1 lakh househo=
+lds to 2.72 lakh. In short, the data just got a lot more representative.</p=
+><p>They also gave the survey a new structure. Earlier, in cities, selected=
+ households were visited four times a year =E2=80=94 once every three month=
+s. So if you were surveyed in January, you=E2=80=99d see surveyors again in=
+ April, July and October. This setup, known as the quarterly rotational pan=
+el, ensured that 75% of the households stayed the same between two quarters=
+, giving some sense of continuity. But rural households got just one visit =
+a year. No revisits, no quarterly check-ins, no updates. This meant that ru=
+ral job patterns stayed fuzzy and anything seasonal slipped through the cra=
+cks.</p><p>The new design fixes that.</p><p>Now, both rural and urban house=
+holds are surveyed once a month for four months. Every month, 75% of the ho=
+useholds remain the same, creating a smoother month-to-month picture. And 5=
+0% of them stay the same across quarters too.</p><p>It=E2=80=99s like switc=
+hing from an annual grocery list to checking your pantry every week for bet=
+ter planning. You know exactly when things are running low and where to res=
+tock.</p><p>There=E2=80=99s more. They=E2=80=99ve also added a few thoughtf=
+ul questions like how much land a household owns or leases, whether there=
+=E2=80=99s rental or pension income and what kind of vocational training pe=
+ople have had. It=E2=80=99s richer, deeper data that helps fill in the gaps=
+.</p><p>But why does all this matter, you ask?</p><p>Let=E2=80=99s look at =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fmospi.go=
+v.in%2Fsites%2Fdefault%2Ffiles%2Fpress_release%2FPress_note_MB01_Monthly_bu=
+lletin_Final.pdf/1/01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-00=
+0000/pHd7v1zmcGGDK2yyI1smo8XRl4E=3D426" style=3D"-webkit-text-decoration:no=
+ne; color:#299FF2; font-weight:500; text-decoration:none"><u>April=E2=80=99=
+s monthly data</u></a> that was released a few days ago to understand that.=
+</p><p>First up, we have the Labour Force Participation Rate (LFPR) or the =
+share of people who are working or want to work. In in a typical week of Ap=
+ril 2025, that number stood at 56% for the country overall. If you zoom in,=
+ rural areas did slightly better at 58%, while urban areas lagged behind at=
+ 51%.</p><p>If you split this by gender, the gap becomes clearer. Among men=
+, nearly three out of four were in the labour force. But for women, it was =
+a different story. In villages, just 38% were working, with urban women far=
+ing worse.</p><p>Next comes the Worker Population Ratio (WPR) or the share =
+of people who are actually working. It stood at 53% overall in April. That=
+=E2=80=99s 55% in villages and 47% in urban areas. And when you look at wom=
+en specifically, the numbers drop even more. Only 37% of rural women and ju=
+st 24% of urban women were working, which pulls the overall female employme=
+nt rate down to 33%.</p><p>Finally, there=E2=80=99s the Unemployment Rate (=
+UR) or the percentage of people who were jobless but actively looking for w=
+ork. In April, that number was 5%. So roughly one in every twenty people lo=
+oking for a job didn=E2=80=99t find one.</p><figure class=3D"kg-card kg-ima=
+ge-card kg-card-hascaption"><img src=3D"https://cdn.finshots.app/images/202=
+5/05/PLFS-Data.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"6=
+35" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto;=
+ max-width:700px"><figcaption style=3D"font-size:0.8em"><span style=3D"whit=
+e-space: pre-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fmospi.gov.in%2Fsites%2Fdefault%2Ffiles%2Fpress_r=
+elease%2FPress_note_MB01_Monthly_bulletin_Final.pdf/2/01000196e69ec9a2-4b97=
+79bc-d76d-4e4d-9372-e17bff3b7292-000000/5tgYKPvY7Rkf_IcXFyOeYorVIs8=3D426">=
+<u><span class=3D"underline" style=3D"white-space: pre-wrap;">PLFS Monthly =
+Bulletin April 2025</span></u></a></figcaption></figure><p>But zoom into ur=
+ban areas and you=E2=80=99ll see the real problem. Urban female unemploymen=
+t was at 9%, while for men it was 6%. This is where monthly PLFS data can m=
+ake a real difference. Because now, instead of waiting a year to spot troub=
+le, policymakers can respond in real time.</p><p>Take urban women=E2=80=99s=
+ employment, for instance. The data clearly shows that they face higher job=
+lessness and lower participation rates. With fresh insights every month, th=
+e government can quickly tweak or launch programmes aimed at them. Be it sk=
+ill development, entrepreneurship support or even safer public transport op=
+tions to make commuting to work easier.</p><p>They could even revisit old s=
+chemes like <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.reporters-collective.in%2Fwomens-safety%2Fa-fiscal-choke-a-hidden-r=
+eport/1/01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/yMYnF0=
+IK8eniU36ZAo6y4vg5WVk=3D426" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>Mahila Shakti Kendra</u><=
+/a>. For context, it was launched in 2017 to empower women and connect them=
+ to welfare services. But the scheme fizzled out because barely anyone knew=
+ it existed. A NITI Aayog study even found that only 13% of people surveyed=
+ had even heard of it.</p><p>Which means that monthly PLFS can help identif=
+y where such schemes failed and where they can be revived and how.</p><p>Th=
+e same applies to schemes like STEP (Support to Training and Employment Pro=
+gramme for Women). With monthly data, the government could refocus efforts =
+on urban areas and sectors where women=E2=80=99s participation is lowest an=
+d track progress almost instantly.</p><p>It also shines a light on another =
+pressing concern =E2=80=94 youth unemployment. April=E2=80=99s data shows t=
+hat 14% of young people are jobless. For young urban women, that number sho=
+ots up to 24%.</p><p>That=E2=80=99s huge. And it opens the door to targetin=
+g programmes like Skill India Mission more effectively. The government can =
+now double down on urban youth training, market-linked courses, apprentices=
+hips and job fairs, which of course it=E2=80=99s already doing. Initiatives=
+ like the National Apprenticeship Promotion Scheme (NAPS) or PM Kaushal Vik=
+as Yojana (PMKVY) can be tailored to the cities and sectors that need them =
+the most and tracked in record time.</p><p>Even <a href=3D"https://rn619dmj=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fmgnregs-fai=
+ling-the-rural-poor-mgnrega-government-india%2F/1/01000196e69ec9a2-4b9779bc=
+-d76d-4e4d-9372-e17bff3b7292-000000/mEAlhc8WO0xm-g57SnUrAQJQMe8=3D426" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>MGNREGA could benefit</u></a>. While rural LFPR and WPR ar=
+e higher than in urban areas, rural youth unemployment still hovers at 12%.=
+ With monthly data, the government could increase workdays during job slump=
+s, add new types of projects or support young people in starting agri-busin=
+esses.</p><p>Basically, monthly PLFS could be a game changer if used well.<=
+/p><p>It tells us who needs work, where and when. It allows the government =
+to move from reactive to proactive. And takes the guesswork out of policy a=
+nd brings in real-time evidence.</p><p>The only limitation?</p><p>Since the=
+ entire method has been revamped, comparing these new monthly numbers with =
+older annual reports isn=E2=80=99t a neat apples-to-apples deal. That=E2=80=
+=99s something we=E2=80=99ll have to live with, for now.</p><p>But all said=
+ and done, it=E2=80=99s still a leap forward.</p><p>Until then=E2=80=A6</p>=
+<p><em style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget t=
+o share this story on </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on=
+%2520India%25E2%2580%2599s%2520Periodic%2520Labour%2520Force%2520Survey%252=
+0(PLFS).%2520https%253A%252F%252Fditto.sh%252Fg9jgqx/1/01000196e69ec9a2-4b9=
+779bc-d76d-4e4d-9372-e17bff3b7292-000000/aWAsWBv-1sy3-eZUpRkI11wnHyg=3D426"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsA=
+pp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fsn480b/1/0100=
+0196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/-Aw9UxrD0-IimAH2pM=
+-fCs0Nqu4=3D426" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+"> and </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Flms9zo%26vi=
+a=3Dfinshots%26text=3DAn%2520explainer%2520on%2520India%25E2%2580%2599s%252=
+0Periodic%2520Labour%2520Force%2520Survey%2520(PLFS)./1/01000196e69ec9a2-4b=
+9779bc-d76d-4e4d-9372-e17bff3b7292-000000/5RsQfEg06LqXSzVNoXWl8cQ8_fY=3D426=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><h3 id=3D"75-of-indians-are-not-covered-by-life-insurance" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">75% of Indians are NO=
+T covered by Life Insurance!</h3><p>Don=E2=80=99t be a part of the herd =E2=
+=80=94 take the first step and lead the way.</p><p>A term life insurance pl=
+an offers a crucial safety net for your loved ones, ensuring they=E2=80=99l=
+l be financially supported even in your absence.</p><p><a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfi=
+nshots.in/1/01000196e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/ao=
+c_JZGF2tYdkdy5-MbsFy5_cIc=3D426" rel=3D"nofollow" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">Book a =
+FREE call with Ditto</a>=C2=A0to learn more about term life insurance and f=
+ind the best plan for you and your family.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000196e69ec9a2-4b9779bc-d76d-4e4d-93=
+72-e17bff3b7292-000000/1CCmTI-WQA_rrAxqeVwoaH5RYNg=3D426" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000196e69ec9a2-4b9779bc-d76d-4e4=
+d-9372-e17bff3b7292-000000/fffO4ogyIikQBBA7wHNBL2CuNc4=3D426" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000196e6=
+9ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/EJZFR2JFrpggIWw3oOkcdIh_=
+48I=3D426" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F8f46a60a-c824-4e5d-a933-0350176003c7%2F/1/010001=
+96e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/NVokrDM4urCU_REFeNzO=
+T-CRWpo=3D426" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+96e69ec9a2-4b9779bc-d76d-4e4d-9372-e17bff3b7292-000000/xalNLXiqG3BMCU3YbeJD=
+EvBPebc=3D426" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0097181975729373745==--

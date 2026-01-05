@@ -1,0 +1,542 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:3a8d:b0:1f3:3336:da71 with SMTP id zv13csp156739pzb;
+        Thu, 10 Apr 2025 20:41:57 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFUHa8N3P07FZKJQy8j4BsFEwY4PK8FFLwjN1nM/O9EW0PoAc8+A5fjE0Z+wQ4g7+t/i1ZM
+X-Received: by 2002:a05:622a:1a95:b0:476:8ee8:d8a2 with SMTP id d75a77b69052e-479775240ffmr17505381cf.4.1744342917627;
+        Thu, 10 Apr 2025 20:41:57 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1744342917; cv=none;
+        d=google.com; s=arc-20240605;
+        b=EcPso1LOhu4CJCNPum2IOoHCw1qdPyEgn3vi/vzgCRhctup/DyhVs1C9l9a7euDo6T
+         3oP9hNeK0Dd/JUzboUJtOrRfm0Me4xIWgjkp31j4wU7z2QsbuQbZMOugfrYpd2ivtvtL
+         9ur/PJlP4CRjcL0ISXMfiiulwJ+0n0206u8g6awAEvYap0liCfRgJOHiBEU/7rntU9uD
+         xvkVihiDpoJPfPIHw47N6FCEApC1WiHMGMZUnmv/DzE7ppZ5TKg28Q3e4EvA0PyNyi+r
+         NTR+Yvy2wtJOTUj0AcZhfnv9wWtPA5ennpknElQMiDfbZxqHixPN8CIZ1mYgz8yaGO/e
+         IoWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=wYc5Q5BQL4v75+Pbj0aJF+wctfLBgBVBrqtwHYTpZJ0=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=S02BcanJN+b79cM2rfooh4inqf8X+42Oi9IPhb3U7B9Tvv+XwaiGVsYurqeqo+fLqS
+         z5704ea0X15Upnq7IzM0P7YAWm+8XwWttb/uQEm24PQ2tD20qWRk4F6Zm/NexT373Ne2
+         0iDOLgJUydliBKpeZU8nBySayjiq1jpe3ZgbpvQZ5G3aCsE/oMc0G0sv6WpIkjxeERW6
+         A/llu1KhuUa5/t+hwBLjmLq+8W7jhgcZOpjUUE3VqcPg9fRl/+TmHzzR+aI2rwIborNO
+         TwpWRip2iWJCPnGxebGdmi6fzVrmzWKFfTRAEJEtP6rF0x+mzkOXQZBz9UeW/JNOy0Zo
+         g6OQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=HJbJjpyZ;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="O/2rjLXm";
+       spf=pass (google.com: domain of 0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@mailer.finshots.in designates 54.240.11.57 as permitted sender) smtp.mailfrom=0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@mailer.finshots.in
+Return-Path: <0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@mailer.finshots.in>
+Received: from a11-57.smtp-out.amazonses.com (a11-57.smtp-out.amazonses.com. [54.240.11.57])
+        by mx.google.com with ESMTPS id d75a77b69052e-4796edd831fsi22772081cf.470.2025.04.10.20.41.57
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Apr 2025 20:41:57 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@mailer.finshots.in designates 54.240.11.57 as permitted sender) client-ip=54.240.11.57;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=HJbJjpyZ;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b="O/2rjLXm";
+       spf=pass (google.com: domain of 0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@mailer.finshots.in designates 54.240.11.57 as permitted sender) smtp.mailfrom=0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1744342917;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=skpkvdMc02Gmwy6yFcE37ld/1WMz/y5M5xHw6q+V33A=;
+	b=HJbJjpyZvbVDtJBeHOzCT+pav9m5H/EDXNaEZq8nvMpAT5yYxW5PSjJYLWm//5I6
+	PG7P3/K/HCy5YOwLkUkqoiY5J5babkRgcW7w91KCmx11KBb65lhK7DVy1aRRssMl9oN
+	EwzOVslBHnHNZ+8l4IDL5pt9KnO+45dHvKLocCKU=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1744342917;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=skpkvdMc02Gmwy6yFcE37ld/1WMz/y5M5xHw6q+V33A=;
+	b=O/2rjLXm+H2zjDBa0Im9N8o2h0LvpNCI2lnm9f0+ikDIOmoHSQBC5GXxdDmCTV6q
+	8S+Fjbe3shExKJGsOTly2kGNb5eyv1zj3GaEZLPvjM5fM5M5fOzgj1GEOqHjmkPKtxc
+	wq3z6aMaueW8EPet220V7m+MMpkcz3ziU+9/pLUA=
+Content-Type: multipart/alternative;
+ boundary="===============7655556004654504804=="
+MIME-Version: 1.0
+Subject: A simple explainer on tariffs and the new world order
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 11 Apr 2025 03:41:57 +0000
+Message-ID: <0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.04.11-54.240.11.57
+
+--===============7655556004654504804==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you about what’s up with tariffs and how they could affect the global economy.
+
+
+The Story
+
+If we got a rupee for every time we heard the word tariff this past month, we’d be sitting on a small fortune by now. Because Donald Trump has made tariffs the centrepiece of his economic strategy. Again.
+
+But the thing about tariffs is that they aren’t a new invention. In fact, they’re one of the oldest tricks you can find in economic textbooks.
+
+Back in the day, the US didn’t run on income tax. It ran on tariffs. Foreign goods were taxed at the port, and that money helped build the country. Tariffs also protected fledgling industries from cheaper imports. And it worked. American manufacturing boomed under that protective umbrella.
+
+But things took a turn in 1930 when the US passed the Smoot-Hawley Tariff Act. Tariffs jumped by 20%. Other countries hit back with their own tariffs. Global trade shrank. And while the tariffs didn’t single handedly cause the Great Depression, they certainly poured fuel on the fire.
+
+So after World War II, that ended in 1945, the US flipped the script. It slashed tariffs and became the poster child for free trade. Income tax replaced tariffs as the primary source of government revenue. Global supply chains were born. Goods became cheaper. And everyone from companies to consumers benefitted.
+
+So you could say that the US was built on tariffs. They funded the government without burdening citizens and protected local industry during its vulnerable early stages.
+
+But that was then and we live in a different world now.
+
+And before we dive into today’s drama, let’s quickly understand how tariffs actually work.
+
+Let’s say you own a bakery in India. You and your fellow bakers have agreed to sell cupcakes for ₹30. Life’s good. Then someone starts importing fancier cupcakes from France and sells them for ₹25. Customers flock to the cheaper option and your business tanks. So to protect Indian businesses, the government steps in and slaps a ₹10 tariff on each French cupcake. Now they cost ₹35. And just like that, your ₹30 cupcake is back in the game. That extra ₹10? That’s a tariff — a tax on imports to protect local jobs, fund the government, or pressure trade partners.
+
+Which brings us to the modern era of tariffs.
+
+Now if you haven’t been tracking the recent tariff developments, here’s a TL;DR version. On April 2nd, Trump announced a 10% blanket tariff, with 34% additional tariffs on Chinese goods and 20% on some EU imports. China hit back with 84%, and Trump retaliated by hiking Chinese duties to a jaw-dropping 125%. And recently, while Trump announced a 90-day pause on new tariffs for most countries (with a baseline 10% still in place), China was left out.
+
+But Trump’s no stranger to this game. Between 2017 and 2021, his first term saw tariffs on everything from washing machines to solar panels. And at the time, critics called it reckless and inflationary. But surprisingly, prices stabilised and some domestic industries saw a bump.
+
+So now Trump wants to scale that experiment. And both his supporters and critics have a point.
+
+Supporters argue tariffs bring in money. In 2019, US customs revenue from tariffs was $72 billion. A 10% blanket tariff on all imports (which totalled $3.8 trillion in 2023) could generate hundreds of billions. Trump even floated replacing income taxes with tariffs. Plus, higher import costs could push companies to manufacture locally in the US, protecting jobs.
+
+But the free trade crowd isn’t convinced. They say tariffs are just taxes on consumers. Importers pass on the higher costs to buyers. And retaliation is real. During Trump’s first term, China hit back with tariffs on US soybeans, and American farmers bled. Also, gains in one sector can cause pain in another. Steel tariffs might help US steelmakers, but carmakers relying on cheap imported steel could cut production and jobs.
+
+And the problems don’t end there. We live in a hyper interconnected world today. A single car uses nearly 30,000 parts, and rebuilding all that domestically? Slow, expensive, and inefficient. And it could choke economic efficiency. Not to mention, tariffs could hurt the US globally. As countries begin to look elsewhere, the dollar could weaken and trade ties may erode.
+
+And all of that makes you ask, why is Trump pushing them strongly?
+
+Well, a few reasons.
+
+One, it’s political. “We’re taxing foreign goods, bringing jobs home” makes a great pitch. Two, it’s strategic. Reciprocal tariffs aim to level the playing field. Meaning, if a country charges a 20% duty on American goods, the US will match that. So it’s about leverage. And then it’s also about the big picture. Trump’s camp believes open US markets have been exploited by countries like China, who use subsidies, currency tricks and lax labour laws.
+
+But here’s the thing. Tariffs aren’t a magic fix. Even if they work, nobody knows how they pan out in today’s increasingly globalised world. Economists have debated them for over a century.
+
+Take right now, for instance. The US economy is sitting on a mountain of debt and it paid $583 billion just in interest so far this year. That’s a system running on borrowed money. Now imagine tariffs triggering a full blown trade war. Tensions rise, uncertainty creeps in, and suddenly markets get jittery. And in a highly leveraged system like this, even a small shock can spiral. Tariffs might look like a long term fix, but in the short run, they could easily tip a debt laden economy into a recession.
+
+Maybe that’s why Trump’s easing up. At least for now.
+
+After all, this trade war involves two biggest economies in the world and over $500 billion in US-China trade.
+
+It might seem to you that the US has an upper hand because China relies more on US exports, and it’s the world’s factory. But also note that the US runs a $295 billion trade deficit with China. This leaves China with excess dollars, which it then recycles into US Treasury bonds. If it sells them in retaliation, it could rattle US markets. Things are fragile.
+
+And where does India fit in?
+
+Well, India hasn’t picked sides. Commerce Minister Piyush Goyal says India has no plans to retaliate, and that its own tariffs aren’t “humongous”. The focus instead is on negotiation — a bilateral deal with the US and other trade agreements with biggies like the UK and Europe.
+
+Meanwhile, China is calling for solidarity, urging India to oppose what it calls US tariff “abuse”.
+
+Yet, there’s silence from India and maybe that’s likely by design.
+
+Because here’s the thing. This trade war might be an opportunity. If US companies want to diversify out of China but still need reliable, cost effective manufacturing partners, India might stand to gain. It doesn’t have to pick a side to benefit just yet. It just has to be ready. With the ability to plug into global value chains that are looking to recalibrate. But that window won’t stay open forever.
+
+For now, global trade is realigning. And countries must choose between retreating behind tariff walls or adapting smartly.
+
+Because when you toss a wrench into something as complex as global trade…
+
+…you never really know what’s going to snap.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Break the Chain!
+
+Taking the step to buy term insurance, especially after experiencing the loss of loved ones, is a powerful decision. By securing your future, you’re not only protecting yourself but also setting an example for your family and friends.
+
+If you ever need guidance or support, Ditto’s IRDAI-certified advisors are here to listen and help. Click here to book a free call.
+--===============7655556004654504804==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/k0EU1UhOpQlS3vRvZFaU0=
+4JeyN0=3D421"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">A simple explainer on tariffs and the new world order</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/04/Trump-Tarif=
+fs.jpg" alt=3D"A simple explainer on tariffs and the new world order | Fins=
+hots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we tell you about what=E2=80=99s up with tariffs and how =
+they could affect the global economy.</em></p><hr style=3D"border:0; border=
+-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:rela=
+tive; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-=
+story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><str=
+ong style=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong></h3><p=
+>If we got a rupee for every time we heard the word <em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">tariff</em> this past month, we=E2=80=99d be sit=
+ting on a small fortune by now. Because Donald Trump has made tariffs the c=
+entrepiece of his economic strategy. Again.</p><p>But the thing about tarif=
+fs is that they aren=E2=80=99t a new invention. In fact, they=E2=80=99re on=
+e of the oldest tricks you can find in economic textbooks.</p><p>Back in th=
+e day, the US didn=E2=80=99t run on income tax. It ran on tariffs. Foreign =
+goods were taxed at the port, and that money helped build the country. Tari=
+ffs also protected fledgling industries from cheaper imports. And it worked=
+. American manufacturing boomed under that protective umbrella.</p><p>But t=
+hings took a turn in 1930 when the US passed the <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.britannica.com%2Ftopic%2FSmoot=
+-Hawley-Tariff-Act/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-=
+000000/zEBFWjPO2_zAdf67k26eXm9e5qs=3D421" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>Smoot-Hawley=
+ Tariff Act</u></a>. Tariffs jumped by 20%. Other countries hit back with t=
+heir own tariffs. Global trade shrank. And while the tariffs didn=E2=80=99t=
+ single handedly cause the Great Depression, they certainly poured fuel on =
+the fire.</p><p>So after World War II, that ended in 1945, the US flipped t=
+he script. It slashed tariffs and became the poster child for free trade. I=
+ncome tax replaced tariffs as the primary source of government revenue. Glo=
+bal supply chains were born. Goods became cheaper. And everyone from compan=
+ies to consumers benefitted.</p><figure class=3D"kg-card kg-image-card kg-c=
+ard-hascaption"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4=
+nXeUhnwAl4BqsL0VsKswnqE-HHtKKBuDBOnrHKudIjArLUHpTkY2dUaxJHfS8oxWs-9ha71L9ZW=
+HFg_yJfzwsIuq50NWq3et4Xe2rfHFbRuUq_hXUp4Imj23U_cwrVg8qcFlPMUcxQ?key=3DFFAoo=
+X1nrOzEPd8muXCd0fxw" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"=
+710" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto=
+; max-width:700px"><figcaption style=3D"font-size:0.8em"><span style=3D"whi=
+te-space: pre-wrap;">Source: </span><a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.piie.com%2Fresearch%2Fpiie-charts%2F2019%2F=
+even-now-tariffs-are-tiny-portion-us-government-revenue/1/0100019622f0a00c-=
+37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/P3UOFVCY7Gj7BCFEXXpL7Se_JHI=3D4=
+21"><u><span class=3D"underline" style=3D"white-space: pre-wrap;">PIIE</spa=
+n></u></a></figcaption></figure><p>So you could say that the US was built o=
+n tariffs. They funded the government without burdening citizens and protec=
+ted local industry during its vulnerable early stages.</p><p>But that was t=
+hen and we live in a different world now.</p><p>And before we dive into tod=
+ay=E2=80=99s drama, let=E2=80=99s quickly understand how tariffs actually w=
+ork.</p><p>Let=E2=80=99s say you own a bakery in India. You and your fellow=
+ bakers have agreed to sell cupcakes for =E2=82=B930. Life=E2=80=99s good. =
+Then someone starts importing fancier cupcakes from France and sells them f=
+or =E2=82=B925. Customers flock to the cheaper option and your business tan=
+ks. So to protect Indian businesses, the government steps in and slaps a =
+=E2=82=B910 tariff on each French cupcake. Now they cost =E2=82=B935. And j=
+ust like that, your =E2=82=B930 cupcake is back in the game. That extra =E2=
+=82=B910? That=E2=80=99s a tariff =E2=80=94 a tax on imports to protect loc=
+al jobs, fund the government, or pressure trade partners.</p><p>Which bring=
+s us to the modern era of tariffs.</p><p>Now if you haven=E2=80=99t been tr=
+acking the recent tariff developments, here=E2=80=99s a TL;DR version. On A=
+pril 2nd, Trump announced a <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.whitehouse.gov%2Ffact-sheets%2F2025%2F04%2Ffact-she=
+et-president-donald-j-trump-declares-national-emergency-to-increase-our-com=
+petitive-edge-protect-our-sovereignty-and-strengthen-our-national-and-econo=
+mic-security%2F/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000=
+000/XUM693G4WF_0TggqhkGInmmwTqM=3D421" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>10% blanket tar=
+iff</u></a>, with 34% additional tariffs on Chinese goods and 20% on some E=
+U imports. China hit back with 84%, and Trump retaliated by hiking Chinese =
+duties to a jaw-dropping 125%. And recently, while Trump announced a 90-day=
+ pause on new tariffs for most countries (with a baseline 10% still in plac=
+e), China was left out.</p><p>But Trump=E2=80=99s no stranger to this game.=
+ Between 2017 and 2021, his first term saw tariffs on everything from washi=
+ng machines to solar panels. And at the time, critics called it reckless an=
+d inflationary. But surprisingly, prices stabilised and some domestic indus=
+tries saw a <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.whitehouse.gov%2Farticles%2F2025%2F04%2Ftariffs-work-and-president-=
+trumps-first-term-proves-it%2F/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0=
+a8391635abe-000000/yZktnVkqR3Wxz8cj11BIXSWl0m4=3D421" style=3D"-webkit-text=
+-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=
+bump</u></a>.</p><p>So now Trump wants to scale that experiment. And both h=
+is supporters and critics have a point.</p><p>Supporters argue tariffs brin=
+g in money. In 2019, US customs revenue from tariffs was <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.fb.org%2Fmarket-intel%=
+2Ftariff-revenues-up-sharply/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8=
+391635abe-000000/40Ieqp2eDwYq6e3INMiq6KT42S4=3D421" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>$7=
+2 billion</u></a>. A 10% blanket tariff on all imports (which totalled <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.moneycon=
+trol.com%2Fnews%2Fbusiness%2Feconomy%2Fover-a-sixth-of-global-trade-in-jeop=
+ardy-as-us-opens-a-front-against-all-nations-mc-analysis-12983110.html/1/01=
+00019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/ozTFHq3qo3Bzon5J=
+ZuW040Lh_U0=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none"><u>$3.8 trillion</u></a> in 2023) coul=
+d generate hundreds of billions. Trump even floated <a href=3D"https://rn61=
+9dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhy-don=
+ald-trump-likes-tariffs-us-president-presidential-election-2024-india-ameri=
+ca%2F/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/BNfRL6=
+GsYvMnPlAdMwJVDwQ-9qU=3D421" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>replacing income taxes</u=
+></a> with tariffs. Plus, higher import costs could push companies to manuf=
+acture locally in the US, protecting jobs.</p><p>But the free trade crowd i=
+sn=E2=80=99t convinced. They say tariffs are just taxes on consumers. Impor=
+ters pass on the higher costs to buyers. And retaliation is real. During Tr=
+ump=E2=80=99s first term, China hit back with tariffs on US soybeans, and A=
+merican farmers bled. Also, gains in one sector can cause pain in another. =
+Steel tariffs might help US steelmakers, but carmakers relying on cheap imp=
+orted steel could cut production and jobs.</p><p>And the problems don=E2=80=
+=99t end there. We live in a hyper interconnected world today. A single car=
+ uses nearly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fmotorway.co.uk%2Fsell-my-car%2Fguides%2Fwhat-are-the-parts-of-a-car%23=
+:~:text=3DThe%2520number%2520of%2520car%2520parts,complexity%2520involved%2=
+520in%2520car%2520design./1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391=
+635abe-000000/6mbnuyAzweBtgI3BPkAfLd7MB4I=3D421" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>30,00=
+0 parts</u></a>, and rebuilding all that domestically? Slow, expensive, and=
+ inefficient. And it could choke economic efficiency. Not to mention, tarif=
+fs could hurt the US globally. As countries begin to look elsewhere, the do=
+llar could weaken and trade ties may erode.</p><p>And all of that makes you=
+ ask, why is Trump pushing them strongly?</p><p>Well, a few reasons.</p><p>=
+One, it=E2=80=99s political. =E2=80=9CWe=E2=80=99re taxing foreign goods, b=
+ringing jobs home=E2=80=9D makes a great pitch. Two, it=E2=80=99s strategic=
+. Reciprocal tariffs aim to level the playing field. Meaning, if a country =
+charges a 20% duty on American goods, the US will match that. So it=E2=80=
+=99s about leverage. And then it=E2=80=99s also about the big picture. Trum=
+p=E2=80=99s camp believes open US markets have been exploited by countries =
+like China, who use subsidies, currency tricks and lax labour laws.</p><p>B=
+ut here=E2=80=99s the thing. Tariffs aren=E2=80=99t a magic fix. Even if th=
+ey work, nobody knows how they pan out in today=E2=80=99s increasingly glob=
+alised world. Economists have debated them for over a century.</p><p>Take r=
+ight now, for instance. The US economy is sitting on a mountain of debt and=
+ it paid <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Ffiscaldata.treasury.gov%2Finterest-expense-avg-interest-rates%2F/1/0100019=
+622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/m_vpSLgt9zL1n43XRvhXj=
+TPCEwc=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><u>$583 billion</u></a> just in interest so=
+ far this year. That=E2=80=99s a system running on borrowed money. Now imag=
+ine tariffs triggering a full blown trade war. Tensions rise, uncertainty c=
+reeps in, and suddenly markets get jittery. And in a highly leveraged syste=
+m like this, even a small shock can spiral. Tariffs might look like a long =
+term fix, but in the short run, they could easily tip a debt laden economy =
+into a recession.</p><p>Maybe that=E2=80=99s why Trump=E2=80=99s easing up.=
+ At least for now.</p><p>After all, this trade war involves two biggest eco=
+nomies in the world and over $500 billion in US-China trade.</p><figure cla=
+ss=3D"kg-card kg-image-card kg-card-hascaption"><img src=3D"https://lh7-rt.=
+googleusercontent.com/docsz/AD_4nXdiwMY2mIIeCW1bp01KjcUivuUMcSIjciWdbw_iVtF=
+ac7tdmW1Fy02VOq0OjQxEN9dlKLRx4JCzrlEMtZ5W_V2OYmOpclW3pXWGBghg7wkO8qu-udh_PF=
+L-4PnOacEyH2BLTR1qbA?key=3DFFAooX1nrOzEPd8muXCd0fxw" class=3D"kg-image" alt=
+=3D"" loading=3D"lazy" width=3D"742" height=3D"auto" style=3D"display:block=
+; height:auto; margin:1.5em auto; max-width:700px"><figcaption style=3D"fon=
+t-size:0.8em"><span style=3D"white-space: pre-wrap;">Source: </span><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.census.gov%=
+2Fforeign-trade%2Fbalance%2Fc5700.html%232024/1/0100019622f0a00c-37ec9e7d-a=
+753-4b5c-a752-0a8391635abe-000000/7bUbmHp6DPhjSDLzOSFUpGFtfe8=3D421"><u><sp=
+an class=3D"underline" style=3D"white-space: pre-wrap;">United States Censu=
+s Bureau</span></u></a></figcaption></figure><p>It might seem to you that t=
+he US has an upper hand because China relies more on US exports, and it=E2=
+=80=99s the world=E2=80=99s factory. But also note that the US runs a $295 =
+billion trade deficit with China. This leaves China with <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fth=
+e-us-wants-its-stock-market-to-crash%2F/1/0100019622f0a00c-37ec9e7d-a753-4b=
+5c-a752-0a8391635abe-000000/Vj5REuXeEKmiZ5WI4EYMHFqTjQs=3D421" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>excess dollars</u></a>, which it then recycles into US Treasury bo=
+nds. If it sells them in retaliation, it could rattle US markets. Things ar=
+e fragile.</p><p>And where does India fit in?</p><p>Well, India hasn=E2=80=
+=99t picked sides. Commerce Minister Piyush Goyal says India has <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.deccanherald.c=
+om%2Findia%2Findias-applied-tariffs-to-us-only-7-8-not-humongous-piyush-goy=
+al-3482642/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/p=
+ghbSV0WVl0FgKVbrIXssm_WmYI=3D421" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>no plans to retaliat=
+e</u></a>, and that its own tariffs aren=E2=80=99t =E2=80=9Chumongous=E2=80=
+=9D. The focus instead is on negotiation =E2=80=94 a bilateral deal with th=
+e US and other trade agreements with biggies like <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.independent.co.uk%2Fnews%2Fuk=
+%2Fpolitics%2Ftrump-tariff-india-uk-trade-ties-nirmala-sitharaman-b2730095.=
+html/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/9rLTR_P=
+1YyLQ9ScOAo07APuaIVk=3D421" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>the UK</u></a> and Europe.=
+</p><p>Meanwhile, China is calling for solidarity, urging India to <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftimesofindia.in=
+diatimes.com%2Findia%2Fshould-stand-together-china-invites-india-to-fight-a=
+gainst-us-tariff-abuse%2Farticleshow%2F120100639.cms/1/0100019622f0a00c-37e=
+c9e7d-a753-4b5c-a752-0a8391635abe-000000/klHVtaR41WCcnZt9PDM2Ey9jXiU=3D421"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>oppose</u></a> what it calls US tariff =E2=80=9Cabuse=
+=E2=80=9D.</p><p>Yet, there=E2=80=99s silence from India and maybe that=E2=
+=80=99s likely by design.</p><p>Because here=E2=80=99s the thing. This trad=
+e war might be an opportunity. If US companies want to diversify out of Chi=
+na but still need reliable, cost effective manufacturing partners, India mi=
+ght stand to gain. It doesn=E2=80=99t have to pick a side to benefit just y=
+et. It just has to be ready. With the ability to plug into global value cha=
+ins that are looking to recalibrate. But that window won=E2=80=99t stay ope=
+n forever.</p><p>For now, global trade is realigning. And countries must ch=
+oose between retreating behind tariff walls or adapting smartly.</p><p>Beca=
+use when you toss a wrench into something as complex as global trade=E2=80=
+=A6</p><p>=E2=80=A6you never really know what=E2=80=99s going to snap.</p><=
+p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%)=
+)">Don=E2=80=99t forget to share this story on=C2=A0</em><a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3F=
+text=3DAn%2520explainer%2520on%2520what%25E2%2580%2599s%2520going%2520on%25=
+20with%2520tariffs%2520and%2520how%2520they%2520could%2520impact%2520the%25=
+20global%2520economy.%2520https%253A%252F%252Fditto.sh%252Fivdkx3/1/0100019=
+622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/GRudewjkBqU9xUNGNLEav=
+4kgvNk=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(=
+-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">,=
+=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.=
+sh%2F7pk5cu/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/=
+dqS1riUJ4Wr3w1plzjfxVDtvhHc=3D421" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(-=
+-darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"https://rn619dmj.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:=
+%2F%2Fditto.sh%2Fqyfsxx%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2=
+520what%25E2%2580%2599s%2520going%2520on%2520with%2520tariffs%2520and%2520h=
+ow%2520they%2520could%2520impact%2520the%2520global%2520economy./1/01000196=
+22f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/e1CY6JiJy-dgUw3iEAdtmx=
+Qfu9s=3D421" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-=
+5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p=
+><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height=
+:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1"=
+ width=3D"100%"><h3 id=3D"break-the-chain" style=3D"font-size:26px; font-we=
+ight:700; margin:0.5em 0 0.2em">Break the Chain!</h3><figure class=3D"kg-ca=
+rd kg-image-card"><img src=3D"https://cdn.finshots.app/images/2025/01/Testi=
+monial--Shivani.png" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"=
+2000" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em aut=
+o; max-width:700px"></figure><p>Taking the step to buy term insurance, espe=
+cially after experiencing the loss of loved ones, is a powerful decision. B=
+y securing your future, you=E2=80=99re not only protecting yourself but als=
+o setting an example for your family and friends.</p><p>If you ever need gu=
+idance or support, Ditto=E2=80=99s IRDAI-certified advisors are here to lis=
+ten and help.=C2=A0<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fditto.sh%2F5qz5nj%3Fref=3Dfinshots.in/1/0100019622f0a00c-37ec9e7=
+d-a753-4b5c-a752-0a8391635abe-000000/GpHlT7nIBSK2c9PNaqHFBuc1fbU=3D421" rel=
+=3D"nofollow" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Click here to book a free call</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019622f0a00c-37ec9e7d-a753-4b5c-a7=
+52-0a8391635abe-000000/35gZEqxHK3Ulp49NIqgClHs2vvE=3D421" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019622f0a00c-37ec9e7d-a753-4b5=
+c-a752-0a8391635abe-000000/yT0eHfUyqpR5h9qKkNXH9KtQnOk=3D421" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019622=
+f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/ubiHVkB4mOn0dlQrE12SBEyp=
+b7c=3D421" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fd65fb9e2-6aab-4c0f-87e9-ce34c50a29b4%2F/1/010001=
+9622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/-EPoELGS6N-eELNExpqD=
+Xs-IxEg=3D421" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9622f0a00c-37ec9e7d-a753-4b5c-a752-0a8391635abe-000000/7hUM6ukV-Xt079Xi52io=
+L3uBxj4=3D421" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7655556004654504804==--

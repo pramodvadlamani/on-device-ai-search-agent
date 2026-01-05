@@ -1,0 +1,650 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp821965pzb;
+        Thu, 14 Nov 2024 19:38:28 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHPff0vnNFvwsYxT5QqZKvjhtGERRNbem2EO8UesAsOzCZAWWY3oZ4iLFzPyNsEduk8fe2L
+X-Received: by 2002:ac8:7f53:0:b0:463:5bd4:59b8 with SMTP id d75a77b69052e-46363e9460fmr19850131cf.40.1731641908275;
+        Thu, 14 Nov 2024 19:38:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1731641908; cv=none;
+        d=google.com; s=arc-20240605;
+        b=LW2auGIV6Dsw9tmLn+1+A6IyCBTyFrOVsFb9ZQEch7hhFnaGXfqEabkQfavFVR0j2r
+         rrv+9z5/KxXIi04t/Bg0ZuIDyHpcxWj0UrHxJpvrcTSglSOU3V3066sUmDPUOCF1KbKE
+         7tQUPrtnAH1Il6vot+X/0a982kO7NngoPNE3ejobowW0SglYnmmmSdXg1lAwcaDhlUez
+         e3JFM8gRqQr3Petzcl9hTomCbK1ZHRsbr+9YWlI6BCGIe8g7MDtadHdwWlNDHHKY2IAa
+         mazPGGWN70IXhjioElS1XGJF7LhHKQfXFQM9mjtCat4mOh++lKDiLrObE0J6Vp+mYrls
+         V6OA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=Ryc/ezHZJBVEzuz95/toBPCOcfoWqO+AqUoQ/cTeEFM=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=aKVIwEtrci1r02jibQgZ4Tzsqkku0ImnjID4P2Zyku1t2afVfb8dEuJzTuO4ETkNmX
+         Hmw20C8zHhaaA9nPUNrbFlzx+OCA+EukAsTzDDAJ/s9LYfRi4MzOp1M/E8GK5ey8gYbC
+         MGmJTd5ShiIP2vqbOeCglijru8nHr4wpsopjnnw8bxJ2C7d8dlFqpygageAMixEYcJS2
+         WDO5o5u/DhvqYge7Kea1ZoVedK47Z34zV/0DDZ01ODbYJntIj/nmyshjN+vuMFS4SFc3
+         9OpchAxHJvgRvfkwvd/glBnTTsQI+8qTSR4jko57Xtc/BOkyTZcbOtvNeJIDOh77jeOT
+         +sjQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=YrOo6IdI;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=RxLmVsB4;
+       spf=pass (google.com: domain of 010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@mailer.finshots.in
+Return-Path: <010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@mailer.finshots.in>
+Received: from e230-209.smtp-out.amazonses.com (e230-209.smtp-out.amazonses.com. [23.251.230.209])
+        by mx.google.com with ESMTPS id d75a77b69052e-4635aa9a39bsi28799991cf.287.2024.11.14.19.38.28
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 14 Nov 2024 19:38:28 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) client-ip=23.251.230.209;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=YrOo6IdI;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=RxLmVsB4;
+       spf=pass (google.com: domain of 010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@mailer.finshots.in designates 23.251.230.209 as permitted sender) smtp.mailfrom=010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1731641908;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=3uY89PgMcifCpLGazRAj2jHiqdLezUP+FTNmEYXwVhQ=;
+	b=YrOo6IdIkjQgtVvmWMpFfZJieXTRXCiiu2gRKIkU4w8bybu2irjFXz2BxlIz3PZx
+	fDHpgV5xZt2r8bkT7b0W+/LZhhoHzNfqoGjobHC3bQfSp6uxd2/zjnmr2WFmOkSKXtf
+	XZ+RtS/MmyFbPp2RdEHIns+7rHQ4hYIaQp4U21NI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1731641908;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=3uY89PgMcifCpLGazRAj2jHiqdLezUP+FTNmEYXwVhQ=;
+	b=RxLmVsB4oiHcNogyChhi16B/NUewybSHtqSxHsrgS/CODhUkwoPXToKLz8QEY3yS
+	idNCdLCOzhxB32H9toRuKB31iH5LU3dWFzhkQAYAnfo4FWMzDXUlyolsr2B2xk+KEXT
+	m/V+zqAQ6MGCPUiwsQrgC7TkdSgjOVyqsokD1xAU=
+Content-Type: multipart/alternative;
+ boundary="===============1914041547548627178=="
+MIME-Version: 1.0
+Subject: Will Trump take Bitcoin to the moon?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 15 Nov 2024 03:38:27 +0000
+Message-ID: <010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.15-23.251.230.209
+
+--===============1914041547548627178==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why Bitcoin prices are looking up after Donald
+Trump’s US presidential win.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+The world’s top cryptocurrency Bitcoin is up over 100% since the start of 2024,
+but most of those gains have come in the past few months. Zoom in even further,
+and you’ll notice that following Donald Trump's US presidential win, Bitcoin
+jumped by over 20% in just a week! From hovering around the $60,000 mark, it's
+now sitting at around $90,000, and many predict that $100,000 is just around the
+corner.
+
+That sure begs the question ― What's behind this sudden spike?
+
+Let’s take it from the top.
+
+“I am not a fan of Bitcoin and other Cryptocurrencies, which are not money, and
+whose value is highly volatile and based on thin air. Unregulated Crypto Assets
+can facilitate unlawful behavior, including drug trade and other illegal
+activity.”
+
+That was Donald Trump in 2019.1
+
+But today? He has pledged to turn the US into “the crypto capital of the
+planet.” Quite a shift, right?
+
+Unlike his predecessors, Trump’s administration is supportive of
+cryptocurrencies, putting the wind in Bitcoin’s sails. That boost likely plays a
+part in Bitcoin’s surge, beyond just the positive crypto vibes. And if you take
+a closer look, you’ll see other reasons too.
+
+First up we have Bitcoin mining. See, crypto mining is notoriously
+energy-intensive, but Trump wants it to be mined, minted and made in the US.2 
+Think about it. If the US becomes the top miner, it could boost its role in the
+crypto world and strengthen Bitcoin’s infrastructure. Plus, it fits right into
+Trump’s energy strategy.
+
+How? Well, he plans to deregulate the energy sector, making energy more
+accessible and affordable.3
+
+Now, it's important to understand that the US is already a net oil exporter, and
+more deregulation could make energy even cheaper. Since energy makes up 60-70%
+of Bitcoin mining costs, cheaper energy means more profitable mining.4 That’s
+why crypto holders are excited — lower energy costs could boost miners' margins
+and strengthen Bitcoin’s network. It’s a win-win.
+
+The second reason is Trump’s friendlier approach to digital assets.
+
+He has hinted at working with crypto advocates like Elon Musk, who’s backed
+Dogecoin (which also saw a post-election surge).5 This is a big shift from
+previous administrations and boosts market confidence. Plus, Trump plans to
+replace SEC Chair Gary Gensler, who pushed for tighter crypto rules under Biden.
+This shake-up could mean less regulation, which Bitcoin fans are celebrating.
+
+But perhaps the most eye-catching promise from Trump is the idea of a US Bitcoin
+Strategic Reserve.6
+
+What's that, you ask?
+
+Think of it as a national oil or currency reserve — but instead of those assets,
+it’s filled with Bitcoin.
+
+The idea was drafted by US Senator Cynthia Lummis, and she called it the
+Strategic Bitcoin Reserve Bill. It proposes establishing a network of
+decentralized storage facilities across the US to securely hold Bitcoin
+reserves. Then it mandates the US Treasury to purchase 200,000 Bitcoins annually
+over five years. That's 1 million BTC in total! The government would hold these
+reserves for at least 20 years and implement a proof-of-reserves system to
+verify holdings. In case you’re wondering, this system lets the government show
+that it’s securely holding the Bitcoin without revealing details that could put
+Bitcoin security at risk. Public audits would then confirm that the government
+actually has the Bitcoin it claims to.
+
+This is HUGE!
+
+Because at Bitcoin’s current price of about $90,000, this would cost the US over
+$90 billion. Sure, you could argue that the buying period would span five years,
+and Bitcoin's price could fluctuate. But the idea of a government entity buying
+up 5% of Bitcoin’s total supply is bound to push prices up, right? And because
+it’s the US, investors are taking note.
+
+Plus, this isn't just about Bitcoin. As Lummis puts it, “Our aim was to
+establish it as a modern parallel to our gold stockpile, serving as a
+digital-age hedge against economic uncertainty while maintaining the Treasury's
+historical role in safeguarding critical national reserves.”
+
+So yeah, the US would see these reserves as a “digital-age hedge against
+economic uncertainty”, much like the gold stockpile.
+
+And remember, this is something no other country has attempted, and if it
+happens, it could cement the US as the global leader in crypto assets or maybe
+even spark interest from other countries.
+
+Even without the Trump factor, macroeconomic trends are also giving Bitcoin a
+boost. The US national debt is at record levels and is expected to grow even
+further. Historically, when government debt grows out of control, investors look
+for hedges or protection against weakening currencies. And Bitcoin, with its
+fixed supply of 21 million coins, is seen as that hedge because it can't be
+inflated like traditional money.
+
+So all of this seems like the perfect storm for Bitcoin.
+
+But does this mean that Bitcoin is only going up?
+
+Well, we don’t have an answer to that. Because Bitcoin's history is peppered
+with volatility and it could see wild swings in no time. And there’s no easy way
+to value it as an asset.
+
+Sure, the fundamentals and buying interest seem strong right now, but market
+corrections are a natural part of any asset's journey, especially for something
+as speculative as Bitcoin. Following the 2017 bull run, for example, Bitcoin
+lost nearly 80% of its value by the end of 2018 before recovering. And similar
+drawdowns have occurred after each previous rally.
+
+Geopolitical events, regulatory crackdowns, or even technological issues can
+impact Bitcoin prices, like the 2021 Chinese crypto mining ban
+[https://finshots.in/archive/the-chinese-blitzkrieg-on-bitcoin/], which
+triggered a major slump. And while Trump’s policies might be favorable now,
+there’s always the risk of unforeseen reversals or regulatory pressures,
+especially those concerned about cryptocurrencies’ impact on financial
+stability.
+
+Bitcoin’s upcoming halving event
+[https://finshots.in/archive/the-great-bitcoin-halving-is-here/] is another
+potential driver of volatility. So here’s the thing. Bitcoin miners validate
+transactions and get rewarded with new coins. But every four years, this reward
+halves. For instance, when Bitcoin started in 2009, miners earned 50 Bitcoins
+per block. By 2020, it dropped to 6.25 Bitcoins. And this year it halved again
+to 3.125 BTC.
+
+And historically, halving events have led to rapid price surges, followed by
+corrections. Maybe it’s these wild swings that make Bitcoin thrilling, yet
+nerve-wracking, for investors.
+
+Sidebar: The last Bitcoin
+[https://finshots.in/archive/sunny-side-up-leap-years-shrinkflation-and-the-last-bitcoin/] 
+is expected to be mined around 2140, but as rewards keep halving, they’ll
+eventually become so small that some of the 21 million Bitcoin might never be
+fully mined.
+
+Whatever it is, another interesting bit you can’t ignore here is how companies
+that are providing power for Bitcoin mining have seen their stock prices surge
+too. This simply means that anywhere Bitcoin intersects with Trump’s policies,
+investors are eyeing big gains. And for those not into Bitcoin or its price
+swings, companies like these could be a solid bet.
+
+So yeah, that’s exactly why Bitcoin prices are on the rise and why it’s one of
+the hottest topics in finance, again. And we’ll just have to wait and see where
+prices go from here.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20Bitcoin%20prices%20are%20looking%20up%20after%20Donald%20Trump's%20US%20presidential%20win.%20https%3A%2F%2Fditto.sh%2Fzyd1a6]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/8rcyg8] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/xyu48s&via=finshots&text=An%20explainer%20on%20why%20Bitcoin%20prices%20are%20looking%20up%20after%20Donald%20Trump's%20US%20presidential%20win.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Aljazeera [1
+[https://www.aljazeera.com/news/2024/11/12/why-is-trumps-election-as-us-president-prompting-a-bitcoin-surge]
+], Yahoo [2
+[https://news.yahoo.com/news/trump-pledges-national-bitcoin-stockpile-145405620.html]
+], S&P Global [3
+[https://www.spglobal.com/commodityinsights/en/market-insights/latest-news/natural-gas/110624-us-elections-trump-prevails-shifting-policy-focus-from-climate-to-deregulation-tariffs]
+], IEA [4 [https://www.iea.org/commentaries/bitcoin-energy-use-mined-the-gap]],
+Economic Times [5
+[https://economictimes.indiatimes.com/news/international/global-trends/a-dope-for-doge-and-dogecoin-trump-taps-musk-in-efficiency-team-crypto-fans-rejoice/articleshow/115238379.cms?from=mdr]
+], Decrypt [6
+[https://decrypt.co/290811/bitcoin-strategic-reserve-us-how-could-work]]
+
+
+--------------------------------------------------------------------------------
+
+A message from one of our customers
+Nearly 83% of Indian millennials don’t have term life insurance!!!
+
+The reason?
+
+Well, some think it’s too expensive. Others haven’t even heard of it. And the
+rest fear spam calls and the misselling of insurance products.
+
+But a term policy is crucial for nearly every Indian household. When you buy a
+term insurance product, you pay a small fee every year to protect your downside.
+
+And in the event of your passing, the insurance company pays out a large sum of
+money to your family or your loved ones. In fact, if you’re young, you can get a
+policy with 1 Cr+ cover at a nominal premium of just 10k a year.
+
+But who can you trust with buying a term plan?
+
+Well, Shamsher - the gentleman who left the above review - spoke to Ditto.
+
+Ditto offered him:
+
+ 1. Spam-free advice
+ 2. 100% Free consultation
+ 3. Direct WhatsApp support for any urgent requirements
+
+You too can talk to Ditto’s advisors now, by clicking the link here
+[https://joinditto.in/?utm_source=Finshots&utm_medium=Newsletter&utm_campaign=30-11-2022&utm_term=CA_T&utm_content=Insights]
+.
+--===============1914041547548627178==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+32de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/hoi6IOi3u15QZMiCjpPfe=
+vKHPBk=3D400"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Will Trump take Bitcoin to the moon?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/trump-n-bit=
+coin2.jpg" alt=3D"Will Trump take Bitcoin to the moon? | Finshots Daily New=
+sletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why Bitcoin prices=
+ are looking up after Donald Trump=E2=80=99s US presidential win.</em></p><=
+!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed;=
+ display:block; height:1px; padding:0; position:relative; width:100%; margi=
+n:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-s=
+tory" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The S=
+tory</h3><p>The world=E2=80=99s top cryptocurrency Bitcoin is up over 100% =
+since the start of 2024, but most of those gains have come in the past few =
+months. Zoom in even further, and you=E2=80=99ll notice that following Dona=
+ld Trump's US presidential win, Bitcoin jumped by over 20% in just a week! =
+From hovering around the $60,000 mark, it's now sitting at around $90,000, =
+and many predict that $100,000 is just around the corner.</p><p>That sure b=
+egs the question =E2=80=95 What's behind this sudden spike?</p><p>Let=E2=80=
+=99s take it from the top.</p><p>=E2=80=9C<em>I am not a fan of Bitcoin and=
+ other Cryptocurrencies, which are not money, and whose value is highly vol=
+atile and based on thin air. Unregulated Crypto Assets can facilitate unlaw=
+ful behavior, including drug trade and other illegal activity.</em>=E2=80=
+=9D</p><p>That was Donald Trump in 2019.<sup>1</sup></p><p>But today? He ha=
+s pledged to turn the US into =E2=80=9Cthe crypto capital of the planet.=E2=
+=80=9D Quite a shift, right?</p><p>Unlike his predecessors, Trump=E2=80=99s=
+ administration is supportive of cryptocurrencies, putting the wind in Bitc=
+oin=E2=80=99s sails. That boost likely plays a part in Bitcoin=E2=80=99s su=
+rge, beyond just the positive crypto vibes. And if you take a closer look, =
+you=E2=80=99ll see other reasons too.</p><p>First up we have Bitcoin mining=
+. See, crypto mining is notoriously energy-intensive, but Trump wants it to=
+ be mined, minted and made in the US.<sup>2</sup> Think about it. If the US=
+ becomes the top miner, it could boost its role in the crypto world and str=
+engthen Bitcoin=E2=80=99s infrastructure. Plus, it fits right into Trump=E2=
+=80=99s energy strategy.</p><p>How? Well, he plans to deregulate the energy=
+ sector, making energy more accessible and affordable.<sup>3</sup></p><p>No=
+w, it's important to understand that the US is already a net oil exporter, =
+and more deregulation could make energy even cheaper. Since energy makes up=
+ 60-70% of Bitcoin mining costs, cheaper energy means more profitable minin=
+g.<sup>4</sup> That=E2=80=99s why crypto holders are excited =E2=80=94 lowe=
+r energy costs could boost miners' margins and strengthen Bitcoin=E2=80=99s=
+ network. It=E2=80=99s a win-win.</p><p>The second reason is Trump=E2=80=99=
+s friendlier approach to digital assets.</p><p>He has hinted at working wit=
+h crypto advocates like Elon Musk, who=E2=80=99s backed Dogecoin (which als=
+o saw a post-election surge).<sup>5</sup> This is a big shift from previous=
+ administrations and boosts market confidence. Plus, Trump plans to replace=
+ SEC Chair Gary Gensler, who pushed for tighter crypto rules under Biden. T=
+his shake-up could mean less regulation, which Bitcoin fans are celebrating=
+.</p><p>But perhaps the most eye-catching promise from Trump is the idea of=
+ a US Bitcoin Strategic Reserve.<sup>6</sup></p><p>What's that, you ask?</p=
+><p>Think of it as a national oil or currency reserve =E2=80=94 but instead=
+ of those assets, it=E2=80=99s filled with Bitcoin.</p><p>The idea was draf=
+ted by US Senator Cynthia Lummis, and she called it the Strategic Bitcoin R=
+eserve Bill. It proposes establishing a network of decentralized storage fa=
+cilities across the US to securely hold Bitcoin reserves. Then it mandates =
+the US Treasury to purchase 200,000 Bitcoins annually over five years. That=
+'s 1 million BTC in total! The government would hold these reserves for at =
+least 20 years and implement a proof-of-reserves system to verify holdings.=
+ In case you=E2=80=99re wondering, this system lets the government show tha=
+t it=E2=80=99s securely holding the Bitcoin without revealing details that =
+could put Bitcoin security at risk. Public audits would then confirm that t=
+he government actually has the Bitcoin it claims to.</p><p>This is HUGE!</p=
+><p>Because at Bitcoin=E2=80=99s current price of about $90,000, this would=
+ cost the US over $90 billion. Sure, you could argue that the buying period=
+ would span five years, and Bitcoin's price could fluctuate. But the idea o=
+f a government entity buying up 5% of Bitcoin=E2=80=99s total supply is bou=
+nd to push prices up, right? And because it=E2=80=99s the US, investors are=
+ taking note.</p><p>Plus, this isn't just about Bitcoin. As Lummis puts it,=
+ <em>=E2=80=9COur aim was to establish it as a modern parallel to our gold =
+stockpile, serving as a digital-age hedge against economic uncertainty whil=
+e maintaining the Treasury's historical role in safeguarding critical natio=
+nal reserves.=E2=80=9D</em></p><p>So yeah, the US would see these reserves =
+as a =E2=80=9Cdigital-age hedge against economic uncertainty=E2=80=9D, much=
+ like the gold stockpile.</p><p>And remember, this is something no other co=
+untry has attempted, and if it happens, it could cement the US as the globa=
+l leader in crypto assets or maybe even spark interest from other countries=
+.</p><p>Even without the Trump factor, macroeconomic trends are also giving=
+ Bitcoin a boost. The US national debt is at record levels and is expected =
+to grow even further. Historically, when government debt grows out of contr=
+ol, investors look for hedges or protection against weakening currencies. A=
+nd Bitcoin, with its fixed supply of 21 million coins, is seen as that hedg=
+e because it can't be inflated like traditional money.</p><p>So all of this=
+ seems like the perfect storm for Bitcoin.</p><p>But does this mean that Bi=
+tcoin is only going up?</p><p>Well, we don=E2=80=99t have an answer to that=
+. Because Bitcoin's history is peppered with volatility and it could see wi=
+ld swings in no time. And there=E2=80=99s no easy way to value it as an ass=
+et.</p><p>Sure, the fundamentals and buying interest seem strong right now,=
+ but market corrections are a natural part of any asset's journey, especial=
+ly for something as speculative as Bitcoin. Following the 2017 bull run, fo=
+r example, Bitcoin lost nearly 80% of its value by the end of 2018 before r=
+ecovering. And similar drawdowns have occurred after each previous rally.</=
+p><p>Geopolitical events, regulatory crackdowns, or even technological issu=
+es can impact Bitcoin prices, like the 2021 <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fthe-chinese-bli=
+tzkrieg-on-bitcoin%2F/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efde=
+ac-000000/Xs237Bn1QBQd0cPB2Z1DoGZCbts=3D400" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">Chinese cryp=
+to mining ban</a>, which triggered a major slump. And while Trump=E2=80=99s=
+ policies might be favorable now, there=E2=80=99s always the risk of unfore=
+seen reversals or regulatory pressures, especially those concerned about cr=
+yptocurrencies=E2=80=99 impact on financial stability.</p><p><a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%=
+2Fthe-great-bitcoin-halving-is-here%2F/1/010001932de69a6d-35b09b6a-3fd8-467=
+0-a513-ac0305efdeac-000000/snDNatwEFa6OpXfDILGP6pblMrY=3D400" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">Bitcoin=E2=80=99s upcoming halving event</a> is another potential driv=
+er of volatility. So here=E2=80=99s the thing. Bitcoin miners validate tran=
+sactions and get rewarded with new coins. But every four years, this reward=
+ halves. For instance, when Bitcoin started in 2009, miners earned 50 Bitco=
+ins per block. By 2020, it dropped to 6.25 Bitcoins. And this year it halve=
+d again to 3.125 BTC.</p><p>And historically, halving events have led to ra=
+pid price surges, followed by corrections. Maybe it=E2=80=99s these wild sw=
+ings that make Bitcoin thrilling, yet nerve-wracking, for investors.</p><p>=
+<em>Sidebar: </em><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ffinshots.in%2Farchive%2Fsunny-side-up-leap-years-shrinkflation-an=
+d-the-last-bitcoin%2F/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efde=
+ac-000000/wTh1FOuQY69GCxB97pqr1vGJSY8=3D400" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none"><em>The last=
+ Bitcoin</em></a><em> is expected to be mined around 2140, but as rewards k=
+eep halving, they=E2=80=99ll eventually become so small that some of the 21=
+ million Bitcoin might never be fully mined.</em></p><p>Whatever it is, ano=
+ther interesting bit you can=E2=80=99t ignore here is how companies that ar=
+e providing power for Bitcoin mining have seen their stock prices surge too=
+. This simply means that anywhere Bitcoin intersects with Trump=E2=80=99s p=
+olicies, investors are eyeing big gains. And for those not into Bitcoin or =
+its price swings, companies like these could be a solid bet.</p><p>So yeah,=
+ that=E2=80=99s exactly why Bitcoin prices are on the rise and why it=E2=80=
+=99s one of the hottest topics in finance, again. And we=E2=80=99ll just ha=
+ve to wait and see where prices go from here.</p><p>Until then=E2=80=A6</p>=
+<p><em>Don=E2=80=99t forget to share this story on <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=
+=3DAn%2520explainer%2520on%2520why%2520Bitcoin%2520prices%2520are%2520looki=
+ng%2520up%2520after%2520Donald%2520Trump's%2520US%2520presidential%2520win.=
+%2520https%253A%252F%252Fditto.sh%252Fzyd1a6/1/010001932de69a6d-35b09b6a-3f=
+d8-4670-a513-ac0305efdeac-000000/shNeq0Uv-M4Mg1ynuoE5BWCtmEk=3D400" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dht=
+tps:%2F%2Fditto.sh%2F8rcyg8/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac03=
+05efdeac-000000/y2WX1ill2F7p5V8UIc39hon3t7M=3D400" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">Linked=
+In</a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fxyu48s%26via=
+=3Dfinshots%26text=3DAn%2520explainer%2520on%2520why%2520Bitcoin%2520prices=
+%2520are%2520looking%2520up%2520after%2520Donald%2520Trump's%2520US%2520pre=
+sidential%2520win./1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-=
+000000/mL5JDH7Vni00FMwI_BC96OXE0Tk=3D400" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p>=
+<p>=F0=9F=93=A2 Ready for even more simplified updates? Dive into Finshots =
+TV, our YouTube channel, where we break down the latest in business and fin=
+ance into easy-to-understand videos =E2=80=94 just like our newsletter, but=
+ with visuals!</p><p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/=
+010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/GFXzYrBm6dVkcr=
+cE3SKntm4CzuM=3D400" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">here</a> to hit that subscribe butto=
+n and join the Finshots community today!</p><p><em>Story Sources: Aljazeera=
+ [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.al=
+jazeera.com%2Fnews%2F2024%2F11%2F12%2Fwhy-is-trumps-election-as-us-presiden=
+t-prompting-a-bitcoin-surge/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac03=
+05efdeac-000000/i_p5DbvUkrh6NXPvBE-3tDIsSQE=3D400" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">1</a>]=
+, Yahoo [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fnews.yahoo.com%2Fnews%2Ftrump-pledges-national-bitcoin-stockpile-145405620=
+.html/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/VbImBU=
+TyCsWXpFhuo_WSsRfhW9I=3D400" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">2</a>], S&amp;P Global [<a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.spglobal=
+.com%2Fcommodityinsights%2Fen%2Fmarket-insights%2Flatest-news%2Fnatural-gas=
+%2F110624-us-elections-trump-prevails-shifting-policy-focus-from-climate-to=
+-deregulation-tariffs/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efde=
+ac-000000/V8s1MXna_QPFPVx1BWThcZ8T7W0=3D400" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>], IEA =
+[<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.iea=
+.org%2Fcommentaries%2Fbitcoin-energy-use-mined-the-gap/1/010001932de69a6d-3=
+5b09b6a-3fd8-4670-a513-ac0305efdeac-000000/1z7oqS93V73l1w9cW4OZYBwQeP4=3D40=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">4</a>], Economic Times [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2F=
+international%2Fglobal-trends%2Fa-dope-for-doge-and-dogecoin-trump-taps-mus=
+k-in-efficiency-team-crypto-fans-rejoice%2Farticleshow%2F115238379.cms%3Ffr=
+om=3Dmdr/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/omL=
+CIwbT1Yt7u1qjlBhy4t3leDU=3D400" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">5</a>], Decrypt [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fdecrypt.co%2F29=
+0811%2Fbitcoin-strategic-reserve-us-how-could-work/1/010001932de69a6d-35b09=
+b6a-3fd8-4670-a513-ac0305efdeac-000000/j3n0IglhBIz842n80wOK6nV0lDA=3D400" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">6</a>]</em></p><!--kg-card-begin: hr--><hr style=3D"border=
+:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; pos=
+ition:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--=
+kg-card-end: hr--><h3 id=3D"a-message-from-one-of-our-customers" style=3D"f=
+ont-size:26px; font-weight:700; margin:0.5em 0 0.2em">A message from one of=
+ our customers</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-i=
+mage-card"><img src=3D"https://cdn.finshots.app/images/2024/10/WhatsApp-Ima=
+ge-2023-04-27-at-1.04.25-PM-1.jpeg" class=3D"kg-image" style=3D"display:blo=
+ck; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figu=
+re><!--kg-card-end: image--><p>Nearly 83% of Indian millennials don=E2=80=
+=99t have term life insurance!!!</p><p>The reason?</p><p>Well, some think i=
+t=E2=80=99s too expensive. Others haven=E2=80=99t even heard of it. And the=
+ rest fear spam calls and the misselling of insurance products.</p><p>But a=
+ term policy is crucial for nearly every Indian household. When you buy a t=
+erm insurance product, you pay a small fee every year to protect your downs=
+ide.</p><p>And in the event of your passing, the insurance company pays out=
+ a large sum of money to your family or your loved ones. In fact, if you=E2=
+=80=99re young, you can get a policy with 1 Cr+ cover at a nominal premium =
+of just 10k a year.</p><p>But who can you trust with buying a term plan?</p=
+><p>Well, Shamsher - the gentleman who left the above review - spoke to Dit=
+to.</p><p>Ditto offered him:</p><ol><li style=3D"margin-top:0">Spam-free ad=
+vice</li><li>100% Free consultation</li><li>Direct WhatsApp support for any=
+ urgent requirements</li></ol><p>You too can talk to Ditto=E2=80=99s adviso=
+rs now, by clicking the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fjoinditto.in%2F%3Futm_source=3DFinshots%26utm_medium=3DNews=
+letter%26utm_campaign=3D30-11-2022%26utm_term=3DCA_T%26utm_content=3DInsigh=
+ts/1/010001932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/aO88rqfbQ=
+5AsnPdcHn5TY4hJrIM=3D400" rel=3D"noopener" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none"><em>link here<=
+/em></a><em>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001932de69a6d-35b09b6a-3fd8-4670-a5=
+13-ac0305efdeac-000000/Ew7xc_nZHcURmdsPRg6lDiMLrBg=3D400" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/010001932de69a6d-35b09b6a-3fd8-467=
+0-a513-ac0305efdeac-000000/Sd_nYuJoAzCy3VwabIz_RzL0EXM=3D400" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001932d=
+e69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/Jo_NAF8AIKldP2EN7WI6GA4n=
+7SA=3D400" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F5aee5b9d-1334-437c-a041-3c7e5a1ad179%2F/1/010001=
+932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/hOslKFuioAfcJqi1qWne=
+ntFl698=3D400" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+932de69a6d-35b09b6a-3fd8-4670-a513-ac0305efdeac-000000/OEj6Sr0zJKt4_-ijrbv2=
+5ZMhFH8=3D400" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1914041547548627178==--

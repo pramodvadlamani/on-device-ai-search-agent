@@ -1,0 +1,556 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:734f:b0:218:386f:fb9d with SMTP id v15csp3265247pzc;
+        Wed, 11 Jun 2025 20:38:30 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHNacYAhCMUhoUKM2xl3JqLoPwyBgB5u8TQIbDIo95gPMRTtIDNkuZwixvfb82SMOUyMN3X
+X-Received: by 2002:a05:6214:d8f:b0:6fa:f94e:6e75 with SMTP id 6a1803df08f44-6fb34d99cdemr29163816d6.25.1749699510552;
+        Wed, 11 Jun 2025 20:38:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1749699510; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Kf6jamfv4GNlSFW4k+2//blzBb/jSamdx0ssHIc2mt9DI1tfif/q+EYWpyAfOzjlDs
+         9N57SDniZ7I5cE7eKGWCs8rgrXQd6KByAajIwtzqwvll1Vg4urX5YqVGpTC/YReoxLv6
+         HNjRf3NfUjLYlCA9AsLw9u0g7ncmdMC/05x1ZLT9L1qsOz3kAU+ywqxGPDr7kajZrJdX
+         6WmULKcvgF4hKgPm/sAMN4HdK9dqN5J4mwazzAh3wGkFufCBnOwJbwXRyIawo8VUoSMY
+         /5NWCizfJgAsY/LWkNBWkhKhfhcFKZw5CmoDsArL8Jrta6QhJwDygHSb7BJZ8YqFYSqP
+         OWZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=rlqC/NTr2J76F5sb6/rajwWWG+j1u/++5BXxaiWr6FY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=KKGyumc5QC9JWvLYnO1r7p8kO2edffGXqp6lI/PciopiGeVBYbOJc4wOCi81GbrKaJ
+         QXUl8sNU10eq+FLXBHgaRYrU9CkcwotgQWlnAFjOpJlYDUgMumd0J1AXFobDZ686z7JO
+         Tnxei1kj7GG0D7ACxnJezf28CbBWvVrb9Rwd3nP+ty7ml1SZmmPfUvM3tXSRXoZU9Tah
+         qtzl35hm67CLmMVvpWNPg8d9TCecWgcWl1ibfU7cy7uogP1OuXaCIH1seExwkpSSMZd8
+         ozQAUXZml/2vXr5+Qd3nQjyDyf5gVCgzCn6tQmjYh571yIYYt+ObIbUxe6OUdw5edCNN
+         w8pA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=F1LKzYai;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=in621fqP;
+       spf=pass (google.com: domain of 010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@mailer.finshots.in designates 54.240.11.145 as permitted sender) smtp.mailfrom=010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@mailer.finshots.in
+Return-Path: <010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@mailer.finshots.in>
+Received: from a11-145.smtp-out.amazonses.com (a11-145.smtp-out.amazonses.com. [54.240.11.145])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6fb366f01a8si4507156d6.228.2025.06.11.20.38.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 11 Jun 2025 20:38:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@mailer.finshots.in designates 54.240.11.145 as permitted sender) client-ip=54.240.11.145;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=F1LKzYai;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=in621fqP;
+       spf=pass (google.com: domain of 010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@mailer.finshots.in designates 54.240.11.145 as permitted sender) smtp.mailfrom=010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1749699510;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=I+qK7L5kliMq/TX9iy0r3CAB4NbbvC8EZXNn+PWqByk=;
+	b=F1LKzYaiBrlxQo8bCyOnpF94C2m1slv+C7FERh0oXrXCXucSYCNadq4RF2edfLUO
+	UFoNh7TpP8kRuuj67OZIH9yFI6aIfGe0yCtDKfIX37IEVa0sUJMSksuzLFVyrPdNtnf
+	1v2dgmgQTfaQu/fzZCGGHzGtyfynFMvPrhGUrUlg=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1749699510;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=I+qK7L5kliMq/TX9iy0r3CAB4NbbvC8EZXNn+PWqByk=;
+	b=in621fqPMqvC0nza/XCpqfXsxwdAna29D6cz2LhOnU8g6LNuEdhg3RFSjMO/cYsx
+	jRoLKQefIaqwCUN2FxclfxZ1dk0uxcuiTOZTq4IZ6MfKFZfQVA3DBLoiA7OpVBkEOFv
+	iBKjsfo3PFKf0bNzTFcDLib3mTvoQkJaNOH2FodA=
+Content-Type: multipart/alternative;
+ boundary="===============7096679331659064645=="
+MIME-Version: 1.0
+Subject: Is NHAI selling the family silver to keep building roads?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 12 Jun 2025 03:38:29 +0000
+Message-ID: <010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.06.12-54.240.11.145
+
+--===============7096679331659064645==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a look at NHAI’s new asset monetisation strategy and whether it can really fuel India’s highway ambitions.
+
+Prefer listening instead? Whether you're jogging, commuting, or just too lazy to read, tune in to listen to this story and more on Spotify or Apple podcasts.
+
+
+The Story
+
+If you drive on a national highway in the coming months, there’s a good chance the toll you pay won’t go to the government. It might go to a Canadian pension fund. Or a sovereign fund in Singapore. Or even to you, if you choose to buy into a new public InvIT: a financial product that lets retail investors own a piece of India’s highways.
+
+Because NHAI, the National Highways Authority of India, is on a mission. As per its newest asset monetisation strategy for the roads sector, it wants to raise thousands of crores without borrowing. It’s called MoRPH or the Monetisation of Public Highway Assets Framework. And under this, NHAI can auction tolling rights, bundle highways into investment vehicles and offer retail-friendly investment products to finance India’s road ambitions.
+
+It sounds efficient. And necessary. But before we decide whether this is a silver bullet or a silver sell-off, let’s rewind a bit to know how NHAI got here.
+
+In the early 2000s, NHAI didn’t really need to spend much money. It relied on the Build-Operate-Transfer (BOT) model, where private contractors built the roads, collected tolls to recover costs over 20–30 years and then handed the roads back to the government.
+
+NHAI got its roads. Private players took the risk. Everyone was happy.
+
+Until they weren’t.
+
+Because by 2014, the BOT model had collapsed. Toll revenues didn’t match traffic projections, land acquisition dragged on, financiers got spooked and contractors walked away. In fact, BOT projects fell from 96% of all new road contracts in 2012 to zero by 2019.
+
+So NHAI had to step in and build roads itself. And it switched to two new models.
+
+ 1. EPC (Engineering, Procurement, Construction): NHAI pays the full construction cost up front.
+ 2. HAM (Hybrid Annuity Model): NHAI pays 40% of the project cost during construction, and the rest over time as annuities, while the contractor manages part of the risk.
+
+Now, these models were far more contractor-friendly and road building did take off.
+
+India went from building 11.6 km of national highways per day in 2014 to 34 km per day in 2025. Roads became the backbone of India’s infrastructure story. A 2019 RBI study found that government capex on infrastructure had a 3.2x multiplier effect on GDP. It created jobs, boosted public services and laid the ground for industrial expansion.
+
+But it also cost NHAI a fortune.
+
+You see, highways need huge sums of money to build. And NHAI didn’t have deep pockets. So it began borrowing. Aggressively. Its debt jumped from ₹24,000 crores in 2015 to ₹3.35 lakh crores by 2024!
+
+And here’s the thing. Even though NHAI is a government body, its debt doesn’t show up in the Centre’s official fiscal deficit. That’s because it’s classified as an autonomous entity. So technically, this is “off-budget” borrowing. But in reality, it’s still taxpayer money on the line. The CAG flagged this in 2019, saying that if you included NHAI and others like Food Corporation of India, the real fiscal deficit wasn’t 3.4% of GDP. It was closer to 5.8%. That set off alarm bells in some ways.
+
+Because from 2022 onwards, the Finance Ministry stepped in and put a stop to NHAI’s borrowing spree. It said that the road ministry (MoRTH) would now directly fund NHAI from the budget. Which meant no more loans. If NHAI wanted to build more roads, it had to do it with funds allocated via the Union Budget. Or… find its own money.
+
+And that’s where the monetisation strategy began.
+
+Now, NHAI sits on a goldmine: a ₹3.5–4 lakh crore asset base of high-quality, toll-generating highways. So it thought: Why not lease out toll rights for 20 years in exchange for an upfront lump sum payment? That was the idea behind the TOT (Toll-Operate-Transfer) model, introduced in 2019. The investors, meanwhile, would recover their investment and profit through toll collections over years. And once the tenure ends, the roads are transferred back to the government. Thus, toll – operate – transfer.
+
+Then came the InvIT (Infrastructure Investment Trust) model in 2021. NHAI bundled roads into trusts, sold “units” to foreign funds and financial institutions, and offered investors a share in toll income.
+
+And it also rolled out securitisation through the SPV (Special Purpose Vehicle) model. Here, NHAI creates a separate legal entity (an SPV) for each road project, which then raises money by issuing bonds or borrowing from banks, using future toll revenues as collateral.
+
+And now with the new strategy, this has been fully formalised. Every quarter will see 3 TOT bundles (small, medium and large), 2 InvIT tranches, and soon a public InvIT to bring in retail investors for the first time.
+
+The goal here? It’s to raise ₹40,000 crores in FY26, by monetising 1,472 km of highways.
+
+Because this monetisation strategy seems to be delivering. NHAI has already raked in over ₹1.4 lakh crores via TOT, InvITs and securitisation combined. And it’s using the proceeds well. It prepaid ₹56,000 crores worth of loans this year, saving ₹1,200 crores in interest. Its debt has dropped to ₹2.4 lakh crores by the end of FY25.
+
+But all of this also raises a dilemma: are we monetising to unlock efficiency, or just to plug a funding gap?
+
+Because here’s the thing. Monetisation is just a cash advance. It’s not income.
+
+And there could be a few challenges the strategy could face.
+
+For one, there’s a limit to what can be monetised. India has 1.46 lakh km of national highways. But most TOT or InvIT bundles need six-lane, high-traffic roads that generate solid toll revenues. And those are in short supply. The remaining roads? Either don’t have enough traffic or are tangled in legal knots. Not exactly attractive for long-term investors.
+
+Then there’s the mathematics of monetisation. The 1,472 km of roads being monetised this year generated approximately ₹1,800 crores in toll revenue in FY24. But the government hopes to raise ₹40,000 crores in one go. That means investors will have to recover their money, and make a profit, from less than ₹2,000 crores in annual income over 20 years. Does that math really work? Maybe. But it’s not a given.
+
+Also, when NHAI gives up 20 years of toll income today, it loses a consistent revenue stream that could’ve helped fund future construction in a more phased and planned manner. You’re swapping a pipeline of income for a one-time payout. That’s fine when you’re cash-strapped. But over time, you lose your revenue base. You’re essentially trading long-term income for short-term relief.
+
+Take the InvIT structure for example. It lets NHAI hold a 15% stake while selling 85% to investors. But the big payday goes to private players. NHAI gets a one-time cheque and the private guys get cash flows for decades.
+
+Meanwhile, the road-building ecosystem is changing. Infra giants like IRB and Adani, who once built these roads, are now bidding for the tolling rights too. They collect tolls, upgrade assets and even list them on their own InvITs. It’s a new loop with the public sector building the base, and the private sector reaping major rewards.
+
+But what happens once all the best roads are monetised? Who funds the next wave of construction? Does NHAI then become irrelevant?
+
+These are the questions the NHAI should be asking right now.
+
+So yeah, the monetisation strategy is smart, clean and it’s helping reduce debt. It has brought huge private capital into an important sector. And in that way, it’s necessary.
+
+But it’s not infinite. And it still counts as government expenditure, even if it’s not technically part of the fiscal deficit. The taxpayer is still footing the bill. Only this time, the payment is being made by selling assets instead of borrowing against them.
+
+Eventually, India needs to ask what’s the long-term model to fund infrastructure? Should tolls go back to NHAI? Should a slice of fuel cess or GST be earmarked for highways? Or do we simply keep selling roads until the cupboard is bare?
+
+Because once the monetisation runway ends, India will have to confront the real challenge of building a sustainable financing model that doesn’t lean heavily on budget allocations or asset fire sales. In 2025–26, NHAI’s budgetary allocation was raised to ₹1.87 lakh crores with no room for fresh borrowing for the fourth year in a row. And while monetisation has already fetched crores, that well isn’t bottomless. How we plan the next phase of road building, and who pays for it, will matter more than ever.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+Message to All the Breadwinners!
+
+You work hard, you provide, and make sacrifices so your family can live comfortably. But imagine when you're not around. Would your family be okay financially? That’s the peace of mind term insurance brings. If you want to learn more, book a FREE consultation with a Ditto advisor today.
+
+We promise: No spam, only honest advice!
+--===============7096679331659064645==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+76237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/4NzCtkV3irapS5RJep_hK=
+mBlTIA=3D430"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Is NHAI selling the family silver to keep building roads?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/06/NHAI-Biddin=
+g.jpg" alt=3D"Is NHAI selling the family silver to keep building roads? | F=
+inshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take a look at NHAI=E2=80=99s new asset monetisation s=
+trategy and whether it can really fuel India=E2=80=99s highway ambitions.</=
+em></p><p>Prefer listening instead? Whether you're jogging, commuting, or j=
+ust too lazy to read, tune in to listen to this story and more on <a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fopen.spotify.co=
+m%2Fshow%2F12jUp5Aa63c5BYx3wVZeMA%3Fsi=3DVV-3R-9jSHW_GXAvTSG-fA/1/010001976=
+237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/G24LvN3rNomvzZhMAi1xHwR=
+FwWU=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">Spotify</a> or <a href=3D"https://rn619dmj.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fpodcasts.apple.com%2Fin%2Fpodcast%2Ffi=
+nshots-daily%2Fid1532901566/1/010001976237bed8-eeec87af-0952-4533-bbae-7775=
+82b0ef78-000000/9ogeRqawRx1y9aXXZe7u4ggDcIE=3D430" rel=3D"noreferrer" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">Apple</a> podcasts.</p><hr style=3D"border:0; border-top:1px s=
+olid #e3e9ed; display:block; height:1px; padding:0; position:relative; widt=
+h:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"the-story" sty=
+le=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong style=
+=3D"color:color(var(--darkgrey) l(-5%))">The Story</strong></h3><p>If you d=
+rive on a national highway in the coming months, there=E2=80=99s a good cha=
+nce the toll you pay won=E2=80=99t go to the government. It might go to a C=
+anadian pension fund. Or a sovereign fund in Singapore. Or even to you, if =
+you choose to buy into a new public InvIT: a financial product that lets re=
+tail investors own a piece of India=E2=80=99s highways.</p><p>Because NHAI,=
+ the National Highways Authority of India, is on a mission. As per its newe=
+st <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fnhai.=
+gov.in%2Fnhai%2Fsites%2Fdefault%2Ffiles%2Fmix_file%2FAsset-Monetization_Str=
+ategy_Document.pdf/1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-=
+000000/5MjNnIQRKl3kBLV0-VZzQdF_a7g=3D430" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><u>asset moneti=
+sation strategy for the roads sector</u></a>, it wants to raise thousands o=
+f crores without borrowing. It=E2=80=99s called MoRPH or the Monetisation o=
+f Public Highway Assets Framework. And under this, NHAI can auction tolling=
+ rights, bundle highways into investment vehicles and offer retail-friendly=
+ investment products to finance India=E2=80=99s road ambitions.</p><p>It so=
+unds efficient. And necessary. But before we decide whether this is a silve=
+r bullet or a silver sell-off, let=E2=80=99s rewind a bit to know how NHAI =
+got here.</p><p>In the early 2000s, NHAI didn=E2=80=99t really need to spen=
+d much money. It relied on the Build-Operate-Transfer (BOT) model, where pr=
+ivate contractors built the roads, collected tolls to recover costs over 20=
+=E2=80=9330 years and then handed the roads back to the government.</p><p>N=
+HAI got its roads. Private players took the risk. Everyone was happy.</p><p=
+>Until they weren=E2=80=99t.</p><p>Because by <a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Fwww.financialexpress.com%2Fbusiness%2=
+Finfrastructure-sweeter-terms-for-bot-highway-projects-by-april-3767184%2F/=
+1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/eggwHHcZ9CnZ=
+sqM-6nGeRBfZo4o=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>2014</u></a>, the BOT model had=
+ collapsed. Toll revenues didn=E2=80=99t match traffic projections, land ac=
+quisition dragged on, financiers got spooked and contractors walked away. I=
+n fact, BOT projects fell from 96% of all new road contracts in 2012 to <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.busines=
+stoday.in%2Fmagazine%2Fdeep-dive%2Fstory%2Fnhais-bot-projects-how-private-i=
+nvestments-have-returned-as-the-highway-network-sees-expansion-by-60-439220=
+-2024-07-29/1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/=
+OsfT7k2Yv3ysN8hu76nHE1YMMRs=3D430" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none"><u>zero</u></a> by 201=
+9.</p><p>So NHAI had to step in and build roads itself. And it switched to =
+two new models.</p><ol><li style=3D"margin-top:0">EPC (Engineering, Procure=
+ment, Construction): NHAI pays the full construction cost up front.</li><li=
+>HAM (Hybrid Annuity Model): NHAI pays 40% of the project cost during const=
+ruction, and the rest over time as annuities, while the contractor manages =
+part of the risk.</li></ol><p>Now, these models were far more contractor-fr=
+iendly and road building did take off.</p><p>India went from building 11.6 =
+km of national highways per day in 2014 to <a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.pib.gov.in%2FPressNoteDetails.aspx%3=
+Fid=3D154624%26NoteId=3D154624%26ModuleId=3D3/1/010001976237bed8-eeec87af-0=
+952-4533-bbae-777582b0ef78-000000/mi7FfrK0_9xgzijZcHEhiaPEVAI=3D430" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>34 km per day</u></a> in 2025. Roads became the backbone of=
+ India=E2=80=99s infrastructure story. A 2019 RBI study found that governme=
+nt capex on infrastructure had a 3.2x multiplier effect on GDP. It created =
+jobs, boosted public services and laid the ground for industrial expansion.=
+</p><p>But it also cost NHAI a fortune.</p><p>You see, highways need huge s=
+ums of money to build. And NHAI didn=E2=80=99t have deep pockets. So it beg=
+an borrowing. Aggressively. Its debt jumped from =E2=82=B924,000 crores in =
+2015 to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2F=
+www.financialexpress.com%2Fbusiness%2Finfrastructure%2Fnhai-cuts-debt-by-27=
+-in-2024-25%2F3857043%2F/1/010001976237bed8-eeec87af-0952-4533-bbae-777582b=
+0ef78-000000/YGbQwBX7vRVz4echFhrE2kK8sig=3D430" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=82=
+=B93.35 lakh crores</u></a> by 2024!</p><p>And here=E2=80=99s the thing. Ev=
+en though NHAI is a government body, its debt doesn=E2=80=99t show up in th=
+e Centre=E2=80=99s official fiscal deficit. That=E2=80=99s because it=E2=80=
+=99s classified as an autonomous entity. So technically, this is <a href=3D=
+"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farch=
+ive%2Fan-explainer-on-off-budget-borrowings%2F/1/010001976237bed8-eeec87af-=
+0952-4533-bbae-777582b0ef78-000000/J0TXABwtFMnsRpykCb8fAt8RWAg=3D430" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>=E2=80=9Coff-budget=E2=80=9D borrowing</u></a>. But in real=
+ity, it=E2=80=99s still taxpayer money on the line. The CAG flagged this in=
+ 2019, saying that if you included NHAI and others like Food Corporation of=
+ India, the real fiscal deficit wasn=E2=80=99t 3.4% of GDP. <a href=3D"http=
+s://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2=
+Fthe-big-bad-debt-problem%2F/1/010001976237bed8-eeec87af-0952-4533-bbae-777=
+582b0ef78-000000/TklCKMehvW075esWO4WxYf9EXiw=3D430" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>It=
+ was closer to 5.8%</u></a>. That set off alarm bells in some ways.</p><p>B=
+ecause from 2022 onwards, the Finance Ministry stepped in and put a stop to=
+ NHAI=E2=80=99s borrowing spree. It said that the road ministry (MoRTH) wou=
+ld now directly fund NHAI from the budget. Which meant no more loans. If NH=
+AI wanted to build more roads, it had to do it with funds allocated via the=
+ Union Budget. Or=E2=80=A6 find its own money.</p><p>And that=E2=80=99s whe=
+re the monetisation strategy began.</p><p>Now, NHAI sits on a goldmine: a =
+=E2=82=B93.5=E2=80=934 lakh crore asset base of high-quality, toll-generati=
+ng highways. So it thought: Why not lease out toll rights for 20 years in e=
+xchange for an upfront lump sum payment? That was the idea behind the TOT (=
+Toll-Operate-Transfer) model, introduced in 2019. The investors, meanwhile,=
+ would recover their investment and profit through toll collections over ye=
+ars. And once the tenure ends, the roads are transferred back to the govern=
+ment. Thus, toll =E2=80=93 operate =E2=80=93 transfer.</p><p>Then came the =
+InvIT (Infrastructure Investment Trust) model in 2021. NHAI bundled roads i=
+nto trusts, sold =E2=80=9Cunits=E2=80=9D to foreign funds and financial ins=
+titutions, and offered investors a share in toll income.</p><p>And it also =
+rolled out securitisation through the SPV (Special Purpose Vehicle) model. =
+Here, NHAI creates a separate legal entity (an SPV) for each road project, =
+which then raises money by issuing bonds or borrowing from banks, using fut=
+ure toll revenues as collateral.</p><p>And now with the new strategy, this =
+has been fully formalised. Every quarter will see 3 TOT bundles (small, med=
+ium and large), 2 InvIT tranches, and soon a public InvIT to bring in retai=
+l investors for the first time.</p><p>The goal here? It=E2=80=99s to raise =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.etno=
+wnews.com%2Finfrastructure%2Fnhai-outlines-for-1st-time-national-asset-mone=
+tization-strategy-aims-to-monetise-1472-kms-in-fy-2025-26-article-151825953=
+%23:~:text=3DFor%2520FY%25202025%252D26%252C%2520under,that%2520span%2520in=
+%2520various%2520states.%26text=3Dand%2520West%2520Bengal-,NHAI%2520targets=
+%2520that%2520this%25201472%2520kms%2520of%2520assets%2520Monetization%2520=
+will,agency%2520around%2520Rs%252040%252C000%2520cr.%26text=3D%2523%2520Val=
+ue%2520maximization%2520of%2520government%2520road%2520assets./1/0100019762=
+37bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/ASjpHl2f67k3WuGa2koDKU86=
+si8=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><u>=E2=82=B940,000 crores</u></a> in FY26, by =
+monetising 1,472 km of highways.</p><p>Because this monetisation strategy s=
+eems to be delivering. NHAI has already raked in over <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.pib.gov.in%2FPressRelease=
+Page.aspx%3FPRID=3D2135135/1/010001976237bed8-eeec87af-0952-4533-bbae-77758=
+2b0ef78-000000/fjKQ-HF6LSUKnyVByDZxUZWUhpU=3D430" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>=E2=
+=82=B91.4 lakh crores</u></a> via TOT, InvITs and securitisation combined. =
+And it=E2=80=99s using the proceeds well. It prepaid <a href=3D"https://rn6=
+19dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2=
+Fnews%2Feconomy%2Finfrastructure%2Fnhai-prepays-rs-56000-cr-to-its-lenders-=
+in-fy25-to-save-rs-1200-cr-interest%2Farticleshow%2F116962902.cms%3Ffrom=3D=
+mdr/1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/_1foaYRw=
+PCqb4Ht9F_KXyWkcNQ8=3D430" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none"><u>=E2=82=B956,000 crores</u><=
+/a> worth of loans this year, saving =E2=82=B91,200 crores in interest. Its=
+ debt has dropped to =E2=82=B92.4 lakh crores by the end of FY25.</p><p>But=
+ all of this also raises a dilemma: are we monetising to unlock efficiency,=
+ or just to plug a funding gap?</p><p>Because here=E2=80=99s the thing. Mon=
+etisation is just a cash advance. It=E2=80=99s not income.</p><p>And there =
+could be a few challenges the strategy could face.</p><p>For one, there=E2=
+=80=99s a limit to what can be monetised. India has 1.46 lakh km of nationa=
+l highways. But most TOT or InvIT bundles need six-lane, high-traffic roads=
+ that generate solid toll revenues. And those are in short supply. The rema=
+ining roads? Either don=E2=80=99t have enough traffic or are tangled in leg=
+al knots. Not exactly attractive for long-term investors.</p><p>Then there=
+=E2=80=99s the mathematics of monetisation. The 1,472 km of roads being mon=
+etised this year generated approximately <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Fnews%2Fecon=
+omy%2Finfrastructure%2Fnhai-identifies-24-road-assets-to-be-monetised-in-20=
+25-26%2Farticleshow%2F118535988.cms%3FUTM_Source=3DGoogle_Newsstand%26UTM_C=
+ampaign=3DRSS_Feed%26UTM_Medium=3DReferral%26from=3Dmdr/1/010001976237bed8-=
+eeec87af-0952-4533-bbae-777582b0ef78-000000/ui1L3hC3E_eRwyozOBjkYWhzjBg=3D4=
+30" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>=E2=82=B91,800 crores in toll revenue</u></a> in F=
+Y24. But the government hopes to raise =E2=82=B940,000 crores in one go. Th=
+at means investors will have to recover their money, and make a profit, fro=
+m less than =E2=82=B92,000 crores in annual income over 20 years. Does that=
+ math really work? Maybe. But it=E2=80=99s not a given.</p><p>Also, when NH=
+AI gives up 20 years of toll income today, it loses a consistent revenue st=
+ream that could=E2=80=99ve helped fund future construction in a more phased=
+ and planned manner. You=E2=80=99re swapping a pipeline of income for a one=
+-time payout. That=E2=80=99s fine when you=E2=80=99re cash-strapped. But ov=
+er time, you lose your revenue base. You=E2=80=99re essentially trading lon=
+g-term income for short-term relief.</p><p>Take the InvIT structure for exa=
+mple. It lets NHAI hold a 15% stake while selling 85% to investors. But the=
+ big payday goes to private players. NHAI gets a one-time cheque and the pr=
+ivate guys get cash flows for decades.</p><p>Meanwhile, the road-building e=
+cosystem is changing. Infra giants like IRB and Adani, who once built these=
+ roads, are now bidding for the tolling rights too. They collect tolls, upg=
+rade assets and even list them on their own InvITs. It=E2=80=99s a new loop=
+ with the public sector building the base, and the private sector reaping m=
+ajor rewards.</p><p>But what happens once all the best roads are monetised?=
+ Who funds the next wave of construction? Does NHAI then become irrelevant?=
+</p><p>These are the questions the NHAI should be asking right now.</p><p>S=
+o yeah, the monetisation strategy is smart, clean and it=E2=80=99s helping =
+reduce debt. It has brought huge private capital into an important sector. =
+And in that way, it=E2=80=99s necessary.</p><p>But it=E2=80=99s not infinit=
+e. And it still counts as government expenditure, even if it=E2=80=99s not =
+technically part of the fiscal deficit. The taxpayer is still footing the b=
+ill. Only this time, the payment is being made by selling assets instead of=
+ borrowing against them.</p><p>Eventually, India needs to ask what=E2=80=99=
+s the long-term model to fund infrastructure? Should tolls go back to NHAI?=
+ Should a slice of fuel cess or GST be earmarked for highways? Or do we sim=
+ply keep selling roads until the cupboard is bare?</p><p>Because once the m=
+onetisation runway ends, India will have to confront the real challenge of =
+building a sustainable financing model that doesn=E2=80=99t lean heavily on=
+ budget allocations or asset fire sales. In 2025=E2=80=9326, NHAI=E2=80=99s=
+ budgetary allocation was raised to =E2=82=B91.87 lakh crores with no room =
+for fresh borrowing for the fourth year in a row. And while monetisation ha=
+s already fetched crores, that well isn=E2=80=99t bottomless. How we plan t=
+he next phase of road building, and who pays for it, will matter more than =
+ever.</p><p>Until then=E2=80=A6</p><p><em style=3D"color:color(var(--darkgr=
+ey) l(-5%))">Don=E2=80=99t forget to share this story on </em><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fse=
+nd%3Ftext=3DAn%2520explainer%2520about%2520NHAI's%2520new%2520asset%2520mon=
+etisation%2520strategy%2520and%2520whether%2520it%2520can%2520fuel%2520Indi=
+a's%2520highway%2520ambitions.%2520https%253A%252F%252Fditto.sh%252Fj4zoap/=
+1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/WbSl0fqrxZEj=
+3ZD1ZFGQG-SjzoQ=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l=
+(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fdi=
+tto.sh%2Fo6hsas/1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000=
+000/Esr80QtYJxDwbap1j9HPaMEZ05U=3D430" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color=
+:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2F=
+ditto.sh%2Fc4r1ex%26via=3Dfinshots%26text=3DAn%2520explainer%2520about%2520=
+NHAI's%2520new%2520asset%2520monetisation%2520strategy%2520and%2520whether%=
+2520it%2520can%2520fuel%2520India's%2520highway%2520ambitions./1/0100019762=
+37bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/Lc7ZaLEyIFnsMUbn-uM9F0MF=
+iYc=3D430" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><=
+hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1=
+px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" w=
+idth=3D"100%"><p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Mess=
+age to All the Breadwinners!</strong><br><br>You work hard, you provide, an=
+d make sacrifices so your family can live comfortably. But imagine when you=
+'re not around. Would your family be okay financially? That=E2=80=99s the p=
+eace of mind term insurance brings. If you want to learn more, <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3F=
+ref=3Dfinshots.in/1/010001976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-0=
+00000/Ca-LvBl__1g7PZanahP4HB7zKiI=3D430" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">book a FREE cons=
+ultation</a> with a Ditto advisor today.</p><p>We promise: No spam, only ho=
+nest advice!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001976237bed8-eeec87af-0952-4533-bb=
+ae-777582b0ef78-000000/pqBtAYqTBqMTzOjdMyYS8HXwO-0=3D430" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001976237bed8-eeec87af-0952-453=
+3-bbae-777582b0ef78-000000/trx4WUGn06LOadCqS1nPvsJclao=3D430" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019762=
+37bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/zgUnlMWsqBzowHPpdZCl1MF2=
+zs0=3D430" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fd301bcca-e9db-4892-8695-8f31c7ee472b%2F/1/010001=
+976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/kgtpoR83AhKAG5UvU0Ny=
+QY-oXTc=3D430" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+976237bed8-eeec87af-0952-4533-bbae-777582b0ef78-000000/wq8R9l1lt8P2NuQ50eFn=
+ZRBlXzw=3D430" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7096679331659064645==--

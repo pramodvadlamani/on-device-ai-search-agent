@@ -1,0 +1,496 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:36a6:b0:334:8d26:8fc4 with SMTP id s38csp4235535pze;
+        Tue, 21 Oct 2025 20:39:22 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IE6AOdw+XXexRMh6Bkx4YBYlrUbiIC9pvzt1Jc5y3Fn5CPbOblnCebOSg+wczngv2zyQM1L
+X-Received: by 2002:a05:6214:5288:b0:80e:327d:be66 with SMTP id 6a1803df08f44-87c20611f76mr304681366d6.39.1761104361940;
+        Tue, 21 Oct 2025 20:39:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1761104361; cv=none;
+        d=google.com; s=arc-20240605;
+        b=K3DYXQZTHTreSMyC34HoN9fRqZjqrGcvHXHXzNVMrm3YNLbekkh2SDwWkgHoefxiU0
+         CCanlWdK7DAwP0B7TyaHllTiCVUbi3XMjHaEcXwZKXd7oy/0BqZjtsTxLBDQuLhjJjBR
+         dRgd6uvnlxOmxU+3QtCg3WKuxiTuFj7PwVjd22xjv3HXSe5KJsewAQnIJKTiiS532AEQ
+         OEpFC4ECPd77ddvuPBsqFWoij8JoUCcvRdE0YbpebNJ8yGHrGPS42qAepkvdHI5f25Aj
+         ywSy9YDuVSXucXiUkDmdl7EbaJzGsQzogZOx/gjDSenqFdQoXHThNtCX+B3tPy4J39QN
+         t0wQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=Uszu8EMrNbIiwGaG39pE2qV55pGN5eX0NALXx2kHkKY=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=XPQsCG3YthQ1vC4FoOA70aP4erkXXDkyQgWIa2D+v7h+6fx2do+Wc1962B4+dqkw5/
+         BwnVNaoDuwLZdn1uMdyN9DEy3gGNMQtgZLCXkuFqoi/BcF27zV+t3zT2LzyVrOtSiIJh
+         h6S3DPzFMtMQhwaxXqBdq++dhefyZei9AvoG95/8CA4GYmsthao4XxHDdzfG1O63InhL
+         gkObbT6vlmBjaeH9oj4Mr9ycbgYrw1m54Fcuppem6waB8JDTXHZJV/nvhXrHwLJQbh/S
+         T6xCoAwB5K3ceP3pHbcD2mQGO/IXrTpdCQYp54QBcjX0OYB0zLsAlkfAu/gW52rui/fJ
+         DMSA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=SDRnZfUL;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=M7MHdzV6;
+       spf=pass (google.com: domain of 0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@mailer.finshots.in designates 54.240.10.108 as permitted sender) smtp.mailfrom=0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@mailer.finshots.in
+Return-Path: <0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@mailer.finshots.in>
+Received: from a10-108.smtp-out.amazonses.com (a10-108.smtp-out.amazonses.com. [54.240.10.108])
+        by mx.google.com with ESMTPS id 6a1803df08f44-87cf51e76e9si39107086d6.196.2025.10.21.20.39.21
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 21 Oct 2025 20:39:21 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@mailer.finshots.in designates 54.240.10.108 as permitted sender) client-ip=54.240.10.108;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=SDRnZfUL;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=M7MHdzV6;
+       spf=pass (google.com: domain of 0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@mailer.finshots.in designates 54.240.10.108 as permitted sender) smtp.mailfrom=0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1761104361;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=7jOx8YXMvIHKSIT0XT00cgXz+es3TUtKAVor6y8dOcQ=;
+	b=SDRnZfULIJLdWhzwIRQMU6YA2raNWqRK9wgo/kxwaBdxh4GZ5CSoeVSQT4IJ7/qC
+	NHNIkg1cZV89+q+d1oa68eX+gLiCZ5YMkZp8EPV2QBfWaYLK40kr91YImeiVg79I0EJ
+	/ItN3O5QXxem8rYAqCCkNhe/j5C0D7nYDvKQsv/o=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1761104361;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=7jOx8YXMvIHKSIT0XT00cgXz+es3TUtKAVor6y8dOcQ=;
+	b=M7MHdzV6bjJXZUaJVizlkStLwHDh3MtROE8ZS3ZnO7lbg2R5Y8Ld1+rlY/95paK6
+	Q8Rld8H48HmeaawRD92GuaQCEBC24VVIILjkYv+ZHUMiGqjMHx9lV1BNV7ugwk2+WyQ
+	meEmendkthO1FOvWipQ1hiE8O0XivPgqpcyMxK48=
+Content-Type: multipart/alternative;
+ boundary="===============7036624722607141002=="
+MIME-Version: 1.0
+Subject: Can India really grow at 6.6% like the IMF says?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 22 Oct 2025 03:39:21 +0000
+Message-ID: <0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.10.22-54.240.10.108
+
+--===============7036624722607141002==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we discuss whether the IMF’s growth projections are accurate and if India can grow at the rate it projects.
+
+
+The Story
+
+Last week, the International Monetary Fund (IMF) nudged India’s growth forecast a little higher for FY26 (April 2025 to March 2026). Its latest World Economic Outlook (WEO) — the report it publishes twice a year in April and October, with quick updates in January and July, now believes that India’s GDP will grow at 6.6%, as compared to the 6.4% it had estimated back in July.
+
+That may not sound like a massive jump, but the upgrade comes despite a big external blow or the steep 50% tariffs imposed by US President Donald Trump on Indian exports. Now, you’d think that kind of trade shock would dent growth expectations. But the folks at the IMF seem upbeat because India’s economy surprised everyone in the first quarter of FY26 by clocking 7.8% growth. And that kind of momentum, they say, can cushion some of the damage from weaker exports in the months ahead.
+
+Which got us thinking — how accurate are IMF growth forecasts anyway?
+
+To answer that, we dug into past editions of the WEO, compared the forecasts against actual GDP growth numbers and read other research papers, and what we found was pretty interesting.
+
+For starters, a Quartz story points out that IMF forecasts are usually quite accurate. Most of the time they’re only off by less than 1%. But there’s a catch. Their predictions tend to go wrong in the two to three years before and during economic downturns.
+
+Look at the data from 1980 to 2024 and you’ll see the pattern. Forecasts were generally on track during stable years but slipped before and during recessions. For example, during the early 1990s recession and again around the 2008–09 global financial crisis. The IMF predicted that the global economy would shrink only slightly by 0.1% in 2009. But the real damage was far worse, with global GDP actually falling by 1.3%.
+
+You can see this clearly in the chart below.
+
+
+
+
+
+A similar story repeated during Covid. The IMF’s forecasts during the pandemic were closer to reality but still a bit optimistic. It projected global growth would fall from 2.8% in 2019 to –3% in 2020. But in reality, growth slipped from 2.6% to –3.1%. Sure, that isn’t huge, but in the years before the pandemic, the IMF’s projections were up to 0.5% higher than the actual numbers.
+
+And this isn’t a one-off problem. A 2020 IMF working paper found that the IMF regularly overestimates growth. The bias is small each year, around 0.2%, but it compounds over time and becomes a full 1% after five years.
+
+All this shows one thing — the IMF tends to be optimistic quite often. And that makes you wonder if India’s upgraded growth forecast, despite the tariff hit from the US, is as reliable as it sounds.
+
+But here’s the thing. The IMF isn’t blindly optimistic. There are reasons why its forecasts often lean on the sunnier side.
+
+To begin with, it doesn’t fully account for financial stress in the economy, especially during or after a crisis. That’s because when an economy is in trouble, businesses struggle, unemployment rises and confidence falls. To deal with this, governments and central banks step in with expansionary policies. They cut interest rates, pump money into banks to keep credit flowing, buy government bonds (quantitative easing) or provide emergency loans to financial institutions. And that, the IMF assumes, will quickly revive growth. But in reality, recoveries take time, and the impact of these policies often shows up with a delay. So IMF forecasts end up overstating how fast growth will bounce back.
+
+Then there’s another issue. Before many crises, countries often experience a credit boom. People and businesses borrow heavily. This creates something called a credit-to-GDP gap, which basically means debt levels rise much faster than the size of the economy. And when that gap becomes too large, it signals future trouble. Growth slows, and if countries have borrowed in foreign currencies, the problem worsens because debt becomes harder to repay when their currency weakens. But the IMF doesn’t fully capture how this debt burden drags down growth, and ends up being too optimistic with its projections.
+
+But it doesn’t stop there. IMF forecasts often build in the expectation that countries will successfully carry out fiscal reforms or policy changes, especially if they’re part of IMF-supported programmes. But reforms could get delayed, watered down or blocked by politics and when that happens, growth doesn’t match expectations.
+
+And finally, optimism also shows up when data isn’t reliable. A 2024 World Bank study found that between 2010 and 2020, the IMF and World Bank got same-year GDP growth estimates wrong by around 1.3–1.5% on average. And the largest errors were in the Middle East and North Africa, where economic data is often weak or delayed. Poor statistics and lack of transparency make it harder to forecast accurately. But the study also found that even a small improvement in data quality, measured by something called Statistical Performance Indicators (SPI, formerly Statistical Capacity Index), can reduce forecast errors by nearly 0.4%.
+
+Which brings us back to the question that if the IMF’s global forecasts are often shaky, how accurate are its projections for India?
+
+Surprisingly, India seems to be an exception.
+
+You’ll see this if you plot India’s projected GDP growth against actual growth over the years starting from 1980. The difference is tiny, barely 0.01%, and that too just for a few select years. That’s so small that it’s statistically meaningless.
+
+And there are two simple reasons for this.
+
+One, the IMF updates India’s forecasts far more frequently than it does for most countries. While many economies get only two updates a year, India often triggers mid-year revisions in the WEO, because its economic data moves quickly. As we saw earlier, the IMF revised its FY26 forecast to 6.6% after India reported 7.8% growth in the first quarter. The IMF also uses high-frequency indicators for India, things like GST collections, bank credit growth and manufacturing PMI. These get fed into its models through the year, so by the end of the fiscal cycle, most of the data is already known. That leaves very little room for large forecast errors.
+
+And two, India has relatively reliable and timely GDP data for an emerging economy. Growth numbers are published every quarter with short delays and fewer changes compared to many developing countries. 
+
+India even ranks among the top emerging economies in terms of data completeness if you go by its SPI. In contrast, countries in regions like Africa, Latin America and West Asia often release data late or with gaps, forcing the IMF to rely on rough estimates and outdated inputs. It’s no wonder that the projections for those regions turn out less accurate.
+
+So yeah, while the IMF may look overly optimistic at a global level, the story for India may genuinely be different. Its forecasts for India have been far more dependable. In fact, IMF Managing Director Kristalina Georgieva has said India has repeatedly proven sceptics wrong with reforms like GST and the rapid rise of digital payments. Back in 2023, she even said that while growth in 90% of advanced economies would stall, Asia led by India and China, would account for half of global economic expansion.
+
+And we’ll just have to wait and see if this really holds up. Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn, and X.
+
+
+How Strong Is Your Financial Plan?
+
+You've likely ticked off mutual funds, savings, and maybe even a side hustle. But if Life Insurance isn't a part of it, your financial pyramid isn't as secure as you think.
+
+Life insurance is the crucial base that holds all your wealth together. It ensures that your family stays financially protected when something unpredictable happens.
+
+If you’re unsure where to begin, Ditto's IRDAI-Certified insurance advisors can help. Book a FREE 30-minute consultation and get honest, unbiased advice. No spam, no pressure.
+--===============7036624722607141002==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/awMUVItr_pzP9Ri5wuADW=
+txFzMo=3D449"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Can India really grow at 6.6% like the IMF says?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/10/IMF-Analysi=
+s-Finshots-V2.jpg" alt=3D"Can India really grow at 6.6% like the IMF says? =
+| Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we discuss whether the IMF=E2=80=99s growth projections a=
+re accurate and if India can grow at the rate it projects.</em></p><hr styl=
+e=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; pad=
+ding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D=
+"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margi=
+n:0.5em 0 0.2em">The Story</h3><p>Last week, the International Monetary Fun=
+d (IMF) nudged India=E2=80=99s growth forecast a little higher for FY26 (Ap=
+ril 2025 to March 2026). Its latest World Economic Outlook (WEO) =E2=80=94 =
+the report it publishes twice a year in April and October, with quick updat=
+es in January and July, now believes that India=E2=80=99s GDP will grow at =
+<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.trib=
+uneindia.com%2Fnews%2Fbusiness%2Fimf-revises-indias-fy26-growth-forecast-up=
+-to-6-6%2F/1/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/A=
+yiri0EvN1I9RSp8WSGfTB-ovT8=3D449" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><u>6.6%</u></a>, as com=
+pared to the 6.4% it had estimated back in July.</p><p>That may not sound l=
+ike a massive jump, but the upgrade comes despite a big external blow or th=
+e <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinsho=
+ts.in%2Farchive%2Fcan-gst-reforms-be-a-shield-against-us-tariffs-india-trum=
+p-modi-russia-oil%2F/1/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e57=
+1-000000/EFs-kzT3c_FLumwVOfDGuqvOK4M=3D449" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>steep 50% =
+tariffs</u></a> imposed by US President Donald Trump on Indian exports. Now=
+, you=E2=80=99d think that kind of trade shock would dent growth expectatio=
+ns. But the folks at the IMF seem upbeat because India=E2=80=99s economy su=
+rprised everyone in the first quarter of FY26 by clocking 7.8% growth. And =
+that kind of momentum, they say, can cushion some of the damage from weaker=
+ exports in the months ahead.</p><p>Which got us thinking =E2=80=94 how acc=
+urate are IMF growth forecasts anyway?</p><p>To answer that, we dug into pa=
+st editions of the WEO, compared the forecasts against actual GDP growth nu=
+mbers and read other research papers, and what we found was pretty interest=
+ing.</p><p>For starters, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fqz.com%2Fhow-accurate-are-the-imfs-global-growth-projectio=
+ns-1850319360/1/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-00000=
+0/La42Q0TsiUmS_VO-97j7vpI0R10=3D449" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>a Quartz story</u=
+></a> points out that IMF forecasts are usually quite accurate. Most of the=
+ time they=E2=80=99re only off by less than 1%. But there=E2=80=99s a catch=
+. Their predictions tend to go wrong in the two to three years before and d=
+uring economic downturns.</p><p>Look at the data from 1980 to 2024 and you=
+=E2=80=99ll see the pattern. Forecasts were generally on track during stabl=
+e years but slipped before and during recessions. For example, during the e=
+arly 1990s recession and again around the 2008=E2=80=9309 global financial =
+crisis. The IMF predicted that the global economy would shrink only slightl=
+y by 0.1% in 2009. But the real damage was far worse, with global GDP actua=
+lly falling by 1.3%.</p><p>You can see this clearly in the chart below.</p>=
+<!--kg-card-begin: html--><iframe title=3D"How accurate are IMF's global gr=
+owth projections?" aria-label=3D"Line chart" id=3D"datawrapper-chart-Ph1gi"=
+ src=3D"https://datawrapper.dwcdn.net/Ph1gi/1/" scrolling=3D"no" frameborde=
+r=3D"0" style=3D"margin:0 auto; border:none; min-width:100%; width:0" heigh=
+t=3D"432" data-external=3D"1" width=3D"0"></iframe><!--kg-card-end: html-->=
+<p>A similar story repeated during Covid. The IMF=E2=80=99s forecasts durin=
+g the pandemic were closer to reality but still a bit optimistic. It projec=
+ted global growth would fall from 2.8% in 2019 to =E2=80=933% in 2020. But =
+in reality, growth slipped from 2.6% to =E2=80=933.1%. Sure, that isn=E2=80=
+=99t huge, but in the years before the pandemic, the IMF=E2=80=99s projecti=
+ons were up to 0.5% higher than the actual numbers.</p><p>And this isn=E2=
+=80=99t a one-off problem. A 2020 IMF working paper found that the IMF regu=
+larly overestimates growth. The bias is small each year, <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.adobe.com%2Fid%2Fu=
+rn:aaid:sc:AP:7bea8649-f917-487c-aef8-8a56ef3c525e/1/0100019a09fff78d-43aa4=
+d01-3181-4594-a1c2-a1b14f16e571-000000/FuUvt6AAr7T-XVJlAM81Fu9nqlM=3D449" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>around 0.2%</u></a>, but it compounds over time and bec=
+omes a full 1% after five years.</p><p>All this shows one thing =E2=80=94 t=
+he IMF tends to be optimistic quite often. And that makes you wonder if Ind=
+ia=E2=80=99s upgraded growth forecast, despite the tariff hit from the US, =
+is as reliable as it sounds.</p><p>But here=E2=80=99s the thing. The IMF is=
+n=E2=80=99t blindly optimistic. There are reasons why its forecasts often l=
+ean on the sunnier side.</p><p>To begin with, it doesn=E2=80=99t fully acco=
+unt for financial stress in the economy, especially during or after a crisi=
+s. That=E2=80=99s because when an economy is in trouble, businesses struggl=
+e, unemployment rises and confidence falls. To deal with this, governments =
+and central banks step in with expansionary policies. They cut interest rat=
+es, pump money into banks to keep credit flowing, buy government bonds (<a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in=
+%2Farchive%2Fwhat-is-the-taper-tantrum-episode%2F/1/0100019a09fff78d-43aa4d=
+01-3181-4594-a1c2-a1b14f16e571-000000/1KFdcSmRHq9_xRHc8hpC7ismDI0=3D449" st=
+yle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-d=
+ecoration:none"><u>quantitative easing</u></a>) or provide emergency loans =
+to financial institutions. And that, the IMF assumes, will quickly revive g=
+rowth. But in reality, recoveries take time, and the impact of these polici=
+es often shows up with a delay. So IMF forecasts end up overstating how fas=
+t growth will bounce back.</p><p>Then there=E2=80=99s another issue. Before=
+ many crises, countries often experience a credit boom. People and business=
+es borrow heavily. This creates something called <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.adobe.com%2Fid%2Furn:aaid:=
+sc:AP:78bbd875-e0dc-4be6-a6ea-f6e0d8298c62/1/0100019a09fff78d-43aa4d01-3181=
+-4594-a1c2-a1b14f16e571-000000/AfI4f6xcHlhNOC9VMIjjdjj_Ua8=3D449" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none"><u>a credit-to-GDP gap</u></a>, which basically means debt levels =
+rise much faster than the size of the economy. And when that gap becomes to=
+o large, it signals future trouble. Growth slows, and if countries have bor=
+rowed in foreign currencies, the problem worsens because debt becomes harde=
+r to repay when their currency weakens. But the IMF doesn=E2=80=99t fully c=
+apture how this debt burden drags down growth, and ends up being too optimi=
+stic with its projections.</p><p>But it doesn=E2=80=99t stop there. IMF for=
+ecasts often build in the expectation that countries will successfully carr=
+y out fiscal reforms or policy changes, especially if they=E2=80=99re part =
+of IMF-supported programmes. But reforms could get delayed, watered down or=
+ blocked by politics and when that happens, growth doesn=E2=80=99t match ex=
+pectations.</p><p>And finally, optimism also shows up when data isn=E2=80=
+=99t reliable. A <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fopenknowledge.worldbank.org%2Fserver%2Fapi%2Fcore%2Fbitstreams%2Fe=
+4e6cf9b-6233-45fa-ad8a-def162184ff7%2Fcontent/1/0100019a09fff78d-43aa4d01-3=
+181-4594-a1c2-a1b14f16e571-000000/h4CNEc2hIYuBRBtyJ_4dWFedfkg=3D449" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>2024 World Bank study</u></a> found that between 2010 and 2=
+020, the IMF and World Bank got same-year GDP growth estimates wrong by aro=
+und 1.3=E2=80=931.5% on average. And the largest errors were in the Middle =
+East and North Africa, where economic data is often weak or delayed. Poor s=
+tatistics and lack of transparency make it harder to forecast accurately. B=
+ut the study also found that even a small improvement in data quality, meas=
+ured by something called Statistical Performance Indicators (SPI, formerly =
+Statistical Capacity Index), can reduce forecast errors by nearly 0.4%.</p>=
+<p>Which brings us back to the question that if the IMF=E2=80=99s global fo=
+recasts are often shaky, how accurate are its projections for India?</p><p>=
+Surprisingly, India seems to be an exception.</p><p>You=E2=80=99ll see this=
+ if you plot India=E2=80=99s projected GDP growth against actual growth ove=
+r the years starting from 1980. The difference is tiny, barely 0.01%, and t=
+hat too just for a few select years. That=E2=80=99s so small that it=E2=80=
+=99s statistically meaningless.</p><p>And there are two simple reasons for =
+this.</p><p>One, the IMF updates India=E2=80=99s forecasts far more frequen=
+tly than it does for most countries. While many economies get only two upda=
+tes a year, India often triggers mid-year revisions in the WEO, because its=
+ economic data moves quickly. As we saw earlier, the IMF revised its FY26 f=
+orecast to 6.6% after India reported 7.8% growth in the first quarter. The =
+IMF also uses high-frequency indicators for India, things like GST collecti=
+ons, bank credit growth and manufacturing PMI. These get fed into its model=
+s through the year, so by the end of the fiscal cycle, most of the data is =
+already known. That leaves very little room for large forecast errors.</p><=
+p>And two, India has relatively reliable and timely GDP data for an emergin=
+g economy. Growth numbers are published every quarter with short delays and=
+ fewer changes compared to many developing countries.=C2=A0</p><p><a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fdatanalytics.wo=
+rldbank.org%2FSPI%2F/1/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e57=
+1-000000/RUeiAAF_7Hzfu8L3V2fv3ZzT6Q0=3D449" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none"><u>India even=
+ ranks among the top emerging economies</u></a> in terms of data completene=
+ss if you go by its SPI. In contrast, countries in regions like Africa, Lat=
+in America and West Asia often release data late or with gaps, forcing the =
+IMF to rely on rough estimates and outdated inputs. It=E2=80=99s no wonder =
+that the projections for those regions turn out less accurate.</p><p>So yea=
+h, while the IMF may look overly optimistic at a global level, the story fo=
+r India may genuinely be different. Its forecasts for India have been far m=
+ore dependable. In fact, IMF Managing Director Kristalina Georgieva has sai=
+d India has repeatedly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fbusiness%2Findia-business%2Fve=
+ry-big-on-india-imf-chief-heaps-praise-on-indias-bold-reforms-says-it-prove=
+d-doubters-wrong%2Farticleshow%2F124546602.cms/1/0100019a09fff78d-43aa4d01-=
+3181-4594-a1c2-a1b14f16e571-000000/ni4KRIGWD07hA6kowy0M16SeKGo=3D449" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><u>proven sceptics wrong</u></a> with reforms like GST and the=
+ rapid rise of digital payments. Back in 2023, she even said that while gro=
+wth in 90% of advanced economies would stall, Asia led by India and China, =
+would <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fqz=
+.com%2Fthe-imfs-5-year-growth-forecast-is-its-weakest-since-19-1850319134/1=
+/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/rYaFWilytX4Io=
+tLSk1WUPdzSaP8=3D449" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none"><u>account for half</u></a> of glob=
+al economic expansion.</p><p>And we=E2=80=99ll just have to wait and see if=
+ this really holds up. Until then=E2=80=A6</p><p><em style=3D"color:color(v=
+ar(--darkgrey) l(-5%))">Don=E2=80=99t forget to share this story on </em><a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsa=
+pp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520explores%2520how%2520accura=
+te%2520the%2520IMF%25E2%2580%2599s%2520growth%2520projections%2520for%2520I=
+ndia%2520really%2520are.%2520https%253A%252F%252Fditto.sh%252F33iuav/1/0100=
+019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/scjEgUJVuKthbVbOCe=
+ctRK2JoUY=3D449" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2=
+Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh=
+%2F7ffu98/1/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/A5=
+iNeCsud6iNYrwPTgoO9yI-75U=3D449" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">, and </em><a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto=
+.sh%2Fbfj3wf%26via=3Dfinshots%26text=3DA%2520story%2520that%2520explores%25=
+20how%2520accurate%2520the%2520IMF%25E2%2580%2599s%2520growth%2520projectio=
+ns%2520for%2520India%2520really%2520are./1/0100019a09fff78d-43aa4d01-3181-4=
+594-a1c2-a1b14f16e571-000000/Wsxx3tseydFPTImRDeMxEbpZFFI=3D449" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">X</em></a><em styl=
+e=3D"color:color(var(--darkgrey) l(-5%))">.</em></p><hr style=3D"border:0; =
+border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; positio=
+n:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><h3 id=
+=3D"how-strong-is-your-financial-plan" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">How Strong Is Your Financial Plan?</h3><p>You'v=
+e likely ticked off mutual funds, savings, and maybe even a side hustle. Bu=
+t if Life Insurance isn't a part of it, your financial pyramid isn't as sec=
+ure as you think.</p><p>Life insurance is the crucial base that holds all y=
+our wealth together. It ensures that your family stays financially protecte=
+d when something unpredictable happens.</p><p>If you=E2=80=99re unsure wher=
+e to begin, Ditto's IRDAI-Certified insurance advisors can help.=C2=A0<a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9h=
+ytoh%3Fref=3Dfinshots.in/1/0100019a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f1=
+6e571-000000/Ke3zshOPMxg8Sv9v6Iohwys0KMo=3D449" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">Book a FR=
+EE 30-minute consultation</a>=C2=A0and get honest, unbiased advice. No spam=
+, no pressure.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019a09fff78d-43aa4d01-3181-4594-a1=
+c2-a1b14f16e571-000000/jsNM_1vWuCe_gi5n3f-IQbbbDVM=3D449" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019a09fff78d-43aa4d01-3181-459=
+4-a1c2-a1b14f16e571-000000/8q_crOMcVYN13E6Cw_OkvsdMkfo=3D449" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019a09=
+fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/y9hxz1OGTR4CHjisnoBI-LpD=
+Cp4=3D449" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F6b22a369-eb76-45a7-8fef-7142ad883a84%2F/1/010001=
+9a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/DNCPK4WtGneLST3Sz9P4=
+R7lJVck=3D449" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9a09fff78d-43aa4d01-3181-4594-a1c2-a1b14f16e571-000000/HdwGbhrbxOXXrgsKV0oi=
+BSreznY=3D449" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7036624722607141002==--

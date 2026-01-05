@@ -1,0 +1,590 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:bb12:b0:1ce:d89e:f2a5 with SMTP id fc18csp3916731pzb;
+        Tue, 19 Nov 2024 19:39:48 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFC9eK5BTmUQ2jfArN2FZQVMBVOr5U8l+BX6CrsUOF4piLZn0OHX5oiP3AX31hggjzx7OhQ
+X-Received: by 2002:ad4:5bcd:0:b0:6d4:211c:dff0 with SMTP id 6a1803df08f44-6d4377b4142mr19681976d6.29.1732073987920;
+        Tue, 19 Nov 2024 19:39:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1732073987; cv=none;
+        d=google.com; s=arc-20240605;
+        b=JtS8sPhCIAjwTCeixinhUU5fibBa8KTApxwW0Gu6zqcW/0dDQeXTWxl9uI6zOigohX
+         SRQ+eaFetcVcXb3U+X++QNpjSzLXqD9ieH/o1oOoWx+fpiFZPPHhBiy1iNhPGLHJdLcF
+         ogcEMCYR3m6JJVOuL29c8lPyAC9ID71snAMiSHE4rPkeV0cNxM1WE5SaNTmRrOH5gu6m
+         4poT9K+GADJKiHEuJQqhRzEgHt5QJV4A9BFANARmbQmv4p9R+FkJ3zp76JUZXQeQanBn
+         KovkznphIUc3OksQ9xjCJv/5C+bjkJS0+OdAWESlsrKlbCf+n9Hu7YfVjV4G1vH3e/Nq
+         GUZQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=+rlDQYVAgH9DNtSse/ht7hv/TqhoPIo+6+pWeUMrSyI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=fwKrBp5rMjKqmcNU8u1BNcxLLWOsMzRJYAt9hcctFEtS4RXV09RtlRFqWHFLhuWW9c
+         c9rwlXuS21F+JpT4uAbfIkDm+A3SJwIyDTg8LbhBbL7+k+JZThsiCPOT0xaleVIfPFoR
+         JjT6f90Iq/exg4hIfj1DCQWPe6n5fFhiewLDZfYMrNgkgMgPEIem7kEoq/lHfdNec7wK
+         tPbeejE6vTUI7Lpya4zNFB2TR5m1zsoeJrtd7znkXiWBFRAA+iSp4cFYtHyT0Eg5/1Gf
+         fUYeJOflA169StXnQjsSrLss03b1JMhUOMVjv+XrSfl0ejpJxSRSq8lQrYGkRbO6umzP
+         9+Aw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=cDfyYu7P;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=qj4ugSCf;
+       spf=pass (google.com: domain of 0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@mailer.finshots.in
+Return-Path: <0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6d4380b3aa0si9235326d6.13.2024.11.19.19.39.47
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 19 Nov 2024 19:39:47 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=cDfyYu7P;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=qj4ugSCf;
+       spf=pass (google.com: domain of 0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1732073987;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=NuDrLNfZ8CXreZ5Loa4C3RdDTYSUeFGg1gQRjUDM0Mc=;
+	b=cDfyYu7PsSL7to5uNs1MqjRSmo68O7yb7WVLu0JhDOBJIisZh3XdWQrO7b6dh/Qs
+	CPcc2HQ4/kGqbTCbRUthbvTWx8AI3Z4M4fStylNpE0ph2CZ8uptgeeXqUet1OgAf3Ds
+	DYry9kGw42hgYQ+I2gXdOZJolhrw6GPN2o529vw8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1732073987;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=NuDrLNfZ8CXreZ5Loa4C3RdDTYSUeFGg1gQRjUDM0Mc=;
+	b=qj4ugSCfPXZsk9Cqv3TWWp1qTCYz2hMXLSKyWtGE8uJjOpXoOzqWkio79HlcHuN1
+	jmJANdl7nYT2571cA9jVZtU9zy3/Sn73VF8n9eE/5R9jsAlVktLXqtHH4LspAB65n/F
+	XkO53FghFk7DibhmaIhVwB/j9vTC8n7RpmUQqpxw=
+Content-Type: multipart/alternative;
+ boundary="===============1362818038140210445=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?India_wants_more_ships_and_it=E2=80=99s_got_a_plan!?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 20 Nov 2024 03:39:47 +0000
+Message-ID: <0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.11.20-23.251.230.210
+
+--===============1362818038140210445==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why India is keen on building more ships and
+what it could mean for the economy, sectors, and you.
+
+But here’s a quick sidenote before we begin. We’re on the lookout for an Organic
+Growth Head to help us take our content, SEO, and organic growth efforts to the
+next level at Ditto Insurance! If you have a knack for content strategy, love
+building outreach and help change how millions of Indians understand and
+experience insurance, apply on our careers page here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+or share this with a friend who’d be a great fit.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+If you’re not a ship owner, the shipping industry might feel a little distant.
+But here’s why you should care. India ranks 18th globally for shipping capacity,
+yet we’re heavily dependent on foreign companies for shipbuilding, shipping
+insurance and transportation.1
+
+Think about it. 95% of India’s trade by volume and 70% by value moves by sea.2 
+But India controls just a measly 0.07% of the global shipbuilding market.3 
+Meanwhile, China, South Korea and Japan dominate with over 90% of it.
+
+And this dependence doesn’t come cheap. For context, India paid $75 billion
+(over ₹600 crores) to foreign shipping companies for sea freight in FY23 alone.
+That’s a huge outflow of money!
+
+Then there’s another issue. Globally, our share in ship ownership is a tiny
+1.2%, and less than 1% of ships operate under an Indian registration. Compare
+that to Greece, China and Japan, which together own nearly 40% of the world’s
+carrying capacity, and you can see how far we’re lagging.
+
+And that’s exactly what the government wants to change.
+
+It knows that India’s shipbuilding industry struggles because financers are
+hesitant to fund it. A ship usually lasts about 25-30 years, and returns on
+investment take ages to show up. This makes it tough for shipbuilders to get the
+capital they need.
+
+On top of that, ships aren’t classified as infrastructure, which means that
+long-term financing options from domestic or foreign sources are hard to come
+by.
+
+But the government sees a huge opportunity here. If Indian shipyards can meet
+future shipping demands, it could unlock a ₹20 lakh crore market by 2047.4 So,
+it’s charting a course to boost the industry and put Indian companies in the
+driver’s seat.
+
+The big focus? Building more ships right here at home.
+
+The goal is ambitious ― move India from its current 20th spot in shipbuilding
+and repairs to the top 10 by 2030 and crack the top 5 by 2047.4 It’s all part of
+Maritime India Vision 2030 and Amrit Kaal Vision 2047.
+
+So, how does the government plan to pull this off, you ask?
+
+First up, it’s trying to fix the money problem. It plans to set up a ₹30,000
+crore Maritime Development Fund (MDF) to kick things off.5 The idea is simple.
+Create a fund with a chunk of finance from the government and the rest from
+private investors and public sector companies to make financing easier and
+cheaper, hopefully attracting more players. Plus, it’s putting up a credit note
+scheme that will offer shipowners incentives to scrap their old ships and build
+new ones in domestic shipyards.
+
+Second, ports. Last year, the government announced an investment of up to ₹1.25
+lakh crores to upgrade India’s ports.6 The plan was to cut wait times, boost
+cargo handling and improve connectivity. Because better ports mean better
+support for shipyards and by improving them, the government hopes to make
+shipbuilding smoother and more efficient.
+
+Third, partnerships. India wants to work with the best in the game — South Korea
+and Japan.7 Each of these countries brings something unique — cutting-edge
+shipyards, high-quality builds and expertise in green shipping tech.
+Collaborating with them, by building shipbuilding clusters, and seeking
+investments brings in new technologies and best practices.
+
+All these efforts could help Indian shipyards build more ships locally, grow our
+fleet and compete globally, all while keeping money within the country and
+boosting the economy. It also means better security since reducing our
+dependence on foreign shipowners makes us less vulnerable if the global supply
+chain hits a snag.
+
+And companies are already taking notice.
+
+The Indian Navy is working on building new submarines and using more
+environmentally friendly practices. India’s major shipbuilders like Mazagon
+Dock
+Shipbuilders Limited
+[https://finshots.in/markets/mazagon-dock-shipbuilders-building-ships-to-defend-india/] 
+(MDL) and Cochin Shipyard Limited (CSL) are already setting a good foundation
+for the maritime industry. The Adani Group has also announced a big shipbuilding
+project at Mundra Port in Gujarat, with plans to invest ₹45,000 crores. This
+project, which started in 2024, aims to make India a major player in
+shipbuilding. And since global shipyards are fully booked until 2028, Adani
+wants to take advantage of the growing demand for eco-friendly ships, aiming for
+a $62 billion (₹5.2 lakh crores) market by 2047.
+
+So yeah, India’s shipbuilding ambitions are huge. But can we actually get there?
+
+Well, that’s the hard part because while the government has tackled the
+industry’s biggest hurdle — access to capital — there’s still a big wave to
+navigate. And that is, how will shipbuilders make the most of this funding?
+
+See, building ships is no easy feat. It demands a ton of working capital or to
+put things in perspective, about 20–25% of a ship’s construction cost.8 Sure,
+the government’s funding plans help with this, but scaling up still could feel
+risky without production-linked incentives (PLIs) like the ones that boosted
+electronics manufacturing.
+
+And here’s the catch. The shipping industry was hoping for a PLI scheme for
+shipbuilding components and sea vessels in this year’s Budget, but there hasn’t
+been much chatter about it since the FY25 Budget rolled out. Without that,
+closing the viability gap to make shipbuilding a thriving industry seems harder
+than ever.
+
+And that simply tells us that India still has a long way to go. Shipbuilding
+needs to be recognised as essential infrastructure to make financing easier. But
+that’s not enough. We need to close the gaps and tie up all the loose ends if we
+want to break into the top 10 by the end of this decade. And for that, we need
+to act fast.
+
+For now, all we can do is keep our fingers crossed and hope that India’s
+shipbuilding dream stays on course.
+
+Until then...
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20India's%20shipbuilding%20plans%20and%20what%20it%20could%20mean%20for%20the%20economy.%20https%3A%2F%2Fditto.sh%2Fke0oul]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/54p5q8] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/vjiu5u&via=finshots&text=An%20explainer%20on%20India's%20shipbuilding%20plans%20and%20what%20it%20could%20mean%20for%20the%20economy.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: PIB [1
+[https://pib.gov.in/PressReleaseIframePage.aspx?PRID=1777771#:~:text=India%20has%20a%20merchant%20fleet,total%20global%20dead%20weight%20tonnage.]
+] [2
+[https://pib.gov.in/PressReleasePage.aspx?PRID=2074644#:~:text=India%27s%20maritime%20sector%20serves%20as,infrastructure%20underpins%20its%20growing%20economy]
+] [4 [https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2030843]], Financial
+Express [3
+[https://www.financialexpress.com/opinion/india-needs-to-build-ships/3662342/]],
+Economic Times [5
+[https://economictimes.indiatimes.com/industry/transportation/shipping-/-transport/rs-30000-crore-maritime-development-fund-to-help-shipbuilding/articleshow/115427347.cms?from=mdr]
+], Swarajya [6
+[https://swarajyamag.com/infrastructure/maritime-india-vision-2030-government-to-invest-rs-125-lakh-crore-in-port-infrastructure#:~:text=Infrastructure-,Maritime%20India%20Vision%202030%3A%20Government%20To%20Invest%20Rs,Lakh%20Crore%20In%20Port%20Infrastructure&text=The%20Maritime%20India%20Vision%202030,by%20Prime%20Minister%20Narendra%20Modi.]
+], Business Standard [7
+[https://www.business-standard.com/external-affairs-defence-security/news/india-seeks-investments-from-south-korea-japan-for-shipbuilding-clusters-124091500279_1.html]
+], KPMG [8
+[https://kpmg.com/in/en/blogs/home/posts/2024/08/indias-shipbuilding-ambitions-where-are-we-now-and-what-to-do-next.html]
+]
+
+
+--------------------------------------------------------------------------------
+
+Your ultimate Term Insurance checklist!
+Secure the future of your family today!
+
+Click here to book a FREE call [https://ditto.sh/lv04th] with our
+IRDAI-certified advisors to understand the importance of Term Insurance.
+--===============1362818038140210445==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/SFxlaJnYaeNiTEAW44XOf=
+nyIlWM=3D401"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India wants more ships and it=E2=80=99s got a plan!</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/11/MoreShips_F=
+inshots2.jpg" alt=3D"India wants more ships and it=E2=80=99s got a plan! | =
+Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why India is keen =
+on building more ships and what it could mean for the economy, sectors, and=
+ you.</em></p><p>But here=E2=80=99s a quick sidenote before we begin. We=E2=
+=80=99re on the lookout for an Organic Growth Head to help us take our cont=
+ent, SEO, and organic growth efforts to the next level at Ditto Insurance! =
+If you have a knack for content strategy, love building outreach and help c=
+hange how millions of Indians understand and experience insurance, apply on=
+ our <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoi=
+nditto.freshteam.com%2Fjobs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft=
+_source=3DFinshots%2520Newsletter_5000790830%26ft_medium=3DFinshots%2520New=
+sletter_5000706447/1/0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-=
+000000/LYAJVmJFudhSORp2Zk-7dlMW21E=3D401" rel=3D"noopener nofollow noreferr=
+er" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">careers page here</a> or share this with a friend who=
+=E2=80=99d be a great fit.</p><!--kg-card-begin: hr--><hr style=3D"border:0=
+; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posit=
+ion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg=
+-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:7=
+00; margin:0.5em 0 0.2em">The Story</h3><p>If you=E2=80=99re not a ship own=
+er, the shipping industry might feel a little distant. But here=E2=80=99s w=
+hy you should care. India ranks 18th globally for shipping capacity, yet we=
+=E2=80=99re heavily dependent on foreign companies for shipbuilding, shippi=
+ng insurance and transportation.<sup>1</sup></p><p>Think about it. 95% of I=
+ndia=E2=80=99s trade by volume and 70% by value moves by sea.<sup>2</sup> B=
+ut India controls just a measly 0.07% of the global shipbuilding market.<su=
+p>3</sup> Meanwhile, China, South Korea and Japan dominate with over 90% of=
+ it.</p><p>And this dependence doesn=E2=80=99t come cheap. For context, Ind=
+ia paid $75 billion (over =E2=82=B9600 crores) to foreign shipping companie=
+s for sea freight in FY23 alone. That=E2=80=99s a huge outflow of money!</p=
+><p>Then there=E2=80=99s another issue. Globally, our share in ship ownersh=
+ip is a tiny 1.2%, and less than 1% of ships operate under an Indian regist=
+ration. Compare that to Greece, China and Japan, which together own nearly =
+40% of the world=E2=80=99s carrying capacity, and you can see how far we=E2=
+=80=99re lagging.</p><p>And that=E2=80=99s exactly what the government want=
+s to change.</p><p>It knows that India=E2=80=99s shipbuilding industry stru=
+ggles because financers are hesitant to fund it. A ship usually lasts about=
+ 25-30 years, and returns on investment take ages to show up. This makes it=
+ tough for shipbuilders to get the capital they need.</p><p>On top of that,=
+ ships aren=E2=80=99t classified as infrastructure, which means that long-t=
+erm financing options from domestic or foreign sources are hard to come by.=
+</p><p>But the government sees a huge opportunity here. If Indian shipyards=
+ can meet future shipping demands, it could unlock a =E2=82=B920 lakh crore=
+ market by 2047.<sup>4</sup> So, it=E2=80=99s charting a course to boost th=
+e industry and put Indian companies in the driver=E2=80=99s seat.</p><p>The=
+ big focus? Building more ships right here at home.</p><p>The goal is ambit=
+ious =E2=80=95 move India from its current 20th spot in shipbuilding and re=
+pairs to the top 10 by 2030 and crack the top 5 by 2047.<sup>4</sup> It=E2=
+=80=99s all part of Maritime India Vision 2030 and Amrit Kaal Vision 2047.<=
+/p><p>So, how does the government plan to pull this off, you ask?</p><p>Fir=
+st up, it=E2=80=99s trying to fix the money problem. It plans to set up a =
+=E2=82=B930,000 crore Maritime Development Fund (MDF) to kick things off.<s=
+up>5</sup> The idea is simple. Create a fund with a chunk of finance from t=
+he government and the rest from private investors and public sector compani=
+es to make financing easier and cheaper, hopefully attracting more players.=
+ Plus, it=E2=80=99s putting up a credit note scheme that will offer shipown=
+ers incentives to scrap their old ships and build new ones in domestic ship=
+yards.</p><p>Second, ports. Last year, the government announced an investme=
+nt of up to =E2=82=B91.25 lakh crores to upgrade India=E2=80=99s ports.<sup=
+>6</sup> The plan was to cut wait times, boost cargo handling and improve c=
+onnectivity. Because better ports mean better support for shipyards and by =
+improving them, the government hopes to make shipbuilding smoother and more=
+ efficient.</p><p>Third, partnerships. India wants to work with the best in=
+ the game =E2=80=94 South Korea and Japan.<sup>7</sup> Each of these countr=
+ies brings something unique =E2=80=94 cutting-edge shipyards, high-quality =
+builds and expertise in green shipping tech. Collaborating with them, by bu=
+ilding shipbuilding clusters, and seeking investments brings in new technol=
+ogies and best practices.</p><p>All these efforts could help Indian shipyar=
+ds build more ships locally, grow our fleet and compete globally, all while=
+ keeping money within the country and boosting the economy. It also means b=
+etter security since reducing our dependence on foreign shipowners makes us=
+ less vulnerable if the global supply chain hits a snag.</p><p>And companie=
+s are already taking notice.</p><p>The Indian Navy is working on building n=
+ew submarines and using more environmentally friendly practices. India=E2=
+=80=99s major shipbuilders like <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fmazagon-dock-shipbuilders-b=
+uilding-ships-to-defend-india%2F/1/0100019347a79d5d-c84d7b11-45de-4a19-a90c=
+-8656289349ae-000000/kZ8sZGfD2DwOLbDzLoHsZ2kBvRs=3D401" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">M=
+azagon Dock Shipbuilders Limited</a> (MDL) and Cochin Shipyard Limited (CSL=
+) are already setting a good foundation for the maritime industry. The Adan=
+i Group has also announced a big shipbuilding project at Mundra Port in Guj=
+arat, with plans to invest =E2=82=B945,000 crores. This project, which star=
+ted in 2024, aims to make India a major player in shipbuilding. And since g=
+lobal shipyards are fully booked until 2028, Adani wants to take advantage =
+of the growing demand for eco-friendly ships, aiming for a $62 billion (=E2=
+=82=B95.2 lakh crores) market by 2047.</p><p>So yeah, India=E2=80=99s shipb=
+uilding ambitions are huge. But can we actually get there?</p><p>Well, that=
+=E2=80=99s the hard part because while the government has tackled the indus=
+try=E2=80=99s biggest hurdle =E2=80=94 access to capital =E2=80=94 there=E2=
+=80=99s still a big wave to navigate. And that is, how will shipbuilders ma=
+ke the most of this funding?</p><p>See, building ships is no easy feat. It =
+demands a ton of working capital or to put things in perspective, about 20=
+=E2=80=9325% of a ship=E2=80=99s construction cost.<sup>8</sup> Sure, the g=
+overnment=E2=80=99s funding plans help with this, but scaling up still coul=
+d feel risky without production-linked incentives (PLIs) like the ones that=
+ boosted electronics manufacturing.</p><p>And here=E2=80=99s the catch. The=
+ shipping industry was hoping for a PLI scheme for shipbuilding components =
+and sea vessels in this year=E2=80=99s Budget, but there hasn=E2=80=99t bee=
+n much chatter about it since the FY25 Budget rolled out. Without that, clo=
+sing the viability gap to make shipbuilding a thriving industry seems harde=
+r than ever.</p><p>And that simply tells us that India still has a long way=
+ to go. Shipbuilding needs to be recognised as essential infrastructure to =
+make financing easier. But that=E2=80=99s not enough. We need to close the =
+gaps and tie up all the loose ends if we want to break into the top 10 by t=
+he end of this decade. And for that, we need to act fast.</p><p>For now, al=
+l we can do is keep our fingers crossed and hope that India=E2=80=99s shipb=
+uilding dream stays on course.</p><p>Until then...</p><p><em>Don=E2=80=99t =
+forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%252=
+0on%2520India's%2520shipbuilding%2520plans%2520and%2520what%2520it%2520coul=
+d%2520mean%2520for%2520the%2520economy.%2520https%253A%252F%252Fditto.sh%25=
+2Fke0oul/1/0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/Zom=
+wspiurkHyt_N33oVoGBbp95s=3D401" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2F=
+shareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F54p5q8/1/01000193=
+47a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/KjAvxuv5qV--sj2xrCiup8=
+cdQmg=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9wksbn=
+.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=
+=3Dhttps:%2F%2Fditto.sh%2Fvjiu5u%26via=3Dfinshots%26text=3DAn%2520explainer=
+%2520on%2520India's%2520shipbuilding%2520plans%2520and%2520what%2520it%2520=
+could%2520mean%2520for%2520the%2520economy./1/0100019347a79d5d-c84d7b11-45d=
+e-4a19-a90c-8656289349ae-000000/rtXW5G-PGFKk1qpce5RZc861DMI=3D401" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified upd=
+ates? Dive into Finshots TV, our YouTube channel, where we break down the l=
+atest in business and finance into easy-to-understand videos =E2=80=94 just=
+ like our newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Click=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.you=
+tube.com%2F@finshotstv/1/0100019347a79d5d-c84d7b11-45de-4a19-a90c-865628934=
+9ae-000000/qckzAgyZt1Q9bbKOut5fqoaWll4=3D401" style=3D"-webkit-text-decorat=
+ion:none; color:#299FF2; font-weight:500; text-decoration:none">here</a> to=
+ hit that subscribe button and join the Finshots community today!</p><p><em=
+>Story Sources: PIB [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fpib.gov.in%2FPressReleaseIframePage.aspx%3FPRID=3D1777771%23:~=
+:text=3DIndia%2520has%2520a%2520merchant%2520fleet,total%2520global%2520dea=
+d%2520weight%2520tonnage./1/0100019347a79d5d-c84d7b11-45de-4a19-a90c-865628=
+9349ae-000000/XWEsAn4mgQcZhUUJc9Q_sFZeMqs=3D401" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">1</a>] [=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fpib.gov.=
+in%2FPressReleasePage.aspx%3FPRID=3D2074644%23:~:text=3DIndia%2527s%2520mar=
+itime%2520sector%2520serves%2520as,infrastructure%2520underpins%2520its%252=
+0growing%2520economy/1/0100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349a=
+e-000000/BZ0MunAB94o8e3omibcU_8jVl78=3D401" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">2</a>] [<a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fpib.gov.in%2F=
+PressReleaseIframePage.aspx%3FPRID=3D2030843/1/0100019347a79d5d-c84d7b11-45=
+de-4a19-a90c-8656289349ae-000000/HT89ekP4CUcelY4lC6XJZNsEtLU=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">4</a>], Financial Express [<a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.financialexpress.com%2Fopinion%2Findia-=
+needs-to-build-ships%2F3662342%2F/1/0100019347a79d5d-c84d7b11-45de-4a19-a90=
+c-8656289349ae-000000/mPQEj80VrDFEFHPkGvs8FJFxpR4=3D401" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+3</a>], Economic Times [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Ftransportation%2F=
+shipping-%2F-transport%2Frs-30000-crore-maritime-development-fund-to-help-s=
+hipbuilding%2Farticleshow%2F115427347.cms%3Ffrom=3Dmdr/1/0100019347a79d5d-c=
+84d7b11-45de-4a19-a90c-8656289349ae-000000/zSOA-3n5dMjYNuDo0az5sAh3Oqw=3D40=
+1" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">5</a>], Swarajya [<a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fswarajyamag.com%2Finfrastructure%2Fmaritime-=
+india-vision-2030-government-to-invest-rs-125-lakh-crore-in-port-infrastruc=
+ture%23:~:text=3DInfrastructure-,Maritime%2520India%2520Vision%25202030%253=
+A%2520Government%2520To%2520Invest%2520Rs,Lakh%2520Crore%2520In%2520Port%25=
+20Infrastructure%26text=3DThe%2520Maritime%2520India%2520Vision%25202030,by=
+%2520Prime%2520Minister%2520Narendra%2520Modi./1/0100019347a79d5d-c84d7b11-=
+45de-4a19-a90c-8656289349ae-000000/0LHVoXIfG8bCi8bVv3vbxnkp0G0=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">6</a>], Business Standard [<a href=3D"https://bn9wksbn.r.us-ea=
+st-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Fexternal-affair=
+s-defence-security%2Fnews%2Findia-seeks-investments-from-south-korea-japan-=
+for-shipbuilding-clusters-124091500279_1.html/1/0100019347a79d5d-c84d7b11-4=
+5de-4a19-a90c-8656289349ae-000000/YcQa3ufileQS6PRTZPFwbYGold8=3D401" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">7</a>], KPMG [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fkpmg.com%2Fin%2Fen%2Fblogs%2Fhome%2Fposts%2F2024%2F08%2F=
+indias-shipbuilding-ambitions-where-are-we-now-and-what-to-do-next.html/1/0=
+100019347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/Isv3ckAlrC-aSDo=
+B75JIGCI34rQ=3D401" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">8</a>]</em></p><!--kg-card-begin: hr-=
+-><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; heigh=
+t:1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1=
+" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"your-ultimate-term-insuran=
+ce-checklist-" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">Your ultimate Term Insurance checklist!</h3><!--kg-card-begin: image-->=
+<figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.ap=
+p/images/2024/11/HOW-TO-SELECT-A-TERM-INSURANCE-PLAN-V2-Spet-2024-2.png" cl=
+ass=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; ma=
+x-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>Secure =
+the future of your family today!</p><p><a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Fditto.sh%2Flv04th/1/0100019347a79d5d-c84d7b1=
+1-45de-4a19-a90c-8656289349ae-000000/A9z4t73tH_By6Go2RLModh5tK1c=3D401" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none">Click here to book a FREE call</a> with our IRDAI-certified =
+advisors to understand the importance of Term Insurance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019347a79d5d-c84d7b11-45de-4a19-a9=
+0c-8656289349ae-000000/ePE00fqE2yYRX4r8iOUBUBzPwaM=3D401" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019347a79d5d-c84d7b11-45de-4a1=
+9-a90c-8656289349ae-000000/_jcU6JqKexequs4U4TjeshO2F7g=3D401" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019347=
+a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/ce9UEY0mkclWsm0kmuG8NoMm=
+fk4=3D401" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fe1cb5152-16db-4f2f-a6da-8aa5e780ec25%2F/1/010001=
+9347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/PWvR8XYQ_H-qL9RDo1tj=
+fbsIIHY=3D401" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9347a79d5d-c84d7b11-45de-4a19-a90c-8656289349ae-000000/TBgZoojA2qXqpZfZlUPk=
+qTMo-iI=3D401" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1362818038140210445==--

@@ -1,0 +1,620 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a5d:5647:0:b0:374:b720:f0c6 with SMTP id j7csp940461wrw;
+        Thu, 5 Sep 2024 20:41:20 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEjy1hHZdVqBMgMgXNRIgVyBnAZBW5oWSyWCZ4tS8284gsTdyA1qM6Kb/MQpA7wpS9RrmAT
+X-Received: by 2002:a05:6214:5786:b0:6c3:5a86:6a29 with SMTP id 6a1803df08f44-6c5283f9dcfmr17780426d6.21.1725594080662;
+        Thu, 05 Sep 2024 20:41:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1725594080; cv=none;
+        d=google.com; s=arc-20240605;
+        b=a/OAxFf7QZPHafyhqPni3rXcMlvtdhLEClwVlPfTQ+Tr/YUfVjs7o3g2K2KTfOzc7L
+         kxGfe/5Q4VVcts7QADxHHl5DAPtYWxlT1xI45wE1USopG1Uvffvx2R7LTN8Ls19TswQY
+         hWRdzykOywo8DRvS45i7kz5oTjKK84giH2Gtgxd5XF2kVKGzu9PKDk9kxoD+HGdKi22N
+         w/nMmDq+xivpqCQFUZjHNIX+JcKCEVSewyMMIWor6O0ZsJZYzacIMxzz6S7W1RM2s3gB
+         1vY59HpGMM+7MUHrkgbF78APoy/eMRBGYw7RBDeVRQK0y8PE86I9LeptW4FcRFwIED6N
+         WRRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=THGfbU2UEmyjLOIuMGChKAvTJ7jC4BTq5Ifz/1FShK4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=bAnUsiopbCHof7vY8X34iKf6Y2m45RKTtB1vsKtj9pwjqSFLWVImwa/9i8xAnTnPm0
+         PhEOTX4kJPSq/oANJkUZm7Ill3NHcdCDzvOlSTUjBoKor0I/BfEb22GWeRTtoukzhbGH
+         cHTDAQ0Uq/SIFL6A2AVAtHPJZnwmd6066AAucBOmzzigWzAAvoPav9c9IPYlEpjgqiXb
+         15z1R6WEZMzL0bkdVx/ICJOEwB7vtInID2hZWZs9UrpAa4mvh8vyUD5YxmIN3sseZ0T2
+         Brl+zkl2vankGe4/ImeU3wGgrldHAijpn2FeVP5Psva8aPAsAg7EKntz6TWBKiN+mGMi
+         uldw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=h91Cm0zN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=pEmZc7rP;
+       spf=pass (google.com: domain of 01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@mailer.finshots.in
+Return-Path: <01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6c52031eeaesi34423746d6.214.2024.09.05.20.41.20
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 05 Sep 2024 20:41:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=h91Cm0zN;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=pEmZc7rP;
+       spf=pass (google.com: domain of 01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1725594080;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=9N/wLwjZGLzwXGtoyvp+sOukFgC48fJ3vvpk3WSWD5k=;
+	b=h91Cm0zNu6sLOh/7pdjBOi8UEqQC0VfsPbRI9yNU9RX38HnKDU5JNIpbB0bclq5j
+	eMZWh462lf4Iakw5rdH6xMm4tkcK0/J1p7fK/QR4kk7xK4NkFBVTFlijDwgiDDgKrb2
+	nJkVWkb96pGg4O1oH+nHbTd8JC2g+X21KhgmzNzk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1725594080;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=9N/wLwjZGLzwXGtoyvp+sOukFgC48fJ3vvpk3WSWD5k=;
+	b=pEmZc7rPvYRlxAOd7TtG5q4+oczyWvv2ZiJNzfnbHEyriV317ELDPKmU0VHWKG1m
+	y254SSVGGLUvmpJyWvguPPJN0vvjGdHhK2+F/3PayEdWWEYdTM6ktoElpTbHKRMv71C
+	DHK7Qohb0EySwl/b4D3DHNFEXhnBJc6nWXMPH3K0=
+Content-Type: multipart/alternative;
+ boundary="===============9081695403789878968=="
+MIME-Version: 1.0
+Subject: Why does IKEA sell food?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 6 Sep 2024 03:41:20 +0000
+Message-ID: <01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.09.06-23.251.230.210
+
+--===============9081695403789878968==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you why IKEA sells food as well.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+IKEA wants to double its food sales
+[https://indianexpress.com/article/business/companies/with-low-prices-and-local-flavours-ikea-spices-up-food-business-in-india-9545237/] 
+in India soon.
+
+Now, if you’re an IKEA fan, you probably know how famous it is for its
+affordable food, especially those meatballs. And if you didn’t know, yes, we’re
+talking about IKEA, the global furniture giant.
+
+But Finshots, what’s a furniture company doing selling food, you ask?
+
+Well, to understand that, you’ll need to know a bit about why IKEA sells what it
+sells.
+
+See, IKEA’s founder, Ingvar Kamprad, understood early on that you could still
+make a profit by selling things at low prices. He figured this out as a
+seven-year-old when he bought matchsticks
+[https://hbr.org/podcast/2024/01/how-ikea-evolved-its-strategy-while-keeping-its-culture-constant] 
+in Stockholm and resold them to his neighbours in rural Sweden for a little
+extra cash. This entrepreneurial spirit stuck with him. Fast forward a decade,
+and Kamprad launched a retail business selling everything from pens to stockings
+[https://sweden.se/work-business/business-in-sweden/ikea-and-the-flatpack-revolution]
+. But it wasn’t long before he spotted a bigger problem ― furniture was
+ridiculously expensive, and it was out of reach for the average working-class
+family. So Kamprad thought “What if I sold good-quality furniture at prices
+regular folks could actually afford?”
+
+And that’s how IKEA was born.
+
+While others prioritised higher profit margins, Kamprad decided to keep his low.
+And as you can imagine, established furniture retailers weren’t too happy about
+this.
+
+They boycotted Kamprad’s business and pressured local suppliers to cut ties with
+IKEA. This meant that Kamprad had to turn to Poland in search of alternative
+suppliers. And that’s where he discovered that furniture could be made in Poland
+for a fraction of the cost compared to Sweden. This unexpected twist gave IKEA a
+major boost.
+
+And if you look close enough, you’ll see that IKEA has faced challenges right
+from the start. But these bumps forced Kamprad to think outside the box, adapt
+and keep moving forward, even when things got tough. And this adaptability is
+what became the backbone of IKEA’s global success.
+
+And it’s the same mindset IKEA is using to adapt in India today.
+
+You see, IKEA opened its first store
+[https://www.theguardian.com/world/2018/aug/09/ikea-india-coconut-mattresses-chicken-meatballs] 
+in Hyderabad in August 2018. Back then, there was a lot of excitement, with
+crowds lined up eagerly on the big day. But despite the initial buzz, IKEA’s
+success in India
+[https://yourstory.com/2024/07/ikea-challenges-india-market-analysis] hasn’t
+quite lived up to the hype.
+
+You could blame IKEA’s world-famous flatpack furniture
+[https://www.ikea.com/ph/en/this-is-ikea/about-us/the-story-of-ikea-flatpacks-puba710ccb0] 
+for this, to begin with. If you’re not familiar, this is furniture that comes in
+compact, flat boxes and needs to be assembled at home. It’s a clever design that
+makes transportation and storage cheaper. But it hasn’t quite clicked with
+Indian consumers as expected. Maybe it’s the cultural connection that makes
+Indians lean towards furniture that reflects our traditions. Or perhaps it’s our
+love for handcrafted pieces made by local carpenters using high-quality wood
+that lasts for generations. The DIY (Do It Yourself) furniture assembly approach
+just doesn’t seem to work for us, which is one reason why IKEA hasn’t caught on
+as expected.
+
+On top of that, competitors like Wooden Street, Pepperfry and Urban Ladder have
+tuned into local preferences and tastes. They’ve adapted to what Indian
+consumers want, making it harder for IKEA’s global furniture model to gain
+traction.
+
+Plus, you can’t deny that even though IKEA offers affordable furniture, the
+expectations for “cheap” in India are quite different. To compete, IKEA might
+need to cut its profit margins even further, which will impact its financials.
+
+To put things in perspective, over the past five years, despite rising sales,
+IKEA has been losing at least ₹3 crores in India every day
+[https://economictimes.indiatimes.com/industry/services/retail/ikeas-india-sales-rise-61-in-fy23-but-losses-widen-to-over-1134-cr/articleshow/107240845.cms?from=mdr] 
+due to its hefty investment to expand its footprint. That could also be holding
+back IKEA’s original expansion plans. For context, it aimed to open 25 outlets
+by 2025. But so far, it has only managed to keep 4 stores open across the
+country.
+
+So, what does IKEA do to turn things around in a situation like this?
+
+It adapts, of course!
+
+One clever way to do that is to dive into the food business. And no, this isn’t
+a new trick for IKEA.
+
+The company started serving food way back in the 1960s, thanks to Kamprad’s
+brilliant idea of keeping cranky a.k.a. “hangry
+[https://www.forbes.com/sites/michelinemaynard/2017/04/17/from-sofas-to-meatballs-ikea-may-be-the-next-player-in-the-restaurant-business/?sh=da3003031287]
+” shoppers satisfied, so they’d stay in the store for longer. And it worked! A
+couple of decades later, IKEA was on the hunt for a signature dish that would be
+both easy to serve and iconic. And thus, the famous IKEA meatballs
+[https://www.ikea.com/global/en/stories/our-roots/meatball-timeline-230823/#:~:text=We've%20been%20serving%20food,on%20the%20traditional%20Swedish%20meatball.] 
+were born!
+
+If you’ve ever walked into an IKEA store, you know it’s not just about the
+furniture. A lot of folks head there for the chance to munch on those
+world-famous meatballs.
+
+And it’s not us assuming that. Because around a third of IKEA’s global visitors
+[https://economictimes.indiatimes.com/magazines/panache/the-real-reason-why-swedish-furniture-chain-ikea-started-serving-food-at-their-outlets/articleshow/65423062.cms?from=mdr] 
+come primarily for the food. In India, that figure could be even higher since 
+close to 20% more visitors
+[https://indianexpress.com/article/business/companies/with-low-prices-and-local-flavours-ikea-spices-up-food-business-in-india-9545237/] 
+come in to grab a bite rather than just browse for home decor.
+
+So yeah, food sales have become a major player in IKEA’s revenue. And the plan
+is to keep this trend going strong.
+
+And why not?
+
+Globally, food brings in about 6% of IKEA’s total revenue, translating to 
+roughly $2.5 billion in sales [https://buildd.co/marketing/ikea-food-effect] 
+annually. And the company has seen an impressive growth rate of 8% per year in
+its food business since 2016.
+
+And if this trend is even better in India, it makes total sense for IKEA to
+capitalise on it, no? After all, if IKEA can entice more visitors with its food,
+they’ll likely spend more time in-store and that could boost its overall
+revenue.
+
+IKEA has tried this approach elsewhere too, like in Portland
+[https://www.thetakeout.com/how-ikea-uses-food-to-get-you-to-spend-more-1849046337/]
+. It offered customers discount coupons equivalent to the amount they spent on
+food. For instance, if you spent $50 on lunch at IKEA, you’d get $50 off on your
+furniture bill when you checked out right after. Not a bad deal, right?
+
+Now, imagine something similar happening at IKEA stores in India. It could
+certainly turn some heads, don’t you think?
+
+And while adapting to Indian tastes in furniture might be tricky, IKEA has been
+juggling a mix of global and cultural hurdles for nearly eight decades. So, this
+roadblock might just be another bump on the road to success.
+
+What do you think?
+
+Until then…
+
+Fun Fact: IKEA is an abbreviation for Ingvar Kamprad from Elmtaryd, Agunnaryd,
+Kamprad’s childhood home.
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20why%20IKEA%20sells%20food%20too.%20https%3A%2F%2Fditto.sh%2F3xzrje]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/9gfdqy] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/wdvod1&via=finshots&text=An%20explainer%20on%20why%20IKEA%20sells%20food%20too.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We are organising a FREE and EXCLUSIVE Q&A Session on one of the most important
+topics — HEALTH INSURANCE. Send in your Health Insurance questions and join the
+session for answers.
+
+No questions? Register to learn from others!
+
+Who is it for?
+
+ * First-time buyers who are navigating through Health Insurance
+ * Individuals looking to avoid blunders with health insurance
+ * Already familiar with Health Insurance? There’s always more to discover!
+ * Getting married or having kids? Find out if your cover is sufficient!
+
+LIMITED SLOTS AVAILABLE! Click here [https://lu.ma/nmymfwv4] to Register Now!
+--===============9081695403789878968==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/C5iAbRSiI3EP9hEV356uv=
+7o83P0=3D390"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why does IKEA sell food?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/09/Ikea--1-.jp=
+g" alt=3D"Why does IKEA sell food? | Finshots Daily Newsletter" style=3D"wi=
+dth:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you why IKEA sells foo=
+d as well.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-to=
+p:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relativ=
+e; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: =
+hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:=
+0.5em 0 0.2em">The Story</h3><p>IKEA wants to <a href=3D"https://bn9wksbn.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Fbusines=
+s%2Fcompanies%2Fwith-low-prices-and-local-flavours-ikea-spices-up-food-busi=
+ness-in-india-9545237%2F/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546d=
+c309e-000000/MHHa9WRA1jad6WWJlLskc-SkGEs=3D390" style=3D"-webkit-text-decor=
+ation:none; color:#299FF2; font-weight:500; text-decoration:none">double it=
+s food sales</a> in India soon.</p><p>Now, if you=E2=80=99re an IKEA fan, y=
+ou probably know how famous it is for its affordable food, especially those=
+ meatballs. And if you didn=E2=80=99t know, yes, we=E2=80=99re talking abou=
+t IKEA, the global furniture giant.</p><p>But Finshots, what=E2=80=99s a fu=
+rniture company doing selling food, you ask?</p><p>Well, to understand that=
+, you=E2=80=99ll need to know a bit about why IKEA sells what it sells.</p>=
+<p>See, IKEA=E2=80=99s founder, Ingvar Kamprad, understood early on that yo=
+u could still make a profit by selling things at low prices. He figured thi=
+s out as a seven-year-old when he bought <a href=3D"https://bn9wksbn.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fhbr.org%2Fpodcast%2F2024%2F01%2Fhow-ikea-e=
+volved-its-strategy-while-keeping-its-culture-constant/1/01000191c56c13c3-3=
+e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/GmYnkpRwV0tjoBAbrwIRGfPgfJ4=3D39=
+0" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">matchsticks</a> in Stockholm and resold them to his ne=
+ighbours in rural Sweden for a little extra cash. This entrepreneurial spir=
+it stuck with him. Fast forward a decade, and Kamprad launched a retail bus=
+iness selling everything from <a href=3D"https://bn9wksbn.r.us-east-1.awstr=
+ack.me/L0/https:%2F%2Fsweden.se%2Fwork-business%2Fbusiness-in-sweden%2Fikea=
+-and-the-flatpack-revolution/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21=
+546dc309e-000000/8M8Pu_icdUjnBwmdG1lHiV80o_A=3D390" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">pens =
+to stockings</a>. But it wasn=E2=80=99t long before he spotted a bigger pro=
+blem =E2=80=95 furniture was ridiculously expensive, and it was out of reac=
+h for the average working-class family. So Kamprad thought =E2=80=9CWhat if=
+ I sold good-quality furniture at prices regular folks could actually affor=
+d?=E2=80=9D</p><p>And that=E2=80=99s how IKEA was born.</p><p>While others =
+prioritised higher profit margins, Kamprad decided to keep his low. And as =
+you can imagine, established furniture retailers weren=E2=80=99t too happy =
+about this.</p><p>They boycotted Kamprad=E2=80=99s business and pressured l=
+ocal suppliers to cut ties with IKEA. This meant that Kamprad had to turn t=
+o Poland in search of alternative suppliers. And that=E2=80=99s where he di=
+scovered that furniture could be made in Poland for a fraction of the cost =
+compared to Sweden. This unexpected twist gave IKEA a major boost.</p><p>An=
+d if you look close enough, you=E2=80=99ll see that IKEA has faced challeng=
+es right from the start. But these bumps forced Kamprad to think outside th=
+e box, adapt and keep moving forward, even when things got tough. And this =
+adaptability is what became the backbone of IKEA=E2=80=99s global success.<=
+/p><p>And it=E2=80=99s the same mindset IKEA is using to adapt in India tod=
+ay.</p><p>You see, IKEA opened its <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fwww.theguardian.com%2Fworld%2F2018%2Faug%2F09%2F=
+ikea-india-coconut-mattresses-chicken-meatballs/1/01000191c56c13c3-3e70c5a8=
+-9d07-4ce9-8f86-d21546dc309e-000000/AVA73VyPYKfCRrneYVq-SDBhq2A=3D390" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none">first store</a> in Hyderabad in August 2018. Back then, there=
+ was a lot of excitement, with crowds lined up eagerly on the big day. But =
+despite the initial buzz, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fyourstory.com%2F2024%2F07%2Fikea-challenges-india-market-=
+analysis/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/bxF=
+0OGsmP9etJ6xnLzCLSxgR7VU=3D390" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">IKEA=E2=80=99s success in=
+ India</a> hasn=E2=80=99t quite lived up to the hype.</p><p>You could blame=
+ <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ike=
+a.com%2Fph%2Fen%2Fthis-is-ikea%2Fabout-us%2Fthe-story-of-ikea-flatpacks-pub=
+a710ccb0/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/l3t=
+M4-1PJl80FlI7UatKfcHf6Mk=3D390" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">IKEA=E2=80=99s world-famo=
+us flatpack furniture</a> for this, to begin with. If you=E2=80=99re not fa=
+miliar, this is furniture that comes in compact, flat boxes and needs to be=
+ assembled at home. It=E2=80=99s a clever design that makes transportation =
+and storage cheaper. But it hasn=E2=80=99t quite clicked with Indian consum=
+ers as expected. Maybe it=E2=80=99s the cultural connection that makes Indi=
+ans lean towards furniture that reflects our traditions. Or perhaps it=E2=
+=80=99s our love for handcrafted pieces made by local carpenters using high=
+-quality wood that lasts for generations. The DIY (Do It Yourself) furnitur=
+e assembly approach just doesn=E2=80=99t seem to work for us, which is one =
+reason why IKEA hasn=E2=80=99t caught on as expected.</p><p>On top of that,=
+ competitors like Wooden Street, Pepperfry and Urban Ladder have tuned into=
+ local preferences and tastes. They=E2=80=99ve adapted to what Indian consu=
+mers want, making it harder for IKEA=E2=80=99s global furniture model to ga=
+in traction.</p><p>Plus, you can=E2=80=99t deny that even though IKEA offer=
+s affordable furniture, the expectations for =E2=80=9Ccheap=E2=80=9D in Ind=
+ia are quite different. To compete, IKEA might need to cut its profit margi=
+ns even further, which will impact its financials.</p><p>To put things in p=
+erspective, over the past five years, despite rising sales, IKEA has been l=
+osing <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fec=
+onomictimes.indiatimes.com%2Findustry%2Fservices%2Fretail%2Fikeas-india-sal=
+es-rise-61-in-fy23-but-losses-widen-to-over-1134-cr%2Farticleshow%2F1072408=
+45.cms%3Ffrom=3Dmdr/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e=
+-000000/VVezAIh52FNwVbHey5MmbnvhXKk=3D390" style=3D"-webkit-text-decoration=
+:none; color:#299FF2; font-weight:500; text-decoration:none">at least =E2=
+=82=B93 crores in India every day</a> due to its hefty investment to expand=
+ its footprint. That could also be holding back IKEA=E2=80=99s original exp=
+ansion plans. For context, it aimed to open 25 outlets by 2025. But so far,=
+ it has only managed to keep 4 stores open across the country.</p><p>So, wh=
+at does IKEA do to turn things around in a situation like this?</p><p>It ad=
+apts, of course!</p><p>One clever way to do that is to dive into the food b=
+usiness. And no, this isn=E2=80=99t a new trick for IKEA.</p><p>The company=
+ started serving food way back in the 1960s, thanks to Kamprad=E2=80=99s br=
+illiant idea of keeping cranky a.k.a. =E2=80=9C<a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.forbes.com%2Fsites%2Fmichelinema=
+ynard%2F2017%2F04%2F17%2Ffrom-sofas-to-meatballs-ikea-may-be-the-next-playe=
+r-in-the-restaurant-business%2F%3Fsh=3Dda3003031287/1/01000191c56c13c3-3e70=
+c5a8-9d07-4ce9-8f86-d21546dc309e-000000/cZsQh5wvDDZfDW19305tUgxKeXY=3D390" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none">hangry</a>=E2=80=9D shoppers satisfied, so they=E2=80=99d=
+ stay in the store for longer. And it worked! A couple of decades later, IK=
+EA was on the hunt for a signature dish that would be both easy to serve an=
+d iconic. And thus, the famous <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.ikea.com%2Fglobal%2Fen%2Fstories%2Four-roots%2Fm=
+eatball-timeline-230823%2F%23:~:text=3DWe've%2520been%2520serving%2520food,=
+on%2520the%2520traditional%2520Swedish%2520meatball./1/01000191c56c13c3-3e7=
+0c5a8-9d07-4ce9-8f86-d21546dc309e-000000/TwddIsZxoDYSLpQl9P8m1UTK7f8=3D390"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none">IKEA meatballs</a> were born!</p><p>If you=E2=80=99ve ev=
+er walked into an IKEA store, you know it=E2=80=99s not just about the furn=
+iture. A lot of folks head there for the chance to munch on those world-fam=
+ous meatballs.</p><p>And it=E2=80=99s not us assuming that. Because around =
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Feconomic=
+times.indiatimes.com%2Fmagazines%2Fpanache%2Fthe-real-reason-why-swedish-fu=
+rniture-chain-ikea-started-serving-food-at-their-outlets%2Farticleshow%2F65=
+423062.cms%3Ffrom=3Dmdr/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc=
+309e-000000/9sj99sqVdEOHNV4Tty2mc0tCoZY=3D390" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">a third of=
+ IKEA=E2=80=99s global visitors</a> come primarily for the food. In India, =
+that figure could be even higher since <a href=3D"https://bn9wksbn.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Findianexpress.com%2Farticle%2Fbusiness%2Fcom=
+panies%2Fwith-low-prices-and-local-flavours-ikea-spices-up-food-business-in=
+-india-9545237%2F/2/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-0=
+00000/fhVnOVi3iwM3htdixXSlcHAm0kQ=3D390" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">close to 20% mor=
+e visitors</a> come in to grab a bite rather than just browse for home deco=
+r.</p><p>So yeah, food sales have become a major player in IKEA=E2=80=99s r=
+evenue. And the plan is to keep this trend going strong.</p><!--kg-card-beg=
+in: image--><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn=
+.finshots.app/images/2024/09/IKea--2-.jpg" class=3D"kg-image" style=3D"disp=
+lay:block; height:auto; margin:1.5em auto; max-width:700px" height=3D"auto"=
+></figure><!--kg-card-end: image--><p>And why not?</p><p>Globally, food bri=
+ngs in about 6% of IKEA=E2=80=99s total revenue, translating to <a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fbuildd.co%2Fmarketi=
+ng%2Fikea-food-effect/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc30=
+9e-000000/7hktlB3NXTWuQF8BLah5IXZjA8Y=3D390" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">roughly $2.5=
+ billion in sales</a> annually. And the company has seen an impressive grow=
+th rate of 8% per year in its food business since 2016.</p><p>And if this t=
+rend is even better in India, it makes total sense for IKEA to capitalise o=
+n it, no? After all, if IKEA can entice more visitors with its food, they=
+=E2=80=99ll likely spend more time in-store and that could boost its overal=
+l revenue.</p><p>IKEA has tried this approach elsewhere too, like in <a hre=
+f=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.thetakeout=
+.com%2Fhow-ikea-uses-food-to-get-you-to-spend-more-1849046337%2F/1/01000191=
+c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/FdQNdAoJdH_naM-hIHma-m=
+YUF8A=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">Portland</a>. It offered customers discount =
+coupons equivalent to the amount they spent on food. For instance, if you s=
+pent $50 on lunch at IKEA, you=E2=80=99d get $50 off on your furniture bill=
+ when you checked out right after. Not a bad deal, right?</p><p>Now, imagin=
+e something similar happening at IKEA stores in India. It could certainly t=
+urn some heads, don=E2=80=99t you think?</p><p>And while adapting to Indian=
+ tastes in furniture might be tricky, IKEA has been juggling a mix of globa=
+l and cultural hurdles for nearly eight decades. So, this roadblock might j=
+ust be another bump on the road to success.</p><p>What do you think?</p><p>=
+Until then=E2=80=A6</p><p><em>Fun Fact:</em> IKEA is an abbreviation for In=
+gvar Kamprad from Elmtaryd, Agunnaryd, Kamprad=E2=80=99s childhood home.</p=
+><p><em>Don't forget to share this story on <a href=3D"https://bn9wksbn.r.u=
+s-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%252=
+0explainer%2520on%2520why%2520IKEA%2520sells%2520food%2520too.%2520https%25=
+3A%252F%252Fditto.sh%252F3xzrje/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-=
+d21546dc309e-000000/1gizey9bI5dFCs4R-YbALtk0Qy0=3D390" style=3D"-webkit-tex=
+t-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">Wh=
+atsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto=
+.sh%2F9gfdqy/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000=
+/Te8wondG2jalQA4jeaRIit3aQxA=3D390" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a h=
+ref=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%=
+2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fwdvod1%26via=3Dfinshots%26t=
+ext=3DAn%2520explainer%2520on%2520why%2520IKEA%2520sells%2520food%2520too./=
+1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/r0nqiBPvubsZ=
+9tSlwslcdls54u8=3D390" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2 Rea=
+dy for even more simplified updates? Dive into Finshots TV, our YouTube cha=
+nnel, where we break down the latest in business and finance into easy-to-u=
+nderstand videos =E2=80=94 just like our newsletter, but with visuals!</p><=
+p>Don=E2=80=99t miss out. Click <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000191c56c13c3-3e=
+70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/M_2rmo5GxEPaP607wRTus0odsns=3D390=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">here</a> to hit that subscribe button and join the Fins=
+hots community today!</p><!--kg-card-begin: hr--><hr style=3D"border:0; bor=
+der-top:1px solid #e3e9ed; display:block; height:1px; padding:0; position:r=
+elative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card=
+-end: hr--><h3 id=3D"-attention-finshots-family" style=3D"font-size:26px; f=
+ont-weight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION: FINSHOTS FAMIL=
+Y</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><i=
+mg src=3D"https://cdn.finshots.app/images/2024/09/health-Q-A-banner.jpg" cl=
+ass=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; ma=
+x-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>We are =
+organising a FREE and EXCLUSIVE Q&amp;A Session on one of the most importan=
+t topics =E2=80=94 HEALTH INSURANCE. Send in your Health Insurance question=
+s and join the session for answers.</p><p>No questions? Register to learn f=
+rom others!</p><p>Who is it for?</p><ul><li style=3D"margin-top:0">First-ti=
+me buyers who are navigating through Health Insurance</li><li>Individuals l=
+ooking to avoid blunders with health insurance</li><li>Already familiar wit=
+h Health Insurance? There=E2=80=99s always more to discover!</li><li>Gettin=
+g married or having kids? Find out if your cover is sufficient!</li></ul><p=
+>LIMITED SLOTS AVAILABLE! Click <a href=3D"https://bn9wksbn.r.us-east-1.aws=
+track.me/L0/https:%2F%2Flu.ma%2Fnmymfwv4/1/01000191c56c13c3-3e70c5a8-9d07-4=
+ce9-8f86-d21546dc309e-000000/jGzLy0EEpL2mmZH9Fi693m8hISk=3D390" style=3D"-w=
+ebkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration=
+:none">here</a> to Register Now!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191c56c13c3-3e70c5a8-9d07-4ce9-8f=
+86-d21546dc309e-000000/TfJ3YdWP5PgPIRXJkCNySLXThP4=3D390" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191c56c13c3-3e70c5a8-9d07-4ce=
+9-8f86-d21546dc309e-000000/mhpbTB4wUFiSRJL_tcDeAvH6ycI=3D390" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191c5=
+6c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/7_kQ7_qHt7fLB6ZCfGlWuTRT=
+SsA=3D390" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fc261cfdb-ec50-4ec0-83ed-4a6ba2467446%2F/1/010001=
+91c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/_xcfbAjeIlJseTEERcMo=
+1XtXcR8=3D390" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91c56c13c3-3e70c5a8-9d07-4ce9-8f86-d21546dc309e-000000/GRMibbBhs4nOUjAkErM5=
+l40R-qA=3D390" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============9081695403789878968==--

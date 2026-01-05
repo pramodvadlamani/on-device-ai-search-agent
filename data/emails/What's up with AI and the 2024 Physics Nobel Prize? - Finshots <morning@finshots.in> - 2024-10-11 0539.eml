@@ -1,0 +1,617 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:dc:b0:1ce:d89e:f2a5 with SMTP id 28csp136247pzh;
+        Thu, 10 Oct 2024 20:39:57 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHpu3/dtTmz/C8B0+xkKzgs3IDSYyld6Njc40TMw5GvPZzFIfSCItVK+GMHnlpUiSa3yHUQ
+X-Received: by 2002:a05:6214:320b:b0:6cb:ec3f:47f9 with SMTP id 6a1803df08f44-6cbf0013e35mr19181056d6.42.1728617997106;
+        Thu, 10 Oct 2024 20:39:57 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1728617997; cv=none;
+        d=google.com; s=arc-20240605;
+        b=QrkwUV1OwzmT5QtsdYQnATVyXBZehHy+Z40RaNxeMmVLQzLCaSJcooA5XfsW6cosVM
+         booYVMNk7b1jchZZyFlRJ1M0NY3kw/e7A1bRJvO67JtHpYohazZRU/iLjkm4beuYfot0
+         GY9B0ZiRGxcjyRwvooKHI2kRQqeQpSDlf3HjEQTsOur79ccqf+pvMqivsdZCuTbNcgFm
+         wcparF+CtlYzI9fWh7VaQZT0ZSvlBQSlnu796zaaLdFmJETk7uaCXS/Y+Q9tZKmcyT/4
+         ewZXq5jvMoF4y9p16qRotcjKGCET2xlPub5Z+1R0zYxlcMexEk7EYaIsicd8aEyzNnrE
+         KZXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=mBW2Ami+26OxFkZJ8skfduZKdsvrfYZKGWhWArSXORw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=CYtYL/AHDHVrIzWfZL1Xo5zzMiw3QfxReU4m7uHwv2wAFoM+E95ZG60oe9bbW9yXOe
+         OM2K7hOj3PP5qgwaFWDmRgWlZeVtrcRQ/apNdi4XrIpp3zdAoHrLfmnGvk8cJWbYYj28
+         sQz6gThOG4C8mhCoaWAo737mIv0AC31ZnO7MYpQo/jE81GJGWyJGtJF6CLzGcFgey2RZ
+         tiiZuoKbEB6DO/Qtak9Zybd6B3u3Au5aB3O8frAnEj2dO2Fw221i/nz6c9athyH/2flA
+         LikDMm9VSL3jnL7SqREmgBqFrF5nDkO6/wQm2QIOfkcJKWjxkZGWtZ3zPNOyC9/YVnEZ
+         lIsw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NCYYEuAt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=kspHihuX;
+       spf=pass (google.com: domain of 0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@mailer.finshots.in
+Return-Path: <0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-6cbe8695d26si28533826d6.431.2024.10.10.20.39.56
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Oct 2024 20:39:57 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=NCYYEuAt;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=kspHihuX;
+       spf=pass (google.com: domain of 0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1728617996;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=Ms5bNp+slb4ymROm41TxdlEv4Po5xdZwUfCaYmpwtR0=;
+	b=NCYYEuAtuKCbAWXlbHv1Avq4vdpYBIiLOgzpTdIDe3HBNHC2SCgbGJzxjLUhUvRp
+	900rEpTrkUk6nUaPa4A9dqAIXJJt4TL5NffzIdjQv6o8qbSknlsGoBraSFp715ux4iK
+	hpir387yIRjZyWSeYIMR8/0q7A5EZu4h5f/SQQl8=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1728617996;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=Ms5bNp+slb4ymROm41TxdlEv4Po5xdZwUfCaYmpwtR0=;
+	b=kspHihuXu0rxZi0B+8RHNyH+v2vQEcXmbnnylFannK9HU1QvSsMzv/sGP2P0LtVX
+	rmiVn4T5dgt5OoE//sHzxC0Tb8zdPZJ1qhP3u/zkyX3e+/Yvbox/IsjxosU6KhQLs7h
+	9K4lqfVpVm9kDHy7YRculhkX4YetbH/oGcy3769Q=
+Content-Type: multipart/alternative;
+ boundary="===============5103075244326372756=="
+MIME-Version: 1.0
+Subject: What's up with AI and the 2024 Physics Nobel Prize?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 11 Oct 2024 03:39:56 +0000
+Message-ID: <0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.11-23.251.230.211
+
+--===============5103075244326372756==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we explore why two pioneers of AI—John Hopfield and
+Geoffrey Hinton—were awarded the 2024 Nobel Prize in Physics.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+In a surprising turn of events, two pioneers of Artificial Intelligence (AI),
+John Hopfield and Geoffrey Hinton, were awarded the 2024 Nobel Prize in Physics.
+
+Yep, AI and Physics! Not something you’d expect, right?
+
+But before we dive into the AI-Physics connection, let’s take a little detour to
+a tech giant you’ve probably heard of, Nvidia.
+
+Nvidia recently overtook Microsoft to become the world’s second-largest company
+by market capitalisation, right behind Apple. And if you guessed that AI had a
+role to play in this, well, you’re spot on.
+
+Nvidia’s rise?1
+
+It’s all thanks to their GPUs (graphics processing units). Simply put, GPU is a
+chip or electronic circuit capable of rendering graphics for display on an
+electronic device. It was initially designed for gamers craving super-smooth,
+high-quality graphics. 
+
+But here’s the twist: those same GPUs are perfect for AI.
+
+How, you ask?
+
+Imagine you’re teaching an AI model to recognise dog breeds. It needs to process
+thousands of online images in a blink. And that’s where Nvidia’s GPUs come in.
+They handle complex calculations at lightning speed, making them the go-to
+hardware for AI developers.
+
+But it’s not just about hardware. Nvidia has also built software tools, like
+CUDA, to optimise AI applications for their GPUs.
+
+And guess how all of this ties to the Nobel Prize?
+
+Well, one of the winners this year, Geoffrey Hinton, figured all of this early
+on, even before Nvidia.
+
+Back in 2009, Hinton tried to get a free GPU from Nvidia for his AI experiments.
+They turned him down, but Hinton used their GPUs anyway. In 2012, he and his
+students developed an artificial neural network that could teach itself to
+recognise images, thanks to Nvidia’s CUDA platform.
+
+This was a watershed moment. 
+
+Hinton proved that GPUs could dramatically accelerate AI training, something
+Nvidia hadn’t realised until then. Hinton’s breakthrough work showed Nvidia that
+their GPUs had massive potential beyond gaming, which was the moment Nvidia
+pivoted to AI. Before this, Nvidia’s CUDA was mainly used for high-performance
+computing such as CT scans, financial modelling, and animation.
+
+So, in a way, Hinton’s experiments didn’t just revolutionise AI. They also
+helped Nvidia understand the full power of its own technology. 
+
+And the rest, as they say, is history.
+
+Now, back to our main story—why did this AI breakthrough win a Physics Nobel
+Prize?
+
+See, the two Nobel Prize winners Hopfield and Hinton laid the groundwork for
+something called artificial neural networks.2 They are crucial to the story and
+basically, the building blocks of modern AI.
+
+Think of a neural network as a system inspired by how the human brain works.
+Just like your brain learns to recognise faces or words, a neural network does
+the same with data. It takes in information, processes it, and makes decisions,
+learning from experience!
+
+Also, the idea of neural networks isn’t new; it dates back to the 1940s when
+scientists like Warren McCulloch and Walter Pitts first proposed simple models
+of neural activity.3 
+
+But yes, practical applications were limited until the 1980s, untill John
+Hopfield, developed the Hopfield Network, which uses principles of physics to
+model how these neural networks can learn from incomplete data. For instance, if
+a picture of a cat is blurry, his model helped the computer guess what it should
+look like. This was a huge step forward, but still had its limitations.
+
+It was great at recognising patterns but wasn’t enough to build AI systems that
+could predict or generate new information. That’s where Geoffrey Hinton came in.
+
+Hinton took Hopfield’s ideas to the next level by introducing something called
+the Boltzmann Machine. He added hidden layers to neural networks, allowing
+machines to analyse data in more sophisticated ways. These hidden layers act
+like a “subconscious,” helping computers not just recognise things but also make
+predictions. For example, instead of just identifying how the cat would look
+like in a photo, a computer could now guess what the cat might look like in a
+completely different scene.
+
+And this idea of hidden layers became the foundation of today’s AI, whether it’s
+ChatGPT generating coherent text or DALL-E creating original artwork.
+
+So why is all of this worthy of a Physics Nobel Prize?
+
+Well, these neural networks we just spoke about are based on 3 principles from
+physics—how the brain works (biophysics), how data is processed (statistical
+physics), and how computers solve complex problems (computational physics).
+
+Hopfield’s neural networks were inspired by biophysics, which models how the
+brain works using math. Then there’s statistical physics which helps AI process
+huge amounts of data and find patterns. And finally, computational physics stood
+as the driving force behind the complex AI models we use today.
+
+So, without the work of Hopfield and Hinton, AI wouldn’t be what it is today.
+
+Their contributions laid the groundwork for neural networks, the brains behind
+Siri, Alexa, and even medical imaging systems that detect cancer faster than
+doctors. Take AlphaFold, for instance, an AI that predicts protein structures.
+It’s revolutionising drug discovery and biochemistry, and it’s all built on
+Hinton’s breakthroughs.
+
+AI is also solving problems in fields like astronomy, particle physics, and
+climate science, working with data at a speed and scale we never thought
+possible.
+
+Even self-driving cars? Yep, they rely on this tech, too. 
+
+And according to a 2023 McKinsey report, Generative AI could inject up to $4.4
+trillion into the global economy every year.4 That’s staggering.
+
+Of course, there’s a flip side to this, as the IMF warns that nearly 40% of
+global jobs could be impacted by AI.5
+
+Yet, all this reminds us of a timeless truth. Breakthroughs in one field often
+spark revolutions across industries, and they could reshape how the world works.
+It’s a ripple effect we’re seeing unfold right now. And as Steve Jobs once said,
+“You can’t connect the dots looking forward; you can only connect them looking
+backward.”
+
+The next time you chat with a virtual assistant or see AI in action, remember
+that those dots all trace back to physics.
+
+Of course, some argue that Hopfield's and Hinton's work is more about
+mathematics and computer science.
+
+Maybe they’re right. Maybe not. In the end, only time will tell which dots will
+connect next.
+
+Until then…
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20of%20why%20two%20pioneers%20of%20AI%2C%20John%20Hopfield%20and%20Geoffrey%20Hinton%2C%20were%20awarded%20the%202024%20Nobel%20Prize%20in%20Physics.%20https%3A%2F%2Fditto.sh%2Flxy3ha]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/cqe3hp] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/nt4ixz&via=finshots&text=An%20explainer%20of%20why%20two%20pioneers%20of%20AI%2C%20John%20Hopfield%20and%20Geoffrey%20Hinton%2C%20were%20awarded%20the%202024%20Nobel%20Prize%20in%20Physics.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+Story Sources: Times of India [1
+[https://timesofindia.indiatimes.com/science/2024-nobel-physics-godfather-of-ai-hopfield-geoffrey-hinton-jensen-huan-nvidia/articleshow/114050070.cms]
+]; The Conversation [2
+[https://theconversation.com/nobel-prize-in-physics-spotlights-key-breakthroughs-in-ai-revolution-making-machines-that-learn-240845]
+]; Big Think [3
+[https://bigthink.com/starts-with-a-bang/physics-ai-2024-nobel-prize/]];
+McKinsey [4
+[https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier#introduction]
+]; IMF Blog [5
+[https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier#introduction]
+]
+
+
+--------------------------------------------------------------------------------
+
+A message from one of our customers
+Nearly 83% of Indian millennials don’t have term life insurance!!!
+
+The reason?
+
+Well, some think it’s too expensive. Others haven’t even heard of it. And the
+rest fear spam calls and the misselling of insurance products.
+
+But a term policy is crucial for nearly every Indian household. When you buy a
+term insurance product, you pay a small fee every year to protect your downside.
+
+And in the event of your passing, the insurance company pays out a large sum of
+money to your family or your loved ones. In fact, if you’re young, you can get a
+policy with 1 Cr+ cover at a nominal premium of just 10k a year.
+
+But who can you trust with buying a term plan?
+
+Well, Shamsher - the gentleman who left the above review - spoke to Ditto.
+
+Ditto offered him:
+
+ 1. Spam-free advice
+ 2. 100% Free consultation
+ 3. Direct WhatsApp support for any urgent requirements
+
+You too can talk to Ditto’s advisors now, by clicking the link here
+[https://joinditto.in/?utm_source=Finshots&utm_medium=Newsletter&utm_campaign=30-11-2022&utm_term=CA_T&utm_content=Insights]
+.
+--===============5103075244326372756==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/eRCggNMFE-bt96Mwu65hn=
+PYLc7s=3D395"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">What's up with AI and the 2024 Physics Nobel Prize?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/NOBEL-IN-PH=
+YSICS.jpg" alt=3D"What's up with AI and the 2024 Physics Nobel Prize? | Fin=
+shots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we explore why two pioneers of=
+ AI=E2=80=94John Hopfield and Geoffrey Hinton=E2=80=94were awarded the 2024=
+ Nobel Prize in Physics.</em></p><!--kg-card-begin: hr--><hr style=3D"borde=
+r:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; po=
+sition:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!-=
+-kg-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weigh=
+t:700; margin:0.5em 0 0.2em">The Story</h3><p>In a surprising turn of event=
+s, two pioneers of Artificial Intelligence (AI), John Hopfield and Geoffrey=
+ Hinton, were awarded the 2024 Nobel Prize in Physics.</p><p>Yep, AI and Ph=
+ysics! Not something you=E2=80=99d expect, right?</p><p>But before we dive =
+into the AI-Physics connection, let=E2=80=99s take a little detour to a tec=
+h giant you=E2=80=99ve probably heard of, Nvidia.</p><p>Nvidia recently ove=
+rtook Microsoft to become the world=E2=80=99s second-largest company by mar=
+ket capitalisation, right behind Apple. And if you guessed that AI had a ro=
+le to play in this, well, you=E2=80=99re spot on.</p><p>Nvidia=E2=80=99s ri=
+se?<sup>1</sup></p><p>It=E2=80=99s all thanks to their GPUs (graphics proce=
+ssing units). Simply put, GPU is a chip or electronic circuit capable of re=
+ndering graphics for display on an electronic device. It was initially desi=
+gned for gamers craving super-smooth, high-quality graphics. </p><p>But her=
+e=E2=80=99s the twist: those same GPUs are perfect for AI.</p><p>How, you a=
+sk?</p><p>Imagine you=E2=80=99re teaching an AI model to recognise dog bree=
+ds. It needs to process thousands of online images in a blink. And that=E2=
+=80=99s where Nvidia=E2=80=99s GPUs come in. They handle complex calculatio=
+ns at lightning speed, making them the go-to hardware for AI developers.</p=
+><p>But it=E2=80=99s not just about hardware. Nvidia has also built softwar=
+e tools, like CUDA, to optimise AI applications for their GPUs.</p><p>And g=
+uess how all of this ties to the Nobel Prize?</p><p>Well, one of the winner=
+s this year, Geoffrey Hinton, figured all of this early on, even before Nvi=
+dia.</p><p>Back in 2009, Hinton tried to get a free GPU from Nvidia for his=
+ AI experiments. They turned him down, but Hinton used their GPUs anyway. I=
+n 2012, he and his students developed an artificial neural network that cou=
+ld teach itself to recognise images, thanks to Nvidia=E2=80=99s CUDA platfo=
+rm.</p><p>This was a watershed moment. </p><p>Hinton proved that GPUs could=
+ dramatically accelerate AI training, something Nvidia hadn=E2=80=99t reali=
+sed until then. Hinton=E2=80=99s breakthrough work showed Nvidia that their=
+ GPUs had massive potential beyond gaming, which was the moment Nvidia pivo=
+ted to AI. Before this, Nvidia=E2=80=99s CUDA was mainly used for high-perf=
+ormance computing such as CT scans, financial modelling, and animation.</p>=
+<p>So, in a way, Hinton=E2=80=99s experiments didn=E2=80=99t just revolutio=
+nise AI. They also helped Nvidia understand the full power of its own techn=
+ology. </p><p>And the rest, as they say, is history.</p><p>Now, back to our=
+ main story=E2=80=94why did this AI breakthrough win a <em>Physics</em> Nob=
+el Prize?</p><p>See, the two Nobel Prize winners Hopfield and Hinton laid t=
+he groundwork for something called <em>artificial neural networks.<sup>2</s=
+up> </em>They are crucial to the story and basically, the building blocks o=
+f modern AI.</p><p>Think of a neural network as a system inspired by how th=
+e human brain works. Just like your brain learns to recognise faces or word=
+s, a neural network does the same with data. It takes in information, proce=
+sses it, and makes decisions, learning from experience!</p><p>Also, the ide=
+a of neural networks isn=E2=80=99t new; it dates back to the 1940s when sci=
+entists like Warren McCulloch and Walter Pitts first proposed simple models=
+ of neural activity.<sup>3</sup> </p><p>But yes, practical applications wer=
+e limited until the 1980s, untill John Hopfield, developed the Hopfield Net=
+work, which uses principles of physics to model how these neural networks c=
+an learn from incomplete data. For instance, if a picture of a cat is blurr=
+y, his model helped the computer guess what it should look like. This was a=
+ huge step forward, but still had its limitations.</p><p>It was great at re=
+cognising patterns but wasn=E2=80=99t enough to build AI systems that could=
+ predict or generate new information. That=E2=80=99s where Geoffrey Hinton =
+came in.</p><p>Hinton took Hopfield=E2=80=99s ideas to the next level by in=
+troducing something called the Boltzmann Machine. He added hidden layers to=
+ neural networks, allowing machines to analyse data in more sophisticated w=
+ays. These hidden layers act like a =E2=80=9Csubconscious,=E2=80=9D helping=
+ computers not just recognise things but also make predictions. For example=
+, instead of just identifying how the cat would look like in a photo, a com=
+puter could now guess what the cat might look like in a completely differen=
+t scene.</p><p>And this idea of hidden layers became the foundation of toda=
+y=E2=80=99s AI, whether it=E2=80=99s ChatGPT generating coherent text or DA=
+LL-E creating original artwork.</p><p>So why is all of this worthy of a Phy=
+sics Nobel Prize?</p><p>Well, these neural networks we just spoke about are=
+ based on 3 principles from physics=E2=80=94how the brain works (<strong>bi=
+ophysics</strong>), how data is processed (<strong>statistical physics</str=
+ong>), and how computers solve complex problems (<strong>computational phys=
+ics</strong>).</p><p>Hopfield=E2=80=99s neural networks were inspired by <e=
+m>biophysics</em>, which models how the brain works using math. Then there=
+=E2=80=99s <em>statistical physics</em> which helps AI process huge amounts=
+ of data and find patterns. And finally, <em>computational physics</em> sto=
+od as the driving force behind the complex AI models we use today.</p><p>So=
+, without the work of Hopfield and Hinton, AI wouldn=E2=80=99t be what it i=
+s today.</p><p>Their contributions laid the groundwork for neural networks,=
+ the brains behind Siri, Alexa, and even medical imaging systems that detec=
+t cancer faster than doctors. Take <em>AlphaFold</em>, for instance, an AI =
+that predicts protein structures. It=E2=80=99s revolutionising drug discove=
+ry and biochemistry, and it=E2=80=99s all built on Hinton=E2=80=99s breakth=
+roughs.</p><p>AI is also solving problems in fields like astronomy, particl=
+e physics, and climate science, working with data at a speed and scale we n=
+ever thought possible.</p><p>Even self-driving cars? Yep, they rely on this=
+ tech, too. </p><p>And according to a 2023 McKinsey report, <em>Generative =
+AI</em> could inject up to $4.4 trillion into the global economy every year=
+.<sup>4</sup> That=E2=80=99s staggering.</p><p>Of course, there=E2=80=99s a=
+ flip side to this, as the IMF warns that nearly 40% of global jobs could b=
+e impacted by AI.<sup>5</sup></p><p>Yet, all this reminds us of a timeless =
+truth. Breakthroughs in one field often spark revolutions across industries=
+, and they could reshape how the world works. It=E2=80=99s a ripple effect =
+we=E2=80=99re seeing unfold right now. And as Steve Jobs once said, =E2=80=
+=9C<em>You can=E2=80=99t connect the dots looking forward; you can only con=
+nect them looking backward.=E2=80=9D</em></p><p>The next time you chat with=
+ a virtual assistant or see AI in action, remember that those dots all trac=
+e back to physics.</p><p>Of course, some argue that Hopfield's and Hinton's=
+<strong><em> </em></strong>work is more about mathematics and computer scie=
+nce.</p><p>Maybe they=E2=80=99re right. Maybe not. In the end, only time wi=
+ll tell which dots will connect next.</p><p>Until then=E2=80=A6</p><p><em>D=
+on't forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explaine=
+r%2520of%2520why%2520two%2520pioneers%2520of%2520AI%252C%2520John%2520Hopfi=
+eld%2520and%2520Geoffrey%2520Hinton%252C%2520were%2520awarded%2520the%25202=
+024%2520Nobel%2520Prize%2520in%2520Physics.%2520https%253A%252F%252Fditto.s=
+h%252Flxy3ha/1/0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000=
+/Hxqo8IraNTJl7m6qKV5OtdUoz8Q=3D395" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>, <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.co=
+m%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fcqe3hp/1/0100=
+019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/YQDsUJU1AE5-osYQtB=
+EwpL1EvYY=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3F=
+url=3Dhttps:%2F%2Fditto.sh%2Fnt4ixz%26via=3Dfinshots%26text=3DAn%2520explai=
+ner%2520of%2520why%2520two%2520pioneers%2520of%2520AI%252C%2520John%2520Hop=
+field%2520and%2520Geoffrey%2520Hinton%252C%2520were%2520awarded%2520the%252=
+02024%2520Nobel%2520Prize%2520in%2520Physics./1/0100019279a96173-0341a6a1-a=
+c0a-4669-aeaf-bc14e1640875-000000/sMocOC3zbRARzJuNTCu-9eapbA4=3D395" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified =
+updates? Dive into Finshots TV, our YouTube channel, where we break down th=
+e latest in business and finance into easy-to-understand videos =E2=80=94 j=
+ust like our newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Cl=
+ick <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.=
+youtube.com%2F@finshotstv/1/0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1=
+640875-000000/3XDZO9UvqQ700a7PYiXL8YhQWu4=3D395" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">here</a>=
+ to hit that subscribe button and join the Finshots community today!</p><p>=
+<em>Story Sources: Times of India [<a href=3D"https://bn9wksbn.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Ftimesofindia.indiatimes.com%2Fscience%2F2024-nob=
+el-physics-godfather-of-ai-hopfield-geoffrey-hinton-jensen-huan-nvidia%2Far=
+ticleshow%2F114050070.cms/1/0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1=
+640875-000000/MAD4YXLv7ZrO_bH8D1i1omUv1Ec=3D395" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none">1</a>]; =
+The Conversation [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Ftheconversation.com%2Fnobel-prize-in-physics-spotlights-key-break=
+throughs-in-ai-revolution-making-machines-that-learn-240845/1/0100019279a96=
+173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/lutIilCMtB3V7V9CbIfWRiJl0Oc=
+=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">2</a>]; Big Think [<a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Fbigthink.com%2Fstarts-with-a-bang%2Fph=
+ysics-ai-2024-nobel-prize%2F/1/0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc1=
+4e1640875-000000/0dhjLuPaZaT5wxMLGfFq0LZhf3s=3D395" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">3</a>=
+]; McKinsey [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%=
+2F%2Fwww.mckinsey.com%2Fcapabilities%2Fmckinsey-digital%2Four-insights%2Fth=
+e-economic-potential-of-generative-ai-the-next-productivity-frontier%23intr=
+oduction/1/0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/dBX=
+gjyNGpkL80fB5-h0PVpscviE=3D395" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none">4</a>]; IMF Blog [<a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.mckinsey.co=
+m%2Fcapabilities%2Fmckinsey-digital%2Four-insights%2Fthe-economic-potential=
+-of-generative-ai-the-next-productivity-frontier%23introduction/2/010001927=
+9a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/Dtqdnbje6tCQum3gy0Q1aGF=
+lb5I=3D395" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none">5</a>]</em></p><!--kg-card-begin: hr--><hr st=
+yle=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; p=
+adding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><!--kg-card-end: hr--><h3 id=3D"a-message-from-one-of-our-custome=
+rs" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">A messa=
+ge from one of our customers</h3><!--kg-card-begin: image--><figure class=
+=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2024=
+/10/WhatsApp-Image-2023-04-27-at-1.04.25-PM-1.jpeg" class=3D"kg-image" styl=
+e=3D"display:block; height:auto; margin:1.5em auto; max-width:700px" height=
+=3D"auto"></figure><!--kg-card-end: image--><p>Nearly 83% of Indian millenn=
+ials don=E2=80=99t have term life insurance!!!</p><p>The reason?</p><p>Well=
+, some think it=E2=80=99s too expensive. Others haven=E2=80=99t even heard =
+of it. And the rest fear spam calls and the misselling of insurance product=
+s.</p><p>But a term policy is crucial for nearly every Indian household. Wh=
+en you buy a term insurance product, you pay a small fee every year to prot=
+ect your downside.</p><p>And in the event of your passing, the insurance co=
+mpany pays out a large sum of money to your family or your loved ones. In f=
+act, if you=E2=80=99re young, you can get a policy with 1 Cr+ cover at a no=
+minal premium of just 10k a year.</p><p>But who can you trust with buying a=
+ term plan?</p><p>Well, Shamsher - the gentleman who left the above review =
+- spoke to Ditto.</p><p>Ditto offered him:</p><ol><li style=3D"margin-top:0=
+">Spam-free advice</li><li>100% Free consultation</li><li>Direct WhatsApp s=
+upport for any urgent requirements</li></ol><p>You too can talk to Ditto=E2=
+=80=99s advisors now, by clicking the <a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fjoinditto.in%2F%3Futm_source=3DFinshots%26utm=
+_medium=3DNewsletter%26utm_campaign=3D30-11-2022%26utm_term=3DCA_T%26utm_co=
+ntent=3DInsights/1/0100019279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-00=
+0000/osA5BUI0ZPxRDh2ZqAkTf4TjeAQ=3D395" rel=3D"noopener" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+<em>link here</em></a><em>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019279a96173-0341a6a1-ac0a-4669-ae=
+af-bc14e1640875-000000/e_hAMU0dO5uoLrLmEeFUwtw9K_E=3D395" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/0100019279a96173-0341a6a1-ac0a-466=
+9-aeaf-bc14e1640875-000000/DRiO8M4aJvMPZ8X9bPEJN0eQ6_4=3D395" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019279=
+a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/t0Gb9BD0B6rxMMbybovXs5U5=
+Zyo=3D395" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ff9e88953-1400-403a-bd9b-4eb68d6c9e3e%2F/1/010001=
+9279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/BKnNLsw0z8ebkCI-TZSH=
+UZyloXQ=3D395" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+9279a96173-0341a6a1-ac0a-4669-aeaf-bc14e1640875-000000/16oorLxKCiVdiEzIwkvR=
+qcN4RAI=3D395" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============5103075244326372756==--

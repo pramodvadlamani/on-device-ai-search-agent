@@ -1,0 +1,617 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:adf:a1da:0:b0:371:a720:d6b9 with SMTP id v26csp94460wrv;
+        Thu, 29 Aug 2024 20:39:24 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEhU/gxSYeqUkSSJIxT10+CQAa8I8aEEMVzu/pwuqjJiMm6Y4m0rag2WCoxEF/IajZlEWU4
+X-Received: by 2002:a05:620a:2888:b0:7a2:d64:1cbc with SMTP id af79cd13be357-7a8041b8017mr500719785a.26.1724989164684;
+        Thu, 29 Aug 2024 20:39:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1724989164; cv=none;
+        d=google.com; s=arc-20160816;
+        b=Qu1w9VlGAaIyVDSNlJdkORcyZKfprLoGvivsgoWUvCt8H9nPMjvi4q0EyqvJ6AU+Kk
+         NbMtDYjv8Cl1OvmxOYGVrjNwyEA23FHPDPxULF+h22JMn2+6NpY6BPIpooiPzxwV6umX
+         KSR1bvRhS0piAs2MsvniJNvLdXHYcg05bAGGoYli4YV1RshTccGqVor9ukF04MqZVueH
+         0Qh8Nf1wvgftlBIR1ckvUsJ6WBGmkz7IxMrSZbExRwtZNqy5+H5jFWvqnc5R3RYMpzOO
+         ZV6pkWRTNXWvHulBN7PAORZoXf23KgKSqwjfM8a0Z62ILgLKB7mfdSREfRVk2EzjXN3d
+         jyUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=NaUxeoUQksqRsg/nI12AfDOBaJcQPS2QCXo09Hc71tg=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=0MbOxsDnz4/F+dWZdu6meZkaTHa/tonfk1Yrx4m6gT/BTv6OIHVDtjZyQTreq65CxT
+         0YTnYNC3n3hvSOED0F1RZfG2uTQKqi5JvJcR04xCB+F2Nmn4/xxOz4HynvIRuY35v8db
+         xOYD+ByBDhtbd7dkFFmqBzjHySULdJWzIRR0zc9xg9d0brdzi+6c9Gc4Vm+JJY1k0vA0
+         gfalejJqOPFBC6cKclEDBo+pvP7Oq3oAPOgBEw+T0GkCLdDs5zLu0o6K1ZhJKTAt7MGy
+         JJJ6XtmQ+mm8G/zNBKsBQIEQkpzLJSNyUQcpJ1uQU8JMN3ZnR/qoU5GGxEqUjYso3pz3
+         73UA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Ns4+xx6V;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Yrr9379w;
+       spf=pass (google.com: domain of 01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@mailer.finshots.in
+Return-Path: <01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@mailer.finshots.in>
+Received: from e230-211.smtp-out.amazonses.com (e230-211.smtp-out.amazonses.com. [23.251.230.211])
+        by mx.google.com with ESMTPS id af79cd13be357-7a806c1a17fsi297252985a.90.2024.08.29.20.39.24
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 29 Aug 2024 20:39:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) client-ip=23.251.230.211;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Ns4+xx6V;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=Yrr9379w;
+       spf=pass (google.com: domain of 01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@mailer.finshots.in designates 23.251.230.211 as permitted sender) smtp.mailfrom=01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1724989164;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=/0Xrbb5B/jcmq8TyIxesSatzqJKCoq4KsBn0p8ZJOH0=;
+	b=Ns4+xx6VDTADl8GYnkT5+gyHgbtuxqvy0TprVnrhBgpoHM0vbh2FmGVgQvR7xehZ
+	q5RP/6OyYqVhQO8TR3N7/PGLyh4xiq1prbvi+szmwF98eWGUkQFut9EU7Ii+uQgAICo
+	POqUNWmiLWYXAU4/G4Hhxu0KdKkeuSHR8NM+8/4s=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1724989164;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=/0Xrbb5B/jcmq8TyIxesSatzqJKCoq4KsBn0p8ZJOH0=;
+	b=Yrr9379wrNYn+1/EtZXgq9MaMNF+5lpRDBmWdp6mfkLITzWzom/DxcCPRcqTn+QW
+	G0FeinIU8i8jI0GZFqjluQyEbMBiDVks45Z2jrFVRRWoHs22NbzYBRCKqttsNCuTM7l
+	O7qb38dNlDLljP8SdZKx96Hk9NBvFbAJh23Rw9cU=
+Content-Type: multipart/alternative;
+ boundary="===============1279903786908650362=="
+MIME-Version: 1.0
+Subject: Why India can't afford a delayed Census anymore
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 30 Aug 2024 03:39:24 +0000
+Message-ID: <01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.08.30-23.251.230.211
+
+--===============1279903786908650362==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about the economic cost of a delayed census.
+
+But here’s a quick sidenote before we begin. We’re on the lookout for
+enthusiastic Insurance Advisors to join our team at Ditto Insurance! No finance
+or insurance background? No worries. We’ll train you from the ground up. Click 
+here
+[https://joinditto.freshteam.com/jobs/GHECyqpcFOu2/insurance-advisory-remote?ft_source=Finshots%20Newsletter_5000790830&ft_medium=Finshots%20Newsletter_5000706447] 
+to apply.
+
+With that out of the way, let’s get on to today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+If you grew up in the 90s or early 2000s, you may remember the census (from
+2011). Maybe a friendly enumerator knocked on your door, asking questions about
+your household — how many people lived there, your education level and if you
+have access to basic amenities like a washroom.
+
+Fast forward to 2024, and here we are, gearing up for another round
+[https://www.reuters.com/world/india/india-begin-delayed-census-sept-modi-looks-plug-data-gaps-sources-say-2024-08-21/] 
+of this once-in-a-decade ritual.
+
+But this one’s a little late — actually, three years late. Sure, you could blame
+it on the pandemic and the government’s intention to shift from pen-and-paper to
+digital tabulation, but this delay is more than just a minor inconvenience. In
+fact, it’s causing some serious complications.
+
+So, why does the census matter so much, you ask?
+
+You see, the census is not just a routine headcount of the population. It’s like
+the ultimate data treasure trove. It shapes how we understand our country — who
+lives where, how cities are expanding and what kind of social policies need
+tweaking. It’s the bedrock for everything from planning welfare schemes to
+building political strategies.
+
+To get the full picture, you could take a quick trip down memory lane to past
+censuses. In 1991 and 2011, for instance, the numbers revealed something
+shocking. There was a steep drop in the child sex ratio in states like Punjab,
+Haryana and Gujarat. In simple terms, people were aborting female babies and in
+favour of male children. This disturbing trend forced the government to step in.
+They introduced the Pre-Conception and Pre-Natal Diagnostic Techniques (
+Prohibition of Sex Selection
+[https://dhs.andaman.gov.in/Documents/PCPNDT%20act%20FAQ_for%20publics.pdf]) Act
+in 1994 to crack down on female foeticide. And by 2015, the Beti Bachao Beti
+Padhao [https://pib.gov.in/newsite/PrintRelease.aspx?relid=177109] campaign came
+into play, tackling gender bias head-on.
+
+Or you could consider the rapid urbanisation trend captured by the 2001 and 2011
+censuses. That data prompted governments to launch initiatives like the JNNURM
+[https://www.downtoearth.org.in/environment/indias-urban-renewal-plan-goes-wrong-8247] 
+(Jawaharlal Nehru National Urban Renewal Mission) in 2005, followed by the Smart
+Cities Mission and AMRUT (Atal Mission for Rejuvenation and Urban
+Transformation). These were all aimed at making Indian cities more liveable,
+sustainable and well-managed.
+
+Plus, census data isn’t just about numbers. It’s key for deciding how resources
+get distributed. The education department, for example, depends on this data to
+support states with lower literacy rates and the Finance Commission decides how
+to allocate funds. 
+
+But here’s the problem. Today we’re still stuck using data from the 2011 census
+because the 2021 census got delayed. And this means that the outdated
+information is now impacting a wide range of thing. 
+
+For starters, food security could be at risk. Just look at the NFSA (National
+Food Security Act), which promises subsidised food grains to two thirds of the
+population. This ratio though, is based on the 2011 census data. But since then,
+India’s population has grown significantly, meaning over 10 crore people
+[https://www.thehindu.com/news/national/outdated-census-data-deprives-over-10-crore-of-pds-economists/article31350648.ece] 
+may now be missing out on this essential support.
+
+Deccan Herald
+[https://www.deccanherald.com/india/in-the-dark-without-data-census-delay-leaves-citizens-in-limbo-2878741] 
+even puts a face to this problem. It says that in 2019, a single mother in Delhi
+applied for a ration card. Five years later, her application is still
+‘waitlisted’ because the outdated census data hasn’t been updated, meaning she
+and many like her can’t access subsidised food grains under the PDS (Public
+Distribution System).
+
+This isn’t just a bureaucratic hiccup, it’s the difference between putting food
+on the table and going hungry for many vulnerable families, including migrant
+workers and the elderly.
+
+And it doesn’t stop at food, employment is at stake too. The MGNREGS
+[https://thewire.in/government/india-set-to-begin-long-delayed-population-census-in-september-report] 
+(Mahatma Gandhi National Rural Employment Guarantee Scheme), which provides wage
+employment to millions of rural households, also relies on census data to
+allocate funds. Without updated figures, the scheme struggles to serve its
+purpose effectively, potentially leaving countless households in the lurch.
+
+Then, there are critical issues like migration, urbanisation and demographic
+changes. States like Maharashtra, Karnataka, Tamil Nadu and Delhi, which see a
+large influx of migrant workers, are forced to make policy decisions based on
+obsolete numbers. That’s like trying to navigate a fast-moving city with a
+decade-old map. It just doesn’t work.
+
+Another interesting thing is that census data does more than just count heads.
+It also validates other key surveys.
+
+Take the Household Consumption Expenditure Survey, for instance. It’s conducted
+every five years to track how families spend their money. The Periodic Labour
+Force Survey examines job trends quarterly in cities and annually in rural
+areas. The National Family Health Survey evaluates health metrics to guide
+healthcare planning.
+
+These surveys use samples to represent the whole population, but the census
+covers everyone, providing a crucial check on their accuracy. This process,
+known as “triangulation of data
+[https://frontline.thehindu.com/the-nation/why-is-the-government-delaying-census-2021/article66413377.ece]
+”, involves cross-checking information from various sources to ensure
+reliability. In short, reliable census data ensures that these surveys give us a
+true picture of the economy.
+
+And finally, there’s the matter of delimitation
+[https://www.ndtv.com/india-news/explained-what-india-will-look-like-after-2026-delimitation-4411700]
+. Think of it as the process of redrawing electoral boundaries directly tied to
+population shifts captured by the census, whose results will be out by 2026. By
+then India’s population is expected to reach 1.46 billion
+[https://www.weforum.org/agenda/2020/11/population-race-china-india/] and this
+data will be crucial for reshaping electoral constituencies to ensure fair
+representation. For instance, Karnataka might see its Lok Sabha seats increase
+from 28 to 36, while Uttar Pradesh could jump from 80 to 128 seats. But Kerala,
+with its more controlled population growth, might see a slight reduction in its
+Lok Sabha seats.
+
+Without accurate census data, this crucial political process could be based on
+outdated assumptions, leading to unequal representation and resource
+distribution.
+
+So, what’s the solution?
+
+Well, it’s pretty straightforward. We need to prioritise getting the census back
+on track because as you’ve seen, the stakes are too high to let it linger.
+Accurate data is the foundation for almost everything in the economy. The sooner
+we complete the census, the sooner we can start fixing the gaps it’s left behind
+and build policies on solid, up-to-date information rather than outdated
+numbers.
+
+In a rapidly changing country like India, the cost of delay is simply too big to
+ignore. Besides, seeing that countries like the UK, China and the US have
+managed to complete their censuses despite severe COVID outbreaks, should push
+us to act faster. So yeah, the long due 2021 census isn’t just a formality, it’s
+a necessity.
+
+Until then, the nation waits, ready for the numbers that will shape its future.
+
+Don't forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20the%20economic%20impact%20of%20a%20delayed%20census.%20https%3A%2F%2Fditto.sh%2Fd9hgyy]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/ine888] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/q25emi&via=finshots&text=An%20explainer%20on%20the%20economic%20impact%20of%20a%20delayed%20census.]
+.
+
+📢 Ready for even more simplified updates? Dive into Finshots TV, our YouTube
+channel, where we break down the latest in business and finance into
+easy-to-understand videos — just like our newsletter, but with visuals!
+
+Don’t miss out. Click here [https://www.youtube.com/@finshotstv] to hit that
+subscribe button and join the Finshots community today!
+
+
+--------------------------------------------------------------------------------
+
+🚨Term Life Insurance Prices are About to INCREASE!
+A prominent insurer is set to raise their term insurance rates in the next few
+weeks. This means if you don’t secure a term plan now, your premiums could
+significantly go up!
+
+Here’s why this matters: When you purchase a term life insurance policy, you pay
+a premium or a small fee each year to protect against financial risks. In the
+unfortunate event of your passing, the insurance company pays out a substantial
+sum to your family or loved ones.
+
+The best part? By buying early, you can lock in your premiums, ensuring they’re
+not affected by any future rate hikes.
+
+If you’ve been considering a term plan, now is the perfect time to act. To
+assist you in the process, our advisory team at Ditto is here to help. Click on
+the link here [https://ditto.sh/6zcpdu] to book a FREE call with our
+IRDAI-certified advisors.
+--===============1279903786908650362==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+1a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/cqVLA_uHfvpTJqsyCFKTz=
+KqoetI=3D389"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Why India can't afford a delayed Census anymore</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/08/census-v2.j=
+pg" alt=3D"Why India can't afford a delayed Census anymore | Finshots Daily=
+ Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about the economic cos=
+t of a delayed census.</em></p><p><em>But here=E2=80=99s a quick sidenote b=
+efore we begin. We=E2=80=99re on the lookout for enthusiastic Insurance Adv=
+isors to join our team at Ditto Insurance! No finance or insurance backgrou=
+nd? No worries. We=E2=80=99ll train you from the ground up. Click <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fjoinditto.fresh=
+team.com%2Fjobs%2FGHECyqpcFOu2%2Finsurance-advisory-remote%3Fft_source=3DFi=
+nshots%2520Newsletter_5000790830%26ft_medium=3DFinshots%2520Newsletter_5000=
+706447/1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/sMuHY=
+7Dnx8KnzuQjOE6jNwm-cdY=3D389" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">here</a> to apply.</em></p>=
+<p><em>With that out of the way, let=E2=80=99s get on to today=E2=80=99s st=
+ory.</em></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px =
+solid #e3e9ed; display:block; height:1px; padding:0; position:relative; wid=
+th:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><=
+h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em =
+0 0.2em">The Story</h3><p>If you grew up in the 90s or early 2000s, you may=
+ remember the census (from 2011). Maybe a friendly enumerator knocked on yo=
+ur door, asking questions about your household =E2=80=94 how many people li=
+ved there, your education level and if you have access to basic amenities l=
+ike a washroom.</p><p>Fast forward to 2024, and here we are, <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.reuters.com%2Fworl=
+d%2Findia%2Findia-begin-delayed-census-sept-modi-looks-plug-data-gaps-sourc=
+es-say-2024-08-21%2F/1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a23=
+8-000000/H88McPqsTvI7_M4fj80haMYFeNs=3D389" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">gearing up fo=
+r another round</a> of this once-in-a-decade ritual.</p><p>But this one=E2=
+=80=99s a little late =E2=80=94 actually, three years late. Sure, you could=
+ blame it on the pandemic and the government=E2=80=99s intention to shift f=
+rom pen-and-paper to digital tabulation, but this delay is more than just a=
+ minor inconvenience. In fact, it=E2=80=99s causing some serious complicati=
+ons.</p><p>So, why does the census matter so much, you ask?</p><p>You see, =
+the census is not just a routine headcount of the population. It=E2=80=99s =
+like the ultimate data treasure trove. It shapes how we understand our coun=
+try =E2=80=94 who lives where, how cities are expanding and what kind of so=
+cial policies need tweaking. It=E2=80=99s the bedrock for everything from p=
+lanning welfare schemes to building political strategies.</p><p>To get the =
+full picture, you could take a quick trip down memory lane to past censuses=
+. In 1991 and 2011, for instance, the numbers revealed something shocking. =
+There was a steep drop in the child sex ratio in states like Punjab, Haryan=
+a and Gujarat. In simple terms, people were aborting female babies and in f=
+avour of male children. This disturbing trend forced the government to step=
+ in. They introduced the Pre-Conception and Pre-Natal Diagnostic Techniques=
+ (<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fdhs.an=
+daman.gov.in%2FDocuments%2FPCPNDT%2520act%2520FAQ_for%2520publics.pdf/1/010=
+00191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/HBrd25M0QctcPBulm=
+oOeRsrNuE4=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none">Prohibition of Sex Selection</a>) Act i=
+n 1994 to crack down on female foeticide. And by 2015, the <a href=3D"https=
+://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fpib.gov.in%2Fnewsite%2FP=
+rintRelease.aspx%3Frelid=3D177109/1/01000191a15dca38-93769046-aff8-4703-8ad=
+b-2cde14f2a238-000000/9uZ3QrASBqooZ1dcS1Du4UkvkO8=3D389" style=3D"-webkit-t=
+ext-decoration:none; color:#299FF2; font-weight:500; text-decoration:none">=
+Beti Bachao Beti Padhao</a> campaign came into play, tackling gender bias h=
+ead-on.</p><p>Or you could consider the rapid urbanisation trend captured b=
+y the 2001 and 2011 censuses. That data prompted governments to launch init=
+iatives like the <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.downtoearth.org.in%2Fenvironment%2Findias-urban-renewal-plan-g=
+oes-wrong-8247/1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-0000=
+00/6ZQymIpp9rOnQbHwEsphLnaW8ws=3D389" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">JNNURM</a> (Jawahar=
+lal Nehru National Urban Renewal Mission) in 2005, followed by the Smart Ci=
+ties Mission and AMRUT (Atal Mission for Rejuvenation and Urban Transformat=
+ion). These were all aimed at making Indian cities more liveable, sustainab=
+le and well-managed.</p><p>Plus, census data isn=E2=80=99t just about numbe=
+rs. It=E2=80=99s key for deciding how resources get distributed. The educat=
+ion department, for example, depends on this data to support states with lo=
+wer literacy rates and the Finance Commission decides how to allocate funds=
+. </p><p>But here=E2=80=99s the problem. Today we=E2=80=99re still stuck us=
+ing data from the 2011 census because the 2021 census got delayed. And this=
+ means that the outdated information is now impacting a wide range of thing=
+. </p><p>For starters, food security could be at risk. Just look at the NFS=
+A (National Food Security Act), which promises subsidised food grains to tw=
+o thirds of the population. This ratio though, is based on the 2011 census =
+data. But since then, India=E2=80=99s population has grown significantly, m=
+eaning <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.thehindu.com%2Fnews%2Fnational%2Foutdated-census-data-deprives-over-10-c=
+rore-of-pds-economists%2Farticle31350648.ece/1/01000191a15dca38-93769046-af=
+f8-4703-8adb-2cde14f2a238-000000/rzKvL9CrhV6vqPTbF8ISaGszLPo=3D389" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none">over 10 crore people</a> may now be missing out on this essent=
+ial support.</p><p><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Fwww.deccanherald.com%2Findia%2Fin-the-dark-without-data-census-d=
+elay-leaves-citizens-in-limbo-2878741/1/01000191a15dca38-93769046-aff8-4703=
+-8adb-2cde14f2a238-000000/iJ15RgjdqG1B1WDJefGBtA6JkDM=3D389" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne">Deccan Herald</a> even puts a face to this problem. It says that in 201=
+9, a single mother in Delhi applied for a ration card. Five years later, he=
+r application is still =E2=80=98waitlisted=E2=80=99 because the outdated ce=
+nsus data hasn=E2=80=99t been updated, meaning she and many like her can=E2=
+=80=99t access subsidised food grains under the PDS (Public Distribution Sy=
+stem).</p><p>This isn=E2=80=99t just a bureaucratic hiccup, it=E2=80=99s th=
+e difference between putting food on the table and going hungry for many vu=
+lnerable families, including migrant workers and the elderly.</p><p>And it =
+doesn=E2=80=99t stop at food, employment is at stake too. The <a href=3D"ht=
+tps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthewire.in%2Fgovernme=
+nt%2Findia-set-to-begin-long-delayed-population-census-in-september-report/=
+1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/exqdP1eenr3m=
+dj-uyPQRzA8FJko=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">MGNREGS</a> (Mahatma Gandhi Nation=
+al Rural Employment Guarantee Scheme), which provides wage employment to mi=
+llions of rural households, also relies on census data to allocate funds. W=
+ithout updated figures, the scheme struggles to serve its purpose effective=
+ly, potentially leaving countless households in the lurch.</p><p>Then, ther=
+e are critical issues like migration, urbanisation and demographic changes.=
+ States like Maharashtra, Karnataka, Tamil Nadu and Delhi, which see a larg=
+e influx of migrant workers, are forced to make policy decisions based on o=
+bsolete numbers. That=E2=80=99s like trying to navigate a fast-moving city =
+with a decade-old map. It just doesn=E2=80=99t work.</p><p>Another interest=
+ing thing is that census data does more than just count heads. It also vali=
+dates other key surveys.</p><p>Take the Household Consumption Expenditure S=
+urvey, for instance. It=E2=80=99s conducted every five years to track how f=
+amilies spend their money. The Periodic Labour Force Survey examines job tr=
+ends quarterly in cities and annually in rural areas. The National Family H=
+ealth Survey evaluates health metrics to guide healthcare planning.</p><p>T=
+hese surveys use samples to represent the whole population, but the census =
+covers everyone, providing a crucial check on their accuracy. This process,=
+ known as =E2=80=9C<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/h=
+ttps:%2F%2Ffrontline.thehindu.com%2Fthe-nation%2Fwhy-is-the-government-dela=
+ying-census-2021%2Farticle66413377.ece/1/01000191a15dca38-93769046-aff8-470=
+3-8adb-2cde14f2a238-000000/In6p4Dp2ORG_nUAzy-GO-XNTAR0=3D389" style=3D"-web=
+kit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:n=
+one">triangulation of data</a>=E2=80=9D, involves cross-checking informatio=
+n from various sources to ensure reliability. In short, reliable census dat=
+a ensures that these surveys give us a true picture of the economy.</p><p>A=
+nd finally, there=E2=80=99s the matter of <a href=3D"https://bn9wksbn.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.ndtv.com%2Findia-news%2Fexplained-wha=
+t-india-will-look-like-after-2026-delimitation-4411700/1/01000191a15dca38-9=
+3769046-aff8-4703-8adb-2cde14f2a238-000000/VDjwtF8Z-9zZcWAB37x_Y_cLilE=3D38=
+9" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">delimitation</a>. Think of it as the process of redraw=
+ing electoral boundaries directly tied to population shifts captured by the=
+ census, whose results will be out by 2026. By then India=E2=80=99s populat=
+ion is expected to reach <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.weforum.org%2Fagenda%2F2020%2F11%2Fpopulation-race-chi=
+na-india%2F/1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/=
+piH-su5uNXHcYDgjf6OMexV_964=3D389" style=3D"-webkit-text-decoration:none; c=
+olor:#299FF2; font-weight:500; text-decoration:none">1.46 billion</a> and t=
+his data will be crucial for reshaping electoral constituencies to ensure f=
+air representation. For instance, Karnataka might see its Lok Sabha seats i=
+ncrease from 28 to 36, while Uttar Pradesh could jump from 80 to 128 seats.=
+ But Kerala, with its more controlled population growth, might see a slight=
+ reduction in its Lok Sabha seats.</p><p>Without accurate census data, this=
+ crucial political process could be based on outdated assumptions, leading =
+to unequal representation and resource distribution.</p><p>So, what=E2=80=
+=99s the solution?</p><p>Well, it=E2=80=99s pretty straightforward. We need=
+ to prioritise getting the census back on track because as you=E2=80=99ve s=
+een, the stakes are too high to let it linger. Accurate data is the foundat=
+ion for almost everything in the economy. The sooner we complete the census=
+, the sooner we can start fixing the gaps it=E2=80=99s left behind and buil=
+d policies on solid, up-to-date information rather than outdated numbers.</=
+p><p>In a rapidly changing country like India, the cost of delay is simply =
+too big to ignore. Besides, seeing that countries like the UK, China and th=
+e US have managed to complete their censuses despite severe COVID outbreaks=
+, should push us to act faster. So yeah, the long due 2021 census isn=E2=80=
+=99t just a formality, it=E2=80=99s a necessity.</p><p>Until then, the nati=
+on waits, ready for the numbers that will shape its future.</p><p><em>Don't=
+ forget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%25=
+20on%2520the%2520economic%2520impact%2520of%2520a%2520delayed%2520census.%2=
+520https%253A%252F%252Fditto.sh%252Fd9hgyy/1/01000191a15dca38-93769046-aff8=
+-4703-8adb-2cde14f2a238-000000/VKj1W_mHEmdP6sF5ZE2iI_DCvAM=3D389" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">WhatsApp</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:=
+%2F%2Fditto.sh%2Fine888/1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2=
+a238-000000/GhqaM24UzyZmItMW431YOeauAOw=3D389" style=3D"-webkit-text-decora=
+tion:none; color:#299FF2; font-weight:500; text-decoration:none">LinkedIn</=
+a> and <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ft=
+witter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fq25emi%26via=3Df=
+inshots%26text=3DAn%2520explainer%2520on%2520the%2520economic%2520impact%25=
+20of%2520a%2520delayed%2520census./1/01000191a15dca38-93769046-aff8-4703-8a=
+db-2cde14f2a238-000000/q-gn0ZvvXq_kwu3s_pxlbCzxBIs=3D389" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>X</a>.</em></p><p>=F0=9F=93=A2 Ready for even more simplified updates? Div=
+e into Finshots TV, our YouTube channel, where we break down the latest in =
+business and finance into easy-to-understand videos =E2=80=94 just like our=
+ newsletter, but with visuals!</p><p>Don=E2=80=99t miss out. Click <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.youtube.com=
+%2F@finshotstv/1/01000191a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-0000=
+00/gFQ_byYYemKE3RIcgmc5BCK4Vpc=3D389" style=3D"-webkit-text-decoration:none=
+; color:#299FF2; font-weight:500; text-decoration:none">here</a> to hit tha=
+t subscribe button and join the Finshots community today!</p><!--kg-card-be=
+gin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:bloc=
+k; height:1px; padding:0; position:relative; width:100%; margin:20px 0" hei=
+ght=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"-term-life-insuran=
+ce-prices-are-about-to-increase-" style=3D"font-size:26px; font-weight:700;=
+ margin:0.5em 0 0.2em">=F0=9F=9A=A8Term Life Insurance Prices are About to =
+INCREASE!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-=
+card"><img src=3D"https://cdn.finshots.app/images/2024/07/WhatsApp-Image-20=
+24-07-04-at-3.40.51-PM.jpeg" class=3D"kg-image" style=3D"display:block; hei=
+ght:auto; margin:1.5em auto; max-width:700px" height=3D"auto"></figure><!--=
+kg-card-end: image--><p>A prominent insurer is set to raise their term insu=
+rance rates in the next few weeks. This means if you don=E2=80=99t secure a=
+ term plan now, your premiums could significantly go up!</p><p>Here=E2=80=
+=99s why this matters: When you purchase a term life insurance policy, you =
+pay a premium or a small fee each year to protect against financial risks. =
+In the unfortunate event of your passing, the insurance company pays out a =
+substantial sum to your family or loved ones.</p><p>The best part? By buyin=
+g early, you can lock in your premiums, ensuring they=E2=80=99re not affect=
+ed by any future rate hikes.</p><p>If you=E2=80=99ve been considering a ter=
+m plan, now is the perfect time to act. To assist you in the process, our a=
+dvisory team at Ditto is here to help. Click on the <a href=3D"https://bn9w=
+ksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F6zcpdu/1/01000191a15=
+dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/nSNmhKOybkmmLLh6Ef1Lf3-oj=
+UY=3D389" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight=
+:500; text-decoration:none">link here</a> to book a FREE call with our IRDA=
+I-certified advisors.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000191a15dca38-93769046-aff8-4703-8a=
+db-2cde14f2a238-000000/4M0Go_5pCOD7UCfrTOgros77XWk=3D389" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/2/01000191a15dca38-93769046-aff8-470=
+3-8adb-2cde14f2a238-000000/bTYIBuxOtQg8tecFhn3K7PTR7_M=3D389" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000191a1=
+5dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/qXSFdvz6-_PVYx9IuUOwC3F7=
+FA0=3D389" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Fb56e9db6-8c30-48a7-8a00-e367810ec2cb%2F/1/010001=
+91a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/7BR46G6B2yoi2HGd3CAg=
+-V45TMk=3D389" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+91a15dca38-93769046-aff8-4703-8adb-2cde14f2a238-000000/BYP6NDRqfkfzEoNL8_yo=
+k2LmBn8=3D389" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1279903786908650362==--

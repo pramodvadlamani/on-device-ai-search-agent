@@ -1,0 +1,588 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:6d89:b0:1ce:d89e:f2a5 with SMTP id wl9csp4453863pzb;
+        Mon, 23 Dec 2024 23:03:13 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IGK7ZXDZ1naDK1BV+ehQBTgv9wYG+QKuZxRiBn8llg4dJYc1eozQO26TDhpXYhQleokUPR2
+X-Received: by 2002:a05:622a:302:b0:467:6486:beea with SMTP id d75a77b69052e-46a4a97869dmr292989691cf.38.1735023792966;
+        Mon, 23 Dec 2024 23:03:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1735023792; cv=none;
+        d=google.com; s=arc-20240605;
+        b=TROzSY3PA45Cj/im8OITmQ+4lfu2D6DldAE7gHryWzFXTBFT3wK5BJhtkuq5q5U8+G
+         CLuqbvSif339xZcbzBlZSv2KrpqdCWsF860CHGM4ccQk3N+UF3bxqVI5MEuKVo8BL9k7
+         CtruN5c3dEgos51Fi2Qzp8Csb7izxDqwboxGJPTwAmnknyVTK/GaTFmR66CZ/nklmJI9
+         cPQbDCCT5TcmRNTLrrGxbcQarSE/siJ/I55x/kL+jokwErmtu6hL/nzBbVOEO6H5GDff
+         VctjxHwLiCCYCa1vZRd8tqcnJdvG/wIJSc5DYKk+dV/rph7XW9A0xyzWvtTxHpE9lXQH
+         WIhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=w1yoqECySsxxEraX74/ujxQrRpFyZ+wjzkKVB9kVyUI=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Ta/THSPbrW9WsELsMBceV5pZEKNb3jHUFd1x+yx0DfyEebFt/OQTTzHxZ2rQpWEA9I
+         NEcZcXdDaVxT/Mxs0CujtnM/omyqWroEw263gL9QGtd835o87s0ZT8GRg1EkMv/RJj2t
+         riFMd7S9W1Ia5MA/+x4oWNCgK2PAcqzIdYwPOvDYxP4ZKWDZMWJ79XW5yRJFjYAQEN0l
+         AbQIQI5kL8A8tAe2Smvfo4QZcU/vioZXFJPfZDLvbj1EYxsT03hSl3dd3PUUI4lm1LS7
+         esKAoW3dLXL03ozPLZKm8S6OCGPGo9oSJHb/CWQTwmmzCUX9jdk6iCzMp6FXrlaVvYo0
+         6d0w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=gaF1GjAc;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=H25u4gRH;
+       spf=pass (google.com: domain of 01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@mailer.finshots.in
+Return-Path: <01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@mailer.finshots.in>
+Received: from a11-56.smtp-out.amazonses.com (a11-56.smtp-out.amazonses.com. [54.240.11.56])
+        by mx.google.com with ESMTPS id d75a77b69052e-46a3e6ababfsi124038461cf.175.2024.12.23.23.03.12
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 23 Dec 2024 23:03:12 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) client-ip=54.240.11.56;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=gaF1GjAc;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=H25u4gRH;
+       spf=pass (google.com: domain of 01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@mailer.finshots.in designates 54.240.11.56 as permitted sender) smtp.mailfrom=01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1735023792;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=09fbwAWwmvOPWm1qtiKFquTIISgBaKAqPjzmrDVqsIc=;
+	b=gaF1GjAcfLj8bL9/1NDuxJ6HgCM0+3y6SIjp2yDA7E2aTh7rLM931OJxWaMrSuAg
+	XKnARbqeZIkPzlz4yWA5Of7QuzPSr3fdvX9YRtyQU/GEumU7M4KWQzgf+W4bXccOuRP
+	mF6HUKV9JpFX5MzhsBxYJ15LdZlMPkH42hO1lrU0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1735023792;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=09fbwAWwmvOPWm1qtiKFquTIISgBaKAqPjzmrDVqsIc=;
+	b=H25u4gRHvdAtUOKC+TuBYTtVr5Zey20mt+4L6fGTmTGrVuZsikDqcZknv7fKzVD2
+	daj7MM4UQsyDQ0VQxZNp0hO1BxbD8V7+lIa4lOseOQYI2GO34Zr3iAB/QFe9qP6tNnj
+	F7hiXz6yjpgyhJho6MUXPjb+gf/cOIwxoRAtWdtE=
+Content-Type: multipart/alternative;
+ boundary="===============3256306268980064180=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?=F0=9F=8E=84The_economics_of_the_world=27s_largest_lottery?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 24 Dec 2024 07:03:12 +0000
+Message-ID: <01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.24-54.240.11.56
+
+--===============3256306268980064180==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we talk about the Spanish Christmas Lottery, and tell you
+how it boosts the country’s economy while offering some interesting economics
+lessons.
+
+But here’s a quick side note before we begin. Starting tomorrow, we’re taking a
+short holiday break until the 1st of January 2025. So, you won’t have any new
+stories from us for a few days. But don’t worry. Until then, we’ll mail you some
+of our best articles from 2024. And we hope it’ll make up for our brief absence.
+With that out of the way, let’s dive into today’s story.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+Popcorn
+[https://www.reuters.com/world/india/how-tax-popcorn-indias-formula-sparks-outrage-against-gst-system-2024-12-23/] 
+is causing quite the stir in India! A 5% GST (Goods and Services Tax) on
+non-branded popcorn, 12% on branded ones and a steep 18% on caramel popcorn,
+thanks to the added sugar, has left everyone annoyed. It’s got people wondering
+why taxes feel more like a punishment than a way to boost the economy.
+
+But what if there was a method to raise taxes without people even realising it?
+
+As a matter of fact, there actually may be. Enter lotteries. A lottery is a
+system where people buy tickets for a chance to win prizes. But here’s the
+thing. After distributing the prize money, whatever’s left from ticket sales
+becomes the organiser’s income.
+
+Now, imagine if the organiser was the government. By running the lottery, it
+could use the leftover funds to plug budget deficits or finance important public
+projects. People get to enjoy the thrill of winning, and the government raises
+funds, without sparking outrage. Seems like a win-win, doesn’t it?
+
+And this isn’t some random thought we pulled out of thin air. It’s something
+Spain has done every Christmas for over two centuries.
+
+Every year, in the days running up to Christmas, Spain gears up for the
+world-famous “El Gordo
+[https://www.dw.com/en/spain-worlds-biggest-lottery-el-gordo-awards-billions/a-71136729]
+” lottery, run by the government’s national lottery company. Literally
+translating to “The Fat One” this isn’t your regular lottery. Lotteries normally
+have one big winner and a handful of smaller prizes. But El Gordo is different.
+
+It has a massive prize pool, with the prize money split among people who buy
+parts of the same ticket. So, families, friends or co-workers, often from the
+same village or neighbourhood, get to share in the winnings if they buy the
+lucky one. It’s like an entire community winning together!
+
+And the winnings can be massive. For context, a standard €20 ticket can win 
+€20,000
+[https://cepr.org/voxeu/columns/spanish-christmas-lottery-unconventional-fiscal-policy-tool] 
+for each euro played if it hits the top prize. Even the second and third prizes
+offer impressive returns of €6,250 and €2,500 per euro, respectively.
+
+This year, the prize pool was €2.71 billion
+[https://www.dw.com/en/spain-worlds-biggest-lottery-el-gordo-awards-billions/a-71136729]
+, a little more than last year’s €2.59 billion. And a few days ago, the top
+prize of €4 million was shared across 193 tickets. Over half of it went to a
+basketball club in Madrid, while a big chunk of the rest went to communities in
+Logroño, a city known for its wine. And since tickets can be split into 10
+parts, each winning group ended up with around €400,000.
+
+And thanks to this massive prize pool, El Gordo isn’t just a fun holiday
+tradition or the world’s longest-running lottery; it’s also the biggest lottery
+on the planet and an economics lesson too!
+
+If you’re wondering how, well, it all started
+[https://www.moneycontrol.com/news/trends/travel/merry-christmas-2023-worlds-biggest-lottery-is-all-about-sharing-11947741.html] 
+back in 1812 as a way for Spain to raise money for troops fighting against
+Napoleon. Because obviously, taxing citizens during a war isn’t a great idea.
+So, a lottery was just a clever way to fund the war without causing too much
+frustration among the people.
+
+Over the years, El Gordo became such an iconic part of Spanish culture that the
+government kept it going and even used the proceeds for social causes and
+national projects, after paying out the prize money and covering costs. After
+all, it makes up about 0.3% of the government’s total revenue.
+
+But that’s only half the story. El Gordo doesn’t just fund development, it also
+gives a huge boost to the Spanish economy. How’s that, you ask?
+
+Well, one answer is simply something called an income shock. You see, almost
+everyone participates in El Gordo since it’s a beloved Christmas tradition. And
+on average, the lottery creates an impact worth about 0.2% of Spain’s GDP. But
+in provinces where the big prizes land, it can jump to nearly 3% of the local
+economy!
+
+And the optimism that comes with winning, sparks a spending spree. People in the
+winning region start spending more, with mostly the younger crowd splurging on
+things like furniture, vehicles and motorbikes.
+
+But the impact doesn’t stop at consumption. It also triggers a drop in
+unemployment, at least in the short term. For context, a study
+[https://acrobat.adobe.com/id/urn:aaid:sc:AP:534abac2-d142-4390-989f-abf8af1f3c3f] 
+by the Centre for Economic Policy Research found that unemployment can drop by
+0.1% to 0.3% about 14 months after a region wins. And this decrease can last for
+about two years before going back to normal. Besides, during tough times, like a
+recession or even the pandemic, the effect is even stronger. Unemployment can
+fall by as much as 0.5%, even though it could take up to 2.5 years for this full
+effect.
+
+The reason is simple. Lottery winners who were earlier used to saving for a
+rainy day start spending their money instead. This reduces their precautionary
+savings. And the increased consumption creates a ripple effect. Businesses start
+popping up to meet the new demand, leading to more jobs and lower unemployment
+in the process. And since El Gordo rolls around every year, this cycle of
+economic boost keeps repeating, year after year.
+
+But, of course, there’s a catch. El Gordo can also open the door for money
+launderers
+[https://www.theguardian.com/world/2011/dec/22/spain-granen-el-gordo-lottery] 
+looking to clean up their illegal cash. And that’s because in Spain, lottery
+winnings are tax-free up to €40,000
+[https://marfourlaw.com/spain-lottery-tax-for-non-residents/]. This makes
+winning tickets pretty irresistible for people trying to hide dirty money.
+
+These smart folks approach legitimate lottery winners and offer to buy their
+winning tickets for more than what they’re actually worth. Let’s say a ticket is
+worth €1 million. A money launderer might offer the winner €1.1 million instead.
+The winner gets more money than they initially won, while the launderer now has
+a clean ticket to explain their sudden wealth. They could simply claim that it
+came from the lottery.
+
+So, while the lottery is a great way to boost the economy and spread festive
+vibes, it also has a darker side that could drain money from the government’s
+pockets.
+
+Now, imagine if a country like India introduced a traditional lottery like El
+Gordo every year. Not only could it help cover budget deficits and fund
+development, but it could also work wonders since lottery winnings in India are
+taxed at a flat 30%.
+
+So, what do you think? Should India take a page from Spain’s playbook instead of
+focusing on raising taxes on stuff like popcorn, which hardly make a dent in tax
+revenues?
+
+We’ll let you think about that. Until then…
+
+Happy holidays, folks!
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20how%20the%20Spanish%20Christmas%20Lottery%20raises%20taxes%20without%20the%20government%20having%20to%20do%20so%20directly.%20https%3A%2F%2Fditto.sh%2F8gp486]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/jb64hf] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/indy5j&via=finshots&text=An%20explainer%20on%20how%20the%20Spanish%20Christmas%20Lottery%20raises%20taxes%20without%20the%20government%20having%20to%20do%20so%20directly.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+If you want the sharpest analysis of all financial news without the jargon,
+Finshots is the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+
+--------------------------------------------------------------------------------
+
+🎁Finshots Christmas Giveway Alert!
+This holiday season, we want to do something special for you!
+
+So, we’re hosting a 3-day exclusive Christmas giveaway — where one lucky winner
+gets exciting gift hampers for each day leading up to Christmas.
+
+Today, you could win an Apple iPad (10th Gen) and our very own Finshots Little
+Book of Indian Business for your perfect holiday read!
+
+All you need to do is head to this 👉🏽 link [https://bit.ly/406BzpO] and follow
+3 easy steps.
+
+This giveaway is exclusively on our LinkedIn and Instagram, so don’t forget to
+keep an eye out over the next two days.
+
+So what are you waiting for? Grab your chance now!
+--===============3256306268980064180==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+3f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/20hIDaHtS4a8cKrPEzNSI=
+rHohww=3D405"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">=F0=9F=8E=84The economics of the world's largest lottery</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/Spanish-Chr=
+istmas2.jpg" alt=3D"=F0=9F=8E=84The economics of the world's largest lotter=
+y | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we talk about the Spanish Chri=
+stmas Lottery, and tell you how it boosts the country=E2=80=99s economy whi=
+le offering some interesting economics lessons.</em></p><p><em>But here=E2=
+=80=99s a quick side note before we begin. Starting tomorrow, we=E2=80=99re=
+ taking a short holiday break until the 1st of January 2025. So, you won=E2=
+=80=99t have any new stories from us for a few days. But don</em><em>=E2=80=
+=99</em><em>t worry. Until then, we=E2=80=99ll mail you some of our best ar=
+ticles from 2024. And we hope it=E2=80=99ll make up for our brief absence. =
+With that out of the way, let=E2=80=99s dive into today=E2=80=99s story.</e=
+m></p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px solid #=
+e3e9ed; display:block; height:1px; padding:0; position:relative; width:100%=
+; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=
+=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2=
+em">The Story</h3><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.reuters.com%2Fworld%2Findia%2Fhow-tax-popcorn-indias-formu=
+la-sparks-outrage-against-gst-system-2024-12-23%2F/1/01000193f77a110c-f17a3=
+b26-34cb-45ab-b100-4e5e45cc9bcb-000000/vBWtgrB7B5wfRllAFdCuURggCSc=3D405" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">Popcorn</a> is causing quite the stir in India! A 5% GST (=
+Goods and Services Tax) on non-branded popcorn, 12% on branded ones and a s=
+teep 18% on caramel popcorn, thanks to the added sugar, has left everyone a=
+nnoyed. It=E2=80=99s got people wondering why taxes feel more like a punish=
+ment than a way to boost the economy.</p><p>But what if there was a method =
+to raise taxes without people even realising it?</p><p>As a matter of fact,=
+ there actually may be. Enter lotteries. A lottery is a system where people=
+ buy tickets for a chance to win prizes. But here=E2=80=99s the thing. Afte=
+r distributing the prize money, whatever=E2=80=99s left from ticket sales b=
+ecomes the organiser=E2=80=99s income.</p><p>Now, imagine if the organiser =
+was the government. By running the lottery, it could use the leftover funds=
+ to plug budget deficits or finance important public projects. People get t=
+o enjoy the thrill of winning, and the government raises funds, without spa=
+rking outrage. Seems like a win-win, doesn=E2=80=99t it?</p><p>And this isn=
+=E2=80=99t some random thought we pulled out of thin air. It=E2=80=99s some=
+thing Spain has done every Christmas for over two centuries.</p><p>Every ye=
+ar, in the days running up to Christmas, Spain gears up for the world-famou=
+s =E2=80=9C<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F=
+%2Fwww.dw.com%2Fen%2Fspain-worlds-biggest-lottery-el-gordo-awards-billions%=
+2Fa-71136729/1/01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000=
+/qYCyefqdL77j1LMwvyMZ12WQOzQ=3D405" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none">El Gordo</a>=E2=80=9D=
+ lottery, run by the government=E2=80=99s national lottery company. Literal=
+ly translating to =E2=80=9CThe Fat One=E2=80=9D this isn=E2=80=99t your reg=
+ular lottery. Lotteries normally have one big winner and a handful of small=
+er prizes. But El Gordo is different.</p><p>It has a massive prize pool, wi=
+th the prize money split among people who buy parts of the same ticket. So,=
+ families, friends or co-workers, often from the same village or neighbourh=
+ood, get to share in the winnings if they buy the lucky one. It=E2=80=99s l=
+ike an entire community winning together!</p><p>And the winnings can be mas=
+sive. For context, a standard =E2=82=AC20 ticket can win <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fcepr.org%2Fvoxeu%2Fcolumns=
+%2Fspanish-christmas-lottery-unconventional-fiscal-policy-tool/1/01000193f7=
+7a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/KDLXL174PGNRnNRJDZLqeiVZ=
+z90=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none">=E2=82=AC20,000</a> for each euro played if it=
+ hits the top prize. Even the second and third prizes offer impressive retu=
+rns of =E2=82=AC6,250 and =E2=82=AC2,500 per euro, respectively.</p><p>This=
+ year, the prize pool was <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fwww.dw.com%2Fen%2Fspain-worlds-biggest-lottery-el-gordo-a=
+wards-billions%2Fa-71136729/2/01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e=
+45cc9bcb-000000/qdFQgrD4lEH4bXb-mJUKObtWY9E=3D405" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">=E2=82=
+=AC2.71 billion</a>, a little more than last year=E2=80=99s =E2=82=AC2.59 b=
+illion. And a few days ago, the top prize of =E2=82=AC4 million was shared =
+across 193 tickets. Over half of it went to a basketball club in Madrid, wh=
+ile a big chunk of the rest went to communities in Logro=C3=B1o, a city kno=
+wn for its wine. And since tickets can be split into 10 parts, each winning=
+ group ended up with around =E2=82=AC400,000.</p><p>And thanks to this mass=
+ive prize pool, El Gordo isn=E2=80=99t just a fun holiday tradition or the =
+world=E2=80=99s longest-running lottery; it=E2=80=99s also the biggest lott=
+ery on the planet and an economics lesson too!</p><p>If you=E2=80=99re wond=
+ering how, well, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.moneycontrol.com%2Fnews%2Ftrends%2Ftravel%2Fmerry-christmas-20=
+23-worlds-biggest-lottery-is-all-about-sharing-11947741.html/1/01000193f77a=
+110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/Zh4TmUqVg77xNrHAaIyHDIf5qE=
+0=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none">it all started</a> back in 1812 as a way for Spa=
+in to raise money for troops fighting against Napoleon. Because obviously, =
+taxing citizens during a war isn=E2=80=99t a great idea. So, a lottery was =
+just a clever way to fund the war without causing too much frustration amon=
+g the people.</p><p>Over the years, El Gordo became such an iconic part of =
+Spanish culture that the government kept it going and even used the proceed=
+s for social causes and national projects, after paying out the prize money=
+ and covering costs. After all, it makes up about 0.3% of the government=E2=
+=80=99s total revenue.</p><p>But that=E2=80=99s only half the story. El Gor=
+do doesn=E2=80=99t just fund development, it also gives a huge boost to the=
+ Spanish economy. How=E2=80=99s that, you ask?</p><p>Well, one answer is si=
+mply something called an income shock. You see, almost everyone participate=
+s in El Gordo since it=E2=80=99s a beloved Christmas tradition. And on aver=
+age, the lottery creates an impact worth about 0.2% of Spain=E2=80=99s GDP.=
+ But in provinces where the big prizes land, it can jump to nearly 3% of th=
+e local economy!</p><p>And the optimism that comes with winning, sparks a s=
+pending spree. People in the winning region start spending more, with mostl=
+y the younger crowd splurging on things like furniture, vehicles and motorb=
+ikes.</p><p>But the impact doesn=E2=80=99t stop at consumption. It also tri=
+ggers a drop in unemployment, at least in the short term. For context, <a h=
+ref=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Facrobat.adob=
+e.com%2Fid%2Furn:aaid:sc:AP:534abac2-d142-4390-989f-abf8af1f3c3f/1/01000193=
+f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/zfFkqCoHCbFcsYWOo4PJOO=
+r5RAw=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-wei=
+ght:500; text-decoration:none">a study</a> by the Centre for Economic Polic=
+y Research found that unemployment can drop by 0.1% to 0.3% about 14 months=
+ after a region wins. And this decrease can last for about two years before=
+ going back to normal. Besides, during tough times, like a recession or eve=
+n the pandemic, the effect is even stronger. Unemployment can fall by as mu=
+ch as 0.5%, even though it could take up to 2.5 years for this full effect.=
+</p><p>The reason is simple. Lottery winners who were earlier used to savin=
+g for a rainy day start spending their money instead. This reduces their pr=
+ecautionary savings. And the increased consumption creates a ripple effect.=
+ Businesses start popping up to meet the new demand, leading to more jobs a=
+nd lower unemployment in the process. And since El Gordo rolls around every=
+ year, this cycle of economic boost keeps repeating, year after year.</p><p=
+>But, of course, there=E2=80=99s a catch. El Gordo can also open the door f=
+or <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.t=
+heguardian.com%2Fworld%2F2011%2Fdec%2F22%2Fspain-granen-el-gordo-lottery/1/=
+01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/2J2OwJ2MzYtwgK=
+E3J-epFihKlOA=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">money launderers</a> looking to clea=
+n up their illegal cash. And that=E2=80=99s because in Spain, lottery winni=
+ngs are tax-free up to <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fmarfourlaw.com%2Fspain-lottery-tax-for-non-residents%2F/1/01=
+000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/X49B6K4CqImvwvlR=
+kn9Ss0FY_IY=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; fo=
+nt-weight:500; text-decoration:none">=E2=82=AC40,000</a>. This makes winnin=
+g tickets pretty irresistible for people trying to hide dirty money.</p><p>=
+These smart folks approach legitimate lottery winners and offer to buy thei=
+r winning tickets for more than what they=E2=80=99re actually worth. Let=E2=
+=80=99s say a ticket is worth =E2=82=AC1 million. A money launderer might o=
+ffer the winner =E2=82=AC1.1 million instead. The winner gets more money th=
+an they initially won, while the launderer now has a clean ticket to explai=
+n their sudden wealth. They could simply claim that it came from the lotter=
+y.</p><p>So, while the lottery is a great way to boost the economy and spre=
+ad festive vibes, it also has a darker side that could drain money from the=
+ government=E2=80=99s pockets.</p><p>Now, imagine if a country like India i=
+ntroduced a traditional lottery like El Gordo every year. Not only could it=
+ help cover budget deficits and fund development, but it could also work wo=
+nders since lottery winnings in India are taxed at a flat 30%.</p><p>So, wh=
+at do you think? Should India take a page from Spain=E2=80=99s playbook ins=
+tead of focusing on raising taxes on stuff like popcorn, which hardly make =
+a dent in tax revenues?</p><p>We=E2=80=99ll let you think about that. Until=
+ then=E2=80=A6</p><p><em>Happy holidays, folks!</em></p><p><em>Don=E2=80=99=
+t forget to share this story on <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2=
+520on%2520how%2520the%2520Spanish%2520Christmas%2520Lottery%2520raises%2520=
+taxes%2520without%2520the%2520government%2520having%2520to%2520do%2520so%25=
+20directly.%2520https%253A%252F%252Fditto.sh%252F8gp486/1/01000193f77a110c-=
+f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/E13MjoacAZolL3iCswxGSJPzTA8=3D4=
+05" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none">WhatsApp</a>, <a href=3D"https://rn619dmj.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%2=
+6url=3Dhttps:%2F%2Fditto.sh%2Fjb64hf/1/01000193f77a110c-f17a3b26-34cb-45ab-=
+b100-4e5e45cc9bcb-000000/RyxZZcmDFoMZwjiO9b9sL_uU2gQ=3D405" style=3D"-webki=
+t-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:non=
+e">LinkedIn</a> and <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Find=
+y5j%26via=3Dfinshots%26text=3DAn%2520explainer%2520on%2520how%2520the%2520S=
+panish%2520Christmas%2520Lottery%2520raises%2520taxes%2520without%2520the%2=
+520government%2520having%2520to%2520do%2520so%2520directly./1/01000193f77a1=
+10c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/dqFbnSLH-Ssp22Z2Atpq6cTH60o=
+=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finshots has a new =
+WhatsApp Channel!</p><p>If you want the sharpest analysis of all financial =
+news without the jargon, Finshots is the place to be! <a href=3D"https://rn=
+619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%2F0029=
+Vat1Bln7NoZwd12jJJ0p/1/01000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bc=
+b-000000/CsfDh5kgupl5c8X4dTD8r7Hsc9M=3D405" style=3D"-webkit-text-decoratio=
+n:none; color:#299FF2; font-weight:500; text-decoration:none">Click here to=
+ join</a>.</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-top:1px=
+ solid #e3e9ed; display:block; height:1px; padding:0; position:relative; wi=
+dth:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end: hr-->=
+<h3 id=3D"-finshots-christmas-giveway-alert-" style=3D"font-size:26px; font=
+-weight:700; margin:0.5em 0 0.2em">=F0=9F=8E=81Finshots Christmas Giveway A=
+lert!</h3><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card=
+"><img src=3D"https://cdn.finshots.app/images/2024/12/christmas-giveaway1--=
+1-.png" class=3D"kg-image" style=3D"display:block; height:auto; margin:1.5e=
+m auto; max-width:700px" height=3D"auto"></figure><!--kg-card-end: image-->=
+<p>This holiday season, we want to do something special for you!</p><p>So, =
+we=E2=80=99re hosting a 3-day exclusive Christmas giveaway =E2=80=94 where =
+one lucky winner gets exciting gift hampers for each day leading up to Chri=
+stmas.</p><p>Today, you could win an Apple iPad (10th Gen) and our very own=
+ Finshots Little Book of Indian Business for your perfect holiday read!</p>=
+<p>All you need to do is head to this =F0=9F=91=89=F0=9F=8F=BD <a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fbit.ly%2F406BzpO/1/0=
+1000193f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/-qf0ey5_zRWfa_-=
+q9mztolP2hMM=3D405" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none">link</a> and follow 3 easy steps.</p>=
+<p>This giveaway is exclusively on our LinkedIn and Instagram, so don=E2=80=
+=99t forget to keep an eye out over the next two days.</p><p>So what are yo=
+u waiting for? Grab your chance now!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000193f77a110c-f17a3b26-34cb-45ab-b1=
+00-4e5e45cc9bcb-000000/SBPd0Nt_C3Tvq4krtzvHpYV3UyQ=3D405" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000193f77a110c-f17a3b26-34cb-45a=
+b-b100-4e5e45cc9bcb-000000/AW7oPDJMws7TJAgRNXOQQYrfL2w=3D405" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000193f7=
+7a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/2Xzuv1h9BK5U8Jmwh2Pw_Etw=
+w24=3D405" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F3a729d13-2e5f-410d-8885-28d80befdae3%2F/1/010001=
+93f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/jwaND0MBXhScKmFd-KtM=
+sA3a5_8=3D405" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+93f77a110c-f17a3b26-34cb-45ab-b100-4e5e45cc9bcb-000000/8JTtNSnkwItQWAS7TPuZ=
+Ijqb2eA=3D405" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============3256306268980064180==--

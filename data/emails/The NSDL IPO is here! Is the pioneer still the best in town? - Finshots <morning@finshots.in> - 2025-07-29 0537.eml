@@ -1,0 +1,583 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12d6:b0:218:386f:fb9d with SMTP id v22csp3456009pzg;
+        Mon, 28 Jul 2025 20:37:58 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHfsrWmBRMhM8l6WioK9qk8MR9BMZ1Pko9PW1AFvZTaLaJ3maeZeWSUTbfMOySQJzOZgrtz
+X-Received: by 2002:a05:622a:343:b0:4ae:8761:2e6b with SMTP id d75a77b69052e-4aecc8e0a66mr24919121cf.26.1753760277850;
+        Mon, 28 Jul 2025 20:37:57 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1753760277; cv=none;
+        d=google.com; s=arc-20240605;
+        b=SPuJnf7OYzix7r5Tq30+kOWb8U48KLATEaV7i9SdmFh8KKunWKNs71VutKqSuTBPGR
+         G2FqD8CIbiQtplv5OcrawdFJnlRWnvauwxyhsd2kvfS8HWq8q4vA0uK1+KNkusqEr1Ac
+         bOJRFODKzOYmiYRTUpThTYWHEYp7KZDwxIUnDkdmaCRx+tLzS90tNwDBg47lbFmnBIZ7
+         D9Y6ObGiAE3Ha6klPDayJT1dvsc/ZFIMRdveHhpKLBxvfvsQQBsGedRRo2CyYBNOoyWz
+         6TQV/6g/IPxcXHfbdQdpIRYX191Wgs7p0XgEedcGgK4wff+WAS+hg/pxf7oSt+9wrhPx
+         0W1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=1esiOTG9G2seIF32wHX5do4q5iUVKRVoHPDiLZDW6j4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=YNZAhjEuEJhIH7gEloXtx++nncynIaQTWhUKe7RibGVF6n9cEskagPGAsjr2gGrYlZ
+         gWvuatYI9juabHqqov/84f/CYXwUmTSyS/Kq6swtY8lf+56qvMXl4EFZBKX6NJYxmmPh
+         rqDeJJGw4KHVdvukZjeOQ6/cE+P3ZfyviqVF6meStQ4faGL2r80q9Y/D3CfY7N9R09pH
+         ocaoe3wr3AncQr2RyaPV3+TMrMye+79AwN9kck8RZdeqpIN0C3V5nxpepTRtSTdDVtZX
+         DtSlHBQUI7tvgUfSskmisJdfouSO40jPGpzYpLKJA+uyslevbzbV6XBuvqLSBr5Zi9Cg
+         qRcg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=akYVIkHm;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=GNA5kXbc;
+       spf=pass (google.com: domain of 0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) smtp.mailfrom=0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@mailer.finshots.in
+Return-Path: <0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@mailer.finshots.in>
+Received: from a11-168.smtp-out.amazonses.com (a11-168.smtp-out.amazonses.com. [54.240.11.168])
+        by mx.google.com with ESMTPS id d75a77b69052e-4ae99522cc0si48108901cf.172.2025.07.28.20.37.57
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 28 Jul 2025 20:37:57 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) client-ip=54.240.11.168;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=akYVIkHm;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=GNA5kXbc;
+       spf=pass (google.com: domain of 0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@mailer.finshots.in designates 54.240.11.168 as permitted sender) smtp.mailfrom=0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1753760277;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=0btOr68CgW8adydgM02arDrQOQu44WSPtwfffyieals=;
+	b=akYVIkHmk60enh4qUe9JJTxUhwEADOgV0KfvAhLZETJszf/QeVb//CDhI1irh2wl
+	mNnkJlJZNV2GjuzLKAkSHOR0lPx/wrsMPZjiVdhcz9U3z6+jH6LkZH0xzoNdYyOkXkG
+	xjAnvhVYtE+yCU3vQ5hyAUozFEzuSAehz4iHWYGY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1753760277;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=0btOr68CgW8adydgM02arDrQOQu44WSPtwfffyieals=;
+	b=GNA5kXbcVTSOBe1yXG5Jx7/b87Bxc2mnXpiVxxyTxYpYPa6SoZ5AN4q83g43f0R/
+	gCWZJhWN5hI6Mgx+d5OX0JWtDVZtk55LLrOjh4bZP037hxFXlO2kXMSnXeWoklt6esX
+	SUvcDgnYTFXtvi3Vnj3hl16uEnubuhV+BoDCC7fE=
+Content-Type: multipart/alternative;
+ boundary="===============1908885732444062655=="
+MIME-Version: 1.0
+Subject: The NSDL IPO is here! Is the pioneer still the best in town?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Tue, 29 Jul 2025 03:37:57 +0000
+Message-ID: <0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.07.29-54.240.11.168
+
+--===============1908885732444062655==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we unpack the NSDL IPO which opens for subscription tomorrow and closes on August 1st.
+
+
+The Story
+
+Ask your parents if they ever traded in shares in their twenties or thirties. Go ahead, just ask them.
+
+Because chances are, you’ll hear stories that sound like financial folklore. Stories of calling up a broker, who’d scream orders across a chaotic trading ring, or receiving physical share certificates in the mail that were either forged, stolen or mysteriously lost. Or in many cases, you may hear that they simply never invested because the whole thing felt too risky, too shady.
+
+In the 1990s, this wasn’t unusual. Physical share certificates were a mess, brokers could vanish and scammers like Harshad Mehta thrived in the chaos.
+
+So the government had to fix it. Some folks suggested building a giant vault in the Western Ghats to store all paper share certificates. But that would cost hundreds of crores. Then came a more radical concept: dematerialisation of securities. This could turn paper shares into digital entries. Basically, store them in a computer, not a locker. And it would cost just a sixth of the vault plan! So India ran with it. And in 1996, it became the first country to dematerialise its securities nationwide.
+
+How?
+
+Thank NSDL for that.
+
+Short for National Securities Depository Ltd., it was set up in 1996 with backing from heavyweights like the NSE, IDBI Bank, and UTI. And it quietly built the invisible backbone of India’s capital markets. It digitised everything, made transfers effortless and for four straight years, ruled the roost. Everyone from LIC to banks and mutual funds rushed to it. Then in 1999, BSE launched a challenger — Central Depository Services Ltd. or CDSL. And just like that, India’s depository space turned into a duopoly.
+
+But by then, NSDL had already built its moat. It had onboarded high-value institutional clients, gained more assets under custody and cemented its place in India’s stock market infrastructure.
+
+And to know how it did it, you need to look at NSDL’s business.
+
+At its core, NSDL holds your stocks and bonds digitally, ensures smooth asset servicing when you buy or sell these instruments and enables companies to issue shares in dematerialised form.
+
+But over time, it evolved, and today, its business has three major parts:
+
+ 1. Depository services: The bread-and-butter. Charging companies and brokerages to maintain their shares, transaction charges for share transfers, IPO facilitation fees, and so on.
+ 2. Banking Services: Yup, NSDL also runs a payments bank through its subsidiary – NSDL Payments Bank Ltd (NPBL) which was launched in 2018.
+ 3. Database Services: NSDL Database Management Ltd (NDML) runs KYC verification, insurance repositories and the National Skills Registry.
+
+Now, here’s the interesting bit. Although CDSL chipped away at NSDL’s market share over the years, it’s NSDL that still dominates in terms of asset value. To put things in perspective, as of March 2025, NSDL accounts held a whopping ₹464 trillion worth of securities in demat. Or six times more than CDSL’s ₹71 trillion. But… CDSL has more demat accounts.
+
+And if you’re wondering why, well, you can thank COVID.
+
+When the pandemic hit in 2020, retail investors flooded the markets. And discount brokers like Zerodha*, Upstox, Groww became household names. And most of them picked CDSL as their default depository simply because of lower transaction fees, simpler APIs (Application Programming Interface or the bridge that helps connect brokers’ systems to CDSL’s) and faster account opening processes.
+
+The result? In FY20, NSDL had 81% market share (by value of securities settled). That dropped to 69% the next year. And today it’s 66%, with CDSL at 33%.
+
+So yeah, NSDL still holds bigger assets, but CDSL has captured a huge part of the retail game. Even NSDL admits this… “We have in the past experienced a loss of market share in the depository business due to the rapid emergence of new age fin-tech brokers”.
+
+And now, NSDL is heading to the markets with its initial public offering (IPO).
+
+But it’s not raising any fresh money. At the upper price band of ₹800 per share, this is a ₹4,011 crore offer-for-sale (OFS), where existing shareholders like IDBI Bank, NSE, SUUTI (Specified Undertaking of the UTI) are offloading part of their stake. NSDL won’t receive a rupee from it.
+
+And that begs the question: Should you subscribe?
+
+Well to understand it, let’s look at how NSDL earns its money and what moves it.
+
+At first glance, NSDL looks like a classic moaty business. It has 29 years of legacy, trillions in custody and a highly regulated duopoly. But the business has changed from what it used to be in the 90s.
+
+In FY25, depository services made up just 43% of NSDL’s revenues. The largest chunk, or 50%, came from NPBL, its banking services arm, and NDML contributed another 6.3%.
+
+That may sound like good diversification, right? But it isn’t.
+
+Because while banking brings in 50% of revenue, it contributes only about 1% to profits. Yup, that’s not a typo. Meanwhile, depository services, though just 43% of revenue, generate 91% of profits. NDML adds the remaining 6-7%. So, despite all the noise about diversification, the real driver of value is still the depository business.
+
+Hmmm. This skew naturally begs the question: why does the payments segment earn so little in profits?
+
+Because payments banks are low-margin, capital-intensive and face brutal fintech competition (think Airtel Payments Bank or Paytm Payments Bank). And when you look at segmental operating profit margins (OPM), it becomes clearer:
+
+ * NSDL (depository) enjoys 50% OPM
+ * NDML operates at 32%
+ * NPBL runs at just 0.5%
+
+So if you’re betting on NSDL, you’re betting on this core depository engine to keep delivering.
+
+The good news is that NSDL’s still strong. Standalone depository revenues have grown at 17% CAGR over the past seven years, and profits at 20%. And profit margins have stayed steady at around 45%.
+
+Overall, the company has zero debt and over ₹2,000 crore worth of consolidated net worth.
+
+But there’s a subtle shift in the depository segment. CDSL’s revenues and profits here have been outgrowing NSDL’s in the past few years. It’s a signal that CDSL, with its retail-heavy, transaction-rich model, is beginning to lead in pure-play depository growth.
+
+That doesn’t mean NSDL is losing sheen, though. Far from it.
+
+Its future still looks promising as IPO volumes are rising, tier-2 and tier-3 retail investors are entering markets, and e-governance infrastructure (like DigiLocker) is expanding. All of this drives demand for demat accounts and digital recordkeeping, and NSDL is well-positioned to tap into that.
+
+But what about valuations?
+
+We ran some back of the envelope calculations. At the upper price band of ₹800 and an EPS (earnings per share) of around ₹17, NSDL’s IPO is priced at about 47 times its FY25 earnings. That’s noticeably cheaper than CDSL, which trades at a P/E of 68.
+
+But here’s the thing. CDSL’s business is leaner. It focuses purely on the depository space, has ridden the retail boom like a pro and doesn’t rely much on side hustles. So when you factor that in, the valuation gap between the two doesn’t feel all that wide.
+
+So, whether NSDL’s IPO is worth it comes down to a few big bets.
+
+Can it scale up NDML and ride India’s formalisation wave?
+
+Can it turn its banking arm from a cost centre into a growth lever?
+
+And most importantly, can it defend its stronghold in the institutional space while CDSL keeps gobbling up retail market share?
+
+To sum it up, it really depends on the kind of story you want to back.
+
+NSDL built the system, has scale, trust and deep institutional roots. But its banking business is dragging down profitability, and CDSL on the other hand, is lean, focused, riding the retail rocket and is slowly catching up in core depository income.
+
+Also remember, none of the IPO money is going back into NSDL’s business, which means you’re betting on an old-but-evolving infrastructure player in India’s booming capital markets.
+
+So yeah, if you believe retail and institutional participation will keep growing, there’s money to be made in this duopoly.
+
+For now, we’ll only have to wait and see if NSDL can catch up on the growth story.
+
+Until then…
+
+If this story made the NSDL IPO easier to follow, share it with friends, strangers, and anyone with a demat account — on WhatsApp, LinkedIn or X!
+
+*Zerodha, through its Rainmatter Fund, is an investor in Finshots.
+
+
+🔊Introducing Pitch Perfect 2025!
+
+If you've been following us for a while, you know our story didn't begin in a corporate boardroom. It started in a college dorm room with 3 broke students who chose to skip placements and chase something bigger.
+
+That something was Finshots.
+
+Today, Finshots reaches over 500,000 readers, and through Ditto, we've empowered 800,000+ Indians to make smarter insurance decisions.
+
+Now, we're looking for the next game-changing idea to back.
+
+Introducing Pitch Perfect 2025 – a flagship startup pitch challenge powered by Zerodha.
+
+So, if you've got a BIG idea that could help Indians get better with money, pitch it to us!
+
+What's at stake:
+
+✅₹10,00,000 in prizes
+
+✅Potential funding from Zerodha Rainmatter
+
+✅All-expenses-paid trip to Bangalore to pitch directly to Nithin Kamath and industry veterans
+
+Ready? 👉Apply Now!
+--===============1908885732444062655==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/l_r4H4dVBql1Nq1QpFyls=
+M43MZI=3D436"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The NSDL IPO is here! Is the pioneer still the best in town?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/07/NSDL-IPO-Fi=
+nshots.jpg" alt=3D"The NSDL IPO is here! Is the pioneer still the best in t=
+own? | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we unpack </em><a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.sebi.gov.in%2Ffilings%2Fpublic-issues%2Fjul-20=
+25%2Fnational-securities-depository-limited-rhp_95614.html/1/01000198544223=
+74-dde67a00-cf9b-41f3-9037-833436457d27-000000/nGO9QvaW4GFuyqp3CdPOYgzEKA8=
+=3D436" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+><u>the NSDL IPO</u></em></a><em style=3D"color:color(var(--darkgrey) l(-5%=
+))"> which opens for subscription tomorrow and closes on August 1<sup>st</s=
+up>.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:b=
+lock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" =
+height=3D"1" width=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; f=
+ont-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--da=
+rkgrey) l(-5%))">The Story</strong></h3><p>Ask your parents if they ever tr=
+aded in shares in their twenties or thirties. Go ahead, just ask them.</p><=
+p>Because chances are, you=E2=80=99ll hear stories that sound like financia=
+l folklore. Stories of calling up a broker, who=E2=80=99d scream orders acr=
+oss a chaotic trading ring, or receiving physical share certificates in the=
+ mail that were either forged, stolen or mysteriously lost. Or in many case=
+s, you may hear that they simply never invested because the whole thing fel=
+t too risky, too shady.</p><p>In the 1990s, this wasn=E2=80=99t unusual. Ph=
+ysical share certificates were a mess, brokers could vanish and scammers li=
+ke Harshad Mehta thrived in the chaos.</p><p>So the government had to fix i=
+t. Some folks suggested building a giant vault in the Western Ghats to stor=
+e all paper share certificates. But that would cost hundreds of crores. The=
+n came a more radical concept: dematerialisation of securities. This could =
+turn paper shares into digital entries. Basically, store them in a computer=
+, not a locker. And it would cost just a <a href=3D"https://rn619dmj.r.us-e=
+ast-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Farticle%2Fopin=
+ion%2Fdematerialisation-a-digital-revolution-in-indian-finance-122091901330=
+_1.html/1/0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/h52f=
+3hRMJXtqIXGRb_ZqBgWD7wA=3D436" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none"><u>sixth</u></a> of the va=
+ult plan! So India ran with it. And in 1996, it became the first country to=
+ dematerialise its securities nationwide.</p><p>How?</p><p>Thank NSDL for t=
+hat.</p><p>Short for National Securities Depository Ltd., it was set up in =
+1996 with backing from heavyweights like the NSE, IDBI Bank, and UTI. And i=
+t quietly built the invisible backbone of India=E2=80=99s capital markets. =
+It digitised everything, made transfers effortless and for four straight ye=
+ars, ruled the roost. Everyone from LIC to banks and mutual funds rushed to=
+ it. Then in 1999, BSE launched a challenger =E2=80=94 <a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Fmarkets%2Fcdsl=
+-is-rich-thanks-to-the-stock-market-boom%2F/1/0100019854422374-dde67a00-cf9=
+b-41f3-9037-833436457d27-000000/aqVZJ6c1aCjmZKfdPOUr0vAIVvo=3D436" style=3D=
+"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorat=
+ion:none"><u>Central Depository Services Ltd.</u></a> or CDSL. And just lik=
+e that, India=E2=80=99s depository space turned into a duopoly.</p><p>But b=
+y then, NSDL had already built its moat. It had onboarded high-value instit=
+utional clients, gained more assets under custody and cemented its place in=
+ India=E2=80=99s stock market infrastructure.</p><p>And to know how it did =
+it, you need to look at NSDL=E2=80=99s business.</p><p>At its core, NSDL ho=
+lds your stocks and bonds digitally, ensures smooth asset servicing when yo=
+u buy or sell these instruments and enables companies to issue shares in de=
+materialised form.</p><p>But over time, it evolved, and today, its business=
+ has three major parts:</p><ol><li style=3D"margin-top:0"><strong style=3D"=
+color:color(var(--darkgrey) l(-5%))">Depository services</strong>: The brea=
+d-and-butter. Charging companies and brokerages to maintain their shares, t=
+ransaction charges for share transfers, IPO facilitation fees, and so on.</=
+li><li><strong style=3D"color:color(var(--darkgrey) l(-5%))">Banking Servic=
+es</strong>: Yup, NSDL also runs a payments bank through its subsidiary =E2=
+=80=93 NSDL Payments Bank Ltd (NPBL) which was launched in 2018.</li><li><s=
+trong style=3D"color:color(var(--darkgrey) l(-5%))">Database Services</stro=
+ng>: NSDL Database Management Ltd (NDML) runs KYC verification, insurance r=
+epositories and the National Skills Registry.</li></ol><p>Now, here=E2=80=
+=99s the interesting bit. Although CDSL chipped away at NSDL=E2=80=99s mark=
+et share over the years, it=E2=80=99s NSDL that still dominates in terms of=
+ asset value. To put things in perspective, as of March 2025, NSDL accounts=
+ held a whopping =E2=82=B9464 trillion worth of securities in demat. Or six=
+ times more than CDSL=E2=80=99s =E2=82=B971 trillion. But=E2=80=A6 CDSL has=
+ more demat accounts.</p><p>And if you=E2=80=99re wondering why, well, you =
+can thank COVID.</p><p>When the pandemic hit in 2020, retail investors floo=
+ded the markets. And discount brokers like Zerodha*, Upstox, Groww became h=
+ousehold names. And most of them <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fweekendinvesting.com%2Fcdsl-vs-nsdl-whos-winning-a=
+nd-why%2F%23:~:text=3DOne%2520of%2520the%2520main%2520reasons,it%2520better=
+%2520reach%2520and%2520visibility./1/0100019854422374-dde67a00-cf9b-41f3-90=
+37-833436457d27-000000/wEfxBLWhAJQqdsdFeX4_fDeezlc=3D436" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><u>picked CDSL</u></a> as their default depository simply because of lower=
+ transaction fees, simpler APIs (Application Programming Interface or the b=
+ridge that helps connect brokers=E2=80=99 systems to CDSL=E2=80=99s) and fa=
+ster account opening processes.</p><p>The result? In FY20, NSDL had 81% mar=
+ket share (by value of securities settled). That dropped to 69% the next ye=
+ar. And today it=E2=80=99s 66%, with CDSL at 33%.</p><p>So yeah, NSDL still=
+ holds bigger assets, but CDSL has captured a huge part of the retail game.=
+ Even NSDL admits this=E2=80=A6 <em style=3D"color:color(var(--darkgrey) l(=
+-5%))">=E2=80=9CWe have in the past experienced a loss of market share in t=
+he depository business due to the rapid emergence of new age fin-tech broke=
+rs=E2=80=9D.</em></p><figure class=3D"kg-card kg-image-card"><img src=3D"ht=
+tps://lh7-rt.googleusercontent.com/docsz/AD_4nXfaAPdzu8FsD1Jm2hCOZCFs4Xwc34=
+9KVULP3BeyzH3LpoiYq3-5VshKXqA1NEcTMbc22df5zaR_GRFfTqrJLJG5aP697xrHtdVNP-ufs=
+iRMGaOunvM5tBxA7m2ob3v1YMxrRpOoJA?key=3DLA8jIoEbAjIuhkokw7-AyA" class=3D"kg=
+-image" alt=3D"" loading=3D"lazy" width=3D"629" height=3D"auto" style=3D"di=
+splay:block; height:auto; margin:1.5em auto; max-width:700px"></figure><p>A=
+nd now, NSDL is heading to the markets with its initial public offering (IP=
+O).</p><p>But it=E2=80=99s not raising any fresh money. At the upper price =
+band of =E2=82=B9800 per share, this is a =E2=82=B94,011 crore offer-for-sa=
+le (OFS), where existing shareholders like IDBI Bank, NSE, SUUTI (Specified=
+ Undertaking of the UTI) are offloading part of their stake. NSDL won=E2=80=
+=99t receive a rupee from it.</p><p>And that begs the question: Should you =
+subscribe?</p><p>Well to understand it, let=E2=80=99s look at how NSDL earn=
+s its money and what moves it.</p><p>At first glance, NSDL looks like a cla=
+ssic moaty business. It has 29 years of legacy, trillions in custody and a =
+highly regulated duopoly. But the business has changed from what it used to=
+ be in the 90s.</p><p>In FY25, depository services made up just 43% of NSDL=
+=E2=80=99s revenues. The largest chunk, or 50%, came from NPBL, its banking=
+ services arm, and NDML contributed another 6.3%.</p><p>That may sound like=
+ good diversification, right? But it isn=E2=80=99t.</p><p>Because while ban=
+king brings in 50% of revenue, it contributes only about 1% to profits. Yup=
+, that=E2=80=99s not a typo. Meanwhile, depository services, though just 43=
+% of revenue, generate 91% of profits. NDML adds the remaining 6-7%. So, de=
+spite all the noise about diversification, the real driver of value is stil=
+l the depository business.</p><figure class=3D"kg-card kg-image-card"><img =
+src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXc2U7s8nsRa-NSr6xhy5=
+_ctaf9yD1IouJ-rswvbIx3OC-m9wU5E1Y_fYPLC1wSqsFazEEdWpdGZmtPgPzzvxZEsWBxf3Gxt=
+ndWORnkfzrart0gAKd1cxV0J1s97vOuG4gYRjNeT?key=3DLA8jIoEbAjIuhkokw7-AyA" clas=
+s=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"723" height=3D"auto" styl=
+e=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"></figu=
+re><p>Hmmm. This skew naturally begs the question: why does the payments se=
+gment earn so little in profits?</p><p>Because payments banks are low-margi=
+n, capital-intensive and face brutal fintech competition (think Airtel Paym=
+ents Bank or Paytm Payments Bank). And when you look at segmental operating=
+ profit margins (OPM), it becomes clearer:</p><ul><li style=3D"margin-top:0=
+">NSDL (depository) enjoys <strong style=3D"color:color(var(--darkgrey) l(-=
+5%))">50% OPM</strong></li><li>NDML operates at <strong style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">32%</strong></li><li>NPBL runs at just <strong s=
+tyle=3D"color:color(var(--darkgrey) l(-5%))">0.5%</strong></li></ul><p>So i=
+f you=E2=80=99re betting on NSDL, you=E2=80=99re betting on this core depos=
+itory engine to keep delivering.</p><p>The good news is that NSDL=E2=80=99s=
+ still strong. Standalone depository revenues have grown at 17% CAGR over t=
+he past seven years, and profits at 20%. And profit margins have stayed ste=
+ady at around 45%.</p><p>Overall, the company has zero debt and over =E2=82=
+=B92,000 crore worth of consolidated net worth.</p><p>But there=E2=80=99s a=
+ subtle shift in the depository segment. CDSL=E2=80=99s revenues and profit=
+s here have been outgrowing NSDL=E2=80=99s in the past few years. It=E2=80=
+=99s a signal that CDSL, with its retail-heavy, transaction-rich model, is =
+beginning to lead in pure-play depository growth.</p><figure class=3D"kg-ca=
+rd kg-image-card"><img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD=
+_4nXdyb1a2JRUcpHRveRaO9dwQ0eKtYfdbCN6Wv4o_qW2u01mYlXuNEDCk3tZia4-bvCNIe78Sh=
+ep1Wln9svaS7aCu_IAE7vnTkx-X5RT5wnOeUwYOxJfuPyKx3FFYg7KawJcPsYBU2g?key=3DLA8=
+jIoEbAjIuhkokw7-AyA" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"=
+772" height=3D"auto" style=3D"display:block; height:auto; margin:1.5em auto=
+; max-width:700px"></figure><p>That doesn=E2=80=99t mean NSDL is losing she=
+en, though. Far from it.</p><p>Its future still looks promising as IPO volu=
+mes are rising, tier-2 and tier-3 retail investors are entering markets, an=
+d e-governance infrastructure (like DigiLocker) is expanding. All of this d=
+rives demand for demat accounts and digital recordkeeping, and NSDL is well=
+-positioned to tap into that.</p><p>But what about valuations?</p><p>We ran=
+ some back of the envelope calculations. At the upper price band of =E2=82=
+=B9800 and an EPS (earnings per share) of around =E2=82=B917, NSDL=E2=80=99=
+s IPO is priced at about 47 times its FY25 earnings. That=E2=80=99s noticea=
+bly cheaper than CDSL, which trades at a P/E of 68.</p><p>But here=E2=80=99=
+s the thing. CDSL=E2=80=99s business is leaner. It focuses purely on the de=
+pository space, has ridden the retail boom like a pro and doesn=E2=80=99t r=
+ely much on side hustles. So when you factor that in, the valuation gap bet=
+ween the two doesn=E2=80=99t feel all that wide.</p><p>So, whether NSDL=E2=
+=80=99s IPO is worth it comes down to a few big bets.</p><p>Can it scale up=
+ NDML and ride India=E2=80=99s formalisation wave?</p><p>Can it turn its ba=
+nking arm from a cost centre into a growth lever?</p><p>And most importantl=
+y, can it defend its stronghold in the institutional space while CDSL keeps=
+ gobbling up retail market share?</p><p>To sum it up, it really depends on =
+the kind of story you want to back.</p><p>NSDL built the system, has scale,=
+ trust and deep institutional roots. But its banking business is dragging d=
+own profitability, and CDSL on the other hand, is lean, focused, riding the=
+ retail rocket and is slowly catching up in core depository income.</p><p>A=
+lso remember, none of the IPO money is going back into NSDL=E2=80=99s busin=
+ess, which means you=E2=80=99re betting on an old-but-evolving infrastructu=
+re player in India=E2=80=99s booming capital markets.</p><p>So yeah, if you=
+ believe retail and institutional participation will keep growing, there=E2=
+=80=99s money to be made in this duopoly.</p><p>For now, we=E2=80=99ll only=
+ have to wait and see if NSDL can catch up on the growth story.</p><p>Until=
+ then=E2=80=A6</p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">If t=
+his story made the NSDL IPO easier to follow, share it with friends, strang=
+ers, and anyone with a demat account </em>=E2=80=94<em style=3D"color:color=
+(var(--darkgrey) l(-5%))"> on </em><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%252=
+0that%2520dives%2520into%2520the%2520National%2520Securities%2520Depository=
+%2520Limited%2520(NSDL)%2520IPO.%2520https%253A%252F%252Fditto.sh%252F14b89=
+i/1/0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/264W0_WZOe=
+GHmlfiiXquwX3VfLM=3D436" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--d=
+arkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2F=
+ditto.sh%2F55shgl/1/0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-0=
+00000/UCRAjPqPSxYOUAqau5p2ZX7IM6E=3D436" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:color=
+(var(--darkgrey) l(-5%))"> or </em><a href=3D"https://rn619dmj.r.us-east-1.=
+awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2=
+Fditto.sh%2Fo28i3c%26via=3Dfinshots%26text=3DA%2520story%2520that%2520dives=
+%2520into%2520the%2520National%2520Securities%2520Depository%2520Limited%25=
+20(NSDL)%2520IPO./1/0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-0=
+00000/jwZLlx1SI0NdqdDxWjt0tFYhoCU=3D436" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"col=
+or:color(var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">!</em></p><p>*Zerodha, through its Rainmatter Fund, is a=
+n investor in Finshots.</p><hr style=3D"border:0; border-top:1px solid #e3e=
+9ed; display:block; height:1px; padding:0; position:relative; width:100%; m=
+argin:20px 0" height=3D"1" width=3D"100%"><h3 id=3D"%F0%9F%94%8Aintroducing=
+-pitch-perfect-2025" style=3D"font-size:26px; font-weight:700; margin:0.5em=
+ 0 0.2em">=F0=9F=94=8A<strong style=3D"color:color(var(--darkgrey) l(-5%))"=
+>Introducing Pitch Perfect 2025!</strong></h3><figure class=3D"kg-card kg-i=
+mage-card"><a href=3D"http://rn619dmj.r.us-east-1.awstrack.me/L0/http:%2F%2=
+Fbit.ly%2F4o6iTR1/1/0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-0=
+00000/UnOr2elsfEGQa5xzi-ziPu5hhzM=3D436"><img src=3D"https://cdn.finshots.a=
+pp/images/2025/07/Finshots-Newsletter-Banner.png" class=3D"kg-image" alt=3D=
+"" loading=3D"lazy" width=3D"2401" height=3D"auto" style=3D"display:block; =
+height:auto; margin:1.5em auto; max-width:700px"></a></figure><p>If you've =
+been following us for a while, you know our story didn't begin in a corpora=
+te boardroom. It started in a college dorm room with 3 broke students who c=
+hose to skip placements and chase something bigger.</p><p>That something wa=
+s Finshots.</p><p>Today, Finshots reaches over 500,000 readers, and through=
+ Ditto, we've empowered 800,000+ Indians to make smarter insurance decision=
+s.</p><p>Now, we're looking for the next game-changing idea to back.</p><p>=
+Introducing Pitch Perfect 2025 =E2=80=93 a flagship startup pitch challenge=
+ powered by Zerodha.</p><p>So, if you've got a BIG idea that could help Ind=
+ians get better with money, pitch it to us!</p><p>What's at stake:</p><p>=
+=E2=9C=85=E2=82=B910,00,000 in prizes</p><p>=E2=9C=85Potential funding from=
+ Zerodha Rainmatter</p><p>=E2=9C=85All-expenses-paid trip to Bangalore to p=
+itch directly to Nithin Kamath and industry veterans</p><p>Ready? =F0=9F=91=
+=89<a href=3D"http://rn619dmj.r.us-east-1.awstrack.me/L0/http:%2F%2Fbit.ly%=
+2F4o6iTR1/2/0100019854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/bc=
+47TscF_AuADV4mf089MFH6HBM=3D436" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><strong style=3D"color:c=
+olor(var(--darkgrey) l(-5%))">Apply Now!</strong></a></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019854422374-dde67a00-cf9b-41f3-90=
+37-833436457d27-000000/-YLy--R2zCQEQJ0nbIehj_vFohQ=3D436" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019854422374-dde67a00-cf9b-41f=
+3-9037-833436457d27-000000/YdDqBcQ27vmsJsXkfX2w12O6-8s=3D436" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019854=
+422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/3TiCJBDe2u_XnjTAo-YT12JY=
+uZw=3D436" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F1d5bf5ac-ea06-4ed8-af51-018930844015%2F/1/010001=
+9854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/NQ_WLvGxSBcltkkO39Qo=
+nJTWjjc=3D436" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9854422374-dde67a00-cf9b-41f3-9037-833436457d27-000000/ipG1XpvM0goyJqn6w0Ie=
+vxsU3DE=3D436" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1908885732444062655==--

@@ -1,0 +1,525 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:3949:b0:240:9cd4:c078 with SMTP id r9csp461172pzg;
+        Sat, 30 Aug 2025 20:37:25 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHf9cnlwaJ5OVGZsjf67pnnB3ro1WJugOyL1wAQzOk7urNwXy15UrWPPfxUuT/BQ5VTCUQs
+X-Received: by 2002:a05:620a:318f:b0:7d3:8ca0:65c6 with SMTP id af79cd13be357-7ff27b1f866mr394662685a.20.1756611444867;
+        Sat, 30 Aug 2025 20:37:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1756611444; cv=none;
+        d=google.com; s=arc-20240605;
+        b=hhdBjjGGZny7pageWxAvChYzaJWFquUMz12A5evrLYf+leTbgM7r31ToYkWvsf6ROM
+         uCiYTzE3RTzT3FxJkFEJnL/VCHO9zPz0XAEUS+CKZWwsGrlY5QC3r3oGPFzcCYEdlpV5
+         SvFEf+b9b58Mvtgxi/HthGVUx6e+N3nzY0CIaVr8grOXwx+hquhWnaqLSrhEggrKSlL+
+         qAC+XNmFrWFrYIfVNH3T+T1EpkUhw9vKNFUvlMKFUyI1e1y/BTxEZtgtJO8qlUYpUuSv
+         rnQPiSPfv12QOx7yAgswmuX5p/lwVeM8spQjWNX5036BMo/tZJfXFA4Qg/hnK7wIcDFB
+         nVow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=AGPl/1MIPvKrtBFAUsxiTkLsAnPwnwL7dPwUSz1qwCc=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=D8bRUNE1DkDppZr56n3qcn4HclZQHOPUzfD/v2XUS2kcniRLmyV0GmxGY+US8RfvzO
+         GiBzmoHGdAvqO3mdOiPzDD5Jpgsf8UIqvelj8pi6lR+xkgleucyh7AmwpBZHC0S6016F
+         YqWoTGHPAj5urX1l6FbOynRXqzjPUreu+JQ+s4qjVHJAjKojp08kJBcLNUxWKfd9olr2
+         6+HN17EFjT8PrZ6GdwwnqY8AoiLfj89VwZkT79rcqgPrVS50ISGwihZT1AuM3nsFlVOS
+         QpUcPijZBgiS1Ca9pIPYrP27G5MnYnck9d84qTUpVbc9pph6iwL5oCBmTs/EJkzH67hI
+         6VFA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b="c/LeJMaJ";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=ObwBuhah;
+       spf=pass (google.com: domain of 01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) smtp.mailfrom=01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@mailer.finshots.in
+Return-Path: <01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@mailer.finshots.in>
+Received: from a11-60.smtp-out.amazonses.com (a11-60.smtp-out.amazonses.com. [54.240.11.60])
+        by mx.google.com with ESMTPS id d75a77b69052e-4b30b6b2745si21799181cf.665.2025.08.30.20.37.24
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 30 Aug 2025 20:37:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) client-ip=54.240.11.60;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b="c/LeJMaJ";
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=ObwBuhah;
+       spf=pass (google.com: domain of 01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@mailer.finshots.in designates 54.240.11.60 as permitted sender) smtp.mailfrom=01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1756611444;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=+yVbI2ALvH61hUmqEWpScbiJJfkGr9Nm6066RnxQosA=;
+	b=c/LeJMaJlkyjortlrfDBXcEZl2zJuw3e1ixcrQYijeDQF046+36z+5tEKmvLDCMW
+	2SF+Pfh8fI175GSgYe1X25nlLjR0s27FJfBLh1a6m4Pg0dq6d0MdmrAoQ+5cwrIimh8
+	fDb9KzSRLfnyd5U6Fj7WaqTRS97VJH+fDrKDqkjo=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1756611444;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=+yVbI2ALvH61hUmqEWpScbiJJfkGr9Nm6066RnxQosA=;
+	b=ObwBuhahPS6Z6wiSFhokU01PAVIIVmW8c3gGay6MlQ+i+G7xbZgwi9JgzQrAFzcc
+	L3174MHHEtjpHpbgSQczAIfUX0xQutLmAGGMfyGoqk0kviZHKJBXJuiLVZ5I4rNAHKX
+	5IQeAOmGxftaeAvmRNIptOCpVoEUYn1/31nuCyMc=
+Content-Type: multipart/alternative;
+ boundary="===============4063819897649837395=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?Sponge_cities_for_India=2C_car_speed_subscriptions_and_more?=
+ =?utf-8?q?=E2=80=A6?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Sun, 31 Aug 2025 03:37:24 +0000
+Message-ID: <01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.08.31-54.240.11.60
+
+--===============4063819897649837395==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+Hey folks!
+
+It may be that if you’re planning on buying a car, and if that’s Volkswagen, you might not own all its horsepower. Huh?
+
+Yep. Instead, you’d have to pay a monthly fee to unlock the extra speed.
+
+Now, before you worry, this isn’t in India yet — it’s just the UK for now. And the pitch is simple. Instead of paying upfront for a higher-powered engine model, you could buy a cheaper base version, and then subscribe later to unlock more engine performance. The "optional power upgrade", they say, will cost £16.50 per month or £165 annually, or £649 for a lifetime subscription.
+
+Of course, this isn’t the first time automakers have tried this. BMW once offered ‘heated seats’ for $18/month and Mercedes sold faster acceleration for $1,200/year. But… both ideas faced backlash. And BMW ended up offering those features without costs.
+
+So why does VW think it’ll work? Well, nothing much. It’s partly down to how EVs today are mostly software-defined. Most trims use the same motor and battery but the difference is in the code. A few lines of software decide how much power you can use or how quickly the throttle responds. So the vehicle already has the capability; the software just decides how much you can access. And it’s also how players differentiate their offerings from competitors.
+
+That’s why VW is selling it as ‘flexibility.’ City drives? Stick to the cheaper plan. A long trip? Pay for a boost that month. For VW, subscriptions mean a steady stream of revenue. Tesla already makes billions selling software upgrades like Autopilot or extra battery range, and analysts think such add-ons could become a billion-dollar market in the years ahead.
+
+Here’s the thing though. Aren’t we all fed up with… subscriptions?! An S&P Global survey found most buyers of connected car services were interested just for the free trial or didn’t want it altogether as they were put off by extra costs.
+
+Because when ownership comes with a monthly fee, is it really ownership at all? Or just renting what’s already yours from the service provider? Imagine your car refusing to speed up unless you keep paying. So yeah, fingers crossed the future of driving doesn’t park speed behind a paywall.
+
+
+Here’s a soundtrack to put you in the mood 🎵
+
+Piece By Piece by Pharell Williams
+
+You can thank our reader Ram Prasad for this unique rec!
+
+Ready to roll now?
+
+
+What caught our eye this week 👀
+
+Why can’t India build sponge cities?
+
+Copenhagen is on its way to becoming the world’s first full-fledged sponge city.
+
+What’s that, you ask?
+
+Think of a city designed like a giant sponge — soaking up rainwater instead of letting it flood the streets. Parks, lakes, green rooftops, rain gardens… all working together to catch and redirect rainwater back into the cycle. Smart, right?
+
+But Copenhagen didn’t just magically wake up with this idea one day.
+
+Back in 2011, it was hit by what they called a “once-in-a-1,000-year” rain. The city drowned. Since then, they’ve had multiple “once-in-a-100-year” cloudbursts too. Streets filled up with water, property was destroyed, and there were even dead rats floating around while sanitation workers fell sick. Add to that the rising sea levels — since the city sits on two islands — and they realised this problem wasn’t going away.
+
+So they borrowed an idea from China: sponge cities. It wouldn’t just help them manage floods but would also cool the city and make it greener. And other global cities, like Germany’s Berlin, are already taking notes.
+
+Which brings us to India. Because let’s be honest, every time it rains heavily, cities like Mumbai or Bengaluru come to a standstill. Offices shut, traffic goes underwater, and businesses lose crores. So if sponge cities make so much sense, why can’t we have them here?
+
+Well, here’s the catch. Our cities just aren’t planned properly. In Bengaluru, for instance, drains don’t even have proper maps. Builders often get approval to construct right on top of water bodies or natural drains. So when it rains, there’s nowhere for the water to go except the streets. This is a city that used to be called “well-planned”. But with rapid urbanisation and an increase in population, that framework has collapsed.
+
+Now sure, population shouldn’t be an excuse, you might say. China has a huge population too. But you also have to understand that the difference is, it has three times the land to spread its people across. So our real problem is corruption, poor planning, and the never-ending cycle of digging and re-digging the same roads without fixing the bigger issue.
+
+But there are solutions. One of them could be to rethink how we build drains, because the old-school drainage systems just can’t keep up anymore.
+
+Take Japan, for instance. Back in 2006, they built what’s called the “Underground Temple”, or officially, the Metropolitan Area Outer Underground Discharge Channel. Fifty metres below Kasukabe City lies a giant network of five silos, each connected by 6.4 km of tunnels. When typhoons or heavy rains hit, the system gulps down the excess water and releases it safely into a nearby river. It’s so massive and awe-inspiring that it even doubles as a tourist attraction, with ticket sales helping fund its upkeep.
+
+Now, that’s smart city planning. And maybe that’s the kind of thinking Indian cities such as Hyderabad and Chennai — which have at least started experimenting with sponge zones — need to borrow. But places like Bengaluru, which still haven’t put this on the agenda, might need to make up their minds quickly, before the next flood makes the choice for them.
+
+
+Infographic 📊
+
+
+Readers Recommend 🗒️
+
+This week, our reader Kshitij Bhatia recommends reading The Gift of Rain by Tan Twan Eng.
+
+Kshitij writes, “I have a unique habit, whenever I go to a place to visit I pick up their local bestseller and read it to get more cultural insight of the place. Last Year I visited Malaysia and picked up The Gift of Rain, a very critically acclaimed book which has received many awards. The book is great because it is a historical fiction based in Penang, Malaysia and is based on a grey character that has his fair share of moral dilemmas during the Japanese Occupation of Malaysia during World War II. I strongly recommend this because it has many cultural nuances that open up world view and also makes the readers question how they perceive themselves based on the decisions they take in their lives.”
+
+Thanks for the rec, Kshitij!
+
+
+Finshots Weekly Quiz 🧠
+
+It’s time to announce the winner of our previous weekly quiz. And the winner is…🥁
+
+Ghanshyam Patel! Congratulations. Keep an eye on your inbox and we’ll get in touch with you soon to send over your Finshots merch.
+
+And for the rest of you, check out our Weekly Wrapup for your chance to win some exclusive Finshots merch. All you have to do is, answer all the quiz questions correctly by 12 noon on September 5th (Friday) and tune in to our Sunny Side Up next week to check if you got lucky.
+
+That’s it from us this week. We’ll see you next Sunday!
+
+Until then, send us your book, music, business movies, documentaries or podcast recommendations. We’ll feature them in the newsletter! Also, don’t forget to tell us what you thought of today's edition. Just hit reply to this email (or if you’re reading this on the web, drop us a message at morning@finshots.in).
+
+🖖🏽
+
+Don’t forget to share this edition on WhatsApp, LinkedIn and X.
+--===============4063819897649837395==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+8fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/BcGM31ciIRRDCgjOiR37j=
+M3P7Oo=3D441"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Sponge cities for India, car speed subscriptions and more=E2=80=
+=A6</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/08/sponge-city=
+.jpg" alt=3D"Sponge cities for India, car speed subscriptions and more=E2=
+=80=A6 | Finshots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p>Hey folks!</p><p>It may be that if you=E2=80=99re planning on b=
+uying a car, and if that=E2=80=99s Volkswagen, you might not own all its ho=
+rsepower. Huh?</p><p>Yep. Instead, you=E2=80=99d have to pay a monthly fee =
+to unlock the extra speed.</p><p>Now, before you worry, this isn=E2=80=99t =
+in India yet =E2=80=94 it=E2=80=99s just the UK for now. And the pitch is s=
+imple. Instead of paying upfront for a higher-powered engine model, you cou=
+ld buy a cheaper base version, and then subscribe later to unlock more engi=
+ne performance. The "<a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0=
+/https:%2F%2Fwww.bbc.com%2Fnews%2Farticles%2Fc62weyp4qqgo/1/01000198fe337e8=
+c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/pWB6qKA6dt5VRyDA7_Z4_TaNO6s=
+=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>optional power upgrade</u></a>", they say, wil=
+l cost =C2=A316.50 per month or =C2=A3165 annually, or =C2=A3649 for a life=
+time subscription.</p><p>Of course, this isn=E2=80=99t the first time autom=
+akers have tried this. BMW once offered =E2=80=98<a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.theverge.com%2F2023%2F9%2F7%2F=
+23863258%2Fbmw-cancel-heated-seat-subscription-microtransaction/1/01000198f=
+e337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/NvDW40UIUvxkoGL92j2rcpe=
+NWP8=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weig=
+ht:500; text-decoration:none"><u>heated seats</u></a>=E2=80=99 for $18/mont=
+h and <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fww=
+w.mercedesoflittleton.com%2Fwhat-is-the-mercedes-acceleration-subscription%=
+2F%3Fsrsltid=3DAfmBOooghO459mlBWJBtURfM6wdUMFv6NMwwKEUgurZ00Kkorgs9qvmb/1/0=
+1000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/4O3vljZwvkq7Twe=
+lF17HKvDB1_4=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; f=
+ont-weight:500; text-decoration:none"><u>Mercedes</u></a> sold faster accel=
+eration for $1,200/year. But=E2=80=A6 both ideas faced backlash. And BMW en=
+ded up offering those features without costs.</p><p>So why does VW think it=
+=E2=80=99ll work? Well, nothing much. It=E2=80=99s partly down to how EVs t=
+oday are mostly software-defined. Most trims use the same motor and battery=
+ but the difference is in the code. A few lines of software decide how much=
+ power you can use or how quickly the throttle responds. So the vehicle alr=
+eady has the capability; the software just decides how much you can access.=
+ And it=E2=80=99s also how players differentiate their offerings from compe=
+titors.</p><p>That=E2=80=99s why VW is selling it as =E2=80=98flexibility.=
+=E2=80=99 City drives? Stick to the cheaper plan. A long trip? Pay for a bo=
+ost that month. For VW, subscriptions mean a steady stream of revenue. Tesl=
+a already makes billions selling software upgrades like Autopilot or extra =
+battery range, and analysts think such add-ons could become a billion-dolla=
+r market in the years ahead.</p><p>Here=E2=80=99s the thing though. Aren=E2=
+=80=99t we all fed up with=E2=80=A6 subscriptions?! An S&amp;P Global <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.spglobal.=
+com%2Fautomotive-insights%2Fen%2Fblogs%2F2025%2F07%2Fconnected-car-study-co=
+nsumer-priorities-on-connected-services/1/01000198fe337e8c-ccfa3f46-d6a9-49=
+8f-9167-b9edd7238004-000000/UwG9dnUEEDsejXnnxsR7B8OiYis=3D441" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>survey</u></a> found most buyers of connected car services were in=
+terested just for the free trial or didn=E2=80=99t want it altogether as th=
+ey were put off by extra costs.</p><p>Because when ownership comes with a m=
+onthly fee, is it really ownership at all? Or just renting what=E2=80=99s a=
+lready yours from the service provider? Imagine your car refusing to speed =
+up unless you keep paying. So yeah, fingers crossed the future of driving d=
+oesn=E2=80=99t park speed behind a paywall.</p><h3 id=3D"here%E2%80%99s-a-s=
+oundtrack-to-put-you-in-the-mood-%F0%9F%8E%B5" style=3D"font-size:26px; fon=
+t-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var(--dark=
+grey) l(-5%))">Here=E2=80=99s a soundtrack to put you in the mood =F0=9F=8E=
+=B5</strong></h3><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.youtube.com%2Fwatch%3Fv=3DoJYxnrb3OWg/1/01000198fe337e8c-cc=
+fa3f46-d6a9-498f-9167-b9edd7238004-000000/jTfrGWUH7szI5oeSOeBmTWjFvKk=3D441=
+" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; te=
+xt-decoration:none">Piece By Piece</a> by Pharell Williams</p><p>You can th=
+ank our reader Ram Prasad for this unique rec!</p><p>Ready to roll now?</p>=
+<h3 id=3D"what-caught-our-eye-this-week-%F0%9F%91%80" style=3D"font-size:26=
+px; font-weight:700; margin:0.5em 0 0.2em"><strong style=3D"color:color(var=
+(--darkgrey) l(-5%))">What caught our eye this week =F0=9F=91=80</strong></=
+h3><p><em style=3D"color:color(var(--darkgrey) l(-5%))">Why can=E2=80=99t I=
+ndia build sponge cities?</em></p><p>Copenhagen is on its way to becoming t=
+he world=E2=80=99s first <a href=3D"https://rn619dmj.r.us-east-1.awstrack.m=
+e/L0/https:%2F%2Fwww.weforum.org%2Fvideos%2Fcopenhagen-sponge-city%2F/1/010=
+00198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/FqfqQhls8_am1MxvG=
+SyEFWzBJg4=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; fon=
+t-weight:500; text-decoration:none"><u>full-fledged sponge city</u></a>.</p=
+><p>What=E2=80=99s that, you ask?</p><p>Think of a city designed like a gia=
+nt sponge =E2=80=94 soaking up rainwater instead of letting it flood the st=
+reets. Parks, lakes, green rooftops, rain gardens=E2=80=A6 all working toge=
+ther to catch and redirect rainwater back into the cycle. Smart, right?</p>=
+<p>But Copenhagen didn=E2=80=99t just magically wake up with this idea one =
+day.</p><p>Back in 2011, it was hit by what they called a =E2=80=9C<a href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.dw.com%2Fen=
+%2Fwhat-are-sponge-cities-and-how-do-they-work%2Fa-68407366/1/01000198fe337=
+e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/OV5ZEGmtSS7lcerirEGv1ldX3GI=
+=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>once-in-a-1,000-year</u></a>=E2=80=9D rain. Th=
+e city drowned. Since then, they=E2=80=99ve had multiple =E2=80=9Conce-in-a=
+-100-year=E2=80=9D cloudbursts too. Streets filled up with water, property =
+was destroyed, and there were even dead rats floating around while sanitati=
+on workers fell sick. Add to that the rising sea levels =E2=80=94 since the=
+ city sits on two islands =E2=80=94 and they realised this problem wasn=E2=
+=80=99t going away.</p><p>So they borrowed an idea from China: sponge citie=
+s. It wouldn=E2=80=99t just help them manage floods but would also cool the=
+ city and make it greener. And other global cities, like Germany=E2=80=99s =
+Berlin, are already taking notes.</p><p>Which brings us to India. Because l=
+et=E2=80=99s be honest, every time it rains heavily, cities like Mumbai or =
+Bengaluru come to a standstill. Offices shut, traffic goes underwater, and =
+businesses lose crores. So if sponge cities make so much sense, why can=E2=
+=80=99t we have them here?</p><p>Well, here=E2=80=99s the catch. Our cities=
+ just aren=E2=80=99t planned properly. In <a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.hindustantimes.com%2Freal-estate%2Fbe=
+ngaluru-floods-can-the-tech-capital-draw-lessons-from-china-s-sponge-cities=
+-and-japan-s-flood-tunnels-101747819826777.html/1/01000198fe337e8c-ccfa3f46=
+-d6a9-498f-9167-b9edd7238004-000000/XICRGffHJ8V6ccyRMt7AN3Hsh2I=3D441" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>Bengaluru</u></a>, for instance, drains don=E2=80=99t even=
+ have proper maps. Builders often get approval to construct right on top of=
+ water bodies or natural drains. So when it rains, there=E2=80=99s nowhere =
+for the water to go except the streets. This is a city that used to be call=
+ed =E2=80=9Cwell-planned=E2=80=9D. But with rapid urbanisation and an incre=
+ase in population, that framework has collapsed.</p><p>Now sure, population=
+ shouldn=E2=80=99t be an excuse, you might say. China has a huge population=
+ too. But you also have to understand that the difference is, it has three =
+times the land to spread its people across. So our real problem is corrupti=
+on, poor planning, and the never-ending cycle of digging and <a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.indiaherald.com%2F=
+Breaking%2FRead%2F994843674%2FSponge-Cities-in-Germany-Sponge-Bribes-in-Ind=
+ia-Why-Gadkari-Wont-Fix-Your-Roads/1/01000198fe337e8c-ccfa3f46-d6a9-498f-91=
+67-b9edd7238004-000000/9LBrP9Nh0TP8yWw29C1lJNuCKhA=3D441" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><u>re-digging the same roads</u></a> without fixing the bigger issue.</p><=
+p>But there are solutions. One of them could be to rethink how we build dra=
+ins, because the old-school drainage systems just can=E2=80=99t keep up any=
+more.</p><p>Take Japan, for instance. Back in 2006, they built what=E2=80=
+=99s called the =E2=80=9CUnderground Temple=E2=80=9D, or officially, the Me=
+tropolitan Area Outer Underground Discharge Channel. Fifty metres below Kas=
+ukabe City lies a giant network of five silos, each connected by 6.4 km of =
+tunnels. When typhoons or heavy rains hit, the system gulps down the excess=
+ water and releases it safely into a nearby river. It=E2=80=99s so massive =
+and awe-inspiring that it even doubles as a tourist attraction, with ticket=
+ sales helping fund its upkeep.</p><p>Now, that=E2=80=99s smart city planni=
+ng. And maybe that=E2=80=99s the kind of thinking Indian cities such as <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.orfonli=
+ne.org%2Fresearch%2Fbuilding-rainwater-resilience-in-india-s-cities/1/01000=
+198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/WlKd4K28kMJiHAWIpUP=
+eMIRXvtE=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none"><u>Hyderabad and Chennai</u></a> =E2=80=
+=94 which have at least started experimenting with sponge zones =E2=80=94 n=
+eed to borrow. But places like Bengaluru, which still haven=E2=80=99t put t=
+his on the agenda, might need to make up their minds quickly, before the ne=
+xt flood makes the choice for them.</p><h3 id=3D"infographic-%F0%9F%93%8A" =
+style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em"><strong sty=
+le=3D"color:color(var(--darkgrey) l(-5%))">Infographic =F0=9F=93=8A</strong=
+></h3><figure class=3D"kg-card kg-image-card"><img src=3D"https://cdn.finsh=
+ots.app/images/2025/08/image-8.png" class=3D"kg-image" alt=3D"" loading=3D"=
+lazy" width=3D"730" height=3D"auto" style=3D"display:block; height:auto; ma=
+rgin:1.5em auto; max-width:700px"></figure><h3 id=3D"readers-recommend-%F0%=
+9F%97%92%EF%B8%8F" style=3D"font-size:26px; font-weight:700; margin:0.5em 0=
+ 0.2em"><strong style=3D"color:color(var(--darkgrey) l(-5%))">Readers Recom=
+mend =F0=9F=97=92=EF=B8=8F</strong></h3><p>This week, our reader Kshitij Bh=
+atia recommends reading <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me=
+/L0/https:%2F%2Fwww.goodreads.com%2Fbook%2Fshow%2F1219949.The_Gift_of_Rain/=
+1/01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/t4hWLO78b5A8=
+XVcYpF8T7ad_VWc=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none">The Gift of Rain</a> by Tan Twan E=
+ng.</p><p>Kshitij writes, =E2=80=9CI have a unique habit, whenever I go to =
+a place to visit I pick up their local bestseller and read it to get more c=
+ultural insight of the place. Last Year I visited Malaysia and picked up Th=
+e Gift of Rain, a very critically acclaimed=C2=A0book which has received ma=
+ny awards. The book is great because it is a historical=C2=A0fiction based =
+in Penang, Malaysia and is based on a grey character that has his fair shar=
+e of moral dilemmas during the Japanese Occupation of Malaysia during World=
+ War II.=C2=A0I strongly recommend this because it has many cultural nuance=
+s that open up world view and also makes the readers question how they perc=
+eive themselves based on the decisions they take in their lives.=E2=80=9D</=
+p><p>Thanks for the rec, Kshitij!</p><h3 id=3D"finshots-weekly-quiz-%F0%9F%=
+A7%A0" style=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">Fins=
+hots Weekly Quiz =F0=9F=A7=A0</h3><p>It=E2=80=99s time to announce the winn=
+er of our previous weekly quiz. And the winner is=E2=80=A6=F0=9F=A5=81</p><=
+p><strong style=3D"color:color(var(--darkgrey) l(-5%))">Ghanshyam Patel!</s=
+trong>=C2=A0Congratulations. Keep an eye on your inbox and we=E2=80=99ll ge=
+t in touch with you soon to send over your Finshots merch.</p><p>And for th=
+e rest of you, check out our <a href=3D"https://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fcian-agro-rally-block-deals-di=
+strict-cooling-systems-papa-johns-re-renter-india-online-gaming-bill-act-gt=
+a6%2F/1/01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/0KRLed=
+nv5lpF69dS_Udk5769Nvk=3D441" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none">Weekly Wrapup</a> for your c=
+hance to win some exclusive Finshots merch. All you have to do is, answer a=
+ll the quiz questions correctly by 12 noon on September 5th (Friday) and tu=
+ne in to our Sunny Side Up next week to check if you got lucky.</p><p>That=
+=E2=80=99s it from us this week. We=E2=80=99ll see you next Sunday!</p><p>U=
+ntil then, send us your book, music, business movies, documentaries or podc=
+ast recommendations. We=E2=80=99ll feature them in the newsletter! Also, do=
+n=E2=80=99t forget to tell us what you thought of today's edition. Just hit=
+ reply to this email (or if you=E2=80=99re reading this on the web, drop us=
+ a message at=C2=A0<a href=3D"mailto:morning@finshots.in" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><u>morning@finshots.in</u></a>).</p><p>=F0=9F=96=96=F0=9F=8F=BD</p><p><em =
+style=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share=
+ this edition on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520Sunny%2520Side%25=
+20Up%2520edition%2520where%2520we%2520tell%2520you%2520about%2520sponge%252=
+0cities%2520for%2520flooding%2520streets%252C%2520Volkswagen's%2520car%2520=
+speed%2520subscriptions%2520and%2520more.%2520https%253A%252F%252Fditto.sh%=
+252Fihlw38/1/01000198fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/H=
+9pse69ZAxEmIFEU8w6pq7K-Qeg=3D441" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Fditto.sh%2Foy9m62/1/01000198fe337e8c-ccfa3f46-d6a9-498f-9167=
+-b9edd7238004-000000/rAFRESfEjoMMIuP3rCrLkPzU7mQ=3D441" style=3D"-webkit-te=
+xt-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><=
+em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=
+=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0</em><a href=3D"htt=
+ps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2=
+Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fzrtjoo%26via=3Dfinshots%26text=3DA%25=
+20Sunny%2520Side%2520Up%2520edition%2520where%2520we%2520tell%2520you%2520a=
+bout%2520sponge%2520cities%2520for%2520flooding%2520streets%252C%2520Volksw=
+agen's%2520car%2520speed%2520subscriptions%2520and%2520more./1/01000198fe33=
+7e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/ujXpPPcyh8g3fk7wbsj0jD1rxW=
+Y=3D441" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:=
+500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))=
+">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000198fe337e8c-ccfa3f46-d6a9-498f-91=
+67-b9edd7238004-000000/qgEJIOjqIuDOwbu0ugdN-Qrx7Po=3D441" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000198fe337e8c-ccfa3f46-d6a9-498=
+f-9167-b9edd7238004-000000/w0iK0vtdfW3dM7PpYQitC5g_Jks=3D441" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000198fe=
+337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/i4cKvqVK8tsdV2f9OzFPILNH=
+nj8=3D441" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2Ffda5d419-2085-46b3-b0e7-46a286ba15e2%2F/1/010001=
+98fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/u2kd9yJqW5OqhvOWBSJN=
+WxHbdSs=3D441" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+98fe337e8c-ccfa3f46-d6a9-498f-9167-b9edd7238004-000000/wmAMzNCe66yvYicmIMZa=
+kuoHtKw=3D441" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4063819897649837395==--

@@ -1,0 +1,532 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:174d:b0:345:6476:1a15 with SMTP id nw13csp701789pzb;
+        Tue, 28 Oct 2025 20:39:59 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IEPlsJN4T2emF+ZbcdfQFrnQjko7qVJY7CxYbkgYmVQF1B4HMCo2HdsUG72AKGRB/Yr3Ve5
+X-Received: by 2002:ac8:598b:0:b0:4e8:9ed2:7915 with SMTP id d75a77b69052e-4ed15beacf7mr22605551cf.49.1761709198596;
+        Tue, 28 Oct 2025 20:39:58 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1761709198; cv=none;
+        d=google.com; s=arc-20240605;
+        b=UxiniGcBXqaRZpPS8UtISnuWjHGg72yGPlQpM7pnihvMGxxgynwFyFERVlFnvVKSrs
+         +d6WMzRyAtANe2R6caLqcwZD2UOxsiK457lBkJLb4LXIkDRpO8xCXoDUHS6MgM5d2o7W
+         aPnmKcy8agKrf+UwOC2rHY5XtNA67rblk+FJy/h/ZvlZyOvfPllkSyX+AiLhpp03sdXx
+         +U7oVwNmpcG4IEYg9ovLngLzfpEHlrEFldatF+NofkvVRMkVUBDeibHIgrNv2kKr5bfi
+         cvzehjtDBtTWgIKU8yyF7EcpRLOshRGixbOPmYLBtMhGg+p6YGlm31s6G1MLwzZ2fJ2o
+         yg4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=mWlCNHZfKFkbJyDuXulglTbKDwv5p+s8LvBDaC4yaZw=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=bbhXZKhogYVw7+cZLsIzN+bcGm5ZWjxHmR9i6CeQFblgCdaAB59jdFVoQ/rYw4vHXh
+         JZ/rHB2+rDrXfhiCI6OgA723kiOX/qDttwFyg6wFihXWQmtMGcU46qwdghfvwSo86Cd0
+         9AUgxUDOabIhp1+Bzg+w99HbrX7xTOQmBPcIaOztYmjQ0nUNjGlTQfJCPZ7g1Vh3CMOt
+         c2aBHEV1w518EzsVxGqUeL2OjEi+lY3P03fLoTtFciOyVdrf+pryjaWP437e06mNNo/j
+         RMxO7T/RblZ49CI4hn9uUD35jws/yPXhqhgJZwAmRCJinPUK0nek2pDIBzuYvxh2+C3+
+         /5Rw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=yHuFZily;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=fAQl8DCx;
+       spf=pass (google.com: domain of 0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@mailer.finshots.in
+Return-Path: <0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@mailer.finshots.in>
+Received: from a10-1.smtp-out.amazonses.com (a10-1.smtp-out.amazonses.com. [54.240.10.1])
+        by mx.google.com with ESMTPS id d75a77b69052e-4eba52b5b7csi34762241cf.1180.2025.10.28.20.39.58
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 28 Oct 2025 20:39:58 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) client-ip=54.240.10.1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=yHuFZily;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=fAQl8DCx;
+       spf=pass (google.com: domain of 0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1761709198;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=6OhT3ffy/M2syMrrdor83T573oYp3gBPLBXimC2uM6Y=;
+	b=yHuFZilyW8oyfwGX9Xu9PHrpPXazSw0S58paB9wNYbErvYKizhMw3y/0Bbt3Azus
+	eyfAHbz164bRdTWh4iFzbIEBTkBhSA7tKsVyZav08Q8vnyqmJHN7KavngXrs9D9pfxd
+	hxGxwgPiTVza9nVTMqjk1tJaq/MdAJYkWo3/hIdk=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1761709198;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=6OhT3ffy/M2syMrrdor83T573oYp3gBPLBXimC2uM6Y=;
+	b=fAQl8DCx7aTrJ8UGwaFz6BL+6DwbJom96SYu/1DW2kV5TmmYtjGNwvzravLfmQ6V
+	xdVJFJJOI7ssRFxGQ5ApIdhcvaTeO8+QMEH9a+Ez4VQMKrNqRimw7fp65ckJgvs8vqE
+	E7CzgHNH8Bj30lrkQz4GZFPn9dNwUeeWHDvLgEMU=
+Content-Type: multipart/alternative;
+ boundary="===============2699401714750974828=="
+MIME-Version: 1.0
+Subject: What you need to know about loans against silver
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 29 Oct 2025 03:39:57 +0000
+Message-ID: <0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.10.29-54.240.10.1
+
+--===============2699401714750974828==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down the RBI’s new rules on lending against silver and why everyone is so upbeat about it.
+
+
+The Story
+
+“Jab ghar mein pada hai sona, tab kahe ko rona?”
+
+You’ve probably heard that catchy Manappuram Finance jingle at some point because gold loan ads are on TV, YouTube, radio, everywhere.
+
+But think about it for another second and tell us, have you ever seen or heard an ad for a silver-backed loan?
+
+Chances are, you haven’t. And it’s not because advertisers forgot about silver. It’s because silver-backed loans never really caught on in India.
+
+Now, there are a few simple reasons for that.
+
+For starters, gold has always enjoyed celebrity status in finance because it isn’t just another shiny metal. It has history, emotion and economics attached to it. For centuries, entire monetary systems were built on gold. Countries used it to back their currency during the gold standard era. And even today, when global tensions flare and economies wobble, central banks quietly add more gold to their reserves. It acts like a safety net when chaos hits.
+
+Even India has had its own dramatic gold story. Back in 1991, when the country was grappling with a balance of payments crisis, it pledged 67,000 kg of gold to the IMF to secure an emergency loan. That’s how trusted gold is as collateral.
+
+So yeah, gold isn’t just jewellery, it's an international financial instrument, a store of value and a symbol of prosperity and stability.
+
+Okay, Finshots, but silver also has value. So why did it never enjoy that same kind of financial reputation, you ask?
+
+Well, there are a few and very practical reasons why lenders prefer gold over silver.
+
+The biggest one to begin with, is storage. See, silver may look light and shiny, but from a lender’s perspective, it’s a storage nightmare. Let’s take a simple example. Suppose you pledge ₹1 lakh worth of gold and ₹1 lakh worth of silver. At today’s prices, ₹1 lakh of gold comes to roughly 8 grams. That’s easy to store and fits into a tiny locker. But ₹1 lakh worth of silver? That’s over 600 grams. Suddenly, you're dealing with bulky metal that needs more storage space, more security, and more insurance. And lenders charge storage fees based on weight or space. So, more silver means more cost for them. Naturally, that makes silver a less attractive business.
+
+But that’s not the only headache. Silver’s price swings like a mood. Over 50% of global silver demand comes from industries in electronics, automobiles, solar panels, medical equipment, you name it. So when the economy slows down or industries cut down production, silver prices react sharply. In fact, silver can be two to three times more volatile than gold on any given day. Gold, on the other hand, is more stable because it isn’t tied to industrial demand in the same way.
+
+Now keep this in mind and imagine what could happen if a borrower defaults on a silver-backed loan. The bank has to sell that silver to recover its money. But since silver isn’t as liquid as gold, it doesn’t attract buyers as easily or as quickly. And that’s bad news for lenders because if prices fall during that waiting period, they take a hit. Simply put, it’s a big risk.
+
+Besides, for years, there was another problem — that of regulation. Unlike gold, silver didn’t have a standard RBI-approved framework for things like purity checks, documentation, valuation or resale. So if something went wrong, say, a dispute over purity or a borrower refusing to pay, there wasn’t a clear legal path to recovery. That scared most lenders away.
+
+Which is why silver-backed loans did exist, but mostly in unorganised corners of the market. Local lenders or a few NBFCs would accept silver as collateral, but loan terms were messy. Low LTVs or loan-to-value ratios (which we’ll discuss in a bit), no standard pricing, no accountability if the pledged silver went missing. Basically, it was risky for both borrower and lender.
+
+That pretty much sums up why gold became the poster child of secured lending.
+
+But the RBI now wants to change that old story. So, about a month ago, it quietly amended the Lending Against Gold and Silver Collateral Directions. In simple terms, it wants to bring silver-backed loans into the formal banking system with just one standard framework for everyone.
+
+The new directions apply to commercial banks, co-operative banks, NBFCs and housing finance companies. All of them must follow the same rules by April 2026. Earlier, each lender had its own way of valuing silver, setting purity checks, loan limits and other processes. It was messy, inconsistent and risky. Now, thanks to the RBI, the entire system is getting a single rulebook.
+
+So what do these rules actually say?
+
+For starters, lenders can only give loans against specific types of collateral like gold and now silver ornaments, jewellery and coins. Raw bullion, like bars and biscuits, is off the table. So are financial products linked to gold or silver, like ETFs.
+
+The RBI also made one thing very clear. Borrowers can’t take these loans to buy more gold or silver, nor can they use them for speculation or trading. Basically, these loans are meant for genuine financial needs, not commodity hoarding or investment games.
+
+Then comes the LTV rule. It simply decides how much money you can borrow against your pledged metal. The RBI has kept this straightforward: up to 85% of the value if your loan amount is ₹2.5 lakh or less, 80% for loans between ₹2.5 lakh and ₹5 lakh, and 75% for anything above ₹5 lakh. These ratios apply equally to gold and silver now. That levels the playing field and gives silver its long overdue legitimacy in secured lending.
+
+But the most significant rule in this new framework is the gold-to-silver ratio of 10:1. Simply put, it means a borrower can pledge only up to 10 kg of silver and a maximum of 1 kg of gold if they’re pledging ornaments, or 500 g of silver alongside 50 g of gold if they’re pledging coins. And while it may seem like a random ratio at first glance, there’s a solid reason behind it.
+
+Remember how banks were always hesitant to lend against silver because of its volatility, storage hassles and poor liquidity during defaults?
+
+This cap directly tackles that problem. Silver is far more affordable than gold, which means people could easily pledge large amounts of it. And that’s risky for lenders because more silver means more storage cost, more handling risk and more exposure to price swings.
+
+So by capping how much silver can be pledged, the RBI is essentially telling banks, “Go ahead and lend against silver, but don’t drown yourselves in it.”
+
+The timing of this move is interesting too. Silver prices have been on a sharp rise lately, not just because of jewellery demand but because industries love it but also because last year, Russia even said it plans to add silver to its State Reserve Fund for the first time. As a result, silver prices have jumped nearly 39% in the last six months, much more than double gold’s 18% gain.
+
+But even with that price rise, silver is still the poor man’s gold. And that’s exactly why the RBI wants to prevent banks from overloading their loan books with silver alone. One big crash in silver prices and things could go south very quickly. And this ratio is simply a risk shield.
+
+What it also does is open up formal credit access to millions of people who own silver but not gold. A 2019 World Gold Council survey found that while 60% of Indian women owned gold jewellery, a close 57% owned silver jewellery. That gap is marginal and it also means that silver is sitting in cupboards across the country — idle, unused and earning nothing.
+
+But now, thanks to standardised rules, people can finally use it as collateral to raise funds when needed.
+
+And there’s more good news for borrowers. For loans up to ₹2.5 lakh, lenders won’t ask for a detailed credit history. That makes it incredibly useful for people who are new to formal borrowing like farmers, small shop owners, gig workers, household businesses or anyone who needs quick money without complicated paperwork. These small loans can even help borrowers build a credit score, making future loans easier.
+
+So yeah, if you’ve heard the recent rumour that the RBI has suddenly allowed silver-backed loans, we hope this story cleared things up. Silver backed loans already existed. What the RBI has done now, is bring order to the chaos. It has standardised silver lending by setting rules, removed confusion and protected both banks and borrowers.
+
+And that means silver finally has a formal seat at the lending table. And for millions of Indians, that could change everything.
+
+Until next time…
+
+If this story cleared the air around all the confusing things you’ve read on the internet about silver-backed loans, then share it with your friends, family or even strangers on WhatsApp, LinkedIn or X, so no one stays misinformed. And tell them to subscribe to Finshots too!
+
+
+Did you know? Nearly half of Indians are unaware of term insurance and its benefits.
+
+Are you among them?
+
+If yes, don’t wait until it’s too late.
+
+Term insurance is one of the most affordable and smartest steps you can take for your family’s financial health. It ensures they do not face a financial burden if something happens to you.
+
+Ditto’s IRDAI-Certified advisors can guide you to the right plan. Book a FREE 30-minute consultation and find what coverage suits your needs.
+
+We promise: No spam, only honest advice!
+--===============2699401714750974828==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/pAsILAVyX-avsfQEAuX-w=
+us79sk=3D450"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">What you need to know about loans against silver</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/10/RBI-Silver-=
+Finshots.jpg" alt=3D"What you need to know about loans against silver | Fin=
+shots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down the RBI=E2=80=99s new rules on lending agai=
+nst silver and why everyone is so upbeat about it.</em></p><hr style=3D"bor=
+der:0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; =
+position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><=
+h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; margin:0.5em =
+0 0.2em">The Story</h3><p>=E2=80=9C<em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">Jab ghar mein pada hai sona, tab kahe ko rona?</em>=E2=80=9D</p><=
+p>You=E2=80=99ve probably heard that catchy Manappuram Finance jingle at so=
+me point because gold loan ads are on TV, YouTube, radio, everywhere.</p><p=
+>But think about it for another second and tell us, have you ever seen or h=
+eard an ad for a silver-backed loan?</p><p>Chances are, you haven=E2=80=99t=
+. And it=E2=80=99s not because advertisers forgot about silver. It=E2=80=99=
+s because silver-backed loans never really caught on in India.</p><p>Now, t=
+here are a few simple reasons for that.</p><p>For starters, gold has always=
+ enjoyed celebrity status in finance because it isn=E2=80=99t just another =
+shiny metal. It has history, emotion and economics attached to it. For cent=
+uries, entire monetary systems <a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Ffinshots.in%2Farchive%2Fwhat-is-de-dollarization-any=
+way%2F/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/8omXT=
+q2cQe0eu4F1FTPuncvhXM0=3D450" style=3D"-webkit-text-decoration:none; color:=
+#299FF2; font-weight:500; text-decoration:none">were built on gold</a>. Cou=
+ntries used it to back their currency during the gold standard era. And eve=
+n today, when global tensions flare and economies wobble, central banks qui=
+etly add more gold to their reserves. It acts like a safety net when chaos =
+hits.</p><p>Even India has had its own dramatic gold story. Back in 1991, w=
+hen the country was grappling with a balance of payments crisis, it pledged=
+ <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fyoutu.b=
+e%2FIEteFzi8ccc%3Fsi=3D4CUEFtY5wRihBaKG/1/0100019a2e0d0aa3-280304dd-b346-48=
+f4-ade2-eb6df48ec133-000000/-cYneYTUOXC2WeiUZEpvszCAxYI=3D450" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><u>67,000 kg</u></a> of gold to the IMF to secure an emergency loan. =
+That=E2=80=99s how trusted gold is as collateral.</p><p>So yeah, gold isn=
+=E2=80=99t just jewellery, it's an international financial instrument, a st=
+ore of value and a symbol of prosperity and stability.</p><p>Okay, Finshots=
+, but silver also has value. So why did it never enjoy that same kind of fi=
+nancial reputation, you ask?</p><p>Well, there are a few and very practical=
+ reasons why lenders prefer gold over silver.</p><p>The biggest one to begi=
+n with, is storage. See, silver may look light and shiny, but from a lender=
+=E2=80=99s perspective, it=E2=80=99s a storage nightmare. Let=E2=80=99s tak=
+e a simple example. Suppose you pledge =E2=82=B91 lakh worth of gold and =
+=E2=82=B91 lakh worth of silver. At today=E2=80=99s prices, =E2=82=B91 lakh=
+ of gold comes to roughly 8 grams. That=E2=80=99s easy to store and fits in=
+to a tiny locker. But =E2=82=B91 lakh worth of silver? That=E2=80=99s over =
+600 grams. Suddenly, you're dealing with bulky metal that needs more storag=
+e space, more security, and more insurance. And lenders charge storage fees=
+ based on weight or space. So, more silver means more cost for them. Natura=
+lly, that makes silver a less attractive business.</p><p>But that=E2=80=99s=
+ not the only headache. Silver=E2=80=99s price swings like a mood. Over 50%=
+ of global silver demand comes from industries in electronics, automobiles,=
+ solar panels, medical equipment, you name it. So when the economy slows do=
+wn or industries cut down production, silver prices react sharply. In fact,=
+ silver can be <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fadvisor.morganstanley.com%2Fthe-spooner-group%2Farticles%2Finvesting=
+%2Fgold-vs-silver/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-0=
+00000/NTx-Cx5FUgoZOqVgsUTaDCxnhFM=3D450" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>two to three =
+times</u></a> more volatile than gold on any given day. Gold, on the other =
+hand, is more stable because it isn=E2=80=99t tied to industrial demand in =
+the same way.</p><p>Now keep this in mind and imagine what could happen if =
+a borrower defaults on a silver-backed loan. The bank has to sell that silv=
+er to recover its money. But since silver isn=E2=80=99t as liquid as gold, =
+it doesn=E2=80=99t attract buyers as easily or as quickly. And that=E2=80=
+=99s bad news for lenders because if prices fall during that waiting period=
+, they take a hit. Simply put, it=E2=80=99s a big risk.</p><p>Besides, for =
+years, there was another problem =E2=80=94 that of regulation. Unlike gold,=
+ silver didn=E2=80=99t have a standard RBI-approved framework for things li=
+ke purity checks, documentation, valuation or resale. So if something went =
+wrong, say, a dispute over purity or a borrower refusing to pay, there wasn=
+=E2=80=99t a clear legal path to recovery. That scared most lenders away.</=
+p><p>Which is why silver-backed loans did exist, but mostly in unorganised =
+corners of the market. <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fupstox.com%2Fnews%2Fpersonal-finance%2Flatest-updates%2Fcan-=
+you-take-a-loan-with-silver-as-collateral-here-is-what-the-rbi-rules-say%2F=
+article-183523%2F/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-0=
+00000/rafyO8M1sF8h5dffKBnz2ip4tOM=3D450" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>Local lenders=
+ or a few NBFCs</u></a> would accept silver as collateral, but loan terms w=
+ere messy. Low LTVs or loan-to-value ratios (which we=E2=80=99ll discuss in=
+ a bit), no standard pricing, no accountability if the pledged silver went =
+missing. Basically, it was risky for both borrower and lender.</p><p>That p=
+retty much sums up why gold became the poster child of secured lending.</p>=
+<p>But the RBI now wants to change that old story. So, about a month ago, i=
+t quietly amended the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fwww.rbi.org.in%2FScripts%2FBS_ViewMasDirections.aspx%3Fid=3D1=
+2859%23C/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/UWU=
+U7rrDK0Om0BfGQxluGG4hrW4=3D450" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><u>Lending Against Gold a=
+nd Silver Collateral Directions</u></a>. In simple terms, it wants to bring=
+ silver-backed loans into the formal banking system with just one standard =
+framework for everyone.</p><p>The new directions apply to commercial banks,=
+ co-operative banks, NBFCs and housing finance companies. All of them must =
+follow the same rules by April 2026. Earlier, each lender had its own way o=
+f valuing silver, setting purity checks, loan limits and other processes. I=
+t was messy, inconsistent and risky. Now, thanks to the RBI, the entire sys=
+tem is getting a single rulebook.</p><p>So what do these rules actually say=
+?</p><p>For starters, lenders can only give loans against specific types of=
+ collateral like gold and now silver ornaments, jewellery and coins. Raw bu=
+llion, like bars and biscuits, is off the table. So are financial products =
+linked to gold or silver, like ETFs.</p><p>The RBI also made one thing very=
+ clear. Borrowers can=E2=80=99t take these loans to buy more gold or silver=
+, nor can they use them for speculation or trading. Basically, these loans =
+are meant for genuine financial needs, not commodity hoarding or investment=
+ games.</p><p>Then comes the LTV rule. It simply decides how much money you=
+ can borrow against your pledged metal. The RBI has kept this straightforwa=
+rd: up to 85% of the value if your loan amount is =E2=82=B92.5 lakh or less=
+, 80% for loans between =E2=82=B92.5 lakh and =E2=82=B95 lakh, and 75% for =
+anything above =E2=82=B95 lakh. These ratios apply equally to gold and silv=
+er now. That levels the playing field and gives silver its long overdue leg=
+itimacy in secured lending.</p><p>But the most significant rule in this new=
+ framework is the gold-to-silver ratio of 10:1. Simply put, it means a borr=
+ower can pledge only up to 10 kg of silver and a maximum of 1 kg of gold if=
+ they=E2=80=99re pledging ornaments, or 500 g of silver alongside 50 g of g=
+old if they=E2=80=99re pledging coins. And while it may seem like a random =
+ratio at first glance, there=E2=80=99s a solid reason behind it.</p><p>Reme=
+mber how banks were always hesitant to lend against silver because of its v=
+olatility, storage hassles and poor liquidity during defaults?</p><p>This c=
+ap directly tackles that problem. Silver is far more affordable than gold, =
+which means people could easily pledge large amounts of it. And that=E2=80=
+=99s risky for lenders because more silver means more storage cost, more ha=
+ndling risk and more exposure to price swings.</p><p>So by capping how much=
+ silver can be pledged, the RBI is essentially telling banks, =E2=80=9CGo a=
+head and lend against silver, but don=E2=80=99t drown yourselves in it.=E2=
+=80=9D</p><p>The timing of this move is interesting too. Silver prices have=
+ been on a sharp rise lately, not just because of jewellery demand but beca=
+use industries love it but also because last year, <a href=3D"https://rn619=
+dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.forbes.com%2Fsites%2Ftimtrea=
+dgold%2F2025%2F07%2F15%2Fsilver-might-be-benefiting-from-russian-central-ba=
+nk-buying%2F/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000=
+/MoEaeqBHTz8Eg6o3-x4J7CU6qH0=3D450" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>Russia</u></a> eve=
+n said it plans to add silver to its State Reserve Fund for the first time.=
+ As a result, silver prices have jumped nearly <a href=3D"https://rn619dmj.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fsilverprice.org%2Fsilver-price-chart=
+.html/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/wuo7Ol=
+ujbTxJHwXrhh_vtIrXF0s=3D450" style=3D"-webkit-text-decoration:none; color:#=
+299FF2; font-weight:500; text-decoration:none"><u>39%</u></a> in the last s=
+ix months, much more than double gold=E2=80=99s 18% gain.</p><figure class=
+=3D"kg-card kg-image-card"><img src=3D"https://cdn.finshots.app/images/2025=
+/10/Silver-Price-Trend-01-1.jpg" class=3D"kg-image" alt=3D"" loading=3D"laz=
+y" width=3D"2250" height=3D"auto" style=3D"display:block; height:auto; marg=
+in:1.5em auto; max-width:700px"></figure><p>But even with that price rise, =
+silver is still the poor man=E2=80=99s gold. And that=E2=80=99s exactly why=
+ the RBI wants to prevent banks from overloading their loan books with silv=
+er alone. One big crash in silver prices and things could go south very qui=
+ckly. And this ratio is simply a risk shield.</p><p>What it also does is op=
+en up formal credit access to millions of people who own silver but not gol=
+d. A <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww=
+.gold.org%2Fgoldhub%2Fresearch%2Fjewellery-demand-and-trade-india-gold-mark=
+et-series/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/N_=
+pS35LBoX12Njbi05dTH7a77nY=3D450" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none"><u>2019 World Gold Counc=
+il</u></a> survey found that while 60% of Indian women owned gold jewellery=
+, a close 57% owned silver jewellery. That gap is marginal and it also mean=
+s that silver is sitting in cupboards across the country =E2=80=94 idle, un=
+used and earning nothing.</p><p>But now, thanks to standardised rules, peop=
+le can finally use it as collateral to raise funds when needed.</p><p>And t=
+here=E2=80=99s more good news for borrowers. For loans up to =E2=82=B92.5 l=
+akh, lenders won=E2=80=99t ask for a detailed credit history. That makes it=
+ incredibly useful for people who are new to formal borrowing like farmers,=
+ small shop owners, gig workers, household businesses or anyone who needs q=
+uick money without complicated paperwork. These small loans can even help b=
+orrowers build a credit score, making future loans easier.</p><p>So yeah, i=
+f you=E2=80=99ve heard the recent rumour that the RBI has suddenly allowed =
+silver-backed loans, we hope this story cleared things up. Silver backed lo=
+ans already existed. What the RBI has done now, is bring order to the chaos=
+. It has standardised silver lending by setting rules, removed confusion an=
+d protected both banks and borrowers.</p><p>And that means silver finally h=
+as a formal seat at the lending table. And for millions of Indians, that co=
+uld change everything.</p><p>Until next time=E2=80=A6</p><p><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">If this story cleared the air around all=
+ the confusing things you=E2=80=99ve read on the internet about silver-back=
+ed loans, then share it with your friends, family or even strangers on </em=
+><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.wha=
+tsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%2520the%2520recent%2520bu=
+zz%2520about%2520the%2520RBI%2520formalising%2520silver%2520backed%2520loan=
+s.%2520https%253A%252F%252Fditto.sh%252F4gx1j4/1/0100019a2e0d0aa3-280304dd-=
+b346-48f4-ade2-eb6df48ec133-000000/Vn_pjt2x5sBGTAZtSdwTZBaLUK0=3D450" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, </em><a href=3D"ht=
+tps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fsh=
+areArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2F3lwh3r/1/0100019a2e=
+0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/Yn0bA8PJLE2q800bUFcSm19Y=
+FUU=3D450" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weigh=
+t:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%=
+))">LinkedIn</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> or =
+</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwi=
+tter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fykofvk%26via=3Dfin=
+shots%26text=3DAn%2520explainer%2520on%2520the%2520recent%2520buzz%2520abou=
+t%2520the%2520RBI%2520formalising%2520silver%2520backed%2520loans./1/010001=
+9a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/q74SLaGEIRVIWAbZPcVD=
+9C1gdW4=3D450" style=3D"-webkit-text-decoration:none; color:#299FF2; font-w=
+eight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l=
+(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">, so no=
+ one stays misinformed. And tell them to </em><a href=3D"https://rn619dmj.r=
+.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2F%3Futm_source=3Dfinshot=
+s%26utm_medium=3Dnewsletter%23subscribe/1/0100019a2e0d0aa3-280304dd-b346-48=
+f4-ade2-eb6df48ec133-000000/4ykPo9rCQeaX7mV3bxdzMjXRxXI=3D450" style=3D"-we=
+bkit-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:=
+none"><em style=3D"color:color(var(--darkgrey) l(-5%))">subscribe to Finsho=
+ts</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> too!</em></p>=
+<hr style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:=
+1px; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" =
+width=3D"100%"><h3 id=3D"did-you-know-nearly-half-of-indians-are-unaware-of=
+-term-insurance-and-its-benefits-are-you-among-them" style=3D"font-size:26p=
+x; font-weight:700; margin:0.5em 0 0.2em">Did you know? Nearly half of Indi=
+ans are unaware of term insurance and its benefits.<br><br>Are you among th=
+em?</h3><p>If yes, don=E2=80=99t wait until it=E2=80=99s too late.</p><p>Te=
+rm insurance is one of the most affordable and smartest steps you can take =
+for your family=E2=80=99s financial health. It ensures they do not face a f=
+inancial burden if something happens to you.</p><p>Ditto=E2=80=99s IRDAI-Ce=
+rtified advisors can guide you to the right plan.=C2=A0<a href=3D"https://r=
+n619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F9hytoh%3Fref=3Dfi=
+nshots.in/1/0100019a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/2H=
+o8uEul5u91kvPQx35Cu8cX3CY=3D450" rel=3D"noreferrer" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">Book =
+a FREE 30-minute consultation</a>=C2=A0and find what coverage suits your ne=
+eds.</p><p>We promise: No spam, only honest advice!</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019a2e0d0aa3-280304dd-b346-48f4-ad=
+e2-eb6df48ec133-000000/tRa0JUSyUfIIyMwWhtxj0Aqw2aQ=3D450" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019a2e0d0aa3-280304dd-b346-48f=
+4-ade2-eb6df48ec133-000000/w38g4E9xValESZDpIyqgHpgbR2s=3D450" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019a2e=
+0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/MYbc6CbL2RDxH9-HQMkHa9mj=
+_8Y=3D450" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F18bcb160-a4a0-4d32-9c68-0abf02939bc7%2F/1/010001=
+9a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/pgBfBu63rMMuvxhja-GV=
+9a0xcD0=3D450" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9a2e0d0aa3-280304dd-b346-48f4-ade2-eb6df48ec133-000000/t3upizuTEonXD7Y_oP_x=
+hwrA2tI=3D450" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============2699401714750974828==--

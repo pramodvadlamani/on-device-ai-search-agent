@@ -1,0 +1,633 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:d526:b0:1ce:d89e:f2a5 with SMTP id ih38csp307626pzb;
+        Thu, 5 Dec 2024 19:38:27 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IHO2iEqiq4X0a9hRY9BFcEKWk8T1V2LtU4yj96PpDsvFQf3aLj+qVGxs7808NVqec4yk2Pz
+X-Received: by 2002:a05:620a:2943:b0:7b1:45ac:86b4 with SMTP id af79cd13be357-7b6bcadddcbmr276074585a.21.1733456307094;
+        Thu, 05 Dec 2024 19:38:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1733456307; cv=none;
+        d=google.com; s=arc-20240605;
+        b=R60MiIbkUfo2OSJdwUUAGZYt+oMA/2rq+GJL3vxY/HpAPEqtd8PhznZc3xAQiVaq5v
+         FZn/BwrdBe99fVTkN8rDsbJS9/TH0fEMzybxki+0GbD/2rNAbUvNHQklh6TF0tN5S6BI
+         0qUPDye0eOXsnAr8I2lOmKt5fwaDJtidrkf4ETmK8T67uj+q8gwHOAxfer1J5e/nbPS0
+         LltN7cNeV7ffoP4aJxc4IqtmxZHxsJPioub2lMljWgphuEpVOCuOrtSl8ajSfPhnkUi+
+         B9V8zj1MYGfA3weJiCZ5FgSCfbfJ/B+awhxtiTXUBrhjmQu+ihPC90YUq0M2ksp2kbDO
+         gjGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=cq5+9ixh8Yz/Qmnej+2VS0ZFBYOugaiDeGbIeTyFDv4=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=bfHXWiz0BYSpdRwC/Cyf05bcIln2aE9Z4a8V27EFo4ACCVAvl1e8STR4Rqb2nOU8+P
+         fcruS8DrYtJ+CKW/JBZbIni2I+HNeRncgiC2vam94J3v80AuOZslH+yVs1xv/NuKFXea
+         AZI3Z0THdMY7qDnF0oS6c4aYlExwceIgPZ9tgZ8lHnNhlUNbSt5geMkwetuyTt+Q2aHj
+         upojFJG45l+jZG3gNWtkz9l35gFb+NUcWk7qYM4aRZXvqpxi7O7ZwVXyZASk0GBwuYe8
+         lIg2YZw+8Nw8Eq5rH4t9vy3+D/pjygWBjpRnKXOP2gLmtMcshcxYw2yUedOEFKsoe6RV
+         W1lg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Kw17CluS;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=eJm6t+eH;
+       spf=pass (google.com: domain of 010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@mailer.finshots.in
+Return-Path: <010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-4672986bb66si39107331cf.725.2024.12.05.19.38.26
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 05 Dec 2024 19:38:27 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=Kw17CluS;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=eJm6t+eH;
+       spf=pass (google.com: domain of 010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1733456306;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=26rmQ8X3Fxu5vM1R6Wf9CvQq1ZqAdkzcd3mxFzdcpg8=;
+	b=Kw17CluSAFoINMyFle4NtJo3XC7MDc62JPE82C6KJ5hoGNKVRpFX0jYN4LZMBwvP
+	r+9edwHmVh9ebdh78wQejMRfjey0mTLUK0UGONRRH2cOIq8PZEuMvWUTpqMs+hRoTrJ
+	sKS2qhOf1oNXVLsLk3R5GTxM5GQiENUZwHxJr/yE=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1733456306;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=26rmQ8X3Fxu5vM1R6Wf9CvQq1ZqAdkzcd3mxFzdcpg8=;
+	b=eJm6t+eHmoljc7X0lnGRGfA6JAz5rS3MxBpT+t6fFs5Yh6RAwDb48MuM9Tq2OOJG
+	NljipYwR/j2jspi5Z2wc+LZLv6zdQWcoLYISFv6RalFppLlMt83Alv0kuJdZ/gskIZO
+	6CYUKUlwkLoF0f3VNK74HGxZop4XSUQ8g5aO5wUo=
+Content-Type: multipart/alternative;
+ boundary="===============4905932035347023400=="
+MIME-Version: 1.0
+Subject: Are MUDRA loans failing banks and the government?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Fri, 6 Dec 2024 03:38:26 +0000
+Message-ID: <010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.12.06-23.251.230.210
+
+--===============4905932035347023400==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we tell you what’s holding MUDRA loans back.
+
+
+--------------------------------------------------------------------------------
+
+The Story
+We last talked about MUDRA loans
+[https://finshots.in/archive/a-dummys-guide-to-mudra-loans/] a while ago, but
+let’s get everyone on the same page with a quick refresher.
+
+The Micro Units Development and Refinance Agency (MUDRA) scheme was launched in
+2015 with much fanfare. It was meant to be a panacea for India’s small
+entrepreneurs, the mom-and-pop stores, the small-time traders and the street
+vendors. The scheme’s goal was simple ― provide collateral-free loans to the
+underserved. Loans that would help tiny businesses flourish and boost the
+economy from the grassroots level.
+
+And it seemed like a good plan. It aligned well with the government’s goal of
+fostering financial inclusion, entrepreneurship and generating employment.
+
+These loans were categorized into three types – Shishu (loans up to ₹50,000),
+Kishore (₹50,000 to ₹5 lakhs) and Tarun (₹5 lakhs to ₹10 lakhs), each offering
+different levels of financial assistance.
+
+What has changed since then?
+
+Well, a few things but nothing much, really.
+
+MUDRA loans are definitely getting traction. Disbursements have risen from ₹3.3
+lakh crores
+[https://www.mudra.org.in/Default/DownloadFile/Annual-Report-2022-23.pdf] in
+FY22 to about ₹4.5 lakh crores in FY23. The number of accounts receiving these
+loans has also increased by 15%, reaching 6.2 crore. So yeah, people are getting
+the funds they need.
+
+But these loans are causing headaches for banks, especially public sector banks
+(PSBs) and regional rural banks, who have been disbursing a large chunk of these
+loans. By October 2024, most PSBs had disbursed only 42%
+[https://www.business-standard.com/industry/banking/psbs-at-only-42-of-fy25-mudra-disbursement-target-by-october-end-124120200806_1.html] 
+of their MUDRA loan targets for FY25. That’s a huge shortfall considering the
+government’s ₹2.3 lakh crore disbursement goal.
+
+And that begs the question – what’s wrong here?
+
+First, there’s the classification issue. Most MUDRA loans fall under the
+microfinance category, which is in quite a pickle. Non-Performing Assets (NPAs)
+are on the rise, and profits are declining. For context, in the first half of
+FY24, gross NPAs rose by 32%
+[https://www.cnbctv18.com/business/finance/microfinance-industry-sector-stress-npa-rise-loan-defaults-new-rules-19515797.htm]
+, compared to a 32% fall the year before. That’s a lot of loans not being repaid
+on time.
+
+And it might be scaring the banks simply because the microfinance model works on
+trust, and MUDRA loans don’t have collateral backing them up. As that trust
+begins to wobble, the consequences can be dire, with rising NPAs leaving banks
+holding the bag.
+
+Another issue is the government’s recent move to increase the upper limit for
+MUDRA loans from ₹10 lakhs to ₹20 lakhs in the Tarun (now TarunPlus) category.
+While this is great for small entrepreneurs needing more capital, it’s a
+different story for banks, who take on more risk. And given their past
+challenges with defaults, banks are understandably hesitant.
+
+Fraud is another big problem. The easy, collateral-free money has attracted
+dishonest individuals. There have been cases of loans taken for ghost businesses
+or misused for personal gains. The RBI has even stepped in, debarring some
+microfinance companies, and cracking down on “evergreening”, where new loans are
+used to pay off old ones, giving the illusion that everything’s fine even when
+it’s not.
+
+So, banks are in a tricky position. On one hand, they have government-set
+targets to meet. On the other, they have shareholders to answer to and balance
+sheets to keep healthy.
+
+At this point, you’re probably wondering ― why do these concerning situations
+occur in microfinancing in the first place?
+
+Look, the microfinance model relies on group lending, where members share
+responsibility for each other’s loans to promote financial inclusion, especially
+in rural areas. But when the community faces challenges, like a poor harvest or
+economic downturn, defaults are inevitable. And since these loans are unsecured,
+lenders have no collateral to recover.
+
+This causes a ripple effect. Microfinance companies struggle, banks take a hit
+and genuine borrowers find it harder to access credit.
+
+Maybe that explains why the MSME sector pointed out to the RBI that around 300
+loan cases
+[https://www.freepressjournal.in/indore/industrialists-of-msme-sector-presented-their-demands-in-a-town-hall-meeting-organised-by-rbi]
+, including MUDRA loans, are pending at banks, preventing entrepreneurs from
+accessing much-needed funds.
+
+So, what’s the way out for MUDRA loans, you ask?
+
+Well, banks are taking notice of these backlogs. And their first suggestion is
+to reduce the targets
+[https://economictimes.indiatimes.com/industry/banking/finance/banking/private-banks-seek-reduction-in-mudra-targets/articleshow/115538616.cms] 
+set by the government for MUDRA loans. After all, with lower targets, comes
+lower disbursements, and consequently fewer defaults, yes?
+
+Sure. But here’s the thing. The TarunPlus scheme is moving in the opposite
+direction. The increasing loan limits could mean bigger loans to be disbursed
+and eventually higher targets for lenders. So, pushing banks to meet
+disbursement goals without considering the challenges they face might prove
+counterproductive. It leads to poor lending practices and ultimately, higher
+NPAs.
+
+Another suggestion that comes from Finance Minister, Nirmala Sitharaman is
+looking for better credit risk assessment models. One such model is 
+cash-flow-based
+[https://economictimes.indiatimes.com/industry/banking/finance/banking/private-banks-seek-reduction-in-mudra-targets/articleshow/115538616.cms] 
+lending, which essentially means rolling out loans based on the borrower’s
+income cash flows.
+
+A somewhat similar suggestion came from a senior official from the largest PSU
+lender SBI
+[https://www.business-standard.com/finance/news/customer-connect-can-help-avert-mudra-loan-crisis-says-sbi-dy-md-124101701233_1.html] 
+as well — banks need to connect with borrowers at the grassroots level. This
+means improving financial literacy among borrowers, helping them understand how
+bank loans, interest and repayments work.
+
+These are solid suggestions, but they don’t hold up great when targets for loans
+are high and the processing is too easy. In fact, as an article from The Wire
+[https://thewire.in/banking/why-is-the-rbi-supporting-wilful-defaulters-at-the-cost-of-middle-class-depositors] 
+puts it:
+
+> The finance minister has been giving targets to the government-owned banks which
+are also forced to lend to non-banking finance companies for on-lending and
+co-lending. In many places, the ruling party cadres tell the borrowers that this
+is a gift and not to be repaid. So, NPAs are increasing and banks are writing
+off 25% and claiming 75% from the Credit Guarantee Fund. But the borrower’s
+CIBIL score gets affected. Most of them are wilful defaulters. Now they can pay
+a little, clear the CIBIL score, and borrow again.
+This essentially means that the government sets loan targets for banks, pushing
+them to lend quickly, sometimes without enough checks. Banks also end up lending
+to non-banking finance companies (NBFCs) to indirectly reach more borrowers.
+Some borrowers are even told by political leaders that they don’t need to repay,
+leading to confusion and more unpaid loans (NPAs). When these loans default,
+banks use a system called the Credit Guarantee Fund to recover their money,
+writing off 25% of the loan and claiming 75% from the fund. However, the
+borrower’s credit score (CIBIL score) still gets affected. Many borrowers who
+intentionally don’t repay (willful defaulters) can game the system. They pay off
+just enough to clear their credit score, then take out new loans, continuing the
+cycle of defaults.
+
+And that’s how the banks and the loans end up in the same soup again.
+
+Nevertheless, the cat is out of the bag, and both governments as well as banks
+know what’s going on with these loans. After all, they’ve disbursed over 49
+crore [https://www.mudra.org.in/] loans worth ₹29,700 crores since the scheme’s
+inception in 2015.
+
+And there’s improvement
+[https://economictimes.indiatimes.com/industry/banking/finance/banking/public-sector-banks-npas-on-mudra-loans-fall-to-3-4-pc-in-2023-24-sitharaman/articleshow/112285672.cms] 
+on the NPA front too, which has declined from 4.7% in FY21 to 3.4% in FY23 for
+MUDRA loans.
+
+So yeah, banks have been on a learning curve. They’re tightening processes and
+trying to improve their performance. The government and the RBI are stepping in
+to provide guidance and oversight too. And who knows, with some promising tweaks
+and improvements, we might just get MUDRA loans back on track. What do you
+think?
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20on%20what's%20holding%20MUDRA%20loans%20back.%20https%3A%2F%2Fditto.sh%2Fni92hr]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/f1na6c] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/oozfxg&via=finshots&text=An%20explainer%20on%20what's%20holding%20MUDRA%20loans%20back.]
+.
+
+📢Finshots has a new WhatsApp Channel!
+
+Want the sharpest analysis of all financial news without the jargon? Finshots is
+the place to be! Click here to join
+[https://whatsapp.com/channel/0029Vat1Bln7NoZwd12jJJ0p].
+
+
+--------------------------------------------------------------------------------
+
+🚨ATTENTION: FINSHOTS FAMILY
+We’re hosting a FREE webinar on one of the most important financial topics —
+LIFE INSURANCE.
+
+What will it cover?
+
+ * Planning Life Insurance in your 20s and 30s
+ * Endowment Plans vs ULIPs vs Term Insurance: Which works best?
+ * Why it’s smarter to take Term Life Insurance early
+ * Getting married or having kids soon? Discover how you can protect your loved
+   ones!
+
+LIMITED SLOTS AVAILABLE! Click here to Register Now [https://lu.ma/8x4tclbi].
+--===============4905932035347023400==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+39a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/n6szGZno3m5yqP_XAynSm=
+D2HXls=3D403"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">Are MUDRA loans failing banks and the government?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/12/Mudra-Loan.=
+jpg" alt=3D"Are MUDRA loans failing banks and the government? | Finshots Da=
+ily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we tell you what=E2=80=99s hol=
+ding MUDRA loans back.</em></p><!--kg-card-begin: hr--><hr style=3D"border:=
+0; border-top:1px solid #e3e9ed; display:block; height:1px; padding:0; posi=
+tion:relative; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--k=
+g-card-end: hr--><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:=
+700; margin:0.5em 0 0.2em">The Story</h3><p>We last talked about<a href=3D"=
+https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ffinshots.in%2Farchi=
+ve%2Fa-dummys-guide-to-mudra-loans%2F/1/010001939a0c2101-b6dababc-532c-4063=
+-a2e7-6de321be57d7-000000/sZWB8E2OlRjNLOBga4aDh3mqmTA=3D403" style=3D"-webk=
+it-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:no=
+ne"> MUDRA loans</a> a while ago, but let=E2=80=99s get everyone on the sam=
+e page with a quick refresher.</p><p>The Micro Units Development and Refina=
+nce Agency (MUDRA) scheme was launched in 2015 with much fanfare. It was me=
+ant to be a panacea for India=E2=80=99s small entrepreneurs, the mom-and-po=
+p stores, the small-time traders and the street vendors. The scheme=E2=80=
+=99s goal was simple =E2=80=95 provide collateral-free loans to the underse=
+rved. Loans that would help tiny businesses flourish and boost the economy =
+from the grassroots level.</p><p>And it seemed like a good plan. It aligned=
+ well with the government=E2=80=99s goal of fostering financial inclusion, =
+entrepreneurship and generating employment.</p><p>These loans were categori=
+zed into three types =E2=80=93 Shishu (loans up to =E2=82=B950,000), Kishor=
+e (=E2=82=B950,000 to =E2=82=B95 lakhs) and Tarun (=E2=82=B95 lakhs to =E2=
+=82=B910 lakhs), each offering different levels of financial assistance.</p=
+><p>What has changed since then?</p><p>Well, a few things but nothing much,=
+ really.</p><p>MUDRA loans are definitely getting traction. Disbursements h=
+ave risen from <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fwww.mudra.org.in%2FDefault%2FDownloadFile%2FAnnual-Report-2022-23.pd=
+f/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/Sldl_5MSFT=
+ZDYs_K87wem9_1jtg=3D403" style=3D"-webkit-text-decoration:none; color:#299F=
+F2; font-weight:500; text-decoration:none">=E2=82=B93.3 lakh crores</a> in =
+FY22 to about =E2=82=B94.5 lakh crores in FY23. The number of accounts rece=
+iving these loans has also increased by 15%, reaching 6.2 crore. So yeah, p=
+eople are getting the funds they need.</p><p>But these loans are causing he=
+adaches for banks, especially public sector banks (PSBs) and regional rural=
+ banks, who have been disbursing a large chunk of these loans. By October 2=
+024, most PSBs had disbursed only <a href=3D"https://bn9wksbn.r.us-east-1.a=
+wstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Findustry%2Fbanking%2F=
+psbs-at-only-42-of-fy25-mudra-disbursement-target-by-october-end-1241202008=
+06_1.html/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/wx=
+iyrCRqMHazdl7fuhbMijyvZvc=3D403" style=3D"-webkit-text-decoration:none; col=
+or:#299FF2; font-weight:500; text-decoration:none">42%</a> of their MUDRA l=
+oan targets for FY25. That=E2=80=99s a huge shortfall considering the gover=
+nment=E2=80=99s =E2=82=B92.3 lakh crore disbursement goal.</p><p>And that b=
+egs the question =E2=80=93 what=E2=80=99s wrong here?</p><p>First, there=E2=
+=80=99s the classification issue. Most MUDRA loans fall under the microfina=
+nce category, which is in quite a pickle. Non-Performing Assets (NPAs) are =
+on the rise, and profits are declining. For context, in the first half of F=
+Y24, gross NPAs <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.cnbctv18.com%2Fbusiness%2Ffinance%2Fmicrofinance-industry-secto=
+r-stress-npa-rise-loan-defaults-new-rules-19515797.htm/1/010001939a0c2101-b=
+6dababc-532c-4063-a2e7-6de321be57d7-000000/bQC4cbzuErADeWF_dsi6jS8rvOs=3D40=
+3" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; t=
+ext-decoration:none">rose by 32%</a>, compared to a 32% fall the year befor=
+e. That=E2=80=99s a lot of loans not being repaid on time.</p><p>And it mig=
+ht be scaring the banks simply because the microfinance model works on trus=
+t, and MUDRA loans don=E2=80=99t have collateral backing them up. As that t=
+rust begins to wobble, the consequences can be dire, with rising NPAs leavi=
+ng banks holding the bag.</p><p>Another issue is the government=E2=80=99s r=
+ecent move to increase the upper limit for MUDRA loans from =E2=82=B910 lak=
+hs to =E2=82=B920 lakhs in the Tarun (now TarunPlus) category. While this i=
+s great for small entrepreneurs needing more capital, it=E2=80=99s a differ=
+ent story for banks, who take on more risk. And given their past challenges=
+ with defaults, banks are understandably hesitant.</p><p>Fraud is another b=
+ig problem. The easy, collateral-free money has attracted dishonest individ=
+uals. There have been cases of loans taken for ghost businesses or misused =
+for personal gains. The RBI has even stepped in, debarring some microfinanc=
+e companies, and cracking down on =E2=80=9Cevergreening=E2=80=9D, where new=
+ loans are used to pay off old ones, giving the illusion that everything=E2=
+=80=99s fine even when it=E2=80=99s not.</p><p>So, banks are in a tricky po=
+sition. On one hand, they have government-set targets to meet. On the other=
+, they have shareholders to answer to and balance sheets to keep healthy.</=
+p><p>At this point, you=E2=80=99re probably wondering =E2=80=95 why do thes=
+e concerning situations occur in microfinancing in the first place?</p><p>L=
+ook, the microfinance model relies on group lending, where members share re=
+sponsibility for each other=E2=80=99s loans to promote financial inclusion,=
+ especially in rural areas. But when the community faces challenges, like a=
+ poor harvest or economic downturn, defaults are inevitable. And since thes=
+e loans are unsecured, lenders have no collateral to recover.</p><p>This ca=
+uses a ripple effect. Microfinance companies struggle, banks take a hit and=
+ genuine borrowers find it harder to access credit.</p><p>Maybe that explai=
+ns why the MSME sector pointed out to the RBI that <a href=3D"https://bn9wk=
+sbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.freepressjournal.in%2Findore=
+%2Findustrialists-of-msme-sector-presented-their-demands-in-a-town-hall-mee=
+ting-organised-by-rbi/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57=
+d7-000000/fYbNBP-B53wlEBA4gy2zzEzOSWk=3D403" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">around 300 l=
+oan cases</a>, including MUDRA loans, are pending at banks, preventing entr=
+epreneurs from accessing much-needed funds.</p><p>So, what=E2=80=99s the wa=
+y out for MUDRA loans, you ask?</p><p>Well, banks are taking notice of thes=
+e backlogs. And their first suggestion is to <a href=3D"https://bn9wksbn.r.=
+us-east-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustr=
+y%2Fbanking%2Ffinance%2Fbanking%2Fprivate-banks-seek-reduction-in-mudra-tar=
+gets%2Farticleshow%2F115538616.cms/1/010001939a0c2101-b6dababc-532c-4063-a2=
+e7-6de321be57d7-000000/mxsZJlYxkW-OOEiEuyqOIW0yOYc=3D403" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+>reduce the targets</a> set by the government for MUDRA loans. After all, w=
+ith lower targets, comes lower disbursements, and consequently fewer defaul=
+ts, yes?</p><p>Sure. But here=E2=80=99s the thing. The TarunPlus scheme is =
+moving in the opposite direction. The increasing loan limits could mean big=
+ger loans to be disbursed and eventually higher targets for lenders. So, pu=
+shing banks to meet disbursement goals without considering the challenges t=
+hey face might prove counterproductive. It leads to poor lending practices =
+and ultimately, higher NPAs.</p><p>Another suggestion that comes from Finan=
+ce Minister, Nirmala Sitharaman is looking for better credit risk assessmen=
+t models. One such model is <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fbanking%2Ffin=
+ance%2Fbanking%2Fprivate-banks-seek-reduction-in-mudra-targets%2Farticlesho=
+w%2F115538616.cms/2/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-0=
+00000/CaIP6XGl6Mb8YlxmoMJNx8n0tk0=3D403" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">cash-flow-based<=
+/a> lending, which essentially means rolling out loans based on the borrowe=
+r=E2=80=99s income cash flows.</p><p>A somewhat similar suggestion came fro=
+m a senior official from the largest PSU lender<a href=3D"https://bn9wksbn.=
+r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Ffinance%=
+2Fnews%2Fcustomer-connect-can-help-avert-mudra-loan-crisis-says-sbi-dy-md-1=
+24101701233_1.html/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-=
+000000/j7FaBR6V2GVESNyhMiAUgbmSxHs=3D403" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"> SBI</a> as wel=
+l =E2=80=94 banks need to connect with borrowers at the grassroots level. T=
+his means improving financial literacy among borrowers, helping them unders=
+tand how bank loans, interest and repayments work.</p><p>These are solid su=
+ggestions, but they don=E2=80=99t hold up great when targets for loans are =
+high and the processing is too easy. In fact, as an article from <a href=3D=
+"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fthewire.in%2Fbanki=
+ng%2Fwhy-is-the-rbi-supporting-wilful-defaulters-at-the-cost-of-middle-clas=
+s-depositors/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000=
+/gkqcQ6SU7JuzdrE4zoAJ-AjUAJY=3D403" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><em>The Wire</em></a>=
+ puts it:</p><blockquote style=3D"border-left:#3eb0ef 3px solid; margin:0 0=
+ 1.5em; padding:0 1.5em"><em>The finance minister has been giving targets t=
+o the government-owned banks which are also forced to lend to non-banking f=
+inance companies for on-lending and co-lending. In many places, the ruling =
+party cadres tell the borrowers that this is a gift and not to be repaid. S=
+o, NPAs are increasing and banks are writing off 25% and claiming 75% from =
+the Credit Guarantee Fund. But the borrower=E2=80=99s CIBIL score gets affe=
+cted. Most of them are wilful defaulters. Now they can pay a little, clear =
+the CIBIL score, and borrow again.</em></blockquote><p>This essentially mea=
+ns that the government sets loan targets for banks, pushing them to lend qu=
+ickly, sometimes without enough checks. Banks also end up lending to non-ba=
+nking finance companies (NBFCs) to indirectly reach more borrowers. Some bo=
+rrowers are even told by political leaders that they don=E2=80=99t need to =
+repay, leading to confusion and more unpaid loans (NPAs). When these loans =
+default, banks use a system called the Credit Guarantee Fund to recover the=
+ir money, writing off 25% of the loan and claiming 75% from the fund. Howev=
+er, the borrower=E2=80=99s credit score (CIBIL score) still gets affected. =
+Many borrowers who intentionally don=E2=80=99t repay (willful defaulters) c=
+an game the system. They pay off just enough to clear their credit score, t=
+hen take out new loans, continuing the cycle of defaults.</p><p>And that=E2=
+=80=99s how the banks and the loans end up in the same soup again.</p><p>Ne=
+vertheless, the cat is out of the bag, and both governments as well as bank=
+s know what=E2=80=99s going on with these loans. After all, they=E2=80=99ve=
+ disbursed over <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/http=
+s:%2F%2Fwww.mudra.org.in%2F/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de3=
+21be57d7-000000/Q_438ebDSxj0QHpRsdG3cqNndK4=3D403" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none">49 cro=
+re</a> loans worth =E2=82=B929,700 crores since the scheme=E2=80=99s incept=
+ion in 2015.</p><p>And there=E2=80=99s<a href=3D"https://bn9wksbn.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Feconomictimes.indiatimes.com%2Findustry%2Fban=
+king%2Ffinance%2Fbanking%2Fpublic-sector-banks-npas-on-mudra-loans-fall-to-=
+3-4-pc-in-2023-24-sitharaman%2Farticleshow%2F112285672.cms/1/010001939a0c21=
+01-b6dababc-532c-4063-a2e7-6de321be57d7-000000/zeTFvldOVac74osLNvEYUrRqXMg=
+=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"> improvement</a> on the NPA front too, which has =
+declined from 4.7% in FY21 to 3.4% in FY23 for MUDRA loans.</p><p>So yeah, =
+banks have been on a learning curve. They=E2=80=99re tightening processes a=
+nd trying to improve their performance. The government and the RBI are step=
+ping in to provide guidance and oversight too. And who knows, with some pro=
+mising tweaks and improvements, we might just get MUDRA loans back on track=
+. What do you think?</p><p>Until then=E2=80=A6</p><p><em>Don=E2=80=99t forg=
+et to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520on%=
+2520what's%2520holding%2520MUDRA%2520loans%2520back.%2520https%253A%252F%25=
+2Fditto.sh%252Fni92hr/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57=
+d7-000000/UW5yypJqBpQs8KWieiBm5eETsD4=3D403" style=3D"-webkit-text-decorati=
+on:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsApp</a>=
+, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.li=
+nkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Ff1na=
+6c/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/dyPQqNes7=
+7Jm8YcAPeYE57NK8AU=3D403" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=3D"htt=
+ps://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2=
+Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Foozfxg%26via=3Dfinshots%26text=3DAn%2=
+520explainer%2520on%2520what's%2520holding%2520MUDRA%2520loans%2520back./1/=
+010001939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/Rdyk8pW25NCbtU=
+2pzhP3cHuc3bs=3D403" style=3D"-webkit-text-decoration:none; color:#299FF2; =
+font-weight:500; text-decoration:none">X</a>.</em></p><p>=F0=9F=93=A2Finsho=
+ts has a new WhatsApp Channel!</p><p>Want the sharpest analysis of all fina=
+ncial news without the jargon? Finshots is the place to be! <a href=3D"http=
+s://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwhatsapp.com%2Fchannel%=
+2F0029Vat1Bln7NoZwd12jJJ0p/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de32=
+1be57d7-000000/3_tZ0VwRYxIvbqfeUdoBD7pYWwM=3D403" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">Click h=
+ere to join</a>.</p><!--kg-card-begin: hr--><hr style=3D"border:0; border-t=
+op:1px solid #e3e9ed; display:block; height:1px; padding:0; position:relati=
+ve; width:100%; margin:20px 0" height=3D"1" width=3D"100%"><!--kg-card-end:=
+ hr--><h3 id=3D"-attention-finshots-family" style=3D"font-size:26px; font-w=
+eight:700; margin:0.5em 0 0.2em">=F0=9F=9A=A8ATTENTION: FINSHOTS FAMILY</h3=
+><!--kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img sr=
+c=3D"https://cdn.finshots.app/images/2024/12/Term-Session---08-Dec.jpg" cla=
+ss=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; max=
+-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>We=E2=80=
+=99re hosting a FREE webinar on one of the most important financial topics =
+=E2=80=94 LIFE INSURANCE.</p><p>What will it cover?</p><ul><li style=3D"mar=
+gin-top:0">Planning Life Insurance in your 20s and 30s</li><li>Endowment Pl=
+ans vs ULIPs vs Term Insurance: Which works best?</li><li>Why it=E2=80=99s =
+smarter to take Term Life Insurance early</li><li>Getting married or having=
+ kids soon? Discover how you can protect your loved ones!</li></ul><p>LIMIT=
+ED SLOTS AVAILABLE! <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Flu.ma%2F8x4tclbi/1/010001939a0c2101-b6dababc-532c-4063-a2e7-6de=
+321be57d7-000000/uIcCu1UPJnklgaWMW3Gv8EsaDQk=3D403" style=3D"-webkit-text-d=
+ecoration:none; color:#299FF2; font-weight:500; text-decoration:none">Click=
+ here to Register Now</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001939a0c2101-b6dababc-532c-4063-a2=
+e7-6de321be57d7-000000/8ja5BVmSS0_Tx0L0BCSBuFv6EFo=3D403" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001939a0c2101-b6dababc-532c-406=
+3-a2e7-6de321be57d7-000000/LKFsYv8ptrE4hUFsDWdueHRwFWY=3D403" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001939a=
+0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/yqfGi1e_YzDcg7cGO6CI9bMA=
+2J0=3D403" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F97c25a6e-cf68-40e3-b460-f138f17d87fa%2F/1/010001=
+939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/v4hWbVYix-7BeqnXA55X=
+VdrzTNo=3D403" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+939a0c2101-b6dababc-532c-4063-a2e7-6de321be57d7-000000/P4ttYapjyzCFb7qR3z4Y=
+hgJv8RM=3D403" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============4905932035347023400==--

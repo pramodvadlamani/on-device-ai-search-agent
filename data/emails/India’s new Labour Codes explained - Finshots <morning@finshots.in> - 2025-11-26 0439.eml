@@ -1,0 +1,523 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:2590:b0:345:6476:1a15 with SMTP id k16csp1738215pzd;
+        Tue, 25 Nov 2025 19:39:12 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IH0XF0Vq349ObkiXlrkLM9R+reMFx3KopRr6IcXRw8Skzax1MqG5OtPRYi3B5ddBis0FJCz
+X-Received: by 2002:a05:6214:20ee:b0:882:49f4:da25 with SMTP id 6a1803df08f44-8847c526e31mr274819396d6.39.1764128352141;
+        Tue, 25 Nov 2025 19:39:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1764128352; cv=none;
+        d=google.com; s=arc-20240605;
+        b=PTO82hF59dOHlSry5i2+EN+M3DLDJOc/H4Fuajd4agzM5nMBvhTEZp8IAXLntMeY01
+         P4a6w6odmSIx61rQWIm1mhTNHPnurgg+aao86YUTXQZ9Pwb37Cy/dEBvRFwP3ghu55du
+         mO/c+l3f5EOvSzOhmBvwMOy84iatusIov8LsSvd0hx2P/P3ZLL5Bc/Ircz0fJPRTCbxY
+         NQoC9Nu+Mt/z4UeX22CSIKNFkur5cfcViSBhc+HhAJAzSzF2fvL2sjKXpSp1HCoHRf8H
+         xfEGBEtsaUoN6DTFr0qxENMmpzctzGzxmWAv3S/HkNZ2x8BfFank87qfLyIDBfl9fcrA
+         t+nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=KhqIjAqf9yDEj1+Yqo7s+A/CrdaK5lJ8VfCmd1JquRU=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=Ddlt1lb71bw5PoKXIWMPKEzSR+Y2wwd0J4ZvQwe40Zr++yrosJAONAj9gYnOl5lQ/s
+         SDIpPsIMwJQ9B8wSDgWEmi8W1lxCYqFUrg6plv8xmiTwSivjV9u2j1gv/jJ00L845qWw
+         h6UrH61xn02TWYTg7KOxOq2j6wYyIoOHWu6bhgzUY2iDCQ0dM0sroyM+SPiBuSyUvIMB
+         G+mX9SU1t7k6BoAcocMHTWMpj5nDzo6ttS1tKDf9Bh/3L81maXVFOPmDszftjjKkMPtV
+         Nq4DagPjzt6A2Fm5KWqNC8OyOdxQxOfm/pvjD0tPgHlo1IOlDJcS8hmP96vWIZG8sH+U
+         FjJg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=L4aHZ7FB;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=YyWndRe7;
+       spf=pass (google.com: domain of 0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@mailer.finshots.in designates 54.240.8.64 as permitted sender) smtp.mailfrom=0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@mailer.finshots.in
+Return-Path: <0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@mailer.finshots.in>
+Received: from a8-64.smtp-out.amazonses.com (a8-64.smtp-out.amazonses.com. [54.240.8.64])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8846e66f4e3si62117496d6.1435.2025.11.25.19.39.11
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 25 Nov 2025 19:39:12 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@mailer.finshots.in designates 54.240.8.64 as permitted sender) client-ip=54.240.8.64;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=L4aHZ7FB;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=YyWndRe7;
+       spf=pass (google.com: domain of 0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@mailer.finshots.in designates 54.240.8.64 as permitted sender) smtp.mailfrom=0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1764128351;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=YKrhjbZqVJ6aKJAK8mXPGys3cnakqLKqmzghuIK0RMc=;
+	b=L4aHZ7FBPOmIXZB9HWpTmQNMN6dhVd0EHXLbU2navhIMlC9XBUfCsGprAviCIuD9
+	OID+F1ggNtP8RDpAKfiygxBYHpbn2MTRSAHE0mp+puOQGO61BSG+6PSlCwVxXkgaHlL
+	hLWC9C2aP6iEiuKKH+fmdbVY/KAm8BVmY0Yw6XP4=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1764128351;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=YKrhjbZqVJ6aKJAK8mXPGys3cnakqLKqmzghuIK0RMc=;
+	b=YyWndRe7NB/XsDkqohqggMqtZDxXWiCSF0EsvPPzCeL0Y8nInRlVlx4h2AOXuMIM
+	RMJCAC4eFtD9GGio1i6A7IabxKlKZL9AP8HON+NOXR73xz1q2HAaTMc2bBaGdxZ4HBa
+	xqBees6NKRd55qUqcd2bhYUVBRqRdryF39OalAko=
+Content-Type: multipart/alternative;
+ boundary="===============0653748152016903145=="
+MIME-Version: 1.0
+Subject: =?utf-8?q?India=E2=80=99s_new_Labour_Codes_explained?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Wed, 26 Nov 2025 03:39:11 +0000
+Message-ID: <0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.11.26-54.240.8.64
+
+--===============0653748152016903145==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we break down India’s biggest labour reform in 75 years, and what it actually means for your job, your salary, and your employer.
+
+But here’s a quick side note before we begin. Trust Finshots for Finance? You’ll love Ditto for insurance.
+
+Built by the same four friends behind Finshots, Ditto is here to make insurance simple. No spam, only honest advice to help people make smart insurance decisions.
+
+✅Backed by Zerodha
+✅Rated 4.9 on Google (13,000+ reviews)
+✅7 lakh+ customers advised
+
+Click here to talk to an IRDAI-Certified advisor for FREE.
+
+Now on to today’s story.
+
+
+The Story
+
+For decades, India’s labour laws mostly resembled a messy drawer, 29 separate Acts written across different eras, each with its own definitions, authorities, thresholds, and exemptions. Too many registrations, too many inspectors, too many grey areas. Companies struggled to comply, workers struggled to access benefits, and everyone struggled to know which rule applied when.
+
+So the government consolidated those 29 laws into four primary labour codes:
+
+ 1. The Code on Wages,
+ 2. The Industrial Relations Code,
+ 3. The Code on Social Security, and
+ 4. The Occupational Safety, Health and Working Conditions (OSH) Code.
+
+The idea wasn’t to reinvent the wheel. But to take a century’s worth of scattered legislation, strip out contradictions, unify definitions, reduce compliance, and extend coverage to the millions of workers who exist outside formal frameworks. The Second National Commission on Labour had suggested this years ago, and it’s finally becoming a reality because most states have finished drafting their rules.
+
+These codes touch almost every working Indian, full-time employees, factory workers, gig workers, platform workers, contract staff, and even tiny shops with a couple of assistants. They decide how your salary is structured, whether your take-home rises or falls, how your PF (Provident Fund or a mandatory retirement savings fund where you and your employer contribute, typically when the establishment has 20 or more employees) behaves, who qualifies as a “worker”, and what happens if someone loses a job or works in hazardous conditions.
+
+Let’s quickly decode the four codes before getting to the thorny bits.
+
+The Wages Code consolidates laws on minimum wages, payment of wages, bonus rules, and, more importantly, defines the term ‘wages’. This definition becomes the backbone for PF, gratuity (the lump sum your employer gives you as a thank you for long-term service), and social security contributions.
+
+Next, the Industrial Relations Code governs hiring, firing, layoffs, strikes, and dispute resolution. The focus is on improving labour flexibility while retaining safeguards for any disputes.
+
+The Social Security Code tries to stitch together PF, ESIC (a government-run health insurance scheme for salaried workers earning up to ₹21,000 a month), maternity benefits, gratuity, gig worker welfare, and more under one umbrella. It formally recognises gig and platform workers for the very first time.
+
+And finally, the OSH Code merges laws on safety, working conditions, contract labour, holidays, and health standards into a single playbook across industries.
+
+So, is this simplification a win for everyone?
+
+Not quite. 
+
+And that’s where the tension begins.
+
+For employers, the new codes are supposed to make compliance cheaper and more predictable. The headline change is in the Industrial Relations Code: firms with up to 300 workers (up from 100 previously) can now lay off, retrench, or close operations without seeking prior government approval. This is meant to boost manufacturing appetite, help firms scale faster, and reduce the fear of adding permanent headcount. But unions see the exact change as a weakening of job security and a shift of bargaining power away from workers, and toward companies.
+
+Apart from this, another change is that gig and platform workers are finally included in India’s legal framework through the Social Security Code. On paper, this is historic. Aggregators must contribute a portion of revenue towards gig-worker welfare funds. But timelines, contribution formulas, and enforcement mechanisms remain fuzzy.
+
+And then comes the salary question, the one employees care about most.
+
+The most significant shift comes from the new definition of wages (or salary). The simple change is that allowances cannot exceed 50% of total compensation. So your basic pay now has to form at least half of your salary structure. Since PF and gratuity are calculated on basic pay, a higher basic means higher PF contributions.
+
+That’s good news for your retirement fund. But it may reduce your monthly take-home.
+
+Let’s say your CTC today is ₹1,00,000. Under the old structure, companies often kept basic pay at 30–40%, with the rest as allowances to reduce PF outgo. Here’s how it would look under the old and new regulations:
+
+Old structure:
+Basic: ₹35,000
+Allowances: ₹65,000
+PF (12% of basic): ₹4,200
+Take-home: higher, because PF outgo is small.
+
+New structure (under 50% rule):
+Basic has to be at least ₹50,000
+Allowances: ₹50,000
+PF (12% of basic): ₹6,000
+Take-home: lower, because PF contribution rises.
+
+Now, you may benefit in the long term, with a higher retirement fund. However, your take-home pay ultimately reduces.
+
+Employees gain in other areas too. Fixed-term workers can now receive gratuity after just one year of service, instead of having to wait five years earlier.
+
+The codes streamline inter-state migration by allowing easier portability of benefits, which is important in peak seasons when workers move states for jobs. 
+
+Women can now also work night shifts, provided safety measures are in place, and grievance committees include female representation. 
+
+Hazardous-work regulations are now stricter. The “one-worker rule” means even micro units with just one person on the payroll must follow safety rules. It prevents companies from sidestepping safety norms by staying small on paper. In practice, it means small workshops, contractors, and micro-factories must provide protective gear, follow basic procedures, and take responsibility for worker safety just like bigger firms.
+
+IT and IT-enabled services must pay their employees’ salaries within the first week of every month.
+
+But not every change will land the same way everywhere. Once the central government sets a national floor wage, states will have to adjust their own minimum wages accordingly. Some states may need to raise wages sharply, increasing costs for employers in low-income regions.
+
+Underpinning all this is the larger philosophical tension. The labour codes try to do two opposite things at once: modernise India’s labour market for a global, digital economy and protect workers from insecurity. 
+
+More flexibility for businesses usually means less rigidity for labour. More portability and benefits for workers usually mean higher administrative overhead for employers. 
+
+Somewhere in the middle lies the balance everyone is arguing about.
+
+So where does that leave us?
+
+India’s new labour codes promise a cleaner, more modern labour framework. If implemented well, employers could get more straightforward rules, workers could get stronger safety nets, and gig workers could finally get formal rights. 
+
+But the trade-offs are real — lower take-home pay for many salaried employees, reduced job protection in some sectors, and uncertainty until every state actually enacts these codes.
+
+Think of these reforms not as a magic fix, but as an attempt to reboot a century-old system for a new economy. Whether they become a milestone or a missed opportunity depends entirely on execution. 
+
+Until then… Everyone, employers, workers, and gig platforms, will be watching the fine print closely.
+
+If this story helped you understand what matters in the newly enacted labour reforms in the simplest way possible, do us a favour and tell your friends, family, colleagues, and even strangers about Finshots by sharing this with them on WhatsApp, LinkedIn or X.
+--===============0653748152016903145==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/EfTG3lD-ipQpnxfBiNnKq=
+vp0ZoU=3D454"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">India=E2=80=99s new Labour Codes explained</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/11/Labour-Code=
+s-Finshots-V2.jpg" alt=3D"India=E2=80=99s new Labour Codes explained | Fins=
+hots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we break down India=E2=80=99s biggest labour reform in 75=
+ years, and what it actually means for your job, your salary, and your empl=
+oyer.</em></p><p>But here=E2=80=99s a quick side note before we begin. Trus=
+t Finshots for Finance? You=E2=80=99ll love Ditto for insurance.</p><p>Buil=
+t by the same four friends behind Finshots, Ditto is here to make insurance=
+ simple. No spam, only honest advice to help people make smart insurance de=
+cisions.</p><p>=E2=9C=85Backed by Zerodha <br>=E2=9C=85Rated 4.9 on Google =
+(13,000+ reviews) <br>=E2=9C=857 lakh+ customers advised</p><p><a href=3D"h=
+ttps://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditto.sh%2F1pw1fu%3F=
+ref=3Dfinshots.in/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-0=
+00000/A0gdZ737-TPIPg-NxnJMwaNH8qI=3D454" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none">Click here to ta=
+lk to an IRDAI-Certified advisor for FREE</a>.</p><p><em style=3D"color:col=
+or(var(--darkgrey) l(-5%))">Now on to today=E2=80=99s story.</em></p><hr st=
+yle=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; p=
+adding:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=
+=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; ma=
+rgin:0.5em 0 0.2em">The Story</h3><p>For decades, India=E2=80=99s labour la=
+ws mostly resembled a messy drawer, 29 separate Acts written across differe=
+nt eras, each with its own definitions, authorities, thresholds, and exempt=
+ions. Too many registrations, too many inspectors, too many grey areas. Com=
+panies struggled to comply, workers struggled to access benefits, and every=
+one struggled to know which rule applied when.</p><p>So the government cons=
+olidated those 29 laws into <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.pib.gov.in%2FPressReleasePage.aspx%3FPRID=3D2192463=
+/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/hzEEfdMiTlk=
+b6xL0U8VdOQ1b7_k=3D454" style=3D"-webkit-text-decoration:none; color:#299FF=
+2; font-weight:500; text-decoration:none"><u>four primary labour codes</u><=
+/a>:</p><ol><li style=3D"margin-top:0">The Code on Wages,</li><li>The Indus=
+trial Relations Code,</li><li>The Code on Social Security, and</li><li>The =
+Occupational Safety, Health and Working Conditions (OSH) Code.</li></ol><p>=
+The idea wasn=E2=80=99t to reinvent the wheel. But to take a century=E2=80=
+=99s worth of scattered legislation, strip out contradictions, unify defini=
+tions, reduce compliance, and extend coverage to the millions of workers wh=
+o exist outside formal frameworks. The <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Flabour.gov.in%2Fsites%2Fdefault%2Ffiles%2F39=
+ilcagenda_1.pdf/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000=
+000/evr7ZBPNykeBXZK1xrlEpVlywZc=3D454" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>Second National=
+ Commission on Labour</u></a> had suggested this years ago, and it=E2=80=99=
+s finally becoming a reality because most states have finished drafting the=
+ir rules.</p><p>These codes touch almost every working Indian, full-time em=
+ployees, factory workers, gig workers, platform workers, contract staff, an=
+d even tiny shops with a couple of assistants. They decide how your salary =
+is structured, whether your take-home rises or falls, how your PF (Providen=
+t Fund or a mandatory retirement savings fund where you and your employer c=
+ontribute, typically when the establishment has 20 or more employees) behav=
+es, who qualifies as a =E2=80=9Cworker=E2=80=9D, and what happens if someon=
+e loses a job or works in hazardous conditions.</p><p>Let=E2=80=99s quickly=
+ decode the <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2=
+F%2Fwww.pib.gov.in%2FPressNoteDetails.aspx%3Fid=3D156140%26NoteId=3D156140%=
+26ModuleId=3D3%23:~:text=3DIn%2520order%2520to%2520simplify%2520and,Safety%=
+252C%2520Health%2520and%2520Working%2520Conditions/1/0100019abe3e65c0-d0bbd=
+bbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/ISmf4p29-haes0IVXk1Zr3JMApI=3D454" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none"><u>four codes</u></a> before getting to the thorny bits.</=
+p><p>The <strong style=3D"color:color(var(--darkgrey) l(-5%))">Wages Code</=
+strong> consolidates laws on minimum wages, payment of wages, bonus rules, =
+and, more importantly, defines the term =E2=80=98wages=E2=80=99. This defin=
+ition becomes the backbone for PF, gratuity (the lump sum your employer giv=
+es you as a thank you for long-term service), and social security contribut=
+ions.</p><p>Next, the <strong style=3D"color:color(var(--darkgrey) l(-5%))"=
+>Industrial Relations Code</strong> governs hiring, firing, layoffs, strike=
+s, and dispute resolution. The focus is on improving labour flexibility whi=
+le retaining safeguards for any disputes.</p><p>The <strong style=3D"color:=
+color(var(--darkgrey) l(-5%))">Social Security Code</strong> tries to stitc=
+h together PF, <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https=
+:%2F%2Fjoinditto.in%2Farticles%2Fhealth-insurance%2Fwhat-is-esic-number%2F/=
+1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/8nqIIRPo5wbi=
+SJvGw0ey995DAIE=3D454" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><u>ESIC</u></a> (a government-run =
+health insurance scheme for salaried workers earning up to =E2=82=B921,000 =
+a month), maternity benefits, gratuity, gig worker welfare, and more under =
+one umbrella. It formally recognises gig and platform workers for the very =
+first time.</p><p>And finally, the <strong style=3D"color:color(var(--darkg=
+rey) l(-5%))">OSH Code</strong> merges laws on safety, working conditions, =
+contract labour, holidays, and health standards into a single playbook acro=
+ss industries.</p><p>So, is this simplification a win for everyone?</p><p>N=
+ot quite.=C2=A0</p><p>And that=E2=80=99s where the tension begins.</p><p>Fo=
+r employers, the new codes are supposed to make compliance cheaper and more=
+ predictable. The headline change is in the Industrial Relations Code: firm=
+s with up to 300 workers (up from 100 previously) can now lay off, retrench=
+, or close operations without seeking prior government approval. This is me=
+ant to boost manufacturing appetite, help firms scale faster, and reduce th=
+e fear of adding permanent headcount. But unions see the exact change as a =
+weakening of job security and a shift of bargaining power away from workers=
+, and toward companies.</p><p>Apart from this, another change is that gig a=
+nd platform workers are finally included in India=E2=80=99s legal framework=
+ through the Social Security Code. On paper, this is historic. Aggregators =
+must contribute a portion of revenue towards gig-worker welfare funds. But =
+timelines, contribution formulas, and enforcement mechanisms remain fuzzy.<=
+/p><p>And then comes the salary question, the one employees care about most=
+.</p><p>The most significant shift comes from the new definition of wages (=
+or salary). The simple change is that allowances <a href=3D"https://rn619dm=
+j.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ndtv.com%2Findia-news%2Findias=
+-new-labour-codes-minimum-wage-health-checkup-wfh-gratuity-12-must-know-cha=
+nges-for-employees-9686493/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d3=
+92a7c31-000000/x0JzGoX7_yPLjRenLuBPFgCvhAk=3D454" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>cann=
+ot exceed 50%</u></a> of total compensation. So your basic pay now has to f=
+orm at least half of your salary structure. Since PF and gratuity are calcu=
+lated on basic pay, a higher basic means higher PF contributions.</p><p>Tha=
+t=E2=80=99s good news for your retirement fund. But it may reduce your mont=
+hly take-home.</p><p>Let=E2=80=99s say your CTC today is =E2=82=B91,00,000.=
+ Under the old structure, companies often kept basic pay at 30=E2=80=9340%,=
+ with the rest as allowances to reduce PF outgo. Here=E2=80=99s how it woul=
+d look under the old and new regulations:</p><p><strong style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">Old structure:</strong><br>Basic: =E2=82=B935,00=
+0 <br>Allowances: =E2=82=B965,000 <br>PF (12% of basic): =E2=82=B94,200 <br=
+>Take-home: higher, because PF outgo is small.</p><p><strong style=3D"color=
+:color(var(--darkgrey) l(-5%))">New structure (under 50% rule):</strong><br=
+>Basic has to be at least =E2=82=B950,000 <br>Allowances: =E2=82=B950,000 <=
+br>PF (12% of basic): =E2=82=B96,000 <br>Take-home: lower, because PF contr=
+ibution rises.</p><p>Now, you may benefit in the long term, with a higher r=
+etirement fund. However, your take-home pay ultimately reduces.</p><p>Emplo=
+yees gain in other areas too. Fixed-term workers can now receive gratuity a=
+fter just <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Feconomictimes.indiatimes.com%2Fwealth%2Fsave%2Fthese-workers-will-get-gra=
+tuity-after-1-year-instead-of-5-years-more-benefits-for-other-workers-under=
+-new-labour-codes%2Farticleshow%2F125485227.cms/1/0100019abe3e65c0-d0bbdbbc=
+-d68d-4a6e-bfe7-aa5d392a7c31-000000/vQI-QSLxc66jjkZ0k2APyBeRgdI=3D454" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>one year</u></a> of service, instead of having to wait fiv=
+e years earlier.</p><p>The codes streamline inter-state migration by allowi=
+ng easier portability of benefits, which is important in peak seasons when =
+workers move states for jobs.=C2=A0</p><p><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fwww.livemint.com%2Fnews%2Findia%2Fwhat-do=
+-indias-new-labour-codes-guarantee-for-women-workers-salary-gap-night-time-=
+work-opportunities-explained-11763723855779.html/1/0100019abe3e65c0-d0bbdbb=
+c-d68d-4a6e-bfe7-aa5d392a7c31-000000/0V8cUfQFm5jPTHRugNjHyH9DK-o=3D454" sty=
+le=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-de=
+coration:none"><u>Women</u></a> can now also work night shifts, provided sa=
+fety measures are in place, and grievance committees include female represe=
+ntation.=C2=A0</p><p>Hazardous-work regulations are now stricter. The =E2=
+=80=9Cone-worker rule=E2=80=9D means even micro units with just one person =
+on the payroll must follow safety rules. It prevents companies from sideste=
+pping safety norms by staying small on paper. In practice, it means small w=
+orkshops, contractors, and micro-factories must provide protective gear, fo=
+llow basic procedures, and take responsibility for worker safety just like =
+bigger firms.</p><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/=
+https:%2F%2Fwww.moneycontrol.com%2Fnews%2Fbusiness%2Finformation-technology=
+%2Fnew-labour-code-mandates-salary-disbursement-by-7th-of-every-month-for-i=
+t-employees-13690374.html/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d39=
+2a7c31-000000/FzxSvYQqFOeMUR9D1_H1-G3HcPg=3D454" style=3D"-webkit-text-deco=
+ration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>IT an=
+d IT-enabled services</u></a> must pay their employees=E2=80=99 salaries wi=
+thin the first week of every month.</p><p>But not every change will land th=
+e same way everywhere. Once the central government sets a national floor wa=
+ge, states will have to adjust their own minimum wages accordingly. Some st=
+ates may need to raise wages sharply, increasing costs for employers in low=
+-income regions.</p><p>Underpinning all this is the larger philosophical te=
+nsion. The labour codes try to do two opposite things at once: modernise In=
+dia=E2=80=99s labour market for a global, digital economy and protect worke=
+rs from insecurity.=C2=A0</p><p>More flexibility for businesses usually mea=
+ns less rigidity for labour. More portability and benefits for workers usua=
+lly mean higher administrative overhead for employers.=C2=A0</p><p>Somewher=
+e in the middle lies the balance everyone is arguing about.</p><p>So where =
+does that leave us?</p><p>India=E2=80=99s new labour codes promise a cleane=
+r, more modern labour framework. If implemented well, employers could get m=
+ore straightforward rules, workers could get stronger safety nets, and gig =
+workers could finally get formal rights.=C2=A0</p><p>But the trade-offs are=
+ real =E2=80=94 lower take-home pay for many salaried employees, reduced jo=
+b protection in some sectors, and uncertainty until every state actually en=
+acts these codes.</p><p>Think of these reforms not as a magic fix, but as a=
+n attempt to reboot a century-old system for a new economy. Whether they be=
+come a milestone or a missed opportunity depends entirely on execution.=C2=
+=A0</p><p>Until then=E2=80=A6 Everyone, employers, workers, and gig platfor=
+ms, will be watching the fine print closely.</p><p><em style=3D"color:color=
+(var(--darkgrey) l(-5%))">If this story helped you understand what matters =
+in the newly enacted labour reforms in the simplest way possible, do us a f=
+avour and tell your friends, family, colleagues, and even strangers about F=
+inshots by sharing this with them on </em><a href=3D"https://rn619dmj.r.us-=
+east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520e=
+xplainer%2520on%2520everything%2520you%2520need%2520to%2520know%2520about%2=
+520India%25E2%2580%2599s%2520renewed%2520labour%2520codes.%2520https%253A%2=
+52F%252Fditto.sh%252F6glffg/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d=
+392a7c31-000000/lJgX7pt8z1f7G1eyJFl0G36sZwU=3D454" style=3D"-webkit-text-de=
+coration:none; color:#299FF2; font-weight:500; text-decoration:none"><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"c=
+olor:color(var(--darkgrey) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us=
+-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=
+=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2Fayk2j0/1/0100019abe3e65c0-d0bbdbbc-d=
+68d-4a6e-bfe7-aa5d392a7c31-000000/pf9vvfRAdNJA0EY7Pd9ZLAyIfLQ=3D454" style=
+=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-deco=
+ration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedIn</em=
+></a><em style=3D"color:color(var(--darkgrey) l(-5%))"> or </em><a href=3D"=
+https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Finten=
+t%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fp98ge9%26via=3Dfinshots%26text=3DA=
+n%2520explainer%2520on%2520everything%2520you%2520need%2520to%2520know%2520=
+about%2520India%25E2%2580%2599s%2520renewed%2520labour%2520codes./1/0100019=
+abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/In5mi1fKEM8tLpbbpx0xv=
+jgn7K4=3D454" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none"><em style=3D"color:color(var(--darkgrey) l(=
+-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">.</em></=
+p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6e-bf=
+e7-aa5d392a7c31-000000/N1Rj-74QTkkAXAY6VhQ7hP4nVSM=3D454" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/0100019abe3e65c0-d0bbdbbc-d68d-4a6=
+e-bfe7-aa5d392a7c31-000000/4XugsmytMKEh3mGbNIfgFmSRqvQ=3D454" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/0100019abe=
+3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/eziTaLQpquoQVd6zbpJtNpeS=
+E7g=3D454" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F42378ecc-9022-4667-b42f-2cf39cc54c29%2F/1/010001=
+9abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/zYgiy9OAxEJNsWJyVknp=
+t3Loyi0=3D454" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+9abe3e65c0-d0bbdbbc-d68d-4a6e-bfe7-aa5d392a7c31-000000/2rR64kOoIpxO6nPJ2UNh=
+rJJTKHM=3D454" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0653748152016903145==--

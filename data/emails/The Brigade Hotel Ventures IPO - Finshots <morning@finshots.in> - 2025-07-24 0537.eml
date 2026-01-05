@@ -1,0 +1,473 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:12d6:b0:218:386f:fb9d with SMTP id v22csp596709pzg;
+        Wed, 23 Jul 2025 20:37:17 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IFvomZLebInXsUoHI/axlceqG7Ud1Cf+xYLoHNJAEkCk4A71uzrYeG9uQ8BF4a7Hq1IBJb2
+X-Received: by 2002:a05:620a:7203:b0:7e3:4416:fd6 with SMTP id af79cd13be357-7e62a19fad3mr720369185a.61.1753328237620;
+        Wed, 23 Jul 2025 20:37:17 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1753328237; cv=none;
+        d=google.com; s=arc-20240605;
+        b=d4AvwPfUrx38+pAhyGVt1Mv6UUOhickeixFVs8K0sm/UVr8UTcTHnBLpjIuJJS9lWN
+         3ZzOc7sMzdiyuyqBrDHvnojgVz1nF65Vvt1mGZdonKz/L8aVXrA3F/Kub8QeAPEZWVda
+         0xhqOxPa890Qll+rQyYxO/YiBoQDnGSWg9OIl6V9KtM5/y13/cyVh3VDpO+fCdxZb7+n
+         wSznOI0QM9Jhgs8QPskMDQ3jZg2kEFqkfCCkA9JLsCx2Y4yNs3xETMDpzXXyXNeW5dlc
+         na5tNyvv6cnNT6dslCXZWZGXUA1OpJFSQi5VD/Khl78p/QpeOaNanDL3fpAroc/ACm6+
+         7GIw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=J/nhMAcRg7KxgLvCbNEaNmZaj4M14k1aJrCdIbUD5JQ=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=DwqvY9auPjO+m6sFmiHoxO7o5M1+Fk23lpUbbL8CspgCu8xyqQIBGSKHBohqGzLEyd
+         EFI0Ef3O2VtOecxoAOxnm3bQ5nuOlvuDHtYqva+blTmK/FhqwVTI7Yov/dP0ugJnU/VE
+         QgR1SmZsUwYfd2mtiGnrqVTAzlQm/o03Ev+mcZnn3EGLWjaS0FHB9i3SxudLzQtmdD4W
+         KvsJXSGi73S/0OZ3mzJ8xbOBnBPkTRu7eKviaRVDLoMlduIKCjLP5OqaFOEeyMN/5y3/
+         CxrnPE79XbdFjZka9ldX3OCX31aX0agczbatoOMC9l33YokuphZxqkVUKEksfHQ6mw23
+         PFZA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=lLTjOKKy;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=TUaP3S1q;
+       spf=pass (google.com: domain of 010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@mailer.finshots.in
+Return-Path: <010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@mailer.finshots.in>
+Received: from a10-1.smtp-out.amazonses.com (a10-1.smtp-out.amazonses.com. [54.240.10.1])
+        by mx.google.com with ESMTPS id af79cd13be357-7e632e5810fsi32153485a.717.2025.07.23.20.37.17
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 23 Jul 2025 20:37:17 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) client-ip=54.240.10.1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=lgathoxm23wr275ega6lju2bgmuxkolm header.b=lLTjOKKy;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=TUaP3S1q;
+       spf=pass (google.com: domain of 010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@mailer.finshots.in designates 54.240.10.1 as permitted sender) smtp.mailfrom=010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=lgathoxm23wr275ega6lju2bgmuxkolm; d=finshots.in; t=1753328237;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=QEcM2dG7Ol4JHMeToUc08lKVuHhp66xXSHTTNTm0d/8=;
+	b=lLTjOKKycd0q1e7l4ytUN57spcpJrOHOS8OqP8EngHce1PEbvdx2vzYXufkjPr42
+	OzHI9h3S6ibLxGR/doqjY+TT5y8QadSywA7SYgvRuZHY70V2rn8F7Q1OgNt2MddD/3p
+	43kCclLFfSEHB5QaOWMGkx/jb6iXyX6JZ5jrslio=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1753328237;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=QEcM2dG7Ol4JHMeToUc08lKVuHhp66xXSHTTNTm0d/8=;
+	b=TUaP3S1qAbzzkFQzp4TvdCBp7KWdaZChjTGzUdy6aN6XRymQwt6Ap4O4scnnRCsl
+	z4SnLg1aYjVufhJ/EnCqZcBse1HzYYZQpKgg7Zq91awzUTRwkWVRqs60118PaMXQA8X
+	GoE2vCg1oOeOeASEkmCN2dW+lti7Niog+PARV5u4=
+Content-Type: multipart/alternative;
+ boundary="===============7640317495138280612=="
+MIME-Version: 1.0
+Subject: The Brigade Hotel Ventures IPO
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Thu, 24 Jul 2025 03:37:17 +0000
+Message-ID: <010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.07.24-54.240.10.1
+
+--===============7640317495138280612==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a look at the Brigade Hotel Ventures IPO, which opens today and closes subscription on July 28th, 2025 (Monday).
+
+
+The Story
+
+It’s Friday evening. You’ve wrapped up another long work week and you’re finally logging off, but not just from anywhere. You work out of the iconic World Trade Center, right in the heart of India’s Silicon Valley.
+
+And this isn’t just any weekend. You’ve landed a promotion, and that calls for a proper celebration.
+
+As you step out of the office and glance across the lake, there it is — Orion Mall, one of the largest shopping destinations in Asia, sprawling across 9 lakh lakh square feet.
+
+You grab a couple of gifts from the mall — something nice for the family, and then make your way to the Sheraton Grand Hotel just next door to celebrate at dinner.
+
+Now here’s something all these properties have in common. They’re all operated by the Brigade Group, one of the leading real estate and infrastructure development companies in the city. And if you’ve ever travelled or lived in Bengaluru, chances are you’ve spotted the Brigade name across towering office towers, malls or apartments with their own mini-world inside.
+
+They’ve become a familiar name in the city’s skyline because Brigade isn’t just any real estate company. It’s one of the big players and a ₹26,500 crore listed company, officially known as Brigade Enterprises.
+
+Back in 2016, it carved out its hotel business into a separate entity — Brigade Hotel Ventures Ltd (BHVL), to manage things more efficiently and give its hospitality arm a sharper focus.
+
+And now this arm wants to go public.
+
+It wants to raise ₹759 crores, out of which ₹468 crores or slightly over 60% will go towards debt repayment. Most of this debt piled up while keeping their hotels up and running, covering day-to-day expenses and working capital needs.
+
+The next chunk, about ₹107 crores, is set aside for expansion plans. This includes five new properties on the cards across South India — a luxury beach resort in Chennai, two mid-scale hotels in Bengaluru, a luxury hotel in Hyderabad and a luxury resort in Vaikom, Kerala.
+
+Now, here’s an interesting bit. For the Kerala project, they’re planning to buy about 7 acres of land. But that land is already owned by the parent company, Brigade Enterprises (BEL), through its subsidiary, BHVL. In other words, the IPO money will partly be used to buy assets that are already in the promoter group’s kitty.
+
+And whatever’s left will go towards other growth opportunities and general corporate purposes.
+
+Besides, there’s also something else you should know. The IPO was originally pegged at ₹900 crores. But before the public issue, 360 One Asset Management stepped in with a ₹126 crore pre-IPO investment at around ₹90 per share. And this meant that BHVL trimmed down the size of the offering.
+
+Which brings us to the big question — what’s in this IPO for you, and is it worth checking into?
+
+To understand that, let’s take a quick look at India’s hotel industry. It’s in the middle of a quiet boom. Between business trips, destination weddings, religious pilgrimages and family holidays, hotel rooms are filling up fast. Demand is growing at 5.6% every year. For context, a decade ago, we needed around 61,000 rooms a day. By 2025, that hit 1.2 lakh!
+
+But the problem is that we’re not adding enough rooms to keep up. And that’s exactly the gap BHVL wants to help fill.
+
+Building hotels isn’t cheap though. Whether midscale or luxury, it’s a capital-heavy business, especially in big cities where land and labour don’t come easy. BHVL knows this well. Most of its hotels are geared towards business travellers, sitting right beside tech parks and commercial hubs. A night at the Sheraton Grand in Bengaluru, for instance, starts at ₹15,000.
+
+That focus makes sense when you consider where the demand’s coming from. Tier-1 cities like Delhi-NCR, Mumbai, Bengaluru, Chennai and Hyderabad dominate the market. And with 1,604 rooms, BHVL is already the second largest hotel operator among private players in South India.
+
+The numbers show how far they’ve come. In FY23, BHVL posted ₹356 crores in revenue with a ₹3 crore loss. By FY25, revenue jumped to ₹470 crores, and profits touched ₹23 crores. Margins are still thin, but it’s a clear turnaround.
+
+Now zoom in a bit more and you’ll see how their hotels are performing. In Bengaluru, their biggest market, BHVL clocked an Average Daily Rate (ADR) (or the average price it charges for a room per night) of around ₹8,300 in FY25. That’s nearly 20% higher than the city’s overall average. And with an impressive occupancy rate of 76%, they’ve comfortably outperformed the industry’s 64%. Their Revenue per Available Room (RevPAR) rose to ₹5,138 in FY25. And they sold their highest number of room nights yet.
+
+But they’re not done. BHVL has five more hotel projects lined up, with the last expected by FY29. Once all are operational, total room count should rise from 1,604 to 2,560, which of course is a major capacity boost.
+
+So, to be fair, BHVL does have a few things going for it. 
+
+But no investment story is complete without a peek into the fine print. So let’s talk about the risks.
+
+For starters, a big chunk of the IPO money — something we mentioned earlier too, is being set aside for debt repayment. On the face of it, that sounds like a smart move. Less debt means a cleaner balance sheet and a bit more breathing space.
+
+But the problem here is that BHVL’s debt to equity ratio is a staggering 7.4. That’s way above the typical comfort level of around 2. That ratio basically tells you how much of a company’s operations are funded through borrowing versus its own money. And while the plan is to bring that number down to below 1 using part of the IPO funds, it also means most of the money isn’t really going into growing the business.
+
+And once that debt’s out of the way, the company still has to keep a close eye on its working capital, especially with all the big-ticket expansions coming up. Managing that won’t be easy, and it’ll come with its own financial pressures.
+
+Also, while they’re looking to grow across cities, the business still leans heavily on one — Bengaluru. Despite having nine properties spread across Mysore, Chennai, Kochi and even GIFT City in Gujarat, more than 62% of BHVL’s revenue flows in from Bengaluru alone. In fact, just three hotels — Sheraton Grand Bengaluru, Holiday Inn Chennai and Holiday Inn Bengaluru, rake in that entire chunk.
+
+Despite that, they’re now adding two more hotels in Bengaluru. That kind of concentration is risky. If anything hits demand in the city — be it a local economic slowdown or regulatory hurdles — it could directly dent BHVL’s performance. It’s like building a portfolio and then putting most of your money into a single stock.
+
+Then there’s the people problem. The company’s attrition rate spiked to 58% in FY25, up from 48% the year before. That’s steep. And it’s not great for a business that runs on service quality. BHVL blames the churn on more jobs opening up across the hospitality industry. And maybe that’s true. But with five new projects coming up, they’ll need more hands on deck, not fewer. Holding on to talent will be critical.
+
+But perhaps the most eyebrow-raising bit is this. Part of the IPO money is going toward buying land from the company’s own promoters. Yup. The parent company, BEL, already owns this land through a subsidiary. So essentially, investor money is being used to purchase promoter-owned assets. That’s the kind of related-party transaction that often triggers governance concerns. Now, to be fair, the land will be used to develop new hotels. If executed well, this could actually create value in the long run. But still, it’s one of those moves that deserves a closer look.
+
+And the company’s future value is tied closely to those five upcoming hotel projects. That’s where the returns could come from.
+
+But they’re not alone in the race. BHVL is up against some serious heavyweights like Indian Hotels, ITC Hotels, and EIH — all far more established players. Yet, BHVL is asking investors to pay a hefty premium. Its P/E ratio (Price to Earnings) or how much investors are willing to pay for each rupee of a company’s earnings, stands at 125x. Compare that to Indian Hotels at 64x, ITC Hotels at 84x, or EIH at just 31x. For every rupee BHVL earns, investors are shelling out way more than they would for the competition.
+
+So yeah, the company’s doing a lot of things right. But those new hotels won’t show up overnight. It’ll take years before they’re up and running.
+
+And until then, that value remains locked in, waiting for the promise of future growth to turn real.
+
+If this story helped you understand the Brigade Hotel Ventures IPO better, don’t forget to share it with friends, family and strangers on WhatsApp, LinkedIn and X.
+--===============7640317495138280612==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+83a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000/uJROSxDnnNT40-Yj33kzD=
+ip13Jw=3D436"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The Brigade Hotel Ventures IPO</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/07/Brigade-Hot=
+el-Ventures-IPO.jpg" alt=3D"The Brigade Hotel Ventures IPO | Finshots Daily=
+ Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take a look at the Brigade Hotel Ventures IPO, which o=
+pens today and closes subscription on July 28th, 2025 (Monday).</em></p><hr=
+ style=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px=
+; padding:0; position:relative; width:100%; margin:20px 0" height=3D"1" wid=
+th=3D"100%"><h3 id=3D"the-story" style=3D"font-size:26px; font-weight:700; =
+margin:0.5em 0 0.2em">The Story</h3><p>It=E2=80=99s Friday evening. You=E2=
+=80=99ve wrapped up another long work week and you=E2=80=99re finally loggi=
+ng off, but not just from anywhere. You work out of the iconic World Trade =
+Center, right in the heart of India=E2=80=99s Silicon Valley.</p><p>And thi=
+s isn=E2=80=99t just any weekend. You=E2=80=99ve landed a promotion, and th=
+at calls for a proper celebration.</p><p>As you step out of the office and =
+glance across the lake, there it is =E2=80=94 Orion Mall, one of the larges=
+t shopping destinations in Asia, sprawling across 9 lakh lakh square feet.<=
+/p><p>You grab a couple of gifts from the mall =E2=80=94 something nice for=
+ the family, and then make your way to the Sheraton Grand Hotel just next d=
+oor to celebrate at dinner.</p><p>Now here=E2=80=99s something all these pr=
+operties have in common. They=E2=80=99re all operated by the Brigade Group,=
+ one of the leading real estate and infrastructure development companies in=
+ the city. And if you=E2=80=99ve ever travelled or lived in Bengaluru, chan=
+ces are you=E2=80=99ve spotted the Brigade name across towering office towe=
+rs, malls or apartments with their own mini-world inside.</p><p>They=E2=80=
+=99ve become a familiar name in the city=E2=80=99s skyline because Brigade =
+isn=E2=80=99t just any real estate company. It=E2=80=99s one of the big pla=
+yers and a =E2=82=B926,500 crore listed company, officially known as Brigad=
+e Enterprises.</p><p>Back in 2016, it carved out its hotel business into a =
+separate entity =E2=80=94 Brigade Hotel Ventures Ltd (BHVL), to manage thin=
+gs more efficiently and give its hospitality arm a sharper focus.</p><p>And=
+ now this arm wants to go public.</p><p>It wants to raise <a href=3D"https:=
+//rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Flive.jmfl.com%2Fod%2FUplo=
+adedFiles%2F2F50C04C-0E10-44C6-B545-C2A9D9344B54.pdf/1/010001983a81b9e7-b88=
+94414-0a56-4308-9319-67134687c304-000000/IQyY3CcsO3Rc6Dt-4ETnpfhAMOQ=3D436"=
+ style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; tex=
+t-decoration:none"><u>=E2=82=B9759 crores</u></a>, out of which =E2=82=B946=
+8 crores or slightly over 60% will go towards debt repayment. Most of this =
+debt piled up while keeping their hotels up and running, covering day-to-da=
+y expenses and working capital needs.</p><p>The next chunk, about =E2=82=B9=
+107 crores, is set aside for expansion plans. This includes five new proper=
+ties on the cards across South India =E2=80=94 a luxury beach resort in Che=
+nnai, two mid-scale hotels in Bengaluru, a luxury hotel in Hyderabad and a =
+luxury resort in Vaikom, Kerala.</p><p>Now, here=E2=80=99s an interesting b=
+it. For the Kerala project, they=E2=80=99re planning to buy about 7 acres o=
+f land. But that land is already owned by the parent company, Brigade Enter=
+prises (BEL), through its subsidiary, BHVL. In other words, the IPO money w=
+ill partly be used to buy assets that are already in the promoter group=E2=
+=80=99s kitty.</p><p>And whatever=E2=80=99s left will go towards other grow=
+th opportunities and general corporate purposes.</p><p>Besides, there=E2=80=
+=99s also something else you should know. The IPO was originally pegged at =
+=E2=82=B9900 crores. But before the public issue, 360 One Asset Management =
+stepped in with a =E2=82=B9126 crore <a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Fwww.fortuneindia.com%2Fmarkets%2Fipo%2Fbrigade=
+-hotel-ventures-sets-price-band-at-85-90-for-760-crore-ipo-issue-to-open-on=
+-july-24%2F125052/1/010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-0=
+00000/Or9TR2EBoSAzb50O2BwcrW_Wc50=3D436" style=3D"-webkit-text-decoration:n=
+one; color:#299FF2; font-weight:500; text-decoration:none"><u>pre-IPO inves=
+tment</u></a> at around =E2=82=B990 per share. And this meant that BHVL tri=
+mmed down the size of the offering.</p><p>Which brings us to the big questi=
+on =E2=80=94 what=E2=80=99s in this IPO for you, and is it worth checking i=
+nto?</p><p>To understand that, let=E2=80=99s take a quick look at India=E2=
+=80=99s hotel industry. It=E2=80=99s in the middle of a quiet boom. Between=
+ business trips, destination weddings, religious pilgrimages and family hol=
+idays, hotel rooms are filling up fast. Demand is growing at 5.6% every yea=
+r. For context, a decade ago, we needed around 61,000 rooms a day. By 2025,=
+ that hit 1.2 lakh!</p><p>But the problem is that we=E2=80=99re not adding =
+enough rooms to keep up. And that=E2=80=99s exactly the gap BHVL wants to h=
+elp fill.</p><p>Building hotels isn=E2=80=99t cheap though. Whether midscal=
+e or luxury, it=E2=80=99s a capital-heavy business, especially in big citie=
+s where land and labour don=E2=80=99t come easy. BHVL knows this well. Most=
+ of its hotels are geared towards business travellers, sitting right beside=
+ tech parks and commercial hubs. A night at the Sheraton Grand in Bengaluru=
+, for instance, starts at =E2=82=B915,000.</p><p>That focus makes sense whe=
+n you consider where the demand=E2=80=99s coming from. Tier-1 cities like D=
+elhi-NCR, Mumbai, Bengaluru, Chennai and Hyderabad dominate the market. And=
+ with 1,604 rooms, BHVL is already the second largest hotel operator among =
+private players in South India.</p><p>The numbers show how far they=E2=80=
+=99ve come. In FY23, BHVL posted =E2=82=B9356 crores in revenue with a =E2=
+=82=B93 crore loss. By FY25, revenue jumped to =E2=82=B9470 crores, and pro=
+fits touched =E2=82=B923 crores. Margins are still thin, but it=E2=80=99s a=
+ clear turnaround.</p><p>Now zoom in a bit more and you=E2=80=99ll see how =
+their hotels are performing. In Bengaluru, their biggest market, BHVL clock=
+ed an Average Daily Rate (ADR) (or the average price it charges for a room =
+per night) of around =E2=82=B98,300 in FY25. That=E2=80=99s nearly 20% high=
+er than the city=E2=80=99s overall average. And with an impressive occupanc=
+y rate of 76%, they=E2=80=99ve comfortably outperformed the industry=E2=80=
+=99s 64%. Their Revenue per Available Room (RevPAR) rose to =E2=82=B95,138 =
+in FY25. And they sold their highest number of room nights yet.</p><p>But t=
+hey=E2=80=99re not done. BHVL has five more hotel projects lined up, with t=
+he last expected by FY29. Once all are operational, total room count should=
+ rise from 1,604 to 2,560, which of course is a major capacity boost.</p><p=
+>So, to be fair, BHVL does have a few things going for it.=C2=A0</p><p>But =
+no investment story is complete without a peek into the fine print. So let=
+=E2=80=99s talk about the risks.</p><p>For starters, a big chunk of the IPO=
+ money =E2=80=94 something we mentioned earlier too, is being set aside for=
+ debt repayment. On the face of it, that sounds like a smart move. Less deb=
+t means a cleaner balance sheet and a bit more breathing space.</p><p>But t=
+he problem here is that BHVL=E2=80=99s debt to equity ratio is a staggering=
+ 7.4. That=E2=80=99s way above the typical comfort level of around 2. That =
+ratio basically tells you how much of a company=E2=80=99s operations are fu=
+nded through borrowing versus its own money. And while the plan is to bring=
+ that number down to below 1 using part of the IPO funds, it also means mos=
+t of the money isn=E2=80=99t really going into growing the business.</p><p>=
+And once that debt=E2=80=99s out of the way, the company still has to keep =
+a close eye on its working capital, especially with all the big-ticket expa=
+nsions coming up. Managing that won=E2=80=99t be easy, and it=E2=80=99ll co=
+me with its own financial pressures.</p><p>Also, while they=E2=80=99re look=
+ing to grow across cities, the business still leans heavily on one =E2=80=
+=94 Bengaluru. Despite having nine properties spread across Mysore, Chennai=
+, Kochi and even GIFT City in Gujarat, more than 62% of BHVL=E2=80=99s reve=
+nue flows in from Bengaluru alone. In fact, just three hotels =E2=80=94 She=
+raton Grand Bengaluru, Holiday Inn Chennai and Holiday Inn Bengaluru, rake =
+in that entire chunk.</p><p>Despite that, they=E2=80=99re now adding two mo=
+re hotels in Bengaluru. That kind of concentration is risky. If anything hi=
+ts demand in the city =E2=80=94 be it a local economic slowdown or regulato=
+ry hurdles =E2=80=94 it could directly dent BHVL=E2=80=99s performance. It=
+=E2=80=99s like building a portfolio and then putting most of your money in=
+to a single stock.</p><p>Then there=E2=80=99s the people problem. The compa=
+ny=E2=80=99s attrition rate spiked to 58% in FY25, up from 48% the year bef=
+ore. That=E2=80=99s steep. And it=E2=80=99s not great for a business that r=
+uns on service quality. BHVL blames the churn on more jobs opening up acros=
+s the hospitality industry. And maybe that=E2=80=99s true. But with five ne=
+w projects coming up, they=E2=80=99ll need more hands on deck, not fewer. H=
+olding on to talent will be critical.</p><p>But perhaps the most eyebrow-ra=
+ising bit is this. Part of the IPO money is going toward buying land from t=
+he company=E2=80=99s own promoters. Yup. The parent company, BEL, already o=
+wns this land through a subsidiary. So essentially, investor money is being=
+ used to purchase promoter-owned assets. That=E2=80=99s the kind of related=
+-party transaction that often triggers governance concerns. Now, to be fair=
+, the land will be used to develop new hotels. If executed well, this could=
+ actually create value in the long run. But still, it=E2=80=99s one of thos=
+e moves that deserves a closer look.</p><p>And the company=E2=80=99s future=
+ value is tied closely to those five upcoming hotel projects. That=E2=80=99=
+s where the returns could come from.</p><p>But they=E2=80=99re not alone in=
+ the race. BHVL is up against some serious heavyweights like Indian Hotels,=
+ ITC Hotels, and EIH =E2=80=94 all far more established players. Yet, BHVL =
+is asking investors to pay a hefty premium. Its P/E ratio (Price to Earning=
+s) or how much investors are willing to pay for each rupee of a company=E2=
+=80=99s earnings, stands at <a href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fwww.samco.in%2Fknowledge-center%2Farticles%2Fbrigade-ho=
+tel-ventures-ipo-check-ipo-date-lot-size-price-details%2F/1/010001983a81b9e=
+7-b8894414-0a56-4308-9319-67134687c304-000000/kcPCK_Cr5ODquYgZ1Cwwf8b-5Eo=
+=3D436" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#29=
+9FF2; font-weight:500; text-decoration:none">125x</a>. Compare that to Indi=
+an Hotels at 64x, ITC Hotels at 84x, or EIH at just 31x. For every rupee BH=
+VL earns, investors are shelling out way more than they would for the compe=
+tition.</p><p>So yeah, the company=E2=80=99s doing a lot of things right. B=
+ut those new hotels won=E2=80=99t show up overnight. It=E2=80=99ll take yea=
+rs before they=E2=80=99re up and running.</p><p>And until then, that value =
+remains locked in, waiting for the promise of future growth to turn real.</=
+p><p><em style=3D"color:color(var(--darkgrey) l(-5%))">If this story helped=
+ you understand the Brigade Hotel Ventures IPO better, don=E2=80=99t forget=
+ to share it with friends, family and strangers on </em><a href=3D"https://=
+rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ft=
+ext=3DA%2520story%2520that%2520dives%2520into%2520the%2520Brigade%2520Hotel=
+%2520Ventures%2520(BHVL)%2520IPO.%2520https%253A%252F%252Fditto.sh%252Fjumz=
+j1/1/010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000/tkVw0n3Kp=
+lN0itlySn6UphyvTqQ=3D436" style=3D"-webkit-text-decoration:none; color:#299=
+FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--darkgrey=
+) l(-5%))">, </em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/ht=
+tps:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2=
+Fditto.sh%2F9k92ol/1/010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-=
+000000/O2oAV4LcxEH_PSEwLeKXgSP13nA=3D436" style=3D"-webkit-text-decoration:=
+none; color:#299FF2; font-weight:500; text-decoration:none"><em style=3D"co=
+lor:color(var(--darkgrey) l(-5%))">LinkedIn</em></a><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))"> and </em><a href=3D"https://rn619dmj.r.us-east-=
+1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F=
+%2Fditto.sh%2Fhn4iat%26via=3Dfinshots%26text=3DA%2520story%2520that%2520div=
+es%2520into%2520the%2520Brigade%2520Hotel%2520Ventures%2520(BHVL)%2520IPO./=
+1/010001983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000/k7JHtdM3VC9t=
+lQS8lkXpgEbcnJE=3D436" style=3D"-webkit-text-decoration:none; color:#299FF2=
+; font-weight:500; text-decoration:none"><em style=3D"color:color(var(--dar=
+kgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))"=
+>.</em></p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/010001983a81b9e7-b8894414-0a56-4308-93=
+19-67134687c304-000000/pz7C8sCrKv224WMLrAfjBGkLbwc=3D436" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/010001983a81b9e7-b8894414-0a56-430=
+8-9319-67134687c304-000000/yYdL-k6HNK9Ms0WCR6FAz83qCMk=3D436" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/010001983a=
+81b9e7-b8894414-0a56-4308-9319-67134687c304-000000/DMDEl5X0fPxnERuQFffJk9c9=
+ilU=3D436" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F10525fed-7ce0-42d9-a825-bc8724ce8023%2F/1/010001=
+983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000/o2BObBREV3hqFF7KiRfj=
+NSz5SqM=3D436" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+983a81b9e7-b8894414-0a56-4308-9319-67134687c304-000000/1NpeioX7H3nX2Oto58kd=
+_oMpIfc=3D436" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============7640317495138280612==--

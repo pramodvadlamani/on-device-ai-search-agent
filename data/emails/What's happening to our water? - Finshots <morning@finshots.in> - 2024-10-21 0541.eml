@@ -1,0 +1,556 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a20:2e9e:b0:1ce:d89e:f2a5 with SMTP id bj30csp2105255pzb;
+        Sun, 20 Oct 2024 20:41:21 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IERKzriFNaIjy9AfgOTuHFFy+CeArIy00NcvSCqef90AnpT02Celbs5RyP2I+WYILnS05Mq
+X-Received: by 2002:a05:622a:2c7:b0:460:59b1:d80 with SMTP id d75a77b69052e-4609b4ef055mr260089671cf.21.1729482081346;
+        Sun, 20 Oct 2024 20:41:21 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1729482081; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kfC1Q5BKaMDY20yzG5z9v9G632lanCLgh5fnY9eSxpIUV7YVPxfS56EvJ2yOhgGKlB
+         5CYoomFNIWqEvQKwgpsu4SfSjPV+a5gDC9GEeDVZcX0HGtcgs30oV6N+V+YXEVsz/GsI
+         Kkhmq0Kh2N8tXrnPx5rQ0iMeki39srC8JVmJJhB8e1Z/9F0VeXqJ6mWQxUiysHEAAdVH
+         DP+4D1E7AH4SHruP93p49UfFj6Y+Ub0eQfoSmv6xp5YVrB7Dv8/SHRvHr9UhB6cV3CyD
+         w6nYlldo4O0PltNVc3RxNvejsAiAge4Qy8Ny6BUSrCVd5Re7pFdN0OBPHJbt/8cc6b+B
+         PyZg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=4uEvq3jf5GOC1m2PBKOgl/6GQsrVTfxkElDH8RBW038=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=PCx9XMaF3TFuqHCr2ueY4PvBwt60wGj32VbBDIat+pNbXANkQzN+9bF4ePzg9HMQdN
+         7wbw+UWefkLmKE13oJhunsqviyhOuXn1WHlQ/fkqVTUzGIwh0dt0nATvDI6B721byv5y
+         9P8uz+e3WAo6o52phONHZccbN3h1BMQMfv2naB+gE+Kx98xzNX5QiROqe/XsZ5MaGDEb
+         8NKzOrdMBELsxl5WOkdP3/ZiFz3LlRf6yj21W6qKOL0rO2ZViE7FnszESCmQXzfe03bI
+         PJqdZNGrOX7J0ONJI8/WTYhcjRtLwkv8wtYL2IlLtjH2VronrwnC2iE8V0wO9liVx7O9
+         DEcw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=macHpTze;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=sefKW2Yy;
+       spf=pass (google.com: domain of 01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@mailer.finshots.in
+Return-Path: <01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@mailer.finshots.in>
+Received: from e230-210.smtp-out.amazonses.com (e230-210.smtp-out.amazonses.com. [23.251.230.210])
+        by mx.google.com with ESMTPS id d75a77b69052e-460d3d1609dsi29868291cf.493.2024.10.20.20.41.20
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Oct 2024 20:41:21 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) client-ip=23.251.230.210;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=macHpTze;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=sefKW2Yy;
+       spf=pass (google.com: domain of 01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@mailer.finshots.in designates 23.251.230.210 as permitted sender) smtp.mailfrom=01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1729482080;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=ZBlCCHMh/UfzWpTf19Zb7TsdjMMD9L2hoAxIaUBYU2k=;
+	b=macHpTze+tTn8Zud0GRcFZ1jkipQ5GmjyDM8DuRrrrQooDyKzFeFKFsY5tXXVoI3
+	7gC+SqO0XJNZhlNllAPG15cu07rSD2Gvc6invehWOSNfxhpTv5ubjWHPyjXB7ufSliW
+	juqSVp5jzJdabkU2zNpbFr9acegcI1u3Uh7lCy/I=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1729482080;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=ZBlCCHMh/UfzWpTf19Zb7TsdjMMD9L2hoAxIaUBYU2k=;
+	b=sefKW2YyKlnFUztuU2kaXyzdllv2vyK8y0lndX2LpluhtzrWWowrfcOdD7J/sSQ1
+	gNVwS3BsSVSbQap8XsiQuial8cr2XSFiCsZgtYuDGTW/4gpFifB0MrnU/ZFlZuoDxb5
+	I8i02FjgonpBF9tPYce1XpmY++MHSpem8TgSU9YM=
+Content-Type: multipart/alternative;
+ boundary="===============0486419683504273858=="
+MIME-Version: 1.0
+Subject: What's happening to our water?
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 21 Oct 2024 03:41:20 +0000
+Message-ID: <01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2024.10.21-23.251.230.210
+
+--===============0486419683504273858==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a closer look at how deforestation is contributing
+to severe water shortages and explore how Atmospheric Water Generators (AWGs)
+can be a game-changer.
+
+
+--------------------------------------------------------------------------------
+
+The Story 
+Can you imagine a day without water? It's hard to fathom, right? You need at
+least some water to get through the day, whether for drinking, cooking or
+washing up.
+
+And here’s a fact that might surprise you. We need about 50 to 100 litres of
+water daily for basic health and hygiene. But if we’re talking about living a
+life with proper nutrition and consumption, that number shoots up to 4000 litres
+per person daily.1
+
+Yeah, that’s a lot.
+
+So why are we talking about this today?
+
+Well, water’s everywhere ― in oceans, the air, the ground, all connected in this
+intricate hydrological cycle. But we humans are messing it up. And the Global
+Commission on the Economics of Water (GCEW) has flagged this as a growing
+problem.2
+
+You see, there’s blue water and green water. Blue water is what we see in
+rivers, lakes and underground – the water we drink, use for farming, industry,
+you name it. 
+
+Then there’s green water, the moisture trapped in the soil that plants rely on
+to grow. These plants release water back into the air through transpiration,
+which eventually returns to the Earth as rain. 
+
+And guess what? That green water drives nearly half the rainfall on land. 
+
+But here’s the kicker. This green water cycle is under threat, big time.
+
+And the major culprit here is deforestation. When we chop down trees, less water
+gets released into the atmosphere, and that means less rain. 
+
+And this isn’t just a local issue. 
+
+Moisture from forests can travel thousands of kilometres, so deforestation in
+one part of the world can actually reduce rainfall in another. When massive
+forests are cleared for agriculture or urban expansion, we’re disrupting the
+whole flow of the water cycle.
+
+But it doesn’t stop there. Rapid urbanisation is compounding the issue. More
+cities mean more concrete, less soil and less green water. So, not only does
+that mess with local rainfall patterns, but it also stops groundwater from being
+replenished. 
+
+Add in pollution, and we’ve got a real problem. We’re seeing a serious drop in
+what experts call total water storage (TWS), which is all the water in rivers,
+soil, underground reserves and even ice. 
+
+The result? 
+
+Floods in some places, droughts in others. This duality of water crises
+highlights a severe imbalance that affects nearly 3 billion people. In fact,
+more than half of the world’s food production is located in areas currently
+facing a worsening water shortage, including densely populated regions such as
+southern Europe, northeastern China and northwestern India.
+
+And the consequences could ripple far and wide.
+
+By 2050, the ongoing impact of changing rainfall patterns, rising temperatures
+and declining water storage exacerbated by deforestation could lead to
+significant economic repercussions. To put things in perspective, high-income
+countries may see their GDP shrink by an average of 8%, while lower-income
+countries could face even steeper drops, ranging between 10% to 15%.3
+
+So, what’s the solution, you ask?
+
+Well, the GCEW recommends restoring ecosystems, protecting forests, scaling up
+water-efficient technologies and adopting smarter farming practices to help
+balance the water cycle again. 
+
+And one fascinating solution that fits the bill is atmospheric water generators
+(AWG).4
+
+Now, these are not some futuristic devices. 
+
+Simply put, AWGs literally pull water out of thin air. 
+
+They extract moisture from the atmosphere by cooling humid air to its dew point,
+causing water vapour to condense. This condensed water is then filtered and
+purified, meeting WHO standards for drinking water. 
+
+And the best part? 
+
+They work best in regions with high humidity, like coastal areas. For example,
+in places like Mumbai, which is known for its high humidity levels, AWGs have
+already been installed at some railway stations to churn out clean drinking
+water every single day. The Secunderabad railway station similarly benefits from
+AWGs, providing a reliable source of clean water to commuters.
+
+Not just in India, but also in the Navajo Nation in Arizona, a region home to
+the Navajo people, an AWG system generates up to 200 gallons (over 750 litres)
+of clean water daily, helping a community that has long struggled with water
+access.
+
+AWGs have also been installed around parks and beaches in Abu Dhabi so that
+visitors can enjoy quality drinking water on the go.
+
+Pretty cool, right?
+
+But AWGs aren’t just a fancy solution for cities.
+
+They could be a lifeline for communities in crisis situations. Take
+disaster-prone areas, for instance. When natural disasters strike, traditional
+water supply lines often get disrupted, leaving people without access to clean
+water. In such scenarios, AWGs can provide a quick fix. Since they can run on
+solar power, these machines can be deployed in remote areas, ensuring people
+still have a steady water supply when everything else fails.
+
+And it’s not just remote villages. AWGs could help factories reduce their
+reliance on groundwater, making them water-neutral. 
+
+However, like all things, AWGs do come with a catch. 
+
+They’re not cheap. For context, a mid-sized commercial unit can set you back
+$30,000 to $50,000.5
+
+But that’s where public-private partnerships come in. Governments don’t have to
+foot the bill alone. Companies can chip in. AWGs can also work like insurance.
+Instead of requiring city municipal corporations to pay upfront for AWG farms
+during a crisis, municipalities can make affordable monthly payments to
+companies offering this service. If there's a water outage or contamination,
+these farms can be set up in under 72 hours, even before governments can react.
+Those monthly payments could help cover the costs of financing and servicing the
+machines.
+
+And here’s something even better. The Ministry of Jal Shakti has recognised AWGs
+as an official innovation for India’s water crisis. It’s a start but a huge step
+toward securing clean drinking water for everyone.
+
+So, whether it’s disaster relief, greener industries or providing rural areas
+with clean water, AWGs could be a game-changer. We just need the will to make
+them a widespread reality.
+
+There’s hope. But we need to act now before it’s too late.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp
+[https://api.whatsapp.com/send?text=An%20explainer%20about%20how%20deforestation%20is%20contributing%20to%20severe%20water%20shortages%20and%20how%20Atmospheric%20Water%20Generators%20(AWGs)%20can%20be%20a%20game-changer%0A%20https%3A%2F%2Fditto.sh%2F3ape5x]
+, LinkedIn
+[https://www.linkedin.com/shareArticle?mini=true&url=https://ditto.sh/gywtru] 
+and X
+[https://twitter.com/intent/tweet?url=https://ditto.sh/o8nc95&via=finshots&text=An%20explainer%20about%20how%20deforestation%20is%20contributing%20to%20severe%20water%20shortages%20and%20how%20Atmospheric%20Water%20Generators%20(AWGs)%20can%20be%20a%20game-changer%0A]
+.
+
+Story Sources: GCEW [1
+[https://economicsofwater.watercommission.org/report/economics-of-water.pdf]];
+The New Indian Express [2
+[https://www.newindianexpress.com/world/2024/Oct/17/water-crisis-threatening-global-food-production-urgent-call-to-action]
+]; Business Standard [3
+[https://www.business-standard.com/world-news/half-of-global-food-production-at-risk-due-to-water-crisis-shows-report-124101700034_1.html]
+]; Deccan Herald [4
+[https://www.deccanherald.com/opinion/need-for-new-tech-to-tackle-water-crisis-3115082]
+]; World Economic Forum [5
+[https://www.weforum.org/agenda/2024/02/atmospheric-water-generators/]]
+
+
+--------------------------------------------------------------------------------
+
+Do you think India is on the path to become a SUPERPOWER?
+In our latest episode of FinshotsTV we breakdown the biggest obstacles in our
+path to becoming a superpower! Click here to dive in
+[https://youtu.be/0wPmqShN39w?si=mFNGpuZUDAMu4Dip].
+--===============0486419683504273858==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+2ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/6sCJ-4Wvou-QgomJcD0l6=
+3r0Wac=3D396"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">What's happening to our water?</h4>
+            <img src=3D"https://cdn.finshots.app/images/2024/10/AWG.jpg" al=
+t=3D"What's happening to our water? | Finshots Daily Newsletter" style=3D"w=
+idth:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em>In today=E2=80=99s Finshots, we take a closer look at how d=
+eforestation is contributing to severe water shortages and explore how Atmo=
+spheric Water Generators (AWGs) can be a game-changer.</em></p><!--kg-card-=
+begin: hr--><hr style=3D"border:0; border-top:1px solid #e3e9ed; display:bl=
+ock; height:1px; padding:0; position:relative; width:100%; margin:20px 0" h=
+eight=3D"1" width=3D"100%"><!--kg-card-end: hr--><h3 id=3D"the-story" style=
+=3D"font-size:26px; font-weight:700; margin:0.5em 0 0.2em">The Story </h3><=
+p>Can you imagine a day without water? It's hard to fathom, right? You need=
+ at least some water to get through the day, whether for drinking, cooking =
+or washing up.</p><p>And here=E2=80=99s a fact that might surprise you. We =
+need about 50 to 100 litres of water daily for basic health and hygiene. Bu=
+t if we=E2=80=99re talking about living a life with proper nutrition and co=
+nsumption, that number shoots up to 4000 litres per person daily.<sup>1</su=
+p></p><p>Yeah, that=E2=80=99s a lot.</p><p>So why are we talking about this=
+ today?</p><p>Well, water=E2=80=99s everywhere =E2=80=95 in oceans, the air=
+, the ground, all connected in this intricate hydrological cycle. But we hu=
+mans are messing it up. And the Global Commission on the Economics of Water=
+ (GCEW) has flagged this as a growing problem.<sup>2</sup></p><p>You see, t=
+here=E2=80=99s blue water and green water. Blue water is what we see in riv=
+ers, lakes and underground =E2=80=93 the water we drink, use for farming, i=
+ndustry, you name it. </p><p>Then there=E2=80=99s green water, the moisture=
+ trapped in the soil that plants rely on to grow. These plants release wate=
+r back into the air through transpiration, which eventually returns to the =
+Earth as rain. </p><p>And guess what? That green water drives nearly half t=
+he rainfall on land. </p><p>But here=E2=80=99s the kicker. This green water=
+ cycle is under threat, big time.</p><p>And the major culprit here is defor=
+estation. When we chop down trees, less water gets released into the atmosp=
+here, and that means less rain. </p><p>And this isn=E2=80=99t just a local =
+issue. </p><p>Moisture from forests can travel thousands of kilometres, so =
+deforestation in one part of the world can actually reduce rainfall in anot=
+her. When massive forests are cleared for agriculture or urban expansion, w=
+e=E2=80=99re disrupting the whole flow of the water cycle.</p><p>But it doe=
+sn=E2=80=99t stop there. Rapid urbanisation is compounding the issue. More =
+cities mean more concrete, less soil and less green water. So, not only doe=
+s that mess with local rainfall patterns, but it also stops groundwater fro=
+m being replenished. </p><p>Add in pollution, and we=E2=80=99ve got a real =
+problem. We=E2=80=99re seeing a serious drop in what experts call <em>total=
+ water storage (TWS)</em>, which is all the water in rivers, soil, undergro=
+und reserves and even ice. </p><p>The result? </p><p>Floods in some places,=
+ droughts in others. This duality of water crises highlights a severe imbal=
+ance that affects nearly 3 billion people. In fact, more than half of the w=
+orld=E2=80=99s food production is located in areas currently facing a worse=
+ning water shortage, including densely populated regions such as southern E=
+urope, northeastern China and northwestern India.</p><p>And the consequence=
+s could ripple far and wide.</p><p>By 2050, the ongoing impact of changing =
+rainfall patterns, rising temperatures and declining water storage exacerba=
+ted by deforestation could lead to significant economic repercussions. To p=
+ut things in perspective, high-income countries may see their GDP shrink by=
+ an average of 8%, while lower-income countries could face even steeper dro=
+ps, ranging between 10% to 15%.<sup>3</sup></p><p>So, what=E2=80=99s the so=
+lution, you ask?</p><p>Well, the GCEW recommends restoring ecosystems, prot=
+ecting forests, scaling up water-efficient technologies and adopting smarte=
+r farming practices to help balance the water cycle again. </p><p>And one f=
+ascinating solution that fits the bill is atmospheric water generators (AWG=
+).<sup>4</sup></p><p>Now, these are not some futuristic devices. </p><p>Sim=
+ply put, AWGs literally pull water out of thin air. </p><p>They extract moi=
+sture from the atmosphere by cooling humid air to its dew point, causing wa=
+ter vapour to condense. This condensed water is then filtered and purified,=
+ meeting WHO standards for drinking water. </p><p>And the best part? </p><p=
+>They work best in regions with high humidity, like coastal areas. For exam=
+ple, in places like Mumbai, which is known for its high humidity levels, AW=
+Gs have already been installed at some railway stations to churn out clean =
+drinking water every single day. The Secunderabad railway station similarly=
+ benefits from AWGs, providing a reliable source of clean water to commuter=
+s.</p><p>Not just in India, but also in the Navajo Nation in Arizona, a reg=
+ion home to the Navajo people, an AWG system generates up to 200 gallons (o=
+ver 750 litres) of clean water daily, helping a community that has long str=
+uggled with water access.</p><p>AWGs have also been installed around parks =
+and beaches in Abu Dhabi so that visitors can enjoy quality drinking water =
+on the go.</p><p>Pretty cool, right?</p><p>But AWGs aren=E2=80=99t just a f=
+ancy solution for cities.</p><p>They could be a lifeline for communities in=
+ crisis situations. Take disaster-prone areas, for instance. When natural d=
+isasters strike, traditional water supply lines often get disrupted, leavin=
+g people without access to clean water. In such scenarios, AWGs can provide=
+ a quick fix. Since they can run on solar power, these machines can be depl=
+oyed in remote areas, ensuring people still have a steady water supply when=
+ everything else fails.</p><p>And it=E2=80=99s not just remote villages. AW=
+Gs could help factories reduce their reliance on groundwater, making them w=
+ater-neutral. </p><p>However, like all things, AWGs do come with a catch. <=
+/p><p>They=E2=80=99re not cheap. For context, a mid-sized commercial unit c=
+an set you back $30,000 to $50,000.<sup>5</sup></p><p>But that=E2=80=99s wh=
+ere public-private partnerships come in. Governments don=E2=80=99t have to =
+foot the bill alone. Companies can chip in. AWGs can also work like insuran=
+ce. Instead of requiring city municipal corporations to pay upfront for AWG=
+ farms during a crisis, municipalities can make affordable monthly payments=
+ to companies offering this service. If there's a water outage or contamina=
+tion, these farms can be set up in under 72 hours, even before governments =
+can react. Those monthly payments could help cover the costs of financing a=
+nd servicing the machines.</p><p>And here=E2=80=99s something even better. =
+The Ministry of Jal Shakti has recognised AWGs as an official innovation fo=
+r India=E2=80=99s water crisis. It=E2=80=99s a start but a huge step toward=
+ securing clean drinking water for everyone.</p><p>So, whether it=E2=80=99s=
+ disaster relief, greener industries or providing rural areas with clean wa=
+ter, AWGs could be a game-changer. We just need the will to make them a wid=
+espread reality.</p><p>There=E2=80=99s hope. But we need to act now before =
+it=E2=80=99s too late.</p><p>Until then=E2=80=A6</p><p><em>Don=E2=80=99t fo=
+rget to share this story on <a href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DAn%2520explainer%2520a=
+bout%2520how%2520deforestation%2520is%2520contributing%2520to%2520severe%25=
+20water%2520shortages%2520and%2520how%2520Atmospheric%2520Water%2520Generat=
+ors%2520(AWGs)%2520can%2520be%2520a%2520game-changer%250A%2520https%253A%25=
+2F%252Fditto.sh%252F3ape5x/1/01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712c=
+a3a9077-000000/qrqvdbPO-Bxx0dlNAvViAKvTdW4=3D396" style=3D"-webkit-text-dec=
+oration:none; color:#299FF2; font-weight:500; text-decoration:none">WhatsAp=
+p</a>, <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fw=
+ww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=3Dhttps:%2F%2Fditto.sh%2=
+Fgywtru/1/01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/Ej98=
+PojYO1Y4Qe5WoVAopsgBKwo=3D396" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">LinkedIn</a> and <a href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwitter.com%2Fi=
+ntent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fo8nc95%26via=3Dfinshots%26text=
+=3DAn%2520explainer%2520about%2520how%2520deforestation%2520is%2520contribu=
+ting%2520to%2520severe%2520water%2520shortages%2520and%2520how%2520Atmosphe=
+ric%2520Water%2520Generators%2520(AWGs)%2520can%2520be%2520a%2520game-chang=
+er%250A/1/01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/JZTC=
+ZebjLEl3xlJdkL-5RBY-A00=3D396" style=3D"-webkit-text-decoration:none; color=
+:#299FF2; font-weight:500; text-decoration:none">X</a>.</em></p><p><em>Stor=
+y Sources: GCEW [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Feconomicsofwater.watercommission.org%2Freport%2Feconomics-of-water=
+.pdf/1/01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/buo35zQ=
+14ZXQrYTX0eS0ykQgXeU=3D396" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none">1</a>]; The New Indian Expres=
+s [<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.n=
+ewindianexpress.com%2Fworld%2F2024%2FOct%2F17%2Fwater-crisis-threatening-gl=
+obal-food-production-urgent-call-to-action/1/01000192ad2a40cb-5ec39900-25cb=
+-4cfc-89b4-9712ca3a9077-000000/bKZ2NUg0UW13oA8FCaUbiDdgCpQ=3D396" style=3D"=
+-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-decorati=
+on:none">2</a>]; Business Standard [<a href=3D"https://bn9wksbn.r.us-east-1=
+.awstrack.me/L0/https:%2F%2Fwww.business-standard.com%2Fworld-news%2Fhalf-o=
+f-global-food-production-at-risk-due-to-water-crisis-shows-report-124101700=
+034_1.html/1/01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/J=
+eXx_0ubC2m2gK0Kaf0iqwmc3mA=3D396" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none">3</a>]; Deccan Herald [=
+<a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.decc=
+anherald.com%2Fopinion%2Fneed-for-new-tech-to-tackle-water-crisis-3115082/1=
+/01000192ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/8vT94kHSYWhlq=
+tPL4goz2D-X9CQ=3D396" style=3D"-webkit-text-decoration:none; color:#299FF2;=
+ font-weight:500; text-decoration:none">4</a>]; World Economic Forum [<a hr=
+ef=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.weforum.o=
+rg%2Fagenda%2F2024%2F02%2Fatmospheric-water-generators%2F/1/01000192ad2a40c=
+b-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/XidjhUAFYxNma5Siw5D-01h_WK8=
+=3D396" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none">5</a>]</em></p><!--kg-card-begin: hr--><hr style=
+=3D"border:0; border-top:1px solid #e3e9ed; display:block; height:1px; padd=
+ing:0; position:relative; width:100%; margin:20px 0" height=3D"1" width=3D"=
+100%"><!--kg-card-end: hr--><h3 id=3D"do-you-think-india-is-on-the-path-to-=
+become-a-superpower" style=3D"font-size:26px; font-weight:700; margin:0.5em=
+ 0 0.2em">Do you think India is on the path to become a SUPERPOWER?</h3><!-=
+-kg-card-begin: image--><figure class=3D"kg-card kg-image-card"><img src=3D=
+"https://cdn.finshots.app/images/2024/10/Image_20241018_205219_715.jpeg" cl=
+ass=3D"kg-image" style=3D"display:block; height:auto; margin:1.5em auto; ma=
+x-width:700px" height=3D"auto"></figure><!--kg-card-end: image--><p>In our =
+latest episode of FinshotsTV we breakdown the biggest obstacles in our path=
+ to becoming a superpower! <a href=3D"https://bn9wksbn.r.us-east-1.awstrack=
+.me/L0/https:%2F%2Fyoutu.be%2F0wPmqShN39w%3Fsi=3DmFNGpuZUDAMu4Dip/1/0100019=
+2ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/l5UClLVR-ULzJhI1I0YLG=
+WfGWuQ=3D396" style=3D"-webkit-text-decoration:none; color:#299FF2; font-we=
+ight:500; text-decoration:none">Click here to dive in</a>.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://bn9wksbn.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000192ad2a40cb-5ec39900-25cb-4cfc-89=
+b4-9712ca3a9077-000000/CVnHyYrPHbiI3a4q48W8HtYWmmo=3D396" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000192ad2a40cb-5ec39900-25cb-4cf=
+c-89b4-9712ca3a9077-000000/m5KXqTZR69UiMgzLRCdrL4NVHrc=3D396" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://bn9wksbn.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000192ad=
+2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/pHqFHjyyTYx05LYyyQAURADx=
+cP0=3D396" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://bn9wksbn.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F080290be-47d7-4a44-9edf-0ab1c53c7042%2F/1/010001=
+92ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/S3HCBgxQ79hvJjmyqktj=
+ZJzpVBM=3D396" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://bn9wksbn.r.us-east-1.awstrack.me/I0/010001=
+92ad2a40cb-5ec39900-25cb-4cfc-89b4-9712ca3a9077-000000/Rz2nCMGO0uAVvMfVCkKa=
+gcovhpw=3D396" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============0486419683504273858==--

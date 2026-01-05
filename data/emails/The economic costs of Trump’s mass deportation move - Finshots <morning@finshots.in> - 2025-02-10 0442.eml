@@ -1,0 +1,536 @@
+Delivered-To: pvadlamani@gmail.com
+Received: by 2002:a05:6a21:4849:b0:1ce:d89e:f2a5 with SMTP id au9csp177093pzc;
+        Sun, 9 Feb 2025 19:42:30 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IFzjbcrxT9AYSGoRwb5f01A7plj77Ok7AV2omb3nE8iaLsz+4w2Q9H9C/x7gU4VeHUmyOb7
+X-Received: by 2002:a05:622a:250a:b0:46e:59a3:6db7 with SMTP id d75a77b69052e-47167a24bafmr200136971cf.23.1739158950388;
+        Sun, 09 Feb 2025 19:42:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1739158950; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Pu7I8jGn3bCx/A3jsozOuejWzd/KJlLME/WHSgsFMMAN1zDYnJ1s7HIwJ/wDFSHiyx
+         bY29x/TN/StvZbMqdfbYwnlloCIGuQRJkEyRKAQvRI2iIYVDM9mZFhKY3/gUnJI47R/Z
+         VwOlFACF5Oq+VH7zLHOhaDWxLSRfPAm8bsXHOlDwqEetd4xuBWplj6fXFTm8GPBl1g4T
+         onXZOLy22YaxBOsjxh+gNdGl2pYLzZpTLx4mo9ncBL11UxLDa6ExQ+ZUNfGwho82DS0D
+         BkV7kieuLKs+ZWJnTkrcL+GLPgCpwTmc2nwXuaUoBAmy/c3ZrrEswgBi+2iRphc4sw9D
+         fYdg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=aju52JQVNRFeStX/0NREKWuUiLcijxPnvnGdvyfoX5E=;
+        fh=DE9iX/Xz0JR9m1epIQDMxXxozJhtxGGIcrZz2TiLBgo=;
+        b=jcrfk1o0WHunn9Voo6x8pyZ/NwEWxxoe+taDMoad9zIeRmRjMMF8Dh0vP2UwZ7dOBs
+         YRDN5IwvJODs03ZVOgwVYlCrBaFiVYbfqWER1nOl/hL32Kvmq4gyLiq5JfASnbmGVT7j
+         ifiN4TqOHFk25BztZCFtZs/rpP63Kr4mcWxiNh4xi7C7lWHzgx6axKMBeciXmtVrp3bm
+         M/8EDgSESigYE3s6pPkKFva+5/HFsz/ETAbYiL67jqIlwIL9QfXUtVF1/UU22lU8TpoP
+         ThoRI6/nhsAFsYd6zax8+EQpqxi24+MKB/fL0rR7rm7ljtAHcrf2NeS29ApXZkaX94sB
+         8ycA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=EtJ4GF2w;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=jOXSHsIl;
+       spf=pass (google.com: domain of 01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@mailer.finshots.in designates 54.240.10.179 as permitted sender) smtp.mailfrom=01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@mailer.finshots.in
+Return-Path: <01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@mailer.finshots.in>
+Received: from a10-179.smtp-out.amazonses.com (a10-179.smtp-out.amazonses.com. [54.240.10.179])
+        by mx.google.com with ESMTPS id d75a77b69052e-47191977c23si15748411cf.494.2025.02.09.19.42.30
+        for <pvadlamani@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 09 Feb 2025 19:42:30 -0800 (PST)
+Received-SPF: pass (google.com: domain of 01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@mailer.finshots.in designates 54.240.10.179 as permitted sender) client-ip=54.240.10.179;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finshots.in header.s=wep6mlvpttqknbvouvh2hrftnqfuuzra header.b=EtJ4GF2w;
+       dkim=pass header.i=@amazonses.com header.s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug header.b=jOXSHsIl;
+       spf=pass (google.com: domain of 01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@mailer.finshots.in designates 54.240.10.179 as permitted sender) smtp.mailfrom=01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@mailer.finshots.in
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=wep6mlvpttqknbvouvh2hrftnqfuuzra; d=finshots.in; t=1739158949;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID;
+	bh=s1QUDdx2uRXGkadYZWSqTq0vB5ZETOwX9vkXrEw5cjo=;
+	b=EtJ4GF2waNPy2CswSL9l2cH+U0/sLpUAuZCrYb5Ln7qk6+0NiWxPEaEgzGOl3FXG
+	4sIl/hLicr4B9J+UbQj5BsaPIMNaQ5h2AMzmQefawAZlCpOH2UTJ0zHqgGLCKvkPjoI
+	rLnFdDcUjodYdkNnX04bSZWwzA4/QqrqfcT8qDXc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ug7nbtf4gccmlpwj322ax3p6ow6yfsug; d=amazonses.com; t=1739158949;
+	h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Feedback-ID;
+	bh=s1QUDdx2uRXGkadYZWSqTq0vB5ZETOwX9vkXrEw5cjo=;
+	b=jOXSHsIlv6b/E5TDjZt+XK4hpaBuxcFcLxOKNeHyG5tnLTyNa+nikFFHy0huC5Tx
+	Cma4eiLfWekDvbbcNyA3xUQ8qdi3BACG7pryP+aySOLFs5+CybFgB/fpZkDI47PikHL
+	nYUGyztFKBPjahLrD+0i1vqB5XR51XHJJ5bEy39A=
+Content-Type: multipart/alternative;
+ boundary="===============1002207363652805232=="
+MIME-Version: 1.0
+Subject: 
+ =?utf-8?q?The_economic_costs_of_Trump=E2=80=99s_mass_deportation_move?=
+From: Finshots <morning@finshots.in>
+To: pvadlamani@gmail.com
+Date: Mon, 10 Feb 2025 03:42:29 +0000
+Message-ID: <01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000@email.amazonses.com>
+Feedback-ID: ::1.us-east-1.2fA5CXFMGJjDByfGW7IMy8xAwSNY1JghnllAR5c/lro=:AmazonSES
+X-SES-Outgoing: 2025.02.10-54.240.10.179
+
+--===============1002207363652805232==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+
+In today’s Finshots, we take a look at the impact of Trump’s deportation moves.
+
+
+The Story
+
+On February 5, 2025, a military aircraft from Texas, USA, landed in Amritsar, Punjab, carrying over 100 undocumented Indians back home. Looks like Trump wasn’t kidding about his promise of mass deportations of illegal aliens residing on American soil. Or, as he calls it, “the largest deportation effort in American history.”
+
+And this is just the beginning. The US immigration authorities plan to send nearly 20,000 Indian nationals back soon. Plus, children born in the US to undocumented immigrants should no longer get automatic citizenship.
+
+It’s not just Indians, though. The US has sealed deals with several South American countries like El Salvador, Venezuela, and Colombia to take back deported citizens.
+
+At this point, you might think, “Well, that’s fair. People entering a country without appropriate permissions and immigration documents are bound to be deported.”
+
+But Trump isn’t just focusing on legality; he’s framing deportations as a crackdown on crime by targeting migrants with criminal records — his way of saying it’s time to clean up American communities. Plus, he’s framing illegal immigration as a strain on resources and jobs which could otherwise be taken by Americans, pitching deportations as the magic bullet to fix it all.
+
+So, let’s look at each claim independently. 
+
+Claim 1: Illegal immigration imposes a massive strain on resources and jobs. 
+
+This is undoubtedly true. Any kind of immigration will impose some strain on resources. For instance, the city of New York alone reports it has spent or expects to spend $12 billion over the next three years on housing, food, health care, and other services for recently arrived illegal immigrants. And to cover these costs, they expect to cut budgetary allocation for services like public education and the police department. Also, across many states in the US, illegal immigrants may also be eligible for welfare programs. 
+
+Source: www.cis.org
+
+These are assistance programs sponsored by governments for needy individuals and families, including schemes such as food stamps, health care assistance, and unemployment compensation. And as you can see, illegal immigrants generally have a higher dependence on welfare programs.
+
+Finally, even though illegal immigrants contribute to the economy in myriad ways (which we will discuss soon enough), the net financial impact of illegal immigrants throughout their lifetimes is positive only when these individuals hold a college degree. If they don’t hold any degree (which is usually the case with most immigrants), they can cost the American economy upwards of $50,000 over their entire lifetime. 
+
+That is expensive!
+
+Claim 2: They take away jobs and add to crime
+
+On the jobs front, the data is less clear. It seems that they do offer some long-term benefits for the labour market as illegal immigrants become active participants in the economy. But in the short term, this may come at the cost of native-born workers. For instance, a famous study finds that when a lot of immigrants enter a certain skill group (like construction workers or factory workers), wages for that group tend to go down. This is because more people are competing for the same jobs. 
+
+The only problem is that this relationship breaks over longer time frames. So it’s a bit ambiguous. 
+
+However, with crime, the data is much stronger. While there is some research to indicate that in specific border areas, there may be an uptick in certain crimes (like smuggling or minor offences related to illegal entry), it seems there is no strong link between illegal immigration and crime. 
+
+So, despite what Trump may want the US public to believe, these are the hard, cold facts. 
+
+Okay, so these are the problems with illegal immigration. 
+
+Now let’s look at what happens when illegal immigrants make their way into the US anyhow, stay there for long periods of time and add to the American economy. 
+
+For starters, illegal immigrants aren’t just passive recipients of aid; they are also active contributors. Agriculture, construction, manufacturing, hospitality, care and food services rely heavily on migrant labour. These jobs are physically demanding and pay less, and many Americans don’t want them. And employers, too, benefit from hiring undocumented workers because they can pay lower wages and don’t have to offer benefits like health insurance or retirement plans.
+
+And the astounding fact is that these illegal aliens form nearly 5% of the US workforce, with undocumented households having a combined income of $330 billion and paying almost $100 billion in taxes. 
+
+If all these immigrants were suddenly sent to their home countries, it would not only create a labour shortage in the US but also reduce billions in taxes paid to the American government. The economy could shrink by up to 6.8%, according to the American Immigration Council, and that’s a hit almost as bad as what happened during the Great Recession.
+
+And it’s not just the US that would suffer because many of these immigrants send money back to their families in their home countries. For instance, in 2024, India received a record $111 billion from the Indian immigrant population. While most of this money came from legal workers, illegal immigrants also sent back a share. And if they all get sent home, India and other countries would lose out on remittances.
+
+So for all the talk about immigration’s importance, why hasn’t the US simply fixed its policies?
+
+Well, because immigration reform is stuck in a political tug-of-war. It’s a highly polarising issue among voters. Politicians don’t want to take a strong stance for fear of losing support. So, even though every government talks about fixing immigration, meaningful reforms remain elusive. 
+
+Also, despite his aggressive stance on immigration, Trump's first-term deportations sit at 3.13 million, slightly lower than Obama’s 3.16 million. Meanwhile, under Joe Biden, deportations surged to 4.44 million in just two years: 2021 and 2022. 
+
+So yes, while leaders may portray immigration as a crisis, their actions don’t always match their words.
+
+Coming back to the issue, even if Trump pushes ahead with his plan, there’s a big problem: the cost because mass deportation is both a logistical and financial nightmare.
+
+As of 2024, the average cost to deport a single individual was nearly $14,000, up from $10,070 in 2015. So, the cost of removing 11 million people (as per Trump’s ambitious deportation plan) would exceed $150 billion. In addition, detention facilities cost thousands of dollars per bed. If the government scales up these efforts, mass deportation could become an economic trouble for the US itself.
+
+But what about the Americans? What do they support? Well, according to the Pew Research Center, upwards of 60% of those surveyed believe illegal immigrants should be allowed to stay under certain conditions. That’s because mass deportations don’t just impact immigrants—they also affect businesses, tax revenues, and communities in the US. And that’s something even Trump might have to think twice about.
+
+Until then…
+
+Don’t forget to share this story on WhatsApp, LinkedIn and X.
+
+
+Only 17% of millennials have a term plan❗
+
+Here’s why getting a term plan early can do wonders for you & your family:
+
+✅Protection: Simply put, term insurance is where you pay a small amount of money in exchange for a large amount of protection. This protection usually kicks in in the event the policyholder passes away.
+
+But not just that, if you ever develop a critical illness (eg. cancer) and have to quit your job, a term plan can give you a lump sum amount to make up for the lost income.
+
+✅Secure Your Parents: As your parents near retirement, they may start to rely on your income. And so, a term plan will give you peace knowing that they'll be financially supported even in your absence.
+
+✅Low Premiums Forever: A term plan of ₹1 crore will cost you much lower premiums at 25 years than at 35. You can even get a ₹1 crore cover for as little as ₹10,000 a year if you are young and healthy. Plus, once these premiums are locked in, they remain the same throughout the term!
+
+So don’t delay it! As they say, “The best time to buy term insurance was yesterday; the next best time is today.”
+
+Click here to book a FREE call with Ditto Insurance’s certified advisors and get your personalised term insurance guidance.
+--===============1002207363652805232==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang=3D"en" dir=3D"ltr">
+    <head>
+        <meta charset=3D"utf-8">
+        <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-sc=
+ale=3D1,user-scalable=3D1.0, minimum-scale=3D1.0, maximum-scale=3D1.0">
+        <title></title>
+        <style type=3D"text/css">
+@media (min-width: 850px) {
+    .articleContainer {
+        width: 850px;
+        padding: 0
+        }
+    }
+@media (max-width: 1040px) {
+    .articleText img, .articleText video {
+        width: 100%
+        }
+    figure {
+        margin: 0
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h1 {
+        font-size: 2.8rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h2 {
+        font-size: 1.5rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h3 {
+        font-size: 24px
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h4 {
+        font-size: 2.2rem
+        }
+    }
+@media (min-width: 1180px) {
+    .articleText h5 {
+        max-width: 1060px;
+        width: 100vw
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h5 {
+        padding: 0 0 0.5em;
+        font-size: 2.2rem
+        }
+    }
+@media (max-width: 500px) {
+    .articleText h6 {
+        font-size: 2rem
+        }
+    }</style>
+    </head>
+    <body style=3D'box-sizing:border-box; font-family:"DIN Pro", "DIN Web",=
+ sans-serif'>
+        <div>
+            <div class=3D"articleContainer" style=3D"margin:auto; max-width=
+:700px; padding:0 16px">
+                <div align=3D"center" style=3D"width:100%;">
+          <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%=
+2Ffinshots.in%3Futm_source=3DemailHeader%26utm_medium=3Dmailshots/1/0100019=
+4edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/02E4h_fLV-18S4dUeRAnl=
+8q1arA=3D412"><img src=3D"https://d3jlwjv6gmyigl.cloudfront.net/assets/two/=
+images/logo-2d6831bc63e1ecb76091541e2f20069a.png" style=3D"max-width:150px;=
+" alt=3D"Finshots"></a>
+         =20
+=09=09  <h4 class=3D"articleTitle" style=3D"font-size:24px; font-weight:900=
+; line-height:28px; margin-bottom:20px; margin-top:20px; width:100%" width=
+=3D"100%">The economic costs of Trump=E2=80=99s mass deportation move</h4>
+            <img src=3D"https://cdn.finshots.app/images/2025/02/deport.jpg"=
+ alt=3D"The economic costs of Trump=E2=80=99s mass deportation move | Finsh=
+ots Daily Newsletter" style=3D"width:90%;">
+        </div>
+
+        <div class=3D"articleText" style=3D"font-size:16px; line-height:1.4=
+; margin-bottom:25px; margin-top:25px; width:100%" width=3D"100%">
+=09=09=09<p><em style=3D"color:color(var(--darkgrey) l(-5%))">In today=E2=
+=80=99s Finshots, we take a look at the impact of Trump=E2=80=99s deportati=
+on moves.</em></p><h3 id=3D"the-story" style=3D"font-size:26px; font-weight=
+:700; margin:0.5em 0 0.2em">The Story</h3><p>On February 5, 2025, a militar=
+y aircraft from Texas, USA, landed in Amritsar, Punjab, carrying over <a hr=
+ef=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Findianexpress=
+.com%2Farticle%2Findia%2Fillegal-indian-immigrants-return-live-updates-amri=
+tsar-9818432%2F/1/01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000=
+000/EX7-MKqiD1M_xnHxJTpOprh1r9k=3D412" style=3D"-webkit-text-decoration:non=
+e; color:#299FF2; font-weight:500; text-decoration:none"><u>100</u></a> und=
+ocumented Indians back home. Looks like Trump wasn=E2=80=99t kidding about =
+his promise of mass deportations of illegal aliens residing on American soi=
+l. Or, as he calls it, =E2=80=9Cthe largest deportation effort in American =
+history.=E2=80=9D</p><p>And this is just the beginning. The US immigration =
+authorities plan to send nearly <a href=3D"https://rn619dmj.r.us-east-1.aws=
+track.me/L0/https:%2F%2Fswarajyamag.com%2Fnews-brief%2Fus-deports-205-india=
+n-migrants-on-military-aircraft-amid-trumps-intensified-crackdown-on-illega=
+l-immigration/1/01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-00000=
+0/1Y7IPozrlYsSHD0zwQ9n3xxpGJ4=3D412" style=3D"-webkit-text-decoration:none;=
+ color:#299FF2; font-weight:500; text-decoration:none"><u>20,000</u></a> In=
+dian nationals back soon. Plus, children born in the US to undocumented imm=
+igrants should no longer get automatic citizenship.</p><p>It=E2=80=99s not =
+just Indians, though. The US has sealed deals with several South American c=
+ountries like El Salvador, Venezuela, and Colombia to take back deported ci=
+tizens.</p><p>At this point, you might think, =E2=80=9CWell, that=E2=80=99s=
+ fair. People entering a country without appropriate permissions and immigr=
+ation documents are bound to be deported.=E2=80=9D</p><p>But Trump isn=E2=
+=80=99t just focusing on legality; he=E2=80=99s framing deportations as a c=
+rackdown on crime by targeting migrants with criminal records=E2=80=8A=E2=
+=80=94=E2=80=8Ahis way of saying it=E2=80=99s time to clean up American com=
+munities. Plus, he=E2=80=99s framing illegal immigration as a strain on res=
+ources and jobs which could otherwise be taken by Americans, pitching depor=
+tations as the magic bullet to fix it all.</p><p>So, let=E2=80=99s look at =
+each claim independently.=C2=A0</p><p>Claim 1: Illegal immigration imposes =
+a massive strain on resources and jobs.=C2=A0</p><p>This is undoubtedly tru=
+e. Any kind of immigration will impose some strain on resources. For instan=
+ce, the city of New York alone reports it has spent or expects to spend <a =
+href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Foversight.h=
+ouse.gov%2Fwp-content%2Fuploads%2F2024%2F09%2FCamarota-Testimony.pdf/1/0100=
+0194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/FoRbnj0Z93OcttvfP5=
+MIgOsfkv8=3D412" style=3D"-webkit-text-decoration:none; color:#299FF2; font=
+-weight:500; text-decoration:none"><u>$12 billion over the next three years=
+</u></a> on housing, food, health care, and other services for recently arr=
+ived illegal immigrants. And to cover these costs, they expect to cut budge=
+tary allocation for services like public education and the police departmen=
+t. Also, across many states in the US, illegal immigrants may also be eligi=
+ble for welfare programs.=C2=A0</p><figure class=3D"kg-card kg-image-card">=
+<img src=3D"https://lh7-rt.googleusercontent.com/docsz/AD_4nXfzvnSWT04MXM90=
+m3qAuydIAOrEFFhE3izeIXYb4zQQv9jhaMtI5ARR4OW3DiUBsYm9VK0fsj-yWkF1Qe58dbiYlgD=
+RSfg_fj5Ms-5iyyKgoFyJHng9K7MbR1jpQLPcSTlrV3yh?key=3DSNSHZvUsT6aSqEoCln7XQTT=
+9" class=3D"kg-image" alt=3D"" loading=3D"lazy" width=3D"510" height=3D"aut=
+o" style=3D"display:block; height:auto; margin:1.5em auto; max-width:700px"=
+></figure><p>Source: www.cis.org</p><p>These are assistance programs sponso=
+red by governments for needy individuals and families, including schemes su=
+ch as food stamps, health care assistance, and unemployment compensation. A=
+nd as you can see, illegal immigrants generally have a higher dependence on=
+ welfare programs.</p><p>Finally, even though illegal immigrants contribute=
+ to the economy in myriad ways (which we will discuss soon enough), the net=
+ financial impact of illegal immigrants throughout their lifetimes is posit=
+ive only when these individuals hold a college degree. If they don=E2=80=99=
+t hold any degree (which is usually the case with most immigrants), they ca=
+n cost the American economy upwards of <a href=3D"https://rn619dmj.r.us-eas=
+t-1.awstrack.me/L0/https:%2F%2Foversight.house.gov%2Fwp-content%2Fuploads%2=
+F2024%2F09%2FCamarota-Testimony.pdf/2/01000194edf38fc6-e66b67c2-f69c-4560-9=
+f94-6c6fa39345e4-000000/PyJvQnczTMmvbEql2yKXVpbHjfo=3D412" style=3D"-webkit=
+-text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none=
+"><u>$50,000 over their entire lifetime</u></a>.=C2=A0</p><p>That is expens=
+ive!</p><p>Claim 2: They take away jobs and add to crime</p><p>On the jobs =
+front, the data is less clear. It seems that they do offer some long-term b=
+enefits for the labour market as illegal immigrants become active participa=
+nts in the economy. But in the short term, this may come at the cost of nat=
+ive-born workers. For instance, a famous study finds that when a lot of imm=
+igrants enter a certain skill group (like construction workers or factory w=
+orkers), wages for that group <a href=3D"http://rn619dmj.r.us-east-1.awstra=
+ck.me/L0/http:%2F%2Fqje.oxfordjournals.org%2Fcontent%2F118%2F4%2F1335.full.=
+pdf./1/01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/UuuDsGL=
+FAibtoCjSDs4zJ4e27Sk=3D412" style=3D"-webkit-text-decoration:none; color:#2=
+99FF2; font-weight:500; text-decoration:none"><u>tend to go down</u></a>. T=
+his is because more people are competing for the same jobs.=C2=A0</p><p>The=
+ only problem is that this relationship breaks over longer time frames. So =
+it=E2=80=99s a bit ambiguous.=C2=A0</p><p>However, with crime, the data is =
+much stronger. While there is some research to indicate that in specific bo=
+rder areas, there may be an uptick in certain crimes (like smuggling or min=
+or offences related to illegal entry), it seems there is no strong link bet=
+ween illegal immigration and crime.=C2=A0</p><p>So, despite what Trump may =
+want the US public to believe, these are the hard, cold facts.=C2=A0</p><p>=
+Okay, so these are the problems with illegal immigration.=C2=A0</p><p>Now l=
+et=E2=80=99s look at what happens when illegal immigrants make their way in=
+to the US anyhow, stay there for long periods of time and add to the Americ=
+an economy.=C2=A0</p><p>For starters, illegal immigrants aren=E2=80=99t jus=
+t passive recipients of aid; they are also active contributors. Agriculture=
+, construction, manufacturing, hospitality, care and food services rely hea=
+vily on migrant labour. These jobs are physically demanding and pay less, a=
+nd many Americans don=E2=80=99t want them. And employers, too, benefit from=
+ hiring undocumented workers because they can pay lower wages and don=E2=80=
+=99t have to offer benefits like health insurance or retirement plans.</p><=
+p>And the astounding fact is that these illegal aliens form nearly 5% of th=
+e US workforce, with undocumented households having a combined income of <a=
+ href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fmiunited.o=
+rg%2F2024%2F12%2Fmu-in-the-news-immigrant-rights-groups-brace-for-chaos%2F%=
+23:~:text=3DUndocumented%2520immigrants'%2520spending%2520power%2520totaled=
+,the%2520Council%2520of%2520Foreign%2520Affairs./1/01000194edf38fc6-e66b67c=
+2-f69c-4560-9f94-6c6fa39345e4-000000/3WWMEyf5swOOF5tR8qR-sUliMfI=3D412" rel=
+=3D"noreferrer" style=3D"-webkit-text-decoration:none; color:#299FF2; font-=
+weight:500; text-decoration:none">$330 billion</a> and paying almost <a hre=
+f=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fitep.org%2Fund=
+ocumented-immigrants-taxes-2024%2F/1/01000194edf38fc6-e66b67c2-f69c-4560-9f=
+94-6c6fa39345e4-000000/up3f0z9bCeWVnGvqQVCdg_iGAR8=3D412" style=3D"-webkit-=
+text-decoration:none; color:#299FF2; font-weight:500; text-decoration:none"=
+><u>$100 billion in taxes</u></a>.=C2=A0</p><p>If all these immigrants were=
+ suddenly sent to their home countries, it would not only create a labour s=
+hortage in the US but also reduce billions in taxes paid to the American go=
+vernment. The economy could shrink by <a href=3D"https://rn619dmj.r.us-east=
+-1.awstrack.me/L0/https:%2F%2Fwww.theguardian.com%2Fus-news%2Fng-interactiv=
+e%2F2024%2Foct%2F31%2Felection-trump-immigration-policies/1/01000194edf38fc=
+6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/e9LKiAMLdJLRW1weh0YB5c7Zp8k=
+=3D412" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:5=
+00; text-decoration:none"><u>up to 6.8%</u></a>, according to the American =
+Immigration Council, and that=E2=80=99s a hit almost as bad as what happene=
+d during the Great Recession.</p><p>And it=E2=80=99s not just the US that w=
+ould suffer because many of these immigrants send money back to their famil=
+ies in their home countries. For instance, in 2024, India received a record=
+ $111 billion from the Indian immigrant population. While most of this mone=
+y came from legal workers, illegal immigrants also sent back a share. And i=
+f they all get sent home, India and other countries would lose out on remit=
+tances.</p><p>So for all the talk about immigration=E2=80=99s importance, w=
+hy hasn=E2=80=99t the US simply fixed its policies?</p><p>Well, because imm=
+igration reform is stuck in a political tug-of-war. It=E2=80=99s a highly p=
+olarising issue among voters. Politicians don=E2=80=99t want to take a stro=
+ng stance for fear of losing support. So, even though every government talk=
+s about fixing immigration, meaningful reforms remain elusive.=C2=A0</p><p>=
+Also, despite his aggressive stance on immigration, Trump's first-term depo=
+rtations sit at 3.13 million, slightly lower than <a href=3D"https://rn619d=
+mj.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.ndtv.com%2Fopinion%2Fwhat-wil=
+l-trumps-immigration-crackdown-mean-for-indians-7602111/1/01000194edf38fc6-=
+e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/KS2r_sCB1-8QDyppFpt_5RHEnBs=3D4=
+12" style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; =
+text-decoration:none"><u>Obama=E2=80=99s 3.16 million</u></a>. Meanwhile, u=
+nder Joe Biden, deportations surged to 4.44 million in just two years: 2021=
+ and 2022.=C2=A0</p><p>So yes, while leaders may portray immigration as a c=
+risis, their actions don=E2=80=99t always match their words.</p><p>Coming b=
+ack to the issue, even if Trump pushes ahead with his plan, there=E2=80=99s=
+ a big problem: the cost because mass deportation is both a logistical and =
+financial nightmare.</p><p>As of 2024, the average cost to deport a single =
+individual was nearly <a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L=
+0/https:%2F%2Fimmigrationforum.org%2Farticle%2Fmass-deportation-in-the-u-s-=
+explainer%2F/1/01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000=
+/sIem7Yj787d0YRAKLPUE7mQ-uS4=3D412" style=3D"-webkit-text-decoration:none; =
+color:#299FF2; font-weight:500; text-decoration:none"><u>$14,000, up from $=
+10,070 in 2015</u></a>. So, the cost of removing 11 million people (as per =
+Trump=E2=80=99s ambitious deportation plan) would exceed <a href=3D"https:/=
+/rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fimmigrationforum.org%2Fart=
+icle%2Fmass-deportation-in-the-u-s-explainer%2F/2/01000194edf38fc6-e66b67c2=
+-f69c-4560-9f94-6c6fa39345e4-000000/MplmxZ7sooghDNqsoXipvu6ycQ0=3D412" styl=
+e=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-dec=
+oration:none"><u>$150 billion</u></a>. In addition, detention facilities co=
+st thousands of dollars per bed. If the government scales up these efforts,=
+ mass deportation could become an economic trouble for the US itself.</p><p=
+>But what about the Americans? What do they support? Well, according to the=
+ Pew Research Center, upwards of <a href=3D"https://rn619dmj.r.us-east-1.aw=
+strack.me/L0/https:%2F%2Fwww.pewresearch.org%2Fshort-reads%2F2024%2F11%2F22=
+%2Fmost-americans-say-undocumented-immigrants-should-be-able-to-stay-legall=
+y-under-certain-conditions%2F/1/01000194edf38fc6-e66b67c2-f69c-4560-9f94-6c=
+6fa39345e4-000000/h3XskYk0NaokaFFKax9djvXxGsI=3D412" style=3D"-webkit-text-=
+decoration:none; color:#299FF2; font-weight:500; text-decoration:none"><u>6=
+0% of those surveyed</u></a> believe illegal immigrants should be allowed t=
+o stay under certain conditions. That=E2=80=99s because mass deportations d=
+on=E2=80=99t just impact immigrants=E2=80=94they also affect businesses, ta=
+x revenues, and communities in the US. And that=E2=80=99s something even Tr=
+ump might have to think twice about.</p><p>Until then=E2=80=A6</p><p><em st=
+yle=3D"color:color(var(--darkgrey) l(-5%))">Don=E2=80=99t forget to share t=
+his story on=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/=
+L0/https:%2F%2Fapi.whatsapp.com%2Fsend%3Ftext=3DA%2520story%2520that%2520ex=
+plores%2520the%2520economic%2520costs%2520of%2520Trump's%2520mass%2520depor=
+tation%2520plans.%2520%2520https%253A%252F%252Fditto.sh%252F42zsa8/1/010001=
+94edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/s9UmFf2kNDFWhp0EinY0=
+B0GEeGw=3D412" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; co=
+lor:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:colo=
+r(var(--darkgrey) l(-5%))">WhatsApp</em></a><em style=3D"color:color(var(--=
+darkgrey) l(-5%))">,=C2=A0</em><a href=3D"https://rn619dmj.r.us-east-1.awst=
+rack.me/L0/https:%2F%2Fwww.linkedin.com%2FshareArticle%3Fmini=3Dtrue%26url=
+=3Dhttps:%2F%2Fditto.sh%2F3720zh/1/01000194edf38fc6-e66b67c2-f69c-4560-9f94=
+-6c6fa39345e4-000000/hN552n-PJeHfCtbGaNp00Y89ws0=3D412" rel=3D"noreferrer" =
+style=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text=
+-decoration:none"><em style=3D"color:color(var(--darkgrey) l(-5%))">LinkedI=
+n</em></a><em style=3D"color:color(var(--darkgrey) l(-5%))">=C2=A0and=C2=A0=
+</em><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Ftwi=
+tter.com%2Fintent%2Ftweet%3Furl=3Dhttps:%2F%2Fditto.sh%2Fopsyu7%26via=3Dfin=
+shots%26text=3DA%2520story%2520that%2520explores%2520the%2520economic%2520c=
+osts%2520of%2520Trump's%2520mass%2520deportation%2520plans.%2520/1/01000194=
+edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/beHjltOJFiGypqKOsY3yCu=
+jO93Y=3D412" rel=3D"noreferrer" style=3D"-webkit-text-decoration:none; colo=
+r:#299FF2; font-weight:500; text-decoration:none"><em style=3D"color:color(=
+var(--darkgrey) l(-5%))">X</em></a><em style=3D"color:color(var(--darkgrey)=
+ l(-5%))">.</em></p><hr style=3D"border:0; border-top:1px solid #e3e9ed; di=
+splay:block; height:1px; padding:0; position:relative; width:100%; margin:2=
+0px 0" height=3D"1" width=3D"100%"><h3 id=3D"only-17-of-millennials-have-a-=
+term-plan%E2%9D%97" style=3D"font-size:26px; font-weight:700; margin:0.5em =
+0 0.2em">Only 17% of millennials have a term plan=E2=9D=97</h3><p>Here=E2=
+=80=99s why getting a term plan early can do wonders for you &amp; your fam=
+ily:</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">P=
+rotection</strong>: Simply put, term insurance is where you pay a small amo=
+unt of money in exchange for a large amount of protection. This protection =
+usually kicks in in the event the policyholder passes away.</p><p>But not j=
+ust that, if you ever develop a critical illness (eg. cancer) and have to q=
+uit your job, a term plan can give you a lump sum amount to make up for the=
+ lost income.</p><p>=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l=
+(-5%))">Secure Your Parents</strong>: As your parents near retirement, they=
+ may start to rely on your income. And so, a term plan will give you peace =
+knowing that they'll be financially supported even in your absence.</p><p>=
+=E2=9C=85<strong style=3D"color:color(var(--darkgrey) l(-5%))">Low Premiums=
+ Forever</strong>: A term plan of =E2=82=B91 crore will cost you much lower=
+ premiums at 25 years than at 35. You can even get a =E2=82=B91 crore cover=
+ for as little as =E2=82=B910,000 a year if you are young and healthy. Plus=
+, once these premiums are locked in, they remain the same throughout the te=
+rm!</p><p>So don=E2=80=99t delay it! As they say, =E2=80=9CThe best time to=
+ buy term insurance was yesterday; the next best time is today.=E2=80=9D</p=
+><p><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fditt=
+o.sh%2F06jff6%3Fref=3Dfinshots.in/1/01000194edf38fc6-e66b67c2-f69c-4560-9f9=
+4-6c6fa39345e4-000000/44ramvMaWY_RQHR8sZ_tbP6dFwo=3D412" rel=3D"nofollow" s=
+tyle=3D"-webkit-text-decoration:none; color:#299FF2; font-weight:500; text-=
+decoration:none">Click here to book a FREE call</a>=C2=A0with Ditto Insuran=
+ce=E2=80=99s certified advisors and get your personalised term insurance gu=
+idance.</p>
+        </div>=20
+
+                <br><br><br>
+                <hr style=3D"border:0; border-top:1px solid #e3e9ed; displa=
+y:block; height:1px; padding:0; position:relative; width:100%" height=3D"1"=
+ width=3D"100%">
+             =20
+             <footer>
+                <div class=3D"container" style=3D"font-family: Helvetica, A=
+rial, sans-serif; font-size: 13px; line-height: 1; text-align: left; color:=
+ #283444;">
+                    <div style=3D"margin:15px;">
+                        <br>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">Have a good day =E2=9D=A4=EF=B8=8F</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Visit <a href=3D"https://rn619dmj.r.us-east-1.awstrack.=
+me/L0/https:%2F%2Fbit.ly%2F3hyMWR2/1/01000194edf38fc6-e66b67c2-f69c-4560-9f=
+94-6c6fa39345e4-000000/eK4uGFUntd94ihUX3QYVw9V3ZjA=3D412" style=3D"text-dec=
+oration: underline; color: #299FF2;">Ditto</a></strong> (a product by Finsh=
+ots) where we help you select the best health/life insurance </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">Subscribe to=
+ our new <strong><a href=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/htt=
+ps:%2F%2Fwww.youtube.com%2F@finshotstv/1/01000194edf38fc6-e66b67c2-f69c-456=
+0-9f94-6c6fa39345e4-000000/xGuVJHtTBE-HuDYJO5j1BdTgR2g=3D412" style=3D"text=
+-decoration: underline; color: #299FF2;">YouTube channel</a></strong> for i=
+n-depth financial explainers </p>
+<p class=3D"terms" style=3D"color:#283444; font-family:Helvetica, Arial, sa=
+ns-serif; font-size:13px; line-height:18px; margin:0 0 14px 0">You can chan=
+ge <a style=3D"color:#299FF2;" href=3D"https://rn619dmj.r.us-east-1.awstrac=
+k.me/L0/https:%2F%2Fsend.finshots.in%2Fapi%2Fpreferences%2Fb2044ec9-691b-49=
+7f-bce7-57c02c73cac7%2F0021b6d6-111c-4987-9dbf-575f98fd62d4%2F/1/01000194ed=
+f38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/PqXEGL2vC7MIWYDCXTUG8ODA=
+bGE=3D412" target=3D"_blank"><strong>your preferences</strong></a> here.</p=
+>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">No longer interested? You can <a style=3D"color:#299FF2;" href=
+=3D"https://rn619dmj.r.us-east-1.awstrack.me/L0/https:%2F%2Fsend.finshots.i=
+n%2Fapi%2Funsubscribe%2Fb2044ec9-691b-497f-bce7-57c02c73cac7%2F0021b6d6-111=
+c-4987-9dbf-575f98fd62d4%2F270b34ea-a605-4cb4-8742-e2d9293343b5%2F/1/010001=
+94edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/UsQ-QvKD1pzESw3_6jgr=
+lcDUHCg=3D412" target=3D"_blank"><strong>unsubscribe</strong></a> here.</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0">You are receiving this email because you have subscribed via ou=
+r website</p>
+                        <p class=3D"terms" style=3D"color:#283444; font-fam=
+ily:Helvetica, Arial, sans-serif; font-size:13px; line-height:18px; margin:=
+0 0 14px 0"><strong>Our mailing address:</strong> Finception, Ideapad, CIIE=
+, IIM Ahmedabad, Ahmedabad 380015, India</p>
+                    </div>
+                </div>
+            </footer>
+            </div>
+        </div>
+        <br>
+    <img alt=3D"" src=3D"https://rn619dmj.r.us-east-1.awstrack.me/I0/010001=
+94edf38fc6-e66b67c2-f69c-4560-9f94-6c6fa39345e4-000000/-es0H3vkjqVPaWuApHGe=
+nIS2fzY=3D412" style=3D"display: none; width: 1px; height: 1px;">
+</body>
+</html>
+--===============1002207363652805232==--
